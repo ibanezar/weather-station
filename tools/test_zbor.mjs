@@ -275,10 +275,14 @@ const modelSrc = /\/\*MODEL:START\*\/([\s\S]*?)\/\*MODEL:END\*\//.exec(html);
 check(!!modelSrc, 'stran ima blok MODEL (čiste funkcije za cenik, serije in grafe)');
 if (modelSrc) {
   const help = ['p2', 'ymd', 'parse'].map(n => new RegExp('function ' + n + '\\([^)]*\\)\\{[^\\n]*\\}').exec(html)?.[0] ?? '').join('\n');
-  const M = new Function('NBSP', help + modelSrc[1] + '; return {zvezdice,CENIK_C,cenaC,fmtE,jeZ,dolgC,serijaTocnosti,mondayOf,tedni,dnevi,ymd,parse,prihajajoci,dniDo,kdajBes,zlij};')(' ');
-  check(JSON.stringify(M.CENIK_C) === '[50,100,200,300,500]', 'cenik: 0,50 / 1 / 2 / 3 / 5 €');
-  check(M.cenaC(3, false) === 50 && M.cenaC(12, false) === 100 && M.cenaC(20, false) === 200 && M.cenaC(45, false) === 300 && M.cenaC(0, true) === 500 && M.cenaC(120, false) === 500, 'cena sledi polžu (duh vaje in čez 60 min = 5 €)');
-  check(M.fmtE(150) === '1,50 €' && M.fmtE(500) === '5,00 €' && M.fmtE(50) === '0,50 €', 'denar: decimalna vejica, nelomljiv presledek pred €');
+  const M = new Function('NBSP', help + modelSrc[1] + '; return {zvezdice,CENIK_C,cenaC,fmtP,jeZ,dolgC,serijaTocnosti,mondayOf,tedni,dnevi,ymd,parse,prihajajoci,dniDo,kdajBes,zlij};')(' ');
+  check(JSON.stringify(M.CENIK_C) === '[50,100,200,300,500]', 'cenik: pol piva / 1 / 2 / 3 / 5 piv (en evro = eno pivo)');
+  check(M.cenaC(3, false) === 50 && M.cenaC(12, false) === 100 && M.cenaC(20, false) === 200 && M.cenaC(45, false) === 300 && M.cenaC(0, true) === 500 && M.cenaC(120, false) === 500, 'cena sledi polžu (duh vaje in čez 60 min = 5 piv)');
+  const N = ' ';   // isti znak kot NBSP, ki ga test poda modelu
+  check(M.fmtP(50) === 'pol' + N + 'piva' && M.fmtP(100) === '1' + N + 'pivo' && M.fmtP(150) === '1,5' + N + 'piva' && M.fmtP(200) === '2' + N + 'piva'
+    && M.fmtP(300) === '3' + N + 'piva' && M.fmtP(400) === '4' + N + 'piva' && M.fmtP(500) === '5' + N + 'pivov' && M.fmtP(1100) === '11' + N + 'pivov'
+    && M.fmtP(2200) === '22' + N + 'pivov' && M.fmtP(10100) === '101' + N + 'pivo' && M.fmtP(0) === '0' + N + 'pivov', 'kazen v pivih: pol piva, 1 pivo, 1,5 piva, 2 in 3 in 4 piva, 5 pivov (en evro = eno pivo)');
+  check(!/€/.test(html.replace(/<style[\s\S]*?<\/style>/, '')), 'stran ne omenja evrov (kazni so v pivih)');
   check(M.dolgC({ minute: 20, placano: true }) === 0 && M.dolgC({ minute: 20 }) === 200 && M.dolgC({ tip: 'pravocasen', minute: 0 }) === 0, 'dolg: plačana kazen in pohvala ne štejeta');
   // serije pravočasnosti: od zadnje vaje nazaj do prve zamude; druge vrste dogodkov ne štejejo
   const Z = (kdo, datum, extra = {}) => ({ kdo, datum, dogodek: 'vaja', minute: 5, ...extra }), P = (kdo, datum, extra = {}) => ({ kdo, datum, dogodek: 'vaja', minute: 0, tip: 'pravocasen', ...extra });

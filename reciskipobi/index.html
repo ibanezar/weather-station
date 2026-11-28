@@ -689,10 +689,18 @@ function zvezdice(min,izostal){
   if(min>5)return 2;
   return 1;
 }
-// Kazenska blagajna: cena zamude je odvisna od polža (v centih). Zapis hrani samo, ali je plačan; cena se izračuna.
+// Kazenska blagajna: cena zamude je odvisna od polža. Plačuje se v PIVIH (en evro = eno pivo; enota CENIK_C je stotinka piva).
+// Zapis hrani samo, ali je plačan; cena se izračuna.
 var CENIK_C=[50,100,200,300,500];
 function cenaC(min,izostal){return CENIK_C[zvezdice(min,izostal)-1];}
-function fmtE(c){return (c/100).toFixed(2).replace(".",",")+NBSP+"€";}
+// 50 → »pol piva«, 100 → »1 pivo«, 150 → »1,5 piva«, 200 → »2 piva«, 500 → »5 pivov«
+function fmtP(c){
+  if(c===50)return "pol"+NBSP+"piva";
+  var n=c/100;
+  if(c%100)return String(n).replace(".",",")+NBSP+"piva";
+  var m=n%100;
+  return n+NBSP+(m===1?"pivo":(m>=2&&m<=4)?"piva":"pivov");
+}
 function jeZ(z){return z.tip!=="pravocasen";}                         // zapis je zamuda (ne pohvala za pravočasnost)
 function dolgC(z){return jeZ(z)&&!z.placano?cenaC(z.minute||0,z.izostal):0;}
 // Serija pravočasnih vaj po osebi: od najnovejše vaje nazaj, dokler ni zamude. Vaje brez zapisa osebe se ne štejejo.
@@ -1053,7 +1061,7 @@ $("forma").addEventListener("submit",function(e){
     $("rezultat").hidden=false;$("forma").hidden=true;$("vnosTip").hidden=true;
     $("rezultat").classList.remove("shake");
     if(zv===5){void $("rezultat").offsetWidth;$("rezultat").classList.add("shake");konfeti($("rezultat"));}
-    $("rez-cena").textContent=fmtE(cenaC(mm,izostal));
+    $("rez-cena").textContent=fmtP(cenaC(mm,izostal));
     $("rezultat").focus();window.scrollTo({top:0,behavior:"smooth"});
     return osvezi().catch(function(){});            // zapis je shranjen, tudi če osvežitev seznama spodleti
   }).catch(function(err){
@@ -1300,8 +1308,8 @@ function renderBlagajna(){
     if(!z.placano){var k=z.kdo.toLowerCase(),a=by[k]||(by[k]={ime:z.kdo,c:0,ids:[]});a.c+=c;a.ids.push(z.id);}
   });
   var tiles=el("div","tiles");
-  tiles.appendChild(tile("V blagajni",fmtE(v),"Že poravnane kazni."));
-  tiles.appendChild(tile("Neporavnano",fmtE(odprto),pl(nOdp,["odprta kazen","odprti kazni","odprte kazni","odprtih kazni"])+"."));
+  tiles.appendChild(tile("V blagajni",fmtP(v),"Že poravnane kazni."));
+  tiles.appendChild(tile("Neporavnano",fmtP(odprto),pl(nOdp,["odprta kazen","odprti kazni","odprte kazni","odprtih kazni"])+"."));
   root.appendChild(tiles);
 
   var c1=el("div","card");c1.appendChild(el("h2","","Kdo je dolžan"));
@@ -1309,12 +1317,12 @@ function renderBlagajna(){
   if(!dolzniki.length)c1.appendChild(el("p","muted",zam.length?"Vsi so poravnali. Čudež, vreden zapisa.":"Še ni kazni. Zbor je točen ali pa nihče ne piše."));
   dolzniki.forEach(function(a){
     var row=el("div","dolg");row.appendChild(el("span","nm",a.ime));
-    var e=el("span","eur",fmtE(a.c));e.appendChild(el("small","muted",pl(a.ids.length,["kazen","kazni","kazni","kazni"])));row.appendChild(e);
+    var e=el("span","eur",fmtP(a.c));e.appendChild(el("small","muted",pl(a.ids.length,["kazen","kazni","kazni","kazni"])));row.appendChild(e);
     var b=el("button","","Poravnano");b.type="button";
     b.addEventListener("click",function(){
-      if(!b.dataset.sure){b.dataset.sure="1";b.textContent="Res "+fmtE(a.c)+"?";setTimeout(function(){delete b.dataset.sure;b.textContent="Poravnano";},4000);return;}
+      if(!b.dataset.sure){b.dataset.sure="1";b.textContent="Res "+fmtP(a.c)+"?";setTimeout(function(){delete b.dataset.sure;b.textContent="Poravnano";},4000);return;}
       b.disabled=true;
-      placaj(a.ids,true).then(function(){toast(a.ime+" je poravnal "+fmtE(a.c)+". Blagajna je bogatejša.");}).catch(function(err){b.disabled=false;toast(err.message,true);});
+      placaj(a.ids,true).then(function(){toast(a.ime+" je poravnal "+fmtP(a.c)+". Blagajna je bogatejša.");}).catch(function(err){b.disabled=false;toast(err.message,true);});
     });
     row.appendChild(b);c1.appendChild(row);
   });
@@ -1324,18 +1332,18 @@ function renderBlagajna(){
   if(plac.length){
     var c2=el("div","card");c2.appendChild(el("h2","","Zadnja plačila"));
     plac.forEach(function(z){
-      var r=el("div","placilo");r.appendChild(el("span","",z.kdo+" · "+dateLabel(z.datum)));r.appendChild(el("b","",fmtE(cenaC(z.minute||0,z.izostal))));c2.appendChild(r);
+      var r=el("div","placilo");r.appendChild(el("span","",z.kdo+" · "+dateLabel(z.datum)));r.appendChild(el("b","",fmtP(cenaC(z.minute||0,z.izostal))));c2.appendChild(r);
     });
     root.appendChild(c2);
   }
 
   var c3=el("div","card anim");c3.appendChild(el("h2","","Cenik"));
-  c3.appendChild(el("p","hint","Cena zamude je odvisna od polža. Plača se v kazensko blagajno zbora; kaj se z njo kupi, odloči zbor."));
+  c3.appendChild(el("p","hint","Cena zamude je odvisna od polža in se plača v pivih: en evro, eno pivo. Pije se skupaj, v kazensko blagajno zbora."));
   var ul=el("ul","cenik");
   CENIK_C.forEach(function(c,i){
     var li=el("li");li.appendChild(gzSvg(i));
     var t=el("span");t.appendChild(el("b","",ZVEZDE_IME[i]));t.appendChild(document.createTextNode(" · "+GZ_RAZPON[i]));li.appendChild(t);
-    li.appendChild(el("span","pr",fmtE(c)));ul.appendChild(li);
+    li.appendChild(el("span","pr",fmtP(c)));ul.appendChild(li);
   });
   c3.appendChild(ul);root.appendChild(c3);
 }
@@ -1356,7 +1364,7 @@ function renderHero(){
   var g=el("div","hero-grid");
   function stat(k,v,sub,cls){var x=el("div","hs");x.appendChild(el("div","k",k));x.appendChild(el("div","v"+(cls?" "+cls:""),v));if(sub)x.appendChild(el("div","s",sub));return x;}
   g.appendChild(stat("Dni brez zamude",s?String(s.cur):"–",s?(s.cur===0?"Danes je že kdo zamudil.":"Rekord: "+s.rec):"Še brez zapisov."));
-  g.appendChild(stat("Dolg v blagajni",fmtE(odprto),odprto?"Še neporavnano.":"Vse poravnano."));
+  g.appendChild(stat("Dolg v blagajni",fmtP(odprto),odprto?"Še neporavnano.":"Vse poravnano."));
   g.appendChild(stat("Polž meseca",polz?polz.ime:"–",polz?fmtMin(polz.t):"Ta mesec še nihče.","nm"));
   h.appendChild(g);
   var nx=prihajajoci(zlij(dogodki,SEED),ymd(new Date()))[0];
@@ -1450,7 +1458,7 @@ function entryEl(z){
     verdicts(z.zakaj,z.datum).forEach(function(v){li.appendChild(verdictEl(v));});
     if(z.kazen){var p=el("p","e-pen");p.appendChild(el("b","","Predlog kazni: "));p.appendChild(document.createTextNode(z.kazen));li.appendChild(p);}
     var c=cenaC(z.minute||0,z.izostal),fine=el("div","e-fine"+(z.placano?" paid":""));
-    var fl=el("span");fl.appendChild(document.createTextNode("Blagajna: "));fl.appendChild(el("b","",fmtE(c)));fl.appendChild(document.createTextNode(z.placano?" · poravnano":" · neporavnano"));
+    var fl=el("span");fl.appendChild(document.createTextNode("Blagajna: "));fl.appendChild(el("b","",fmtP(c)));fl.appendChild(document.createTextNode(z.placano?" · poravnano":" · neporavnano"));
     fine.appendChild(fl);
     var pb=el("button","ghost",z.placano?"Razveljavi":"Poravnano");pb.type="button";
     pb.addEventListener("click",function(){
