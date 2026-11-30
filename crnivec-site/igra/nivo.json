@@ -1,245 +1,245 @@
 {
  "datum": "2026-11-30",
- "svetloba": "dan",
+ "svetloba": "somrak",
  "padavine_mm": 0,
  "termin": "jutro",
  "termin_txt": "6:00–8:00",
- "ura": "08:00",
- "t_vrh": -1.0,
+ "ura": "07:00",
+ "t_vrh": -3.3,
  "vozisce": "ponekod led",
  "odeja_cm": 55,
- "megla_do_m": null,
+ "megla_do_m": 1573,
  "sunki_kmh": null,
  "odseki": [
   {
    "od_km": 0,
    "z_od": 532,
    "z_do": 636,
-   "t": 1.1,
+   "t": -3.3,
    "pada": null,
    "odeja": true,
-   "povrsina": "suho",
-   "led_delez": 0.0,
+   "povrsina": "led",
+   "led_delez": 0.25,
    "mokro": false,
-   "megla": false
+   "megla": true
   },
   {
    "od_km": 1,
    "z_od": 636,
    "z_do": 654,
-   "t": 0.7,
+   "t": -3.3,
    "pada": null,
    "odeja": true,
-   "povrsina": "suho",
-   "led_delez": 0.0,
+   "povrsina": "led",
+   "led_delez": 0.25,
    "mokro": false,
-   "megla": false
+   "megla": true
   },
   {
    "od_km": 2,
    "z_od": 654,
    "z_do": 662,
-   "t": 0.6,
+   "t": -3.3,
    "pada": null,
    "odeja": true,
-   "povrsina": "suho",
-   "led_delez": 0.0,
+   "povrsina": "led",
+   "led_delez": 0.25,
    "mokro": false,
-   "megla": false
+   "megla": true
   },
   {
    "od_km": 3,
    "z_od": 662,
    "z_do": 706,
-   "t": 0.4,
+   "t": -3.3,
    "pada": null,
    "odeja": true,
    "povrsina": "led",
    "led_delez": 0.25,
    "mokro": false,
-   "megla": false
+   "megla": true
   },
   {
    "od_km": 4,
    "z_od": 706,
    "z_do": 787,
-   "t": 0.0,
+   "t": -3.3,
    "pada": null,
    "odeja": true,
    "povrsina": "led",
    "led_delez": 0.25,
    "mokro": false,
-   "megla": false
+   "megla": true
   },
   {
    "od_km": 5,
    "z_od": 787,
    "z_do": 825,
-   "t": -0.4,
+   "t": -3.3,
    "pada": null,
    "odeja": true,
    "povrsina": "led",
    "led_delez": 0.25,
    "mokro": false,
-   "megla": false
+   "megla": true
   },
   {
    "od_km": 6,
    "z_od": 825,
    "z_do": 882,
-   "t": -0.7,
+   "t": -3.3,
    "pada": null,
    "odeja": true,
    "povrsina": "led",
    "led_delez": 0.25,
    "mokro": false,
-   "megla": false
+   "megla": true
   },
   {
    "od_km": 7,
    "z_od": 882,
    "z_do": 886,
-   "t": -0.9,
+   "t": -3.3,
    "pada": null,
    "odeja": true,
    "povrsina": "led",
    "led_delez": 0.25,
    "mokro": false,
-   "megla": false
+   "megla": true
   },
   {
    "od_km": 8,
    "z_od": 886,
    "z_do": 783,
-   "t": -0.6,
+   "t": -3.3,
    "pada": null,
    "odeja": true,
    "povrsina": "led",
    "led_delez": 0.25,
    "mokro": false,
-   "megla": false
+   "megla": true
   },
   {
    "od_km": 9,
    "z_od": 783,
    "z_do": 762,
-   "t": -0.2,
+   "t": -3.3,
    "pada": null,
    "odeja": true,
    "povrsina": "led",
    "led_delez": 0.25,
    "mokro": false,
-   "megla": false
+   "megla": true
   },
   {
    "od_km": 10,
    "z_od": 762,
    "z_do": 688,
-   "t": 0.2,
+   "t": -3.3,
    "pada": null,
    "odeja": true,
    "povrsina": "led",
    "led_delez": 0.25,
    "mokro": false,
-   "megla": false
+   "megla": true
   },
   {
    "od_km": 11,
    "z_od": 688,
    "z_do": 627,
-   "t": 0.6,
+   "t": -3.3,
    "pada": null,
    "odeja": true,
-   "povrsina": "suho",
-   "led_delez": 0.0,
+   "povrsina": "led",
+   "led_delez": 0.25,
    "mokro": false,
-   "megla": false
+   "megla": true
   },
   {
    "od_km": 12,
    "z_od": 627,
    "z_do": 556,
-   "t": 1.0,
+   "t": -3.3,
    "pada": null,
    "odeja": true,
-   "povrsina": "suho",
-   "led_delez": 0.0,
+   "povrsina": "led",
+   "led_delez": 0.25,
    "mokro": false,
-   "megla": false
+   "megla": true
   },
   {
    "od_km": 13,
    "z_od": 556,
    "z_do": 503,
-   "t": 1.4,
+   "t": -3.3,
    "pada": null,
    "odeja": true,
-   "povrsina": "suho",
-   "led_delez": 0.0,
+   "povrsina": "led",
+   "led_delez": 0.25,
    "mokro": false,
-   "megla": false
+   "megla": true
   },
   {
    "od_km": 14,
    "z_od": 503,
    "z_do": 474,
-   "t": 1.7,
+   "t": -3.3,
    "pada": null,
    "odeja": true,
-   "povrsina": "suho",
-   "led_delez": 0.0,
+   "povrsina": "led",
+   "led_delez": 0.25,
    "mokro": false,
-   "megla": false
+   "megla": true
   },
   {
    "od_km": 15,
    "z_od": 474,
    "z_do": 463,
-   "t": 1.8,
+   "t": -3.3,
    "pada": null,
    "odeja": true,
-   "povrsina": "suho",
-   "led_delez": 0.0,
+   "povrsina": "led",
+   "led_delez": 0.25,
    "mokro": false,
-   "megla": false
+   "megla": true
   },
   {
    "od_km": 16,
    "z_od": 463,
    "z_do": 446,
-   "t": 1.9,
+   "t": -3.3,
    "pada": null,
    "odeja": true,
-   "povrsina": "suho",
-   "led_delez": 0.0,
+   "povrsina": "led",
+   "led_delez": 0.25,
    "mokro": false,
-   "megla": false
+   "megla": true
   },
   {
    "od_km": 17,
    "z_od": 446,
    "z_do": 438,
-   "t": 2.0,
+   "t": -3.3,
    "pada": null,
    "odeja": true,
-   "povrsina": "suho",
-   "led_delez": 0.0,
+   "povrsina": "led",
+   "led_delez": 0.25,
    "mokro": false,
-   "megla": false
+   "megla": true
   },
   {
    "od_km": 18,
    "z_od": 438,
    "z_do": 432,
-   "t": 2.0,
+   "t": -3.3,
    "pada": null,
    "odeja": true,
-   "povrsina": "suho",
-   "led_delez": 0.0,
+   "povrsina": "led",
+   "led_delez": 0.25,
    "mokro": false,
-   "megla": false
+   "megla": true
   }
  ],
- "opis": "Današnje jutro (6:00–8:00): na vrhu -1 °C, ponekod led (km 3–11), drugod suho.",
- "generated_at": "2026-11-29T04:11:07.355598+00:00"
+ "opis": "Današnje jutro (6:00–8:00): na vrhu -3 °C, ponekod led (km 0–18,3), v dolini megla do 1573 m.",
+ "generated_at": "2026-11-30T05:11:06.482630+00:00"
 }
