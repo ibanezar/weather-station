@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""tools/test_wn3_log.py — čista logika log_wn3.py (brez omrežja): imena map, izbira teka, lokalni dnevi, agregacija, CSV."""
+import datetime
+import os
+import sys
+import tempfile
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import log_wn3 as W  # noqa: E402
+
+FAILS = []
+
+
+def check(cond, msg):
+    if not cond:
+        FAILS.append(msg)
+        print("  ✗", msg)
+
+
+# imena map
+check(W.parse_init("20260826_00hr_01_preds") == (datetime.date(2026, 8, 26), 0, 1), "parse_init osnovno")
+check(W.parse_init("20260826_00hr_preds") is None, "parse_init brez idx")
+check(W.parse_init("foo") is None, "parse_init neznano")
+names = ["20261128_00hr_01_preds", "20261129_00hr_01_preds", "20261129_06hr_01_preds", "20261130_00hr_01_preds",
+         "20261130_00hr_02_preds", "junk"]
+check(W.pick_init(names, 0)[0] == "20261130_00hr_02_preds", "pick_init: najnovejši datum, najvišji idx")
+check(W.pick_init(names, 6)[0] == "20261129_06hr_01_preds", "pick_init: ura 06")
+check(W.pick_init(names, 0, on_or_before=datetime.date(2026, 11, 29))[0] == "20261129_00hr_01_preds", "pick_init: on_or_before")
+check(W.pick_init(names, 12) is None, "pick_init: brez ure 12")
+
+# lokalni dnevi
+check(len(W.local_day_hours(datetime.date(2026, 11, 30))) == 24, "navaden dan = 24 ur")
+check(len(W.local_day_hours(datetime.date(2027, 3, 28))) == 23, "pomladanska menjava = 23 ur")
+check(len(W.local_day_hours(datetime.date(2026, 10, 25))) == 25, "jesenska menjava = 25 ur")
+h = W.local_day_hours(datetime.date(2026, 11, 30))
+check(h[0] == datetime.datetime(2026, 11, 29, 23), "zimski lokalni dan se začne 23 UTC prejšnji dan")
+check(h[-1] == datetime.datetime(2026, 11, 30, 22), "in konča 22 UTC")
+
+# načrt: init 00 UTC 30. 11. -> jutri (1. 12.) = leads 23..46
+plan = W.plan_days(datetime.date(2026, 11, 30), 0, 2)
+check([p[0] for p in plan] == [1, 2], "plan: D+1 in D+2")
+check(plan[0][2][0][1] == 23 and plan[0][2][-1][1] == 46, "plan D+1: vodilne ure 23..46 (lokalna polnoč = 23 UTC)")
+check(plan[1][2][0][1] == 47 and plan[1][2][-1][1] == 70, "plan D+2: 47..70")
+check(len(plan[0][2]) == 24, "plan D+1: 24 ur")
+# nepopoln dan zunaj dosega
+p360 = W.plan_days(datetime.date(2026, 11, 30), 0, 20)
+check(max(p[0] for p in p360) < 20, "dan, ki preseže 360 h, ni v načrtu")
+check(all(len(p[2]) >= 23 for p in p360), "samo popolni dnevi")
+# init 12 UTC: jutri se začne pri 11 h
+plan12 = W.plan_days(datetime.date(2026, 11, 30), 12, 1)
+check(plan12[0][2][0][1] == 11, "init 12 UTC: D+1 se začne pri vodilni uri 11")
+
+# agregacija
+a = W.aggregate_day([1.04, 5.0, 3.0], [0.0, 2.0, -1.26], [2.0, 8.04, 4.0], [0.0, 0.14, 0.2])
+check(a == {"tmax_c": 5.0, "tmin_c": 1.0, "tmax_p90_c": 8.0, "tmin_p10_c": -1.3, "precip_mm": 0.3}, f"aggregate_day: {a}")
+check(abs(W.k_to_c(273.15)) < 1e-9, "K v °C")
+
+# CSV: zapis, branje, dedup ključ
+with tempfile.TemporaryDirectory() as d:
+    p = os.path.join(d, "x", "log.csv")
+    rows = [{"model": W.MODEL, "lead_days": "2", "valid_at": "2026-12-02", "issued_at": "2026-11-30", "init_time": "2026-11-30T00",
+             "tmax_c": "5.0", "tmin_c": "1.0", "tmax_p90_c": "8.0", "tmin_p10_c": "-1.3", "precip_mm": "0.3",
+             "grid_lat": "46.350", "grid_lon": "14.900"},
+            {"model": W.MODEL, "lead_days": "1", "valid_at": "2026-12-01", "issued_at": "2026-11-30", "init_time": "2026-11-30T00",
+             "tmax_c": "4.0", "tmin_c": "0.0", "tmax_p90_c": "7.0", "tmin_p10_c": "-2.0", "precip_mm": "0.0",
+             "grid_lat": "46.350", "grid_lon": "14.900"}]
+    W.save_rows(rows, p)
+    back, seen = W.load_existing(p)
+    check(len(back) == 2, "CSV: 2 vrstici")
+    check([r["lead_days"] for r in back] == ["1", "2"], "CSV: urejeno po lead_days")
+    check((W.MODEL, "1", "2026-12-01", "2026-11-30T00") in seen, "CSV: ključ za dedup")
+    check(open(p, encoding="utf-8").readline().strip().split(",") == W.FIELDS, "CSV: glava = FIELDS")
+
+# committana datoteka ima pravilno glavo
+here = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "wn3-forward-log.csv")
+check(os.path.exists(here), "data/wn3-forward-log.csv obstaja (git add v workflowu)")
+if os.path.exists(here):
+    check(open(here, encoding="utf-8").readline().strip().split(",") == W.FIELDS, "committana CSV ima glavo FIELDS")
+
+# nobenih notranjih meritev
+src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "log_wn3.py"), encoding="utf-8").read().lower()
+check("indoor" not in src and "tempinf" not in src, "skript ne omenja notranjih meritev")
+
+print(f"\n{'OK' if not FAILS else 'NAPAKE: ' + str(len(FAILS))}")
+sys.exit(1 if FAILS else 0)
