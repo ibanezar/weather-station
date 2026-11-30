@@ -1,0 +1,304 @@
+#!/usr/bin/env python3
+"""
+tools/log_wn3.py — dnevni zajem napovedi Google WeatherNext 3 za Rečico (statistična zbirka, Cloud Storage Zarr).
+
+Zakaj: WN3 (3. 9. 2026) prek Open-Meteo ni na voljo, Filip ima dostop do zbirke (CLAUDE.md, razdelek MTR / peti vir).
+Prave napovedi se nabirajo sproti v `data/wn3-forward-log.csv`, v isti obliki kot ostali viri na semaforju
+(`data/forecast-archive.csv`: model, lead_days, valid_at, issued_at, tmax_c, tmin_c, precip_mm). **Na semafor in na
+nobeno stran ta skript ne piše**: Googlovi pogoji za realne podatke (»eksperimentalno, ni validirano za rabo v praksi«,
+meja 1 h / 48 h) so odprti, objava je ločena odločitev.
+
+Zbirka (https://developers.google.com/weathernext/guides/gcs):
+  gs://weathernext3_statistics_spatial/weathernext_3_0_0_statistics/zarr/2026_to_present/<YYYYMMDD_HHhr_XX_preds>/predictions.zarr
+  spremenljivke `<ime>_{mean,p10,p25,p50,p75,p90}`, urni `lead_time`, mreži 0,05° (`station_head_*`) in 0,1°, dolžine 0–360°.
+Vsak kos je CELA svetovna slika za eno uro: branje je počasno (avtor notebooka: do 5 min za 24 h), zato beremo samo
+potrebne ure in spremenljivke.
+
+Definicija vodilnega časa: init ob 00 UTC (privzeto) na dan I; lead_days = lokalni dan veljavnosti − I (jutri = 1).
+`issued_at` je I. Dnevni povzetek velja samo za POPOLN lokalni dan (Europe/Ljubljana, 23/24/25 ur ob menjavi ure).
+`tmax_c`/`tmin_c` sta največ/najmanj ENSEMBLSKEGA POVPREČJA urnih vrednosti (ne povprečje dnevnih ekstremov članov: ta je
+običajno nekoliko višji/nižji); `tmax_p90_c` = največ urnega p90, `tmin_p10_c` = najmanj urnega p10 (širina razpona, ne p90 dnevnega maksimuma).
+
+Overjanje: servisni račun (GOOGLE_APPLICATION_CREDENTIALS = pot do JSON ključa; v Actions ga zapiše secret GCP_SA_KEY, ključ
+se ne izpiše). Račun mora biti na Googlovem seznamu (obrazec WeatherNext Data Request).
+
+Usage:
+  python3 tools/log_wn3.py --probe            # izpiše strukturo, najnovejše teke in čas branja enega kosa; nič ne zapiše
+  python3 tools/log_wn3.py [--days 2] [--init-hour 0] [--dry-run]
+"""
+import argparse
+import csv
+import datetime
+import os
+import re
+import sys
+import time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT_PATH = os.path.join(ROOT, "data", "wn3-forward-log.csv")
+
+LAT, LON = 46.325779, 14.921137       # IREICA1, Rečica ob Savinji (isto kot build_forecast_archive.py)
+TZ = "Europe/Ljubljana"
+MODEL = "wn3_station_head"
+BUCKET = "weathernext3_statistics_spatial"
+BASE = "weathernext_3_0_0_statistics/zarr/2026_to_present"
+FIELDS = ["model", "lead_days", "valid_at", "issued_at", "init_time", "tmax_c", "tmin_c",
+          "tmax_p90_c", "tmin_p10_c", "precip_mm", "grid_lat", "grid_lon"]
+
+# 0,05° »station head« (samo temperatura in rosišče) in 0,1° (padavine).
+TEMP_VARS = {"mean": "station_head_temperature_2m_mean",
+             "p10": "station_head_temperature_2m_p10",
+             "p90": "station_head_temperature_2m_p90"}
+PRECIP_VAR = "total_precipitation_1hr_mean"   # m na uro, mreža 0,1°
+MAX_LEAD_H = 360
+
+INIT_RE = re.compile(r"^(\d{8})_(\d{2})hr_(\d+)_preds$")
+
+
+# ── čista logika (preizkušena v tools/test_wn3_log.py) ─────────────────────────────────────────────────────────
+
+def parse_init(name):
+    """'20260826_00hr_01_preds' -> (date, hour, idx) ali None."""
+    m = INIT_RE.match(name)
+    if not m:
+        return None
+    d = datetime.datetime.strptime(m.group(1), "%Y%m%d").date()
+    return d, int(m.group(2)), int(m.group(3))
+
+
+def pick_init(names, hour=0, on_or_before=None):
+    """Najnovejša mapa z dano uro tekа (UTC). `names` so zadnji segmenti poti. Vrne (ime, datum, ura, idx) ali None.
+    Ob več mapah isti dan in ure (različen idx) zmaga najvišji idx."""
+    best = None
+    for n in names:
+        p = parse_init(n)
+        if not p or p[1] != hour:
+            continue
+        if on_or_before is not None and p[0] > on_or_before:
+            continue
+        key = (p[0], p[2])
+        if best is None or key > best[0]:
+            best = (key, n, p)
+    if best is None:
+        return None
+    return best[1], best[2][0], best[2][1], best[2][2]
+
+
+def local_day_hours(day, tz=TZ):
+    """Seznam UTC časov (naive datetime, začetek ure) vseh ur lokalnega dne `day`. 23/24/25 ur ob menjavi ure."""
+    from zoneinfo import ZoneInfo
+    z = ZoneInfo(tz)
+    start = datetime.datetime(day.year, day.month, day.day, tzinfo=z).astimezone(datetime.timezone.utc)
+    nxt = day + datetime.timedelta(days=1)
+    end = datetime.datetime(nxt.year, nxt.month, nxt.day, tzinfo=z).astimezone(datetime.timezone.utc)
+    out, t = [], start
+    while t < end:
+        out.append(t.replace(tzinfo=None))
+        t += datetime.timedelta(hours=1)
+    return out
+
+
+def plan_days(init_date, init_hour, days, tz=TZ):
+    """Za vsak lead_days 1..days: (lead_days, lokalni dan, [(UTC čas, lead v urah)]) samo če so VSE ure v 1..MAX_LEAD_H.
+    Urna vrednost z žigom T je napoved za uro T (zbirka ima `datetime` = veljavni čas, lead_time 1 h = prva ura)."""
+    init_dt = datetime.datetime(init_date.year, init_date.month, init_date.day, init_hour)
+    plan = []
+    for k in range(1, days + 1):
+        day = init_date + datetime.timedelta(days=k)
+        hours = []
+        ok = True
+        for t in local_day_hours(day, tz):
+            lead = int(round((t - init_dt).total_seconds() / 3600))
+            if lead < 1 or lead > MAX_LEAD_H:
+                ok = False
+                break
+            hours.append((t, lead))
+        if ok and hours:
+            plan.append((k, day, hours))
+    return plan
+
+
+def aggregate_day(temp_mean_c, temp_p10_c, temp_p90_c, precip_mm):
+    """Dnevni povzetek iz urnih serij popolnega dne (seznami enake dolžine)."""
+    return {
+        "tmax_c": round(max(temp_mean_c), 1),
+        "tmin_c": round(min(temp_mean_c), 1),
+        "tmax_p90_c": round(max(temp_p90_c), 1),
+        "tmin_p10_c": round(min(temp_p10_c), 1),
+        "precip_mm": round(sum(precip_mm), 1),
+    }
+
+
+def k_to_c(v):
+    return float(v) - 273.15
+
+
+def load_existing(path=OUT_PATH):
+    rows, seen = [], set()
+    if os.path.exists(path):
+        with open(path, encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f):
+                rows.append(r)
+                seen.add((r["model"], r["lead_days"], r["valid_at"], r["init_time"]))
+    return rows, seen
+
+
+def save_rows(rows, path=OUT_PATH):
+    rows = sorted(rows, key=lambda r: (r["model"], r["init_time"], int(r["lead_days"])))
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=FIELDS)
+        w.writeheader()
+        for r in rows:
+            w.writerow({k: r.get(k, "") for k in FIELDS})
+
+
+# ── dostop do Cloud Storage ──────────────────────────────────────────────────────────────────────────────────
+
+def make_store(prefix):
+    import obstore
+    kw = {}
+    cred = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS", "")
+    if cred and os.path.exists(cred):
+        kw["service_account_path"] = cred
+    return obstore.store.GCSStore(bucket=BUCKET, prefix=prefix, **kw)
+
+
+def list_inits():
+    """Imena map tekov v `2026_to_present` (zadnji segment)."""
+    import obstore
+    store = make_store(BASE)
+    res = obstore.list_with_delimiter(store)
+    names = []
+    for p in res["common_prefixes"]:
+        names.append(str(p).rstrip("/").split("/")[-1])
+    return names
+
+
+def open_init(name):
+    import xarray as xr
+    import zarr
+    store = make_store(f"{BASE}/{name}/predictions.zarr")
+    return xr.open_zarr(zarr.storage.ObjectStore(store), chunks={})
+
+
+def point(ds, var, lat_dim, lon_dim, leads):
+    """Vrednosti spremenljivke v najbližji celici za dane vodilne ure; vrne (np.array, grid_lat, grid_lon)."""
+    import numpy as np
+    da = ds[var].sel({lat_dim: LAT, lon_dim: LON % 360}, method="nearest")
+    g_lat, g_lon = float(da[lat_dim]), float(da[lon_dim])
+    sel = da.sel(lead_time=[np.timedelta64(h, "h") for h in leads]).load()
+    vals = np.asarray(sel.values, dtype="float64")
+    if not np.isfinite(vals).all():
+        raise RuntimeError(f"{var}: v celici ({g_lat}, {g_lon}) so manjkajoče vrednosti (NaN)")
+    return vals, g_lat, g_lon
+
+
+# ── načina dela ──────────────────────────────────────────────────────────────────────────────────────────────
+
+def probe():
+    import numpy as np
+    print(f"WN3 probe: {BUCKET}/{BASE}")
+    names = list_inits()
+    parsed = sorted((parse_init(n), n) for n in names if parse_init(n))
+    print(f"map tekov: {len(names)} (razpoznanih {len(parsed)}); zadnjih 6:")
+    for p, n in parsed[-6:]:
+        print(f"  {n}  (datum {p[0]}, ura {p[1]:02d}, idx {p[2]})")
+    pick = pick_init(names, hour=0)
+    if not pick:
+        print("ni mape z uro 00 UTC", file=sys.stderr)
+        return 1
+    name = pick[0]
+    print(f"\nodpiram {name}")
+    ds = open_init(name)
+    print("dimenzije:", dict(ds.sizes))
+    print("spremenljivk:", len(ds.data_vars))
+    need = list(TEMP_VARS.values()) + [PRECIP_VAR]
+    for v in need:
+        print(f"  {v}: {'DA' if v in ds.data_vars else 'MANJKA'}"
+              + (f", dims={tuple(ds[v].dims)}, chunks={ds[v].encoding.get('chunks')}" if v in ds.data_vars else ""))
+    if any(v not in ds.data_vars for v in need):
+        return 1
+    print("init_time:", ds["init_time"].values)
+    t0 = time.time()
+    v05, glat, glon = point(ds, TEMP_VARS["mean"], "lat_0p05", "lon_0p05", [24])
+    dt05 = time.time() - t0
+    print(f"\nstation_head_temperature_2m_mean, lead 24 h: {k_to_c(v05[0]):.2f} °C v celici ({glat}, {glon}); branje {dt05:.1f} s")
+    t0 = time.time()
+    v01, glat1, glon1 = point(ds, "temperature_2m_mean", "lat_0p1", "lon_0p1", [24])
+    dt01 = time.time() - t0
+    print(f"temperature_2m_mean (0,1°), lead 24 h: {k_to_c(v01[0]):.2f} °C v celici ({glat1}, {glon1}); branje {dt01:.1f} s")
+    n_chunks = 3 * 24 * 2 + 24 * 1
+    est = (dt05 * 3 * 48 + dt01 * 48) / 60.0
+    print(f"\nocena za --days 2 ({n_chunks} kosov, enako zaporedno branje): ~{est:.0f} min (dask bere vzporedno, zato manj)")
+    print("OK: dostop deluje")
+    return 0
+
+
+def log(days, init_hour, dry_run):
+    names = list_inits()
+    today = datetime.datetime.now(datetime.timezone.utc).date()
+    pick = pick_init(names, hour=init_hour, on_or_before=today)
+    if not pick:
+        print(f"ni mape z uro {init_hour:02d} UTC", file=sys.stderr)
+        return 1
+    name, init_date, hour, _ = pick
+    age_days = (today - init_date).days
+    print(f"uporabljam {name} (init {init_date} {hour:02d} UTC, star {age_days} d)")
+    if age_days > 2:
+        print("opozorilo: najnovejši tek je star več kot 2 dni", file=sys.stderr)
+    plan = plan_days(init_date, hour, days)
+    if not plan:
+        print("noben popoln lokalni dan ni v dosegu vodilnih ur", file=sys.stderr)
+        return 1
+    existing, seen = load_existing()
+    init_iso = f"{init_date.isoformat()}T{hour:02d}"
+    todo = [p for p in plan if (MODEL, str(p[0]), p[1].isoformat(), init_iso) not in seen]
+    if not todo:
+        print("vse že zapisano")
+        return 0
+    ds = open_init(name)
+    new_rows = []
+    for k, day, hours in todo:
+        leads = [h for _, h in hours]
+        t_mean, glat, glon = point(ds, TEMP_VARS["mean"], "lat_0p05", "lon_0p05", leads)
+        t_p10, _, _ = point(ds, TEMP_VARS["p10"], "lat_0p05", "lon_0p05", leads)
+        t_p90, _, _ = point(ds, TEMP_VARS["p90"], "lat_0p05", "lon_0p05", leads)
+        pr, _, _ = point(ds, PRECIP_VAR, "lat_0p1", "lon_0p1", leads)
+        agg = aggregate_day([k_to_c(x) for x in t_mean], [k_to_c(x) for x in t_p10],
+                            [k_to_c(x) for x in t_p90], [float(x) * 1000.0 for x in pr])
+        row = {"model": MODEL, "lead_days": str(k), "valid_at": day.isoformat(), "issued_at": init_date.isoformat(),
+               "init_time": init_iso, "grid_lat": f"{glat:.3f}", "grid_lon": f"{glon:.3f}"}
+        row.update({kk: str(vv) for kk, vv in agg.items()})
+        new_rows.append(row)
+        print(f"  D+{k} {day}: Tmax {agg['tmax_c']} (p90 {agg['tmax_p90_c']}), Tmin {agg['tmin_c']} (p10 {agg['tmin_p10_c']}), "
+              f"padavine {agg['precip_mm']} mm")
+    if dry_run:
+        print("--dry-run: nič ni zapisano")
+        return 0
+    save_rows(existing + new_rows)
+    print(f"zapisano {len(new_rows)} vrstic v {os.path.relpath(OUT_PATH, ROOT)}")
+    return 0
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--probe", action="store_true")
+    ap.add_argument("--days", type=int, default=2)
+    ap.add_argument("--init-hour", type=int, default=0)
+    ap.add_argument("--dry-run", action="store_true")
+    a = ap.parse_args()
+    try:
+        if a.probe:
+            return probe()
+        if not 1 <= a.days <= 14:
+            print("--days mora biti 1–14", file=sys.stderr)
+            return 2
+        return log(a.days, a.init_hour, a.dry_run)
+    except Exception as e:  # dostop zavrnjen, omrežje, struktura: jasno sporočilo in izhod 1 (brez ključa v izpisu)
+        print(f"NAPAKA: {type(e).__name__}: {str(e)[:400]}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

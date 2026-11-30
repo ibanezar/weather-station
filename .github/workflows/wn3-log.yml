@@ -1,0 +1,119 @@
+name: WeatherNext 3 — zajem napovedi za Rečico
+
+# Ročni zagon. Prvi korak je VEDNO `probe` (izpiše strukturo zbirke in čas branja, nič ne zapiše): potrdi, da servisni račun
+# (secret GCP_SA_KEY) sploh sme brati zbirko (Google ga mora dodati na seznam, obrazec WeatherNext Data Request).
+# `log` doda dnevne napovedi (D+1, D+2, init 00 UTC) v data/wn3-forward-log.csv. Na semafor in na nobeno stran ne gre nič:
+# Googlovi pogoji za realne podatke so odprti (CLAUDE.md, razdelek MTR). Dnevnega urnika še ni: dodaj ga šele, ko probe uspe,
+# in dodaj vrstico v REGISTER (tools/check_freshness.py).
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'probe = samo preveri dostop in strukturo; log = zapiši napovedi v CSV'
+        required: true
+        default: 'probe'
+        type: choice
+        options: [probe, log]
+      days:
+        description: 'Koliko lokalnih dni naprej (1–7; samo za log)'
+        required: false
+        default: '2'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wn3-log
+  cancel-in-progress: false
+
+jobs:
+  wn3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Namesti odvisnosti (samo za to orodje)
+        run: pip install numpy xarray zarr obstore dask --quiet
+
+      # Ključ gre iz secreta v datoteko samo za ta tek (umask 077); izpiše se NIČ iz njega.
+      - name: Pripravi poverilnice za servisni račun
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GCP_SA_KEY:-}" ]; then
+            echo "::error::Secret GCP_SA_KEY ni nastavljen (Settings → Secrets and variables → Actions)."
+            exit 1
+          fi
+          umask 077
+          key="$RUNNER_TEMP/gcp-sa.json"
+          printf '%s' "$GCP_SA_KEY" > "$key"
+          python3 - "$key" <<'PY'
+          import json, sys
+          try:
+              d = json.load(open(sys.argv[1]))
+          except Exception:
+              sys.exit("::error::GCP_SA_KEY ni veljaven JSON (prilepi celotno vsebino datoteke)")
+          if d.get("type") != "service_account" or not d.get("private_key") or not d.get("client_email"):
+              sys.exit("::error::GCP_SA_KEY ni JSON ključ servisnega računa (manjka type/private_key/client_email)")
+          print("Ključ je veljaven JSON servisnega računa.")
+          PY
+          echo "GOOGLE_APPLICATION_CREDENTIALS=$key" >> "$GITHUB_ENV"
+
+      - name: Poženi
+        env:
+          MODE: ${{ github.event.inputs.mode || 'probe' }}
+          DAYS: ${{ github.event.inputs.days || '2' }}
+        run: |
+          set -euo pipefail
+          [[ "$MODE" =~ ^(probe|log)$ ]] || { echo "::error::mode: probe ali log"; exit 1; }
+          [[ "$DAYS" =~ ^[1-7]$ ]] || { echo "::error::days: 1–7"; exit 1; }
+          out="$RUNNER_TEMP/wn3.txt"
+          if [ "$MODE" = "probe" ]; then
+            python3 -I tools/log_wn3.py --probe 2>&1 | tee "$out"
+          else
+            python3 -I tools/log_wn3.py --days "$DAYS" 2>&1 | tee "$out"
+          fi
+          {
+            echo "## WeatherNext 3: $MODE"
+            echo
+            echo '```'
+            cat "$out"
+            echo '```'
+            echo
+            echo 'Nič od tega ni objavljeno na strani (Googlovi pogoji za realne podatke so odprti). `tmax_c`/`tmin_c` sta največ/najmanj ensemblskega povprečja urnih vrednosti.'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Shrani izpis (samo probe)
+        if: ${{ always() && (github.event.inputs.mode || 'probe') == 'probe' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: wn3-probe
+          path: ${{ runner.temp }}/wn3.txt
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Commit & push (samo log)
+        if: ${{ (github.event.inputs.mode || 'probe') == 'log' }}
+        run: |
+          git config user.name  "meteorec-bot"
+          git config user.email "bot@meteorec.si"
+          git add data/wn3-forward-log.csv
+          git diff --cached --quiet && echo "Ni sprememb." && exit 0
+          git commit -m "wn3: zajem napovedi $(date -u +%Y-%m-%d) [skip ci]"
+          for i in 1 2 3 4 5; do
+            if git push; then
+              exit 0
+            fi
+            echo "Push zavrnjen (poskus $i/5) -- rebase na najnovejši main in ponovni poskus …"
+            git fetch origin main
+            git rebase origin/main
+            sleep $((i * 3))
+          done
+          echo "Push ni uspel po 5 poskusih." >&2
+          exit 1

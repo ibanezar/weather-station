@@ -295,6 +295,9 @@ jobs:
       - name: Test vrat zime, ponovnih poskusov Open-Meteo in svežine (zima_gate)
         run: python3 tools/test_zima_gate.py
 
+      - name: Test zajema WeatherNext 3 (imena map, lokalni dnevi, agregacija, CSV)
+        run: python3 tools/test_wn3_log.py
+
       - name: Test User-Agenta pri klicih workerja
         run: python3 tools/test_worker_ua.py
 
