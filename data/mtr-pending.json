@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-30T16:08:25Z",
+ "generated_at": "2026-12-01T07:15:28Z",
  "live": {
   "target": 20,
   "classes": {
@@ -12,7 +12,7 @@
   },
   "best": 34,
   "best_class": ">36 h",
-  "log_rows": 282
+  "log_rows": 285
  },
  "profile": {
   "target": 120,
