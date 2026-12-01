@@ -261,7 +261,7 @@
   </url>
   <url>
     <loc>https://meteorec.si/zima/poraba-drv/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
@@ -721,6 +721,13 @@
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
     <image:image><image:loc>https://meteorec.si/og/poplave-2023.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://meteorec.si/blog/vremenski-povzetek-november-2026.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://meteorec.si/og/vremenski-povzetek-november-2026.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://meteorec.si/blog/mraz-in-inverzija-ta-teden-1201.html</loc>
