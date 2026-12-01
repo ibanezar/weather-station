@@ -1,4 +1,9 @@
 {
+  "test-napovedi-2026-11": [
+    "test-napovedi-2026-09",
+    "test-napovedi-2026-10",
+    "test-napovedi-2026-07"
+  ],
   "vremenski-povzetek-november-2026": [
     "vremenski-povzetek-julij-2026",
     "vremenski-povzetek-avgust-2026",
@@ -41,8 +46,8 @@
   ],
   "juzni-veter-ze-drugi-dan-1118": [
     "nebo-po-nevihti-1118",
-    "dez-82-mm-v-dveh-dneh-v-nedeljo-mraz-1114",
-    "16-noci-pod-5-c-slane-se-ni-1021"
+    "16-noci-pod-5-c-slane-se-ni-1021",
+    "dez-82-mm-v-dveh-dneh-v-nedeljo-mraz-1114"
   ],
   "dez-82-mm-v-dveh-dneh-v-nedeljo-mraz-1114": [
     "16-noci-pod-5-c-slane-se-ni-1021",
@@ -236,8 +241,8 @@
   ],
   "lenartovo-pregovor-vreme-do-bozica": [
     "16-noci-pod-5-c-slane-se-ni-1021",
-    "vremenski-povzetek-november-2026",
-    "slana-gobarska-sezona-1018"
+    "slana-gobarska-sezona-1018",
+    "kdaj-menjati-zimske-gume-recica-1027"
   ],
   "lenartov-sejem-vreme-nedelja-1004": [
     "indijansko-poletje-suh-soncen-teden-0925",
@@ -525,8 +530,8 @@
     "vrocinski-val-konec-julija-2026"
   ],
   "napoved-avgust-2026-zgornja-savinjska-dolina": [
-    "poplave-2023-kaj-je-izmerila-postaja",
     "letosnje-padavine-do-29-julija-v-primerjavi-s-preteklimi-leti-0730",
+    "poplave-2023-kaj-je-izmerila-postaja",
     "koliko-je-letos-dezevalo-v-recici-ob-savinji-0808"
   ],
   "reke-megle-temperaturna-inverzija-recica-savinji": [
@@ -661,8 +666,8 @@
   ],
   "koliko-je-zalilo-nevihta-11-julij-2026": [
     "vodna-bilanca-tal-koliko-od-zadnjega-dezja-je-res-prislo-do-0716",
-    "vodna-bilanca-koliko-od-dezja-zadnjih-dni-je-dejansko-ostalo-0712",
-    "nocni-naliv-v-recici-60-mm-dezja-0808"
+    "nocni-naliv-v-recici-60-mm-dezja-0808",
+    "vodna-bilanca-koliko-od-dezja-zadnjih-dni-je-dejansko-ostalo-0712"
   ],
   "nevihtni-obeti-11-julij-2026": [
     "kako-brati-nevihtno-napoved-cape-striz-vetra",
