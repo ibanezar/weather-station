@@ -5,8 +5,20 @@
     <link>https://meteorec.si/blog/</link>
     <description>Vremenski povzetki, rekordi in analize iz Rečice ob Savinji (postaja IREICA1).</description>
     <language>sl</language>
-    <lastBuildDate>Sat, 28 Nov 2026 12:35:35 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 13:15:47 +0000</lastBuildDate>
     <atom:link href="https://meteorec.si/blog/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Mraz do –8 °C in inverzija: dolina bo hladnejša od hribov</title>
+      <link>https://meteorec.si/blog/mraz-in-inverzija-ta-teden-1201.html</link>
+      <guid isPermaLink="true">https://meteorec.si/blog/mraz-in-inverzija-ta-teden-1201.html</guid>
+      <pubDate>Tue, 01 Dec 2026 08:00:00 +0000</pubDate>
+      <description>V noči na četrtek MTR napoveduje do –8 °C, Open-Meteo le –5 °C. Razliko razloži inverzija: v dolini hladno, nad njo topleje. Podatki postaje in modelov.</description>
+      <category>mraz</category>
+      <category>inverzija</category>
+      <category>zmrzal</category>
+      <category>napoved</category>
+      <category>podatki</category>
+    </item>
     <item>
       <title>Vreme na Golteh: sneg, razmere in kdaj je pravi čas za obisk</title>
       <link>https://meteorec.si/blog/vreme-golte-sneg-razmere.html</link>

@@ -1,0 +1,97 @@
+Mraz do –8 °C in inverzija: dolina bo hladnejša od hribov
+
+META OPIS: V noči na četrtek MTR napoveduje do –8 °C, Open-Meteo le –5 °C. Razliko razloži inverzija: v dolini hladno, nad njo topleje. Podatki postaje in modelov.
+
+UVOD
+Včeraj zjutraj je postaja v Rečici izmerila –2,8 °C, najhladnejšo noč letošnje jeseni. Model MTR pa za jutro v četrtek, 3. decembra, napoveduje okoli –8 °C. To bi bila najhladnejša noč od januarja. Zanesljivo pa ni: surov izračun Open-Meteo za isto jutro kaže le –5 °C. Razliko pojasni temperaturna inverzija: ob jasni in mirni noči se hladen zrak zbere na dnu doline, nad njim pa je topleje.
+
+01 — MRAZ -- Osem zmrzalnih noči zapored, naslednje bodo hladnejše
+
+Kratek odgovor: mraz se bo ta teden še okrepil, najhladneje pa bo po napovedi v noči na četrtek. Postaja IREICA1 je od 23. novembra vsako noč izmerila 0 °C ali manj, vendar so bile te noči še blage. Najhladnejša je bila 30. novembra (–2,8 °C); med jesenmi od 2020 je bila najhladnejša noč milejša samo leta 2022 (–2,5 °C).
+
+Osirel gozd in sonce, ki osvetli meglo nad zasneženo dolino. Foto: Filip Eremita. Arhivski posnetek, ne iz tega tedna.
+
+8 nočizapored je postaja izmerila 0 °C ali manj, od 23. do 30. novembra.
+
+–2,8 °Cnajhladnejša noč letošnje jeseni (30. novembra). Med jesenmi 2020–2025 je bila milejša samo leta 2022 (–2,5 °C).
+
+–8 °Cnapoved modela MTR za četrtek, 3. decembra. To bi bila najhladnejša noč od januarja.
+
+Najnižja temperatura vsake noči od 17. novembra in napoved MTR
+
+0 °C ali manj nad 0 °C napoved MTR (izdana 1. 12.) najhladnejša noč 1. 11.–7. 12., 2019–2025
+
+Vsak stolpec je ena noč: najnižja temperatura zraka, ki jo je izmerila postaja IREICA1 (zunanji senzor). Črtkani zeleni stolpci so napoved modela MTR za sredo, četrtek in petek. Podatka za današnji dan še ni.
+
+Če se napoved uresniči, bo četrtkovo jutro hladnejše od vseh noči med 1. novembrom in 7. decembrom v zadnjih šestih letih. Doslej najhladneje je bilo 1. decembra 2020 (–7,5 °C). Tako hladno ali hladneje je bilo nazadnje 12. januarja 2026 (–14,2 °C).
+
+Čez dan bo blizu ničle: MTR napoveduje najvišjo temperaturo okoli 2 °C v sredo, 5 °C v četrtek in 6 °C v petek. Surov izračun Open-Meteo ne napoveduje padavin. Po moji ročni meritvi je v Rečici 1. decembra ob 7.00 ležalo 5 cm snega (28. novembra še 11 cm). Tanka snežna odeja ob jasni noči običajno še okrepi ohlajanje.
+
+02 — NAPOVED -- Zakaj se modeli razhajajo za tri stopinje
+
+Za jutra v sredo, četrtek in petek imamo tri izračune: model MTR (naučen na meritvah postaje), surov Open-Meteo in ansambel Google WeatherNext 2, pri katerem je prikazana mediana 64 članov in pas od 10. do 90. percentila.
+
+Najnižja temperatura po virih: kje se napovedi razhajajo
+
+MTR: točka in pas P10–P90 Open-Meteo: surov izračun WN2: ansambel WeatherNext 2, mediana in pas P10–P90
+
+Pasovi kažejo, kako negotova je napoved: pri MTR je to ±1,28 standardnega odklona napake modela, pri WeatherNext 2 pa razpon med 10. in 90. percentilom 64 članov ansambla. Vse vrednosti so napovedi, izdane 1. decembra. Open-Meteo je surov izračun brez popravka za dno doline.
+
+V sredo se modela ujemata: MTR in Open-Meteo napovedujeta –7 °C. Nebo naj bi bilo takrat pretežno oblačno, kar zadrži toploto ob tleh. Razhajanje se pojavi v četrtek, ko MTR pričakuje jasno in mirno noč: –8 °C proti –5 °C pri Open-Meteo. Mediana WeatherNext 2 je –6 °C, razpon pa od –8 do –3 °C.
+
+Zakaj bi bila postaja na dnu doline hladnejša od splošnega modela? Open-Meteo računa na mreži, ki ozke doline ne razloči. Ob jasni in mirni noči se hladen zrak steka na dno doline in tam obleži. Po naših podatkih je postaja ob takih nočeh v povprečju za 1,6 °C hladnejša od surovega modela (192 noči). MTR ta popravek pozna.
+
+Za četrtek je razlika 2,9 °C, skoraj dvakrat večja od običajne, zato je ta številka bolj negotova, kot je videti: pas negotovosti MTR sega od –10 do –6 °C. MTR je poskusni model, postaja pa meri šele od novembra 2019, zato je zimskih noči za učenje malo. Zmotiti se je mogoče v obe smeri.
+
+03 — INVERZIJA -- Inverzija: danes popoldne je ni, v četrtek bo najmočnejša
+
+Običajno se zrak z višino ohlaja, približno za 0,65 °C na vsakih 100 m. Pri inverziji je obratno: hladen zrak leži na dnu doline, nad njim pa je toplejše. Nastane, ko se ob jasni noči tla ohladijo s sevanjem, težak hladen zrak pa steče po pobočjih na dno kotline, kjer ga nič ne premeša. V naši dolini je to pogost pojav; več o njem sem pisal v članku Reke megle nad dolino.
+
+Plasti hribov nad meglo, ki se drži dolin. Foto: Filip Eremita. Arhivski posnetek, ne iz tega tedna.
+
+Danes popoldne inverzije ni. Ob 14.06 je merilna postaja DRSI na Črnivcu (903 m) kazala –5,0 °C, v Gornjem Gradu (428 m) pa –2,9 °C. Razlika –2,1 °C pomeni, da se zrak z višino še ohlaja, približno tako, kot je običajno (za 475 m višinske razlike pričakujemo okoli –3 °C, ±1,5 °C). Po modelu je bilo nebo danes zjutraj pokrito z oblaki. Podatek je trenutni posnetek in se bo čez dan spreminjal; vir: DRSI.
+
+9 °Cmodelska jakost inverzije v četrtek, 3. decembra: najtoplejša plast nad dolino naj bi bila za 9 stopinj toplejša od zraka pri tleh.
+
+–2,1 °Crazlika temperature med Črnivcem (903 m) in Gornjim Gradom (428 m) danes ob 14.06. To je običajno ohlajanje z višino, torej inverzije takrat ni bilo.
+
+Model Open-Meteo kaže, da se bo to spremenilo. Največja razlika med toplejšo plastjo nad dolino in zrakom pri tleh naj bi bila v torek 3 °C, v sredo 6 °C, v četrtek 9 °C, v petek 5 °C, v soboto 1 °C in v nedeljo 5 °C.
+
+Jakost inverzije po modelu, od torka do nedelje
+
+jakost inverzije po modelu 3 °C: »visoko« ob mirnem vetru (kurilni semafor)
+
+Stolpec je največja razlika med najtoplejšo plastjo nad dolino (do približno 1500 m) in temperaturo na 2 m v Rečici, izven poldanskih ur (11.–16.), ko sonce dolino prevetri. Vir: Open-Meteo, izračun za kurilni semafor. Gre za modelsko oceno, ne za meritev.
+
+Model temperaturo po višini pozna samo na nekaj tlačnih nivojih (približno 750, 1500 in 3000 m), zato je to groba ocena. Najmočnejša inverzija se v četrtek ujema z jasno in mirno nočjo, ko MTR napoveduje najnižjo temperaturo. Zato lahko na višinah, kot so Črnivec, Golte ali Menina planina, tiste dni postane topleje kot v Rečici. Ali to drži, bo pokazala meritev: crnivec.si kaže Črnivec v primerjavi z dolino v živo.
+
+04 — PRAKTIČNO -- Kaj lahko naredite?
+
+Vrt in balkon: občutljive rastline pokrijte ali prenesite v zavetje pred jutrom v sredo in četrtek. V mrazišču je lahko hladneje kot pri postaji.
+
+Cesta: model poledice za Rečico kaže »visoko« za vsak dan do nedelje. Gre za ohlajanje cestišča, ne za dež, in za modelsko oceno (postaja temperature cestišča ne meri). Več na strani o poledici; stanje cest preverite na promet.si.
+
+Kurjenje: kurilni semafor kaže »visoko« od torka do petka. Ob inverziji in brez vetra dim ostane v dolini, zato po možnosti odložite kurjenje na poznejši čas ali dan z boljšim prevetrenjem.
+
+Nad meglo: kdor želi sonce, naj poišče višino nad inverzijsko plastjo. Stran Nad meglo pokaže, do kod seže megla in kateri vrhovi so nad njo.
+
+Preizkusite sami: v sredo v igri Prehiti model napovejte četrtkovo najnižjo temperaturo. V četrtek zjutraj bo postaja povedala, kdo je imel prav: MTR, Open-Meteo ali WeatherNext 2.
+
+05 — OMEJITVE -- Česa podatki ne povedo
+
+Napoved ni meritev. Podatki o napovedi so z dne 1. decembra (MTR: izdaja ob 8.15). Do četrtka se lahko še precej spremenijo. MTR je poskusni model, Open-Meteo in WeatherNext 2 sta tuja vira. Nobeden od teh podatkov ni uradno vremensko opozorilo. Za uradna opozorila spremljajte ARSO.
+
+Jakost inverzije je modelska ocena. Izračunana je iz temperature na štirih višinah (2 m ter tlačni nivoji 925, 850 in 700 hPa), ne iz meritve. Višine plasti ne jemljem dobesedno.
+
+Meritev DRSI je posnetek. Črnivec in Gornji Grad sem prebral 1. decembra ob 14.06; ob drugem času je razlika lahko drugačna, tudi ob močni inverziji se zrak čez dan pogosto premeša.
+
+Ena postaja, šest zim. Postaja stoji na dnu doline v Rečici ob Savinji in meri od novembra 2019. Primerjave s prejšnjimi zimami (2019–2025) so zato omejene, na travi ali v mrazišču je lahko hladneje.
+
+Fotografiji sta arhivski. Prikazujeta zimsko jutro z meglo v dolinah, ne razmer te dni.
+
+Članek je posnetek stanja na dan objave. Po četrtku se besedilo ne posodobi samodejno.
+
+Uporaba vsebine: Besedilo, grafe in podatke lahko povzemate samo z navedbo avtorja (Filip Eremita, Meteorec) in neposredno povezavo na ta članek. Za prepis ali vdelavo grafov in izračunov se predhodno dogovorite z avtorjem.
+
+VIRI
+Viri: postaja IREICA1 (najnižja in najvišja dnevna temperatura od 7. 11. 2019 do 30. 11. 2026, zunanji senzor; ročna meritev snega v Rečici); model MTR (živa napoved, izdana 1. 12. 2026 ob 8.15); Open-Meteo (napoved in temperatura na tlačnih nivojih za izračun jakosti inverzije); Google WeatherNext 2 (ansambelska napoved prek Open-Meteo); DRSI (ceste.si: Črnivec in Gornji Grad, 1. 12. 2026 ob 14.06).
