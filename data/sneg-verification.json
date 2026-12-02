@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T07:21:31Z",
+  "generated_at": "2026-12-02T08:17:02Z",
   "model_version": "0.5",
   "target": {
     "name": "snežni dan (proksi)",
@@ -10,12 +10,12 @@
   "note": "leads: proksi (mokri hladni dan, resnica IREICA1). snow: p_snow proti novemu snegu na ARSO postaji Gornji Grad. Pod min_events dogodki na vodilni čas je rezultat zgoden in se ne tolmači.",
   "leads": {
     "1": {
-      "n": 21,
+      "n": 22,
       "events": 6,
       "preliminary": true,
-      "brier": 0.1749,
-      "brier_clim": 0.2446,
-      "skill": 0.285,
+      "brier": 0.1736,
+      "brier_clim": 0.2338,
+      "skill": 0.258,
       "bins": [
         {
           "from": 0,
@@ -41,19 +41,19 @@
         {
           "from": 0.3,
           "to": 0.5,
-          "n": 2,
-          "forecast": 0.35,
-          "observed": 1.0
+          "n": 3,
+          "forecast": 0.36,
+          "observed": 0.667
         }
       ]
     },
     "2": {
-      "n": 20,
+      "n": 21,
       "events": 6,
       "preliminary": true,
-      "brier": 0.1839,
-      "brier_clim": 0.2565,
-      "skill": 0.283,
+      "brier": 0.1824,
+      "brier_clim": 0.2446,
+      "skill": 0.254,
       "bins": [
         {
           "from": 0,
@@ -79,19 +79,19 @@
         {
           "from": 0.3,
           "to": 0.5,
-          "n": 2,
-          "forecast": 0.37,
-          "observed": 0.5
+          "n": 3,
+          "forecast": 0.377,
+          "observed": 0.333
         }
       ]
     },
     "3": {
-      "n": 19,
+      "n": 20,
       "events": 6,
       "preliminary": true,
-      "brier": 0.2004,
-      "brier_clim": 0.2696,
-      "skill": 0.257,
+      "brier": 0.198,
+      "brier_clim": 0.2565,
+      "skill": 0.228,
       "bins": [
         {
           "from": 0,
@@ -117,19 +117,19 @@
         {
           "from": 0.3,
           "to": 0.5,
-          "n": 2,
-          "forecast": 0.36,
-          "observed": 0.5
+          "n": 3,
+          "forecast": 0.37,
+          "observed": 0.333
         }
       ]
     },
     "4": {
-      "n": 18,
+      "n": 19,
       "events": 6,
       "preliminary": true,
-      "brier": 0.2078,
-      "brier_clim": 0.2842,
-      "skill": 0.269,
+      "brier": 0.2037,
+      "brier_clim": 0.2696,
+      "skill": 0.245,
       "bins": [
         {
           "from": 0,
@@ -155,19 +155,19 @@
         {
           "from": 0.3,
           "to": 0.5,
-          "n": 1,
-          "forecast": 0.41,
-          "observed": 1.0
+          "n": 2,
+          "forecast": 0.385,
+          "observed": 0.5
         }
       ]
     },
     "5": {
-      "n": 17,
+      "n": 18,
       "events": 6,
       "preliminary": true,
-      "brier": 0.2322,
-      "brier_clim": 0.3005,
-      "skill": 0.227,
+      "brier": 0.2254,
+      "brier_clim": 0.2842,
+      "skill": 0.207,
       "bins": [
         {
           "from": 0,
@@ -193,8 +193,8 @@
         {
           "from": 0.3,
           "to": 0.5,
-          "n": 1,
-          "forecast": 0.3,
+          "n": 2,
+          "forecast": 0.315,
           "observed": 0.0
         }
       ]
