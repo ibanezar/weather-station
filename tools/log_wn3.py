@@ -52,6 +52,7 @@ TEMP_VARS = {"mean": "station_head_temperature_2m_mean",
 PRECIP_VAR = "total_precipitation_1hr_mean"   # m na uro, mreža 0,1°
 MAX_LEAD_H = 360
 
+DOC_EXAMPLE = "20260826_00hr_01_preds"   # mapa iz Googlovega vodnika (obstaja, če je račun na seznamu)
 INIT_RE = re.compile(r"^(\d{8})_(\d{2})hr_(\d+)_preds$")
 
 
@@ -82,6 +83,17 @@ def pick_init(names, hour=0, on_or_before=None):
     if best is None:
         return None
     return best[1], best[2][0], best[2][1], best[2][2]
+
+
+def candidate_names(today, hour=0, days_back=2, idxs=(1, 2, 3)):
+    """Imena map, ki bi morala obstajati, če izpis (list) ni dovoljen: od najnovejšega dne, po idx. `_01` je iz Googlovega
+    primera (20260826_00hr_01_preds); pomen idx ni dokumentiran, zato ga poskusimo več."""
+    out = []
+    for back in range(0, days_back + 1):
+        d = today - datetime.timedelta(days=back)
+        for i in idxs:
+            out.append(f"{d.strftime('%Y%m%d')}_{hour:02d}hr_{i:02d}_preds")
+    return out
 
 
 def local_day_hours(day, tz=TZ):
@@ -175,6 +187,28 @@ def list_inits():
     return names
 
 
+def find_init(hour, today):
+    """(ds, ime, datum, ura, idx) najnovejšega teka z dano uro. Najprej izpis map; če ni dovoljen (403 ob list), poskusi
+    kandidate po imenu (račun na seznamu lahko bere znane poti, ne pa izpisuje bucketa)."""
+    errs = []
+    try:
+        names = list_inits()
+        pick = pick_init(names, hour=hour, on_or_before=today)
+        if pick:
+            return open_init(pick[0]), pick[0], pick[1], pick[2], pick[3]
+        errs.append("izpis map je uspel, a ni mape z uro %02d UTC" % hour)
+    except Exception as e:
+        errs.append(f"izpis map: {type(e).__name__}: {str(e)[:160]}")
+    for name in candidate_names(today, hour):
+        try:
+            ds = open_init(name)
+            p = parse_init(name)
+            return ds, name, p[0], p[1], p[2]
+        except Exception as e:
+            errs.append(f"{name}: {type(e).__name__}: {str(e)[:120]}")
+    raise RuntimeError("ne najdem teka. " + " | ".join(errs[:6]))
+
+
 def open_init(name):
     import xarray as xr
     import zarr
@@ -199,18 +233,25 @@ def point(ds, var, lat_dim, lon_dim, leads):
 def probe():
     import numpy as np
     print(f"WN3 probe: {BUCKET}/{BASE}")
-    names = list_inits()
-    parsed = sorted((parse_init(n), n) for n in names if parse_init(n))
-    print(f"map tekov: {len(names)} (razpoznanih {len(parsed)}); zadnjih 6:")
-    for p, n in parsed[-6:]:
-        print(f"  {n}  (datum {p[0]}, ura {p[1]:02d}, idx {p[2]})")
-    pick = pick_init(names, hour=0)
-    if not pick:
-        print("ni mape z uro 00 UTC", file=sys.stderr)
-        return 1
-    name = pick[0]
+    # 1) znana pot iz Googlove dokumentacije: ločuje »račun ni na seznamu« od »izpis map ni dovoljen«
+    try:
+        open_init(DOC_EXAMPLE)
+        print(f"branje znane poti {DOC_EXAMPLE}: DA (račun sme brati)")
+    except Exception as e:
+        print(f"branje znane poti {DOC_EXAMPLE}: NE ({type(e).__name__}: {str(e)[:200]})")
+    # 2) izpis map
+    try:
+        names = list_inits()
+        parsed = sorted((parse_init(n), n) for n in names if parse_init(n))
+        print(f"izpis map: DA, {len(names)} map (razpoznanih {len(parsed)}); zadnjih 6:")
+        for p, n in parsed[-6:]:
+            print(f"  {n}  (datum {p[0]}, ura {p[1]:02d}, idx {p[2]})")
+    except Exception as e:
+        print(f"izpis map: NE ({type(e).__name__}: {str(e)[:200]})")
+    # 3) najnovejši tek (izpis ali ugibanje po imenu)
+    today = datetime.datetime.now(datetime.timezone.utc).date()
+    ds, name, _, _, _ = find_init(0, today)
     print(f"\nodpiram {name}")
-    ds = open_init(name)
     print("dimenzije:", dict(ds.sizes))
     print("spremenljivk:", len(ds.data_vars))
     need = list(TEMP_VARS.values()) + [PRECIP_VAR]
@@ -236,15 +277,10 @@ def probe():
 
 
 def log(days, init_hour, dry_run):
-    names = list_inits()
     today = datetime.datetime.now(datetime.timezone.utc).date()
-    pick = pick_init(names, hour=init_hour, on_or_before=today)
-    if not pick:
-        print(f"ni mape z uro {init_hour:02d} UTC", file=sys.stderr)
-        return 1
-    name, init_date, hour, _ = pick
+    ds, name, init_date, hour, _ = find_init(init_hour, today)
+    print(f"uporabljam {name} (init {init_date} {hour:02d} UTC, star {(today - init_date).days} d)")
     age_days = (today - init_date).days
-    print(f"uporabljam {name} (init {init_date} {hour:02d} UTC, star {age_days} d)")
     if age_days > 2:
         print("opozorilo: najnovejši tek je star več kot 2 dni", file=sys.stderr)
     plan = plan_days(init_date, hour, days)
@@ -257,7 +293,6 @@ def log(days, init_hour, dry_run):
     if not todo:
         print("vse že zapisano")
         return 0
-    ds = open_init(name)
     new_rows = []
     for k, day, hours in todo:
         leads = [h for _, h in hours]
