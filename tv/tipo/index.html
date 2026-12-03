@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#000000">
+<title>Meteorec TV · Tipo</title>
+<link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/tv/tv-base.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+/* Tipo: čisto črna podlaga, brez kartic, velika tipografija. Podatki so napisani kot na plakatu; ločujejo jih samo tanke črte. Poudarek je jantarna. */
+:root{
+  --bg:#000;--card:transparent;--bd:rgba(255,255,255,.16);--tx:#f5f5f4;--mut:#8d9099;--acc:#fbbf24;--hline:#fbbf24;
+  --blue:#7dd3fc;--htt:1.8rem;--hico:2.4rem;
+}
+.stage{padding:1.2rem 2.4rem .7rem;gap:1.1rem}
+
+.top{display:flex;align-items:flex-end;justify-content:space-between;flex:none;height:4.4rem;border-bottom:1px solid var(--bd);padding-bottom:.7rem}
+.brand{display:flex;align-items:baseline;gap:1.6rem}
+.brand b{font-family:'Space Grotesk',Inter,sans-serif;font-weight:700;font-size:2.6rem;letter-spacing:.02em;text-transform:uppercase}
+.brand b i{font-style:normal;color:var(--acc)}
+.brand span{font-size:1.35rem;color:var(--mut);letter-spacing:.04em}
+.top-r{display:flex;align-items:flex-end;gap:2.6rem}
+.clock{display:flex;align-items:baseline;gap:1.6rem}
+.clock b{font-size:3.8rem;font-weight:700;letter-spacing:-.02em;line-height:1}
+.clock span{font-size:1.6rem;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.pill{background:none;padding:.2rem 0;font-size:1.25rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.4rem}
+.pill[data-s=ok],.pill[data-s=old],.pill[data-s=bad]{background:none}
+
+.wchip{border-radius:.4rem;background:transparent;border:0;border-left:.5rem solid var(--warn);padding:.3rem 1.1rem;color:var(--tx)}
+.wchip[data-l=orange]{border-left-color:#fb923c;background:transparent;color:var(--tx)}
+.wchip[data-l=red]{border-left-color:#f87171;background:transparent;color:var(--tx)}
+.wchip[data-more]{border-left:0;color:var(--mut)}
+.wchip b{background:none;padding:0;color:var(--warn);font-size:1.3rem}
+.wchip[data-l=orange] b{color:#fb923c}.wchip[data-l=red] b{color:#f87171}
+
+.main{flex:1;display:flex;gap:2.4rem;min-height:26rem;min-width:0}
+.left{flex:none;width:50rem;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.now-h{display:flex;justify-content:space-between;align-items:baseline}
+.now-h span:last-child{font-size:1.25rem;color:var(--mut)}
+.temp{font-size:14.6rem;font-weight:800;line-height:.86;letter-spacing:-.055em;white-space:nowrap;margin-left:-.5rem}
+.temp small{font-size:.36em;font-weight:600;letter-spacing:0;margin-left:.1em;vertical-align:top;position:relative;top:.22em;color:var(--tx);opacity:.9}
+.cond{display:flex;align-items:center;gap:1.3rem}
+.cond img{width:5.2rem;height:5.2rem;flex:none}
+.cond div{font-size:3rem;font-weight:700;line-height:1.05;letter-spacing:-.01em}
+.cond em{display:block;font-style:normal;font-size:1.25rem;font-weight:500;color:var(--mut);margin-top:.25rem;letter-spacing:0}
+.mm{display:flex;gap:3.4rem;border-top:1px solid var(--bd);padding-top:.7rem}
+.mm div{display:flex;flex-direction:column}
+.mm span{font-size:1.1rem;color:var(--mut);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.mm b{font-size:2.4rem;font-weight:700;line-height:1.15}
+.mm i{font-style:normal;font-size:1.2rem;color:var(--mut)}
+
+/* meritve: seznam z vrednostjo desno */
+.tiles{flex:none;width:30rem;display:grid;grid-template-columns:1fr;grid-auto-rows:minmax(0,1fr)}
+.tile{display:grid;grid-template-columns:1fr auto;grid-template-rows:1fr 1fr;column-gap:1rem;align-items:center;border-top:1px solid var(--bd);padding:.2rem 0;min-width:0;min-height:0;overflow:hidden}
+.tile:first-child{border-top:0}
+.tile .lbl{font-size:1.05rem;letter-spacing:.09em;align-self:end;line-height:1.2}
+.tile .val{grid-column:2;grid-row:1/3;font-size:2.4rem;font-weight:700;white-space:nowrap;text-align:right;line-height:1}
+.tile .val small{font-size:.48em;font-weight:500;color:var(--mut);margin-left:.25em}
+.tile .sub{grid-column:1;grid-row:2;font-size:1.1rem;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;align-self:start;line-height:1.2}
+.arrow{width:2rem;height:2rem;margin-right:.3rem;vertical-align:-.2rem;color:var(--acc)}
+
+.radar{flex:1;position:relative;display:flex;flex-direction:column;min-width:0;border:1px solid var(--bd)}
+#map{flex:1}
+.rbar{background:#000}
+.rtag{background:rgba(0,0,0,.8);border-radius:0;border-left:.35rem solid var(--acc);left:0;top:1rem}
+
+.hours{flex:none;height:13.2rem;border-top:1px solid var(--bd);padding-top:.5rem;display:flex;flex-direction:column}
+.hours-h{display:flex;justify-content:space-between;align-items:baseline;flex:none;line-height:1.5rem}
+.hours-h .lbl{font-size:1.1rem}
+.hours-h span:last-child{font-size:1.1rem;color:var(--mut)}
+.hcurve polyline{opacity:.9}
+
+.days{flex:none;height:9.4rem;display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--bd)}
+.day{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr auto auto;column-gap:.5rem;align-items:center;padding:.5rem 1rem .3rem;border-left:1px solid var(--bd);min-width:0;min-height:0;overflow:hidden}
+.day:first-child{border-left:0;padding-left:0}
+.day .dn{grid-column:1/-1;font-size:1.2rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--mut);line-height:1.2}
+.day.today .dn{color:var(--acc)}
+.day img{width:3.4rem;height:3.4rem;justify-self:start}
+.day .tx{display:flex;align-items:baseline;justify-content:flex-end;gap:.5rem;line-height:1;white-space:nowrap}
+.day .tx b{font-size:2.7rem;font-weight:800}
+.day .tx span{font-size:1.8rem;font-weight:500;color:var(--mut)}
+.day .pr{grid-column:1/-1;font-size:1.15rem;color:var(--mut);line-height:1.2;white-space:nowrap}
+.day .pr b{color:var(--blue);font-weight:700}
+.day .mt{grid-column:1/-1;font-size:1.05rem;color:var(--mut);line-height:1.2;white-space:nowrap}
+.day .mt em{font-style:normal;font-weight:700;color:var(--acc);letter-spacing:.04em;margin-right:.35rem}
+</style>
+</head>
+<body data-zoomw="38">
+<noscript><div class="noscript">Za prikaz je potreben JavaScript.</div></noscript>
+<div class="stage" id="stage">
+
+  <header class="top">
+    <div class="brand"><b>meteo<i>rec</i></b><span>IREICA1 · Rečica ob Savinji · 366 m</span></div>
+    <div class="top-r">
+      <span class="pill" id="live" data-s="load">Nalaganje</span>
+      <div class="clock"><b id="clock">--:--</b><span id="date"></span></div>
+    </div>
+  </header>
+
+  <section class="warn" id="warn" hidden aria-live="polite"></section>
+
+  <main class="main">
+    <section class="left now">
+      <div class="now-h"><span class="lbl">Zdaj v Rečici</span><span id="obs-t"></span></div>
+      <div class="temp" id="temp">–</div>
+      <div class="cond"><img id="cond-i" alt="" hidden><div><span id="cond-t">&nbsp;</span><em id="cond-s"></em></div></div>
+      <div class="mm">
+        <div><span>Danes najnižja</span><b id="tmin">–</b><i id="tmin-t"></i></div>
+        <div><span>Danes najvišja</span><b id="tmax">–</b><i id="tmax-t"></i></div>
+      </div>
+    </section>
+
+    <section class="tiles" aria-label="Meritve">
+      <div class="tile"><span class="lbl">Občutek</span><span class="val" id="v-feel">–</span><span class="sub" id="s-feel"></span></div>
+      <div class="tile"><span class="lbl">Vlaga</span><span class="val" id="v-hum">–</span><span class="sub" id="s-hum"></span></div>
+      <div class="tile"><span class="lbl">Veter</span><span class="val"><svg class="arrow" id="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l6 9h-4.2v11h-3.6V11H6z" fill="currentColor"/></svg><span id="v-wind">–</span></span><span class="sub" id="s-wind"></span></div>
+      <div class="tile"><span class="lbl">Tlak</span><span class="val" id="v-pres">–</span><span class="sub" id="s-pres"></span></div>
+      <div class="tile"><span class="lbl">Dež danes</span><span class="val" id="v-rain">–</span><span class="sub" id="s-rain"></span></div>
+      <div class="tile"><span class="lbl">Rosišče</span><span class="val" id="v-dew">–</span><span class="sub" id="s-dew"></span></div>
+      <div class="tile"><span class="lbl">UV indeks</span><span class="val" id="v-uv">–</span><span class="sub" id="s-uv"></span></div>
+      <div class="tile"><span class="lbl">Sonce</span><span class="val" id="v-sun" style="font-size:2rem">–</span><span class="sub" id="s-sun"></span></div>
+    </section>
+
+    <section class="radar" aria-label="Radar padavin">
+      <div class="rtag">Radar padavin · zadnja ura</div>
+      <div id="map"></div>
+      <div class="rmsg" id="rmsg">Nalaganje radarja …</div>
+      <div class="rbar">
+        <span class="rt" id="rt">--:--</span><span class="rb" id="rb" hidden></span>
+        <div class="rlg"><div class="rlg-t">mm/h</div><div class="sc" id="rsc"></div><div class="tk" id="rtk"></div></div>
+      </div>
+    </section>
+  </main>
+
+  <section class="hours" aria-label="Napoved po urah">
+    <div class="hours-h"><span class="lbl">Naslednjih 24 ur</span><span>Open-Meteo · modelska ocena, ne meritev</span></div>
+    <div class="hchart" id="hchart"></div>
+  </section>
+
+  <section class="days" id="days" aria-label="Napoved za 7 dni"></section>
+
+  <footer class="foot">
+    <span>Meritve: IREICA1 · Napoved: Open-Meteo, MTR (Meteorec) · Opozorila: ARSO · Radar: ARSO, EUMETNET OPERA · © OpenStreetMap</span>
+    <span id="foot-r"></span>
+  </footer>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+  integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="/tv/tv.js"></script>
+</body>
+</html>
