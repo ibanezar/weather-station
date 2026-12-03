@@ -327,3 +327,6 @@ jobs:
 
       - name: Test anonimnega štetja iger 365-0 (pravi worker.js, lažen KV)
         run: node tools/test_g365_stat.mjs
+
+      - name: Test poti meteorec.si/tv-api/ za stran /tv/ (pravi worker.js, lažen fetch)
+        run: node tools/test_tv_api.mjs

@@ -266,6 +266,9 @@ function isAllowedOrigin(request) {
   return false;
 }
 
+// Končne točke, ki jih sme prek meteorec.si/tv-api/ brati stran /tv/ (glej fetch()).
+const TV_API_PATHS = ["/", "/hourly", "/napoved-om", "/arso-warning", "/radar-composite.json", "/radar-composite"];
+
 const CORS_ALLOWED = {
   "Access-Control-Allow-Origin":  "*",
   "Access-Control-Allow-Methods": "GET,POST,PUT,DELETE,OPTIONS",
@@ -4536,6 +4539,21 @@ export default {
   async fetch(request, env, ctx) {
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: CORS_ALLOWED });
+    }
+
+    // ── /tv-api/* na meteorec.si (route v wrangler.toml) ────────────────────
+    // Stran /tv/ (televizor) bere podatke prek lastne domene: TV ali omrežje, ki blokira
+    // workers.dev (filter DNS, star nabor korenskih certifikatov), do tam ne pride, do meteorec.si pa
+    // že. Prepis poti je samo za bran javnih podatkov: seznam končnih točk je izrecen, vse ostalo 404.
+    // Prejšnja pot (workers.dev) deluje naprej nespremenjena.
+    if (new URL(request.url).pathname.startsWith("/tv-api/")) {
+      const u2 = new URL(request.url);
+      const inner = u2.pathname.slice("/tv-api".length);
+      if ((request.method !== "GET" && request.method !== "HEAD") || !TV_API_PATHS.includes(inner)) {
+        return new Response("Not found", { status: 404, headers: { "Cache-Control": "no-store" } });
+      }
+      u2.pathname = inner;
+      request = new Request(u2.toString(), request);
     }
 
     const url  = new URL(request.url);
