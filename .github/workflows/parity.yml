@@ -221,6 +221,9 @@ jobs:
       - name: Test rezerve za /hourly (WU 401 → Ecowitt, grafi ne obstanejo v »Nalaganje…«)
         run: node tools/test_hourly_fallback.mjs
 
+      - name: Test rezerve za / (WU 401 → Ecowitt, predpomnilnik, cron opozorila)
+        run: node tools/test_current_fallback.mjs
+
       - name: Test vrat pozebe, igre, povzetka in zgodovine
         run: python3 tools/test_gates_daily.py
       - name: Navedba vira ARSO

@@ -1870,10 +1870,19 @@ const PUSH_THRESHOLDS = [
   { key: "frost", test: m => (m.temp ?? 99) <= -1,                 msg: m => "🧊 Zmrzal: " + (m.temp).toFixed(1) + " °C v Rečici ob Savinji." },
 ];
 const PUSH_COOLDOWN_MS = 3 * 3600 * 1000;
+// Trenutna zunanja meritev za cron opozorila. WU je od 2. 11. 2026 stalno 401, zato sta obe opozorili (pragovi in
+// začetek/konec dežja) do 3. 12. 2026 tiho nehali pošiljati (m je bil vedno prazen, tudi ob −2 °C). Ecowitt najprej, WU rezerva.
+async function _currentMetric(env) {
+  const ew = await fetchEcowittAsWuObs(env);
+  if (ew?.metric) return ew.metric;
+  try {
+    const o = await (await fetch(CURRENT_URL, { headers: { "Accept": "application/json" } })).json();
+    return o?.observations?.[0]?.metric || null;
+  } catch (_) { return null; }
+}
 async function _cronCheckThresholds(env) {
   const r2 = env?.PHOTOS_R2; if (!r2 || !env.VAPID_PRIVATE) return;
-  let obs; try { obs = (await (await fetch(CURRENT_URL, { headers: { "Accept": "application/json" } })).json()); } catch (_) { return; }
-  const m = obs?.observations?.[0]?.metric; if (!m) return;
+  const m = await _currentMetric(env); if (!m) return;
   let state = {}; try { const o = await r2.get("push/state.json"); state = o ? JSON.parse(await o.text()) : {}; } catch (_) {}
   const now = Date.now();
   let changed = false;
@@ -2066,8 +2075,7 @@ async function _cronCheckForecastThresholds(env) {
 const RAIN_START_THR = 1; // mm/h
 async function _cronCheckRainStartStop(env) {
   const r2 = env?.PHOTOS_R2; if (!r2 || !env.VAPID_PRIVATE) return;
-  let obs; try { obs = (await (await fetch(CURRENT_URL, { headers: { "Accept": "application/json" } })).json()); } catch (_) { return; }
-  const m = obs?.observations?.[0]?.metric; if (!m) return;
+  const m = await _currentMetric(env); if (!m) return;
   const rate = m.precipRate ?? 0;
   let state = {}; try { const o = await r2.get("push/rain_state.json"); state = o ? JSON.parse(await o.text()) : {}; } catch (_) {}
   const wasRaining = !!state.raining;
@@ -10118,6 +10126,19 @@ POMEMBNO: Nikoli ne trdi 100% gotovosti. Vedno spomni uporabnika (v "note"), naj
       }
 
       // ── /current ──────────────────────────────────────────
+      // WU je od 2. 11. 2026 stalno 401: Ecowitt (predpomnjen v izolatu) je glavni vir, WU samo rezerva,
+      // da obiskovalec ne čaka na klic, ki vedno odpove.
+      let ewTried = false;
+      if (path !== "/hourly") {
+        ewTried = true;
+        const ew = await fetchEcowittAsWuObs(env);
+        if (ew) {
+          return new Response(JSON.stringify({ observations: [ew] }), {
+            status: 200,
+            headers: { ...CORS_ALLOWED, "Content-Type": "application/json", "Cache-Control": "no-cache" }
+          });
+        }
+      }
       const apiUrl = CURRENT_URL;
       const res = await fetch(apiUrl, { headers: { "Accept": "application/json" } });
       const bodyText = await res.text();
@@ -10138,7 +10159,7 @@ POMEMBNO: Nikoli ne trdi 100% gotovosti. Vedno spomni uporabnika (v "note"), naj
         // WU upload je lahko "svež" po času, a s praznimi (null) meritvami —
         // ne samo zastarel. Rezervo zato sprožimo tudi, če manjka temperatura.
         if (!obs || ageMin > 30 || obs?.metric?.temp == null) {
-          const fallback = await fetchEcowittAsWuObs(env);
+          const fallback = ewTried ? null : await fetchEcowittAsWuObs(env);
           if (fallback) {
             return new Response(JSON.stringify({ observations: [fallback] }), {
               status: 200,
