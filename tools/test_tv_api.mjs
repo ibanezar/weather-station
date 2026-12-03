@@ -54,6 +54,12 @@ for (const m of ['POST', 'PUT', 'DELETE']) {
   check(r.status === 404 && upstream.length === 0, m + ' /tv-api/napoved-om je 404');
 }
 
+// ── stran, odprta po http:// (televizorji), ni zavrnjena ──
+for (const h of [{ Origin: 'http://meteorec.si' }, { Referer: 'http://meteorec.si/tv/' }]) {
+  r = await mod.default.fetch(new Request('https://meteorec.si/tv-api/napoved-om', { headers: h }), env, ctx);
+  check(r.status === 200, 'http:// izvor ' + JSON.stringify(h) + ' dobi 200 (' + r.status + ')');
+}
+
 // ── običajna pot (workers.dev) deluje nespremenjeno ──
 upstream.length = 0;
 r = await call('/napoved-om');
