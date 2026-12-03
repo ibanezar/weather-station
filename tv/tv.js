@@ -3,7 +3,20 @@
 (function(){
 'use strict';
 window.__tv=1;
-var PROXY='https://weatherireica1.filip-eremita.workers.dev';
+/* Viri podatkov po vrsti: najprej lastna domena (meteorec.si/tv-api/, worker route), nato workers.dev. Nekateri televizorji ali omrežja
+   workers.dev ne dosežejo; ko prvi vir ne deluje (npr. pot še ni objavljena), skripta preklopi na drugega in si zapomni, kateri dela. */
+var BASES=[];
+if(/(^|\.)meteorec\.si$/.test(location.hostname))BASES.push(location.origin+'/tv-api');
+BASES.push('https://weatherireica1.filip-eremita.workers.dev');
+var bi=0;
+function base(){return BASES[bi];}
+function api(path,ms){
+  function at(k){
+    var j=(bi+k)%BASES.length;
+    return jget(BASES[j]+path,ms).then(function(d){bi=j;return d;},function(e){if(k+1<BASES.length)return at(k+1);throw e;});
+  }
+  return at(0);
+}
 var LAT=46.325779,LON=14.921137;
 /* Varianta strani lahko izpusti poljuben element: manjkajoči id dobi odklopljen div, da pisanje vanj ne naredi nič. */
 var NIL={};
@@ -105,14 +118,14 @@ var DIR=['S','SSV','SV','VSV','V','VJV','JV','JJV','J','JJZ','JZ','ZJZ','Z','ZSZ
 function dirName(d){return DIR[Math.round(d/22.5)%16];}
 
 function loadObs(){
-  return jget(PROXY+'/',12000).then(function(d){
+  return api('/',12000).then(function(d){
     var o=d&&d.observations&&d.observations[0];
     if(!o||!o.metric)throw new Error('ni meritve');
     S.obs=o;S.obsAt=Date.now();renderObs();renderLive();
   });
 }
 function loadHourly(){
-  return jget(PROXY+'/hourly',15000).then(function(d){
+  return api('/hourly',15000).then(function(d){
     if(!d||!d.observations||!d.observations.length)throw new Error('ni urnih meritev');
     S.hobs=d.observations;renderObs();
   });
@@ -209,7 +222,7 @@ setInterval(renderLive,5000);
 
 /* ══ napoved ══ */
 function loadForecast(){
-  return jget(PROXY+'/napoved-om',15000).then(function(d){
+  return api('/napoved-om',15000).then(function(d){
     if(!d||!d.hourly||!d.daily)throw new Error('prazna napoved');
     S.fc=d;S.fcAt=Date.now();renderHours();renderDays();renderCond();renderFoot();
   });
@@ -281,7 +294,7 @@ function renderDays(){
 /* ══ opozorila ARSO ══ */
 var LV={red:'Rdeče',orange:'Oranžno',yellow:'Rumeno'};
 function loadWarn(){
-  return jget(PROXY+'/arso-warning?region=SLOVENIA_NORTH-EAST',9000).then(function(d){
+  return api('/arso-warning?region=SLOVENIA_NORTH-EAST',9000).then(function(d){
     S.warn=d;S.warnAt=Date.now();S.warnOk=true;renderWarn();renderFoot();
   },function(e){S.warnOk=false;renderFoot();throw e;});   // ob napaki stari prikaz ostane; nikoli ne trdimo »ni opozoril«
 }
@@ -330,7 +343,7 @@ function legend(leg){
 function loadFrame(f){
   if(f.ready||f.layer||(f.err||0)>=3)return Promise.resolve();
   return new Promise(function(res){
-    var layer=L.imageOverlay(PROXY+'/radar-composite?pogled=sirok&t='+encodeURIComponent(f.zig),bounds,{opacity:0,interactive:false});
+    var layer=L.imageOverlay(base()+'/radar-composite?pogled=sirok&t='+encodeURIComponent(f.zig),bounds,{opacity:0,interactive:false});
     layer.once('load',function(){f.ready=true;res();});
     layer.once('error',function(){f.err=(f.err||0)+1;try{map.removeLayer(layer);}catch(e){}f.layer=null;res();});
     f.layer=layer;layer.addTo(map);
@@ -354,7 +367,7 @@ function animate(){
 function readyCount(){var c=0;frames.forEach(function(f){if(f.ready)c++;});return c;}
 function loadRadar(){
   if(!map&&!initMap())return false;
-  return jget(PROXY+'/radar-composite.json?pogled=sirok',15000).then(null,function(e){
+  return api('/radar-composite.json?pogled=sirok',15000).then(null,function(e){
     if(idx<0){$('rmsg').hidden=false;$('rmsg').textContent='Radar trenutno ni dosegljiv';}
     else{var rb=$('rb');rb.hidden=false;rb.setAttribute('data-s','err');rb.textContent='ni osvežitve';}
     throw e;
