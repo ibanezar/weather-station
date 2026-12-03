@@ -79,6 +79,9 @@ for (const u of used) check(list.includes(u), 'tv.js kliče ' + u + ' in je na s
 const toml = fs.readFileSync(path.join(ROOT, 'wrangler.toml'), 'utf8');
 const head = toml.split(/^\[/m)[0];
 check(/pattern\s*=\s*"meteorec\.si\/tv-api\/\*"/.test(head) && /zone_name\s*=\s*"meteorec\.si"/.test(head), 'wrangler.toml: route meteorec.si/tv-api/* (na vrhu, ne v tabeli)');
+// Z `routes` Wrangler privzeto izklopi workers.dev, naslovnica (app.js PROXY) pa bere podatke prav od tam:
+// brez te vrstice stran kaže »Napaka: HTTP 503« (3. 12. 2026, po PR #1724).
+check(/^workers_dev\s*=\s*true\s*$/m.test(head), 'wrangler.toml: workers_dev = true (naslovnica kliče workers.dev)');
 
 console.log(fails ? '\n' + fails + ' NAPAK' : '\nvse v redu');
 process.exit(fails ? 1 : 0);
