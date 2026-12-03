@@ -246,6 +246,10 @@ const ALLOWED_ORIGINS = [
   // (wrangler-crnivec.toml) in kliče ta worker za /crnivec-drsi, /crnivec/glas …
   "https://crnivec.si",
   "https://www.crnivec.si",
+  // Stran /tv/ se na televizorjih pogosto odpre po http:// (meteorec.si ne preusmeri na https);
+  // podatki so javni, izvor brez tega dobi 403 in televizor pokaže »Ni povezave z virom«.
+  "http://meteorec.si",
+  "http://www.meteorec.si",
   "http://localhost",
   "http://127.0.0.1",
 ];
