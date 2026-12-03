@@ -2,6 +2,11 @@ name = "weatherireica1"
 main = "worker.js"
 compatibility_date = "2024-09-23"
 
+# POMEMBNO: brez te vrstice Wrangler ob nastavljenem `routes` privzeto IZKLOPI workers.dev, naslovnica
+# (app.js, PROXY) pa vse žive podatke bere z weatherireica1.filip-eremita.workers.dev. 3. 12. 2026 je
+# po PR #1724 stran kazala »Napaka: HTTP 503« (workers.dev vračal 404, napaka 1042). Ne odstranjuj.
+workers_dev = true
+
 # Stran /tv/ (televizor) bere podatke prek lastne domene, ker workers.dev na nekaterih televizorjih
 # ali omrežjih ni dosegljiv. Pot streže worker (seznam končnih točk v worker.js, TV_API_PATHS);
 # ostale poti meteorec.si ostanejo pri GitHub Pages. Rabi dovoljenje Zone > Workers Routes: Edit.
