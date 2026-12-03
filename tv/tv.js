@@ -5,17 +5,27 @@
 window.__tv=1;
 /* Viri podatkov po vrsti: najprej lastna domena (meteorec.si/tv-api/, worker route), nato workers.dev. Nekateri televizorji ali omrežja
    workers.dev ne dosežejo; ko prvi vir ne deluje (npr. pot še ni objavljena), skripta preklopi na drugega in si zapomni, kateri dela. */
-var BASES=[];
-if(/(^|\.)meteorec\.si$/.test(location.hostname))BASES.push(location.origin+'/tv-api');
-BASES.push('https://weatherireica1.filip-eremita.workers.dev');
+var VER='v4';
+var BASES=[],BERR=[];
+function addBase(b){if(BASES.indexOf(b)<0)BASES.push(b);}
+if(/(^|\.)meteorec\.si$/.test(location.hostname))addBase(location.origin+'/tv-api');
+addBase('https://meteorec.si/tv-api');          // tudi ko je stran odprta z drugega naslova (npr. ibanezar.github.io)
+addBase('https://weatherireica1.filip-eremita.workers.dev');
 var bi=0;
 function base(){return BASES[bi];}
+function baseName(b){return b.indexOf('/tv-api')>0?'tv-api':'workers';}
 function api(path,ms){
   function at(k){
     var j=(bi+k)%BASES.length;
-    return jget(BASES[j]+path,ms).then(function(d){bi=j;return d;},function(e){if(k+1<BASES.length)return at(k+1);throw e;});
+    return jget(BASES[j]+path,ms).then(function(d){bi=j;BERR[j]='';return d;},function(e){BERR[j]=String((e&&e.message)||e).slice(0,24);if(k+1<BASES.length)return at(k+1);throw e;});
   }
   return at(0);
+}
+/* Diagnostika za zaslon (noga), dokler ni prve meritve: različica skripte, naslov strani in zadnja napaka po virih. */
+function diagText(){
+  var t=VER+' · '+location.host;
+  for(var j=0;j<BASES.length;j++)t+=' · '+baseName(BASES[j])+': '+(BERR[j]||'čaka');
+  return t;
 }
 var LAT=46.325779,LON=14.921137;
 /* Varianta strani lahko izpusti poljuben element: manjkajoči id dobi odklopljen div, da pisanje vanj ne naredi nič. */
@@ -212,7 +222,8 @@ function renderCond(){
 /* ── značka »V živo« ── */
 function renderLive(){
   var p=$('live');
-  if(!S.obs){var lost=Date.now()-T0>45000;p.setAttribute('data-s',lost?'bad':'load');p.textContent=lost?('Ni povezave z virom'+(lastErr?' ('+lastErr+')':'')):'Nalaganje';return;}
+  if(!S.obs){var el=Date.now()-T0,lost=el>45000;p.setAttribute('data-s',lost?'bad':'load');p.textContent=lost?('Ni povezave z virom'+(lastErr?' ('+lastErr+')':'')):'Nalaganje';
+    if(el>8000)$('foot-r').textContent=diagText();return;}
   var age=Math.round((Date.now()-obsMs(S.obs))/60000);
   if(age<=20){p.setAttribute('data-s','ok');p.textContent='V živo';}
   else if(age<=90){p.setAttribute('data-s','old');p.textContent='Meritev stara '+age+' min';}
@@ -316,6 +327,7 @@ function renderFoot(){
   else if(S.warnOk===false)bits.push('<span class="w">Opozorila ARSO: ni podatka'+(S.warnAt?' (zadnje branje '+fmtT(S.warnAt)+')':'')+'</span>');
   if(S.fcAt)bits.push('Napoved '+fmtT(S.fcAt));
   if(S.mtr&&S.mtr.generated_at){var g=new Date(S.mtr.generated_at);if(!isNaN(g.getTime())){var p=lj(g.getTime());bits.push('MTR '+p.da+'. '+p.mo+'. '+fmtT(g.getTime()));}}
+  bits.push(VER);
   $('foot-r').innerHTML=bits.join(' · ');
 }
 
