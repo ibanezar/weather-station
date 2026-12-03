@@ -612,7 +612,29 @@ async function fetchEcowitt(start, end, env) {
 // upload iz Ecowitt konzole je lahko ugasnjen/zastal. Zgradi WU-oblikovan
 // observations[0] iz Ecowitt real_time, da ostane fetchCurrent()/applyObs() v
 // app.js nespremenjen.
+// WU je od 2. 11. 2026 stalno 401, zato je ta rezerva dejansko GLAVNI vir meritve na naslovnici.
+// Brez zaščite je vsak izpad ali omejitev Ecowitt API-ja (3. 12. 2026 ob 21:32: »Napaka: HTTP 503«)
+// šel naravnost do obiskovalca, ker je worker prepošiljal WU-jev odgovor z napako. Zato:
+//  - zadnja dobra meritev se drži v pomnilniku izolata: 30 s se uporabi brez klica Ecowitta
+//    (več obiskovalcev hkrati = en klic), do 15 min pa kot rezerva ob izpadu;
+//  - ob napaki en ponoven poskus.
+// Rezervna meritev nosi ČAS ORIGINALNEGA PRENOSA (obsTimeUtc), ne »zdaj«: stran sama pokaže, da je stara.
+let _ewObsCache = null; // { ts, obs }
+const EW_OBS_FRESH_MS = 30 * 1000;
+const EW_OBS_STALE_MS = 15 * 60 * 1000;
 async function fetchEcowittAsWuObs(env) {
+  const now = Date.now();
+  if (_ewObsCache && now - _ewObsCache.ts < EW_OBS_FRESH_MS) return _ewObsCache.obs;
+  let live = await _fetchEcowittRealtimeObs(env);
+  if (!live) {
+    await new Promise(r => setTimeout(r, 400));
+    live = await _fetchEcowittRealtimeObs(env);
+  }
+  if (live) { _ewObsCache = { ts: Date.now(), obs: live }; return live; }
+  if (_ewObsCache && Date.now() - _ewObsCache.ts < EW_OBS_STALE_MS) return _ewObsCache.obs;
+  return null;
+}
+async function _fetchEcowittRealtimeObs(env) {
   const app = env?.EW_APP || EW_APP_FALLBACK;
   const api = env?.EW_API || EW_API_FALLBACK;
   if (!app || !api) return null;
