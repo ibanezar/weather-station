@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-03",
-  "issued": "03.12.2026 7:00 CET",
-  "issued_at": "2026-12-03T07:30:37.768150+01:00",
+  "date": "2026-12-04",
+  "issued": "04.12.2026 7:00 CET",
+  "issued_at": "2026-12-04T07:30:39.511849+01:00",
   "top_station": "Bilje",
   "top_mm": 0,
   "n_stations": 20,
-  "station_mm": 0.0,
+  "station_mm": 0.2,
   "should_post": false,
-  "image": "https://meteorec.si/og/precip-map/2026-12-03.jpg",
-  "image_story": "https://meteorec.si/og/precip-map/2026-12-03-story.jpg"
+  "image": "https://meteorec.si/og/precip-map/2026-12-04.jpg",
+  "image_story": "https://meteorec.si/og/precip-map/2026-12-04-story.jpg"
 }
