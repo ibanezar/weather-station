@@ -1,5 +1,25 @@
 [
   {
+    "type": "rekord-dneva-mraz",
+    "date": "2026-12-03",
+    "value": -5.4,
+    "prev_value": -4.8,
+    "param": "tempLow",
+    "label": "Rekord za ta koledarski dan — mraz",
+    "slug": "rekord-dneva-mraz-2026-12-03",
+    "years_covered": 7
+  },
+  {
+    "type": "rekord-dneva-mraz",
+    "date": "2026-12-02",
+    "value": -8.5,
+    "prev_value": -3.1,
+    "param": "tempLow",
+    "label": "Rekord za ta koledarski dan — mraz",
+    "slug": "rekord-dneva-mraz-2026-12-02",
+    "years_covered": 7
+  },
+  {
     "type": "prvi-sneg",
     "date": "2026-11-26",
     "value": 11.0,
