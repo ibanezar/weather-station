@@ -79,10 +79,12 @@ assert.equal(res.status, 200, 'ob kratkem izpadu Ecowitta mora stran dobiti zadn
 assert.equal(j.observations[0].obsTimeUtc, t1, 'rezervna meritev nosi čas originalnega prenosa');
 assert.ok(ecCalls >= 2, 'en ponoven poskus pred rezervo, klicev: ' + ecCalls);
 
-// 4) po 15 min brez Ecowitta → napaka WU (401), ne izmišljeni podatki
+// 4) po 15 min brez Ecowitta (tudi history ne vrne ničesar) → napaka 503 z veljavnim JSON-om, ne izmišljeni podatki
+//    in ne prazno telo (5. 12. 2026: WU 204 posredovan naprej → »Unexpected end of JSON input«; glej test_current_offline.mjs)
 clock += 20 * 60_000; wuCalls = 0;
-res = await call();
-assert.equal(res.status, 401, 'brez svežih podatkov odjemalec dobi napako, ne praznega uspeha');
+res = await call(); j = await res.json();
+assert.equal(res.status, 503, 'brez svežih podatkov odjemalec dobi napako, ne praznega uspeha');
+assert.equal(j.error, 'no_data', 'napaka je veljaven JSON');
 assert.ok(wuCalls >= 1, 'WU je rezerva, ko Ecowitt ne dela');
 
 // 5) Ecowitt spet dela → zdrava meritev, drugačen čas
