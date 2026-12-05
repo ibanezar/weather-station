@@ -216,6 +216,9 @@ jobs:
       - name: Test varovalk javnih vnosov (push naslovi, omejitve po IP, zgornje meje)
         run: node tools/test_worker_abuse.mjs
 
+      - name: Test trenutne meritve ob izpadu postaje (zadnja znana meritev ali 503, nikoli prazno telo)
+        run: node tools/test_current_offline.mjs
+
       - name: Test pravil slogovnega pregleda (lektura_scan)
         run: python3 tools/test_lektura_scan.py
 
