@@ -33,5 +33,40 @@
       "model": "google_weathernext2_ensemble_mean",
       "src": "live"
     }
+  },
+  {
+    "target_date": "2026-12-06",
+    "made_at": "2026-12-05",
+    "arso": {
+      "tmax": 0,
+      "tmin": -6,
+      "loc": "Ljubno ob Savinji"
+    },
+    "open_meteo": {
+      "tmax": 0.8,
+      "tmin": -2.8,
+      "precip": 0.0
+    },
+    "meteorec": {
+      "tmax": 1.6,
+      "tmin": -3.1,
+      "pop": 0.4,
+      "lead": 1,
+      "model_version": "1.0"
+    },
+    "aifs": {
+      "tmax": 0.8,
+      "tmin": -2.5,
+      "precip": 0.0,
+      "model": "ecmwf_aifs025_single",
+      "src": "live"
+    },
+    "wn2": {
+      "tmax": 0.2,
+      "tmin": -4.3,
+      "precip": 0.0,
+      "model": "google_weathernext2_ensemble_mean",
+      "src": "live"
+    }
   }
 ]
