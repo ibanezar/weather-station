@@ -120,6 +120,10 @@ MUTACIJE = [
     # ── varuh svežine / zdravje workerja (test_freshness.py) ──────────────────
     ("svežina: seznam bere prvi zapis", "tools/check_freshness.py", 'end_of_day(data[0][param])', 'end_of_day(data[-1][param])', "test_freshness.py"),
     ("svežina: csvcol bere zadnjo vrstico", "tools/check_freshness.py", 'v = rows[-1][param].strip()', 'v = rows[0][param].strip()', "test_freshness.py"),
+    ("svežina: napaka iz osvezeno.json se ne izpiše", "tools/check_freshness.py", 'note = failure_note(path, t) if stale and mode == "ts" else None', 'note = None', "test_freshness.py"),
+    ("svežina: stara napaka se izpiše", "tools/check_freshness.py", "    if t <= last_ok:\n        return None", "    if False:\n        return None", "test_freshness.py"),
+    ("ARSO sneg: neuspel tek premakne generated_at", "tools/refresh_arso_sneg.py", 'data["zadnji_poskus"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")', 'data["zadnji_poskus"] = data["generated_at"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")', "test_freshness.py"),
+    ("ARSO sneg: brez ponovnega poskusa", "tools/refresh_arso_sneg.py", "        if st == 200 and text:\n            break", "        break", "test_freshness.py"),
     ("svežina: csvcol loči datum od ISO časa", "tools/check_freshness.py", 'return end_of_day(v) if len(v) == 10 else parse_ts(v)', 'return end_of_day(v[:10])', "test_freshness.py"),
     ("svežina: prag starosti", "tools/check_freshness.py", '"stale" if age > max_h else "ok"', '"stale" if age > max_h * 100 else "ok"', "test_freshness.py"),
     ("zdravje: čakanje na prvi tek", "worker.js", "const waiting = !rec && since != null && (now - since) / 60000 <= maxMin;", "const waiting = false;", "test_freshness.py"),

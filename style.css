@@ -4884,7 +4884,7 @@ main .subscribe-box .sub-desc{font-size:var(--fs-sm);line-height:1.5}
   /* hero pred zavihki */
   main{display:flex;flex-direction:column}
   main>*{order:4}
-  main>.mode-intro,main>.status,main>.countdown-wrap,main>.live-event-wrap,main>.nowcast{order:0}
+  main>.mode-intro,main>.status,main>.countdown-wrap,main>.nowcast{order:0}
   /* 7. 11. 2026: vrstica postaje → glavni navbar → hero */
   main>.hero-station{order:1}
   main>.tab-nav-wrap{order:2}

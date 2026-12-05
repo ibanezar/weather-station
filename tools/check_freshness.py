@@ -66,11 +66,9 @@ REGISTER = [
     # MTR sneg (proksi): zunaj sezone (maj-sept) se datoteka zapiše enkrat na dan s praznim seznamom (utrip).
     ("MTR sneg (proksi)", "napoved-snega.json", "ts", "generated_at", 36,
      "sneg-forecast.yml → predict_sneg_mos.py"),
-    # Resnica za MTR sneg: dnevne serije ARSO postaj v dolini (arhiv zaostaja nekaj dni; osvezeno.json piše vsak tek).
+    # Resnica za MTR sneg: dnevne serije ARSO postaj v dolini (arhiv zaostaja nekaj dni). generated_at je zadnja USPEŠNA
+    # osvežitev; neuspel tek zapiše napaka/zadnji_poskus (glej failure_note).
     ("ARSO sneg - serije postaj v dolini", "data/arso-sneg-postaje/osvezeno.json", "ts", "generated_at", 72,
-     "arso-sneg-refresh.yml → refresh_arso_sneg.py"),
-    # Resnica za MTR sneg: dnevne serije ARSO postaj v dolini (arhiv zaostaja nekaj dni; osvezeno.json piše vsak tek).
-    ("ARSO sneg: serije postaj v dolini", "data/arso-sneg-postaje/osvezeno.json", "ts", "generated_at", 72,
      "arso-sneg-refresh.yml → refresh_arso_sneg.py"),
     ("MTR: števci odprtih poskusov", "data/mtr-pending.json", "ts", "generated_at", 36,
      "mtr-live.yml → tools/mtr_pending.py"),
@@ -205,9 +203,28 @@ def evaluate(now=None, register=None):
         # datumski izdelki merijo od konca dneva, zato jim ura (00:00) nič ne pove
         stamp = t.astimezone(TZ) - datetime.timedelta(seconds=1) if mode in ("date", "maxkey", "csvdate", "csvcol", "regexdate", "firstdate") else t.astimezone(TZ)
         label = stamp.strftime("%-d. %-m. %Y") + ("" if mode in ("date", "maxkey", "csvdate", "csvcol", "regexdate", "firstdate") else stamp.strftime(" %H:%M"))
-        out.append({"name": name, "path": path, "status": "stale" if age > max_h else "ok",
-                    "age_h": round(age, 1), "max_h": max_h, "hint": hint, "updated": label})
+        stale = age > max_h
+        note = failure_note(path, t) if stale and mode == "ts" else None
+        out.append({"name": name, "path": path, "status": "stale" if stale else "ok",
+                    "age_h": round(age, 1), "max_h": max_h, "hint": f"{hint} — {note}" if note else hint, "updated": label})
     return out
+
+
+def failure_note(path, last_ok):
+    """Izdelek, ki ob izpadu vira obdrži stari generated_at, lahko zapiše `napaka` in `zadnji_poskus` (npr. refresh_arso_sneg.py).
+    Vrne kratko pojasnilo za poročilo, kadar je poskus novejši od zadnje uspešne osvežitve; sicer None."""
+    try:
+        with open(os.path.join(ROOT, path), encoding="utf-8") as f:
+            data = json.load(f)
+        err, tried = data.get("napaka"), data.get("zadnji_poskus")
+        if not err or not tried:
+            return None
+        t = datetime.datetime.fromisoformat(tried.replace("Z", "+00:00"))
+    except (OSError, ValueError, AttributeError, TypeError):
+        return None
+    if t <= last_ok:
+        return None
+    return f"zadnji poskus {t.astimezone(TZ).strftime('%-d. %-m. %H:%M')}: {err}"
 
 
 WORKER = "https://weatherireica1.filip-eremita.workers.dev"

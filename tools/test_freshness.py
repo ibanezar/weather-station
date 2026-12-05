@@ -73,6 +73,46 @@ check(res["regex brez zadetka"]["status"] == "unreadable", "regexdate: brez zade
 check(res["manjka"]["status"] == "unreadable", "manjkajoča datoteka je napaka, ne tišina")
 text, n = cf.report(list(res.values()))
 check(n == 8 and "zastarelo" in text and "ni berljivo" in text, "poročilo šteje zastarele in neberljive", f"n={n}")
+
+print("dvojniki v registru")
+seen = {}
+for name, path, mode, param, max_h, hint in cf.REGISTER:
+    seen.setdefault((path, mode, param), []).append(name)
+dups = {k: v for k, v in seen.items() if len(v) > 1}
+check(not dups, "isti izdelek je v registru samo enkrat (dvojnik en izpad šteje dvakrat)", str(dups))
+
+print("neuspel tek: napaka v poročilu (refresh_arso_sneg)")
+import refresh_arso_sneg as ras  # noqa: E402
+ok_t = datetime.datetime(2026, 9, 28, 8, 0, tzinfo=datetime.timezone.utc)
+mdir = tempfile.mkdtemp()
+with open(os.path.join(mdir, "osvezeno.json"), "w", encoding="utf-8") as f:
+    json.dump({"generated_at": "2026-09-28T08:00:00Z", "last_value_date": {"1748": "2026-09-20"}, "source": "x"}, f)
+ras.record_failure("ARSO arhiv ni dosegljiv (HTTP 502, 3 poskusi)", directory=mdir, now=datetime.datetime(2026, 10, 1, 6, 0, tzinfo=datetime.timezone.utc))
+m = json.load(open(os.path.join(mdir, "osvezeno.json"), encoding="utf-8"))
+check(m["generated_at"] == "2026-09-28T08:00:00Z" and m["last_value_date"] == {"1748": "2026-09-20"},
+      "neuspel tek ne premakne generated_at (varuh mora videti zastarelost)", str(m))
+check(m["napaka"].startswith("ARSO") and m["zadnji_poskus"] == "2026-10-01T06:00:00Z", "neuspel tek zapiše napako in čas poskusa", str(m))
+cf.ROOT = mdir
+r = cf.evaluate(now, [("arso", "osvezeno.json", "ts", "generated_at", 72, "arso-sneg-refresh.yml")])[0]
+check(r["status"] == "stale" and "HTTP 502" in r["hint"] and "zadnji poskus 1. 10. 08:00" in r["hint"],
+      "zastarel izdelek z zapisano napako pove vzrok", str(r))
+r = cf.evaluate(now, [("arso", "osvezeno.json", "ts", "generated_at", 24 * 5, "x")])[0]
+check(r["status"] == "ok" and r["hint"] == "x", "svež izdelek napake ne omenja", str(r))
+check(cf.failure_note("osvezeno.json", datetime.datetime(2026, 10, 2, tzinfo=datetime.timezone.utc)) is None,
+      "napaka, starejša od zadnje uspešne osvežitve, se ne izpiše")
+ras.write_manifest(directory=mdir, now=datetime.datetime(2026, 10, 1, 9, 0, tzinfo=datetime.timezone.utc))
+m = json.load(open(os.path.join(mdir, "osvezeno.json"), encoding="utf-8"))
+check("napaka" not in m and m["generated_at"] == "2026-10-01T09:00:00Z", "uspešen tek napako pobriše", str(m))
+calls, sleeps = [], []
+seq = iter([(502, ""), (502, ""), (200, "<xml/>")])
+st_, tx_ = ras.fetch_with_retry(lambda: calls.append(1) or next(seq), delays=(1, 2), sleep=sleeps.append)
+check((st_, tx_) == (200, "<xml/>") and len(calls) == 3 and sleeps == [1, 2], "ponovni poskus po 502", f"{st_} {len(calls)} {sleeps}")
+calls, sleeps = [], []
+st_, tx_ = ras.fetch_with_retry(lambda: calls.append(1) or (200, "ok"), delays=(1, 2), sleep=sleeps.append)
+check(len(calls) == 1 and not sleeps, "uspeh v prvem poskusu ne čaka")
+calls = []
+st_, tx_ = ras.fetch_with_retry(lambda: calls.append(1) or (502, ""), delays=(1, 2), sleep=lambda d: None)
+check(st_ == 502 and len(calls) == 3, "po izčrpanih poskusih vrne zadnjo napako")
 print("cron throughput")
 import measure_cron_throughput as mc  # noqa: E402
 for cron, want in {"*/15 * * * *": 96, "*/20 * * * *": 72, "0 * * * *": 24, "15 1 * * *": 1, "30 6-7 * * *": 2,
