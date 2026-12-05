@@ -76,6 +76,8 @@ jobs:
 
       - name: Test kartice »Zakaj je danes takšno vreme?« (tri ploščice, pogoji, brez emoji)
         run: python3 tools/test_why_card.py
+      - name: Dogodek v živo (zmrzal pozimi šele pod -10 °C)
+        run: python3 tools/test_live_event.py
 
       - name: Test preverjanja nevihtne karte
         run: python3 tools/test_storm_verify.py
