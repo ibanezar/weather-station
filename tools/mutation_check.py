@@ -125,6 +125,8 @@ MUTACIJE = [
     ("ARSO sneg: neuspel tek premakne generated_at", "tools/refresh_arso_sneg.py", 'data["zadnji_poskus"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")', 'data["zadnji_poskus"] = data["generated_at"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")', "test_freshness.py"),
     ("dogodek v živo: pozimi spet 0 °C", "app.js", "return(month===11||month<=1)?-10:0;", "return 0;", "test_live_event.py"),
     ("dogodek v živo: zima brez decembra", "app.js", "return(month===11||month<=1)?-10:0;", "return(month<=1)?-10:0;", "test_live_event.py"),
+    ("povezave: blokator po podnizu", "tools/check_links.py", 'host == h or host.endswith("." + h)', "h in host", "test_check_links.py"),
+    ("povezave: blokator ne gre med mrtve", "tools/check_links.py", "and not bot_blocker(u)}", "}", "test_check_links.py"),
     ("dogodek v živo: meja se ne uporabi", "app.js", "frostNow=m.temp<=frostLim,", "frostNow=m.temp<=0,", "test_live_event.py"),
     ("ARSO sneg: brez ponovnega poskusa", "tools/refresh_arso_sneg.py", "        if st == 200 and text:\n            break", "        break", "test_freshness.py"),
     ("svežina: csvcol loči datum od ISO časa", "tools/check_freshness.py", 'return end_of_day(v) if len(v) == 10 else parse_ts(v)', 'return end_of_day(v[:10])', "test_freshness.py"),
