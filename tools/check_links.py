@@ -44,6 +44,7 @@ BOT_BLOCKERS = {
     "promet.si": "ne odgovori strežnikom zunaj Slovenije",
     "uradni-list.si": "ne odgovori strežnikom zunaj Slovenije",
     "nib.si": "ne odgovori strežnikom zunaj Slovenije",
+    "altacam.com": "GitHubovim strežnikom ne odgovori (dva teka 5. 12. 2026), z drugega omrežja dela",
 }
 
 
