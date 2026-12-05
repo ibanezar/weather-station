@@ -13500,7 +13500,13 @@ window.addEventListener('resize',()=>{if(_artCtx){resizeWeatherArtCanvas();_artP
 
 async function fetchCurrent(){
   const dot=document.getElementById('dot');dot.className='dot loading';set('status-text','Posodabljanje…');{const pl=document.getElementById('live-pill');if(pl)pl.dataset.fresh='loading';}
-  try{const res=await fetch(PROXY+'/');if(!res.ok)throw new Error('HTTP '+res.status);const data=await res.json();const obs=data.observations?.[0];if(!obs)throw new Error('Ni podatkov');applyObs(obs);}
+  try{
+    const res=await fetch(PROXY+'/');
+    // Odgovor beremo kot besedilo: prazno telo (204 ali odrezan odgovor, ko postaja ne pošilja) bi z res.json() dalo
+    // nerazumljivo »Unexpected end of JSON input« (5. 12. 2026).
+    const txt=await res.text();let data=null;try{data=txt?JSON.parse(txt):null;}catch(_){}
+    if(!res.ok||!data)throw new Error(res.ok||res.status===204?'postaja trenutno ne pošilja podatkov':(data?.detail||'HTTP '+res.status));
+    const obs=data.observations?.[0];if(!obs)throw new Error('Ni podatkov');applyObs(obs);}
   catch(e){dot.className='dot error';set('status-text','Napaka: '+e.message);const pl=document.getElementById('live-pill');if(pl)pl.dataset.fresh='error';}
 }
 // Grafi urnih meritev so ob prvem nalaganju »Nalaganje…«. Če urnih podatkov ni (vir odpove), naj to povedo,
