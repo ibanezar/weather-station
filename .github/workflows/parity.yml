@@ -78,6 +78,8 @@ jobs:
         run: python3 tools/test_why_card.py
       - name: Dogodek v živo (zmrzal pozimi šele pod -10 °C)
         run: python3 tools/test_live_event.py
+      - name: Preverjanje povezav (hosti, ki zavračajo robote, niso mrtvi)
+        run: python3 tools/test_check_links.py
 
       - name: Test preverjanja nevihtne karte
         run: python3 tools/test_storm_verify.py

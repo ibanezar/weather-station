@@ -5163,7 +5163,7 @@ NASVETI_HTML = '''  <p class="post-meta">Kratek povzetek pravil in navad, ki jih
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem">
       <a href="https://www.gobe.si/" target="_blank" rel="noopener" class="mtn-avk-link">🍄 Gobe.si</a>
-      <a href="https://www.gobarskazveza.si/" target="_blank" rel="noopener" class="mtn-avk-link">🇸🇮 Gobarska zveza Slovenije</a>
+      <a href="https://www.gobe-zveza.si/" target="_blank" rel="noopener" class="mtn-avk-link">🇸🇮 Mikološka zveza Slovenije</a>
       <a href="https://meteo.arso.gov.si/met/sl/agromet/" target="_blank" rel="noopener" class="mtn-avk-link">🌱 ARSO — agrometeorologija</a>
     </div>
   </div>

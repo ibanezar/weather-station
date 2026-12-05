@@ -21291,7 +21291,7 @@ const _NERD_LINKS=[
   ]},
   {cat:'🌡 Sondaže & zg. troposfera',links:[
     {icon:'📡',name:'UW Wyoming Soundings',desc:'Arhiv in realno-časovne radiosondaže — Skew-T, hodograf, indeksi',url:'https://weather.uwyo.edu/upperair/sounding.html',tag:'Skew-T·CAPE'},
-    {icon:'🎈',name:'radiosonde.eu',desc:'Live sondaže z GPS balonov po Evropi in Balkanu — razgibano!',url:'https://radiosonde.eu/',tag:'live balloons'},
+    {icon:'🎈',name:'SondeHub',desc:'Sondaže z GPS balonov v živo po Evropi in Balkanu — razgibano!',url:'https://sondehub.org/',tag:'live balloons'},
     {icon:'🌬',name:'IEM Skew-T viewer',desc:'Iowa State Mesonet — Skew-T za EUR postaje z arhivom',url:'https://mesonet.agron.iastate.edu/GIS/upper.phtml?network=EU_RAOB',tag:'EUR RAOB'},
     {icon:'🧊',name:'SPC Sounding Climatology',desc:'Klimatološki Skew-T profili za 00z/12z po postajah',url:'https://www.spc.noaa.gov/exper/soundingclimo/',tag:'klimatološki'},
   ]},
