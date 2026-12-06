@@ -1,40 +1,5 @@
 [
   {
-    "target_date": "2026-12-05",
-    "made_at": "2026-12-04",
-    "arso": {
-      "tmax": 0,
-      "tmin": -6,
-      "loc": "Ljubno ob Savinji"
-    },
-    "open_meteo": {
-      "tmax": 0.5,
-      "tmin": -1.9,
-      "precip": 0.0
-    },
-    "meteorec": {
-      "tmax": 2.1,
-      "tmin": -1.5,
-      "pop": 0.47,
-      "lead": 1,
-      "model_version": "1.0"
-    },
-    "aifs": {
-      "tmax": 1.5,
-      "tmin": -2.3,
-      "precip": 0.0,
-      "model": "ecmwf_aifs025_single",
-      "src": "live"
-    },
-    "wn2": {
-      "tmax": 1.2,
-      "tmin": -3.8,
-      "precip": 0.2,
-      "model": "google_weathernext2_ensemble_mean",
-      "src": "live"
-    }
-  },
-  {
     "target_date": "2026-12-06",
     "made_at": "2026-12-05",
     "arso": {
@@ -64,6 +29,41 @@
     "wn2": {
       "tmax": 0.2,
       "tmin": -4.3,
+      "precip": 0.0,
+      "model": "google_weathernext2_ensemble_mean",
+      "src": "live"
+    }
+  },
+  {
+    "target_date": "2026-12-07",
+    "made_at": "2026-12-06",
+    "arso": {
+      "tmax": 0,
+      "tmin": -6,
+      "loc": "Ljubno ob Savinji"
+    },
+    "open_meteo": {
+      "tmax": 2.3,
+      "tmin": -3.8,
+      "precip": 0.0
+    },
+    "meteorec": {
+      "tmax": 4.0,
+      "tmin": -4.3,
+      "pop": 0.35,
+      "lead": 1,
+      "model_version": "1.0"
+    },
+    "aifs": {
+      "tmax": 2.4,
+      "tmin": -3.1,
+      "precip": 0.0,
+      "model": "ecmwf_aifs025_single",
+      "src": "live"
+    },
+    "wn2": {
+      "tmax": 1.4,
+      "tmin": -3.8,
       "precip": 0.0,
       "model": "google_weathernext2_ensemble_mean",
       "src": "live"
