@@ -494,84 +494,88 @@ def build_article(H, S):
         rows.append((datetime.date.fromisoformat(d), low(d), high(d), "ice" if high(d) < 0 else "normal"))
     rows.append((ARTICLE_DATE, dan["tmin"], dan["tmax"], "partial"))
     assert len(rows) == 11
-    f_days = fig("Najnižja in najvišja temperatura vsakega dne od 26. novembra",
-                 legend([("dan z najvišjo temperaturo pod 0 °C", CYAN, ""), ("ostali dnevi", GREY, "op"), ("danes, do 20. ure", GREY, "dash")])
+    f_days = fig("Najnižja in najvišja temperatura posameznega dne od 26. novembra",
+                 legend([("dnevi z najvišjo temperaturo pod 0 °C", CYAN, ""), ("preostali dnevi", GREY, "op"), ("danes, do 20. ure", GREY, "dash")])
                  + days_chart(rows),
-                 "Vsak stolpec sega od najnižje do najvišje temperature dneva, izmerjene z zunanjim senzorjem postaje IREICA1. "
-                 "Današnji dan še ni končan; črtkana oznaka velja do 20. ure.")
+                 "Vsak stolpec sega od najnižje do najvišje temperature posameznega dne, izmerjene z zunanjim senzorjem postaje IREICA1. "
+                 "Današnji dan še ni končan, črtkana oznaka pa prikazuje podatke do 20. ure.")
     yc, _ = years_chart(avgs)
-    f_years = fig("Povprečna dnevna temperatura od 1. do 5. decembra po letih",
+    f_years = fig("Povprečna dnevna temperatura od 1. do 5. decembra po posameznih letih",
                   legend([("2026", CYAN, ""), ("2019–2025", GREY, "op"), (f"povprečje 2019–2025: {num(mean_prev)} °C", AMBER, "dash")]) + yc,
-                  "Postaja meri od novembra 2019, zato je v zapisu sedem prejšnjih decembrov. Vsak stolpec je povprečje petih dnevnih povprečij.")
+                  "Postaja meri od novembra 2019, zato je v evidenci sedem predhodnih decembrov. Vsak stolpec prikazuje povprečje petih dnevnih povprečnih temperatur.")
     f_check = fig("Napoved z 1. decembra in izmerjena najnižja temperatura",
-                  legend([("MTR: točka in pas ±1,28 SD", C_MTR, ""), ("Open-Meteo: surov izračun", C_OM, ""), ("WN2: mediana in pas P10–P90", C_WN2, ""),
-                          ("izmerjeno (postaja IREICA1)", INK, "")]) + check_chart(nights),
-                  "Navpična bela črta je meritev. Pasovi so negotovost napovedi: pri MTR ±1,28 standardnega odklona napake modela, pri WeatherNext 2 razpon med 10. in 90. percentilom 64 članov. "
-                  "Vse napovedi so bile izdane 1. decembra (MTR ob 8.15), za vodilni čas od enega do treh dni.")
+                  legend([("MTR: osrednja vrednost in pas ±1,28 SD", C_MTR, ""), ("Open-Meteo: surovi izračun", C_OM, ""), ("WeatherNext 2: mediana in pas P10–P90", C_WN2, ""),
+                          ("izmerjeno: postaja IREICA1", INK, "")]) + check_chart(nights),
+                  "Navpična bela črta označuje izmerjeno vrednost. Pasovi prikazujejo negotovost napovedi: pri MTR gre za ±1,28 standardnega odklona napake modela, pri WeatherNext 2 pa za razpon med 10. in 90. percentilom 64 članov ansambla. "
+                  "Vse napovedi so bile izdane 1. decembra, MTR ob 8.15, za obdobje od enega do treh dni vnaprej.")
     f_ens = fig("Napoved za 7.–13. december: trije ansambli in model MTR",
-                legend([("ECMWF ENS (51 članov)", C_ECMWF, ""), ("GEFS (31)", C_GEFS, ""), ("ICON-EPS (40)", C_ICON, ""), ("MTR (do 9. 12.)", C_MTR, "")]) + ens_chart(em, mtr),
-                "Pika je mediana članov ansambla, črta pas od 10. do 90. percentila; za ICON-EPS je 13. 12. izven dosega. "
-                "Ansambli računajo na grobi mreži (0,25°), zato na dnu ozke doline ob jasnih in mirnih nočeh niso brez popravka: postaja je tedaj običajno hladnejša.")
-    f_ao = fig("Arktična oscilacija: izmerjeno in napoved GEFS do 21. decembra",
+                legend([("ECMWF ENS (51 članov)", C_ECMWF, ""), ("GEFS (31 članov)", C_GEFS, ""), ("ICON-EPS (40 članov)", C_ICON, ""), ("MTR (do 9. 12.)", C_MTR, "")]) + ens_chart(em, mtr),
+                "Pike prikazujejo mediano članov ansambla, črte pa razpon med 10. in 90. percentilom. Za 13. december je napoved ICON-EPS že zunaj njegovega časovnega dosega. "
+                "Ansambli računajo na grobi mreži z ločljivostjo 0,25°, zato njihove napovedi za dno ozke doline ob jasnih in mirnih nočeh niso brez napake. "
+                "V takšnih razmerah je pri nas temperatura običajno nižja od modelske napovedi.")
+    f_ao = fig("Arktična oscilacija: izmerjene vrednosti in napoved GEFS do 21. decembra",
                legend([("izmerjeno (NOAA CPC)", INK, ""), ("napoved GEFS: povprečje članov", C_OM, "dash"), ("pas P10–P90", C_OM, "op")]) + ao_chart(ao_obs, ao_fc, ARTICLE_DATE),
-               "Negativen indeks pomeni večjo možnost prodorov hladnega zraka proti jugu, pozitiven močnejši zahodnik in pogosto milejše vreme v srednji Evropi. "
-               "Pas se po 13. decembru zelo razširi: ansambel ne kaže jasne smeri.")
+               "Negativen indeks pomeni večjo možnost prodorov hladnega zraka proti jugu, pozitiven pa je povezan z močnejšim zahodnim tokom in pogosto milejšim vremenom v srednji Evropi. "
+               "Pas P10–P90 se po 13. decembru močno razširi, zato ansambel ne kaže jasne smeri razvoja.")
 
     # --- ploščice ---
     t_tiles = tiles([
-        (num(a26), "°C", f"povprečna temperatura od 1. do 5. decembra. V prejšnjih sedmih letih je bilo v teh dneh povprečno {num(mean_prev)} °C.", True),
-        (num(low("2026-12-02")), "°C", f"najhladnejša noč, 2. decembra. Hladnejša je bila nazadnje 12. januarja ({temp(low('2026-01-12'))}).", False),
-        (str(run), "noči", f"zapored z najnižjo temperaturo 0 °C ali manj, od {run_from.day}. novembra do 5. decembra.", False),
-        (num(dan["tlak_max_hpa"], 0), "hPa", f"največji zračni tlak danes. Višji je bil v {len(higher)} od {n_p} dni meritev.", False),
+        (num(a26), "°C", f"povprečna temperatura od 1. do 5. decembra. V enakem obdobju prejšnjih sedmih let je bila povprečna temperatura {num(mean_prev)} °C.", True),
+        (num(low("2026-12-02")), "°C", f"najnižja temperatura, izmerjena 2. decembra. Nižja je bila nazadnje 12. januarja, ko je postaja izmerila {temp(low('2026-01-12'))}.", False),
+        (str(run), "noči", f"toliko noči zapored je bila najnižja temperatura 0 °C ali manj, in sicer od {run_from.day}. novembra do 5. decembra.", False),
+        (num(dan["tlak_max_hpa"], 0), "hPa", f"najvišji zračni tlak, izmerjen danes. Višji tlak je bil zabeležen le v {len(higher)} od {n_p} dni meritev.", False),
     ])
 
-    # --- besedilo ---
-    def dn(date_str):
+    # --- besedilo (lektorirano 6. 12. 2026) ---
+    def dnc(date_str):
         d = datetime.date.fromisoformat(date_str)
-        return f"{_DAN_IM[d.weekday()]}, {d.day}. {d.month}."
+        return f"{_DAN_IM[d.weekday()].capitalize()}, {d.day}. {d.month}."
 
-    e7 = lambda mk, d, k: em[mk][d][k]
-    lead = (f"Prvih pet dni decembra je postaja v Rečici izmerila povprečno <strong>{temp(a26)}</strong>. "
-            f"To je najhladnejši začetek decembra, odkar postaja meri (od novembra 2019); v prejšnjih sedmih letih je bilo v teh dneh povprečno {num(mean_prev)} °C. "
-            f"Najnižja temperatura je bila <strong>{temp(low('2026-12-02'))}</strong> v sredo, 2. decembra. "
-            "Mraz bo do srede še vztrajal, nato bo milejše, v petek kaže na padavine, ob koncu tedna pa spet na ohladitev.")
+    lead = (f"V prvih petih dneh decembra je postaja v Rečici izmerila povprečno temperaturo <strong>{temp(a26)}</strong>. "
+            "To je najhladnejši začetek decembra, odkar postaja meri (od novembra 2019). "
+            f"V enakem obdobju prejšnjih sedmih let je bila povprečna temperatura {num(mean_prev)} °C. "
+            f"Najnižja temperatura je bila izmerjena v sredo, 2. decembra, in sicer <strong>{temp(low('2026-12-02'))}</strong>. "
+            "Mraz bo vztrajal še do srede, nato bo nekoliko mileje. V petek kaže na padavine, ob koncu tedna pa se obeta nova ohladitev.")
 
     p1 = [
-        "<strong>Kratek odgovor: da, tako mrzlega začetka decembra postaja še ni izmerila.</strong> "
-        f"Povprečna dnevna temperatura od 1. do 5. decembra je bila {temp(a26)}. Drugi najhladnejši je bil leta 2020 ({temp(second[0])}), najtoplejši leta 2022 ({temp(warmest[0])}). "
-        f"Vseh pet noči je bilo z zmrzaljo, najhladnejša pa je bila 2. decembra: {temp(low('2026-12-02'))}. "
-        f"Tako hladno med 1. novembrom in 5. decembrom v letih 2019–2026 še ni bilo (prej {temp(ref[0])}, {ref[1][8:].lstrip('0')}. 12. 2020).",
+        "<strong>Kratek odgovor: da, tako mrzlega začetka decembra naša postaja še ni izmerila.</strong> "
+        f"Povprečna dnevna temperatura od 1. do 5. decembra je znašala {temp(a26)}. Drugi najhladnejši začetek decembra je bil leta 2020, ko je povprečje znašalo {temp(second[0])}, najtoplejši pa leta 2022 z {temp(warmest[0])}. "
+        f"Vseh pet noči je bila najnižja temperatura 0 °C ali manj. Najhladneje je bilo 2. decembra, ko se je temperatura spustila na {temp(low('2026-12-02'))}. "
+        f"Tako nizke temperature v obdobju od 1. novembra do 5. decembra med letoma 2019 in 2026 še ni bilo. Prejšnji rekord je znašal {temp(ref[0])}, izmerjen pa je bil {ref[1][8:].lstrip('0')}. decembra 2020.",
         t_tiles,
         f_days,
-        f"Mraz ni prišel čez noč. Od {run_from.day}. novembra je vsaka noč 0 °C ali hladnejša, to je {run} noči zapored. "
-        f"Od 26. novembra se je čez dan ogrelo nad ničlo vse dni razen 1. decembra, ko je bila najvišja temperatura {temp(high('2026-12-01'))}, in danes: do 20. ure je bila najvišja {temp(dan['tmax'])}.",
+        f"Mraz ni prišel čez noč. Od {run_from.day}. novembra je bila vsaka noč 0 °C ali hladnejša, kar pomeni {run} zaporednih noči. "
+        f"Od 26. novembra se je čez dan temperatura nad ničlo dvignila vse dni, razen 1. decembra, ko je bila najvišja temperatura {temp(high('2026-12-01'))}, in danes. "
+        f"Do 20. ure je bila današnja najvišja temperatura le {temp(dan['tmax'])}.",
         f_years,
-        f"<strong>Danes se temperatura skoraj ni premaknila.</strong> Od polnoči do 20. ure je bila med {temp(dan['tmin'])} in {temp(dan['tmax'])}, vlaga {dan['vlaga_min']}–{dan['vlaga_max']} %, "
-        f"zračni tlak pa je dosegel {num(dan['tlak_max_hpa'], 0)} hPa. Takšen potek (visok tlak, vlažen zrak, skoraj nobenega dnevnega nihanja) običajno pomeni, "
-        "da hladen zrak leži na dnu doline in se ne premeša.",
-        f"Meritve ARSO ob 15.20 to podpirajo: na Krvavcu (1740 m) je bilo {temp(r6['krvavec']['t'])}, na Rogli (1495 m) {temp(r6['rogla']['t'])}, v Radegundi (794 m) {temp(r6['radegunda']['t'])} "
-        f"in v Logarski dolini (776 m) {temp(r6['logarska']['t'])}. Zrak na Krvavcu je bil torej {num(d_kv)} °C toplejši kot v Radegundi, čeprav je skoraj 950 m više, kjer bi običajno pričakovali okoli 6 °C hladneje. "
-        "To je znak inverzije, a so postaje približno 30 km narazen, zato ne gre za natančno meritev. "
-        f"Na Črnivcu (903 m) danes inverzije ni bilo: DRSI je izmeril najnižjo {temp(cr['tmin_c'])} in najvišjo {temp(cr['tmax_c'])}, v Gornjem Gradu (428 m) pa {temp(gg['tmin_c'])} in {temp(gg['tmax_c'])}. "
+        f"<strong>Danes se temperatura skoraj ni spreminjala.</strong> Od polnoči do 20. ure se je gibala med {temp(dan['tmin'])} in {temp(dan['tmax'])}, relativna vlažnost je bila med {dan['vlaga_min']} in {dan['vlaga_max']} %, "
+        f"zračni tlak pa je dosegel {num(dan['tlak_max_hpa'], 0)} hPa. Takšna kombinacija (visok tlak, vlažen zrak in skoraj nespremenjena temperatura) običajno kaže, "
+        "da se hladen zrak zadržuje pri dnu doline in se ne premeša.",
+        f"Meritve ARSO ob 15.20 to razlago podpirajo. Na Krvavcu (1740 m) je bilo {temp(r6['krvavec']['t'])}, na Rogli (1495 m) {temp(r6['rogla']['t'])}, v Radegundi (794 m) {temp(r6['radegunda']['t'])}, "
+        f"v Logarski dolini (776 m) pa {temp(r6['logarska']['t'])}. Na Krvavcu je bil torej zrak za {num(d_kv)} °C toplejši kot v Radegundi, čeprav leži skoraj 950 m višje. "
+        "Običajno bi na takšni višinski razliki pričakovali približno 6 °C nižjo temperaturo. To kaže na temperaturno inverzijo, vendar so postaje med seboj oddaljene približno 30 km, zato ne gre za natančno meritev inverzije.",
+        f"Na Črnivcu (903 m) danes inverzije ni bilo. DRSI je tam izmeril najnižjo temperaturo {temp(cr['tmin_c'])} in najvišjo {temp(cr['tmax_c'])}, medtem ko je bilo v Gornjem Gradu (428 m) med {num(gg['tmin_c'])} in {temp(gg['tmax_c'])}. "
         "Vir: ARSO, DRSI.",
-        f"Sneg: po moji ročni meritvi je v Rečici 1. decembra ob 7.00 ležalo {snow_r['2026-12-01']} cm, od takrat meritve nisem dodal. "
-        f"Po ARSO se je odeja v Radegundi od 3. do 6. decembra skrčila z {num(r3['radegunda']['snow_cm'], 0)} na {num(r6['radegunda']['snow_cm'], 0)} cm, v Logarski dolini je ostala "
-        f"{num(r3['logarska']['snow_cm'], 0)}–{num(r6['logarska']['snow_cm'], 0)} cm. Mraz torej sneg še drži, počasi pa upada.",
+        f"<strong>Snežna odeja:</strong> Po moji ročni meritvi je v Rečici 1. decembra ob 7.00 ležalo {snow_r['2026-12-01']} cm snega. Od takrat meritve še nisem posodobil. "
+        f"Po podatkih ARSO se je snežna odeja v Radegundi med 3. in 6. decembrom zmanjšala z {num(r3['radegunda']['snow_cm'], 0)} na {num(r6['radegunda']['snow_cm'], 0)} cm, v Logarski dolini pa je ostala med "
+        f"{num(r3['logarska']['snow_cm'], 0)} in {num(r6['logarska']['snow_cm'], 0)} cm. Mraz torej sneg še ohranja, vendar se snežna odeja počasi zmanjšuje.",
     ]
 
     p2 = [
-        "V prejšnjem članku (1. decembra) sem za najhladnejše jutro napovedal četrtek, 3. decembra: model MTR je takrat kazal –8 °C, surov izračun Open-Meteo –5 °C. "
-        "Zdaj lahko napovedi primerjamo z meritvijo.",
+        "V prejšnjem članku, objavljenem 1. decembra, sem kot najhladnejše jutro napovedal četrtek, 3. decembra. "
+        "Model MTR je takrat kazal –8 °C, surovi izračun Open-Meteo pa –5 °C. Zdaj lahko napovedi primerjamo z dejanskimi meritvami.",
         f_check,
-        f"<strong>Najhladneje je bilo že v sredo, 2. decembra ({temp(obs_n['2026-12-02'])}), v četrtek pa precej milejše ({temp(obs_n['2026-12-03'])}).</strong> "
-        f"Za sredo so bili vsi trije viri prevroči: MTR {ti(nights[0]['mtr'])}, Open-Meteo {ti(nights[0]['om'])}, mediana WeatherNext 2 {ti(nights[0]['wn2'])}. Izmerjena vrednost je bila še znotraj pasu MTR in WeatherNext 2, a blizu spodnjega roba. "
-        f"V četrtek je imel prav surov izračun Open-Meteo ({ti(thu['om'])}), mediana WeatherNext 2 je bila {ti(thu['wn2'])}, MTR pa {ti(thu['mtr'])}, torej za {num(abs(err['mtr'][1]))} °C prehladen. "
-        f"Meritev je bila izven pasu MTR (od {num(rnd(thu['mtr'] - thu['mtr_k']), 0)} do {ti(thu['mtr'] + thu['mtr_k'])}).",
+        f"<strong>Najhladneje je bilo že v sredo, 2. decembra ({temp(obs_n['2026-12-02'])}), v četrtek pa je bilo precej mileje ({temp(obs_n['2026-12-03'])}).</strong> "
+        f"Vsi trije viri so za sredo napovedali previsoko temperaturo: MTR {ti(nights[0]['mtr'])}, Open-Meteo {ti(nights[0]['om'])}, mediana WeatherNext 2 pa prav tako {ti(nights[0]['wn2'])}. "
+        "Izmerjena temperatura je bila še znotraj napovedanega pasu MTR in WeatherNext 2, vendar blizu spodnje meje pasu.",
+        f"Za četrtek se je najbolje odrezal surovi izračun Open-Meteo z napovedjo {ti(thu['om'])}. Mediana WeatherNext 2 je bila {ti(thu['wn2'])}, MTR pa je napovedal {ti(thu['mtr'])} "
+        f"(nezaokroženo {temp(thu['mtr'])}), zato je bila njegova napoved za {num(abs(err['mtr'][1]))} °C prehladna. "
+        f"Izmerjena temperatura je bila zunaj napovedanega pasu MTR, ki je segal od {num(rnd(thu['mtr'] - thu['mtr_k']), 0)} do {ti(thu['mtr'] + thu['mtr_k'])}.",
         f"Povprečna absolutna napaka v teh treh nočeh je bila pri WeatherNext 2 {num(mae['wn2'])} °C, pri Open-Meteo {num(mae['om'])} °C in pri MTR {num(mae['mtr'])} °C. "
-        "Za MTR je to slab izid, a so tri noči premalo za sodbo o modelu: o njem odločajo meritve čez mesece, ki jih najdete na "
-        '<a href="/tocnost-napovedi/" style="color:var(--blue)">semaforju točnosti</a>. '
-        f"Poleg tega je šlo za napoved, izdano dva dni vnaprej: dan pozneje, 2. decembra, je MTR za isto jutro napovedal že {temp(sf['tmin'])} (napaka {num(sf['err_tmin'])} °C).",
-        "Prejšnji članek je napovedal tudi, da bo inverzija najmočnejša v četrtek. Ali je bila, ne morem preveriti: višinskih meritev za pretekle dni ne hranim, zato ta del napovedi ostane brez ocene.",
+        "Za MTR je to slab rezultat, vendar tri noči še zdaleč niso dovolj za oceno kakovosti modela. O njegovi uspešnosti odločajo meritve skozi več mesecev, ki jih lahko spremljate na "
+        '<a href="/tocnost-napovedi/" style="color:var(--blue)">semaforju točnosti</a>.',
+        f"Poleg tega je šlo za napoved, izdano dva dni vnaprej. Dan pozneje, 2. decembra, je MTR za isto jutro napovedal že {temp(sf['tmin'])}, kar je pomenilo napako {num(sf['err_tmin'])} °C.",
+        "Prejšnji članek je napovedal tudi, da bo inverzija najmočnejša v četrtek. Ali je bila napoved pravilna, ne morem preveriti. Višinskih meritev za pretekle dni ne hranim, zato ta del napovedi ostaja brez ocene.",
     ]
 
     def lo_hi(d, key):
@@ -579,86 +583,93 @@ def build_article(H, S):
     ew = {mk: em[mk]["2026-12-11"] for mk in em}
     ps = ms['2026-12-11']['p_snow']
     snow_pct = 'manj kot 1 %' if ps < .01 else f"{round(ps * 100)} %"
+    pm = [w['precip_mean'] for w in ew.values()]
     p3 = [
-        "<strong>Kratek odgovor: do srede še mraz, od četrtka milejše, v petek padavine, po vikendu spet hladneje.</strong> "
-        "Za sedem dni naprej imam tri ansamble (ECMWF ENS, GEFS, ICON-EPS) in model MTR, ki pa sega samo do srede. Ansambel je množica izračunov z rahlo spremenjenimi začetnimi pogoji: "
-        "kjer se člani strinjajo, je napoved zanesljivejša, kjer se razhajajo, ne.",
+        "<strong>Kratek odgovor: do srede bo še mrzlo, od četrtka bo mileje, v petek kaže na padavine, ob koncu tedna pa na novo ohladitev.</strong>",
+        "Za sedem dni naprej imam na voljo tri ansamble (ECMWF ENS, GEFS in ICON-EPS) ter model MTR, katerega napoved sega samo do srede. "
+        "Ansambel je skupina več izračunov z nekoliko spremenjenimi začetnimi pogoji. Kjer se člani strinjajo, je napoved zanesljivejša, kjer se razhajajo, pa je negotovost večja.",
         f_ens,
         "<ul>"
-        f"<li><strong>{dn('2026-12-07')} in {dn('2026-12-08')}: še mrzla jutra.</strong> Mediane ansamblov kažejo najnižjo {lo_hi('2026-12-07', 'tmin')} v ponedeljek in {lo_hi('2026-12-08', 'tmin')} v torek. "
-        f"MTR napoveduje {ti(mtr['2026-12-07']['tmin'])} in {ti(mtr['2026-12-08']['tmin'])}; za torek se MTR ({ti(mtr['2026-12-08']['tmin'])}) in surov Open-Meteo ({ti(mtr['2026-12-08']['om_tmin'])}) razhajata za dve stopinji, "
-        f"podobno kot v četrtek. Mediane ansamblov so bližje surovemu izračunu, zato bi bil do {ti(mtr['2026-12-08']['tmin'])} previden. Čez dan bo po medianah ansamblov {rng(med('2026-12-07', 'tmax') + med('2026-12-08', 'tmax'))}.</li>"
-        f"<li><strong>{dn('2026-12-09')} in {dn('2026-12-10')}: milejše, jutra okoli ničle.</strong> Najnižja se po medianah dvigne na {lo_hi('2026-12-09', 'tmin')} v sredo in {lo_hi('2026-12-10', 'tmin')} v četrtek, "
-        f"najvišja doseže {lo_hi('2026-12-10', 'tmax')}. Toplejši zrak prihaja najprej nad dolino; model napoveduje <strong>močno inverzijo</strong> (najmočnejša v sredo), "
-        "zato je v dolini lahko oblačno ali megleno in hladneje kot više.</li>"
-        f"<li><strong>{dn('2026-12-11')}: padavine.</strong> Vsaj 0,2 mm padavin napoveduje {num(round(ew['ecmwf']['p_wet'] * 100), 0)} % članov ECMWF ENS, {num(round(ew['gefs']['p_wet'] * 100), 0)} % GEFS "
-        f"in {num(round(ew['icon']['p_wet'] * 100), 0)} % ICON-EPS; povprečna količina je od {num(min(w['precip_mean'] for w in ew.values()))} do {num(max(w['precip_mean'] for w in ew.values()))} mm. "
-        f"Pri teh temperaturah bo večinoma dež. Mediana najnižje temperature je pri ECMWF ENS {ti(ew['ecmwf']['tmin_p50'])}, zato moker sneg v hladnejšem delu ansambla ni izključen; model MTR snega "
-        f"({snow_pct} možnosti za nov sneg ≥ 1 cm v Gornjem Gradu) ne pričakuje. Postaja snega ne meri.</li>"
-        f"<li><strong>{dn('2026-12-12')} in {dn('2026-12-13')}: ohladitev.</strong> Mediane najnižje temperature so v soboto {lo_hi('2026-12-12', 'tmin')}; v nedeljo je pri ECMWF ENS {ti(em['ecmwf']['2026-12-13']['tmin_p50'])} "
-        f"in pri GEFS {ti(em['gefs']['2026-12-13']['tmin_p50'])}. Delež članov z zmrzaljo je tedaj od {num(round(min(em['ecmwf']['2026-12-12']['p_frost'], em['gefs']['2026-12-12']['p_frost']) * 100), 0)} do "
+        f"<li><strong>{dnc('2026-12-07')}, in {_DAN_IM[1]}, 8. 12.: še mrzla jutra.</strong> Mediane ansamblov kažejo najnižje temperature {lo_hi('2026-12-07', 'tmin')} v ponedeljek in {lo_hi('2026-12-08', 'tmin')} v torek. "
+        f"MTR napoveduje {ti(mtr['2026-12-07']['tmin'])} in {ti(mtr['2026-12-08']['tmin'])}. Za torek se napoved MTR ({ti(mtr['2026-12-08']['tmin'])}) in surovi izračun Open-Meteo ({ti(mtr['2026-12-08']['om_tmin'])}) razlikujeta za dve stopinji, "
+        f"podobno kot v četrtek. Mediane ansamblov so bližje surovemu izračunu, zato bi bil pri napovedi {ti(mtr['2026-12-08']['tmin'])} previden. "
+        f"Najvišje dnevne temperature bodo po medianah ansamblov med {num(rnd(min(med('2026-12-07', 'tmax') + med('2026-12-08', 'tmax'))), 0)} in {ti(max(med('2026-12-07', 'tmax') + med('2026-12-08', 'tmax')))}.</li>"
+        f"<li><strong>{dnc('2026-12-09')}, in {_DAN_IM[3]}, 10. 12.: mileje, jutra okoli ničle.</strong> Mediana najnižje temperature se bo v sredo dvignila na {lo_hi('2026-12-09', 'tmin')}, v četrtek pa bo {lo_hi('2026-12-10', 'tmin').replace('od ', 'med ').replace(' do ', ' in ')}. "
+        f"Najvišje temperature bodo dosegle {lo_hi('2026-12-10', 'tmax')}. Toplejši zrak bo najprej pritekal v višje plasti nad dolino. Model napoveduje <strong>močno temperaturno inverzijo</strong>, najizrazitejšo v sredo. "
+        "Zato bo lahko v dolini oblačno ali megleno, drugod po višjih legah pa topleje.</li>"
+        f"<li><strong>{dnc('2026-12-11')}: padavine.</strong> Vsaj 0,2 mm padavin napoveduje {num(round(ew['ecmwf']['p_wet'] * 100), 0)} % članov ECMWF ENS, {num(round(ew['gefs']['p_wet'] * 100), 0)} % članov GEFS "
+        f"in {num(round(ew['icon']['p_wet'] * 100), 0)} % članov ICON-EPS. Povprečna napovedana količina znaša od {num(min(pm))} do {num(max(pm))} mm. "
+        f"Glede na mediane najvišjih temperatur (od {num(min(w['tmax_p50'] for w in ew.values()))} do {num(max(w['tmax_p50'] for w in ew.values()))} °C) bo večinoma deževalo. "
+        f"Mediana najnižje temperature pri ECMWF ENS je {ti(ew['ecmwf']['tmin_p50'])}, zato v hladnejšem delu ansambla mokri sneg ni izključen. "
+        f"Model MTR sneženja ne pričakuje: verjetnost novega snega v količini vsaj 1 cm v Gornjem Gradu ocenjuje na {snow_pct}. Postaja IREICA1 snežne odeje ne meri.</li>"
+        f"<li><strong>{dnc('2026-12-12')}, in {_DAN_IM[6]}, 13. 12.: nova ohladitev.</strong> Mediane najnižjih temperatur bodo v soboto {lo_hi('2026-12-12', 'tmin').replace('od ', 'od ')}. "
+        f"V nedeljo bo mediana pri ECMWF ENS {ti(em['ecmwf']['2026-12-13']['tmin_p50'])}, pri GEFS pa {ti(em['gefs']['2026-12-13']['tmin_p50'])}. "
+        f"Delež članov z napovedano zmrzaljo bo od {num(round(min(em['ecmwf']['2026-12-12']['p_frost'], em['gefs']['2026-12-12']['p_frost']) * 100), 0)} do "
         f"{num(round(max(em['ecmwf']['2026-12-13']['p_frost'], em['gefs']['2026-12-13']['p_frost']) * 100), 0)} %. "
-        f"Razpon je velik: pri ECMWF ENS sega pas za nedeljo do {ti(em['ecmwf']['2026-12-13']['tmin_p10'])}.</li>"
+        f"Razpon med napovedmi je velik: pri ECMWF ENS sega pas za nedeljo vse do {ti(em['ecmwf']['2026-12-13']['tmin_p10'])}.</li>"
         "</ul>",
     ]
 
     p4 = [
-        "V teh dneh vlada visok tlak (dnevno povprečje na postaji je od 1. decembra vsak dan nad 1033 hPa), ki ob jasnih in mirnih nočeh ali pod nizko oblačnostjo krepi mraz v dolini. Za nadaljevanje po 13. decembru gledam še tri širše kazalnike. "
-        'Podrobneje jih razlagata strani <a href="/indeksi/" style="color:var(--blue)">Indeksi AO, NAO in ENSO</a> in <a href="/stratosfera/" style="color:var(--blue)">Stratosfera</a>.',
+        "V teh dneh vztraja visok zračni tlak. Dnevno povprečje na postaji je od 1. decembra vsak dan preseglo 1033 hPa. "
+        "Ob jasnih in mirnih nočeh ali pod nizko oblačnostjo takšne razmere spodbujajo kopičenje hladnega zraka v dolini.",
+        "Za obdobje po 13. decembru spremljam še tri širše kazalnike. "
+        'Podrobneje jih razlagata strani <a href="/indeksi/" style="color:var(--blue)">Indeksi AO, NAO in ENSO</a> ter <a href="/stratosfera/" style="color:var(--blue)">Stratosfera</a>.',
         f_ao,
-        f"<strong>Arktična oscilacija</strong> je danes približno {num(aof['2026-12-06']['mean'])} (negativna), do 9. decembra naj bi se izravnala okoli nič, "
-        f"proti 18. decembru pa naj bi ansambel GEFS v povprečju kazal okoli +{num(aof['2026-12-18']['mean'])}. Pas P10–P90 je takrat širok: od {num(aof['2026-12-18']['p10'])} do +{num(aof['2026-12-18']['p90'])}. "
-        f"<strong>NAO</strong> je danes +{num(nf['2026-12-06']['mean'])} (pozitivna), okoli 12. decembra se izravna, do 21. decembra pa se vrne na okoli +{num(nf['2026-12-21']['mean'])}. "
-        "Izmerjena vrednost (NOAA CPC) in napoved (GEFS) sta iz različnih virov, zato skok med 4. in 6. decembrom (z +0,8 na –1,0) beri previdno.",
-        f"<strong>Polarni vrtinec</strong> se je po zelo šibkem novembru, ko je zahodnik na 10 hPa pri 60 °N 12. novembra padel na {num(u_min[1], 1)} m/s, krepko okrepil: "
-        f"5. decembra je bil {num(u_now, 1)} m/s, GFS pa ga do 16. decembra napoveduje na {num(fcs['2026-12-16'], 1)} m/s. Obrata (SSW) v napovedi ni.",
-        "Iz teh podatkov ne bi sklepal, da nas čaka dolg mraz do božiča, ni pa tudi signala za dolgotrajno otoplitev. Po splošnem pravilu pozitiven AO in NAO ter močan vrtinec pomenijo hiter zahodnik in milejše, vlažnejše vreme, "
-        "negativen AO pa več prodorov hladnega zraka. Za dolino v Rečici te zveze nismo preverjali, ansambel po 13. decembru pa se močno razhaja, zato jo jemljem kot namig, ne kot napoved.",
+        f"<strong>Arktična oscilacija (AO)</strong> je danes približno {num(aof['2026-12-06']['mean'])}, torej negativna. Do 9. decembra naj bi se približala ničli, okoli 18. decembra pa naj bi povprečje ansambla GEFS znašalo približno +{num(aof['2026-12-18']['mean'])}. "
+        f"Pas P10–P90 je takrat širok: od {num(aof['2026-12-18']['p10'])} do +{num(aof['2026-12-18']['p90'])}. "
+        "Izmerjena vrednost AO (NOAA CPC) in napoved GEFS izhajata iz različnih virov, zato skok med 4. in 6. decembrom (z +0,8 na –1,0) berite previdno.",
+        f"<strong>Severnoatlantska oscilacija (NAO)</strong> je danes +{num(nf['2026-12-06']['mean'])}, torej pozitivna. Okoli 12. decembra naj bi se približala ničli, do 21. decembra pa naj bi se vrnila na približno +{num(nf['2026-12-21']['mean'])}.",
+        f"<strong>Polarni vrtinec</strong> se je po zelo šibkem novembru, ko je hitrost zahodnega zonalnega vetra na višini 10 hPa pri 60° severne zemljepisne širine 12. novembra padla na {num(u_min[1], 1)} m/s, močno okrepil. "
+        f"Petega decembra je znašala {num(u_now, 1)} m/s, model GFS pa do 16. decembra napoveduje povečanje na {num(fcs['2026-12-16'], 1)} m/s. Nenadne stratosferske otoplitve (SSW) v napovedi ni.",
+        "Iz teh podatkov ne bi sklepal, da nas čaka dolgotrajen mraz vse do božiča. Prav tako ni jasnega signala za dolgotrajno otoplitev. "
+        "Po splošnem pravilu pozitivna AO in NAO ter močan polarni vrtinec pomenijo močnejši zahodni zračni tok in pogosto milejše, vlažnejše vreme, negativna AO pa je povezana z večjo možnostjo prodorov hladnega zraka proti jugu. "
+        "Za dolino v Rečici teh povezav nismo posebej preverjali, ansambel pa se po 13. decembru močno razhaja. Zato naj vam ti kazalniki služijo kot širši namig, ne kot konkretna napoved za našo dolino.",
     ]
 
     p5 = [
         "<ul>"
-        "<li><strong>Cesta:</strong> model poledice za Rečico kaže »visoko« od danes do četrtka in »srednje« v petek in soboto. Gre za ohlajanje cestišča, ne za žled (ta je po modelu vse dni »nizek«). "
-        'Postaja temperature cestišča ne meri. Več na <a href="/zima/poledica/" style="color:var(--blue)">strani o poledici</a>, stanje cest na <a href="https://www.promet.si/" style="color:var(--blue)">promet.si</a>. '
-        "V petek bodite posebej pozorni: padavine pridejo ob temperaturi okoli ničle.</li>"
-        "<li><strong>Kurjenje:</strong> <a href=\"/zima/kurilni-semafor/\" style=\"color:var(--blue)\">kurilni semafor</a> kaže »srednje« danes in jutri, od torka do petka pa »visoko« (jakost inverzije po modelu "
-        f"{num(rnd(inv['2026-12-08']['inversion_strength_c']), 0)}, {num(rnd(inv['2026-12-09']['inversion_strength_c']), 0)}, {num(rnd(inv['2026-12-10']['inversion_strength_c']), 0)} in {num(rnd(inv['2026-12-11']['inversion_strength_c']), 0)} °C od torka do petka). "
-        "Ob inverziji in brez vetra dim ostane v dolini; kurite suha drva in ne več, kot je nujno.</li>"
-        "<li><strong>Nad meglo:</strong> kdor pogreša sonce, naj poišče višino nad inverzijsko plastjo; "
-        '<a href="/zima/nad-meglo/" style="color:var(--blue)">Nad meglo</a> pokaže, do kod seže megla.</li>'
-        "<li><strong>Vrt in balkon:</strong> v ponedeljek in torek še pokrijte občutljive rastline; mraz se vrača ob koncu tedna.</li>"
-        f'<li><strong>Preizkusite sami:</strong> v ponedeljek v igri <a href="{SITE}/napovej/" style="color:var(--blue)">Prehiti model</a> napovejte najnižjo temperaturo za torek zjutraj. '
-        f"MTR napoveduje {ti(mtr['2026-12-08']['tmin'])}, Open-Meteo {ti(mtr['2026-12-08']['om_tmin'])}. Zjutraj bo postaja povedala, kdo je imel prav.</li>"
+        "<li><strong>Cesta:</strong> Model poledice za Rečico kaže visoko stopnjo tveganja od danes do četrtka ter srednjo v petek in soboto. Gre za oceno ohlajanja cestišča, ne za žled, katerega tveganje model vse dni ocenjuje kot nizko. "
+        'Postaja temperature cestišča ne meri. Več informacij najdete na <a href="/zima/poledica/" style="color:var(--blue)">strani o poledici</a>, stanje cest pa spremljajte na <a href="https://www.promet.si/" style="color:var(--blue)">promet.si</a>. '
+        "V petek bodite posebej pozorni, saj bodo padavine nastopile ob temperaturah okoli ničle.</li>"
+        "<li><strong>Kurjenje:</strong> <a href=\"/zima/kurilni-semafor/\" style=\"color:var(--blue)\">Kurilni semafor</a> kaže srednjo stopnjo danes in jutri, od torka do petka pa visoko. "
+        f"Modelirana jakost temperaturne inverzije znaša od torka do petka {num(rnd(inv['2026-12-08']['inversion_strength_c']), 0)}, {num(rnd(inv['2026-12-09']['inversion_strength_c']), 0)}, {num(rnd(inv['2026-12-10']['inversion_strength_c']), 0)} in {num(rnd(inv['2026-12-11']['inversion_strength_c']), 0)} °C. "
+        "Ob inverziji in brezvetrju se dim zadržuje v dolini. Kurite s suhimi drvmi in ne več, kot je nujno.</li>"
+        "<li><strong>Nad meglo:</strong> Če pogrešate sonce, poiščite višje lege nad inverzijsko plastjo. "
+        'Stran <a href="/zima/nad-meglo/" style="color:var(--blue)">Nad meglo</a> prikazuje, do katere višine sega megla.</li>'
+        "<li><strong>Vrt in balkon:</strong> V ponedeljek in torek še zaščitite občutljive rastline. Mraz se vrača ob koncu tedna.</li>"
+        f'<li><strong>Preizkusite se:</strong> V ponedeljek v igri <a href="{SITE}/napovej/" style="color:var(--blue)">Prehiti model</a> napovejte najnižjo temperaturo za torkovo jutro. '
+        f"MTR napoveduje {ti(mtr['2026-12-08']['tmin'])}, Open-Meteo pa {ti(mtr['2026-12-08']['om_tmin'])}. Zjutraj bo postaja pokazala, kdo je imel prav.</li>"
         "</ul>",
     ]
     omejitve = [
         "<ul>"
-        "<li><strong>Napoved ni meritev.</strong> Vse napovedi so z dne 6. decembra (MTR: izdaja ob 14.55). Sedem dni naprej se lahko precej spremeni. "
-        "MTR je poskusni model, Open-Meteo, ECMWF, NOAA in DWD so tuji viri. Nič od tega ni uradno vremensko opozorilo; za uradna opozorila spremljajte "
+        "<li><strong>Napoved ni meritev.</strong> Vse napovedi so z dne 6. decembra (MTR: izdaja ob 14.55). Napoved za sedem dni vnaprej se lahko še precej spremeni. "
+        "MTR je poskusni model, Open-Meteo, ECMWF, NOAA in DWD pa so tuji viri. Nobeden od teh podatkov ni uradno vremensko opozorilo. Za uradna opozorila spremljajte "
         '<a href="https://vreme.arso.gov.si/napoved" style="color:var(--blue)">ARSO</a>.</li>'
-        "<li><strong>Ansambli niso popravljeni za dolino.</strong> Računajo na mreži 0,25°, zato so ob jasnih in mirnih nočeh običajno prevroči. MTR ta popravek pozna, a je v treh preverjenih nočeh naredil večjo napako kot surov izračun.</li>"
-        "<li><strong>Danes ni cel dan.</strong> Najnižja in najvišja temperatura danes veljata do 20. ure; arhiv postaje dan zaključi jutri. Povprečja 1.–5. decembra so izračunana samo iz zaključenih dni.</li>"
-        "<li><strong>Višinske postaje niso primerjava na istem mestu.</strong> Krvavec, Rogla, Radegunda in Logarska dolina so različni kraji (do 30 km narazen); razlike kažejo smer, ne vrednosti inverzije.</li>"
-        "<li><strong>Kazalniki AO, NAO in stratosfera so ozadje.</strong> Za Rečico njihove napovedne moči nismo izmerili.</li>"
-        "<li><strong>Ena postaja, sedem decembrov.</strong> Postaja stoji na dnu doline in meri od novembra 2019. »Najhladnejši začetek« velja za ta zapis, ne za dolgo podnebno obdobje.</li>"
+        "<li><strong>Ansambli niso prilagojeni razmeram v dolini.</strong> Računajo na mreži z ločljivostjo 0,25°, zato so ob jasnih in mirnih nočeh njihove napovedi za našo dolino običajno previsoke. "
+        "MTR takšen popravek upošteva, vendar je v treh preverjenih nočeh naredil večjo napako kot surovi izračun.</li>"
+        "<li><strong>Današnji dan še ni končan.</strong> Najnižja in najvišja temperatura za danes veljata do 20. ure. Arhiv postaje dan zaključi jutri. Povprečja za obdobje od 1. do 5. decembra so izračunana samo iz zaključenih dni.</li>"
+        "<li><strong>Višinske postaje niso na isti lokaciji.</strong> Krvavec, Rogla, Radegunda in Logarska dolina so različni kraji, oddaljeni do 30 km. Njihove temperaturne razlike kažejo splošno sliko, ne pa natančne vrednosti inverzije.</li>"
+        "<li><strong>Kazalniki AO, NAO in stratosferske razmere so širše ozadje.</strong> Njihove napovedne moči za Rečico nismo izmerili.</li>"
+        "<li><strong>Ena postaja, sedem decembrov.</strong> Postaja stoji na dnu doline in meri od novembra 2019. Trditev o najhladnejšem začetku decembra velja za to obdobje meritev, ne za dolgo podnebno obdobje.</li>"
         "<li><strong>Članek je posnetek stanja na dan objave.</strong> Besedilo se ne posodablja samodejno.</li>"
         "</ul>",
-        '<p class="vs-note" style="margin-top:1.5rem"><strong>Uporaba vsebine:</strong> Besedilo, grafe in podatke lahko povzemate samo z '
-        'navedbo avtorja (Filip Eremita, Meteorec) in neposredno povezavo na ta članek. Za prepis ali vdelavo grafov in izračunov se '
-        'predhodno dogovorite z avtorjem.</p>',
+        '<p class="vs-note" style="margin-top:1.5rem"><strong>Uporaba vsebine:</strong> Besedilo, grafe in podatke lahko povzemate le ob navedbi avtorja (Filip Eremita, Meteorec) in neposredne povezave na ta članek. '
+        'Za prepis ali vdelavo grafov in izračunov se predhodno dogovorite z avtorjem.</p>',
     ]
     title = "Mrzel začetek decembra in obeti za naslednji teden"
     assert len(title) <= 60, len(title)
-    desc = (f"Prvih pet dni decembra je bilo v Rečici najhladnejših od 2019: povprečno {num(a26)} °C, najnižja {num(low('2026-12-02'))} °C. "
-            "Kaj kažejo ansambli za naslednji teden?")
+    desc = (f"Prvih pet dni decembra je bilo v Rečici najhladnejših od leta 2019: povprečno {num(a26)} °C, najnižja {num(low('2026-12-02'))} °C. "
+            "Kaj za naslednji teden kažejo ansambli?")
     assert len(desc) <= 160, len(desc)
     sections = [
         {"label": "01 — izmerjeno", "heading": "Najhladnejši začetek decembra, odkar postaja meri", "id": "izmerjeno", "paragraphs": p1},
         {"label": "02 — preverjanje", "heading": "Napoved z 1. decembra: sreda je bila hladnejša, četrtek milejši", "id": "preverjanje", "paragraphs": p2},
-        {"label": "03 — naslednji teden", "heading": "Do srede še mraz, v petek padavine, po vikendu spet hladneje", "id": "teden", "paragraphs": p3},
-        {"label": "04 — širša slika", "heading": "Za dolg mraz do božiča v kazalnikih ni signala", "id": "sirsa-slika", "paragraphs": p4},
+        {"label": "03 — naslednji teden", "heading": "Do srede še mraz, v petek padavine, ob koncu tedna spet hladneje", "id": "teden", "paragraphs": p3},
+        {"label": "04 — širša slika", "heading": "Za dolgotrajen mraz do božiča v kazalnikih ni jasnega signala", "id": "sirsa-slika", "paragraphs": p4},
         {"label": "05 — praktično", "heading": "Kaj lahko naredite?", "id": "prakticno", "paragraphs": p5},
-        {"label": "06 — omejitve", "heading": "Česa podatki ne povedo", "id": "omejitve", "paragraphs": omejitve},
+        {"label": "06 — omejitve", "heading": "Česa podatki ne povedo?", "id": "omejitve", "paragraphs": omejitve},
     ]
 
     def nb(h):                                    # »0 °C«, »48 %« se ne smeta prelomiti čez vrstico
@@ -671,10 +682,10 @@ def build_article(H, S):
         "tags": ["mraz", "december", "zmrzal", "napoved", "podatki"],
         "section_label": "Podatkovna analiza", "og_photo": "night-fog-valley", "og_accent_hex": "#22d3ee",
         "lead": lead, "sections": sections, "callout": None,
-        "sources_note": ("Viri: postaja IREICA1 (najnižja, najvišja in povprečna dnevna temperatura ter tlak od 7. 11. 2019 do 5. 12. 2026 in potek 6. 12. do 20. ure, samo zunanji senzor; ročna meritev snega v Rečici); "
+        "sources_note": ("Viri: postaja IREICA1 (najnižja, najvišja in povprečna dnevna temperatura ter zračni tlak od 7. 11. 2019 do 5. 12. 2026; potek meritev 6. 12. do 20. ure, samo zunanji senzor; ročna meritev snega v Rečici); "
                          "model MTR (živa napoved, izdana 6. 12. 2026); Open-Meteo (napoved in ansambli ECMWF ENS, GEFS in ICON-EPS, zajem 6. 12.); Google WeatherNext 2 (prek Open-Meteo); "
-                         "ARSO (višina snežne odeje in temperatura na postajah Krvavec, Rogla, Radegunda, Logarska dolina, 3. in 6. 12.); DRSI (ceste.si: Črnivec in Gornji Grad, 6. 12. 2026); "
-                         "NOAA CPC in GEFS (AO, NAO); NOAA GFS (zonalni veter na 10 hPa pri 60 °N); izračuni za zimo (inverzija, poledica, žled) po Open-Meteo."),
+                         "ARSO (višina snežne odeje in temperatura na postajah Krvavec, Rogla, Radegunda in Logarska dolina, 3. in 6. 12.); DRSI (ceste.si: Črnivec in Gornji Grad, 6. 12. 2026); "
+                         "NOAA CPC in GEFS (AO, NAO); NOAA GFS (zonalni veter na 10 hPa pri 60° severne zemljepisne širine); izračuni za zimo (inverzija, poledica, žled) po Open-Meteo."),
     }
 
 
