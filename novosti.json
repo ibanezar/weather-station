@@ -20,6 +20,16 @@
     "years_covered": 7
   },
   {
+    "type": "susa",
+    "date": "2026-11-29",
+    "end_date": "2026-12-05",
+    "value": 7.0,
+    "param": "precipTotal",
+    "label": "Sušno obdobje (7 dni)",
+    "slug": "susa-2026-11-29",
+    "duration": 7
+  },
+  {
     "type": "prvi-sneg",
     "date": "2026-11-26",
     "value": 11.0,
