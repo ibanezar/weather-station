@@ -5,8 +5,20 @@
     <link>https://meteorec.si/blog/</link>
     <description>Vremenski povzetki, rekordi in analize iz Rečice ob Savinji (postaja IREICA1).</description>
     <language>sl</language>
-    <lastBuildDate>Tue, 01 Dec 2026 23:46:22 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 19:24:03 +0000</lastBuildDate>
     <atom:link href="https://meteorec.si/blog/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Mrzel začetek decembra in obeti za naslednji teden</title>
+      <link>https://meteorec.si/blog/mrzel-zacetek-decembra-obeti-1206.html</link>
+      <guid isPermaLink="true">https://meteorec.si/blog/mrzel-zacetek-decembra-obeti-1206.html</guid>
+      <pubDate>Sun, 06 Dec 2026 08:00:00 +0000</pubDate>
+      <description>Prvih pet dni decembra je bilo v Rečici najhladnejših od 2019: povprečno –2,2 °C, najnižja –8,5 °C. Kaj kažejo ansambli za naslednji teden?</description>
+      <category>mraz</category>
+      <category>december</category>
+      <category>zmrzal</category>
+      <category>napoved</category>
+      <category>podatki</category>
+    </item>
     <item>
       <title>Test napovedi: november 2026 — zmagal ICON</title>
       <link>https://meteorec.si/blog/test-napovedi-2026-11.html</link>

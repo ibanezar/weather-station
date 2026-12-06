@@ -1,0 +1,121 @@
+Mrzel začetek decembra in obeti za naslednji teden
+
+META OPIS: Prvih pet dni decembra je bilo v Rečici najhladnejših od 2019: povprečno –2,2 °C, najnižja –8,5 °C. Kaj kažejo ansambli za naslednji teden?
+
+UVOD
+Prvih pet dni decembra je postaja v Rečici izmerila povprečno –2,2 °C. To je najhladnejši začetek decembra, odkar postaja meri (od novembra 2019); v prejšnjih sedmih letih je bilo v teh dneh povprečno 1,0 °C. Najnižja temperatura je bila –8,5 °C v sredo, 2. decembra. Mraz bo do srede še vztrajal, nato bo milejše, v petek kaže na padavine, ob koncu tedna pa spet na ohladitev.
+
+01 — IZMERJENO -- Najhladnejši začetek decembra, odkar postaja meri
+
+Kratek odgovor: da, tako mrzlega začetka decembra postaja še ni izmerila. Povprečna dnevna temperatura od 1. do 5. decembra je bila –2,2 °C. Drugi najhladnejši je bil leta 2020 (–1,5 °C), najtoplejši leta 2022 (2,5 °C). Vseh pet noči je bilo z zmrzaljo, najhladnejša pa je bila 2. decembra: –8,5 °C. Tako hladno med 1. novembrom in 5. decembrom v letih 2019–2026 še ni bilo (prej –7,5 °C, 1. 12. 2020).
+
+–2,2 °Cpovprečna temperatura od 1. do 5. decembra. V prejšnjih sedmih letih je bilo v teh dneh povprečno 1,0 °C.
+
+–8,5 °Cnajhladnejša noč, 2. decembra. Hladnejša je bila nazadnje 12. januarja (–14,2 °C).
+
+13 nočizapored z najnižjo temperaturo 0 °C ali manj, od 23. novembra do 5. decembra.
+
+1037 hPanajvečji zračni tlak danes. Višji je bil v 20 od 2082 dni meritev.
+
+Najnižja in najvišja temperatura vsakega dne od 26. novembra
+
+dan z najvišjo temperaturo pod 0 °C ostali dnevi danes, do 20. ure
+
+Vsak stolpec sega od najnižje do najvišje temperature dneva, izmerjene z zunanjim senzorjem postaje IREICA1. Današnji dan še ni končan; črtkana oznaka velja do 20. ure.
+
+Mraz ni prišel čez noč. Od 23. novembra je vsaka noč 0 °C ali hladnejša, to je 13 noči zapored. Od 26. novembra se je čez dan ogrelo nad ničlo vse dni razen 1. decembra, ko je bila najvišja temperatura –1,7 °C, in danes: do 20. ure je bila najvišja –1,1 °C.
+
+Povprečna dnevna temperatura od 1. do 5. decembra po letih
+
+2026 2019–2025 povprečje 2019–2025: 1,0 °C
+
+Postaja meri od novembra 2019, zato je v zapisu sedem prejšnjih decembrov. Vsak stolpec je povprečje petih dnevnih povprečij.
+
+Danes se temperatura skoraj ni premaknila. Od polnoči do 20. ure je bila med –2,8 °C in –1,1 °C, vlaga 93–96 %, zračni tlak pa je dosegel 1037 hPa. Takšen potek (visok tlak, vlažen zrak, skoraj nobenega dnevnega nihanja) običajno pomeni, da hladen zrak leži na dnu doline in se ne premeša.
+
+Meritve ARSO ob 15.20 to podpirajo: na Krvavcu (1740 m) je bilo –0,7 °C, na Rogli (1495 m) –3,8 °C, v Radegundi (794 m) –4,9 °C in v Logarski dolini (776 m) –7,5 °C. Zrak na Krvavcu je bil torej 4,2 °C toplejši kot v Radegundi, čeprav je skoraj 950 m više, kjer bi običajno pričakovali okoli 6 °C hladneje. To je znak inverzije, a so postaje približno 30 km narazen, zato ne gre za natančno meritev. Na Črnivcu (903 m) danes inverzije ni bilo: DRSI je izmeril najnižjo –5,4 °C in najvišjo –4,2 °C, v Gornjem Gradu (428 m) pa –2,8 °C in –1,5 °C. Vir: ARSO, DRSI.
+
+Sneg: po moji ročni meritvi je v Rečici 1. decembra ob 7.00 ležalo 5 cm, od takrat meritve nisem dodal. Po ARSO se je odeja v Radegundi od 3. do 6. decembra skrčila z 8 na 6 cm, v Logarski dolini je ostala 11–12 cm. Mraz torej sneg še drži, počasi pa upada.
+
+02 — PREVERJANJE -- Napoved z 1. decembra: sreda je bila hladnejša, četrtek milejši
+
+V prejšnjem članku (1. decembra) sem za najhladnejše jutro napovedal četrtek, 3. decembra: model MTR je takrat kazal –8 °C, surov izračun Open-Meteo –5 °C. Zdaj lahko napovedi primerjamo z meritvijo.
+
+Napoved z 1. decembra in izmerjena najnižja temperatura
+
+MTR: točka in pas ±1,28 SD Open-Meteo: surov izračun WN2: mediana in pas P10–P90 izmerjeno (postaja IREICA1)
+
+Navpična bela črta je meritev. Pasovi so negotovost napovedi: pri MTR ±1,28 standardnega odklona napake modela, pri WeatherNext 2 razpon med 10. in 90. percentilom 64 članov. Vse napovedi so bile izdane 1. decembra (MTR ob 8.15), za vodilni čas od enega do treh dni.
+
+Najhladneje je bilo že v sredo, 2. decembra (–8,5 °C), v četrtek pa precej milejše (–5,4 °C). Za sredo so bili vsi trije viri prevroči: MTR –7 °C, Open-Meteo –7 °C, mediana WeatherNext 2 –7 °C. Izmerjena vrednost je bila še znotraj pasu MTR in WeatherNext 2, a blizu spodnjega roba. V četrtek je imel prav surov izračun Open-Meteo (–5 °C), mediana WeatherNext 2 je bila –6 °C, MTR pa –8 °C, torej za 2,9 °C prehladen. Meritev je bila izven pasu MTR (od –10 do –6 °C).
+
+Povprečna absolutna napaka v teh treh nočeh je bila pri WeatherNext 2 1,0 °C, pri Open-Meteo 1,2 °C in pri MTR 2,1 °C. Za MTR je to slab izid, a so tri noči premalo za sodbo o modelu: o njem odločajo meritve čez mesece, ki jih najdete na semaforju točnosti. Poleg tega je šlo za napoved, izdano dva dni vnaprej: dan pozneje, 2. decembra, je MTR za isto jutro napovedal že –6,3 °C (napaka 0,9 °C).
+
+Prejšnji članek je napovedal tudi, da bo inverzija najmočnejša v četrtek. Ali je bila, ne morem preveriti: višinskih meritev za pretekle dni ne hranim, zato ta del napovedi ostane brez ocene.
+
+03 — NASLEDNJI TEDEN -- Do srede še mraz, v petek padavine, po vikendu spet hladneje
+
+Kratek odgovor: do srede še mraz, od četrtka milejše, v petek padavine, po vikendu spet hladneje. Za sedem dni naprej imam tri ansamble (ECMWF ENS, GEFS, ICON-EPS) in model MTR, ki pa sega samo do srede. Ansambel je množica izračunov z rahlo spremenjenimi začetnimi pogoji: kjer se člani strinjajo, je napoved zanesljivejša, kjer se razhajajo, ne.
+
+Napoved za 7.–13. december: trije ansambli in model MTR
+
+ECMWF ENS (51 članov) GEFS (31) ICON-EPS (40) MTR (do 9. 12.)
+
+Pika je mediana članov ansambla, črta pas od 10. do 90. percentila; za ICON-EPS je 13. 12. izven dosega. Ansambli računajo na grobi mreži (0,25°), zato na dnu ozke doline ob jasnih in mirnih nočeh niso brez popravka: postaja je tedaj običajno hladnejša.
+
+ponedeljek, 7. 12. in torek, 8. 12.: še mrzla jutra. Mediane ansamblov kažejo najnižjo od –4 do –3 °C v ponedeljek in od –5 do –2 °C v torek. MTR napoveduje –4 °C in –6 °C; za torek se MTR (–6 °C) in surov Open-Meteo (–4 °C) razhajata za dve stopinji, podobno kot v četrtek. Mediane ansamblov so bližje surovemu izračunu, zato bi bil do –6 °C previden. Čez dan bo po medianah ansamblov od 2 do 7 °C.
+
+sreda, 9. 12. in četrtek, 10. 12.: milejše, jutra okoli ničle. Najnižja se po medianah dvigne na 0 °C v sredo in od –1 do 0 °C v četrtek, najvišja doseže od 6 do 7 °C. Toplejši zrak prihaja najprej nad dolino; model napoveduje močno inverzijo (najmočnejša v sredo), zato je v dolini lahko oblačno ali megleno in hladneje kot više.
+
+petek, 11. 12.: padavine. Vsaj 0,2 mm padavin napoveduje 80 % članov ECMWF ENS, 68 % GEFS in 48 % ICON-EPS; povprečna količina je od 1,5 do 4,5 mm. Pri teh temperaturah bo večinoma dež. Mediana najnižje temperature je pri ECMWF ENS –2 °C, zato moker sneg v hladnejšem delu ansambla ni izključen; model MTR snega (manj kot 1 % možnosti za nov sneg ≥ 1 cm v Gornjem Gradu) ne pričakuje. Postaja snega ne meri.
+
+sobota, 12. 12. in nedelja, 13. 12.: ohladitev. Mediane najnižje temperature so v soboto od –4 do –2 °C; v nedeljo je pri ECMWF ENS –6 °C in pri GEFS –4 °C. Delež članov z zmrzaljo je tedaj od 74 do 98 %. Razpon je velik: pri ECMWF ENS sega pas za nedeljo do –9 °C.
+
+04 — ŠIRŠA SLIKA -- Za dolg mraz do božiča v kazalnikih ni signala
+
+V teh dneh vlada visok tlak (dnevno povprečje na postaji je od 1. decembra vsak dan nad 1033 hPa), ki ob jasnih in mirnih nočeh ali pod nizko oblačnostjo krepi mraz v dolini. Za nadaljevanje po 13. decembru gledam še tri širše kazalnike. Podrobneje jih razlagata strani Indeksi AO, NAO in ENSO in Stratosfera.
+
+Arktična oscilacija: izmerjeno in napoved GEFS do 21. decembra
+
+izmerjeno (NOAA CPC) napoved GEFS: povprečje članov pas P10–P90
+
+Negativen indeks pomeni večjo možnost prodorov hladnega zraka proti jugu, pozitiven močnejši zahodnik in pogosto milejše vreme v srednji Evropi. Pas se po 13. decembru zelo razširi: ansambel ne kaže jasne smeri.
+
+Arktična oscilacija je danes približno –1,0 (negativna), do 9. decembra naj bi se izravnala okoli nič, proti 18. decembru pa naj bi ansambel GEFS v povprečju kazal okoli +1,0. Pas P10–P90 je takrat širok: od –1,0 do +3,0. NAO je danes +0,8 (pozitivna), okoli 12. decembra se izravna, do 21. decembra pa se vrne na okoli +0,5. Izmerjena vrednost (NOAA CPC) in napoved (GEFS) sta iz različnih virov, zato skok med 4. in 6. decembrom (z +0,8 na –1,0) beri previdno.
+
+Polarni vrtinec se je po zelo šibkem novembru, ko je zahodnik na 10 hPa pri 60 °N 12. novembra padel na –3,3 m/s, krepko okrepil: 5. decembra je bil 31,4 m/s, GFS pa ga do 16. decembra napoveduje na 43,9 m/s. Obrata (SSW) v napovedi ni.
+
+Iz teh podatkov ne bi sklepal, da nas čaka dolg mraz do božiča, ni pa tudi signala za dolgotrajno otoplitev. Po splošnem pravilu pozitiven AO in NAO ter močan vrtinec pomenijo hiter zahodnik in milejše, vlažnejše vreme, negativen AO pa več prodorov hladnega zraka. Za dolino v Rečici te zveze nismo preverjali, ansambel po 13. decembru pa se močno razhaja, zato jo jemljem kot namig, ne kot napoved.
+
+05 — PRAKTIČNO -- Kaj lahko naredite?
+
+Cesta: model poledice za Rečico kaže »visoko« od danes do četrtka in »srednje« v petek in soboto. Gre za ohlajanje cestišča, ne za žled (ta je po modelu vse dni »nizek«). Postaja temperature cestišča ne meri. Več na strani o poledici, stanje cest na promet.si. V petek bodite posebej pozorni: padavine pridejo ob temperaturi okoli ničle.
+
+Kurjenje: kurilni semafor kaže »srednje« danes in jutri, od torka do petka pa »visoko« (jakost inverzije po modelu 4, 6, 4 in 3 °C od torka do petka). Ob inverziji in brez vetra dim ostane v dolini; kurite suha drva in ne več, kot je nujno.
+
+Nad meglo: kdor pogreša sonce, naj poišče višino nad inverzijsko plastjo; Nad meglo pokaže, do kod seže megla.
+
+Vrt in balkon: v ponedeljek in torek še pokrijte občutljive rastline; mraz se vrača ob koncu tedna.
+
+Preizkusite sami: v ponedeljek v igri Prehiti model napovejte najnižjo temperaturo za torek zjutraj. MTR napoveduje –6 °C, Open-Meteo –4 °C. Zjutraj bo postaja povedala, kdo je imel prav.
+
+06 — OMEJITVE -- Česa podatki ne povedo
+
+Napoved ni meritev. Vse napovedi so z dne 6. decembra (MTR: izdaja ob 14.55). Sedem dni naprej se lahko precej spremeni. MTR je poskusni model, Open-Meteo, ECMWF, NOAA in DWD so tuji viri. Nič od tega ni uradno vremensko opozorilo; za uradna opozorila spremljajte ARSO.
+
+Ansambli niso popravljeni za dolino. Računajo na mreži 0,25°, zato so ob jasnih in mirnih nočeh običajno prevroči. MTR ta popravek pozna, a je v treh preverjenih nočeh naredil večjo napako kot surov izračun.
+
+Danes ni cel dan. Najnižja in najvišja temperatura danes veljata do 20. ure; arhiv postaje dan zaključi jutri. Povprečja 1.–5. decembra so izračunana samo iz zaključenih dni.
+
+Višinske postaje niso primerjava na istem mestu. Krvavec, Rogla, Radegunda in Logarska dolina so različni kraji (do 30 km narazen); razlike kažejo smer, ne vrednosti inverzije.
+
+Kazalniki AO, NAO in stratosfera so ozadje. Za Rečico njihove napovedne moči nismo izmerili.
+
+Ena postaja, sedem decembrov. Postaja stoji na dnu doline in meri od novembra 2019. »Najhladnejši začetek« velja za ta zapis, ne za dolgo podnebno obdobje.
+
+Članek je posnetek stanja na dan objave. Besedilo se ne posodablja samodejno.
+
+Uporaba vsebine: Besedilo, grafe in podatke lahko povzemate samo z navedbo avtorja (Filip Eremita, Meteorec) in neposredno povezavo na ta članek. Za prepis ali vdelavo grafov in izračunov se predhodno dogovorite z avtorjem.
+
+VIRI
+Viri: postaja IREICA1 (najnižja, najvišja in povprečna dnevna temperatura ter tlak od 7. 11. 2019 do 5. 12. 2026 in potek 6. 12. do 20. ure, samo zunanji senzor; ročna meritev snega v Rečici); model MTR (živa napoved, izdana 6. 12. 2026); Open-Meteo (napoved in ansambli ECMWF ENS, GEFS in ICON-EPS, zajem 6. 12.); Google WeatherNext 2 (prek Open-Meteo); ARSO (višina snežne odeje in temperatura na postajah Krvavec, Rogla, Radegunda, Logarska dolina, 3. in 6. 12.); DRSI (ceste.si: Črnivec in Gornji Grad, 6. 12. 2026); NOAA CPC in GEFS (AO, NAO); NOAA GFS (zonalni veter na 10 hPa pri 60 °N); izračuni za zimo (inverzija, poledica, žled) po Open-Meteo.
