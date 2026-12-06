@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T22:56:27Z",
+  "generated_at": "2026-12-05T22:51:22Z",
   "model_version": "0.5",
   "target": {
     "name": "snežni dan (proksi)",
@@ -10,12 +10,12 @@
   "note": "leads: proksi (mokri hladni dan, resnica IREICA1). snow: p_snow proti novemu snegu na ARSO postaji Gornji Grad. Pod min_events dogodki na vodilni čas je rezultat zgoden in se ne tolmači.",
   "leads": {
     "1": {
-      "n": 19,
-      "events": 5,
+      "n": 24,
+      "events": 7,
       "preliminary": true,
-      "brier": 0.1569,
-      "brier_clim": 0.2259,
-      "skill": 0.305,
+      "brier": 0.1854,
+      "brier_clim": 0.2496,
+      "skill": 0.257,
       "bins": [
         {
           "from": 0,
@@ -34,26 +34,26 @@
         {
           "from": 0.15,
           "to": 0.3,
-          "n": 3,
-          "forecast": 0.193,
-          "observed": 0.667
+          "n": 7,
+          "forecast": 0.223,
+          "observed": 0.571
         },
         {
           "from": 0.3,
           "to": 0.5,
-          "n": 2,
-          "forecast": 0.35,
-          "observed": 1.0
+          "n": 3,
+          "forecast": 0.36,
+          "observed": 0.667
         }
       ]
     },
     "2": {
-      "n": 18,
-      "events": 5,
+      "n": 23,
+      "events": 6,
       "preliminary": true,
-      "brier": 0.1662,
-      "brier_clim": 0.238,
-      "skill": 0.302,
+      "brier": 0.1741,
+      "brier_clim": 0.224,
+      "skill": 0.223,
       "bins": [
         {
           "from": 0,
@@ -72,26 +72,26 @@
         {
           "from": 0.15,
           "to": 0.3,
-          "n": 4,
+          "n": 6,
           "forecast": 0.223,
-          "observed": 0.75
+          "observed": 0.667
         },
         {
           "from": 0.3,
           "to": 0.5,
-          "n": 1,
-          "forecast": 0.41,
-          "observed": 1.0
+          "n": 4,
+          "forecast": 0.372,
+          "observed": 0.25
         }
       ]
     },
     "3": {
-      "n": 17,
-      "events": 5,
+      "n": 22,
+      "events": 7,
       "preliminary": true,
-      "brier": 0.1825,
-      "brier_clim": 0.2516,
-      "skill": 0.275,
+      "brier": 0.2112,
+      "brier_clim": 0.2716,
+      "skill": 0.223,
       "bins": [
         {
           "from": 0,
@@ -110,26 +110,26 @@
         {
           "from": 0.15,
           "to": 0.3,
-          "n": 4,
-          "forecast": 0.235,
-          "observed": 0.75
+          "n": 6,
+          "forecast": 0.233,
+          "observed": 0.833
         },
         {
           "from": 0.3,
           "to": 0.5,
-          "n": 1,
-          "forecast": 0.41,
-          "observed": 1.0
+          "n": 4,
+          "forecast": 0.36,
+          "observed": 0.25
         }
       ]
     },
     "4": {
-      "n": 16,
-      "events": 5,
+      "n": 22,
+      "events": 7,
       "preliminary": true,
-      "brier": 0.1931,
-      "brier_clim": 0.2669,
-      "skill": 0.276,
+      "brier": 0.2094,
+      "brier_clim": 0.2716,
+      "skill": 0.229,
       "bins": [
         {
           "from": 0,
@@ -148,26 +148,26 @@
         {
           "from": 0.15,
           "to": 0.3,
-          "n": 4,
+          "n": 8,
           "forecast": 0.228,
-          "observed": 0.75
+          "observed": 0.625
         },
         {
           "from": 0.3,
           "to": 0.5,
-          "n": 1,
-          "forecast": 0.41,
-          "observed": 1.0
+          "n": 3,
+          "forecast": 0.36,
+          "observed": 0.333
         }
       ]
     },
     "5": {
-      "n": 15,
-      "events": 5,
+      "n": 21,
+      "events": 7,
       "preliminary": true,
-      "brier": 0.2156,
+      "brier": 0.2291,
       "brier_clim": 0.2842,
-      "skill": 0.241,
+      "skill": 0.194,
       "bins": [
         {
           "from": 0,
@@ -186,9 +186,16 @@
         {
           "from": 0.15,
           "to": 0.3,
-          "n": 4,
-          "forecast": 0.233,
-          "observed": 0.75
+          "n": 7,
+          "forecast": 0.217,
+          "observed": 0.714
+        },
+        {
+          "from": 0.3,
+          "to": 0.5,
+          "n": 3,
+          "forecast": 0.317,
+          "observed": 0.0
         }
       ]
     }

@@ -35,6 +35,22 @@ SKIP_FILES = ("crnivec-brand/",)
 UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
       "Chrome/126.0 Safari/537.36")
 SOFT = {403, 429, 999}
+# Hosti, ki robotom ali GitHubovim strežnikom (ZDA) ne odgovorijo, z drugega omrežja pa delujejo (preverjeno 5. 12. 2026,
+# issue #1070). Štejejo med »zavrnili robota«, ne med mrtve. Gostitelj se ujema s končnico (www.promet.si → promet.si).
+# Vnos samo po ročni preverbi z drugega omrežja; sicer bi seznam skril pravo mrtvo povezavo.
+BOT_BLOCKERS = {
+    "facebook.com": "Facebook robotom vrne 400",
+    "doi.org": "razreševalnik DOI za ta članek (AMS) robotu vrne 405",
+    "promet.si": "ne odgovori strežnikom zunaj Slovenije",
+    "uradni-list.si": "ne odgovori strežnikom zunaj Slovenije",
+    "nib.si": "ne odgovori strežnikom zunaj Slovenije",
+    "altacam.com": "GitHubovim strežnikom ne odgovori (dva teka 5. 12. 2026), z drugega omrežja dela",
+}
+
+
+def bot_blocker(url):
+    host = (urllib.parse.urlsplit(url).hostname or "").lower()
+    return next((h for h in BOT_BLOCKERS if host == h or host.endswith("." + h)), None)
 
 
 def html_files():
@@ -128,15 +144,15 @@ def main():
         urls = sorted(external)
         with cf.ThreadPoolExecutor(max_workers=12) as ex:
             res = dict(zip(urls, ex.map(check_external, urls)))
-        bad = {u: s for u, s in res.items() if s is None or (s >= 400 and s not in SOFT)}
-        soft = {u: s for u, s in res.items() if s in SOFT}
+        bad = {u: s for u, s in res.items() if (s is None or (s >= 400 and s not in SOFT)) and not bot_blocker(u)}
+        soft = {u: s for u, s in res.items() if s in SOFT or (u not in bad and bot_blocker(u) and (s is None or s >= 400))}
         broken += len(bad)
         lines += ["", f"## Zunanje ({len(bad)} od {len(urls)})"]
         for u, s in sorted(bad.items()):
             pages = sorted(external[u])
             lines.append(f"- {u} — {s or 'nedosegljivo'} — {pages[0]}" + (f" (+{len(pages) - 1})" if len(pages) > 1 else ""))
         if soft:
-            lines += ["", f"Zavrnili robota (403/429, ni nujno mrtvo): {len(soft)}"]
+            lines += ["", f"Zavrnili robota (403/429 ali znan host iz BOT_BLOCKERS, ni nujno mrtvo): {len(soft)}"]
     if broken == 0:
         lines.append("\n✅ Ni mrtvih povezav.")
     md = "\n".join(lines) + "\n"

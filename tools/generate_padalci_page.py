@@ -313,7 +313,7 @@ def build_body(data):
   <div class="card" style="margin-bottom:1rem">
     <div class="clabel">🔗 Padalski vremenski viri</div>
     <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.65rem">
-      <a href="https://xcmeteo.net/" target="_blank" rel="noopener" class="mtn-avk-link">🌤 XCmeteo</a>
+      <a href="http://www.xcmeteo.net/" target="_blank" rel="noopener" class="mtn-avk-link">🌤 XCmeteo</a>
       <a href="https://www.meteo-parapente.com/#/46.33,14.92,11" target="_blank" rel="noopener" class="mtn-avk-link">🪂 Meteo Parapente</a>
       <a href="https://www.windguru.cz/49928" target="_blank" rel="noopener" class="mtn-avk-link">💨 Windguru — Celje</a>
       <a href="https://www.xcskies.com/" target="_blank" rel="noopener" class="mtn-avk-link">☁️ XCSkies</a>

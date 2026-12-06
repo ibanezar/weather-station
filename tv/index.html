@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#060a13">
+<title>Meteorec TV</title>
+<link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/tv/tv-base.css?v=5">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+/* Izvirna podoba »Plošča«: kartice na ravni podlagi. Skupni temelji so v tv-base.css, logika v tv.js. */
+.card{background:var(--card);border:1px solid var(--bd);border-radius:1.4rem;min-width:0;min-height:0}
+/* ── glava ── */
+.top{display:flex;align-items:center;justify-content:space-between;flex:none;height:3.6rem}
+.brand{display:flex;align-items:baseline;gap:1.4rem}
+.brand b{font-family:'Space Grotesk',Inter,sans-serif;font-weight:700;font-size:2.8rem;letter-spacing:-.01em}
+.brand b i{font-style:normal;color:#38bdf8}
+.brand span{font-size:1.4rem;color:var(--mut)}
+.top-r{display:flex;align-items:center;gap:2.4rem}
+.clock{display:flex;align-items:baseline;gap:1.4rem}
+.clock b{font-size:3.2rem;font-weight:600;letter-spacing:-.01em}
+.clock span{font-size:1.6rem;color:var(--mut)}
+
+/* ── glavna vrstica ── */
+.row{display:flex;gap:1rem;min-height:0}
+.main{flex:44 1 0;min-height:27rem}
+.now{flex:none;width:36rem;padding:1.1rem 1.7rem;display:flex;flex-direction:column;justify-content:space-between}
+.now-h{display:flex;justify-content:space-between;align-items:baseline}
+.now-h span:last-child{font-size:1.25rem;color:var(--mut)}
+.temp{font-size:10.4rem;font-weight:600;line-height:.95;letter-spacing:-.04em;white-space:nowrap}
+.temp small{font-size:.42em;font-weight:500;letter-spacing:0;margin-left:.15em;vertical-align:top;position:relative;top:.25em;opacity:.85}
+.cond{display:flex;align-items:center;gap:1rem}
+.cond img{width:4.8rem;height:4.8rem;flex:none}
+.cond div{font-size:2.2rem;font-weight:600;line-height:1.1}
+.cond em{display:block;font-style:normal;font-size:1.25rem;font-weight:500;color:var(--mut);margin-top:.2rem}
+.mm{display:flex;gap:2rem}
+.mm div{display:flex;flex-direction:column;gap:.05rem}
+.mm span{font-size:1.1rem;color:var(--mut);font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.mm b{font-size:2.1rem;font-weight:600;line-height:1.15}
+.mm i{font-style:normal;font-size:1.2rem;color:var(--mut);font-weight:500}
+
+.tiles{flex:none;width:36rem;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);gap:.7rem}
+.tile{background:var(--card2);border:1px solid var(--bd);border-radius:1.1rem;padding:.4rem .95rem;display:flex;flex-direction:column;justify-content:space-between;min-width:0;min-height:0;overflow:hidden}
+.tile .val{font-size:2.35rem;font-weight:600;line-height:1.05;white-space:nowrap}
+.tile .val small{font-size:.5em;font-weight:500;color:var(--mut);margin-left:.2em}
+.tile .sub{font-size:1.15rem;color:var(--mut);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+.tile .lbl{font-size:1rem;line-height:1.2}
+
+/* ── radar ── */
+.radar{flex:1;position:relative;overflow:hidden;display:flex;flex-direction:column}
+#map{flex:1}
+
+/* ── napoved po urah ── */
+.hours{flex:22 1 0;min-height:12.8rem;padding:.5rem 1.6rem .4rem;display:flex;flex-direction:column}
+.hours-h{display:flex;justify-content:space-between;align-items:baseline;flex:none;line-height:1.5rem}
+.hours-h .lbl{font-size:1.1rem}
+.hours-h span:last-child{font-size:1.1rem;color:var(--mut)}
+
+/* ── 7 dni ── */
+.days{flex:17 1 0;min-height:8.8rem;display:grid;grid-template-columns:repeat(7,1fr);gap:.8rem}
+.day{padding:.4rem .8rem .45rem;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr auto auto;column-gap:.5rem;align-items:center;min-width:0;min-height:0;overflow:hidden}
+.day.today{background:var(--card2);border-color:rgba(148,163,184,.34)}
+.day .dn{grid-column:1/-1;font-size:1.45rem;font-weight:600;line-height:1.2}
+.day img{width:3.6rem;height:3.6rem;justify-self:start}
+.day .tx{display:flex;align-items:baseline;justify-content:flex-end;gap:.5rem;line-height:1;white-space:nowrap}
+.day .tx b{font-size:2.5rem;font-weight:600}
+.day .tx span{font-size:1.8rem;font-weight:500;color:var(--mut)}
+.day .pr{grid-column:1/-1;font-size:1.2rem;color:var(--mut);line-height:1.2;white-space:nowrap}
+.day .pr b{color:var(--blue);font-weight:600}
+.day .mt{grid-column:1/-1;font-size:1.1rem;color:var(--mut);line-height:1.2;white-space:nowrap}
+.day .mt em{font-style:normal;font-weight:700;color:#a78bfa;letter-spacing:.04em;margin-right:.35rem}
+
+</style>
+</head>
+<body>
+<noscript><div class="noscript">Za prikaz je potreben JavaScript.</div></noscript>
+<div class="stage" id="stage">
+
+  <header class="top">
+    <div class="brand"><b>meteo<i>rec</i></b><span>postaja IREICA1 · Rečica ob Savinji · 366 m</span></div>
+    <div class="top-r">
+      <span class="pill" id="live" data-s="load">Nalaganje</span>
+      <div class="clock"><b id="clock">--:--</b><span id="date"></span></div>
+    </div>
+  </header>
+
+  <section class="warn" id="warn" hidden aria-live="polite"></section>
+
+  <main class="row main">
+    <section class="card now">
+      <div class="now-h"><span class="lbl">Zdaj v Rečici</span><span id="obs-t"></span></div>
+      <div class="temp" id="temp">–</div>
+      <div class="cond"><img id="cond-i" alt="" hidden><div><span id="cond-t">&nbsp;</span><em id="cond-s"></em></div></div>
+      <div class="mm">
+        <div><span>Danes najnižja</span><b id="tmin">–</b><i id="tmin-t"></i></div>
+        <div><span>Danes najvišja</span><b id="tmax">–</b><i id="tmax-t"></i></div>
+      </div>
+    </section>
+
+    <section class="tiles" aria-label="Meritve">
+      <div class="tile"><span class="lbl">Občutek</span><span class="val" id="v-feel">–</span><span class="sub" id="s-feel"></span></div>
+      <div class="tile"><span class="lbl">Vlaga</span><span class="val" id="v-hum">–</span><span class="sub" id="s-hum"></span></div>
+      <div class="tile"><span class="lbl">Veter</span><span class="val"><svg class="arrow" id="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l6 9h-4.2v11h-3.6V11H6z" fill="currentColor"/></svg><span id="v-wind">–</span></span><span class="sub" id="s-wind"></span></div>
+      <div class="tile"><span class="lbl">Tlak</span><span class="val" id="v-pres">–</span><span class="sub" id="s-pres"></span></div>
+      <div class="tile"><span class="lbl">Dež danes</span><span class="val" id="v-rain">–</span><span class="sub" id="s-rain"></span></div>
+      <div class="tile"><span class="lbl">Rosišče</span><span class="val" id="v-dew">–</span><span class="sub" id="s-dew"></span></div>
+      <div class="tile"><span class="lbl">UV indeks</span><span class="val" id="v-uv">–</span><span class="sub" id="s-uv"></span></div>
+      <div class="tile"><span class="lbl">Sonce · vzhod – zahod</span><span class="val" id="v-sun" style="font-size:2.3rem">–</span><span class="sub" id="s-sun"></span></div>
+    </section>
+
+    <section class="card radar" aria-label="Radar padavin">
+      <div class="rtag">Radar padavin · zadnja ura</div>
+      <div id="map"></div>
+      <div class="rmsg" id="rmsg">Nalaganje radarja …</div>
+      <div class="rbar">
+        <span class="rt" id="rt">--:--</span><span class="rb" id="rb" hidden></span>
+        <div class="rlg"><div class="rlg-t">mm/h</div><div class="sc" id="rsc"></div><div class="tk" id="rtk"></div></div>
+      </div>
+    </section>
+  </main>
+
+  <section class="card hours" aria-label="Napoved po urah">
+    <div class="hours-h"><span class="lbl">Naslednjih 24 ur</span><span>Napoved Open-Meteo · modelska ocena, ne meritev</span></div>
+    <div class="hchart" id="hchart"></div>
+  </section>
+
+  <section class="days" id="days" aria-label="Napoved za 7 dni"></section>
+
+  <footer class="foot">
+    <span>Meritve: IREICA1 · Napoved: Open-Meteo, MTR (Meteorec) · Opozorila: ARSO · Radar: ARSO, EUMETNET OPERA · © OpenStreetMap</span>
+    <span id="foot-r"></span>
+  </footer>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+  integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+(function(){function say(t){var e=document.getElementById('live');if(e){e.textContent=t;e.setAttribute('data-s','bad');}}
+window.onerror=function(m,u,l){say('Napaka: '+m+' ('+String(u||'').split('/').pop().split('?')[0]+':'+l+')');};
+setTimeout(function(){if(!window.__tv)say('Skripta se ni zagnala (brskalnik je prestar?)');},8000);})();
+</script>
+<script src="/tv/tv.js?v=5"></script>
+</body>
+</html>

@@ -1560,6 +1560,9 @@ function _liveEventSummary(m,gust,rr){
   const pad=precipKind(m.temp)==='rain'?'dež':'padavine';
   return _fmtN(m.temp,1)+' °C · veter '+(m.windSpeed??0).toFixed(0)+' km/h (sunki '+gust.toFixed(0)+') · '+pad+' '+_fmtN(rr,1)+' mm/h';
 }
+// Meja »zmrzali« za dogodek v živo (5. 12. 2026, Filip): pozimi (december-februar) je 0 °C vsakdanje jutro, ne dogodek,
+// zato šteje šele močan mraz (≤ -10 °C); ostale mesece velja zmrzal (≤ 0 °C). month je 0-11 (Date.getMonth()).
+function liveFrostLimit(month){return(month===11||month<=1)?-10:0;}
 // Zazna začetek/potek/konec vremenskega dogodka iz DEJANSKIH meritev postaje.
 // Aktivno ARSO opozorilo samo zniža prag (isti dogodek je bolj verjeten), ne sproži pa
 // spremljanja samo od sebe — brez lokalnega učinka bi bil panel prazna ponovitev ARSO traku.
@@ -1571,7 +1574,8 @@ function evaluateLiveEvent(obs){
   const alertLevel=officialAlert?(officialAlert.cls.includes('red')?'red':officialAlert.cls.includes('orange')?'orange':'yellow'):null;
   const alertBoost=alertLevel==='red'||alertLevel==='orange';
   const rainThr=alertBoost?0.3:1, gustThr=alertBoost?30:45;
-  const heatNow=m.temp>=33,frostNow=m.temp<=0,rainNow=rr>=rainThr,gustNow=gust>=gustThr;
+  const frostLim=liveFrostLimit(new Date().getMonth());
+  const heatNow=m.temp>=33,frostNow=m.temp<=frostLim,rainNow=rr>=rainThr,gustNow=gust>=gustThr;
   const wasActive=_liveEventState.active;
   const isActive=heatNow||frostNow||rainNow||gustNow;
 
@@ -1593,7 +1597,7 @@ function evaluateLiveEvent(obs){
     else if(!rainNow&&_liveEventState.rainStreak){pushLiveEntry('🌤','Padavine so pojenjale.');_liveEventState.rainStreak=false;}
     if(gust>_liveEventState.maxGust+5){pushLiveEntry('💨','Nov sunek vetra — '+gust.toFixed(0)+' km/h.');_liveEventState.maxGust=gust;}
     if(heatNow&&!_liveEventState.heat){pushLiveEntry('🌡️','Temperatura je presegla '+_fmtN(m.temp,1)+' °C.');_liveEventState.heat=true;}
-    if(frostNow&&!_liveEventState.frost){pushLiveEntry('🧊','Temperatura je padla na '+_fmtN(m.temp,1)+' °C — zmrzal.');_liveEventState.frost=true;}
+    if(frostNow&&!_liveEventState.frost){pushLiveEntry('🧊','Temperatura je padla na '+_fmtN(m.temp,1)+' °C — '+(frostLim<0?'močan mraz.':'zmrzal.'));_liveEventState.frost=true;}
     // Periodičen "utrip" z dejanskimi vrednostmi, da časovnica ostane vsebinska tudi brez pragovnih preskokov
     if(Date.now()-(_liveEventState.lastSnapshot||0)>14*60*1000){
       const rainSince=Math.max(0,(m.precipTotal??0)-(_liveEventState.rainStart??0));
@@ -13496,7 +13500,13 @@ window.addEventListener('resize',()=>{if(_artCtx){resizeWeatherArtCanvas();_artP
 
 async function fetchCurrent(){
   const dot=document.getElementById('dot');dot.className='dot loading';set('status-text','Posodabljanje…');{const pl=document.getElementById('live-pill');if(pl)pl.dataset.fresh='loading';}
-  try{const res=await fetch(PROXY+'/');if(!res.ok)throw new Error('HTTP '+res.status);const data=await res.json();const obs=data.observations?.[0];if(!obs)throw new Error('Ni podatkov');applyObs(obs);}
+  try{
+    const res=await fetch(PROXY+'/');
+    // Odgovor beremo kot besedilo: prazno telo (204 ali odrezan odgovor, ko postaja ne pošilja) bi z res.json() dalo
+    // nerazumljivo »Unexpected end of JSON input« (5. 12. 2026).
+    const txt=await res.text();let data=null;try{data=txt?JSON.parse(txt):null;}catch(_){}
+    if(!res.ok||!data)throw new Error(res.ok||res.status===204?'postaja trenutno ne pošilja podatkov':(data?.detail||'HTTP '+res.status));
+    const obs=data.observations?.[0];if(!obs)throw new Error('Ni podatkov');applyObs(obs);}
   catch(e){dot.className='dot error';set('status-text','Napaka: '+e.message);const pl=document.getElementById('live-pill');if(pl)pl.dataset.fresh='error';}
 }
 // Grafi urnih meritev so ob prvem nalaganju »Nalaganje…«. Če urnih podatkov ni (vir odpove), naj to povedo,
@@ -21287,7 +21297,7 @@ const _NERD_LINKS=[
   ]},
   {cat:'🌡 Sondaže & zg. troposfera',links:[
     {icon:'📡',name:'UW Wyoming Soundings',desc:'Arhiv in realno-časovne radiosondaže — Skew-T, hodograf, indeksi',url:'https://weather.uwyo.edu/upperair/sounding.html',tag:'Skew-T·CAPE'},
-    {icon:'🎈',name:'radiosonde.eu',desc:'Live sondaže z GPS balonov po Evropi in Balkanu — razgibano!',url:'https://radiosonde.eu/',tag:'live balloons'},
+    {icon:'🎈',name:'SondeHub',desc:'Sondaže z GPS balonov v živo po Evropi in Balkanu — razgibano!',url:'https://sondehub.org/',tag:'live balloons'},
     {icon:'🌬',name:'IEM Skew-T viewer',desc:'Iowa State Mesonet — Skew-T za EUR postaje z arhivom',url:'https://mesonet.agron.iastate.edu/GIS/upper.phtml?network=EU_RAOB',tag:'EUR RAOB'},
     {icon:'🧊',name:'SPC Sounding Climatology',desc:'Klimatološki Skew-T profili za 00z/12z po postajah',url:'https://www.spc.noaa.gov/exper/soundingclimo/',tag:'klimatološki'},
   ]},

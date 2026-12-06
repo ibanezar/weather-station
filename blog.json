@@ -1,5 +1,43 @@
 [
   {
+    "title": "Test napovedi: november 2026 — zmagal ICON",
+    "slug": "test-napovedi-2026-11",
+    "url": "/blog/test-napovedi-2026-11.html",
+    "date": "2026-12-01",
+    "summary": "Mesečni pregled natančnosti vremenske napovedi za Zgornjo Savinjsko dolino v novembru 2026: primerjava ECMWF, ECMWF AIFS, ICON, GFS, ARPEGE in best_match proti postaji IREICA1.",
+    "tags": [
+      "test-napovedi",
+      "mesecni-pregled",
+      "2026"
+    ]
+  },
+  {
+    "title": "Vremenski povzetek — november 2026",
+    "slug": "vremenski-povzetek-november-2026",
+    "url": "/blog/vremenski-povzetek-november-2026.html",
+    "date": "2026-12-01",
+    "summary": "Povprečno 4,7 °C (0,7 °C pod dolgoletnim povprečjem) in 153,4 mm padavin.",
+    "tags": [
+      "povzetek",
+      "november",
+      "2026"
+    ]
+  },
+  {
+    "title": "Mraz do –8 °C in inverzija: dolina bo hladnejša od hribov",
+    "slug": "mraz-in-inverzija-ta-teden-1201",
+    "url": "/blog/mraz-in-inverzija-ta-teden-1201.html",
+    "date": "2026-12-01",
+    "summary": "V noči na četrtek MTR napoveduje do –8 °C, Open-Meteo le –5 °C. Razliko razloži inverzija: v dolini hladno, nad njo topleje. Podatki postaje in modelov.",
+    "tags": [
+      "mraz",
+      "inverzija",
+      "zmrzal",
+      "napoved",
+      "podatki"
+    ]
+  },
+  {
     "title": "Vreme na Golteh: sneg, razmere in kdaj je pravi čas za obisk",
     "slug": "vreme-golte-sneg-razmere",
     "url": "/blog/vreme-golte-sneg-razmere.html",

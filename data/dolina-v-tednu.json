@@ -1,5 +1,47 @@
 [
  {
+  "week_start": "2026-11-23",
+  "week_end": "2026-11-29",
+  "n_days": 7,
+  "headline": "7 noči z zmrzaljo v enem tednu: najnižja –2,3 °C.",
+  "lines": [
+   "Najvišja temperatura 5,6 °C (23. novembra), najnižja –2,3 °C (24. novembra).",
+   "Povprečna temperatura 0,7 °C (običajno za ta teden 2,6 °C).",
+   "Padavine 24,7 mm v 6 dneh z dežjem ali snegom (vsaj 0,2 mm), najbolj moker dan 26. novembra (8,9 mm); običajno 24,3 mm.",
+   "7 noči z najnižjo temperaturo ≤ 0 °C.",
+   "Najmočnejši sunek vetra 13 km/h (23. novembra)."
+  ],
+  "novosti": [
+   {
+    "title": "Prva snežna odeja sezone",
+    "url": "/novosti/prvi-sneg-2026/",
+    "date": "2026-11-26"
+   }
+  ],
+  "blog": [
+   {
+    "title": "Mega El Niño: 10 °C je konica, rekordi pa so resnični",
+    "url": "/blog/mega-el-nino-10-c-je-konica-rekordi-so-resnicni-1124.html",
+    "date": "2026-11-24"
+   }
+  ],
+  "napoved": [
+   "1. decembra: najvišja okoli –0 °C, najnižja okoli –5 °C, zmrzal 100 %",
+   "2. decembra: najvišja okoli 2 °C, najnižja okoli –9 °C, zmrzal 100 %",
+   "3. decembra: najvišja okoli 7 °C, najnižja okoli –9 °C, zmrzal 100 %"
+  ],
+  "subject": "Dolina v tednu 23.–29. 11. 2026: 7 noči z zmrzaljo",
+  "stat": {
+   "tmax": 5.6,
+   "tmin": -2.3,
+   "rain_mm": 24.7,
+   "frost_nights": 7,
+   "t_avg": 0.66,
+   "t_norm": 2.63,
+   "rain_norm_mm": 24.3
+  }
+ },
+ {
   "week_start": "2026-11-16",
   "week_end": "2026-11-22",
   "n_days": 7,

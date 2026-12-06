@@ -246,6 +246,10 @@ const ALLOWED_ORIGINS = [
   // (wrangler-crnivec.toml) in kliče ta worker za /crnivec-drsi, /crnivec/glas …
   "https://crnivec.si",
   "https://www.crnivec.si",
+  // Stran /tv/ se na televizorjih pogosto odpre po http:// (meteorec.si ne preusmeri na https);
+  // podatki so javni, izvor brez tega dobi 403 in televizor pokaže »Ni povezave z virom«.
+  "http://meteorec.si",
+  "http://www.meteorec.si",
   "http://localhost",
   "http://127.0.0.1",
 ];
@@ -265,6 +269,9 @@ function isAllowedOrigin(request) {
   } catch (_) {}
   return false;
 }
+
+// Končne točke, ki jih sme prek meteorec.si/tv-api/ brati stran /tv/ (glej fetch()).
+const TV_API_PATHS = ["/", "/hourly", "/napoved-om", "/arso-warning", "/radar-composite.json", "/radar-composite"];
 
 const CORS_ALLOWED = {
   "Access-Control-Allow-Origin":  "*",
@@ -605,7 +612,29 @@ async function fetchEcowitt(start, end, env) {
 // upload iz Ecowitt konzole je lahko ugasnjen/zastal. Zgradi WU-oblikovan
 // observations[0] iz Ecowitt real_time, da ostane fetchCurrent()/applyObs() v
 // app.js nespremenjen.
+// WU je od 2. 11. 2026 stalno 401, zato je ta rezerva dejansko GLAVNI vir meritve na naslovnici.
+// Brez zaščite je vsak izpad ali omejitev Ecowitt API-ja (3. 12. 2026 ob 21:32: »Napaka: HTTP 503«)
+// šel naravnost do obiskovalca, ker je worker prepošiljal WU-jev odgovor z napako. Zato:
+//  - zadnja dobra meritev se drži v pomnilniku izolata: 30 s se uporabi brez klica Ecowitta
+//    (več obiskovalcev hkrati = en klic), do 15 min pa kot rezerva ob izpadu;
+//  - ob napaki en ponoven poskus.
+// Rezervna meritev nosi ČAS ORIGINALNEGA PRENOSA (obsTimeUtc), ne »zdaj«: stran sama pokaže, da je stara.
+let _ewObsCache = null; // { ts, obs }
+const EW_OBS_FRESH_MS = 30 * 1000;
+const EW_OBS_STALE_MS = 15 * 60 * 1000;
 async function fetchEcowittAsWuObs(env) {
+  const now = Date.now();
+  if (_ewObsCache && now - _ewObsCache.ts < EW_OBS_FRESH_MS) return _ewObsCache.obs;
+  let live = await _fetchEcowittRealtimeObs(env);
+  if (!live) {
+    await new Promise(r => setTimeout(r, 400));
+    live = await _fetchEcowittRealtimeObs(env);
+  }
+  if (live) { _ewObsCache = { ts: Date.now(), obs: live }; return live; }
+  if (_ewObsCache && Date.now() - _ewObsCache.ts < EW_OBS_STALE_MS) return _ewObsCache.obs;
+  return null;
+}
+async function _fetchEcowittRealtimeObs(env) {
   const app = env?.EW_APP || EW_APP_FALLBACK;
   const api = env?.EW_API || EW_API_FALLBACK;
   if (!app || !api) return null;
@@ -649,6 +678,40 @@ async function fetchEcowittAsWuObs(env) {
       precipRate: v(d.rainfall?.rain_rate),
       precipTotal: _stripRainTestOffset(v(d.rainfall?.daily)),
       solarRadiation: v(d.solar_and_uvi?.solar),
+    }
+  };
+}
+
+// Zadnja znana meritev postaje v obliki WU »current« zapisa, kadar real_time ne vrne ničesar (postaja offline).
+// Vir je zadnji 30-min zapis iz Ecowitt device/history (predpomnjen 5 min prek cf.cacheTtl, zato obiskovalci ne
+// obremenjujejo Ecowitta). obsTimeUtc je PRAVI čas zadnjega vzorca, ne »zdaj«: stran meritev označi kot staro.
+// Samo zunanji kanali (fetchEcowittHourlyAsWuObs notranjih ne zahteva).
+async function _ecowittLastKnownObs(env) {
+  let rows = null;
+  try { rows = await fetchEcowittHourlyAsWuObs(env); } catch (_) { return null; }
+  const r = rows && rows.length ? rows[rows.length - 1] : null;
+  const m = r && r.metric;
+  if (!r || !m || m.tempAvg == null || !r.epoch) return null;
+  const mid = (a, b) => (a != null && b != null) ? Math.round((a + b) / 2 * 10) / 10 : (a ?? b ?? null);
+  return {
+    stationID: r.stationID,
+    obsTimeUtc: new Date(r.epoch * 1000).toISOString(),
+    obsTimeLocal: new Date(r.epoch * 1000).toLocaleString("sv-SE", { timeZone: "Europe/Ljubljana" }),
+    lat: r.lat, lon: r.lon,
+    humidity: r.humidityAvg ?? null,
+    winddir: r.winddirAvg ?? 0,
+    uv: r.uvHigh ?? null,
+    softwareType: "Ecowitt (zadnja znana meritev)",
+    qcStatus: 1,
+    metric: {
+      temp: m.tempAvg,
+      dewpt: m.dewptAvg ?? null,
+      windSpeed: m.windspeedAvg ?? null,
+      windGust: m.windgustHigh ?? null,
+      pressure: mid(m.pressureMax, m.pressureMin),
+      precipRate: m.precipRate ?? 0,
+      precipTotal: _stripRainTestOffset(m.precipTotal ?? 0),
+      solarRadiation: r.solarRadiationHigh ?? null,
     }
   };
 }
@@ -1841,10 +1904,19 @@ const PUSH_THRESHOLDS = [
   { key: "frost", test: m => (m.temp ?? 99) <= -1,                 msg: m => "🧊 Zmrzal: " + (m.temp).toFixed(1) + " °C v Rečici ob Savinji." },
 ];
 const PUSH_COOLDOWN_MS = 3 * 3600 * 1000;
+// Trenutna zunanja meritev za cron opozorila. WU je od 2. 11. 2026 stalno 401, zato sta obe opozorili (pragovi in
+// začetek/konec dežja) do 3. 12. 2026 tiho nehali pošiljati (m je bil vedno prazen, tudi ob −2 °C). Ecowitt najprej, WU rezerva.
+async function _currentMetric(env) {
+  const ew = await fetchEcowittAsWuObs(env);
+  if (ew?.metric) return ew.metric;
+  try {
+    const o = await (await fetch(CURRENT_URL, { headers: { "Accept": "application/json" } })).json();
+    return o?.observations?.[0]?.metric || null;
+  } catch (_) { return null; }
+}
 async function _cronCheckThresholds(env) {
   const r2 = env?.PHOTOS_R2; if (!r2 || !env.VAPID_PRIVATE) return;
-  let obs; try { obs = (await (await fetch(CURRENT_URL, { headers: { "Accept": "application/json" } })).json()); } catch (_) { return; }
-  const m = obs?.observations?.[0]?.metric; if (!m) return;
+  const m = await _currentMetric(env); if (!m) return;
   let state = {}; try { const o = await r2.get("push/state.json"); state = o ? JSON.parse(await o.text()) : {}; } catch (_) {}
   const now = Date.now();
   let changed = false;
@@ -2037,8 +2109,7 @@ async function _cronCheckForecastThresholds(env) {
 const RAIN_START_THR = 1; // mm/h
 async function _cronCheckRainStartStop(env) {
   const r2 = env?.PHOTOS_R2; if (!r2 || !env.VAPID_PRIVATE) return;
-  let obs; try { obs = (await (await fetch(CURRENT_URL, { headers: { "Accept": "application/json" } })).json()); } catch (_) { return; }
-  const m = obs?.observations?.[0]?.metric; if (!m) return;
+  const m = await _currentMetric(env); if (!m) return;
   const rate = m.precipRate ?? 0;
   let state = {}; try { const o = await r2.get("push/rain_state.json"); state = o ? JSON.parse(await o.text()) : {}; } catch (_) {}
   const wasRaining = !!state.raining;
@@ -4536,6 +4607,21 @@ export default {
   async fetch(request, env, ctx) {
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: CORS_ALLOWED });
+    }
+
+    // ── /tv-api/* na meteorec.si (route v wrangler.toml) ────────────────────
+    // Stran /tv/ (televizor) bere podatke prek lastne domene: TV ali omrežje, ki blokira
+    // workers.dev (filter DNS, star nabor korenskih certifikatov), do tam ne pride, do meteorec.si pa
+    // že. Prepis poti je samo za bran javnih podatkov: seznam končnih točk je izrecen, vse ostalo 404.
+    // Prejšnja pot (workers.dev) deluje naprej nespremenjena.
+    if (new URL(request.url).pathname.startsWith("/tv-api/")) {
+      const u2 = new URL(request.url);
+      const inner = u2.pathname.slice("/tv-api".length);
+      if ((request.method !== "GET" && request.method !== "HEAD") || !TV_API_PATHS.includes(inner)) {
+        return new Response("Not found", { status: 404, headers: { "Cache-Control": "no-store" } });
+      }
+      u2.pathname = inner;
+      request = new Request(u2.toString(), request);
     }
 
     const url  = new URL(request.url);
@@ -10074,9 +10160,25 @@ POMEMBNO: Nikoli ne trdi 100% gotovosti. Vedno spomni uporabnika (v "note"), naj
       }
 
       // ── /current ──────────────────────────────────────────
+      // WU je od 2. 11. 2026 stalno 401: Ecowitt (predpomnjen v izolatu) je glavni vir, WU samo rezerva,
+      // da obiskovalec ne čaka na klic, ki vedno odpove.
+      let ewTried = false;
+      if (path !== "/hourly") {
+        ewTried = true;
+        const ew = await fetchEcowittAsWuObs(env);
+        if (ew) {
+          return new Response(JSON.stringify({ observations: [ew] }), {
+            status: 200,
+            headers: { ...CORS_ALLOWED, "Content-Type": "application/json", "Cache-Control": "no-cache" }
+          });
+        }
+      }
       const apiUrl = CURRENT_URL;
-      const res = await fetch(apiUrl, { headers: { "Accept": "application/json" } });
-      const bodyText = await res.text();
+      let res = null, bodyText = "";
+      try {
+        res = await fetch(apiUrl, { headers: { "Accept": "application/json" } });
+        bodyText = await res.text();
+      } catch (_) { /* WU nedosegljiv: obravnavano spodaj kot »ni podatka« */ }
 
       // Weather Underground se polni prek Ecowitt-konzolinega WU-uploada; ta
       // lahko odpove (npr. ugasnjen upload), medtem ko postaja sama še naprej
@@ -10084,37 +10186,49 @@ POMEMBNO: Nikoli ne trdi 100% gotovosti. Vedno spomni uporabnika (v "note"), naj
       // ali zastarel (obsTimeUtc star >30 min) — za "/current" zato preverimo
       // svežino in po potrebi preklopimo na Ecowitt real_time kot rezervo, da
       // se osrednji prikaz na strani ne "zamrzne".
-      if (path !== "/hourly") {
-        let parsed = null;
-        try { parsed = JSON.parse(bodyText); } catch (_) { /* ignore */ }
-        let obs = parsed?.observations?.[0] || null;
-        const ageMin = obs?.obsTimeUtc
-          ? (Date.now() - new Date(obs.obsTimeUtc).getTime()) / 60000
-          : Infinity;
-        // WU upload je lahko "svež" po času, a s praznimi (null) meritvami —
-        // ne samo zastarel. Rezervo zato sprožimo tudi, če manjka temperatura.
-        if (!obs || ageMin > 30 || obs?.metric?.temp == null) {
-          const fallback = await fetchEcowittAsWuObs(env);
-          if (fallback) {
-            return new Response(JSON.stringify({ observations: [fallback] }), {
-              status: 200,
-              headers: { ...CORS_ALLOWED, "Content-Type": "application/json", "Cache-Control": "no-cache" }
-            });
-          }
-        } else if (obs.metric) {
-          // Glej RAIN_TEST_OFFSET zgoraj — enkraten popravek testa dežemera.
-          obs.metric.precipTotal = _stripRainTestOffset(obs.metric.precipTotal);
-          return new Response(JSON.stringify(parsed), {
-            status: res.status,
-            headers: { ...CORS_ALLOWED, "Content-Type": "application/json", "Cache-Control": "no-cache" }
-          });
-        }
+      let parsed = null;
+      try { parsed = bodyText ? JSON.parse(bodyText) : null; } catch (_) { /* ignore */ }
+      const obs = parsed?.observations?.[0] || null;
+      const ageMin = obs?.obsTimeUtc
+        ? (Date.now() - new Date(obs.obsTimeUtc).getTime()) / 60000
+        : Infinity;
+      // WU upload je lahko "svež" po času, a s praznimi (null) meritvami —
+      // ne samo zastarel. Rezervo zato sprožimo tudi, če manjka temperatura.
+      if (obs && ageMin <= 30 && obs.metric && obs.metric.temp != null) {
+        // Glej RAIN_TEST_OFFSET zgoraj — enkraten popravek testa dežemera.
+        obs.metric.precipTotal = _stripRainTestOffset(obs.metric.precipTotal);
+        return new Response(JSON.stringify(parsed), {
+          status: 200,
+          headers: { ...CORS_ALLOWED, "Content-Type": "application/json", "Cache-Control": "no-cache" }
+        });
+      }
+      const fallback = ewTried ? null : await fetchEcowittAsWuObs(env);
+      if (fallback) {
+        return new Response(JSON.stringify({ observations: [fallback] }), {
+          status: 200,
+          headers: { ...CORS_ALLOWED, "Content-Type": "application/json", "Cache-Control": "no-cache" }
+        });
       }
 
-      return new Response(bodyText, {
-        status: res.status,
-        headers: { ...CORS_ALLOWED, "Content-Type": "application/json", "Cache-Control": "no-cache" }
-      });
+      // Postaja trenutno ne pošilja (konzola offline, izpad omrežja ali napajanja): Ecowitt real_time vrne
+      // data:[], WU pa 204 ali star zapis. 5. 12. 2026 je worker takšen prazen 204 posredoval naprej, stran pa je
+      // pokazala »Unexpected end of JSON input«. Raje zadnja znana urna meritev Ecowitt z NJENIM pravim časom
+      // (stran jo označi kot staro, kot pri vsaki zastareli meritvi) kot prazen ali izmišljen odgovor.
+      const lastKnown = await _ecowittLastKnownObs(env);
+      const wuStale = obs && obs.metric && obs.metric.temp != null ? obs : null;
+      const best = (lastKnown && wuStale)
+        ? (new Date(lastKnown.obsTimeUtc) >= new Date(wuStale.obsTimeUtc) ? lastKnown : wuStale)
+        : (lastKnown || wuStale);
+      if (best) {
+        return new Response(JSON.stringify({ observations: [best] }), {
+          status: 200,
+          headers: { ...CORS_ALLOWED, "Content-Type": "application/json", "Cache-Control": "no-cache" }
+        });
+      }
+      return new Response(
+        JSON.stringify({ error: "no_data", detail: "Postaja trenutno ne pošilja meritev (Ecowitt in WU brez podatkov)." }),
+        { status: 503, headers: { ...CORS_ALLOWED, "Content-Type": "application/json", "Cache-Control": "no-store" } }
+      );
 
     } catch (e) {
       console.error("fetch:", e && e.stack || e);

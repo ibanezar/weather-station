@@ -76,6 +76,10 @@ jobs:
 
       - name: Test kartice »Zakaj je danes takšno vreme?« (tri ploščice, pogoji, brez emoji)
         run: python3 tools/test_why_card.py
+      - name: Dogodek v živo (zmrzal pozimi šele pod -10 °C)
+        run: python3 tools/test_live_event.py
+      - name: Preverjanje povezav (hosti, ki zavračajo robote, niso mrtvi)
+        run: python3 tools/test_check_links.py
 
       - name: Test preverjanja nevihtne karte
         run: python3 tools/test_storm_verify.py
@@ -212,6 +216,9 @@ jobs:
       - name: Test varovalk javnih vnosov (push naslovi, omejitve po IP, zgornje meje)
         run: node tools/test_worker_abuse.mjs
 
+      - name: Test trenutne meritve ob izpadu postaje (zadnja znana meritev ali 503, nikoli prazno telo)
+        run: node tools/test_current_offline.mjs
+
       - name: Test pravil slogovnega pregleda (lektura_scan)
         run: python3 tools/test_lektura_scan.py
 
@@ -220,6 +227,9 @@ jobs:
 
       - name: Test rezerve za /hourly (WU 401 → Ecowitt, grafi ne obstanejo v »Nalaganje…«)
         run: node tools/test_hourly_fallback.mjs
+
+      - name: Test rezerve za / (WU 401 → Ecowitt, predpomnilnik, cron opozorila)
+        run: node tools/test_current_fallback.mjs
 
       - name: Test vrat pozebe, igre, povzetka in zgodovine
         run: python3 tools/test_gates_daily.py
@@ -327,3 +337,6 @@ jobs:
 
       - name: Test anonimnega štetja iger 365-0 (pravi worker.js, lažen KV)
         run: node tools/test_g365_stat.mjs
+
+      - name: Test poti meteorec.si/tv-api/ za stran /tv/ (pravi worker.js, lažen fetch)
+        run: node tools/test_tv_api.mjs

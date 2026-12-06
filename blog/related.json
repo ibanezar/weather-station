@@ -1,4 +1,19 @@
 {
+  "test-napovedi-2026-11": [
+    "test-napovedi-2026-09",
+    "test-napovedi-2026-10",
+    "test-napovedi-2026-07"
+  ],
+  "vremenski-povzetek-november-2026": [
+    "vremenski-povzetek-julij-2026",
+    "vremenski-povzetek-avgust-2026",
+    "vremenski-povzetek-september-2026"
+  ],
+  "mraz-in-inverzija-ta-teden-1201": [
+    "16-noci-pod-5-c-slane-se-ni-1021",
+    "dez-82-mm-v-dveh-dneh-v-nedeljo-mraz-1114",
+    "indijansko-poletje-suh-soncen-teden-0925"
+  ],
   "vreme-golte-sneg-razmere": [
     "prvi-sneg-golte-solcava-menina-1027",
     "sneg-dolina-in-gore-petek-sobota-1112",
@@ -31,17 +46,17 @@
   ],
   "juzni-veter-ze-drugi-dan-1118": [
     "nebo-po-nevihti-1118",
-    "dez-82-mm-v-dveh-dneh-v-nedeljo-mraz-1114",
-    "16-noci-pod-5-c-slane-se-ni-1021"
+    "16-noci-pod-5-c-slane-se-ni-1021",
+    "dez-82-mm-v-dveh-dneh-v-nedeljo-mraz-1114"
   ],
   "dez-82-mm-v-dveh-dneh-v-nedeljo-mraz-1114": [
     "16-noci-pod-5-c-slane-se-ni-1021",
-    "tedenska-napoved-11-17-avgust-2026",
-    "indijansko-poletje-suh-soncen-teden-0925"
+    "mraz-in-inverzija-ta-teden-1201",
+    "tedenska-napoved-11-17-avgust-2026"
   ],
   "sneg-dolina-in-gore-petek-sobota-1112": [
-    "prvi-sneg-golte-solcava-menina-1027",
     "sneg-prihodnji-teden-sreda-cetrtek-1121",
+    "prvi-sneg-golte-solcava-menina-1027",
     "crnivec-pozimi-sneg-verige-1027"
   ],
   "martinovo-vreme-recica-sest-let-1111": [
@@ -125,9 +140,9 @@
     "zime-nekoc-in-zdaj-1012"
   ],
   "16-noci-pod-5-c-slane-se-ni-1021": [
+    "mraz-in-inverzija-ta-teden-1201",
     "dez-82-mm-v-dveh-dneh-v-nedeljo-mraz-1114",
-    "kdaj-menjati-zimske-gume-recica-1027",
-    "slana-pri-1-7-c-zakaj-trava-pobeli-prej-kot-postaja-1004"
+    "kdaj-menjati-zimske-gume-recica-1027"
   ],
   "slana-gobarska-sezona-1018": [
     "vrh-gobarske-sezone-oktober-1014",
@@ -535,8 +550,8 @@
     "kdaj-pade-temperatura-pod-20-c-nocno-ohlajanje-kljub-vrocins-0802"
   ],
   "kako-se-vreme-v-recici-ob-savinji-razlikuje-od-sosednjih-kra-0725": [
-    "vroc-julijski-dan-v-zgornji-savinjski-dolini-kaj-pravijo-ste-0712",
     "poslabsanje-vremena-danes-popoldne-v-zgornji-savinjski-dolin-0723",
+    "vroc-julijski-dan-v-zgornji-savinjski-dolini-kaj-pravijo-ste-0712",
     "temperaturni-trend-v-savinjski-dolini-od-28-9-c-danes-do-hla-0719"
   ],
   "razmere-za-pohod-v-savinjske-alpe-ta-konec-tedna-kdaj-veter-0724": [
@@ -551,8 +566,8 @@
   ],
   "poslabsanje-vremena-danes-popoldne-v-zgornji-savinjski-dolin-0723": [
     "danes-vrh-vrocine-32-4-c-v-zgornji-savinjski-dolini-nato-ohl-0717",
-    "temperaturni-trend-v-savinjski-dolini-od-28-9-c-danes-do-hla-0719",
-    "kako-se-vreme-v-recici-ob-savinji-razlikuje-od-sosednjih-kra-0725"
+    "kako-se-vreme-v-recici-ob-savinji-razlikuje-od-sosednjih-kra-0725",
+    "temperaturni-trend-v-savinjski-dolini-od-28-9-c-danes-do-hla-0719"
   ],
   "koliko-sonca-smo-dejansko-ujeli-v-zgornji-savinjski-dolini-t-0722": [
     "napoved-za-ta-teden-v-savinjski-dolini-vroca-sobota-dez-se-v-0720",
@@ -651,8 +666,8 @@
   ],
   "koliko-je-zalilo-nevihta-11-julij-2026": [
     "vodna-bilanca-tal-koliko-od-zadnjega-dezja-je-res-prislo-do-0716",
-    "vodna-bilanca-koliko-od-dezja-zadnjih-dni-je-dejansko-ostalo-0712",
-    "nocni-naliv-v-recici-60-mm-dezja-0808"
+    "nocni-naliv-v-recici-60-mm-dezja-0808",
+    "vodna-bilanca-koliko-od-dezja-zadnjih-dni-je-dejansko-ostalo-0712"
   ],
   "nevihtni-obeti-11-julij-2026": [
     "kako-brati-nevihtno-napoved-cape-striz-vetra",

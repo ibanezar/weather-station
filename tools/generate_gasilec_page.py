@@ -1135,7 +1135,7 @@ _NASVETI_TIPS = [
 
 _NASVETI_CONTACTS = [
     (_FI_PHONE, "#ef4444", "tel:112", "112", "Enotna evropska številka za klic v sili"),
-    (_FI_SHIELD, "#84cc16", "https://www.gzs-slo.si/", "Gasilska zveza Slovenije", "gzs-slo.si"),
+    (_FI_SHIELD, "#84cc16", "https://gasilec.net/", "Gasilska zveza Slovenije", "gasilec.net"),
     (_FI_SHIELD, "#0ea5e9", "https://www.gov.si/drzavni-organi/organi-v-sestavi/uprava-za-zascito-in-resevanje/",
      "URSZR", "Uprava RS za zaščito in reševanje"),
     (_FI_OGROZENOST, "#f59e0b", "https://meteo.arso.gov.si/met/sl/agromet/", "ARSO",
