@@ -28,6 +28,13 @@ check(W.pick_init(names, 6)[0] == "20261129_06hr_01_preds", "pick_init: ura 06")
 check(W.pick_init(names, 0, on_or_before=datetime.date(2026, 11, 29))[0] == "20261129_00hr_01_preds", "pick_init: on_or_before")
 check(W.pick_init(names, 12) is None, "pick_init: brez ure 12")
 
+# kandidati po imenu, ko izpis map ni dovoljen
+cn = W.candidate_names(datetime.date(2026, 11, 30), 0, days_back=1, idxs=(1, 2))
+check(cn == ["20261130_00hr_01_preds", "20261130_00hr_02_preds", "20261129_00hr_01_preds", "20261129_00hr_02_preds"],
+      f"candidate_names: {cn}")
+check(all(W.parse_init(n) for n in cn), "vsak kandidat je veljavno ime teka")
+check(W.parse_init(W.DOC_EXAMPLE) == (datetime.date(2026, 8, 26), 0, 1), "DOC_EXAMPLE je veljavno ime")
+
 # lokalni dnevi
 check(len(W.local_day_hours(datetime.date(2026, 11, 30))) == 24, "navaden dan = 24 ur")
 check(len(W.local_day_hours(datetime.date(2027, 3, 28))) == 23, "pomladanska menjava = 23 ur")
