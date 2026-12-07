@@ -304,8 +304,8 @@ PHOTOS = {
              "src": "https://commons.wikimedia.org/wiki/File:Bled_(10990341415).jpg"},
     "marela": {"file": "marela-ivje.jpg", "w": 720, "h": 960,
                "alt": "Stara goba iz rodu dežnikov z zgubanimi lističi, klobuk in trava okoli sta pokrita z ivjem.",
-               "cap": "Goba iz rodu dežnikov (Macrolepiota, vrsta ni določena) z ivjem, Wales, 27. decembra 2025. "
-                      "Takšno gobo gobarji svetujejo pustiti v gozdu.",
+               "cap": "Goba iz rodu dežnikov (<i>Macrolepiota</i>, vrsta ni določena) z ivjem, Wales, 27. decembra 2025. "
+                      "Gobarji svetujejo, da takšno gobo pustimo v gozdu.",
                "credit": "Kieran Roy Powell", "lic": "CC BY 4.0", "lic_url": "https://creativecommons.org/licenses/by/4.0/",
                "src": "https://commons.wikimedia.org/wiki/File:Macrolepiota_Trefdraeth_with_frost.jpg"},
 }
@@ -391,143 +391,150 @@ def build_article(H, S, M, sp):
     m_last = max(d for d in avg if avg[d] >= m_soil)
     assert m_last == D(11, 19) and not any(avg[d] >= m_soil for d in avg if mw2[0] <= d <= mw2[1]), m_last
 
-    # ───── besedilo ─────
-    lead = (f"Konec novembra so po spletu krožile fotografije jurčkov in marel, ki gledajo iz snega, med njimi tudi čisto mladih. "
-            f"Gobe niso zrasle v snegu. Začele so rasti teden ali dva prej, po dežju 12. in {dlong(D(11, 13))} "
-            f"({mm(r1)} v Rečici), sneg pa jih je ujel sredi vala. Pod njim so bila tla še nad ničlo.")
+    # ───── besedilo (lektorirano 7. 12. 2026) ─────
+    lead = (f"Konec novembra so po spletu krožile fotografije jurčkov in marel, ki so kukali iz snega. Med njimi so bili tudi "
+            f"povsem mladi primerki. Gobe niso zrasle v snegu. Začele so rasti teden ali dva prej, po obilnem dežju 12. in "
+            f"{dlong(D(11, 13))}, ko je v Rečici padlo {mm(r1)} padavin. Sneg jih je torej ujel sredi rastnega vala. "
+            "Pod njim so bila tla še vedno nad ničlo.")
 
-    f_time = fig("Dež, čas rasti po dežju in sneg v Rečici",
+    f_time = fig("Dež, časovna okna rasti po dežju in sneg v Rečici",
                  legend([("padavine na postaji", "sq", BLUE), ("jurček: 8–16 dni po dežju", "sq", AMBER),
                          ("marela: 2–8 dni po dežju", "sq", GREEN), ("snežna odeja, ročna meritev", "dot", WHITE)])
                  + timeline_chart(rain, [("jurček", AMBER, [(jw[0], jw[1], "po dežju 12.–13. 11.")]),
                                          ("marela", GREEN, [(mw1[0], mw1[1], "po dežju 12.–13. 11."),
                                                             (mw2[0], mw2[1], "po dežju 19. 11.")])], snow),
-                 "Okna so zamiki iz baze vrst gobarskega modela Meteorec, šteti od dneva z vsaj 10 mm dežja. Marela ima dve okni, ker "
-                 "je dovolj dežja padlo dvakrat. Sneg je lastnik postaje izmeril ročno; postaja IREICA1 snega ne meri.")
+                 "Okna predstavljajo časovne zamike iz baze vrst gobarskega modela Meteorec, štete od dneva, ko je padlo vsaj "
+                 "10 mm dežja. Marela ima dve časovni okni, ker je dovolj dežja padlo dvakrat. Višino snežne odeje sem izmeril "
+                 "ročno; postaja IREICA1 snega ne meri.")
 
-    f_temp = fig("Zrak se je ohladil pod ničlo, tla pod snegom ne",
+    f_temp = fig("Zrak se je ohladil pod ničlo, tla pod snegom pa ne",
                  legend([("najnižja temperatura zraka, postaja", "dot", CYAN), ("tla 0–7 cm, model", "line", GREEN),
                          ("tla 7–28 cm, model", "line", VIOLET)])
                  + temp_chart(H, S),
-                 "Temperatura zraka je meritev postaje IREICA1 (najnižja vrednost dneva). Temperatura tal in snežna odeja sta "
-                 "modelska ocena Open-Meteo za celico okoli Rečice (6-urni koraki), ne meritev v gozdu.")
+                 "Temperatura zraka je meritev postaje IREICA1 (najnižja dnevna vrednost). Temperatura tal in višina snežne "
+                 "odeje sta modelski oceni Open-Meteo za celico, ki pokriva območje Rečice. Podatki o temperaturi tal so na voljo "
+                 "v šesturnih korakih. Ne gre za meritve v gozdu.")
 
     p1 = [
         photo("mlada"),
-        "<strong>Kratek odgovor:</strong> goba, ki jo najdete pod snegom, je skoraj vedno začela rasti, preden je sneg zapadel. "
-        "Trosnjak se ne rodi v enem dnevu: zasnova nastane v tleh, potem pa se čez nekaj dni napihne. "
-        f"Kar sem razložil v članku {a('/blog/goba-zraste-cez-noc-odlocilo-se-je-pred-tedni.html', 'Goba zraste čez noč? Odločilo se je pred tedni')}, "
-        "velja tudi pozimi.",
-        f"Letos se je vse ujelo. 12. in {dlong(D(11, 13))} je v Rečici padlo {mm(r1)} dežja, "
-        f"{dlong(D(11, 19))} še {mm(r2)}. Jurček v gobarskem modelu potrebuje od dežja do trosnjaka 8 do 16 dni. "
-        f"Po prvem dežju je to okno {fromto(jw[0], jw[1])}, prvi sneg pa je zapadel v noči na {dlong(first_snow.date())}. "
-        "Sneg je padel sredi jurčkovega vala.",
-        f"Marela je hitrejša (2 do 8 dni). Po dežju {dlong(D(11, 19))} je bilo njeno okno {fromto(mw2[0], mw2[1])}, "
-        "torej je sneg tudi njo ujel sredi rasti.",
+        "<strong>Kratek odgovor:</strong> goba, ki jo najdete pod snegom, je skoraj vedno začela rasti, še preden je sneg "
+        "zapadel. Trosnjak ne zraste v enem dnevu. Njegova zasnova nastane v tleh, nato pa se v nekaj dneh poveča. "
+        f"To sem podrobneje razložil v članku »{a('/blog/goba-zraste-cez-noc-odlocilo-se-je-pred-tedni.html', 'Goba zraste čez noč? Odločilo se je pred tedni')}«. "
+        "Enako velja tudi pozimi.",
+        f"Letos so se razmere še posebej dobro ujele. 12. in {dlong(D(11, 13))} je v Rečici padlo {mm(r1)} dežja, "
+        f"{dlong(D(11, 19))} pa še {mm(r2)}. Gobarski model za jurčka predvideva od 8 do 16 dni od dežja do pojava "
+        f"trosnjaka. Po prvem dežju je bilo to časovno okno med {jw[0].day}. in {jw[1].day}. novembrom. Prvi sneg je zapadel "
+        "v noči na 26. november, torej sredi obdobja, ko so se po modelu lahko razvijali jurčki.",
+        f"Marela se razvija hitreje: njen časovni zamik je od 2 do 8 dni. Po dežju {dlong(D(11, 19))} je bilo njeno rastno "
+        f"okno med {mw2[0].day}. in {mw2[1].day}. novembrom. Tudi marele je torej sneg ujel sredi rasti.",
         f_time,
-        tiles([(mm(r1), f"dež {drange(D(11, 12), D(11, 13))} v Rečici"),
-               (drange(jw[0], jw[1]), "okno jurčka po tem dežju"),
+        tiles([(mm(r1), f"dež, ki je v Rečici padel 12. in {dlong(D(11, 13))}"),
+               (drange(jw[0], jw[1]), "časovno okno pojava jurčka po prvem deževnem dogodku"),
                (dm(first_snow.date()), "prvi sneg v dolini"),
-               (f"{smax}{NBSP}cm", f"največ snega, {dm(first_snow.date())}")]),
+               (f"{smax}{NBSP}cm", f"največja izmerjena višina snežne odeje {dlong(first_snow.date())}")]),
     ]
 
     p2 = [
-        "Drugi del odgovora je v tleh. Sneg je dober izolator, ker je v njem veliko zraka. Pod njim se tla ohlajajo počasi, "
-        "nad njim pa se zrak lahko ponoči močno ohladi.",
-        f"Na postaji je bila {fromto(D(11, 26), D(11, 30))} najnižja temperatura zraka {temp(air_snowy)}. "
-        f"Po modelu so tla v zgornjih 7 cm v teh dneh ostala nad {temp(1, 0)}, globlje (7–28 cm) pa nad {temp(2, 0)}. "
-        "Tla so imela še jesensko toploto, sneg pa je preprečil, da bi jo hitro izgubila. "
-        f"Že {dlong(D(11, 15))}, še brez snega, je bilo zjutraj {temp(air15)}, tla pa so po modelu ostala nad {temp(1, 0)}.",
+        "Drugi del odgovora se skriva v tleh. Sneg je dober toplotni izolator, saj vsebuje veliko zraka. Pod snežno odejo "
+        "se tla ohlajajo počasi, medtem ko se lahko zrak nad njo ponoči močno ohladi.",
+        f"Na postaji je bila {fromto(D(11, 26), D(11, 30))} najnižja temperatura zraka {temp(air_snowy)}. Po modelu so tla "
+        f"v zgornjih 7 cm v tem obdobju ostala nad {temp(1, 0)}, globlje, v plasti od 7 do 28 cm, pa nad {temp(2, 0)}. "
+        "Tla so še ohranjala toploto, nabrano jeseni, sneg pa je preprečil, da bi jo hitro izgubila. "
+        f"Že {dlong(D(11, 15))}, še preden je zapadel sneg, je bila zjutraj temperatura zraka {temp(air15)}, tla pa so po "
+        f"modelu ostala nad {temp(1, 0)}.",
         f_temp,
-        f"Graf pokaže tudi mejo tega varstva. V začetku decembra je bilo snega le še okoli 5 cm (ročna meritev {dm(D(12, 1))}), "
-        f"na postaji pa je bilo {dlong(D(12, 2))} zjutraj {temp(air_dec2)}. Zgornja plast tal je po modelu zmrznila in se do "
-        f"{dlong(ds(soil_dec2_t))} ohladila na {temp(soil_dec2)}, globlja plast pa je ostala nad {temp(1, 0)}. "
-        "Tanek sneg močnega mraza ne zadrži.",
-        "To se ujema z raziskavami. V gozdovih Vermonta so pod snegom merili dnevna povprečja temperature tal nad 0 °C, na "
-        "površinah, kjer so sneg odstranili, pa pogosto pod –3 °C (Decker in sod., 2003). Na Hubbard Brooku je bilo treba okoli "
-        "22 do 35 cm snega, da so bila plitva tla povsem ločena od temperature zraka (Wilson in sod., 2020). "
-        "Jesenski sneg je navadno tanek in malo izolira (Grundstein in sod., 2005). Letošnjih 17 cm je zato pomagalo, a ne "
-        "povsem.",
+        f"Graf pokaže tudi meje zaščite, ki jo zagotavlja sneg. V začetku decembra je bilo snežne odeje le še okoli 5 cm "
+        f"(ročna meritev {dlong(D(12, 1))}), postaja pa je {dlong(D(12, 2))} zjutraj izmerila {temp(air_dec2)}. "
+        f"Zgornja plast tal je po modelu zmrznila in se do {dlong(ds(soil_dec2_t))} ohladila na {temp(soil_dec2)}, globlja "
+        f"plast pa je ostala nad {temp(1, 0)}. Tanek snežni pokrov torej ne zadrži vsega mraza.",
+        "To se ujema tudi z ugotovitvami raziskav. V gozdovih Vermonta so raziskovalci pod snežno odejo izmerili povprečne "
+        "dnevne temperature tal nad 0 °C, na površinah, kjer so sneg odstranili, pa so bile pogosto nižje od –3 °C "
+        "(Decker in sod., 2003). Na območju Hubbard Brook je bilo potrebnih približno 22–35 cm snega, da je snežna odeja "
+        "plitva tla povsem ločila od temperature zraka (Wilson in sod., 2020). Jesenska snežna odeja je navadno tanka in "
+        "zato slabo izolira (Grundstein in sod., 2005). Letošnjih 17 cm je torej pomagalo, vendar tal ni povsem zaščitilo.",
         photo("listici"),
     ]
 
     p3 = [
-        "Zakaj so pod snegom tudi mlade gobe? Gobe ne rastejo tako kot rastline. Ko je zasnova trosnjaka enkrat oblikovana, "
-        "se goba v velikost večinoma napihne: celice, ki že obstajajo, vsrkajo vodo in se podaljšajo. Novih celic skoraj ne "
-        "nastaja (Kües, 2000; Moore, 1996). Pregled raziskav o gojenih gobah sklepa, da trosnjak raste predvsem zato, ker "
-        "celice vsrkajo vodo, ki jo dobijo iz micelija (Herman in Bleichrodt, 2021).",
-        "Za napihovanje gobe ne potrebujejo toplote, temveč vodo, te pa pod mokrim snegom ne manjka. Raziskovalci "
-        "»snežnih« gob v Severni Ameriki so opisali, kako trosnjaki nastanejo pod snegom in rastejo ob vodi, ki se cedi iz "
-        "talečega snega (Pendleton, 2009; Cooke, 1955).",
-        f"Mraz rast upočasni. Gobarski model ima za jurčka spodnjo mejo temperature tal {temp(j_soil)}, za marelo "
-        f"{temp(m_soil)} (povprečje obeh plasti). Po modelu so bila tla nad jurčkovo mejo zadnjič {dlong(warm_until)}, "
-        f"od {dlong(cold_from)} pa pod njo, dva dni pred snegom. Jurčki, ki so do takrat že nastajali, so ostali; novih po "
-        "modelu ni bilo več. Mlada goba pod snegom je torej najverjetneje obstala: ni ne rasla ne razpadla. "
-        "Hlad jo ohranja kot hladilnik.",
-        "To je tudi razlog, zakaj je goba iz snega videti »sveža«. Videz pa ne pove, ali je že zmrznila.",
+        "Gobe ne rastejo povsem enako kot rastline. Ko je zasnova trosnjaka že oblikovana, se njegova velikost večinoma "
+        "povečuje z napihovanjem: obstoječe celice vsrkavajo vodo in se podaljšujejo. Novih celic pri tem nastaja zelo malo "
+        "(Kües, 2000; Moore, 1996). Pregled raziskav o gojenih gobah ugotavlja, da se trosnjak povečuje predvsem zato, ker "
+        "celice vsrkavajo vodo, ki jo dobijo iz micelija (Herman in Bleichrodt, 2021).",
+        "Za takšno povečevanje trosnjaka je pomembna voda, ki je pod mokrim snegom praviloma ne manjka. Raziskovalci tako "
+        "imenovanih »snežnih« gob v Severni Ameriki so opisali, kako se trosnjaki razvijejo pod snegom in rastejo ob vodi, "
+        "ki se cedi iz talečega se snega (Pendleton, 2009; Cooke, 1955).",
+        f"Mraz rast upočasni. Gobarski model za jurčka upošteva spodnjo mejo temperature tal {temp(j_soil)}, za marelo pa "
+        f"{temp(m_soil)}. Pri tem se uporablja povprečna temperatura obeh plasti tal. Po modelu so bila tla nad spodnjo "
+        f"temperaturno mejo za jurčka nazadnje {dlong(warm_until)}. Od {dlong(cold_from)} naprej so bila pod njo, torej dva "
+        "dni pred sneženjem. Jurčki, ki so se do takrat že začeli razvijati, so ostali, novih pa po modelu ni bilo več. "
+        "Mlada goba pod snegom je torej najverjetneje obstala: ni več rasla, vendar tudi ni razpadla. Mraz jo ohranja, "
+        "podobno kot bi jo hranili v hladilniku.",
+        "Tudi zato je lahko goba, ki jo najdemo v snegu, videti »sveža«. Toda njen videz ne pove, ali je že zmrznila.",
         photo("bled"),
-        f"Pri mareli podatki pokažejo nekaj, kar je treba povedati. Po modelu so bila tla nad njeno mejo zadnjič {dlong(m_last)}, "
-        f"v celotnem oknu po dežju {dlong(D(11, 19))} pa pod njo. Marele so konec novembra kljub temu rasle; Dušan Nolimal jih je "
-        "nabiral pod Toškim čelom. "
-        "Ali je meja v modelu za pozno jesen prestroga ali pa so bila tla pod listjem toplejša od modelske celice, iz teh "
-        "podatkov ne morem ločiti. Zapisal sem si, da jo preverim.",
+        f"Pri mareli pa se pokaže zanimivo neskladje, ki ga je vredno omeniti. Po modelu so bila tla nad njeno temperaturno "
+        f"mejo nazadnje {dlong(m_last)}, v celotnem časovnem oknu po dežju {dlong(D(11, 19))} pa so bila že pod njo. "
+        "Marele so kljub temu konec novembra rasle. Dušan Nolimal jih je nabiral pod Toškim čelom.",
+        "Na podlagi teh podatkov ne morem ugotoviti, ali je temperaturna meja v modelu za pozno jesen prestroga ali pa so "
+        "bila tla pod listjem toplejša od povprečja v modelski celici. Zapisal sem si, da moram to še preveriti.",
     ]
 
     p4 = [
-        "Gobe so po besedah Luke Šparla (Gobarsko mikološko društvo Ljubljana) v 85 do 95 odstotkih voda. Ko zmrzne, ledeni kristali poškodujejo celične stene. Po odtajanju je meso "
-        "razmočeno, v njem se hitro razmnožijo bakterije in plesni.",
+        "Gobe so po besedah Luke Šparla iz Gobarsko mikološkega društva Ljubljana sestavljene iz 85–95 % vode. Ko voda v "
+        "njih zmrzne, ledeni kristali poškodujejo celične stene. Po odtajanju je meso razmočeno, v njem pa se hitro "
+        "razmnožijo bakterije in plesni.",
         photo("marela"),
-        "Nekaj vrst to prenese. Zimska panjevka zmrzne, po odjugi pa raste naprej in sprošča trose tudi pri temperaturi "
-        "pod ničlo (Ingold, 1978 in 1981). Bukov ostrigar po besedah Bojana Dobrotiča (Gobarsko društvo Lisička Maribor) "
-        "pod lediščem ne raste, ampak zamrzne, po otoplitvi pa ga lahko poberemo. Zimska kolobarnica (sivka) po besedah "
-        "Dušana Nolimala vztraja tudi po prvi zmrzali.",
-        "Jurček in marela nista med njimi. Šparl je za N1 povedal: če ne vemo, "
-        "kolikokrat je goba že zmrznila in se odtajala, gobe z lističi ali cevmi (med njimi gobani) niso primerne za "
-        "uživanje. Dr. Katja Rebolj je opozorila na zastrupitve z užitnimi gobami, ki so več noči zapored zmrznile in se "
-        "odtajale. Pri zmrzlih in odtajanih mušnicah se lahko zmotijo tudi izkušeni gobarji.",
+        "Nekatere vrste mraz oziroma zmrzovanje prenesejo. Zimska panjevka lahko zmrzne, po odjugi pa raste naprej in "
+        "sprošča trose tudi pri temperaturah pod ničlo (Ingold, 1978 in 1981). Bukov ostrigar po besedah Bojana Dobrotiča "
+        "iz Gobarskega društva Lisička Maribor pri temperaturah pod lediščem ne raste, ampak zamrzne. Po otoplitvi pa ga "
+        "lahko naberemo. Zimska kolobarnica oziroma sivka po besedah Dušana Nolimala vztraja tudi po prvi zmrzali.",
+        "Jurček in marela nista med vrstami, ki bi takšne razmere dobro prenašale. Šparl je za N1 povedal, da gobe z "
+        "lističi ali cevkami, med katere spadajo tudi gobani, niso primerne za uživanje, če ne vemo, kolikokrat so že "
+        "zmrznile in se odtajale. Dr. Katja Rebolj je opozorila na primere zastrupitev z užitnimi gobami, ki so več noči "
+        "zapored zmrznile in se nato odtajale. Pri zmrznjenih in odtajanih mušnicah se lahko zmotijo tudi izkušeni gobarji.",
         "<ul>"
-        "<li>Goba, ki je bila pod debelejšim snegom in je čvrsta, ni nujno zmrznila. Gotovosti pa nimate.</li>"
-        "<li>Kiselkast ali zatohel vonj, razmočeno meso, sivi lističi: gobo pustite v gozdu.</li>"
-        "<li>Po nočeh z močnim mrazom in tankim snegom, kot v začetku decembra, je zgornja plast tal zmrznila. "
-        "Gobe nad njo skoraj gotovo tudi.</li>"
-        "<li>Gobo, ki jo kljub temu vzamete, pripravite takoj. Zmrzla goba se ne obdrži.</li>"
+        "<li>Goba, ki je bila pod debelejšo snežno odejo in je še vedno čvrsta, ni nujno zmrznila. Vendar tega ne morete "
+        "vedeti z gotovostjo.</li>"
+        "<li>Če ima goba kiselkast ali zatohel vonj, razmočeno meso ali sive lističe, jo pustite v gozdu.</li>"
+        "<li>Po nočeh z močnim mrazom in tanko snežno odejo, kakršne so bile v začetku decembra, lahko zmrzne tudi "
+        "zgornja plast tal. Gobe nad njo so bile zato verjetno izpostavljene zmrzali.</li>"
+        "<li>Gobo, ki jo kljub temu naberete, pripravite takoj. Zmrznjene gobe se hitro pokvarijo.</li>"
         "</ul>",
     ]
 
     p5 = [
-        "Fotografije gob pod snegom niso bile naključje. Slavko Šerod iz Gobarskega društva Lisička Maribor je sredi novembra "
-        "povedal, da se je po njihovih popisih v Kozjanskem parku rast gob letos zamaknila za približno mesec dni, ker je "
-        "poletna suša zavrla rast. Dušan Nolimal je za Slovenske novice opisal, da se gobarji konec novembra vračajo s sivkami, "
-        "črnimi trobentami in marelami.",
-        "Dolina je imela isti vzorec. Novembra je bilo dovolj dežja za velik val, tla pa so bila na začetku meseca hladnejša kot "
-        f"v prejšnjih letih ({a('/blog/temperature-za-gobe-se-ustrezajo-1109.html', 'članek z dne 9. novembra')}). "
-        "Ko je zapadel sneg, je bil val mikoriznih vrst še v teku.",
-        f"Kdaj se gobarska sezona sploh konča, sem pisal {a('/blog/slana-gobarska-sezona-1018.html', 'v članku o prvi slani')}: "
-        "ne ob prvi slani, ampak praviloma v začetku novembra. Letos je bilo drugače.",
+        "Fotografije gob pod snegom niso bile naključje. Slavko Šerod iz Gobarskega društva Lisička Maribor je sredi "
+        "novembra povedal, da se je po njihovih popisih v Kozjanskem parku rast gob letos zamaknila za približno mesec dni, "
+        "saj je poletna suša zavrla njihovo rast. Dušan Nolimal je za Slovenske novice povedal, da se gobarji konec "
+        "novembra vračajo iz gozda s sivkami, črnimi trobentami in marelami.",
+        "Podobno je bilo tudi v dolini. Novembra je padlo dovolj dežja za močan rastni val, tla pa so bila na začetku "
+        f"meseca hladnejša kot v prejšnjih letih ({a('/blog/temperature-za-gobe-se-ustrezajo-1109.html', 'članek z dne 9. novembra')}). "
+        "Ko je zapadel sneg, je bil rastni val mikoriznih vrst še v teku.",
+        f"O tem, kdaj se gobarska sezona sploh konča, sem pisal {a('/blog/slana-gobarska-sezona-1018.html', 'v članku o prvi slani')}. "
+        "Sezona se namreč ne konča nujno ob prvi slani, ampak praviloma že v začetku novembra. Letos je bilo drugače.",
     ]
 
     omejitve = [
         "<ul>"
-        "<li><strong>Temperatura tal je modelska.</strong> Open-Meteo računa povprečje za celico, veliko nekaj kilometrov. "
-        "V gozdu pod listjem in mahom so tla lahko toplejša, na odprtem hladnejša. Meritev v gozdu nimam.</li>"
-        "<li><strong>Okna po dežju so iz modela.</strong> Zamiki v bazi vrst so ocena, ne izmerjena biologija vsake gobe. "
-        "Okno pove, kdaj je rast verjetna, ne da je goba zrasla.</li>"
-        "<li><strong>Fotografij s spleta nisem preveril.</strong> Ne vem, kje in kdaj so nastale. Razlaga velja za Rečico in podobne "
-        "nižinske gozdove; na višini je sneg zapadel drugače.</li>"
-        "<li><strong>Raziskave o snegu so iz tujih gozdov.</strong> Številke (22–35 cm) niso za naše razmere, smer učinka pa je "
-        "ista.</li>"
-        "<li><strong>To ni nasvet o užitnosti.</strong> Gobe nabirajte samo, če jih zanesljivo poznate. Ob dvomu pokličite 112 "
-        "ali Center za zastrupitve.</li>"
+        "<li><strong>Temperatura tal je modelska ocena.</strong> Open-Meteo izračunava povprečje za modelsko celico, veliko "
+        "nekaj kilometrov. V gozdu pod listjem in mahom so tla lahko toplejša, na odprtem pa hladnejša. Meritev v gozdu nimam.</li>"
+        "<li><strong>Časovna okna po dežju izhajajo iz modela.</strong> Zamiki v bazi vrst so ocena, ne neposredna meritev "
+        "biologije posamezne gobe. Časovno okno pove, kdaj je rast verjetna, ne pa, da je goba v tem obdobju zagotovo zrasla.</li>"
+        "<li><strong>Izvora fotografij s spleta nisem preveril.</strong> Zato ne vem, kje in kdaj so nastale. Razlaga velja "
+        "za Rečico in podobne nižinske gozdove; v višjih legah so bile razmere drugačne.</li>"
+        "<li><strong>Raziskave o snegu izhajajo iz tujih gozdov.</strong> Navedene količine snega (22–35 cm) niso neposredno "
+        "prenosljive na naše razmere, smer učinka pa je primerljiva.</li>"
+        "<li><strong>To ni nasvet o užitnosti gob.</strong> Nabirajte samo gobe, ki jih zanesljivo prepoznate. Ob sumu "
+        "zastrupitve poiščite nujno medicinsko pomoč.</li>"
         "</ul>",
     ]
 
     p7 = [
-        "Ko vidite gobo pod snegom, si mislite: ta je začela rasti pred tednom ali dvema, ko je bilo še toplo in mokro. "
-        "Sneg jo je pokril in tla pod njo zaščitil, a to ne pomeni, da je primerna za kuhinjo.",
-        "Pozimi so v gozdu varnejša izbira vrste, ki mraz prenesejo: zimska panjevka ob potokih, bukov ostrigar na bukvah, "
-        f"v zgodnji pomladi marčna polževka. Za tekoče razmere preverite {a(SITE + '/gobarska-napoved/danes/', 'gobarsko napoved')} "
-        f"in {a(SITE + '/gobarska-napoved/valovi/', 'kalkulator rasti po dežju')}. Več o nevarnih zamenjavah je na strani "
-        f"{a(SITE + '/gobarska-napoved/strupene-gobe/', 'Strupene gobe')}.",
+        "Ko najdete gobo pod snegom, pomislite, da je najverjetneje začela rasti teden ali dva prej, ko je bilo še toplo in "
+        "mokro. Sneg jo je pokril in zaščitil tla pod njo, vendar to še ne pomeni, da je primerna za uživanje.",
+        "Pozimi lahko v gozdu najdete tudi vrste, ki mraz bolje prenašajo: zimsko panjevko ob potokih, bukovega ostrigarja "
+        f"na bukvah in v zgodnji pomladi marčno polževko. Za aktualne razmere preverite {a(SITE + '/gobarska-napoved/danes/', 'gobarsko napoved')} "
+        f"in {a(SITE + '/gobarska-napoved/valovi/', 'kalkulator rasti po dežju')}. Več o nevarnih zamenjavah si lahko "
+        f"preberete na strani {a(SITE + '/gobarska-napoved/strupene-gobe/', 'Strupene gobe')}.",
         '<p class="vs-note" style="margin-top:1.5rem"><strong>Uporaba vsebine:</strong> Besedilo, grafe in podatke lahko povzemate le z '
         'navedbo avtorja (Filip Eremita, Meteorec) in neposredno povezavo na ta članek. Za prepis ali vdelavo grafov in izračunov se '
         'predhodno dogovorite z avtorjem.</p>',
@@ -552,19 +559,19 @@ def build_article(H, S, M, sp):
         "</ul>",
     ]
 
-    title = "Zakaj gobe rastejo še, ko zapade sneg in pride zmrzal"
+    title = "Zakaj gobe najdemo pod snegom, čeprav je že zmrzal"
     assert len(title) <= 60, len(title)
-    desc = (f"Jurčki in marele pod snegom so začeli rasti pred snegom, po {mm(r1)} dežja sredi novembra. "
-            "Sneg je ohranil tla nad ničlo. Kdaj pa zmrzal gobo pokvari.")
+    desc = (f"Jurčki in marele pod snegom so začeli rasti že pred sneženjem, po {mm(r1)} dežja sredi novembra. "
+            "Sneg je ohranil toploto tal. Kdaj zmrzal poškoduje gobo?")
     assert len(desc) <= 160, len(desc)
     sections = [
         {"label": "01 — odgovor", "heading": "Goba je začela rasti pred snegom", "id": "odgovor", "paragraphs": p1},
-        {"label": "02 — tla", "heading": "Sneg je odeja za tla", "id": "tla", "paragraphs": p2},
-        {"label": "03 — mlade gobe", "heading": "Zakaj so pod snegom tudi mlade gobe", "id": "mlade", "paragraphs": p3},
-        {"label": "04 — zmrzal", "heading": "Kaj zmrzal naredi gobi", "id": "zmrzal", "paragraphs": p4},
+        {"label": "02 — tla", "heading": "Sneg deluje kot odeja za tla", "id": "tla", "paragraphs": p2},
+        {"label": "03 — mlade gobe", "heading": "Zakaj so pod snegom tudi mlade gobe?", "id": "mlade", "paragraphs": p3},
+        {"label": "04 — zmrzal", "heading": "Kaj zmrzal naredi gobi?", "id": "zmrzal", "paragraphs": p4},
         {"label": "05 — letos", "heading": "Letos je sezona zamujala", "id": "letos", "paragraphs": p5},
-        {"label": "06 — omejitve", "heading": "Česa podatki ne povedo", "id": "omejitve", "paragraphs": omejitve},
-        {"label": "07 — za gobarje", "heading": "Kaj to pomeni za nabiranje", "id": "nabiranje", "paragraphs": p7},
+        {"label": "06 — omejitve", "heading": "Česa podatki ne povedo?", "id": "omejitve", "paragraphs": omejitve},
+        {"label": "07 — za gobarje", "heading": "Kaj to pomeni za nabiranje?", "id": "nabiranje", "paragraphs": p7},
         {"label": "08 — viri", "heading": "Viri", "id": "viri", "paragraphs": viri},
     ]
 
@@ -624,7 +631,7 @@ def main():
     ftp.TODAY = today.isoformat()
     slug, html, entry, og_meta = ftp.build_html(
         article, today.year, today.month, now_utc, slug=SLUG, back=("/blog/", "← Vsi članki"),
-        og_title="Zakaj gobe rastejo\npod snegom?", meta_note="podatkovna analiza",
+        og_title="Zakaj najdemo\ngobe pod snegom?", meta_note="podatkovna analiza",
         nav_label="O postaji", nav_href="/o-postaji.html")
     lead = f'<p class="lead">{article["lead"]}</p>'
     assert html.count(lead) == 1, "uvoda ni mogoče najti za vstavitev sloga"
