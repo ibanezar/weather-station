@@ -1,5 +1,67 @@
 [
  {
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "n_days": 7,
+  "headline": "Skoraj suh teden: 0,2 mm padavin, običajno jih je v tem tednu okoli 39,8 mm.",
+  "lines": [
+   "Najvišja temperatura 4,5 °C (3. decembra), najnižja –8,5 °C (2. decembra).",
+   "Povprečna temperatura –2,1 °C (običajno za ta teden 1,2 °C).",
+   "Padavine 0,2 mm v 1 dnevu z dežjem ali snegom (vsaj 0,2 mm), najbolj moker dan 3. decembra (0,2 mm); običajno 39,8 mm.",
+   "7 noči z najnižjo temperaturo ≤ 0 °C, od tega 2 dneva brez odmrznitve (najvišja ≤ 0 °C).",
+   "Najmočnejši sunek vetra 13 km/h (5. decembra)."
+  ],
+  "novosti": [
+   {
+    "title": "Rekord za ta koledarski dan — mraz",
+    "url": "/novosti/rekord-dneva-mraz-2026-12-03/",
+    "date": "2026-12-03"
+   },
+   {
+    "title": "Rekord za ta koledarski dan — mraz",
+    "url": "/novosti/rekord-dneva-mraz-2026-12-02/",
+    "date": "2026-12-02"
+   }
+  ],
+  "blog": [
+   {
+    "title": "Mrzel začetek decembra in obeti za naslednji teden",
+    "url": "/blog/mrzel-zacetek-decembra-obeti-1206.html",
+    "date": "2026-12-06"
+   },
+   {
+    "title": "Test napovedi: november 2026 — zmagal ICON",
+    "url": "/blog/test-napovedi-2026-11.html",
+    "date": "2026-12-01"
+   },
+   {
+    "title": "Vremenski povzetek — november 2026",
+    "url": "/blog/vremenski-povzetek-november-2026.html",
+    "date": "2026-12-01"
+   },
+   {
+    "title": "Mraz do –8 °C in inverzija: dolina bo hladnejša od hribov",
+    "url": "/blog/mraz-in-inverzija-ta-teden-1201.html",
+    "date": "2026-12-01"
+   }
+  ],
+  "napoved": [
+   "8. decembra: najvišja okoli 6 °C, najnižja okoli –5 °C, zmrzal 100 %",
+   "9. decembra: najvišja okoli 4 °C, najnižja okoli –2 °C, zmrzal 90 %",
+   "10. decembra: najvišja okoli 9 °C, najnižja okoli –3 °C, zmrzal 95 %"
+  ],
+  "subject": "Dolina v tednu 30. 11.–6. 12. 2026: skoraj suh teden",
+  "stat": {
+   "tmax": 4.5,
+   "tmin": -8.5,
+   "rain_mm": 0.2,
+   "frost_nights": 7,
+   "t_avg": -2.06,
+   "t_norm": 1.16,
+   "rain_norm_mm": 39.8
+  }
+ },
+ {
   "week_start": "2026-11-23",
   "week_end": "2026-11-29",
   "n_days": 7,
