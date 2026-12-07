@@ -6953,5 +6953,60 @@
       "wet": 0.0,
       "brier": 0.221
     }
+  },
+  "2026-12-06": {
+    "date": "2026-12-06",
+    "made_at": "2026-12-05",
+    "actual": {
+      "tmax": -1.2,
+      "tmin": -2.8,
+      "precip": 0.0
+    },
+    "arso": {
+      "tmax": 0,
+      "tmin": -6,
+      "loc": "Ljubno ob Savinji",
+      "err_tmax": 1.2,
+      "err_tmin": 3.2
+    },
+    "open_meteo": {
+      "tmax": 0.8,
+      "tmin": -2.8,
+      "precip": 0.0,
+      "err_tmax": 2.0,
+      "err_tmin": 0.0,
+      "err_precip": 0.0
+    },
+    "aifs": {
+      "tmax": 0.8,
+      "tmin": -2.5,
+      "precip": 0.0,
+      "model": "ecmwf_aifs025_single",
+      "src": "live",
+      "err_tmax": 2.0,
+      "err_tmin": 0.3,
+      "err_precip": 0.0
+    },
+    "wn2": {
+      "tmax": 0.2,
+      "tmin": -4.3,
+      "precip": 0.0,
+      "model": "google_weathernext2_ensemble_mean",
+      "src": "live",
+      "err_tmax": 1.4,
+      "err_tmin": 1.5,
+      "err_precip": 0.0
+    },
+    "meteorec": {
+      "tmax": 1.6,
+      "tmin": -3.1,
+      "pop": 0.4,
+      "lead": 1,
+      "model_version": "1.0",
+      "err_tmax": 2.8,
+      "err_tmin": 0.3,
+      "wet": 0.0,
+      "brier": 0.16
+    }
   }
 }
