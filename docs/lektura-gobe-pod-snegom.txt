@@ -50,7 +50,7 @@ Zakaj so pod snegom tudi mlade gobe? Gobe ne rastejo tako kot rastline. Ko je za
 
 Za napihovanje gobe ne potrebujejo toplote, temveč vodo, te pa pod mokrim snegom ne manjka. Raziskovalci »snežnih« gob v Severni Ameriki so opisali, kako trosnjaki nastanejo pod snegom in rastejo ob vodi, ki se cedi iz talečega snega (Pendleton, 2009; Cooke, 1955).
 
-Mraz rast upočasni. Gobarski model ima za jurčka spodnjo mejo temperature tal 3,5 °C, za marelo 7,5 °C (povprečje obeh plasti). Po modelu so bila tla nad jurčkovo mejo zadnjič 23. novembra, od 24. novembra pa pod njo, dva dni pred snegom. Jurčki, ki so do takrat že nastajali, so ostali; novih po modelu ni bilo več. Mlada goba pod snegom je torej najverjetneje obstala: ni ne rasla ne razpadla. Hlad jo ohranja, kot hladilnik.
+Mraz rast upočasni. Gobarski model ima za jurčka spodnjo mejo temperature tal 3,5 °C, za marelo 7,5 °C (povprečje obeh plasti). Po modelu so bila tla nad jurčkovo mejo zadnjič 23. novembra, od 24. novembra pa pod njo, dva dni pred snegom. Jurčki, ki so do takrat že nastajali, so ostali; novih po modelu ni bilo več. Mlada goba pod snegom je torej najverjetneje obstala: ni ne rasla ne razpadla. Hlad jo ohranja kot hladilnik.
 
 To je tudi razlog, zakaj je goba iz snega videti »sveža«. Videz pa ne pove, ali je že zmrznila.
 
@@ -68,7 +68,7 @@ Nekaj vrst to prenese. Zimska panjevka zmrzne, po odjugi pa raste naprej in spro
 
 Jurček in marela nista med njimi. Šparl je za N1 povedal: če ne vemo, kolikokrat je goba že zmrznila in se odtajala, gobe z lističi ali cevmi (med njimi gobani) niso primerne za uživanje. Dr. Katja Rebolj je opozorila na zastrupitve z užitnimi gobami, ki so več noči zapored zmrznile in se odtajale. Pri zmrzlih in odtajanih mušnicah se lahko zmotijo tudi izkušeni gobarji.
 
-Gobe, ki je bila pod debelejšim snegom in je čvrsta, ni nujno zmrznila. Gotovosti pa nimate.
+Goba, ki je bila pod debelejšim snegom in je čvrsta, ni nujno zmrznila. Gotovosti pa nimate.
 
 Kiselkast ali zatohel vonj, razmočeno meso, sivi lističi: gobo pustite v gozdu.
 
@@ -86,11 +86,11 @@ Kdaj se gobarska sezona sploh konča, sem pisal v članku o prvi slani: ne ob pr
 
 06 — OMEJITVE -- Česa podatki ne povedo
 
-Temperatura tal je modelska. Open-Meteo računa povprečje za celico, veliko nekaj kilometrov. V gozdu pod listjem in mahom so tla lahko toplejša, na odprtem hladnejša. Merjenja v gozdu nimam.
+Temperatura tal je modelska. Open-Meteo računa povprečje za celico, veliko nekaj kilometrov. V gozdu pod listjem in mahom so tla lahko toplejša, na odprtem hladnejša. Meritev v gozdu nimam.
 
 Okna po dežju so iz modela. Zamiki v bazi vrst so ocena, ne izmerjena biologija vsake gobe. Okno pove, kdaj je rast verjetna, ne da je goba zrasla.
 
-Fotografij nisem preveril. Ne vem, kje in kdaj so nastale. Razlaga velja za Rečico in podobne nižinske gozdove; na višini je sneg zapadel drugače.
+Fotografij s spleta nisem preveril. Ne vem, kje in kdaj so nastale. Razlaga velja za Rečico in podobne nižinske gozdove; na višini je sneg zapadel drugače.
 
 Raziskave o snegu so iz tujih gozdov. Številke (22–35 cm) niso za naše razmere, smer učinka pa je ista.
 

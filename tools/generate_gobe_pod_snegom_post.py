@@ -463,7 +463,7 @@ def build_article(H, S, M, sp):
         f"{temp(m_soil)} (povprečje obeh plasti). Po modelu so bila tla nad jurčkovo mejo zadnjič {dlong(warm_until)}, "
         f"od {dlong(cold_from)} pa pod njo, dva dni pred snegom. Jurčki, ki so do takrat že nastajali, so ostali; novih po "
         "modelu ni bilo več. Mlada goba pod snegom je torej najverjetneje obstala: ni ne rasla ne razpadla. "
-        "Hlad jo ohranja, kot hladilnik.",
+        "Hlad jo ohranja kot hladilnik.",
         "To je tudi razlog, zakaj je goba iz snega videti »sveža«. Videz pa ne pove, ali je že zmrznila.",
         photo("bled"),
         f"Pri mareli podatki pokažejo nekaj, kar je treba povedati. Po modelu so bila tla nad njeno mejo zadnjič {dlong(m_last)}, "
@@ -486,7 +486,7 @@ def build_article(H, S, M, sp):
         "uživanje. Dr. Katja Rebolj je opozorila na zastrupitve z užitnimi gobami, ki so več noči zapored zmrznile in se "
         "odtajale. Pri zmrzlih in odtajanih mušnicah se lahko zmotijo tudi izkušeni gobarji.",
         "<ul>"
-        "<li>Gobe, ki je bila pod debelejšim snegom in je čvrsta, ni nujno zmrznila. Gotovosti pa nimate.</li>"
+        "<li>Goba, ki je bila pod debelejšim snegom in je čvrsta, ni nujno zmrznila. Gotovosti pa nimate.</li>"
         "<li>Kiselkast ali zatohel vonj, razmočeno meso, sivi lističi: gobo pustite v gozdu.</li>"
         "<li>Po nočeh z močnim mrazom in tankim snegom, kot v začetku decembra, je zgornja plast tal zmrznila. "
         "Gobe nad njo skoraj gotovo tudi.</li>"
@@ -509,10 +509,10 @@ def build_article(H, S, M, sp):
     omejitve = [
         "<ul>"
         "<li><strong>Temperatura tal je modelska.</strong> Open-Meteo računa povprečje za celico, veliko nekaj kilometrov. "
-        "V gozdu pod listjem in mahom so tla lahko toplejša, na odprtem hladnejša. Merjenja v gozdu nimam.</li>"
+        "V gozdu pod listjem in mahom so tla lahko toplejša, na odprtem hladnejša. Meritev v gozdu nimam.</li>"
         "<li><strong>Okna po dežju so iz modela.</strong> Zamiki v bazi vrst so ocena, ne izmerjena biologija vsake gobe. "
         "Okno pove, kdaj je rast verjetna, ne da je goba zrasla.</li>"
-        "<li><strong>Fotografij nisem preveril.</strong> Ne vem, kje in kdaj so nastale. Razlaga velja za Rečico in podobne "
+        "<li><strong>Fotografij s spleta nisem preveril.</strong> Ne vem, kje in kdaj so nastale. Razlaga velja za Rečico in podobne "
         "nižinske gozdove; na višini je sneg zapadel drugače.</li>"
         "<li><strong>Raziskave o snegu so iz tujih gozdov.</strong> Številke (22–35 cm) niso za naše razmere, smer učinka pa je "
         "ista.</li>"
