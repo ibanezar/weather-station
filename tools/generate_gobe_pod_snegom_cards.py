@@ -7,6 +7,12 @@ tools/generate_gobe_pod_snegom_cards.py -- štiri kartice 1080×1350 za FB/IG ob
   2 odeja       -- zrak –2,8 °C, tla pod snegom nad 1 °C (fotografija gob z lističi)
   3 zaporedje   -- dež 82,5 mm → okno jurčka 20.–29. 11. → sneg 26. 11. (17 cm)
   4 previdno    -- »Videti je sveža. To še ne pomeni, da je užitna.« in trije znaki
+  5 vprašanje   -- »Kako je ta goba prišla pod sneg?« (fotografija gob z lističi)
+  6 številka    -- 82,5 mm dežja, dva tedna pozneje jurčki pod snegom
+  7 mit         -- »Gobe rastejo v snegu« prečrtano, spodaj resnica
+  8 termometra  -- zrak –2,8 °C proti tla nad 1 °C
+  9 Bled        -- prvi sneg na gobah (Simon Wa, CC BY 2.0: navedba na kartici je obvezna)
+ 10 marela      -- »Takšne ne nabiramo« (Kieran Roy Powell, CC BY 4.0: navedba na kartici je obvezna)
 
 Številke pridejo iz istega izračuna kot članek (`generate_gobe_pod_snegom_post.build_article` se zažene, zato veljajo
 iste varovalke). Fotografiji sta s Pexels (licenca Pexels, navedba ni obvezna). Na FB/IG ne objavlja.
@@ -210,11 +216,102 @@ def c4(S):
     foot(d, "Ni nasvet o užitnosti · meteorec.si/blog · foto: Pexels")
     return img
 
+def c5(S):
+    """Vprašanje čez fotografijo."""
+    img, d = photo_canvas("gobe-listici-sneg.jpg", top_dark=120, bottom_dark=245, focus_y=0.45, start=0.45)
+    brand(img, d)
+    y = para(d, "Kako je ta goba\nprišla pod sneg?", 970, 86, bold=True, lh=1.08, img=img)
+    para(d, "Odgovor ni mraz. Odgovor je dež.", y + 18, 44, bold=True, fill=ICE, img=img)
+    foot(d, "meteorec.si/blog · foto: Pexels")
+    return img
+
+
+def c6(S):
+    """Ena velika številka."""
+    img, d = plain_canvas()
+    brand(img, d)
+    d.text((PAD, 300), "12. in 13. novembra je v Rečici padlo", font=font(R, 40), fill=MUTED)
+    f = font(B, 250)
+    num = post.num(S["r1"])
+    d.text((PAD - 8, 360), num, font=f, fill=WHITE)
+    d.text((PAD + text_w(d, num, f) + 20, 520), "mm", font=font(B, 90), fill=BLUE)
+    d.line((PAD, 690, W - PAD, 690), fill=(60, 80, 110), width=3)
+    y = para(d, "Dva tedna pozneje so jurčki\nkukali iz snega.", 740, 64, bold=True, fill=ICE, lh=1.12)
+    thumb(img, "mlada-goba-sneg.jpg", (PAD, y + 40, W - PAD, y + 40 + 300), radius=28)
+    foot(d, "Postaja IREICA1 · meteorec.si/blog · foto: Pexels")
+    return img
+
+
+def strike(d, x, y, text, f, fill, col):
+    d.text((x, y), text, font=f, fill=fill)
+    tw = text_w(d, text, f)
+    bb = d.textbbox((x, y), text, font=f)
+    cy = (bb[1] + bb[3]) / 2
+    d.line((x - 6, cy, x + tw + 6, cy), fill=col, width=8)
+
+
+def c7(S):
+    """Mit proti resnici."""
+    img, d = plain_canvas()
+    brand(img, d)
+    pill(d, "MIT", 300, fill=(248, 113, 113), ink=(40, 6, 6))
+    strike(d, PAD, 380, "Gobe rastejo v snegu.", font(B, 76), (150, 160, 178), (248, 113, 113))
+    pill(d, "RESNICA", 560, fill=GREEN, ink=(4, 30, 20))
+    y = para(d, "Začele so rasti teden ali dva pred snegom. Sneg jih je pokril, tla pod njim pa ohranil nad ničlo.",
+             640, 58, bold=True, lh=1.15)
+    thumb(img, "gobe-listici-sneg.jpg", (PAD, y + 50, W - PAD, min(y + 50 + 320, H - 120)), radius=28)
+    foot(d, "meteorec.si/blog · foto: Pexels")
+    return img
+
+
+def thermo(d, x, top, bot, frac, col, label, value, note):
+    w = 64
+    d.rounded_rectangle((x, top, x + w, bot), radius=w // 2, fill=(22, 34, 54), outline=(70, 90, 120), width=3)
+    d.ellipse((x - 22, bot - 40, x + w + 22, bot + 68), fill=col)
+    lvl = bot - (bot - top - 40) * frac
+    d.rounded_rectangle((x + 14, lvl, x + w - 14, bot + 10), radius=18, fill=col)
+    d.text((x + w + 50, top + 10), label.upper(), font=font(B, 30), fill=col)
+    d.text((x + w + 50, top + 56), value, font=font(B, 96), fill=WHITE)
+    d.text((x + w + 50, top + 172), note, font=font(R, 28), fill=DIM)
+
+
+def c8(S):
+    """Dva termometra."""
+    img, d = plain_canvas()
+    brand(img, d)
+    para(d, "Isti dan, ista dolina.", 260, 72, bold=True, lh=1.1)
+    thermo(d, PAD + 30, 400, 650, 0.18, ICE, "zrak ponoči", f"{post.num(S['air'])} °C", "najnižja izmerjena, 26.–30. 11.")
+    thermo(d, PAD + 30, 770, 1020, 0.42, GREEN, "tla pod snegom", "nad 1 °C", "zgornjih 7 cm, model")
+    para(d, f"Vmes: {S['smax']} cm snega.", 1140, 44, bold=True, fill=MUTED)
+    foot(d, "Postaja IREICA1 in model Open-Meteo · meteorec.si/blog")
+    return img
+
+
+def c9(S):
+    """Fotografija z Bleda (CC BY 2.0, navedba na kartici)."""
+    img, d = photo_canvas("prvi-sneg-bled.jpg", top_dark=120, bottom_dark=240, focus_y=0.5, start=0.40)
+    brand(img, d)
+    pill(d, "BLED, 22. 11. 2013", 840)
+    y = para(d, "Prvi sneg na gobah\nni nič novega.", 916, 82, bold=True, lh=1.08, img=img)
+    para(d, "Nova je razlaga, zakaj so pod njim še sveže.", y + 14, 38, fill=MUTED, img=img)
+    foot(d, "foto: Simon Wa, CC BY 2.0, Wikimedia Commons · meteorec.si/blog")
+    return img
+
+
+def c10(S):
+    """Marela z ivjem (CC BY 4.0, navedba na kartici)."""
+    img, d = photo_canvas("marela-ivje.jpg", top_dark=170, bottom_dark=245, focus_y=0.3, start=0.42)
+    brand(img, d)
+    y = para(d, "Takšne ne nabiramo.", 900, 90, bold=True, lh=1.08, img=img)
+    para(d, "Ivje na klobuku: goba je bila na mrazu. Pustite jo v gozdu.", y + 16, 40, fill=MUTED, img=img)
+    foot(d, "foto: Kieran Roy Powell, CC BY 4.0, Wikimedia Commons · meteorec.si/blog")
+    return img
+
 
 def main():
     out = sys.argv[sys.argv.index("--out-dir") + 1] if "--out-dir" in sys.argv else os.path.join(ROOT, "og")
     S = stats()
-    for i, fn in enumerate((c1, c2, c3, c4), 1):
+    for i, fn in enumerate((c1, c2, c3, c4, c5, c6, c7, c8, c9, c10), 1):
         p = os.path.join(out, f"{post.SLUG}-kartica-{i}.jpg")
         fn(S).save(p, "JPEG", quality=86, optimize=True, progressive=True)
         print("✓", os.path.relpath(p, ROOT))

@@ -77,3 +77,90 @@ Ali gobe po zmrzali še nabirate? Delite naprej tistim, ki še hodijo v gozd.
 - Ta goba ni zrasla v snegu. Začela je dva tedna prej. 🍄❄️
 - –2,8 °C v zraku, nad 1 °C v tleh. Sneg je gobam odeja.
 - Videti je sveža. To še ne pomeni, da je užitna.
+
+---
+
+# Dodatne kartice (5–10) in različice besedil
+
+Kartici 9 in 10 imata fotografijo z licenco CC BY: **navedba avtorja na kartici je obvezna** (je v nogi kartice), v besedilu objave pa je ni treba ponavljati.
+
+## Kartica 5 — »Kako je ta goba prišla pod sneg?«
+
+Kako je ta goba prišla pod sneg? Odgovor ni mraz. Odgovor je dež.
+
+Sredi novembra je v Rečici v dveh dneh padlo 82,5 mm dežja. Gobe po dežju potrebujejo od nekaj dni do dveh tednov, da trosnjak pokuka iz tal. Sneg je prišel ravno takrat, 26. novembra.
+
+Ste letos našli gobo, ki je že imela kapo iz snega?
+
+👉 https://meteorec.si/blog/gobe-pod-snegom-zakaj-rastejo-1207.html?utm_source=facebook&utm_medium=social&utm_campaign=gobe-pod-snegom-5
+
+## Kartica 6 — »82,5 mm«
+
+82,5 mm dežja v dveh dneh. Dva tedna pozneje so jurčki kukali iz snega.
+
+Ni naključje. Jurček po dežju potrebuje 8 do 16 dni. Po dežju 12. in 13. novembra je bilo to okno od 20. do 29. novembra, sneg pa je zapadel 26. novembra.
+
+Kje ste vi našli zadnjega jurčka letos?
+
+👉 https://meteorec.si/blog/gobe-pod-snegom-zakaj-rastejo-1207.html?utm_source=facebook&utm_medium=social&utm_campaign=gobe-pod-snegom-6
+
+## Kartica 7 — Mit in resnica
+
+Mit: gobe rastejo v snegu. ❌
+
+Resnica: začele so rasti teden ali dva pred snegom. Sneg jih je pokril, tla pod njim pa so ostala nad ničlo. Mlada goba pod snegom zato ni zrasla v mrazu, ampak je v njem obstala.
+
+Ste to vedeli?
+
+👉 https://meteorec.si/blog/gobe-pod-snegom-zakaj-rastejo-1207.html?utm_source=facebook&utm_medium=social&utm_campaign=gobe-pod-snegom-7
+
+## Kartica 8 — Dva termometra
+
+Isti dan, ista dolina: –2,8 °C v zraku, nad 1 °C v tleh.
+
+Vmes je bilo 17 cm snega. Sneg je poln zraka in zato dober izolator: tla pod njim so ohranila jesensko toploto. Zato so gobe, ki so začele rasti pred snegom, ostale cele.
+
+Bi rekli, da sneg greje?
+
+👉 https://meteorec.si/blog/gobe-pod-snegom-zakaj-rastejo-1207.html?utm_source=facebook&utm_medium=social&utm_campaign=gobe-pod-snegom-8
+
+## Kartica 9 — Bled, 22. 11. 2013
+
+Prvi sneg na gobah ni nič novega. Ta fotografija je z Bleda, 22. novembra 2013.
+
+Nova je razlaga, zakaj so gobe pod snegom še videti sveže: začele so rasti pred snegom, hlad pa jih je ohranil kot hladilnik. Videz pa ne pove, ali so že zmrznile.
+
+Se spomnite, kdaj ste vi prvič videli gobe v snegu?
+
+👉 https://meteorec.si/blog/gobe-pod-snegom-zakaj-rastejo-1207.html?utm_source=facebook&utm_medium=social&utm_campaign=gobe-pod-snegom-9
+
+## Kartica 10 — »Takšne ne nabiramo.«
+
+Takšne ne nabiramo. 🍄
+
+Ivje na klobuku pomeni, da je bila goba na mrazu. Gobe so večinoma voda: ko zmrznejo in se odtajajo, se meso razmoči in hitro pokvari. Gobarji svetujejo, da jih pustimo v gozdu, tudi če gre za užitno vrsto.
+
+Delite naprej tistim, ki še hodijo po gobe.
+
+👉 https://meteorec.si/blog/gobe-pod-snegom-zakaj-rastejo-1207.html?utm_source=facebook&utm_medium=social&utm_campaign=gobe-pod-snegom-10
+
+---
+
+## Druge uvodne vrstice (kavlji) za katero koli kartico
+
+Prvo vrstico objave lahko zamenjate s katero od teh; ostalo besedilo ostane.
+
+- Jurček pod snegom ni čudež. Je zamuda.
+- Gobe niso zrasle v snegu. Sneg je prišel prepozno, da bi jih ustavil.
+- 26. novembra je zapadel sneg. Jurčki so bili takrat že na poti.
+- Zrak –2,8 °C, tla nad 1 °C. Tako so preživele gobe pod snegom.
+- Če najdete gobo pod snegom, ni nujno sveža. Je samo ohlajena.
+- Sneg ne ubije gob. Zmrzal, ki pride za njim, pa jih lahko pokvari.
+- Gobe pod snegom: kdaj so še za v košaro in kdaj ne?
+- »Jurčki v decembru?« Odgovor je padel 12. novembra, v obliki dežja.
+
+## Kratke različice za IG opis (z vprašanjem)
+
+- Ta goba ni zrasla v snegu. Začela je dva tedna prej, po 82,5 mm dežja. Ste jo tudi vi našli? 🍄❄️ Povezava: meteorec.si/i/zyrf
+- Sneg je gobam odeja: zrak –2,8 °C, tla nad 1 °C. Več: meteorec.si/i/zyrf
+- Videti je sveža, ni pa nujno užitna. Trije znaki, da gobo pustite v gozdu: meteorec.si/i/zyrf
