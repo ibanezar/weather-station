@@ -285,8 +285,18 @@ def tiles(items):
     return '<div class="vs-tiles">' + "".join(f'<div class="vs-tile"><b>{v}</b><span>{t}</span></div>' for v, t in items) + "</div>"
 
 
-# Fotografije z Wikimedia Commons (prosti licenci, navedba obvezna), zmanjšane in brez EXIF; izvirnik v `src`.
+# Fotografije: Pexels (licenca Pexels, navedba ni obvezna, avtor ni znan) in Wikimedia Commons (CC BY, navedba
+# obvezna, izvirnik v `src`). Vse so zmanjšane in brez EXIF. Vrste na fotografijah niso določene.
+PEXELS_LIC = "https://www.pexels.com/license/"
 PHOTOS = {
+    "mlada": {"file": "mlada-goba-sneg.jpg", "w": 1200, "h": 966,
+              "alt": "Mlada goba z rjavim luskastim klobukom, ki jo napol prekriva svež sneg.",
+              "cap": "Mlada goba pod svežim snegom. Vrsta ni določena.",
+              "credit": "Pexels", "lic": "licenca Pexels", "lic_url": PEXELS_LIC, "src": None},
+    "listici": {"file": "gobe-listici-sneg.jpg", "w": 1200, "h": 799,
+                "alt": "Šop svetlo rjavih gob z lističi, ki gledajo iz snega; na vrhnjem klobuku leži plast snega.",
+                "cap": "Gobe z lističi sredi snega. Vrsta ni določena.",
+                "credit": "Pexels", "lic": "licenca Pexels", "lic_url": PEXELS_LIC, "src": None},
     "bled": {"file": "prvi-sneg-bled.jpg", "w": 1200, "h": 900,
              "alt": "Šop rjavih gob s klobuki, prekritimi s svežim snegom, ob tleh v snegu.",
              "cap": "Prvi sneg na gobah, Bled, 22. novembra 2013. Vrsta ni določena.",
@@ -305,9 +315,10 @@ def photo(key):
     ph = PHOTOS[key]
     assert os.path.exists(os.path.join(ROOT, "img", "blog", SLUG, ph["file"])), ph["file"]
     return (f'<figure class="vs-photo"><img src="/img/blog/{SLUG}/{ph["file"]}" alt="{ph["alt"]}" width="{ph["w"]}" '
-            f'height="{ph["h"]}" loading="lazy" decoding="async"><figcaption>{ph["cap"]} Foto: {ph["credit"]}, '
-            f'<a href="{ph["lic_url"]}" style="color:var(--blue)" rel="noopener license">{ph["lic"]}</a>, '
-            f'<a href="{ph["src"]}" style="color:var(--blue)" rel="noopener">Wikimedia Commons</a>.</figcaption></figure>')
+            f'height="{ph["h"]}" loading="{"eager" if key == "mlada" else "lazy"}" decoding="async"><figcaption>{ph["cap"]} '
+            f'Foto: {ph["credit"]}, <a href="{ph["lic_url"]}" style="color:var(--blue)" rel="noopener license">{ph["lic"]}</a>'
+            + (f', <a href="{ph["src"]}" style="color:var(--blue)" rel="noopener">Wikimedia Commons</a>' if ph["src"] else "")
+            + '.</figcaption></figure>')
 
 
 def a(href, text):
@@ -402,11 +413,11 @@ def build_article(H, S, M, sp):
                  "modelska ocena Open-Meteo za celico okoli Rečice (6-urni koraki), ne meritev v gozdu.")
 
     p1 = [
+        photo("mlada"),
         "<strong>Kratek odgovor:</strong> goba, ki jo najdete pod snegom, je skoraj vedno začela rasti, preden je sneg zapadel. "
         "Trosnjak se ne rodi v enem dnevu: zasnova nastane v tleh, potem pa se čez nekaj dni napihne. "
         f"Kar sem razložil v članku {a('/blog/goba-zraste-cez-noc-odlocilo-se-je-pred-tedni.html', 'Goba zraste čez noč? Odločilo se je pred tedni')}, "
         "velja tudi pozimi.",
-        photo("bled"),
         f"Letos se je vse ujelo. 12. in {dlong(D(11, 13))} je v Rečici padlo {mm(r1)} dežja, "
         f"{dlong(D(11, 19))} še {mm(r2)}. Jurček v gobarskem modelu potrebuje od dežja do trosnjaka 8 do 16 dni. "
         f"Po prvem dežju je to okno {fromto(jw[0], jw[1])}, prvi sneg pa je zapadel v noči na {dlong(first_snow.date())}. "
@@ -437,6 +448,7 @@ def build_article(H, S, M, sp):
         "22 do 35 cm snega, da so bila plitva tla povsem ločena od temperature zraka (Wilson in sod., 2020). "
         "Jesenski sneg je navadno tanek in malo izolira (Grundstein in sod., 2005). Letošnjih 17 cm je zato pomagalo, a ne "
         "povsem.",
+        photo("listici"),
     ]
 
     p3 = [
@@ -453,6 +465,7 @@ def build_article(H, S, M, sp):
         "modelu ni bilo več. Mlada goba pod snegom je torej najverjetneje obstala: ni ne rasla ne razpadla. "
         "Hlad jo ohranja, kot hladilnik.",
         "To je tudi razlog, zakaj je goba iz snega videti »sveža«. Videz pa ne pove, ali je že zmrznila.",
+        photo("bled"),
         f"Pri mareli podatki pokažejo nekaj, kar je treba povedati. Po modelu so bila tla nad njeno mejo zadnjič {dlong(m_last)}, "
         f"v celotnem oknu po dežju {dlong(D(11, 19))} pa pod njo. Marele so konec novembra kljub temu rasle; Dušan Nolimal jih je "
         "nabiral pod Toškim čelom. "
@@ -534,7 +547,7 @@ def build_article(H, S, M, sp):
         f"<li>Maribor24 (9. 1. 2026): {a('https://maribor24.si/lokalno/gobarimo-lahko-tudi-v-snegu-strokovnjak-pojasnil-katere-gobe-uspevajo-v-mrazu/', 'Gobarimo lahko tudi v snegu')} (Bojan Dobrotič); "
         f"Maribor24 (14. 11. 2026): {a('https://maribor24.si/lokalno/gobarska-sezona-se-ni-koncana-zdaj-so-v-ospredju-snezke-decembra-prihajajo-nove-vrste/', 'Gobarska sezona še ni končana')} (Slavko Šerod).</li>"
         f"<li>Slovenske novice (2. 12. 2026): {a('https://slovenskenovice.delo.si/novice/slovenija/podnebne-spremembe-narekujejo-gobarsko-sezono', 'Podnebne spremembe narekujejo gobarsko sezono')} (Dušan Nolimal).</li>"
-        f"<li>Fotografije: {a(PHOTOS['bled']['src'], 'Simon Wa, Bled 2013 (CC BY 2.0)')}; "
+        f"<li>Fotografije: Pexels (dve, {a(PEXELS_LIC, 'licenca Pexels')}); {a(PHOTOS['bled']['src'], 'Simon Wa, Bled 2013 (CC BY 2.0)')}; "
         f"{a(PHOTOS['marela']['src'], 'Kieran Roy Powell, Wales 2025 (CC BY 4.0)')}, obe prek Wikimedia Commons.</li>"
         "</ul>",
     ]
@@ -620,6 +633,8 @@ def main():
         f.write(html)
     print(f"✓ zapisano: blog/{slug}.html")
     if wire or "--og" in sys.argv:
+        # ozadje OG slike: mlada goba pod snegom (Pexels), ne splošna slika gob
+        os.environ.setdefault("DRIVE_PHOTO_PATH", os.path.join(ROOT, "img", "blog", SLUG, PHOTOS["mlada"]["file"]))
         try:
             from generate_og_images import make_og
             make_og({"slug": slug, **og_meta})

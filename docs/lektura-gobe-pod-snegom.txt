@@ -7,9 +7,9 @@ Konec novembra so po spletu krožile fotografije jurčkov in marel, ki gledajo i
 
 01 — ODGOVOR -- Goba je začela rasti pred snegom
 
-Kratek odgovor: goba, ki jo najdete pod snegom, je skoraj vedno začela rasti, preden je sneg zapadel. Trosnjak se ne rodi v enem dnevu: zasnova nastane v tleh, potem pa se čez nekaj dni napihne. Kar sem razložil v članku Goba zraste čez noč? Odločilo se je pred tedni, velja tudi pozimi.
+Mlada goba pod svežim snegom. Vrsta ni določena. Foto: Pexels, licenca Pexels.
 
-Prvi sneg na gobah, Bled, 22. novembra 2013. Vrsta ni določena. Foto: Simon Wa, CC BY 2.0, Wikimedia Commons.
+Kratek odgovor: goba, ki jo najdete pod snegom, je skoraj vedno začela rasti, preden je sneg zapadel. Trosnjak se ne rodi v enem dnevu: zasnova nastane v tleh, potem pa se čez nekaj dni napihne. Kar sem razložil v članku Goba zraste čez noč? Odločilo se je pred tedni, velja tudi pozimi.
 
 Letos se je vse ujelo. 12. in 13. novembra je v Rečici padlo 82,5 mm dežja, 19. novembra še 21,9 mm. Jurček v gobarskem modelu potrebuje od dežja do trosnjaka 8 do 16 dni. Po prvem dežju je to okno od 20. do 29. novembra, prvi sneg pa je zapadel v noči na 26. novembra. Sneg je padel sredi jurčkovega vala.
 
@@ -42,6 +42,8 @@ Graf pokaže tudi mejo tega varstva. V začetku decembra je bilo snega le še ok
 
 To se ujema z raziskavami. V gozdovih Vermonta so pod snegom merili dnevna povprečja temperature tal nad 0 °C, na površinah, kjer so sneg odstranili, pa pogosto pod –3 °C (Decker in sod., 2003). Na Hubbard Brooku je bilo treba okoli 22 do 35 cm snega, da so bila plitva tla povsem ločena od temperature zraka (Wilson in sod., 2020). Jesenski sneg je navadno tanek in malo izolira (Grundstein in sod., 2005). Letošnjih 17 cm je zato pomagalo, a ne povsem.
 
+Gobe z lističi sredi snega. Vrsta ni določena. Foto: Pexels, licenca Pexels.
+
 03 — MLADE GOBE -- Zakaj so pod snegom tudi mlade gobe
 
 Zakaj so pod snegom tudi mlade gobe? Gobe ne rastejo tako kot rastline. Ko je zasnova trosnjaka enkrat oblikovana, se goba v velikost večinoma napihne: celice, ki že obstajajo, vsrkajo vodo in se podaljšajo. Novih celic skoraj ne nastaja (Kües, 2000; Moore, 1996). Pregled raziskav o gojenih gobah sklepa, da trosnjak raste predvsem zato, ker celice vsrkajo vodo, ki jo dobijo iz micelija (Herman in Bleichrodt, 2021).
@@ -51,6 +53,8 @@ Za napihovanje gobe ne potrebujejo toplote, temveč vodo, te pa pod mokrim snego
 Mraz rast upočasni. Gobarski model ima za jurčka spodnjo mejo temperature tal 3,5 °C, za marelo 7,5 °C (povprečje obeh plasti). Po modelu so bila tla nad jurčkovo mejo zadnjič 23. novembra, od 24. novembra pa pod njo, dva dni pred snegom. Jurčki, ki so do takrat že nastajali, so ostali; novih po modelu ni bilo več. Mlada goba pod snegom je torej najverjetneje obstala: ni ne rasla ne razpadla. Hlad jo ohranja, kot hladilnik.
 
 To je tudi razlog, zakaj je goba iz snega videti »sveža«. Videz pa ne pove, ali je že zmrznila.
+
+Prvi sneg na gobah, Bled, 22. novembra 2013. Vrsta ni določena. Foto: Simon Wa, CC BY 2.0, Wikimedia Commons.
 
 Pri mareli podatki pokažejo nekaj, kar je treba povedati. Po modelu so bila tla nad njeno mejo zadnjič 19. novembra, v celotnem oknu po dežju 19. novembra pa pod njo. Marele so konec novembra kljub temu rasle; Dušan Nolimal jih je nabiral pod Toškim čelom. Ali je meja v modelu za pozno jesen prestroga ali pa so bila tla pod listjem toplejša od modelske celice, iz teh podatkov ne morem ločiti. Zapisal sem si, da jo preverim.
 
@@ -124,7 +128,7 @@ Maribor24 (9. 1. 2026): Gobarimo lahko tudi v snegu (Bojan Dobrotič); Maribor24
 
 Slovenske novice (2. 12. 2026): Podnebne spremembe narekujejo gobarsko sezono (Dušan Nolimal).
 
-Fotografije: Simon Wa, Bled 2013 (CC BY 2.0); Kieran Roy Powell, Wales 2025 (CC BY 4.0), obe prek Wikimedia Commons.
+Fotografije: Pexels (dve, licenca Pexels); Simon Wa, Bled 2013 (CC BY 2.0); Kieran Roy Powell, Wales 2025 (CC BY 4.0), obe prek Wikimedia Commons.
 
 VIRI
 Viri: postaja IREICA1 (padavine in najnižja dnevna temperatura, zunanji senzor); ročna meritev snežne odeje v Rečici; Open-Meteo (temperatura tal in snežna odeja, model, točka Rečica ob Savinji, zajem 7. 12. 2026); baza vrst gobarskega modela Meteorec. Podatki: data/gobe-pod-snegom-1207.json, data/snegofili-recica.json.
