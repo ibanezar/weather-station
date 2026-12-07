@@ -269,6 +269,10 @@ STYLE = """<style>
 .vs-tile{background:var(--card-bg);border:1px solid var(--card-border);border-radius:14px;padding:.7rem .8rem}
 .vs-tile b{display:block;font-family:'Space Grotesk',sans-serif;font-size:1.35rem;color:var(--text);font-variant-numeric:tabular-nums}
 .vs-tile span{display:block;font-size:.8rem;line-height:1.35;color:var(--muted);margin-top:.2rem}
+.vs-photo{margin:1.4rem 0}
+.vs-photo img{display:block;width:100%;height:auto;border-radius:14px}
+.vs-photo:has(img[height="960"]) img{max-width:420px;margin:0 auto}
+.vs-photo figcaption{color:var(--muted);font-size:.86rem;line-height:1.5;margin-top:.5rem}
 .post-body h3{font-family:'Space Grotesk',sans-serif;font-size:1.05rem;margin:1.6rem 0 .4rem}
 </style>"""
 
@@ -279,6 +283,31 @@ def fig(title, inner, caption):
 
 def tiles(items):
     return '<div class="vs-tiles">' + "".join(f'<div class="vs-tile"><b>{v}</b><span>{t}</span></div>' for v, t in items) + "</div>"
+
+
+# Fotografije z Wikimedia Commons (prosti licenci, navedba obvezna), zmanjšane in brez EXIF; izvirnik v `src`.
+PHOTOS = {
+    "bled": {"file": "prvi-sneg-bled.jpg", "w": 1200, "h": 900,
+             "alt": "Šop rjavih gob s klobuki, prekritimi s svežim snegom, ob tleh v snegu.",
+             "cap": "Prvi sneg na gobah, Bled, 22. novembra 2013. Vrsta ni določena.",
+             "credit": "Simon Wa", "lic": "CC BY 2.0", "lic_url": "https://creativecommons.org/licenses/by/2.0/",
+             "src": "https://commons.wikimedia.org/wiki/File:Bled_(10990341415).jpg"},
+    "marela": {"file": "marela-ivje.jpg", "w": 720, "h": 960,
+               "alt": "Stara goba iz rodu dežnikov z zgubanimi lističi, klobuk in trava okoli sta pokrita z ivjem.",
+               "cap": "Goba iz rodu dežnikov (Macrolepiota, vrsta ni določena) z ivjem, Wales, 27. decembra 2025. "
+                      "Takšno gobo gobarji svetujejo pustiti v gozdu.",
+               "credit": "Kieran Roy Powell", "lic": "CC BY 4.0", "lic_url": "https://creativecommons.org/licenses/by/4.0/",
+               "src": "https://commons.wikimedia.org/wiki/File:Macrolepiota_Trefdraeth_with_frost.jpg"},
+}
+
+
+def photo(key):
+    ph = PHOTOS[key]
+    assert os.path.exists(os.path.join(ROOT, "img", "blog", SLUG, ph["file"])), ph["file"]
+    return (f'<figure class="vs-photo"><img src="/img/blog/{SLUG}/{ph["file"]}" alt="{ph["alt"]}" width="{ph["w"]}" '
+            f'height="{ph["h"]}" loading="lazy" decoding="async"><figcaption>{ph["cap"]} Foto: {ph["credit"]}, '
+            f'<a href="{ph["lic_url"]}" style="color:var(--blue)" rel="noopener license">{ph["lic"]}</a>, '
+            f'<a href="{ph["src"]}" style="color:var(--blue)" rel="noopener">Wikimedia Commons</a>.</figcaption></figure>')
 
 
 def a(href, text):
@@ -377,6 +406,7 @@ def build_article(H, S, M, sp):
         "Trosnjak se ne rodi v enem dnevu: zasnova nastane v tleh, potem pa se čez nekaj dni napihne. "
         f"Kar sem razložil v članku {a('/blog/goba-zraste-cez-noc-odlocilo-se-je-pred-tedni.html', 'Goba zraste čez noč? Odločilo se je pred tedni')}, "
         "velja tudi pozimi.",
+        photo("bled"),
         f"Letos se je vse ujelo. 12. in {dlong(D(11, 13))} je v Rečici padlo {mm(r1)} dežja, "
         f"{dlong(D(11, 19))} še {mm(r2)}. Jurček v gobarskem modelu potrebuje od dežja do trosnjaka 8 do 16 dni. "
         f"Po prvem dežju je to okno {fromto(jw[0], jw[1])}, prvi sneg pa je zapadel v noči na {dlong(first_snow.date())}. "
@@ -433,6 +463,7 @@ def build_article(H, S, M, sp):
     p4 = [
         "Gobe so po besedah Luke Šparla (Gobarsko mikološko društvo Ljubljana) v 85 do 95 odstotkih voda. Ko zmrzne, ledeni kristali poškodujejo celične stene. Po odtajanju je meso "
         "razmočeno, v njem se hitro razmnožijo bakterije in plesni.",
+        photo("marela"),
         "Nekaj vrst to prenese. Zimska panjevka zmrzne, po odjugi pa raste naprej in sprošča trose tudi pri temperaturi "
         "pod ničlo (Ingold, 1978 in 1981). Bukov ostrigar po besedah Bojana Dobrotiča (Gobarsko društvo Lisička Maribor) "
         "pod lediščem ne raste, ampak zamrzne, po otoplitvi pa ga lahko poberemo. Zimska kolobarnica (sivka) po besedah "
@@ -503,6 +534,8 @@ def build_article(H, S, M, sp):
         f"<li>Maribor24 (9. 1. 2026): {a('https://maribor24.si/lokalno/gobarimo-lahko-tudi-v-snegu-strokovnjak-pojasnil-katere-gobe-uspevajo-v-mrazu/', 'Gobarimo lahko tudi v snegu')} (Bojan Dobrotič); "
         f"Maribor24 (14. 11. 2026): {a('https://maribor24.si/lokalno/gobarska-sezona-se-ni-koncana-zdaj-so-v-ospredju-snezke-decembra-prihajajo-nove-vrste/', 'Gobarska sezona še ni končana')} (Slavko Šerod).</li>"
         f"<li>Slovenske novice (2. 12. 2026): {a('https://slovenskenovice.delo.si/novice/slovenija/podnebne-spremembe-narekujejo-gobarsko-sezono', 'Podnebne spremembe narekujejo gobarsko sezono')} (Dušan Nolimal).</li>"
+        f"<li>Fotografije: {a(PHOTOS['bled']['src'], 'Simon Wa, Bled 2013 (CC BY 2.0)')}; "
+        f"{a(PHOTOS['marela']['src'], 'Kieran Roy Powell, Wales 2025 (CC BY 4.0)')}, obe prek Wikimedia Commons.</li>"
         "</ul>",
     ]
 
