@@ -606,5 +606,13 @@
     "heating_level": "srednje",
     "black_ice_level": "visoko",
     "fog_top_m": 1606
+  },
+  {
+    "date": "2026-12-07",
+    "snow_line_m": 1000,
+    "snow_cm_at_station": 0.0,
+    "heating_level": "visoko",
+    "black_ice_level": "visoko",
+    "fog_top_m": 1569
   }
 ]
