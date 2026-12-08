@@ -24,7 +24,7 @@ se ne izpiše). Račun mora biti na Googlovem seznamu (obrazec WeatherNext Data 
 
 Usage:
   python3 tools/log_wn3.py --probe            # izpiše strukturo, najnovejše teke in čas branja enega kosa; nič ne zapiše
-  python3 tools/log_wn3.py [--days 2] [--init-hour 0] [--dry-run]
+  python3 tools/log_wn3.py [--days 3] [--init-hour 0] [--dry-run]   # dnevni zajem z zamikom (teki, ki so v celoti mimo)
   python3 tools/log_wn3.py --backfill-from 2026-09-01 [--backfill-to 2026-12-06] [--days 3]   # za nazaj iz arhiva zbirke
 """
 import argparse
@@ -52,6 +52,7 @@ TZ = "Europe/Ljubljana"
 MODEL = "wn3_station_head"
 BUCKET = "weathernext3_statistics_spatial"
 BASE = "weathernext_3_0_0_statistics/zarr/2026_to_present"
+ARCHIVE_PATH = os.path.join(ROOT, "data", "wn3-archive.csv")   # teki PRED izidom (2024 … 2026-09-02), ločeno od dnevnika
 FIELDS = ["model", "lead_days", "valid_at", "issued_at", "init_time", "tmax_c", "tmin_c",
           "tmax_p90_c", "tmin_p10_c", "precip_mm", "grid_lat", "grid_lon"]
 
@@ -181,7 +182,21 @@ def load_existing(path=OUT_PATH):
     return rows, seen
 
 
-def save_rows(rows, path=OUT_PATH):
+def local_today(tz=TZ):
+    from zoneinfo import ZoneInfo
+    return datetime.datetime.now(ZoneInfo(tz)).date()
+
+
+def drop_realtime(rows, today):
+    """Samo vrstice za lokalne dneve, ki so se KONČALI (valid_at < današnji lokalni datum). Pogoji Googla (8. 12. 2026):
+    podatki, ki se nanašajo na čas pred manj kot 1 uro ali na prihodnost, so »Real-Time Experimental Data« in se nespremenjeni
+    ne smejo javno deliti; starejši so CC BY 4.0. Repozitorij je javen, zato napoved za danes ali naprej ne gre v CSV."""
+    t = today.isoformat()
+    return [r for r in rows if r["valid_at"] < t]
+
+
+def save_rows(rows, path=OUT_PATH, today=None):
+    rows = drop_realtime(rows, today or local_today())
     rows = sorted(rows, key=lambda r: (r["model"], r["init_time"], int(r["lead_days"])))
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="") as f:
@@ -200,6 +215,13 @@ def make_store(prefix):
     if cred and os.path.exists(cred):
         kw["service_account_path"] = cred
     return obstore.store.GCSStore(bucket=BUCKET, prefix=prefix, **kw)
+
+
+def list_dirs(prefix):
+    """Imena podmap (zadnji segment) pod `prefix`."""
+    import obstore
+    res = obstore.list_with_delimiter(make_store(prefix))
+    return [str(p).rstrip("/").split("/")[-1] for p in res["common_prefixes"]]
 
 
 def list_inits():
@@ -380,48 +402,31 @@ def probe():
     n_chunks = 3 * 24 * 2 + 24 * 1
     est = (dt05 * 3 * 48 + dt01 * 48) / 60.0
     print(f"\nocena za --days 2 ({n_chunks} kosov, enako zaporedno branje): ~{est:.0f} min (dask bere vzporedno, zato manj)")
+    print("\narhiv pred 2026:")
+    for root in ARCHIVE_ROOTS:
+        try:
+            for n in list_dirs(f"weathernext_3_0_0_statistics/zarr/{root}"):
+                describe_archive(f"weathernext_3_0_0_statistics/zarr/{root}/{n}")
+        except Exception as e:  # noqa: BLE001
+            print(f"  {root}: {type(e).__name__}: {str(e)[:160]}")
     print("OK: dostop deluje")
     return 0
 
 
+def delayed_window(today, days, lookback=10):
+    """Teki, katerih VSI dnevi D+1..D+days so se že končali: od today−lookback do today−(days+1). Googlov arhiv hrani teke
+    (2026_to_present), zato jih ni treba brati sproti; brani z zamikom so CC BY 4.0, ne realni podatki."""
+    return today - datetime.timedelta(days=lookback), today - datetime.timedelta(days=days + 1)
+
+
 def log(days, init_hour, dry_run):
-    today = datetime.datetime.now(datetime.timezone.utc).date()
-    ds, name, init_date, hour, _ = find_init(init_hour, today)
-    print(f"uporabljam {name} (init {init_date} {hour:02d} UTC, star {(today - init_date).days} d)")
-    age_days = (today - init_date).days
-    if age_days > 2:
-        print("opozorilo: najnovejši tek je star več kot 2 dni", file=sys.stderr)
-    plan = plan_days(init_date, hour, days)
-    if not plan:
-        print("noben popoln lokalni dan ni v dosegu vodilnih ur", file=sys.stderr)
-        return 1
-    existing, seen = load_existing()
-    init_iso = f"{init_date.isoformat()}T{hour:02d}"
-    todo = [p for p in plan if (MODEL, str(p[0]), p[1].isoformat(), init_iso) not in seen]
-    if not todo:
-        print("vse že zapisano")
-        return 0
-    new_rows = []
-    for k, day, hours in todo:
-        leads = [h for _, h in hours]
-        t_mean, glat, glon = point(ds, TEMP_VARS["mean"], "lat_0p05", "lon_0p05", leads)
-        t_p10, _, _ = point(ds, TEMP_VARS["p10"], "lat_0p05", "lon_0p05", leads)
-        t_p90, _, _ = point(ds, TEMP_VARS["p90"], "lat_0p05", "lon_0p05", leads)
-        pr, _, _ = point(ds, PRECIP_VAR, "lat_0p1", "lon_0p1", leads)
-        agg = aggregate_day([k_to_c(x) for x in t_mean], [k_to_c(x) for x in t_p10],
-                            [k_to_c(x) for x in t_p90], [float(x) * 1000.0 for x in pr])
-        row = {"model": MODEL, "lead_days": str(k), "valid_at": day.isoformat(), "issued_at": init_date.isoformat(),
-               "init_time": init_iso, "grid_lat": f"{glat:.3f}", "grid_lon": f"{glon:.3f}"}
-        row.update({kk: str(vv) for kk, vv in agg.items()})
-        new_rows.append(row)
-        print(f"  D+{k} {day}: Tmax {agg['tmax_c']} (p90 {agg['tmax_p90_c']}), Tmin {agg['tmin_c']} (p10 {agg['tmin_p10_c']}), "
-              f"padavine {agg['precip_mm']} mm")
+    """Dnevni zajem z zamikom (8. 12. 2026): prebere teke, ki so v celoti mimo, prek backfilla (ponovni zagon je varen)."""
+    start, end = delayed_window(local_today(), days)
+    print(f"zajem z zamikom: teki {start} … {end} (vsi dnevi D+1..D+{days} že mimo)")
     if dry_run:
         print("--dry-run: nič ni zapisano")
         return 0
-    save_rows(existing + new_rows)
-    print(f"zapisano {len(new_rows)} vrstic v {os.path.relpath(OUT_PATH, ROOT)}")
-    return 0
+    return backfill(start, end, days, init_hour)
 
 
 def date_range(start, end):
@@ -430,7 +435,73 @@ def date_range(start, end):
     return [start + datetime.timedelta(days=i) for i in range(n + 1)]
 
 
-def backfill(start, end, days, init_hour=0, workers=3):
+def preload_libs():
+    """Uvozi dask/xarray/zarr v glavni niti PRED vzporednim branjem. Brez tega niti hkrati uvažajo dask in ena dobi
+    »cannot import name 'annotate' from partially initialized module 'dask.base'« (8. 12. 2026: 2. in 3. 9. izpadla)."""
+    import dask  # noqa: F401
+    import dask.array  # noqa: F401
+    import dask.base  # noqa: F401
+    import xarray  # noqa: F401
+    import zarr  # noqa: F401
+
+
+ARCHIVE_ROOTS = ("2024", "2025")   # arhiv pred 2026: en zarr za več tekov (6hr_inits.zarr, interim_inits.zarr)
+
+
+def describe_archive(prefix):
+    """Diagnostika arhiva (en zarr za več tekov): dimenzije, koordinate tekov, kosi, vrednost v celici Rečice."""
+    import numpy as np
+    import xarray as xr
+    import zarr
+    try:
+        ds = xr.open_zarr(zarr.storage.ObjectStore(make_store(prefix)), chunks={})
+    except Exception as e:  # noqa: BLE001
+        print(f"  {prefix}: NE ({type(e).__name__}: {str(e)[:200]})")
+        return
+    print(f"  {prefix}: dimenzije {dict(ds.sizes)}, spremenljivk {len(ds.data_vars)}")
+    for c in ds.coords:
+        v = ds[c].values
+        if v.ndim == 1 and v.size and c not in ("lat_0p05", "lon_0p05", "lat_0p1", "lon_0p1"):
+            print(f"    koord. {c}: {v.size} vrednosti, {v[0]} … {v[-1]}; prvih 5: {list(v[:5])}")
+    var = TEMP_VARS["mean"]
+    if var not in ds.data_vars:
+        print(f"    {var}: MANJKA; spremenljivke: {sorted(ds.data_vars)[:15]}")
+        return
+    da = ds[var]
+    print(f"    {var}: dims={tuple(da.dims)}, chunks={da.encoding.get('chunks')}")
+    try:
+        sel = da.sel({"lat_0p05": CELL_0P05[0], "lon_0p05": CELL_0P05[1] % 360}, method="nearest")
+        idx = {d: 0 for d in sel.dims if d != "lead_time"}
+        t0 = time.time()
+        x = float(sel.isel(idx).sel(lead_time=np.timedelta64(24, "h")).load().values)
+        print(f"    prvi tek, lead 24 h, celica {CELL_0P05}: {k_to_c(x):.2f} °C; branje {time.time() - t0:.1f} s")
+    except Exception as e:  # noqa: BLE001
+        print(f"    branje: {type(e).__name__}: {str(e)[:200]}")
+
+
+_ARCHIVE_DS = {}
+
+
+def archive_store(year):
+    """Letni arhiv (2024, 2025): en zarr za vse teke ob 00/06/12/18 UTC (`6hr_inits.zarr`, dimenzija init_time)."""
+    return f"weathernext_3_0_0_statistics/zarr/{year}/6hr_inits.zarr"
+
+
+def open_archive_init(d, hour=0):
+    """Tek `d hour` UTC iz letnega arhiva kot ds z dimenzijami (lead_time, lat, lon), enako kot open_init za 2026."""
+    import numpy as np
+    import xarray as xr
+    import zarr
+    if d.year not in _ARCHIVE_DS:
+        _ARCHIVE_DS[d.year] = xr.open_zarr(zarr.storage.ObjectStore(make_store(archive_store(d.year))), chunks={})
+    ds = _ARCHIVE_DS[d.year]
+    t = np.datetime64(f"{d.isoformat()}T{hour:02d}:00:00")
+    if t not in ds["init_time"].values:
+        raise KeyError(f"tek {t} ni v {archive_store(d.year)}")
+    return ds.sel(init_time=t)
+
+
+def backfill(start, end, days, init_hour=0, workers=3, path=OUT_PATH, max_minutes=None):
     """Za nazaj (8. 12. 2026): iz arhiva zbirke vzame tek `init_hour` UTC vsakega dne med `start` in `end` in doda manjkajoče
     vrstice. Že zapisane (isti model, vodilni čas, veljavni dan, tek) preskoči, zato je ponovni zagon varen. Dan brez popolnega
     teka se izpusti in izpiše. Datoteka se zapiše na koncu in po vsakih 20 dnevih (prekinitev ne izgubi vsega)."""
@@ -440,8 +511,10 @@ def backfill(start, end, days, init_hour=0, workers=3):
     except Exception as e:  # noqa: BLE001  račun lahko bere znane poti, ne pa izpisuje bucketa
         print(f"izpis map ni uspel ({type(e).__name__}); poskušam po imenih", file=sys.stderr)
         names = []
-    existing, seen = load_existing()
+    t_start = time.time()
+    existing, seen = load_existing(path)
     rows = list(existing)
+    preload_libs()
 
     def one(d):
         cands = [n for n, dd, _h, _i in rank_inits(names, init_hour) if dd == d] or \
@@ -452,9 +525,11 @@ def backfill(start, end, days, init_hour=0, workers=3):
         if not todo:
             return d, [], "že zapisano"
         last = "ni mape"
+        if d.year < 2026:
+            cands = [f"arhiv {d.year}"]
         for name in cands:
             try:
-                ds = open_init(name)
+                ds = open_archive_init(d, init_hour) if d.year < 2026 else open_init(name)
                 if not is_complete(ds):
                     last = f"{name}: nepopoln"
                     continue
@@ -480,6 +555,9 @@ def backfill(start, end, days, init_hour=0, workers=3):
     done = 0
     added = 0
     for i in range(0, len(dates), 20):
+        if max_minutes and (time.time() - t_start) / 60.0 > max_minutes:
+            print(f"časovna meja {max_minutes} min: ustavljeno pred {dates[i]} (ponovni zagon nadaljuje)", flush=True)
+            break
         chunk = dates[i:i + 20]
         with ThreadPoolExecutor(max_workers=workers) as ex:
             for d, out, info in ex.map(one, chunk):
@@ -490,7 +568,7 @@ def backfill(start, end, days, init_hour=0, workers=3):
                     print(f"  {d}: +{len(out)} ({info})", flush=True)
                 else:
                     print(f"  {d}: preskočeno ({info})", flush=True)
-        save_rows(rows)
+        save_rows(rows, path)
         print(f"-- {done}/{len(dates)} dni, zapisanih novih vrstic: {added}", flush=True)
     return 0
 
@@ -500,7 +578,10 @@ def main():
     ap.add_argument("--probe", action="store_true")
     ap.add_argument("--backfill-from", help="YYYY-MM-DD: za nazaj od tega dne (tek 00 UTC)")
     ap.add_argument("--backfill-to", help="YYYY-MM-DD: do tega dne vključno (privzeto včeraj)")
-    ap.add_argument("--days", type=int, default=2)
+    ap.add_argument("--archive", action="store_true",
+                    help="teki pred izidom (od 2024) v data/wn3-archive.csv namesto v dnevnik")
+    ap.add_argument("--max-minutes", type=float, help="ustavi backfill pred to mejo (ponovni zagon nadaljuje)")
+    ap.add_argument("--days", type=int, default=3)
     ap.add_argument("--init-hour", type=int, default=0)
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
@@ -514,10 +595,15 @@ def main():
             start = datetime.date.fromisoformat(a.backfill_from)
             end = (datetime.date.fromisoformat(a.backfill_to) if a.backfill_to
                    else datetime.datetime.now(datetime.timezone.utc).date() - datetime.timedelta(days=1))
+            if a.archive:
+                if start < datetime.date(2024, 1, 1) or end >= RELEASE_DATE or end < start:
+                    print(f"--archive: od 2024-01-01 do dneva pred izidom ({RELEASE_DATE})", file=sys.stderr)
+                    return 2
+                return backfill(start, end, a.days, a.init_hour, path=ARCHIVE_PATH, max_minutes=a.max_minutes)
             if start < datetime.date(2026, 1, 1) or end < start or (end - start).days > 400:
                 print("--backfill-from/to: od 2026-01-01, največ 400 dni", file=sys.stderr)
                 return 2
-            return backfill(start, end, a.days, a.init_hour)
+            return backfill(start, end, a.days, a.init_hour, max_minutes=a.max_minutes)
         return log(a.days, a.init_hour, a.dry_run)
     except Exception as e:  # dostop zavrnjen, omrežje, struktura: jasno sporočilo in izhod 1 (brez ključa v izpisu)
         print(f"NAPAKA: {type(e).__name__}: {str(e)[:400]}", file=sys.stderr)

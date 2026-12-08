@@ -502,9 +502,12 @@ def build_body(data, n_csv_rows):
             + f'  <p class="muted-note">Tmax MAE, °C. Vzorec je kratek ({n_ai} dni, jesen) in zato ni '
             'končna sodba; tabela raste vsak dan. Vir: Google DeepMind WeatherNext 2 in ECMWF AIFS prek '
             'Open-Meteo, CC BY 4.0.'
-            + (' Google WeatherNext 3: Google DeepMind, statistična zbirka (WeatherNext Data), '
-               '<strong>eksperimentalni podatki, ki jih Google ni validiral za rabo v praksi</strong>; dnevna vrednost je '
-               'največ oziroma najmanj ansamblskega povprečja urnih vrednosti, vodilni čas šteje od teka ob 00 UTC.'
+            + (' Google WeatherNext 3: © 2024–2026 Google LLC (Google DeepMind, WeatherNext Data), licenca '
+               '<a href="https://creativecommons.org/licenses/by/4.0/" style="color:var(--blue)">CC BY 4.0</a>; '
+               '<strong>eksperimentalni podatki, ki jih Google ni validiral za rabo v praksi</strong>. Spremenjeno: '
+               'dnevna vrednost je največ oziroma najmanj ansamblskega povprečja urnih vrednosti v eni celici 0,05° '
+               '(46,30° S / 14,90° V, dno doline), vodilni čas šteje od teka ob 00 UTC; uporabljeni so samo teki, katerih '
+               'dnevi so že mimo.'
                if WN3_KEY in ai_models else '') + '</p>')
 
     # ── Metodologija (obvezne opombe iz brief-a) ────────────────────────────

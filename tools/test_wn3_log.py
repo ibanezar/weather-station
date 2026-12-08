@@ -112,6 +112,32 @@ if os.path.exists(os.path.join(os.path.dirname(W.OUT_PATH), "wn3-forward-log.csv
             (abs(float(r["grid_lat"]) - W.CELL_0P05[0]) > 0.01 or abs(float(r["grid_lon"]) - W.CELL_0P05[1]) > 0.01)]
     check(not _bad, f"dnevnik nima vrstic z drugo celico ({len(_bad)})")
 
+# vzporedni backfill: knjižnice se naložijo v glavni niti pred ThreadPoolExecutor (tekma ob uvozu dask, 8. 12. 2026)
+_bsrc = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "log_wn3.py"), encoding="utf-8").read()
+_bf = _bsrc[_bsrc.index("def backfill("):]
+check("preload_libs()" in _bf and _bf.index("preload_libs()") < _bf.index("ThreadPoolExecutor(max_workers"),
+      "backfill pokliče preload_libs() pred zagonom niti")
+
+import csv as _csv  # noqa: E402
+
+# pogoji Googla: v javni CSV gredo samo dnevi, ki so se končali (realni podatki se nespremenjeni ne smejo deliti)
+_rows = [{"valid_at": "2026-12-07"}, {"valid_at": "2026-12-08"}, {"valid_at": "2026-12-09"}]
+check([r["valid_at"] for r in W.drop_realtime(_rows, datetime.date(2026, 12, 8))] == ["2026-12-07"], "drop_realtime: danes in naprej ne")
+with tempfile.TemporaryDirectory() as _d:
+    _p = os.path.join(_d, "x.csv")
+    _r = dict(rows[0]); _r["valid_at"] = "2099-01-01"
+    W.save_rows(rows + [_r], _p, today=datetime.date(2026, 12, 8))
+    check(all(r["valid_at"] < "2026-12-08" for r in W.load_existing(_p)[0]), "save_rows ne zapiše prihodnjih dni")
+_s, _e = W.delayed_window(datetime.date(2026, 12, 8), 3)
+check(_e == datetime.date(2026, 12, 4) and _s < _e, f"delayed_window: zadnji tek 4. 12. (D+3 = 7. 12.): {_s} … {_e}")
+for _k, _day, _hrs in W.plan_days(_e, 0, 3):
+    check(_day < datetime.date(2026, 12, 8), f"zadnji tek okna: dan {_day} je že mimo")
+if os.path.exists(W.OUT_PATH):
+    _future = [r for r in _csv.DictReader(open(W.OUT_PATH, encoding="utf-8")) if r["valid_at"] >= W.local_today().isoformat()]
+    check(not _future, f"committani dnevnik nima dni od danes naprej ({len(_future)})")
+_gen = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "generate_test_napovedi_page.py"), encoding="utf-8").read()
+check("Google LLC" in _gen and "creativecommons.org/licenses/by/4.0" in _gen, "test-napovedi: navedba © Google LLC in CC BY 4.0 za WN3")
+
 # nobenih notranjih meritev
 src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "log_wn3.py"), encoding="utf-8").read().lower()
 check("indoor" not in src and "tempinf" not in src, "skript ne omenja notranjih meritev")
