@@ -38,9 +38,34 @@ Obdobje 2026-09-04 – 2026-12-07.
 | WN2 | 95 | 1,64 | 2,06 | 1,22 | 1,42 | −0,42 ± 0,21 **izstopa** |
 | MTR | 92 | 1,63 | 1,09 | 1,24 | 0,27 | 0,53 ± 0,26 **izstopa** |
 
-### pred izidom (naknadno izračunani teki, lahko učno obdobje): 0 dni z meritvijo
+### pred izidom (naknadno izračunani teki, lahko učno obdobje): 608 dni z meritvijo
+Obdobje 2024-01-02 – 2026-09-03.
 
-Premalo dni za oceno.
+**Tmax** — WN3 sam: MAE 1,56 °C, pristranskost −1,20 °C (n = 608)
+
+| vir | dni | MAE WN3 | MAE vira | pristr. WN3 | pristr. vira | WN3 − vir (±1,96 SE) |
+|---|---|---|---|---|---|---|
+| ECMWF IFS | 535 | 1,58 | 2,17 | −1,25 | −1,80 | −0,60 ± 0,10 **izstopa** |
+| ICON | 535 | 1,58 | 1,32 | −1,25 | −0,78 | 0,26 ± 0,09 **izstopa** |
+| Open-Meteo | 535 | 1,58 | 1,32 | −1,25 | −0,78 | 0,26 ± 0,09 **izstopa** |
+| AIFS | 402 | 1,57 | 2,06 | −1,26 | −1,87 | −0,49 ± 0,08 **izstopa** |
+| WN2 | 21 | 1,91 | 3,94 | −1,88 | −3,94 | −2,02 ± 0,38 **izstopa** |
+| MTR | 31 | 1,99 | 1,02 | −1,96 | −0,64 | 0,97 ± 0,36 **izstopa** |
+
+**Tmin** — WN3 sam: MAE 1,82 °C, pristranskost 1,49 °C (n = 608)
+
+| vir | dni | MAE WN3 | MAE vira | pristr. WN3 | pristr. vira | WN3 − vir (±1,96 SE) |
+|---|---|---|---|---|---|---|
+| ECMWF IFS | 535 | 1,79 | 1,94 | 1,46 | 1,25 | −0,15 ± 0,10 **izstopa** |
+| ICON | 535 | 1,79 | 1,52 | 1,46 | 0,88 | 0,27 ± 0,10 **izstopa** |
+| Open-Meteo | 535 | 1,79 | 1,52 | 1,46 | 0,88 | 0,27 ± 0,10 **izstopa** |
+| AIFS | 402 | 1,82 | 2,81 | 1,50 | 2,64 | −0,98 ± 0,11 **izstopa** |
+| WN2 | 21 | 1,65 | 2,54 | 1,35 | 2,38 | −0,89 ± 0,62 **izstopa** |
+| MTR | 31 | 1,78 | 1,10 | 1,57 | −0,24 | 0,68 ± 0,36 **izstopa** |
+
+Razpon: Tmax ≤ največ urnega p90 v 72 % dni (n = 608), Tmin ≥ najmanj urnega p10 v 70 % dni (n = 608). Pričakovano bi bilo ~90 %, a to ni pravi percentil dnevnega ekstrema.
+
+Moker dan (≥ 0,2 mm): zadetih 237, lažnih alarmov 156, zgrešenih 41, pravilno suhih 174 (pravilnih 68 %).
 
 Parna primerjava samo na skupnih dnevih; razlika »izstopa«, če interval ne vključuje ničle (optimistično, sosednji dnevi so soodvisni). Negativna razlika = WN3 je bil bližje meritvi.
 
@@ -69,9 +94,32 @@ Obdobje 2026-09-05 – 2026-12-07.
 | AIFS | 94 | 1,77 | 2,14 | 1,25 | 1,92 | −0,37 ± 0,19 **izstopa** |
 | WN2 | 94 | 1,77 | 2,13 | 1,25 | 1,46 | −0,37 ± 0,24 **izstopa** |
 
-### pred izidom (naknadno izračunani teki, lahko učno obdobje): 0 dni z meritvijo
+### pred izidom (naknadno izračunani teki, lahko učno obdobje): 608 dni z meritvijo
+Obdobje 2024-01-03 – 2026-09-04.
 
-Premalo dni za oceno.
+**Tmax** — WN3 sam: MAE 1,61 °C, pristranskost −1,30 °C (n = 608)
+
+| vir | dni | MAE WN3 | MAE vira | pristr. WN3 | pristr. vira | WN3 − vir (±1,96 SE) |
+|---|---|---|---|---|---|---|
+| ECMWF IFS | 536 | 1,65 | 2,27 | −1,35 | −1,84 | −0,62 ± 0,12 **izstopa** |
+| ICON | 536 | 1,65 | 1,71 | −1,35 | −1,19 | −0,07 ± 0,10 |
+| Open-Meteo | 536 | 1,65 | 1,71 | −1,35 | −1,19 | −0,07 ± 0,10 |
+| AIFS | 402 | 1,69 | 2,13 | −1,36 | −1,89 | −0,44 ± 0,09 **izstopa** |
+| WN2 | 22 | 2,29 | 4,40 | −2,28 | −4,40 | −2,11 ± 0,37 **izstopa** |
+
+**Tmin** — WN3 sam: MAE 1,83 °C, pristranskost 1,56 °C (n = 608)
+
+| vir | dni | MAE WN3 | MAE vira | pristr. WN3 | pristr. vira | WN3 − vir (±1,96 SE) |
+|---|---|---|---|---|---|---|
+| ECMWF IFS | 536 | 1,78 | 2,07 | 1,51 | 1,32 | −0,30 ± 0,11 **izstopa** |
+| ICON | 536 | 1,78 | 2,44 | 1,51 | 2,24 | −0,66 ± 0,10 **izstopa** |
+| Open-Meteo | 536 | 1,78 | 2,44 | 1,51 | 2,24 | −0,66 ± 0,10 **izstopa** |
+| AIFS | 402 | 1,83 | 2,98 | 1,55 | 2,83 | −1,14 ± 0,13 **izstopa** |
+| WN2 | 22 | 1,66 | 2,44 | 1,36 | 2,24 | −0,77 ± 0,52 **izstopa** |
+
+Razpon: Tmax ≤ največ urnega p90 v 72 % dni (n = 608), Tmin ≥ najmanj urnega p10 v 72 % dni (n = 608). Pričakovano bi bilo ~90 %, a to ni pravi percentil dnevnega ekstrema.
+
+Moker dan (≥ 0,2 mm): zadetih 236, lažnih alarmov 170, zgrešenih 42, pravilno suhih 160 (pravilnih 65 %).
 
 Parna primerjava samo na skupnih dnevih; razlika »izstopa«, če interval ne vključuje ničle (optimistično, sosednji dnevi so soodvisni). Negativna razlika = WN3 je bil bližje meritvi.
 
@@ -100,11 +148,43 @@ Obdobje 2026-09-06 – 2026-12-07.
 | AIFS | 93 | 1,93 | 2,25 | 1,29 | 2,04 | −0,32 ± 0,20 **izstopa** |
 | WN2 | 93 | 1,93 | 2,29 | 1,29 | 1,59 | −0,36 ± 0,25 **izstopa** |
 
-### pred izidom (naknadno izračunani teki, lahko učno obdobje): 0 dni z meritvijo
+### pred izidom (naknadno izračunani teki, lahko učno obdobje): 608 dni z meritvijo
+Obdobje 2024-01-04 – 2026-09-05.
 
-Premalo dni za oceno.
+**Tmax** — WN3 sam: MAE 1,78 °C, pristranskost −1,27 °C (n = 608)
+
+| vir | dni | MAE WN3 | MAE vira | pristr. WN3 | pristr. vira | WN3 − vir (±1,96 SE) |
+|---|---|---|---|---|---|---|
+| ECMWF IFS | 536 | 1,78 | 2,29 | −1,32 | −1,77 | −0,51 ± 0,13 **izstopa** |
+| ICON | 536 | 1,78 | 1,85 | −1,32 | −1,17 | −0,06 ± 0,11 |
+| Open-Meteo | 536 | 1,78 | 1,85 | −1,32 | −1,17 | −0,06 ± 0,11 |
+| AIFS | 402 | 1,78 | 2,16 | −1,35 | −1,85 | −0,38 ± 0,10 **izstopa** |
+| WN2 | 23 | 2,50 | 4,57 | −2,35 | −4,57 | −2,07 ± 0,44 **izstopa** |
+
+**Tmin** — WN3 sam: MAE 1,91 °C, pristranskost 1,54 °C (n = 608)
+
+| vir | dni | MAE WN3 | MAE vira | pristr. WN3 | pristr. vira | WN3 − vir (±1,96 SE) |
+|---|---|---|---|---|---|---|
+| ECMWF IFS | 536 | 1,86 | 2,09 | 1,50 | 1,30 | −0,24 ± 0,11 **izstopa** |
+| ICON | 536 | 1,86 | 2,37 | 1,50 | 2,08 | −0,51 ± 0,11 **izstopa** |
+| Open-Meteo | 536 | 1,86 | 2,37 | 1,50 | 2,08 | −0,51 ± 0,11 **izstopa** |
+| AIFS | 402 | 1,94 | 3,06 | 1,57 | 2,85 | −1,12 ± 0,13 **izstopa** |
+| WN2 | 23 | 1,57 | 2,32 | 1,29 | 2,15 | −0,76 ± 0,49 **izstopa** |
+
+Razpon: Tmax ≤ največ urnega p90 v 70 % dni (n = 608), Tmin ≥ najmanj urnega p10 v 71 % dni (n = 608). Pričakovano bi bilo ~90 %, a to ni pravi percentil dnevnega ekstrema.
+
+Moker dan (≥ 0,2 mm): zadetih 240, lažnih alarmov 180, zgrešenih 38, pravilno suhih 150 (pravilnih 64 %).
 
 Parna primerjava samo na skupnih dnevih; razlika »izstopa«, če interval ne vključuje ničle (optimistično, sosednji dnevi so soodvisni). Negativna razlika = WN3 je bil bližje meritvi.
+
+## Pred izidom: 2024–2025 (vsak drugi dan) in teki 2026 do 2. 9. (8. 12. 2026)
+
+Teki pred 3. 9. 2026 so Googlovi naknadno izračunani in lahko ležijo v učnem obdobju modela, zato **niso pošteno merilo** in niso v javni tabeli. 608 dni z meritvijo (2024-01-02 – 2026-09-03: vzorec vsak drugi dan iz arhiva 2024–2025 + teki 2026 iz dnevnika), isti celici 46,30 / 14,90. Ocena D+1:
+
+- **Tmax:** MAE 1,56 °C, pristranskost −1,20 °C; proti ICON/Open-Meteo je WN3 celo nekoliko slabši (+0,26 ± 0,09 °C), boljši od IFS (−0,60) in AIFS (−0,49).
+- **Tmin:** MAE 1,82 °C, pristranskost +1,49 °C.
+- **Primerjava s pošteno oceno (95 dni po izidu):** Tmax MAE 1,50 / pristranskost −1,00, Tmin 1,64 / +1,22. Pred izidom ni videti prednosti, ki bi kazala na učno obdobje (nasprotno: napake so večje). Zaključek o primerjavi z ostalimi modeli se zato ne spremeni: WN3 je pri Tmax enak ICON, pri Tmin slabši od ICON in MTR; boljši je od IFS, AIFS in WN2.
+- Arhiv vzorči vsak drugi dan, zato so sosednji dnevi manj soodvisni kot pri zaporednih, a interval »izstopa« je še vedno optimističen.
 
 ## Z dosedanjo celico 46,35 / 14,90 (~955 m)
 
