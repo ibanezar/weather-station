@@ -23,6 +23,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # (opis, datoteka, staro, novo[, test])  — `staro` se mora v datoteki pojaviti natanko enkrat;
 # `test` je skripta v tools/ (privzeto test_parity.py)
 MUTACIJE = [
+    ("wn3 semafor: tudi D+2", "tools/verify_forecasts.py", 'r.get("lead_days") != "1"', 'r.get("lead_days") not in ("1", "2")', "test_wn3_semafor.py"),
+    ("wn3 semafor: tudi teki pred izidom", "tools/verify_forecasts.py", 'or r.get("issued_at", "") < release:', 'or False:', "test_wn3_semafor.py"),
+    ("wn3 semafor: prepiše zamrznjeno napoved", "tools/verify_forecasts.py", 'if record.get("wn3") or day not in wn3_rows:', 'if day not in wn3_rows:', "test_wn3_semafor.py"),
+    ("wn3 semafor: refresh izgubi WN3", "tools/verify_forecasts.py", 'record.get("aifs"), record.get("wn2"), record.get("wn3"),\n        )\n        if fresh', 'record.get("aifs"), record.get("wn2"),\n        )\n        if fresh', "test_wn3_semafor.py"),
     ("toča: živi prikaz razhajan (nevihte)", "tools/generate_nevihte_page.py", 'id="toca-live" style="margin-bottom:1rem"', 'id="toca-live" style="margin-bottom:2rem"'),
     ("svežina: regexdate brez zadetka ni več napaka", "tools/check_freshness.py", "return end_of_day(m.group(1)) if m else None", 'return end_of_day(m.group(1)) if m else end_of_day("2099-01-01")', "test_freshness.py"),
     ("svežina: regexdate bere napačno skupino", "tools/check_freshness.py", "end_of_day(m.group(1)) if m else None", "end_of_day(m.group(0)[-10:]) if m else None", "test_freshness.py"),

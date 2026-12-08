@@ -43,8 +43,9 @@ MODEL_PATH = os.path.join(ROOT, "model", "recica-mos.json")
 # nastalo šele v brskalniku in bilo neberljivo).
 #
 # BARVE VIROV so preverjene z validate_palette.js (skill dataviz, --mode dark, podlaga #0a0f1c):
-#   ARSO #c98500 · Open-Meteo #3987e5 · AIFS #d55181 · WN2 #9085e9 · MTR #199e70
-# Vse preizkuse prestanejo v TEM vrstnem redu (najslabši sosednji par: CVD ΔE 9,4, normalni vid 19,7).
+#   ARSO #c98500 · Open-Meteo #3987e5 · AIFS #d55181 · WN2 #9085e9 · MTR #199e70 · WN3 #d95926
+# Vse preizkuse prestanejo v TEM vrstnem redu (najslabši sosednji par: CVD ΔE 9,4 (tudi MTR↔WN3), normalni vid 19,7).
+# WN3 (8. 12. 2026) je šesti, dodan na konec, da se sosednji pari ostalih ne spremenijo.
 # Prejšnja paleta (#a78bfa ob #60a5fa) je pri barvni slepoti padla (ΔE 0,3). Barva pripada viru, ne
 # mestu na lestvici; besedilo nikoli ne nosi barve serije, identiteto nosijo pika, legenda in oznake.
 # Če barve menjaš, ju poženi skozi validator -- ne ugibaj.
@@ -54,11 +55,12 @@ SRC_DEFS = [  # (ključ, ime, kratko ime v tabelah)
     ("aifs", "ECMWF AIFS", "AIFS"),
     ("wn2", "WeatherNext 2", "WN2"),
     ("meteorec", "MTR", "MTR"),
+    ("wn3", "WeatherNext 3", "WN3"),
 ]
 MES_KRATKO = ["", "jan.", "feb.", "mar.", "apr.", "maj", "jun.", "jul.", "avg.", "sep.", "okt.", "nov.", "dec."]
 
 CHART_CSS = """<style>
-:root{--s-arso:#c98500;--s-open_meteo:#3987e5;--s-aifs:#d55181;--s-wn2:#9085e9;--s-meteorec:#199e70;
+:root{--s-arso:#c98500;--s-open_meteo:#3987e5;--s-aifs:#d55181;--s-wn2:#9085e9;--s-meteorec:#199e70;--s-wn3:#d95926;
   --tnc-surface:#0a0f1c;--tnc-grid:rgba(255,255,255,.08)}
 .tnc-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:14px;padding:1rem 1.1rem;margin:.8rem 0 1rem}
 .tnc-grid2{display:grid;gap:.8rem;grid-template-columns:minmax(0,1fr);margin:.8rem 0 1rem}
@@ -645,6 +647,8 @@ def build_body(verification):
     mos_stats = source_stats(records, "meteorec")
     aifs_stats = source_stats(records, "aifs")
     wn2_stats = source_stats(records, "wn2")
+    wn3_stats = source_stats(records, "wn3")
+    has_wn3 = wn3_stats["n"] > 0
     has_mos = mos_stats["n"] > 0
     has_aifs = aifs_stats["n"] > 0
     has_wn2 = wn2_stats["n"] > 0
@@ -683,6 +687,9 @@ def build_body(verification):
         if wn2_stats["mae_tmax"] is not None:
             parts.append(f'WeatherNext 2: ±{seo.num(wn2_stats["mae_tmax"])} °C '
                          f'({wn2_stats["n"]} dni)')
+        if wn3_stats["mae_tmax"] is not None:
+            parts.append(f'WeatherNext 3: ±{seo.num(wn3_stats["mae_tmax"])} °C '
+                         f'({wn3_stats["n"]} dni)')
         if mos_stats["mae_tmax"] is not None:
             parts.append(f'{mtr_label}: ±{seo.num(mos_stats["mae_tmax"])} °C')
         status =(f'  <p class="archive-intro"><strong>{n_days} razrešenih dni</strong> od {seo.fmtd(first_date)}. '
@@ -733,6 +740,22 @@ def build_body(verification):
                   'google_weathernext2_ensemble_mean, povprečje članov izračuna Open-Meteo). '
                   'Vir: Google DeepMind WeatherNext 2, CC BY 4.0.') if has_wn2 else ""
 
+    # WeatherNext 3: ni na Open-Meteo, vir je dnevnik log_wn3.py (Googlova statistična zbirka), na semafor ga prepiše
+    # verify_forecasts.fill_wn3(). Samo pretekli dnevi (CC BY 4.0, docs/wn3-pogoji.md), zato navedba in opis sprememb.
+    wn3_first = next((d for d, r in zip(dates, records) if r.get("wn3")), None)
+    wn3_intro = ('  <p class="archive-intro"><strong>Šesti tekmovalec je Google DeepMind WeatherNext 3</strong> — '
+                 'Googlov AI model iz septembra 2026: ansambel 64 članov, urni koraki, temperatura na mreži 0,05° '
+                 '(~5 km), učen tudi na meritvah postaj. Prek Open-Meteo ni na voljo; beremo ga iz Googlove zbirke '
+                 'napovedi (ansamblsko povprečje) za celico na dnu doline. Napoved za jutri je iz teka ob 00 UTC '
+                 'dan prej, upoštevani so samo teki od izida modela (3. 9. 2026). Vpiše se z zamikom nekaj dni, '
+                 'ko je dan že mimo, zato zadnji dnevi na semaforju morda še nimajo WN3. '
+                 f'Na semaforju je od {seo.fmtd(wn3_first) if wn3_first else "—"}.</p>') if has_wn3 else ""
+    wn3_method = (' Google WeatherNext 3: © 2024–2026 Google LLC (Google DeepMind, WeatherNext Data), licenca '
+                  '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; '
+                  '<strong>eksperimentalni podatki, ki jih Google ni validiral za rabo v praksi</strong>. Spremenjeno: '
+                  'dnevna vrednost je največ oziroma najmanj ansamblskega povprečja urnih vrednosti v eni celici 0,05° '
+                  '(46,30° S / 14,90° V, dno doline), padavine so vsota urnih vrednosti v celici 0,1°.') if has_wn3 else ""
+
     intro = ('  <p class="archive-intro">Vsak dan zabeležimo, kaj ARSO in Open-Meteo napovesta za jutrišnjo '
              'najvišjo/najnižjo temperaturo v Rečici ob Savinji, naslednji dan pa to primerjamo z dejansko '
              'meritvijo postaje IREICA1. Nobene napovedi ne popravimo ali izbrišemo za nazaj; '
@@ -745,7 +768,8 @@ def build_body(verification):
               if source_stats(records, k)['n'] > 0]
 
     intro_block = (intro + ("\n" + mos_intro if mos_intro else "")
-                   + ("\n" + aifs_intro if aifs_intro else "") + ("\n" + wn2_intro if wn2_intro else ""))
+                   + ("\n" + aifs_intro if aifs_intro else "") + ("\n" + wn2_intro if wn2_intro else "")
+                   + ("\n" + wn3_intro if wn3_intro else ""))
 
     # ── MTR: veščina po vodilnem času (D+1..D+3), hindcast ob učenju ─────
     # Ločeno od scoreboarda zgoraj: kartice/mesečni pregled merijo samo D+1,
@@ -835,8 +859,10 @@ def build_body(verification):
             "Google DeepMind WeatherNext 2 je na tej tabeli pod istim merilom kot vsi ostali. Pri nas ga "
             "omejujeta ločljivost 0,25° (~28 km) in šesturni koraki — najvišjo in najnižjo temperaturo dneva "
             "vzamemo iz štirih vrednosti na dan, zato popoldanski vrh in jutranji minimum praviloma zgreši. "
-            "Novejši WeatherNext 3 (5 km, urni koraki, učen tudi na meritvah postaj) prosto ni dostopen; "
-            "ko bo, ga bomo dodali kot ločen vir."))
+            + ("Novejši WeatherNext 3 (5 km, urni koraki, učen tudi na meritvah postaj) je na tabeli kot ločen vir."
+               if has_wn3 else
+               "Novejši WeatherNext 3 (5 km, urni koraki, učen tudi na meritvah postaj) prosto ni dostopen; "
+               "ko bo, ga bomo dodali kot ločen vir.")))
     if has_mos:
         qa.insert(3 + has_aifs + has_wn2, (
             f"Kaj je {mtr_label}?",
@@ -864,7 +890,7 @@ def build_body(verification):
     body = f'''{seo.crumbs_html([("Meteorec", "/"), ("Točnost napovedi", None)])}
 {seo.stn_badge()}
   <h1 class="page-title">Točnost vremenske napovedi — Rečica ob Savinji</h1>
-  <p class="post-meta">{" vs. ".join(["ARSO", "Open-Meteo"] + (["ECMWF AIFS"] if has_aifs else []) + (["WeatherNext 2"] if has_wn2 else []) + ([mtr_label] if has_mos else []) + ["dejanska meritev"])} · {n_days} razrešenih dni · {TODAY.isoformat()}</p>
+  <p class="post-meta">{" vs. ".join(["ARSO", "Open-Meteo"] + (["ECMWF AIFS"] if has_aifs else []) + (["WeatherNext 2"] if has_wn2 else []) + ([mtr_label] if has_mos else []) + (["WeatherNext 3"] if has_wn3 else []) + ["dejanska meritev"])} · {n_days} razrešenih dni · {TODAY.isoformat()}</p>
 {answer_html}
   {legend_html(series)}
 {leader_block}
@@ -884,7 +910,7 @@ def build_body(verification):
   <p class="muted-note">Metodologija: vsak dan zabeležimo napoved ARSO in Open-Meteo za jutrišnjo najvišjo/
   najnižjo temperaturo v Rečici ob Savinji; ko dan mine, ju primerjamo z dejansko dnevno meritvijo postaje
   IREICA1. Napaka je absolutna razlika v °C. Nobena pretekla napoved se ne popravlja ali briše; kadar
-  arhiv postaje naknadno dopolni meritev za pretekli dan, napako preračunamo na dopolnjeno meritev.{arso_note}{aifs_method}{wn2_method}</p>
+  arhiv postaje naknadno dopolni meritev za pretekli dan, napako preračunamo na dopolnjeno meritev.{arso_note}{aifs_method}{wn2_method}{wn3_method}</p>
   <p class="muted-note">Vir napovedi ARSO: Agencija Republike Slovenije za okolje (<a href="https://meteo.arso.gov.si" target="_blank" rel="noopener">ARSO</a>).</p>
   <a class="back-link" href="/">← Nazaj na trenutno vreme</a>'''
 

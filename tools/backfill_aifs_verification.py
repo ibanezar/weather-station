@@ -168,7 +168,7 @@ def main():
             verification[day] = vf.build_record(
                 day, record.get("made_at"), actual,
                 record.get("arso"), record.get("open_meteo"), record.get("meteorec"),
-                record.get("aifs"), record.get("wn2"),
+                record.get("aifs"), record.get("wn2"), record.get("wn3"),
             )
             filled += 1
 
