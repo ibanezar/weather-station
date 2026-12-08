@@ -374,7 +374,42 @@ def layout():
             print(f"  {base}: {len(names)} map, od {parsed[0][0]} do {parsed[-1][0]}, ure teka {hours}")
         else:
             print(f"  {base}: {len(names)} map (nobena ni razpoznana kot tek), primeri: {names[:3]}")
+            for n in names:
+                if n.endswith(".zarr"):
+                    describe_archive(f"{base}/{n}")
     return listing
+
+
+def describe_archive(prefix):
+    """Diagnostika arhiva 2024/2025 (en zarr za več tekov): dimenzije, obseg init_time, kosi in vrednost v celici Rečice."""
+    import numpy as np
+    import xarray as xr
+    import zarr
+    try:
+        ds = xr.open_zarr(zarr.storage.ObjectStore(make_store(prefix)), chunks={})
+    except Exception as e:
+        print(f"    {prefix}: NE ({type(e).__name__}: {str(e)[:160]})")
+        return
+    print(f"    {prefix}: dimenzije {dict(ds.sizes)}, spremenljivk {len(ds.data_vars)}")
+    for c in ("init_time", "time"):
+        if c in ds.coords:
+            v = ds[c].values
+            hrs = sorted({int(str(x)[11:13]) for x in v[:200]}) if v.size else []
+            print(f"      {c}: {v.size} vrednosti, od {v.min()} do {v.max()}, ure (prvih 200) {hrs}")
+    var = TEMP_VARS["mean"]
+    if var in ds.data_vars:
+        print(f"      {var}: dims={tuple(ds[var].dims)}, chunks={ds[var].encoding.get('chunks')}")
+        try:
+            sel = {"lat_0p05": LAT, "lon_0p05": LON % 360}
+            da = ds[var].sel(sel, method="nearest")
+            idx = {d: 0 for d in da.dims if d != "lead_time"}
+            t0 = time.time()
+            x = float(da.isel(idx).sel(lead_time=np.timedelta64(24, "h")).load().values)
+            print(f"      prvi tek, lead 24 h: {k_to_c(x):.2f} °C; branje {time.time() - t0:.1f} s")
+        except Exception as e:
+            print(f"      branje: {type(e).__name__}: {str(e)[:160]}")
+    else:
+        print(f"      {var}: MANJKA; spremenljivke: {sorted(ds.data_vars)[:12]}")
 
 
 def probe():
