@@ -39,6 +39,15 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_PATH = os.path.join(ROOT, "data", "wn3-forward-log.csv")
 
 LAT, LON = 46.325779, 14.921137       # IREICA1, Rečica ob Savinji (isto kot build_forecast_archive.py)
+STATION_ELEV_M = 366
+# Celica 0,05° (»station head«) za Rečico NI najbližje vozlišče (8. 12. 2026): Rečica leži skoraj na sredini med vozliščema
+# 46,30 in 46,35, najbližje (46,35 / 14,90) je na pobočju (~955 m po DEM) in je dalo Tmax ~3,5 °C prenizek. Pravilo, izbrano
+# vnaprej in ne po rezultatu: najbližje vozlišče z višino DEM največ CELL_MAX_ABOVE_M nad postajo (`pick_cell`, višine v
+# data/wn3-cells-elev.json). Diagnostika 25 celic: docs/analiza-wn3.md. Padavine (0,1°) ostanejo na najbližjem vozlišču.
+CELL_MAX_ABOVE_M = 100
+ELEV_PATH = os.path.join(ROOT, "data", "wn3-cells-elev.json")
+CELL_0P05 = (46.30, 14.90)            # = pick_cell(…) z višinami iz ELEV_PATH; test_wn3_log.py preverja enakost
+RELEASE_DATE = datetime.date(2026, 9, 3)   # izid WN3; teki pred tem so naknadno izračunani (lahko učno obdobje)
 TZ = "Europe/Ljubljana"
 MODEL = "wn3_station_head"
 BUCKET = "weathernext3_statistics_spatial"
@@ -145,6 +154,19 @@ def aggregate_day(temp_mean_c, temp_p10_c, temp_p90_c, precip_mm):
     }
 
 
+def pick_cell(elev, lat=LAT, lon=LON, station_m=STATION_ELEV_M, max_above=CELL_MAX_ABOVE_M):
+    """Najbližje vozlišče {"46.30_14.90": višina_m} z višino ≤ postaja + max_above; vrne (lat, lon) ali None."""
+    best = None
+    for key, h in elev.items():
+        if h is None or h > station_m + max_above:
+            continue
+        a, b = (float(x) for x in key.split("_"))
+        d = ((a - lat) ** 2 + (b - lon) ** 2) ** 0.5
+        if best is None or d < best[0]:
+            best = (d, a, b)
+    return (best[1], best[2]) if best else None
+
+
 def k_to_c(v):
     return float(v) - 273.15
 
@@ -242,8 +264,11 @@ def open_init(name):
 def point(ds, var, lat_dim, lon_dim, leads):
     """Vrednosti spremenljivke v najbližji celici za dane vodilne ure; vrne (np.array, grid_lat, grid_lon)."""
     import numpy as np
-    da = ds[var].sel({lat_dim: LAT, lon_dim: LON % 360}, method="nearest")
+    lat, lon = CELL_0P05 if lat_dim == "lat_0p05" else (LAT, LON)
+    da = ds[var].sel({lat_dim: lat, lon_dim: lon % 360}, method="nearest")
     g_lat, g_lon = float(da[lat_dim]), float(da[lon_dim])
+    if lat_dim == "lat_0p05" and (abs(g_lat - CELL_0P05[0]) > 0.01 or abs(g_lon - CELL_0P05[1] % 360) > 0.01):
+        raise RuntimeError(f"{var}: izbrana celica ({g_lat}, {g_lon}) ni {CELL_0P05}")
     sel = da.sel(lead_time=[np.timedelta64(h, "h") for h in leads]).load()
     vals = np.asarray(sel.values, dtype="float64")
     if not np.isfinite(vals).all():

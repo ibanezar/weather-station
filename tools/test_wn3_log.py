@@ -98,6 +98,20 @@ check(W.date_range(_dt.date(2026, 12, 1), _dt.date(2026, 12, 3)) == [_dt.date(20
       "date_range vključuje oba konca")
 check(W.date_range(_dt.date(2026, 12, 3), _dt.date(2026, 12, 1)) == [], "date_range: start > end je prazno")
 
+# celica 0,05°: pravilo (najbližje vozlišče do 100 m nad postajo) na shranjenih višinah da CELL_0P05
+import json  # noqa: E402
+_el = json.load(open(W.ELEV_PATH, encoding="utf-8"))["celice"]
+check(W.pick_cell(_el) == W.CELL_0P05, f"pick_cell na data/wn3-cells-elev.json = CELL_0P05: {W.pick_cell(_el)}")
+check(W.CELL_0P05 != (46.35, 14.90), "celica ni vozlišče na pobočju (46,35 / 14,90, ~955 m)")
+check(W.pick_cell({"46.35_14.90": 955, "46.30_14.90": 413, "46.35_14.95": 383}) == (46.30, 14.90), "pick_cell: višina izloči bližje vozlišče")
+check(W.pick_cell({"46.35_14.90": 955}) is None, "pick_cell: brez primernega vozlišča None")
+check(W.RELEASE_DATE == datetime.date(2026, 9, 3), "RELEASE_DATE = izid WN3")
+if os.path.exists(os.path.join(os.path.dirname(W.OUT_PATH), "wn3-forward-log.csv")):
+    import csv as _csv  # noqa: E402
+    _bad = [r for r in _csv.DictReader(open(W.OUT_PATH, encoding="utf-8")) if r["grid_lat"] and
+            (abs(float(r["grid_lat"]) - W.CELL_0P05[0]) > 0.01 or abs(float(r["grid_lon"]) - W.CELL_0P05[1]) > 0.01)]
+    check(not _bad, f"dnevnik nima vrstic z drugo celico ({len(_bad)})")
+
 # nobenih notranjih meritev
 src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "log_wn3.py"), encoding="utf-8").read().lower()
 check("indoor" not in src and "tempinf" not in src, "skript ne omenja notranjih meritev")
