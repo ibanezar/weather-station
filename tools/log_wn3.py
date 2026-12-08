@@ -25,6 +25,7 @@ se ne izpiše). Račun mora biti na Googlovem seznamu (obrazec WeatherNext Data 
 Usage:
   python3 tools/log_wn3.py --probe            # izpiše strukturo, najnovejše teke in čas branja enega kosa; nič ne zapiše
   python3 tools/log_wn3.py [--days 2] [--init-hour 0] [--dry-run]
+  python3 tools/log_wn3.py --backfill-from 2026-09-01 [--backfill-to 2026-12-06] [--days 3]   # za nazaj iz arhiva zbirke
 """
 import argparse
 import csv
@@ -398,9 +399,82 @@ def log(days, init_hour, dry_run):
     return 0
 
 
+def date_range(start, end):
+    """Datumi od `start` do `end` vključno (date objekti); prazno, če je start > end."""
+    n = (end - start).days
+    return [start + datetime.timedelta(days=i) for i in range(n + 1)]
+
+
+def backfill(start, end, days, init_hour=0, workers=3):
+    """Za nazaj (8. 12. 2026): iz arhiva zbirke vzame tek `init_hour` UTC vsakega dne med `start` in `end` in doda manjkajoče
+    vrstice. Že zapisane (isti model, vodilni čas, veljavni dan, tek) preskoči, zato je ponovni zagon varen. Dan brez popolnega
+    teka se izpusti in izpiše. Datoteka se zapiše na koncu in po vsakih 20 dnevih (prekinitev ne izgubi vsega)."""
+    from concurrent.futures import ThreadPoolExecutor
+    try:
+        names = list_inits()
+    except Exception as e:  # noqa: BLE001  račun lahko bere znane poti, ne pa izpisuje bucketa
+        print(f"izpis map ni uspel ({type(e).__name__}); poskušam po imenih", file=sys.stderr)
+        names = []
+    existing, seen = load_existing()
+    rows = list(existing)
+
+    def one(d):
+        cands = [n for n, dd, _h, _i in rank_inits(names, init_hour) if dd == d] or \
+                [f"{d.strftime('%Y%m%d')}_{init_hour:02d}hr_{i:02d}_preds" for i in (3, 2, 1)]
+        init_iso = f"{d.isoformat()}T{init_hour:02d}"
+        plan = plan_days(d, init_hour, days)
+        todo = [p for p in plan if (MODEL, str(p[0]), p[1].isoformat(), init_iso) not in seen]
+        if not todo:
+            return d, [], "že zapisano"
+        last = "ni mape"
+        for name in cands:
+            try:
+                ds = open_init(name)
+                if not is_complete(ds):
+                    last = f"{name}: nepopoln"
+                    continue
+                out = []
+                for k, day, hours in todo:
+                    leads = [h for _, h in hours]
+                    t_mean, glat, glon = point(ds, TEMP_VARS["mean"], "lat_0p05", "lon_0p05", leads)
+                    t_p10, _, _ = point(ds, TEMP_VARS["p10"], "lat_0p05", "lon_0p05", leads)
+                    t_p90, _, _ = point(ds, TEMP_VARS["p90"], "lat_0p05", "lon_0p05", leads)
+                    pr, _, _ = point(ds, PRECIP_VAR, "lat_0p1", "lon_0p1", leads)
+                    agg = aggregate_day([k_to_c(x) for x in t_mean], [k_to_c(x) for x in t_p10],
+                                        [k_to_c(x) for x in t_p90], [float(x) * 1000.0 for x in pr])
+                    row = {"model": MODEL, "lead_days": str(k), "valid_at": day.isoformat(), "issued_at": d.isoformat(),
+                           "init_time": init_iso, "grid_lat": f"{glat:.3f}", "grid_lon": f"{glon:.3f}"}
+                    row.update({kk: str(vv) for kk, vv in agg.items()})
+                    out.append(row)
+                return d, out, name
+            except Exception as e:  # noqa: BLE001
+                last = f"{name}: {type(e).__name__}: {str(e)[:100]}"
+        return d, [], last
+
+    dates = date_range(start, end)
+    done = 0
+    added = 0
+    for i in range(0, len(dates), 20):
+        chunk = dates[i:i + 20]
+        with ThreadPoolExecutor(max_workers=workers) as ex:
+            for d, out, info in ex.map(one, chunk):
+                done += 1
+                if out:
+                    rows += out
+                    added += len(out)
+                    print(f"  {d}: +{len(out)} ({info})", flush=True)
+                else:
+                    print(f"  {d}: preskočeno ({info})", flush=True)
+        save_rows(rows)
+        print(f"-- {done}/{len(dates)} dni, zapisanih novih vrstic: {added}", flush=True)
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--probe", action="store_true")
+    ap.add_argument("--backfill-from", help="YYYY-MM-DD: za nazaj od tega dne (tek 00 UTC)")
+    ap.add_argument("--backfill-to", help="YYYY-MM-DD: do tega dne vključno (privzeto včeraj)")
     ap.add_argument("--days", type=int, default=2)
     ap.add_argument("--init-hour", type=int, default=0)
     ap.add_argument("--dry-run", action="store_true")
@@ -411,6 +485,14 @@ def main():
         if not 1 <= a.days <= 14:
             print("--days mora biti 1–14", file=sys.stderr)
             return 2
+        if a.backfill_from:
+            start = datetime.date.fromisoformat(a.backfill_from)
+            end = (datetime.date.fromisoformat(a.backfill_to) if a.backfill_to
+                   else datetime.datetime.now(datetime.timezone.utc).date() - datetime.timedelta(days=1))
+            if start < datetime.date(2026, 1, 1) or end < start or (end - start).days > 400:
+                print("--backfill-from/to: od 2026-01-01, največ 400 dni", file=sys.stderr)
+                return 2
+            return backfill(start, end, a.days, a.init_hour)
         return log(a.days, a.init_hour, a.dry_run)
     except Exception as e:  # dostop zavrnjen, omrežje, struktura: jasno sporočilo in izhod 1 (brez ključa v izpisu)
         print(f"NAPAKA: {type(e).__name__}: {str(e)[:400]}", file=sys.stderr)
