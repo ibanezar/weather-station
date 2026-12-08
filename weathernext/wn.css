@@ -195,7 +195,8 @@
   .wn-dhead{display:none}
   .wn-day{grid-template-columns:5.6rem 2.6rem 1fr;grid-template-areas:"n i t" "p p w";gap:.35rem .6rem;padding:.6rem .8rem}
   .wn-dname{grid-area:n}.wn-dicon{grid-area:i}.wn-dtemp{grid-area:t}
-  .wn-dpr{grid-area:p;display:flex;gap:.4rem;align-items:baseline}
+  .wn-dpr{grid-area:p;display:flex;flex-wrap:wrap;gap:0 .4rem;align-items:baseline}
+  .wn-dpr .ob{flex-basis:100%}
   .wn-dwind{grid-area:w;display:flex;gap:.4rem;align-items:baseline;justify-content:flex-end}
   .wn-dconf{display:none}
   .wn-dtemp .ob{grid-column:1/-1}
@@ -205,7 +206,7 @@
   .wn-scroll .wn-chart{width:920px;max-width:none}
   .wn-scroll .wn-chart[data-wn="press"],.wn-scroll .wn-chart[data-wn="wind"]{width:760px}
   .wn-scroll .wn-chart[data-wn^="verif"]{width:820px}
-  .wn-cwrap::after{content:"← drsi →";position:absolute;right:.7rem;bottom:.35rem;font-size:.7rem;color:var(--wn-tx3);pointer-events:none}
+  .wn-cwrap::after{content:"← drsi →";position:absolute;right:.7rem;top:.3rem;font-size:.7rem;color:var(--wn-tx3);pointer-events:none}
   .wn-dwind span{display:none}
   .wn{border-radius:18px}
 }
