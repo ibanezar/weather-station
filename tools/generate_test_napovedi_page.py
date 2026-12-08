@@ -473,6 +473,9 @@ def build_body(data, n_csv_rows):
         bias = {m: ((d1.get("models", {}).get(m) or {}).get("tmin") or {}).get("bias") for m in ai_models}
         bias_txt = "; ".join(f'{ai_models[m]} {"+" if b > 0 else "−"}{num(abs(b))} °C'
                              for m, b in bias.items() if b is not None)
+        bias_tx = {m: ((d1.get("models", {}).get(m) or {}).get("tmax") or {}).get("bias") for m in ai_models}
+        bias_tx_txt = "; ".join(f'{ai_models[m]} {"+" if b > 0 else "−"}{num(abs(b))} °C'
+                                for m, b in bias_tx.items() if b is not None)
         first = data.get("ai_first_date")
         ai_html = (
             ('  <h2 id="ai-ansambli">AI modeli: Google WeatherNext 2 in 3 ter ECMWF AIFS</h2>\n' if WN3_KEY in ai_models
@@ -492,6 +495,8 @@ def build_body(data, n_csv_rows):
             '  <div class="table-scroll" tabindex="0"><table class="stats">\n    <tr><th>Vodilni čas</th>'
             + "".join(f'<th>{l}</th>' for _, l in cols) + '<th>Dni</th></tr>\n'
             + "\n".join(ai_rows) + '\n  </table></div>\n'
+            + (f'  <p class="archive-intro">Pristranskost dnevnega maksimuma pri D+1: {bias_tx_txt} '
+               '(− pomeni, da model dan napove prehladno).</p>\n' if bias_tx_txt else '')
             + (f'  <p class="archive-intro">Pristranskost jutranjega minimuma pri D+1: {bias_txt} '
                '(+ pomeni, da model noč napove pretoplo).</p>\n' if bias_txt else '')
             + f'  <p class="muted-note">Tmax MAE, °C. Vzorec je kratek ({n_ai} dni, jesen) in zato ni '
