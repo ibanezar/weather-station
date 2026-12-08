@@ -130,21 +130,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <p class="muted-note">Primerjava proti meritvi IREICA1, 922 razrešenih dni; pri ECMWF AIFS je vzorec krajši (654 dni). Dni z izdatnim dežjem je bistveno manj kot dni z dežjem nasploh, zato so vrednosti za 5 mm manj zanesljive. ARSO in Yr tu nista vključena: beležimo ju šele od uvedbe strani, zato imata za padavine premalo dni. Vir napovedi ARSO: Agencija Republike Slovenije za okolje (ARSO).</p>
   <h2>ARSO, Yr (MET Norway) — sprotno beleženi viri</h2>
   <p class="archive-intro">Brez arhiva za nazaj, zato krajša zgodovina: ARSO: 710 razrešenih napovedi; Yr (MET Norway): 703 razrešenih napovedi.</p>
-  <h2 id="ai-ansambli">AI ansambli: Google WeatherNext 2 in ECMWF AIFS</h2>
-  <p class="archive-intro">AI ansambli — <strong>Google DeepMind WeatherNext 2</strong> (64 članov), <strong>ECMWF AIFS ENS</strong> (globalni) in <strong>ECMWF AIFS Europe</strong> (~31 km) — s povprečjem članov, ki ga izračuna Open-Meteo. Njihov arhiv preteklih napovedi se začne šele 14. avgusta 2026, zato niso v glavni tabeli zgoraj: primerjamo jih ločeno, v vsaki vrstici na <strong>istih dneh</strong> kot ECMWF AIFS (en tek), ECMWF IFS in Best Match. WeatherNext 2 in ECMWF AIFS tečejo v šesturnih korakih, zato dnevni vrh in minimum vzamemo iz interpoliranih vrednosti — to jih na dnu doline dodatno stane.</p>
+  <h2 id="ai-ansambli">AI modeli: Google WeatherNext 2 in 3 ter ECMWF AIFS</h2>
+  <p class="archive-intro">AI ansambli — <strong>Google DeepMind WeatherNext 2</strong> (64 članov), <strong>ECMWF AIFS ENS</strong> (globalni) in <strong>ECMWF AIFS Europe</strong> (~31 km) — s povprečjem članov, ki ga izračuna Open-Meteo, ter <strong>Google WeatherNext 3</strong> (ansamblsko povprečje urnih vrednosti iz Googlove statistične zbirke, mreža 0,05° za temperaturo). Njihov arhiv preteklih napovedi se začne šele 14. avgusta 2026, zato niso v glavni tabeli zgoraj: primerjamo jih ločeno, v vsaki vrstici na <strong>istih dneh</strong> kot ECMWF AIFS (en tek), ECMWF IFS in Best Match. WeatherNext 2 in ECMWF AIFS tečejo v šesturnih korakih, zato dnevni vrh in minimum vzamemo iz interpoliranih vrednosti — to jih na dnu doline dodatno stane. WeatherNext 3 ima urne vrednosti.</p>
   <div class="table-scroll" tabindex="0"><table class="stats">
-    <tr><th>Vodilni čas</th><th>Google WeatherNext 2</th><th>ECMWF AIFS ENS</th><th>ECMWF AIFS Europe</th><th>ECMWF AIFS</th><th>ECMWF IFS</th><th>Best Match</th><th>Dni</th></tr>
-    <tr><th>D+1</th><td>±2,9 °C</td><td>±2,4 °C</td><td>±2,3 °C</td><td>±2,1 °C</td><td>±2,1 °C</td><td><strong>±1,4 °C</strong></td><td>116</td></tr>
-    <tr><th>D+2</th><td>±3,0 °C</td><td>±2,4 °C</td><td>±2,3 °C</td><td>±2,2 °C</td><td>±2,2 °C</td><td><strong>±1,7 °C</strong></td><td>116</td></tr>
-    <tr><th>D+3</th><td>±3,2 °C</td><td>±2,4 °C</td><td>±2,4 °C</td><td>±2,3 °C</td><td>±2,2 °C</td><td><strong>±1,9 °C</strong></td><td>116</td></tr>
-    <tr><th>D+4</th><td>±3,2 °C</td><td>±2,5 °C</td><td>±2,4 °C</td><td>±2,4 °C</td><td>±2,1 °C</td><td><strong>±2,1 °C</strong></td><td>116</td></tr>
-    <tr><th>D+5</th><td>±3,2 °C</td><td>±2,4 °C</td><td>±2,4 °C</td><td>±2,5 °C</td><td>±2,0 °C</td><td><strong>±2,0 °C</strong></td><td>116</td></tr>
-    <tr><th>D+6</th><td>±3,3 °C</td><td>±2,7 °C</td><td>±2,6 °C</td><td>±2,5 °C</td><td>±2,5 °C</td><td><strong>±2,3 °C</strong></td><td>116</td></tr>
-    <tr><th>D+7</th><td>±3,3 °C</td><td>±2,9 °C</td><td>±2,8 °C</td><td>±2,8 °C</td><td>±2,6 °C</td><td><strong>±2,5 °C</strong></td><td>116</td></tr>
+    <tr><th>Vodilni čas</th><th>Google WeatherNext 2</th><th>ECMWF AIFS ENS</th><th>ECMWF AIFS Europe</th><th>Google WeatherNext 3</th><th>ECMWF AIFS</th><th>ECMWF IFS</th><th>Best Match</th><th>Dni</th></tr>
+    <tr><th>D+1</th><td>±2,7 °C</td><td>±2,3 °C</td><td>±2,3 °C</td><td><strong>±1,5 °C</strong></td><td>±2,0 °C</td><td>±2,0 °C</td><td>±1,5 °C</td><td>97</td></tr>
+    <tr><th>D+2</th><td>±2,8 °C</td><td>±2,3 °C</td><td>±2,2 °C</td><td><strong>±1,6 °C</strong></td><td>±2,1 °C</td><td>±2,1 °C</td><td>±1,7 °C</td><td>96</td></tr>
+    <tr><th>D+3</th><td>±2,9 °C</td><td>±2,3 °C</td><td>±2,2 °C</td><td><strong>±1,6 °C</strong></td><td>±2,1 °C</td><td>±2,2 °C</td><td>±1,9 °C</td><td>95</td></tr>
+    <tr><th>D+4</th><td>±3,2 °C</td><td>±2,5 °C</td><td>±2,4 °C</td><td>—</td><td>±2,4 °C</td><td>±2,1 °C</td><td><strong>±2,1 °C</strong></td><td>116</td></tr>
+    <tr><th>D+5</th><td>±3,2 °C</td><td>±2,4 °C</td><td>±2,4 °C</td><td>—</td><td>±2,5 °C</td><td>±2,0 °C</td><td><strong>±2,0 °C</strong></td><td>116</td></tr>
+    <tr><th>D+6</th><td>±3,3 °C</td><td>±2,7 °C</td><td>±2,6 °C</td><td>—</td><td>±2,5 °C</td><td>±2,5 °C</td><td><strong>±2,3 °C</strong></td><td>116</td></tr>
+    <tr><th>D+7</th><td>±3,3 °C</td><td>±2,9 °C</td><td>±2,8 °C</td><td>—</td><td>±2,8 °C</td><td>±2,6 °C</td><td><strong>±2,5 °C</strong></td><td>116</td></tr>
   </table></div>
-  <p class="archive-intro">Pristranskost dnevnega maksimuma pri D+1: Google WeatherNext 2 −2,7 °C; ECMWF AIFS ENS −2,3 °C; ECMWF AIFS Europe −2,2 °C (− pomeni, da model dan napove prehladno).</p>
-  <p class="archive-intro">Pristranskost jutranjega minimuma pri D+1: Google WeatherNext 2 +1,6 °C; ECMWF AIFS ENS +1,0 °C; ECMWF AIFS Europe +1,0 °C (+ pomeni, da model noč napove pretoplo).</p>
-  <p class="muted-note">Tmax MAE, °C. Vzorec je kratek (116 dni, jesen) in zato ni končna sodba; tabela raste vsak dan. Vir: Google DeepMind WeatherNext 2 in ECMWF AIFS prek Open-Meteo, CC BY 4.0.</p>
+  <p class="archive-intro">Pristranskost dnevnega maksimuma pri D+1: Google WeatherNext 2 −2,5 °C; ECMWF AIFS ENS −2,2 °C; ECMWF AIFS Europe −2,1 °C; Google WeatherNext 3 −1,0 °C (− pomeni, da model dan napove prehladno).</p>
+  <p class="archive-intro">Pristranskost jutranjega minimuma pri D+1: Google WeatherNext 2 +1,4 °C; ECMWF AIFS ENS +0,8 °C; ECMWF AIFS Europe +0,9 °C; Google WeatherNext 3 +1,2 °C (+ pomeni, da model noč napove pretoplo).</p>
+  <p class="muted-note">Tmax MAE, °C. Vzorec je kratek (116 dni, jesen) in zato ni končna sodba; tabela raste vsak dan. Vir: Google DeepMind WeatherNext 2 in ECMWF AIFS prek Open-Meteo, CC BY 4.0. Google WeatherNext 3: Google DeepMind, statistična zbirka (WeatherNext Data), <strong>eksperimentalni podatki, ki jih Google ni validiral za rabo v praksi</strong>; dnevna vrednost je največ oziroma najmanj ansamblskega povprečja urnih vrednosti, vodilni čas šteje od teka ob 00 UTC.</p>
   <h2>Metodologija</h2>
   <p class="archive-intro">Rezultat velja <strong>izključno za Zgornjo Savinjsko dolino</strong> (postaja IREICA1,
   Rečica ob Savinji) — dno ozke alpske doline, kjer se ponoči nabira hladen zrak in podnevi sonce dolino hitro
