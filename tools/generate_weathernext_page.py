@@ -875,7 +875,7 @@ def fwd_facts(fdays):
     snow = [x for x in rest if x["kind"] == "sneg" and x["wet"] >= 2]
     dry = [x for x in rest if x["wet"] == 0]
     out = [f'<li><span>Najhladnejša noč</span><b>{deg(cold["tmin"])}</b><em>{DNI[cold["date"].weekday()]} '
-           f'{dstr(cold["date"])}, povprečje članov</em></li>',
+           f'{dstr(cold["date"])}, celi dnevi od jutri, povprečje članov</em></li>',
            f'<li><span>Najtoplejši dan</span><b>{deg(warm["tmax"])}</b><em>{DNI[warm["date"].weekday()]} '
            f'{dstr(warm["date"])}</em></li>']
     if wet["pr"] >= 0.5:
