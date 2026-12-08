@@ -231,9 +231,11 @@ def point(ds, var, lat_dim, lon_dim, leads):
 def neighbourhood(ds, var, lat_dim, lon_dim, lead_h=24, radius=0.3):
     """Diagnostika: koliko celic v okolici točke ima vrednost in katera je najbližja (razdalja v stopinjah)."""
     import numpy as np
-    sub = ds[var].sel(
-        {lat_dim: slice(LAT - radius, LAT + radius), lon_dim: slice((LON - radius) % 360, (LON + radius) % 360)},
-        lead_time=np.timedelta64(lead_h, "h")).load()
+    sub = ds[var].sel({
+        lat_dim: slice(LAT - radius, LAT + radius),
+        lon_dim: slice((LON - radius) % 360, (LON + radius) % 360),
+        "lead_time": np.timedelta64(lead_h, "h"),
+    }).load()
     a = np.asarray(sub.values, dtype="float64")
     lats = np.asarray(sub[lat_dim].values, dtype="float64")
     lons = np.asarray(sub[lon_dim].values, dtype="float64")
