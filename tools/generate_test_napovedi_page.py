@@ -329,6 +329,9 @@ def precip_section(data):
         'ARSO in Yr tu nista vključena: beležimo ju šele od uvedbe strani, zato imata za padavine premalo dni. Vir napovedi ARSO: Agencija Republike Slovenije za okolje (ARSO).</p>')
 
 
+WN3_KEY = "wn3_station_head"
+
+
 def build_body(data, n_csv_rows):
     models = data["models"]
     results = data["results"]
@@ -472,14 +475,20 @@ def build_body(data, n_csv_rows):
                              for m, b in bias.items() if b is not None)
         first = data.get("ai_first_date")
         ai_html = (
-            '  <h2 id="ai-ansambli">AI ansambli: Google WeatherNext 2 in ECMWF AIFS</h2>\n'
-            '  <p class="archive-intro">Trije AI ansambli — <strong>Google DeepMind WeatherNext 2</strong> '
+            ('  <h2 id="ai-ansambli">AI modeli: Google WeatherNext 2 in 3 ter ECMWF AIFS</h2>\n' if WN3_KEY in ai_models
+               else '  <h2 id="ai-ansambli">AI ansambli: Google WeatherNext 2 in ECMWF AIFS</h2>\n') +
+
+            '  <p class="archive-intro">AI ansambli — <strong>Google DeepMind WeatherNext 2</strong> '
             '(64 članov), <strong>ECMWF AIFS ENS</strong> (globalni) in <strong>ECMWF AIFS Europe</strong> '
-            '(~31 km) — s povprečjem članov, ki ga izračuna Open-Meteo. Njihov arhiv preteklih napovedi se '
+            '(~31 km) — s povprečjem članov, ki ga izračuna Open-Meteo'
+            + (', ter <strong>Google WeatherNext 3</strong> (ansamblsko povprečje urnih vrednosti iz Googlove '
+               'statistične zbirke, mreža 0,05° za temperaturo)' if WN3_KEY in ai_models else '') +
+            '. Njihov arhiv preteklih napovedi se '
             f'začne šele {seo.fmtd(first) if first else "septembra 2026"}, zato niso v glavni tabeli zgoraj: '
             'primerjamo jih ločeno, v vsaki vrstici na <strong>istih dneh</strong> kot ECMWF AIFS (en tek), '
-            'ECMWF IFS in Best Match. Vsi trije tečejo v šesturnih korakih, zato dnevni vrh in minimum '
-            'vzamemo iz interpoliranih vrednosti — to jih na dnu doline dodatno stane.</p>\n'
+            'ECMWF IFS in Best Match. WeatherNext 2 in ECMWF AIFS tečejo v šesturnih korakih, zato dnevni vrh in minimum '
+            'vzamemo iz interpoliranih vrednosti — to jih na dnu doline dodatno stane.'
+            + (' WeatherNext 3 ima urne vrednosti.' if WN3_KEY in ai_models else '') + '</p>\n'
             '  <div class="table-scroll" tabindex="0"><table class="stats">\n    <tr><th>Vodilni čas</th>'
             + "".join(f'<th>{l}</th>' for _, l in cols) + '<th>Dni</th></tr>\n'
             + "\n".join(ai_rows) + '\n  </table></div>\n'
@@ -487,7 +496,11 @@ def build_body(data, n_csv_rows):
                '(+ pomeni, da model noč napove pretoplo).</p>\n' if bias_txt else '')
             + f'  <p class="muted-note">Tmax MAE, °C. Vzorec je kratek ({n_ai} dni, jesen) in zato ni '
             'končna sodba; tabela raste vsak dan. Vir: Google DeepMind WeatherNext 2 in ECMWF AIFS prek '
-            'Open-Meteo, CC BY 4.0.</p>')
+            'Open-Meteo, CC BY 4.0.'
+            + (' Google WeatherNext 3: Google DeepMind, statistična zbirka (WeatherNext Data), '
+               '<strong>eksperimentalni podatki, ki jih Google ni validiral za rabo v praksi</strong>; dnevna vrednost je '
+               'največ oziroma najmanj ansamblskega povprečja urnih vrednosti, vodilni čas šteje od teka ob 00 UTC.'
+               if WN3_KEY in ai_models else '') + '</p>')
 
     # ── Metodologija (obvezne opombe iz brief-a) ────────────────────────────
     methodology = f'''  <h2>Metodologija</h2>
