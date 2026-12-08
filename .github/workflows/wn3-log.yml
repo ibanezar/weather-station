@@ -18,7 +18,7 @@ on:
       days:
         description: 'Koliko lokalnih dni naprej (1–7; za log in backfill)'
         required: false
-        default: '2'
+        default: '3'
       from:
         description: 'backfill: prvi dan (YYYY-MM-DD, tek 00 UTC, od 2026-01-01)'
         required: false
@@ -77,7 +77,7 @@ jobs:
       - name: Poženi
         env:
           MODE: ${{ github.event.inputs.mode || 'log' }}
-          DAYS: ${{ github.event.inputs.days || '2' }}
+          DAYS: ${{ github.event.inputs.days || '3' }}
           FROM: ${{ github.event.inputs.from }}
           TO: ${{ github.event.inputs.to }}
         run: |
@@ -96,6 +96,7 @@ jobs:
             fi
             python3 -I tools/log_wn3.py "${args[@]}" 2>&1 | tee "$out"
           else
+            # zajem z zamikom: samo teki, katerih dnevi so že mimo (Googlovi pogoji: realni podatki se ne delijo javno)
             python3 -I tools/log_wn3.py --days "$DAYS" 2>&1 | tee "$out"
           fi
           {

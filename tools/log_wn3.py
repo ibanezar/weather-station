@@ -24,7 +24,7 @@ se ne izpiše). Račun mora biti na Googlovem seznamu (obrazec WeatherNext Data 
 
 Usage:
   python3 tools/log_wn3.py --probe            # izpiše strukturo, najnovejše teke in čas branja enega kosa; nič ne zapiše
-  python3 tools/log_wn3.py [--days 2] [--init-hour 0] [--dry-run]
+  python3 tools/log_wn3.py [--days 3] [--init-hour 0] [--dry-run]   # dnevni zajem z zamikom (teki, ki so v celoti mimo)
   python3 tools/log_wn3.py --backfill-from 2026-09-01 [--backfill-to 2026-12-06] [--days 3]   # za nazaj iz arhiva zbirke
 """
 import argparse
@@ -181,7 +181,21 @@ def load_existing(path=OUT_PATH):
     return rows, seen
 
 
-def save_rows(rows, path=OUT_PATH):
+def local_today(tz=TZ):
+    from zoneinfo import ZoneInfo
+    return datetime.datetime.now(ZoneInfo(tz)).date()
+
+
+def drop_realtime(rows, today):
+    """Samo vrstice za lokalne dneve, ki so se KONČALI (valid_at < današnji lokalni datum). Pogoji Googla (8. 12. 2026):
+    podatki, ki se nanašajo na čas pred manj kot 1 uro ali na prihodnost, so »Real-Time Experimental Data« in se nespremenjeni
+    ne smejo javno deliti; starejši so CC BY 4.0. Repozitorij je javen, zato napoved za danes ali naprej ne gre v CSV."""
+    t = today.isoformat()
+    return [r for r in rows if r["valid_at"] < t]
+
+
+def save_rows(rows, path=OUT_PATH, today=None):
+    rows = drop_realtime(rows, today or local_today())
     rows = sorted(rows, key=lambda r: (r["model"], r["init_time"], int(r["lead_days"])))
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="") as f:
@@ -398,44 +412,20 @@ def probe():
     return 0
 
 
+def delayed_window(today, days, lookback=10):
+    """Teki, katerih VSI dnevi D+1..D+days so se že končali: od today−lookback do today−(days+1). Googlov arhiv hrani teke
+    (2026_to_present), zato jih ni treba brati sproti; brani z zamikom so CC BY 4.0, ne realni podatki."""
+    return today - datetime.timedelta(days=lookback), today - datetime.timedelta(days=days + 1)
+
+
 def log(days, init_hour, dry_run):
-    today = datetime.datetime.now(datetime.timezone.utc).date()
-    ds, name, init_date, hour, _ = find_init(init_hour, today)
-    print(f"uporabljam {name} (init {init_date} {hour:02d} UTC, star {(today - init_date).days} d)")
-    age_days = (today - init_date).days
-    if age_days > 2:
-        print("opozorilo: najnovejši tek je star več kot 2 dni", file=sys.stderr)
-    plan = plan_days(init_date, hour, days)
-    if not plan:
-        print("noben popoln lokalni dan ni v dosegu vodilnih ur", file=sys.stderr)
-        return 1
-    existing, seen = load_existing()
-    init_iso = f"{init_date.isoformat()}T{hour:02d}"
-    todo = [p for p in plan if (MODEL, str(p[0]), p[1].isoformat(), init_iso) not in seen]
-    if not todo:
-        print("vse že zapisano")
-        return 0
-    new_rows = []
-    for k, day, hours in todo:
-        leads = [h for _, h in hours]
-        t_mean, glat, glon = point(ds, TEMP_VARS["mean"], "lat_0p05", "lon_0p05", leads)
-        t_p10, _, _ = point(ds, TEMP_VARS["p10"], "lat_0p05", "lon_0p05", leads)
-        t_p90, _, _ = point(ds, TEMP_VARS["p90"], "lat_0p05", "lon_0p05", leads)
-        pr, _, _ = point(ds, PRECIP_VAR, "lat_0p1", "lon_0p1", leads)
-        agg = aggregate_day([k_to_c(x) for x in t_mean], [k_to_c(x) for x in t_p10],
-                            [k_to_c(x) for x in t_p90], [float(x) * 1000.0 for x in pr])
-        row = {"model": MODEL, "lead_days": str(k), "valid_at": day.isoformat(), "issued_at": init_date.isoformat(),
-               "init_time": init_iso, "grid_lat": f"{glat:.3f}", "grid_lon": f"{glon:.3f}"}
-        row.update({kk: str(vv) for kk, vv in agg.items()})
-        new_rows.append(row)
-        print(f"  D+{k} {day}: Tmax {agg['tmax_c']} (p90 {agg['tmax_p90_c']}), Tmin {agg['tmin_c']} (p10 {agg['tmin_p10_c']}), "
-              f"padavine {agg['precip_mm']} mm")
+    """Dnevni zajem z zamikom (8. 12. 2026): prebere teke, ki so v celoti mimo, prek backfilla (ponovni zagon je varen)."""
+    start, end = delayed_window(local_today(), days)
+    print(f"zajem z zamikom: teki {start} … {end} (vsi dnevi D+1..D+{days} že mimo)")
     if dry_run:
         print("--dry-run: nič ni zapisano")
         return 0
-    save_rows(existing + new_rows)
-    print(f"zapisano {len(new_rows)} vrstic v {os.path.relpath(OUT_PATH, ROOT)}")
-    return 0
+    return backfill(start, end, days, init_hour)
 
 
 def date_range(start, end):
