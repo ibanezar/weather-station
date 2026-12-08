@@ -32,7 +32,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: wn3-log
+  group: wn3-log-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
