@@ -112,6 +112,12 @@ if os.path.exists(os.path.join(os.path.dirname(W.OUT_PATH), "wn3-forward-log.csv
             (abs(float(r["grid_lat"]) - W.CELL_0P05[0]) > 0.01 or abs(float(r["grid_lon"]) - W.CELL_0P05[1]) > 0.01)]
     check(not _bad, f"dnevnik nima vrstic z drugo celico ({len(_bad)})")
 
+# vzporedni backfill: knjižnice se naložijo v glavni niti pred ThreadPoolExecutor (tekma ob uvozu dask, 8. 12. 2026)
+_bsrc = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "log_wn3.py"), encoding="utf-8").read()
+_bf = _bsrc[_bsrc.index("def backfill("):]
+check("preload_libs()" in _bf and _bf.index("preload_libs()") < _bf.index("ThreadPoolExecutor(max_workers"),
+      "backfill pokliče preload_libs() pred zagonom niti")
+
 # nobenih notranjih meritev
 src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "log_wn3.py"), encoding="utf-8").read().lower()
 check("indoor" not in src and "tempinf" not in src, "skript ne omenja notranjih meritev")

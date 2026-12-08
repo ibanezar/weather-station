@@ -202,6 +202,13 @@ def make_store(prefix):
     return obstore.store.GCSStore(bucket=BUCKET, prefix=prefix, **kw)
 
 
+def list_dirs(prefix):
+    """Imena podmap (zadnji segment) pod `prefix`."""
+    import obstore
+    res = obstore.list_with_delimiter(make_store(prefix))
+    return [str(p).rstrip("/").split("/")[-1] for p in res["common_prefixes"]]
+
+
 def list_inits():
     """Imena map tekov v `2026_to_present` (zadnji segment)."""
     import obstore
@@ -380,6 +387,13 @@ def probe():
     n_chunks = 3 * 24 * 2 + 24 * 1
     est = (dt05 * 3 * 48 + dt01 * 48) / 60.0
     print(f"\nocena za --days 2 ({n_chunks} kosov, enako zaporedno branje): ~{est:.0f} min (dask bere vzporedno, zato manj)")
+    print("\narhiv pred 2026:")
+    for root in ARCHIVE_ROOTS:
+        try:
+            for n in list_dirs(f"weathernext_3_0_0_statistics/zarr/{root}"):
+                describe_archive(f"weathernext_3_0_0_statistics/zarr/{root}/{n}")
+        except Exception as e:  # noqa: BLE001
+            print(f"  {root}: {type(e).__name__}: {str(e)[:160]}")
     print("OK: dostop deluje")
     return 0
 
@@ -430,6 +444,50 @@ def date_range(start, end):
     return [start + datetime.timedelta(days=i) for i in range(n + 1)]
 
 
+def preload_libs():
+    """Uvozi dask/xarray/zarr v glavni niti PRED vzporednim branjem. Brez tega niti hkrati uvažajo dask in ena dobi
+    »cannot import name 'annotate' from partially initialized module 'dask.base'« (8. 12. 2026: 2. in 3. 9. izpadla)."""
+    import dask  # noqa: F401
+    import dask.array  # noqa: F401
+    import dask.base  # noqa: F401
+    import xarray  # noqa: F401
+    import zarr  # noqa: F401
+
+
+ARCHIVE_ROOTS = ("2024", "2025")   # arhiv pred 2026: en zarr za več tekov (6hr_inits.zarr, interim_inits.zarr)
+
+
+def describe_archive(prefix):
+    """Diagnostika arhiva (en zarr za več tekov): dimenzije, koordinate tekov, kosi, vrednost v celici Rečice."""
+    import numpy as np
+    import xarray as xr
+    import zarr
+    try:
+        ds = xr.open_zarr(zarr.storage.ObjectStore(make_store(prefix)), chunks={})
+    except Exception as e:  # noqa: BLE001
+        print(f"  {prefix}: NE ({type(e).__name__}: {str(e)[:200]})")
+        return
+    print(f"  {prefix}: dimenzije {dict(ds.sizes)}, spremenljivk {len(ds.data_vars)}")
+    for c in ds.coords:
+        v = ds[c].values
+        if v.ndim == 1 and v.size and c not in ("lat_0p05", "lon_0p05", "lat_0p1", "lon_0p1"):
+            print(f"    koord. {c}: {v.size} vrednosti, {v[0]} … {v[-1]}; prvih 5: {list(v[:5])}")
+    var = TEMP_VARS["mean"]
+    if var not in ds.data_vars:
+        print(f"    {var}: MANJKA; spremenljivke: {sorted(ds.data_vars)[:15]}")
+        return
+    da = ds[var]
+    print(f"    {var}: dims={tuple(da.dims)}, chunks={da.encoding.get('chunks')}")
+    try:
+        sel = da.sel({"lat_0p05": CELL_0P05[0], "lon_0p05": CELL_0P05[1] % 360}, method="nearest")
+        idx = {d: 0 for d in sel.dims if d != "lead_time"}
+        t0 = time.time()
+        x = float(sel.isel(idx).sel(lead_time=np.timedelta64(24, "h")).load().values)
+        print(f"    prvi tek, lead 24 h, celica {CELL_0P05}: {k_to_c(x):.2f} °C; branje {time.time() - t0:.1f} s")
+    except Exception as e:  # noqa: BLE001
+        print(f"    branje: {type(e).__name__}: {str(e)[:200]}")
+
+
 def backfill(start, end, days, init_hour=0, workers=3):
     """Za nazaj (8. 12. 2026): iz arhiva zbirke vzame tek `init_hour` UTC vsakega dne med `start` in `end` in doda manjkajoče
     vrstice. Že zapisane (isti model, vodilni čas, veljavni dan, tek) preskoči, zato je ponovni zagon varen. Dan brez popolnega
@@ -442,6 +500,7 @@ def backfill(start, end, days, init_hour=0, workers=3):
         names = []
     existing, seen = load_existing()
     rows = list(existing)
+    preload_libs()
 
     def one(d):
         cands = [n for n, dd, _h, _i in rank_inits(names, init_hour) if dd == d] or \
