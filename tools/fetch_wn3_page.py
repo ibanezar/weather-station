@@ -340,18 +340,21 @@ def main():
         print(f"  zemljevid {yday}: {type(e).__name__}: {str(e)[:160]}", file=sys.stderr)
 
     forward = None
-    try:
-        t = time.time()
-        forward = fetch_forward(today)
-        print(f"  napoved naprej {forward['run']}: {time.time() - t:.0f} s")
-    except Exception as e:
-        print(f"✗ napoved naprej: {type(e).__name__}: {str(e)[:200]}", file=sys.stderr)
+    if not W.public_forecast():
+        print("  napoved naprej: izklopljena (WN3_PUBLIC_FORECAST), prejšnja se ne ohrani")
+    else:
         try:
-            forward = (json.load(open(args.out, encoding="utf-8")) or {}).get("forward")
-            if forward:
-                print(f"  ostane prejšnja napoved naprej ({forward.get('run')})", file=sys.stderr)
-        except (OSError, ValueError):
-            forward = None
+            t = time.time()
+            forward = fetch_forward(today)
+            print(f"  napoved naprej {forward['run']}: {time.time() - t:.0f} s")
+        except Exception as e:
+            print(f"✗ napoved naprej: {type(e).__name__}: {str(e)[:200]}", file=sys.stderr)
+            try:
+                forward = (json.load(open(args.out, encoding="utf-8")) or {}).get("forward")
+                if forward:
+                    print(f"  ostane prejšnja napoved naprej ({forward.get('run')})", file=sys.stderr)
+            except (OSError, ValueError):
+                forward = None
 
     out = {
         "source": "Google DeepMind / Google Research WeatherNext 3 (statistična zbirka, 64 članov)",

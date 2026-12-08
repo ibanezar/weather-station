@@ -308,6 +308,9 @@ jobs:
       - name: Test zajema WeatherNext 3 (imena map, lokalni dnevi, agregacija, CSV)
         run: python3 tools/test_wn3_log.py
 
+      - name: Test WeatherNext 3 na semaforju /tocnost-napovedi/ (D+1 iz dnevnika, zamrznjena napoved, licenca)
+        run: python3 tools/test_wn3_semafor.py
+
       - name: Test strani /weathernext/ (samo pretekli podatki WN3, navedba licence, enote, dnevni povzetki)
         run: python3 tools/test_weathernext_page.py
 

@@ -145,6 +145,31 @@ check(_M.WN3_RELEASE == W.RELEASE_DATE.isoformat() and _M.WN3_MODEL == W.MODEL,
 check(all(r["issued_at"] >= _M.WN3_RELEASE for rs in _M.load_forecasts().values() for r in rs if r["model"] == _M.WN3_MODEL),
       "load_forecasts izpusti teke WN3 pred izidom")
 
+# zastavica javnega prikaza napovedi naprej (Filip 8. 12. 2026: privzeto vklopljena; neznana vrednost = izklop)
+check(W.public_forecast({}) is True, "public_forecast: brez spremenljivke = privzeto vklopljeno")
+check(W.public_forecast({"WN3_PUBLIC_FORECAST": " "}) is True, "public_forecast: prazna (neobstoječa vars v Actions) = privzeto")
+check(W.public_forecast({"WN3_PUBLIC_FORECAST": "false"}) is False, "public_forecast: false")
+check(W.public_forecast({"WN3_PUBLIC_FORECAST": "TRUE"}) is True, "public_forecast: TRUE")
+check(W.public_forecast({"WN3_PUBLIC_FORECAST": "morda"}) is False, "public_forecast: neznano = izklop")
+import generate_weathernext_page as GP  # noqa: E402
+_f = {"init": "2026-12-08T00:00Z", "hourly": {"t": [1.0]}}
+_now = datetime.datetime(2026, 12, 8, 12, tzinfo=datetime.timezone.utc)
+_old = os.environ.get("WN3_PUBLIC_FORECAST")
+os.environ["WN3_PUBLIC_FORECAST"] = "false"
+check(GP.forward_ok(_f, _now) is False, "stran: ob WN3_PUBLIC_FORECAST=false napovedi naprej ni")
+os.environ["WN3_PUBLIC_FORECAST"] = "true"
+check(GP.forward_ok(_f, _now) is True, "stran: ob vklopu je sveža napoved naprej prikazana")
+if _old is None:
+    os.environ.pop("WN3_PUBLIC_FORECAST")
+else:
+    os.environ["WN3_PUBLIC_FORECAST"] = _old
+for _fn in ("fetch_wn3_page.py", "generate_weathernext_cards.py"):
+    _s = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), _fn), encoding="utf-8").read()
+    check("public_forecast()" in _s, f"{_fn} spoštuje WN3_PUBLIC_FORECAST")
+_wf = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".github", "workflows", "wn3-log.yml"),
+           encoding="utf-8").read()
+check("WN3_PUBLIC_FORECAST: ${{ vars.WN3_PUBLIC_FORECAST" in _wf, "wn3-log.yml poda WN3_PUBLIC_FORECAST")
+
 # nobenih notranjih meritev
 src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "log_wn3.py"), encoding="utf-8").read().lower()
 check("indoor" not in src and "tempinf" not in src, "skript ne omenja notranjih meritev")

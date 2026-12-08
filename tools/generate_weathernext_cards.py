@@ -66,6 +66,8 @@ def collect(now_utc=None):
     now_utc = now_utc or datetime.datetime.now(datetime.timezone.utc)
     today = now_utc.astimezone(g.TZ).date()
     d = json.load(open(g.DATA_PATH, encoding="utf-8"))
+    if not g.wn3log.public_forecast():
+        raise SystemExit("✗ javni prikaz napovedi WN3 je izklopljen (WN3_PUBLIC_FORECAST): kartic z napovedjo ni")
     f = d.get("forward")
     if not f:
         raise SystemExit("✗ data/wn3-page.json nima napovedi naprej")
