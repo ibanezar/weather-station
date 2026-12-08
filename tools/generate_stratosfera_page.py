@@ -24,7 +24,9 @@ import datetime
 import html as _html
 import math
 import os
+import random
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -211,22 +213,41 @@ def ens_summary(vals):
             "max": round(float(a.max()), 1), "n_neg": int((a < 0).sum())}
 
 
-def fetch_ensemble(init, workers=8):
-    """u(60 °N, 10 hPa) vseh članov AIFS ENS po korakih ENS_STEPS. Korak, ki ne uspe, se izpusti."""
+def _retry_get(url, headers=None, tries=6, timeout=120):
+    """http_get s podaljšanim odmikom: zrcalo na AWS ob več sto vzporednih bajtnih območjih vrne 503 (omejitev
+    hitrosti), ki mine po nekaj sekundah. 8. 12. 2026: s 3 poskusi in 8 nitmi je padlo 8 od 16 korakov."""
+    last = None
+    for i in range(tries):
+        try:
+            return ac.http_get(url, headers=headers, timeout=timeout, tries=1)
+        except Exception as e:  # noqa: BLE001
+            last = e
+            if getattr(e, "code", None) in (403, 404):
+                raise
+            time.sleep(min(30, 2 ** i + random.random()))
+    raise last
+
+
+def fetch_ensemble(init, workers=4, min_members=40):
+    """u(60 °N, 10 hPa) vseh članov AIFS ENS po korakih ENS_STEPS. Posamezen član, ki ne uspe, se izpusti
+    (korak velja od `min_members` članov); korak, ki ne uspe, se izpusti."""
     def field(step, typ, off, ln):
-        blob = ac.http_get(aifs_url(init, step, typ) + ".grib2", headers={"Range": f"bytes={off}-{off + ln - 1}"},
-                           timeout=120)
-        return aifs_u60(blob)
+        try:
+            return aifs_u60(_retry_get(aifs_url(init, step, typ) + ".grib2",
+                                       headers={"Range": f"bytes={off}-{off + ln - 1}"}))
+        except Exception as e:  # noqa: BLE001
+            print(f"  ! AIFS ENS +{step} h {typ}: {e}", file=sys.stderr)
+            return None
 
     def one(step):
         try:
             jobs = []
             for typ in ("pf", "cf"):
-                rng = aifs_ranges(ac.http_get(aifs_url(init, step, typ) + ".index", timeout=90).decode())
+                rng = aifs_ranges(_retry_get(aifs_url(init, step, typ) + ".index", timeout=90).decode())
                 jobs += [(typ, off, ln) for _n, (off, ln) in rng.items()]
             with ThreadPoolExecutor(max_workers=workers) as ex:
                 vals = [v for v in ex.map(lambda j: field(step, *j), jobs) if v is not None]
-            if len(vals) < 40:
+            if len(vals) < min_members:
                 raise RuntimeError(f"samo {len(vals)} članov")
             return step, ens_summary(vals)
         except Exception as e:  # noqa: BLE001
