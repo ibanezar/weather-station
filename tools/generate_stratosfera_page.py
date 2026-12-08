@@ -156,12 +156,17 @@ def fetch_forecast(init):
 # 51 članov (kontrola + 50), 0,25°, do +15 dni, odprti podatki ECMWF (CC BY 4.0) prek zrcala na AWS
 # (data.ecmwf.int hrani samo ~4 dni, zrcalo dlje). Iz vsakega člana vzamemo samo polje u na 10 hPa (bajtno območje
 # iz .index, ~0,5 MB), zato je dnevni prenos ~400 MB namesto 3 GB na korak. Zrcalo = isti podatki kot data.ecmwf.int.
-AIFS = "https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/{ymd}/{hh}z/aifs-ens/0p25/enfo/{ymd}{hh}0000-{step}h-enfo-{typ}"
+# Zrcala (ista struktura map in datotek): Google Cloud Storage in AWS. 8. 12. 2026 je AWS iz GitHub Actions vračal 503
+# že pri .index, iz razvojnega okolja pa je delal; zato se zrcalo izbere ob preverjanju razpoložljivosti.
+AIFS_MIRRORS = ["https://storage.googleapis.com/ecmwf-open-data",
+                "https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com"]
+AIFS = "{base}/{ymd}/{hh}z/aifs-ens/0p25/enfo/{ymd}{hh}0000-{step}h-enfo-{typ}"
+_mirror = [AIFS_MIRRORS[0]]
 ENS_STEPS = list(range(0, 361, 24))
 
 
 def aifs_url(init, step, typ):
-    return AIFS.format(ymd=init.strftime("%Y%m%d"), hh=f"{init.hour:02d}", step=step, typ=typ)
+    return AIFS.format(base=_mirror[0], ymd=init.strftime("%Y%m%d"), hh=f"{init.hour:02d}", step=step, typ=typ)
 
 
 def aifs_ranges(index_text):
@@ -186,11 +191,17 @@ def aifs_u60(blob):
 
 
 def aifs_available(init):
-    try:
-        ac.http_get(aifs_url(init, ENS_STEPS[-1], "pf") + ".index", tries=1, timeout=30)
-        return True
-    except Exception:  # noqa: BLE001
-        return False
+    """Ali ima tek zadnji korak? Preizkusi zrcala po vrsti in obdrži prvo, ki odgovori (`_mirror`)."""
+    for base in AIFS_MIRRORS:
+        _mirror[0] = base
+        try:
+            _retry_get(aifs_url(init, ENS_STEPS[-1], "pf") + ".index", tries=2, timeout=40)
+            return True
+        except Exception as e:  # noqa: BLE001
+            if getattr(e, "code", None) != 404:
+                print(f"  ! AIFS zrcalo {base}: {e}", file=sys.stderr)
+    _mirror[0] = AIFS_MIRRORS[0]
+    return False
 
 
 def latest_ens_run(now=None):
