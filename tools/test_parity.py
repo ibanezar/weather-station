@@ -555,6 +555,34 @@ def toca_live_html():
 
 
 @test
+def om_cakanje_429():
+    """Čakanje ob 429 po glavah Open-Meteo: worker.js _omWaitMs ↔ gobe_model.om_wait_seconds ↔ winter_engine.om_wait_seconds."""
+    import gobe_model
+    import winter_engine
+    now = 1796714700.0
+    cases = [
+        ({"X-RateLimit-Reset": "1796714750"}, 50 + 1),          # epoha: 50 s do konca okna (+1 s rezerva)
+        ({"X-RateLimit-Reset": "1796714701"}, 2),               # skoraj konec okna
+        ({"X-RateLimit-Reset": "1796714000"}, 1),               # že mimo: najmanj 1 s
+        ({"X-RateLimit-Reset": "1796719999"}, 60),              # preveč: največ 60 s
+        ({"X-RateLimit-Reset": "12"}, 13),                      # pod 1e9: sekunde do ponastavitve
+        ({"Retry-After": "7", "X-RateLimit-Reset": "1796714750"}, 8),  # Retry-After ima prednost
+        ({}, None),                                             # brez glav: privzeto
+        ({"X-RateLimit-Reset": "smeti"}, None),
+    ]
+    dflt = 33
+    prelude = "function _t(h,d,n){return _omWaitMs({get:k=>(k in h)?h[k]:null},d,n);}"
+    res = js("worker.js", ["_omWaitMs"], [{"fn": "_t", "args": [h, dflt * 1000, now * 1000]} for h, _ in cases], prelude=prelude)
+    for (h, want), got in zip(cases, res):
+        w = dflt if want is None else want
+        check(close(got, w * 1000), f"429 worker {h}", f"got={got} want={w * 1000}")
+        for mod in (gobe_model, winter_engine):
+            py = mod.om_wait_seconds(h, dflt, now)
+            check(close(py, w), f"429 {mod.__name__} {h}", f"got={py} want={w}")
+    check(gobe_model.om_wait_seconds(None, 5) == 5, "429 gobe brez glav")
+
+
+@test
 def arso_toca_razclenjevanje():
     """_parseArsoToca() v worker.js razbere stopnjo in čas izdaje iz ARSO RSS (oblika iz 7. 10. 2026)."""
     def rss(t):
