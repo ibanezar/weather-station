@@ -25,6 +25,12 @@ se ne izpiše). Račun mora biti na Googlovem seznamu (obrazec WeatherNext Data 
 Usage:
   python3 tools/log_wn3.py --probe            # izpiše strukturo, najnovejše teke in čas branja enega kosa; nič ne zapiše
   python3 tools/log_wn3.py [--days 2] [--init-hour 0] [--dry-run]
+  python3 tools/log_wn3.py --backfill --from 2026-09-03 --to 2026-12-06 [--days 3] [--lite] [--max-minutes 300]
+
+Backfill (8. 12. 2026): pretekli teki 00 UTC iz arhiva zbirke v `data/wn3-backfill.csv` (ločeno od dnevnika naprej). Nadaljuje,
+kjer je ostal (že zapisan tek preskoči), in se ustavi pred časovno mejo, da tek Actions shrani, kar ima. **Teki pred izidom WN3
+(3. 9. 2026) so naknadno izračunani** in so lahko v Googlovem učnem obdobju (ni objavljeno): pošteno merilo so samo teki od
+`RELEASE_DATE` naprej (`tools/ai/eval_wn3.py` jih loči).
 """
 import argparse
 import csv
@@ -36,12 +42,15 @@ import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_PATH = os.path.join(ROOT, "data", "wn3-forward-log.csv")
+BACKFILL_PATH = os.path.join(ROOT, "data", "wn3-backfill.csv")
+RELEASE_DATE = datetime.date(2026, 9, 3)   # izid WN3; teki pred tem so naknadno izračunani
 
 LAT, LON = 46.325779, 14.921137       # IREICA1, Rečica ob Savinji (isto kot build_forecast_archive.py)
 TZ = "Europe/Ljubljana"
 MODEL = "wn3_station_head"
 BUCKET = "weathernext3_statistics_spatial"
-BASE = "weathernext_3_0_0_statistics/zarr/2026_to_present"
+ROOT_PREFIX = "weathernext_3_0_0_statistics/zarr"
+BASE = f"{ROOT_PREFIX}/2026_to_present"
 FIELDS = ["model", "lead_days", "valid_at", "issued_at", "init_time", "tmax_c", "tmin_c",
           "tmax_p90_c", "tmin_p10_c", "precip_mm", "grid_lat", "grid_lon"]
 
@@ -134,14 +143,43 @@ def plan_days(init_date, init_hour, days, tz=TZ):
 
 
 def aggregate_day(temp_mean_c, temp_p10_c, temp_p90_c, precip_mm):
-    """Dnevni povzetek iz urnih serij popolnega dne (seznami enake dolžine)."""
+    """Dnevni povzetek iz urnih serij popolnega dne (seznami enake dolžine). Brez kvantilov (None, način --lite) sta
+    polji p10/p90 prazni."""
     return {
         "tmax_c": round(max(temp_mean_c), 1),
         "tmin_c": round(min(temp_mean_c), 1),
-        "tmax_p90_c": round(max(temp_p90_c), 1),
-        "tmin_p10_c": round(min(temp_p10_c), 1),
+        "tmax_p90_c": round(max(temp_p90_c), 1) if temp_p90_c else "",
+        "tmin_p10_c": round(min(temp_p10_c), 1) if temp_p10_c else "",
         "precip_mm": round(sum(precip_mm), 1),
     }
+
+
+def backfill_dates(start, end):
+    """Datumi tekov od start do end (vključno), najstarejši prvi."""
+    out, d = [], start
+    while d <= end:
+        out.append(d)
+        d += datetime.timedelta(days=1)
+    return out
+
+
+def index_inits(listing, hour=0):
+    """{datum: (base, ime)} iz {base: [imena]}; ob več mapah za isti datum zmaga najvišji idx (in novejša zbirka)."""
+    best = {}
+    for base, names in listing.items():
+        for n in names:
+            p = parse_init(n)
+            if not p or p[1] != hour:
+                continue
+            key = (p[2], base)
+            if p[0] not in best or key > best[p[0]][0]:
+                best[p[0]] = (key, base, n)
+    return {d: (b, n) for d, (_, b, n) in best.items()}
+
+
+def todo_days(plan, seen, init_iso, model=MODEL):
+    """Dnevi načrta, ki za ta tek še niso zapisani."""
+    return [p for p in plan if (model, str(p[0]), p[1].isoformat(), init_iso) not in seen]
 
 
 def k_to_c(v):
@@ -179,15 +217,38 @@ def make_store(prefix):
     return obstore.store.GCSStore(bucket=BUCKET, prefix=prefix, **kw)
 
 
-def list_inits():
-    """Imena map tekov v `2026_to_present` (zadnji segment)."""
+def list_dirs(prefix):
+    """Imena podmap (zadnji segment) pod `prefix` ("" = koren bucketa)."""
     import obstore
-    store = make_store(BASE)
+    store = make_store(prefix) if prefix else make_store_root()
     res = obstore.list_with_delimiter(store)
-    names = []
-    for p in res["common_prefixes"]:
-        names.append(str(p).rstrip("/").split("/")[-1])
-    return names
+    return [str(p).rstrip("/").split("/")[-1] for p in res["common_prefixes"]]
+
+
+def make_store_root():
+    import obstore
+    kw = {}
+    cred = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS", "")
+    if cred and os.path.exists(cred):
+        kw["service_account_path"] = cred
+    return obstore.store.GCSStore(bucket=BUCKET, **kw)
+
+
+def list_inits(base=BASE):
+    """Imena map tekov v zbirki `base` (zadnji segment)."""
+    return list_dirs(base)
+
+
+def list_all_inits():
+    """{base: [imena map]} za vse zbirke pod ROOT_PREFIX (2026_to_present in morebitni arhiv 2024–2025)."""
+    out = {}
+    for sub in list_dirs(ROOT_PREFIX):
+        base = f"{ROOT_PREFIX}/{sub}"
+        try:
+            out[base] = list_inits(base)
+        except Exception as e:
+            print(f"  izpis {base}: {type(e).__name__}: {str(e)[:120]}")
+    return out
 
 
 MAX_TRY = 4  # koliko najnovejših map preverimo, preden obupamo
@@ -231,10 +292,10 @@ def find_init(hour, today):
     raise RuntimeError("ne najdem popolnega teka. " + " | ".join(errs[:6]))
 
 
-def open_init(name):
+def open_init(name, base=BASE):
     import xarray as xr
     import zarr
-    store = make_store(f"{BASE}/{name}/predictions.zarr")
+    store = make_store(f"{base}/{name}/predictions.zarr")
     return xr.open_zarr(zarr.storage.ObjectStore(store), chunks={})
 
 
@@ -294,9 +355,34 @@ def availability(ds, label, leads=(1, 6, 24, 48, 72, 168, 360)):
 
 # ── načina dela ──────────────────────────────────────────────────────────────────────────────────────────────
 
+def layout():
+    """Diagnostika: struktura bucketa (koren, statistika, zbirke zarr) in obseg tekov v vsaki zbirki."""
+    for pref in ("", "weathernext_3_0_0_statistics", ROOT_PREFIX):
+        try:
+            print(f"mape pod '{pref or '/'}': {list_dirs(pref)}")
+        except Exception as e:
+            print(f"mape pod '{pref or '/'}': NE ({type(e).__name__}: {str(e)[:160]})")
+    try:
+        listing = list_all_inits()
+    except Exception as e:
+        print(f"izpis zbirk: NE ({type(e).__name__}: {str(e)[:160]})")
+        return {}
+    for base, names in sorted(listing.items()):
+        parsed = sorted(p for p in (parse_init(n) for n in names) if p)
+        hours = sorted({p[1] for p in parsed})
+        if parsed:
+            print(f"  {base}: {len(names)} map, od {parsed[0][0]} do {parsed[-1][0]}, ure teka {hours}")
+        else:
+            print(f"  {base}: {len(names)} map (nobena ni razpoznana kot tek), primeri: {names[:3]}")
+    return listing
+
+
 def probe():
     import numpy as np
     print(f"WN3 probe: {BUCKET}/{BASE}")
+    print("\n── struktura bucketa ──")
+    listing = layout()
+    print()
     # 1) znana pot iz Googlove dokumentacije: ločuje »račun ni na seznamu« od »izpis map ni dovoljen«
     try:
         open_init(DOC_EXAMPLE)
@@ -325,6 +411,21 @@ def probe():
     if any(v not in ds.data_vars for v in need):
         return 1
     print("init_time:", ds["init_time"].values)
+    print("vse spremenljivke (brez kvantilov):")
+    stems = sorted({v.rsplit("_", 1)[0] for v in ds.data_vars})
+    for st in stems:
+        sample = next(v for v in ds.data_vars if v.rsplit("_", 1)[0] == st)
+        print(f"  {st}  dims={tuple(ds[sample].dims)}  units={ds[sample].attrs.get('units', '?')}")
+    # najstarejši tek v vsaki zbirki: ali ima podatke v celici Rečice
+    for base, names in sorted(listing.items()):
+        ranked = rank_inits(names, 0)
+        if not ranked:
+            continue
+        oldest = ranked[-1][0]
+        try:
+            availability(open_init(oldest, base), f"{base.split('/')[-1]}/{oldest}")
+        except Exception as e:
+            print(f"  {oldest}: {type(e).__name__}: {str(e)[:120]}")
     t0 = time.time()
     try:
         v05, glat, glon = point(ds, TEMP_VARS["mean"], "lat_0p05", "lon_0p05", [24])
@@ -398,16 +499,115 @@ def log(days, init_hour, dry_run):
     return 0
 
 
+def read_init(ds, plan, lite):
+    """Prebere urne vrednosti za vse dneve načrta naenkrat (dask bere kose vzporedno) in vrne vrstice brez glave teka."""
+    leads = sorted({h for _, _, hours in plan for _, h in hours})
+    pos = {h: i for i, h in enumerate(leads)}
+    t_mean, glat, glon = point(ds, TEMP_VARS["mean"], "lat_0p05", "lon_0p05", leads)
+    t_p10 = t_p90 = None
+    if not lite:
+        t_p10, _, _ = point(ds, TEMP_VARS["p10"], "lat_0p05", "lon_0p05", leads)
+        t_p90, _, _ = point(ds, TEMP_VARS["p90"], "lat_0p05", "lon_0p05", leads)
+    pr, _, _ = point(ds, PRECIP_VAR, "lat_0p1", "lon_0p1", leads)
+    out = []
+    for k, day, hours in plan:
+        ix = [pos[h] for _, h in hours]
+        agg = aggregate_day([k_to_c(t_mean[i]) for i in ix],
+                            [k_to_c(t_p10[i]) for i in ix] if t_p10 is not None else None,
+                            [k_to_c(t_p90[i]) for i in ix] if t_p90 is not None else None,
+                            [float(pr[i]) * 1000.0 for i in ix])
+        row = {"model": MODEL, "lead_days": str(k), "valid_at": day.isoformat(),
+               "grid_lat": f"{glat:.3f}", "grid_lon": f"{glon:.3f}"}
+        row.update({kk: str(vv) for kk, vv in agg.items()})
+        out.append(row)
+    return out
+
+
+def backfill(start, end, days, lite, max_minutes, dry_run):
+    """Pretekli teki 00 UTC od start do end v BACKFILL_PATH. Že zapisane teke preskoči, shrani po vsakem teku in se ustavi,
+    ko bi naslednji tek presegel časovno mejo (ocena = najdaljši dosedanji tek)."""
+    t_start = time.time()
+    listing = list_all_inits()
+    index = index_inits(listing, 0)
+    existing, seen = load_existing(BACKFILL_PATH)
+    done = skipped = 0
+    missing, failed = [], []
+    slowest = 0.0
+    for d in backfill_dates(start, end):
+        if d not in index:
+            missing.append(d)
+            continue
+        base, name = index[d]
+        init_iso = f"{d.isoformat()}T00"
+        plan = todo_days(plan_days(d, 0, days), seen, init_iso)
+        if not plan:
+            skipped += 1
+            continue
+        elapsed = (time.time() - t_start) / 60.0
+        if elapsed + max(slowest, 1.0) * 1.3 > max_minutes:
+            print(f"časovna meja: ustavljam pred {d} (porabljeno {elapsed:.0f} min, najdaljši tek {slowest:.1f} min)")
+            break
+        t0 = time.time()
+        try:
+            ds = open_init(name, base)
+            rows = read_init(ds, plan, lite)
+        except Exception as e:
+            failed.append(f"{d}: {type(e).__name__}: {str(e)[:100]}")
+            print(f"  {d}: NAPAKA {failed[-1]}")
+            continue
+        for r in rows:
+            r.update({"issued_at": d.isoformat(), "init_time": init_iso})
+            seen.add((MODEL, r["lead_days"], r["valid_at"], init_iso))
+        existing += rows
+        dt = (time.time() - t0) / 60.0
+        slowest = max(slowest, dt)
+        done += 1
+        d1 = next((r for r in rows if r["lead_days"] == "1"), rows[0])
+        print(f"  {name} ({base.split('/')[-1]}): {len(rows)} dni, D+{d1['lead_days']} Tmax {d1['tmax_c']} Tmin {d1['tmin_c']}"
+              f" pad. {d1['precip_mm']} mm; {dt:.1f} min")
+        if not dry_run:
+            save_rows(existing, BACKFILL_PATH)
+    print(f"\nzapisanih tekov {done}, že prej zapisanih {skipped}, brez mape {len(missing)}, napak {len(failed)}")
+    if missing:
+        print("  brez teka 00 UTC: " + ", ".join(str(x) for x in missing[:20]) + (" …" if len(missing) > 20 else ""))
+    for f in failed[:10]:
+        print("  " + f)
+    if dry_run:
+        print("--dry-run: nič ni zapisano")
+    return 1 if failed and not done else 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--probe", action="store_true")
     ap.add_argument("--days", type=int, default=2)
     ap.add_argument("--init-hour", type=int, default=0)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--backfill", action="store_true")
+    ap.add_argument("--from", dest="date_from")
+    ap.add_argument("--to", dest="date_to")
+    ap.add_argument("--lite", action="store_true", help="brez p10/p90 (trikrat manj branja)")
+    ap.add_argument("--max-minutes", type=float, default=50.0)
     a = ap.parse_args()
     try:
+        workers = int(os.environ.get("WN3_WORKERS", "16"))
+        try:
+            import dask
+            dask.config.set(scheduler="threads", num_workers=workers)
+        except ImportError:
+            pass
         if a.probe:
             return probe()
+        if a.backfill:
+            if not (a.date_from and a.date_to):
+                print("--backfill potrebuje --from in --to (YYYY-MM-DD)", file=sys.stderr)
+                return 2
+            d0 = datetime.date.fromisoformat(a.date_from)
+            d1 = datetime.date.fromisoformat(a.date_to)
+            if d1 < d0 or not 1 <= a.days <= 15:
+                print("--to mora biti ≥ --from, --days 1–15", file=sys.stderr)
+                return 2
+            return backfill(d0, d1, a.days, a.lite, a.max_minutes, a.dry_run)
         if not 1 <= a.days <= 14:
             print("--days mora biti 1–14", file=sys.stderr)
             return 2

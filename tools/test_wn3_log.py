@@ -86,6 +86,27 @@ with tempfile.TemporaryDirectory() as d:
     check((W.MODEL, "1", "2026-12-01", "2026-11-30T00") in seen, "CSV: ključ za dedup")
     check(open(p, encoding="utf-8").readline().strip().split(",") == W.FIELDS, "CSV: glava = FIELDS")
 
+# --lite: brez kvantilov sta polji prazni
+al = W.aggregate_day([1.0, 3.0], None, None, [0.0, 0.1])
+check(al["tmax_p90_c"] == "" and al["tmin_p10_c"] == "" and al["tmax_c"] == 3.0, f"aggregate_day --lite: {al}")
+
+# backfill: datumi, indeks map po datumu (najvišji idx, ura 00), preskok zapisanih dni
+bd = W.backfill_dates(datetime.date(2026, 9, 1), datetime.date(2026, 9, 3))
+check(bd == [datetime.date(2026, 9, d) for d in (1, 2, 3)], f"backfill_dates: {bd}")
+check(W.backfill_dates(datetime.date(2026, 9, 3), datetime.date(2026, 9, 1)) == [], "backfill_dates: prazno ob obrnjenem obsegu")
+lst = {"z/2024_to_2025": ["20251231_00hr_01_preds", "20251231_03hr_01_preds"],
+       "z/2026_to_present": ["20260101_00hr_01_preds", "20260101_00hr_02_preds", "20260101_01hr_01_preds", "junk"]}
+ix = W.index_inits(lst, 0)
+check(ix[datetime.date(2025, 12, 31)] == ("z/2024_to_2025", "20251231_00hr_01_preds"), f"index_inits arhiv: {ix}")
+check(ix[datetime.date(2026, 1, 1)] == ("z/2026_to_present", "20260101_00hr_02_preds"), "index_inits: najvišji idx")
+check(len(ix) == 2, "index_inits: samo teki ob 00 UTC")
+pl = W.plan_days(datetime.date(2026, 11, 30), 0, 3)
+seen1 = {(W.MODEL, "1", "2026-12-01", "2026-11-30T00")}
+check([p[0] for p in W.todo_days(pl, seen1, "2026-11-30T00")] == [2, 3], "todo_days preskoči zapisan D+1")
+check([p[0] for p in W.todo_days(pl, seen1, "2026-11-29T00")] == [1, 2, 3], "todo_days: drug tek ni zapisan")
+check(W.RELEASE_DATE == datetime.date(2026, 9, 3), "RELEASE_DATE = izid WN3")
+check(W.BACKFILL_PATH != W.OUT_PATH, "backfill gre v ločeno datoteko od dnevnika naprej")
+
 # committana datoteka ima pravilno glavo
 here = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "wn3-forward-log.csv")
 check(os.path.exists(here), "data/wn3-forward-log.csv obstaja (git add v workflowu)")
