@@ -67,6 +67,22 @@ DOC_EXAMPLE = "20260826_00hr_01_preds"   # mapa iz Googlovega vodnika (obstaja, 
 INIT_RE = re.compile(r"^(\d{8})_(\d{2})hr_(\d+)_preds$")
 
 
+# Javni prikaz realnih podatkov (napoved za danes in naprej). Filip je 8. 12. 2026 odločil, da napoved naprej na /weathernext/
+# ostane (docs/wn3-pogoji.md), zato je privzeto vklopljeno. Izklop brez spremembe kode: repozitorijska spremenljivka
+# WN3_PUBLIC_FORECAST=false (Settings → Secrets and variables → Actions → Variables); wn3-log.yml jo poda skriptam.
+# Spoštujejo jo fetch_wn3_page.py (ne prebere in ne ohrani `forward`), generate_weathernext_page.py (`forward_ok`) in
+# generate_weathernext_cards.py (kartic z napovedjo ne izriše). Dnevnik in semafor sta vedno samo pretekla (CC BY 4.0).
+PUBLIC_FORECAST_DEFAULT = True
+
+
+def public_forecast(env=None):
+    """True, če sme realna napoved WN3 na javno stran. Neznana vrednost šteje za izklop (strožje)."""
+    v = (os.environ if env is None else env).get("WN3_PUBLIC_FORECAST")
+    if v is None or not v.strip():
+        return PUBLIC_FORECAST_DEFAULT
+    return v.strip().lower() in ("true", "1", "da", "yes")
+
+
 # ── čista logika (preizkušena v tools/test_wn3_log.py) ─────────────────────────────────────────────────────────
 
 def parse_init(name):

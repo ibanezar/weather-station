@@ -146,6 +146,10 @@ jobs:
       - name: Stran /weathernext/ (zajem + generiranje)
         if: ${{ (github.event.inputs.mode || 'log') == 'log' || github.event.inputs.mode == 'page' }}
         continue-on-error: true
+        env:
+          # Javni prikaz napovedi naprej (realni podatki). Privzeto vklopljeno (Filip, 8. 12. 2026); izklop: repozitorijska
+          # spremenljivka WN3_PUBLIC_FORECAST=false. Glej log_wn3.public_forecast().
+          WN3_PUBLIC_FORECAST: ${{ vars.WN3_PUBLIC_FORECAST || 'true' }}
         run: |
           set -euo pipefail
           out="$RUNNER_TEMP/wn3-page.txt"

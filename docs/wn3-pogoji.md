@@ -62,3 +62,10 @@ Kaj je na strani ostalo: oznaka »eksperimentalno, ni validirano za rabo v praks
 napotilo na uradne napovedi ARSO. Dnevnik `data/wn3-forward-log.csv` (`log_wn3.py`) je ostal pri zamiku (samo pretekli
 dnevi); spremenjena je samo stran. Za vrnitev na samo pretekle podatke: v `fetch_wn3_page.py` ne kliči
 `fetch_forward()` (generator brez `forward` sam pokaže samo preverbo).
+
+## Potrditev 8. 12. 2026 (popoldne) in zastavica
+
+Filip je ob načrtu integracije (ki je predvideval `WN3_PUBLIC_FORECAST=false`) potrdil: **napoved naprej ostane**.
+Zastavica `WN3_PUBLIC_FORECAST` je zato privzeto vklopljena (`log_wn3.public_forecast()`); izklop je repozitorijska
+spremenljivka `WN3_PUBLIC_FORECAST=false` in tek `wn3-log.yml` z `mode=page`. Pisno dovoljenje Googla še vedno ni priloženo.
+

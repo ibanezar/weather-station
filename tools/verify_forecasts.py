@@ -29,6 +29,11 @@ actual measurement):
      Google DeepMind WeatherNext 2 is the fifth — the ensemble mean of Google's
      AI model, which Open-Meteo serves from its ensemble endpoint
      (models=google_weathernext2_ensemble_mean), no key or approval needed.
+  3. WN3 — Google DeepMind WeatherNext 3 is the sixth. It is not on
+     Open-Meteo; tools/log_wn3.py reads Google's statistics collection and
+     logs D+1 (run 00 UTC of the day before) to data/wn3-forward-log.csv with
+     a delay. fill_wn3() copies those rows onto already-resolved days on every
+     run, so the order of the two workflows does not matter.
 
 Za ARSO in Open-Meteo semafor nima zgodovine za nazaj: ARSO ne objavlja arhiva
 preteklih napovedi, Open-Meteo pa smo tu začeli beležiti sproti. AIFS je izjema
@@ -76,6 +81,14 @@ AIFS_MODEL = "ecmwf_aifs025_single"
 # Open-Meteo ni na voljo; ta vir je WN2.
 WN2_MODEL = "google_weathernext2_ensemble_mean"
 ENSEMBLE_API = "https://ensemble-api.open-meteo.com/v1/ensemble"
+
+# Google DeepMind WeatherNext 3 — ni na Open-Meteo. tools/log_wn3.py ga z zamikom zapiše v
+# data/wn3-forward-log.csv (ansamblsko povprečje urnih vrednosti, celica 0,05° na dnu doline).
+# Na semafor gre samo D+1 iz teka 00 UTC dan prej in samo teki od izida (3. 9. 2026; prej so
+# naknadno izračunani, lahko učno obdobje). Meja je ista kot RELEASE_DATE v log_wn3.py (test).
+WN3_MODEL = "wn3_station_head"
+WN3_LOG_PATH = os.path.join(ROOT, "data", "wn3-forward-log.csv")
+WN3_RELEASE = "2026-09-03"
 
 
 def load_json(path, default):
@@ -174,8 +187,8 @@ def fetch_model_tomorrow(target_date):
 
 
 def _model_entry(src, actual_tmax, actual_tmin, actual_precip, default_model):
-    """Zapis za AI model prek Open-Meteo (AIFS, WeatherNext 2) — oba po istem kalupu."""
-    return {
+    """Zapis za AI model (AIFS, WeatherNext 2 prek Open-Meteo; WeatherNext 3 iz dnevnika) — po istem kalupu."""
+    out = {
         "tmax": src.get("tmax"), "tmin": src.get("tmin"), "precip": src.get("precip"),
         "model": src.get("model") or default_model,
         # "live" = zabeleženo dan prej kot vsi ostali viri; "archive" =
@@ -186,9 +199,12 @@ def _model_entry(src, actual_tmax, actual_tmin, actual_precip, default_model):
         "err_tmin": err(src.get("tmin"), actual_tmin),
         "err_precip": err(src.get("precip"), actual_precip),
     }
+    if src.get("init"):
+        out["init"] = src["init"]
+    return out
 
 
-def build_record(target, made_at, actual, arso, om, meteorec=None, aifs=None, wn2=None):
+def build_record(target, made_at, actual, arso, om, meteorec=None, aifs=None, wn2=None, wn3=None):
     """Assemble one verification record from a prediction + the measurement."""
     actual_tmax = actual.get("tempHigh")
     actual_tmin = actual.get("tempLow")
@@ -217,6 +233,8 @@ def build_record(target, made_at, actual, arso, om, meteorec=None, aifs=None, wn
         record["aifs"] = _model_entry(aifs, actual_tmax, actual_tmin, actual_precip, AIFS_MODEL)
     if wn2:
         record["wn2"] = _model_entry(wn2, actual_tmax, actual_tmin, actual_precip, WN2_MODEL)
+    if wn3:
+        record["wn3"] = _model_entry(wn3, actual_tmax, actual_tmin, actual_precip, WN3_MODEL)
     if meteorec:
         wet = None if actual_precip is None else (1.0 if actual_precip >= WET_DAY_MM else 0.0)
         pop = meteorec.get("pop")
@@ -252,7 +270,7 @@ def refresh_actuals(verification, hist):
         fresh = build_record(
             date, record.get("made_at"), actual,
             record.get("arso"), record.get("open_meteo"), record.get("meteorec"),
-            record.get("aifs"), record.get("wn2"),
+            record.get("aifs"), record.get("wn2"), record.get("wn3"),
         )
         if fresh != record:
             old = (record.get("actual") or {}).get("tmax")
@@ -283,10 +301,60 @@ def resolve_pending(pending, hist, verification):
         verification[target] = build_record(
             target, entry.get("made_at"), actual,
             entry.get("arso"), entry.get("open_meteo"), entry.get("meteorec"),
-            entry.get("aifs"), entry.get("wn2"),
+            entry.get("aifs"), entry.get("wn2"), entry.get("wn3"),
         )
         resolved += 1
     return still_pending, resolved
+
+
+def load_wn3_d1(path=WN3_LOG_PATH, release=WN3_RELEASE):
+    """{datum: zapis} napovedi WN3 za jutri iz dnevnika log_wn3.py: lead_days == 1, tek 00 UTC, izdan od izida naprej.
+    Ob več tekih za isti dan (ne bi smelo biti) zmaga najnovejši init_time."""
+    import csv
+    out = {}
+    if not os.path.exists(path):
+        return out
+
+    def num(v):
+        try:
+            return round(float(v), 1)
+        except (TypeError, ValueError):
+            return None
+    with open(path, encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            if r.get("model") != WN3_MODEL or r.get("lead_days") != "1":
+                continue
+            init = r.get("init_time") or ""
+            if not init.endswith("T00") or r.get("issued_at", "") < release:
+                continue
+            tmax, tmin = num(r.get("tmax_c")), num(r.get("tmin_c"))
+            if tmax is None or tmin is None:
+                continue
+            day = r["valid_at"]
+            if day in out and out[day]["init"] >= init:
+                continue
+            out[day] = {"tmax": tmax, "tmin": tmin, "precip": num(r.get("precip_mm")),
+                        "model": WN3_MODEL, "src": "log", "init": init}
+    return out
+
+
+def fill_wn3(verification, hist, wn3_rows):
+    """Doda WN3 razrešenim dnevom, ki ga še nimajo. Napoved je zamrznjena: obstoječega zapisa ne prepiše
+    (dnevnik se lahko za nazaj dopolni, semafor pa ostane, kot je bil). Vrne število dopolnjenih dni."""
+    filled = 0
+    for day, record in verification.items():
+        if record.get("wn3") or day not in wn3_rows:
+            continue
+        actual = hist.get(day)
+        if actual is None:
+            continue
+        verification[day] = build_record(
+            day, record.get("made_at"), actual,
+            record.get("arso"), record.get("open_meteo"), record.get("meteorec"),
+            record.get("aifs"), record.get("wn2"), wn3_rows[day],
+        )
+        filled += 1
+    return filled
 
 
 def main():
@@ -305,6 +373,9 @@ def main():
         print(f"  Uskladitev z arhivom: popravljenih dni {len(changed)}")
         for date, old, new in changed:
             print(f"    {date}: dejanski maks. {old} → {new} °C")
+
+    n_wn3 = fill_wn3(verification, hist, load_wn3_d1())
+    print(f"  WeatherNext 3 (iz dnevnika, D+1): dopolnjenih dni {n_wn3}")
 
     if any(e["target_date"] == tomorrow for e in still_pending):
         print(f"  Napoved za {tomorrow} je že zabeležena, preskačem.")
