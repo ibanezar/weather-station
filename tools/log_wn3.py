@@ -253,6 +253,23 @@ def neighbourhood(ds, var, lat_dim, lon_dim, lead_h=24, radius=0.3):
     return a, lats, lons
 
 
+def availability(ds, label, leads=(1, 6, 24, 48, 72, 168, 360)):
+    """Diagnostika: za vsako vodilno uro pove, ali ima najbližja celica Rečice vrednost (0,05° station head in 0,1° temperatura)."""
+    import numpy as np
+    out = []
+    for h in leads:
+        row = []
+        for var, la, lo in (("station_head_temperature_2m_mean", "lat_0p05", "lon_0p05"),
+                            ("temperature_2m_mean", "lat_0p1", "lon_0p1")):
+            try:
+                v = ds[var].sel({la: LAT, lo: LON % 360}, method="nearest").sel(lead_time=np.timedelta64(h, "h")).load().values
+                row.append("DA" if np.isfinite(float(v)) else "NaN")
+            except Exception as e:
+                row.append(type(e).__name__)
+        out.append(f"{h}h:{row[0]}/{row[1]}")
+    print(f"  {label}: " + "  ".join(out) + "   (station_head 0,05° / temperatura 0,1°)")
+
+
 # ── načina dela ──────────────────────────────────────────────────────────────────────────────────────────────
 
 def probe():
@@ -294,9 +311,20 @@ def probe():
     except RuntimeError as e:
         dt05 = time.time() - t0
         print(f"\nstation_head_temperature_2m_mean: {e} (branje {dt05:.1f} s)")
+        print("razpoložljivost po vodilnih urah (celica Rečice):")
+        availability(ds, name)
+        for other in (f"{(datetime.datetime.strptime(name[:8], '%Y%m%d') - datetime.timedelta(days=d)):%Y%m%d}_00hr_01_preds"
+                      for d in (1, 2, 7)):
+            try:
+                availability(open_init(other), other)
+            except Exception as e2:
+                print(f"  {other}: {type(e2).__name__}: {str(e2)[:100]}")
+        try:
+            availability(open_init(DOC_EXAMPLE), DOC_EXAMPLE)
+        except Exception as e2:
+            print(f"  {DOC_EXAMPLE}: {type(e2).__name__}: {str(e2)[:100]}")
+        print("okolica (lead 24):")
         neighbourhood(ds, TEMP_VARS["mean"], "lat_0p05", "lon_0p05")
-        print("  za primerjavo: temperature_2m_mean (0,1°) v okolici")
-        neighbourhood(ds, "temperature_2m_mean", "lat_0p1", "lon_0p1")
     t0 = time.time()
     v01, glat1, glon1 = point(ds, "temperature_2m_mean", "lat_0p1", "lon_0p1", [24])
     dt01 = time.time() - t0
