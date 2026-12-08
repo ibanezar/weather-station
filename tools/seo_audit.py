@@ -157,6 +157,7 @@ CORE = {
     # Napoved ICON-D2/ICON-EU/ECMWF/C-LAEF za Rečico drugo nad drugo; podatki v brskalniku,
     # tabela »kdo je držal« se osveži z test-napovedi-daily.yml.
     "primerjava-modelov/":       ("weekly",  "0.7"),
+    "weathernext/":              ("daily",   "0.6"),  # WN3 pod drobnogledom: samo pretekle napovedi (wn3-log.yml)
     "klima/":                    ("weekly",  "0.8"),
     "padavine/":                 ("weekly",  "0.8"),
     "temperatura/":              ("weekly",  "0.8"),

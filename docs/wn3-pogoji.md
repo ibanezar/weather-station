@@ -46,3 +46,19 @@ na licenco CC BY 4.0 in opis sprememb. Vse to piše pod tabelo AI modelov na `/t
   so že mimo; Googlov arhiv hrani teke od 1. 1. 2026), `save_rows()` pa nikoli ne zapiše dneva od današnjega naprej
   (`drop_realtime()`, test). Vrstice za 8.–10. 12. so bile odstranjene; v zgodovini gita ostanejo.
 - Navedba na `/test-napovedi/` ima © Google LLC, povezavo na CC BY 4.0 in opis sprememb.
+
+## Odločitev 8. 12. 2026: napoved za naprej na `/weathernext/`
+
+Filip je 8. 12. 2026 odločil, da stran `/weathernext/` prikaže tudi **napoved WN3 za danes in naprej** (najnovejši tek,
+15 dni po urah, zemljevid Slovenije za jutri) in da se ta del commita v javni repozitorij (`data/wn3-page.json`,
+ključ `forward`). Pravi, da ima Googlovo dovoljenje.
+
+Stanje dokazil na ta dan (pregled pošte): Googlovo sporočilo z 7. 12. 2026 (»Your Google WeatherNext data access request
+has been accepted«) potrdi **dostop** do podatkov in za realne podatke napoti na zgornje pogoje; obrazec za dostop
+(30. 11. 2026) za rabo, ki je pogoji ne dovolijo, napoti na weathernext@google.com. **Pisnega dovoljenja za javni prikaz
+realnih podatkov v pošti ni.** Če ga Filip dobi ali ima drugje, naj ga priloži v ta dokument.
+
+Kaj je na strani ostalo: oznaka »eksperimentalno, ni validirano za rabo v praksi« pod herom, navedba © Google LLC in
+napotilo na uradne napovedi ARSO. Dnevnik `data/wn3-forward-log.csv` (`log_wn3.py`) je ostal pri zamiku (samo pretekli
+dnevi); spremenjena je samo stran. Za vrnitev na samo pretekle podatke: v `fetch_wn3_page.py` ne kliči
+`fetch_forward()` (generator brez `forward` sam pokaže samo preverbo).

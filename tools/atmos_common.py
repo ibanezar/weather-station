@@ -391,7 +391,8 @@ def related_links(current):
     """Vrstica povezav na sestrske strani (v isti družini)."""
     items = [("/sinopticna/", "Sinoptična karta"), ("/stratosfera/", "Stratosfera in polarni vrtinec"),
              ("/indeksi/", "Indeksi AO, NAO, ENSO"), ("/prah/", "Saharski prah"),
-             ("/primerjava-modelov/", "Primerjava modelov za Rečico")]
+             ("/primerjava-modelov/", "Primerjava modelov za Rečico"),
+             ("/weathernext/", "WeatherNext 3 pod drobnogledom")]
     parts = [f'<a href="{u}">{_html.escape(t)}</a>' for u, t in items if u != current]
     return '  <p class="muted-note">Še iz širše slike ozračja: ' + " · ".join(parts) + "</p>"
 
