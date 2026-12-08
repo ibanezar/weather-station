@@ -4233,13 +4233,27 @@ function _mkPoints() {
 function _mkChunks(a, n) { const o = []; for (let i = 0; i < a.length; i += n) o.push(a.slice(i, i + n)); return o; }
 function _mkR(x, d) { return x == null || isNaN(x) ? null : +x.toFixed(d); }
 
+// Čakanje ob 429 po glavah Open-Meteo (8. 12. 2026: odgovori nosijo X-RateLimit-Limit/Remaining/Reset/Window,
+// Reset je epoha v sekundah, okno 60 s). Če glave so, počakamo do konca okna (1–60 s), sicer privzeto.
+// Vrednost pod 1e9 štejemo za sekunde do ponastavitve. Kopija: gobe_model.om_wait_seconds, winter_engine.om_wait_seconds.
+function _omWaitMs(headers, dflt, nowMs) {
+  const g = n => { try { return headers && headers.get ? headers.get(n) : null; } catch (_) { return null; } };
+  const ra = parseFloat(g("Retry-After"));
+  let sec = isFinite(ra) ? ra : NaN;
+  if (!isFinite(sec)) {
+    const rs = parseFloat(g("X-RateLimit-Reset"));
+    if (isFinite(rs)) sec = rs > 1e9 ? rs - (nowMs == null ? Date.now() : nowMs) / 1000 : rs;
+  }
+  if (!isFinite(sec)) return dflt;
+  return Math.round(Math.min(60, Math.max(1, sec + 1)) * 1000);
+}
 // Klic Open-Meteo s ponovitvijo: en spodleteli kos ne sme podreti cele karte. Ob 429 (minutna
-// omejitev, skupna z vsemi kartami) se počaka 20 s oziroma 40 s, drugače 1,5 s oziroma 3 s.
+// omejitev, skupna z vsemi kartami) se počaka do ponastavitve okna po glavah (rezerva 20 s oziroma 40 s), drugače 1,5 s oziroma 3 s.
 async function _mkFetchOM(u) {
   let r = null;
   for (let a = 0; a < 3; a++) {
     try { r = await fetch(u, { headers: { "User-Agent": "meteorec-modeli-karta" } }); if (r.ok) return r; } catch (_) { r = null; }
-    if (a < 2) await new Promise(res => setTimeout(res, r && r.status === 429 ? 20000 * (a + 1) : 1500 * (a + 1)));
+    if (a < 2) await new Promise(res => setTimeout(res, r && r.status === 429 ? _omWaitMs(r.headers, 20000 * (a + 1)) : 1500 * (a + 1)));
   }
   throw new Error("open-meteo " + (r ? r.status : "povezava"));
 }

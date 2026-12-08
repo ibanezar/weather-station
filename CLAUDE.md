@@ -815,6 +815,10 @@ Zavihek »Vodostaj« (`app.js`, `initVodostaj`), stran `/vodostaj-savinje/` in
 - Nobena od teh oznak ni uradno opozorilo in tako mora tudi pisati na strani;
   za ukrepanje veljata ARSO in URSZR.
 
+## Open-Meteo: glave `X-RateLimit-*` in čakanje ob 429 (8. 12. 2026)
+
+Vsak odgovor Open-Meteo nosi `X-RateLimit-Limit` (600 na minuto), `-Remaining`, `-Cost` (klic s 560 točkami šteje več kot 1), `-Window` (60 s) in `-Reset` (epoha v sekundah, konec okna). Ob 429 zato **ne čakamo na slepo 20/40 s**, ampak do ponastavitve okna (`Retry-After` ima prednost, 1–60 s, brez glav ostane privzeto čakanje): `_omWaitMs()` v `worker.js` (`_mkFetchOM`, torej modelske karte), `om_wait_seconds()` v `gobe_model.py` (`fetch_forecast`) in `winter_engine.py` (`fetch_open_meteo_retry`). Tri kopije so namerna podvojitev: `test_parity.om_cakanje_429`. **Ni narejeno:** brskalniški ovoj v `app.js` (`_archFetch`: ne vemo, ali Open-Meteo izpostavi glave prek CORS), ostali Python odjemalci (`verify_forecasts.py`, `log_*.py`, `build_forecast_archive.py`) in vnaprejšnje zmanjšanje hitrosti po `Remaining`. Odgovora 429 z glavami živo nismo videli (samo 200): oblika `Reset` ob 429 je domneva.
+
 ## Meje Cloudflare — od 10. 9. 2026 plačljiv plan (Workers Paid)
 
 Worker je na **Workers Paid** (5 $/mesec). Meje niso več dnevne in trde, ampak
@@ -1089,8 +1093,7 @@ brskalniku**, ker se modelski teki menjajo čez dan, GitHubov cron pa zamuja ure
 - **Poštenost**: C-LAEF AlpeAdria 1 km je od septembra 2026 javen (operativen od 18. 6. 2026), a **nima arhiva napovedi, zato na `/test-napovedi/` nima ocene in stran ne trdi, da je v dolini boljši**.
   0,1° je pregled vzorca, ne zamenjava za polno ločljivost — to piše pod kartami. ICON-D2 sega 48 h od svojega teka, zato je zadnji korak zanj prazen
   (karta to napiše). C-LAEF nima arhiva v `/test-napovedi/`, zato tam nima ocene. **ICON-D2 arhiv IMA** (probe `om-models-probe.yml`, 28. 11. 2026): `icon_d2` / `dwd_icon_d2` imata
-  `previous_day1` od 3. 3. 2024 (100 % ur), `previous_day2+` ne (model sega 48 h). Ni pa zagotovo nov podatek: `icon_seamless` (»ICON« na semaforju) pri D+1 verjetno že vzame ICON-D2, zato
-  samostojna vrstica morda ne doda ničesar (preveri z `--diff icon_d2,icon_seamless` v probe skriptu). `dwd_icon_d2_native` ima arhiv samo od 22. 9. 2026, `dwd_icon_d2_ruc_native` ga nima,
+  `previous_day1` od 3. 3. 2024 (100 % ur), `previous_day2+` ne (model sega 48 h). **Ni pa nov podatek** (probe `--diff icon_d2,icon_seamless`, 365 dni, 8732 ur, 28. 11. 2026): `previous_day1` temperature je pri obeh v 100 % ur enak (razlika < 0,05 °C, največ 0,40 °C), ker `icon_seamless` (»ICON« na semaforju) pri D+1 vzame ICON-D2. **Samostojne vrstice ICON-D2 na `/test-napovedi/` ne dodajaj**; D+2 in dlje ICON-D2 nima. `dwd_icon_d2_native` ima arhiv samo od 22. 9. 2026, `dwd_icon_d2_ruc_native` ga nima,
   AICON je `dwd_aicon_global_native` (arhiv od 21. 10. 2026), `ncep_aigfs025` od 22. 1. 2026 z luknjami (~76 % ur). LACE (september 2026) poroča o **pozitivnem odklonu padavin v Alpah, pozimi na 1 km močnejšem kot na 2,5 km**.
 - **Sneg C-LAEF (27. 11. 2026): višine snega NI.** Open-Meteo `snow_depth` za `geosphere_claef_austria` je prazen (enota »undefined«), v GeoSphere API v2 parametra `sd` ni (samo `sf`, `rain`, `tp`, `snowlmt`). Mogoče je
   samo novi sneg (`snowfall`, Open-Meteo pretvori vodni ekvivalent z 0,7 cm/mm; `sf` iz GeoSphere je kg/m²). Trditev »C-LAEF je najnatančnejši pri višini snega« s temi viri ni preverljiva.
