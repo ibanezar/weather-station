@@ -36,6 +36,7 @@ from collections import defaultdict
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ARCHIVE_PATH = os.path.join(ROOT, "data", "forecast-archive.csv")
 FORWARD_LOG_PATH = os.path.join(ROOT, "data", "forecast-forward-log.csv")
+WN3_LOG_PATH = os.path.join(ROOT, "data", "wn3-forward-log.csv")   # Google WeatherNext 3 (tools/log_wn3.py)
 HISTORY_PATH = os.path.join(ROOT, "history.json")
 OUT_PATH = os.path.join(ROOT, "data", "test-napovedi.json")
 
@@ -64,8 +65,13 @@ AI_ENSEMBLE_LABELS = {
     "google_weathernext2_ensemble_mean": "Google WeatherNext 2",
     "ecmwf_aifs025_ensemble_mean": "ECMWF AIFS ENS",
     "ecmwf_aifs_europe_ensemble_mean": "ECMWF AIFS Europe",
+    # 8. 12. 2026: WeatherNext 3 ni na Open-Meteo, ampak v Googlovi statistični zbirki (tools/log_wn3.py: ansamblsko povprečje
+    # urnih vrednosti 0,05° »station head«, padavine 0,1°); arhiv od 2026, dnevnik se polni tudi za nazaj (wn3-log.yml, backfill).
+    "wn3_station_head": "Google WeatherNext 3",
 }
 AI_REFERENCE = ["ecmwf_aifs025_single", "ecmwf_ifs025", "best_match"]
+# Model z obvezno krajšim arhivom v primerjavi ne sme skrčiti skupnih dni ostalih: vstopi šele z vsaj toliko skupnimi dnevi.
+AI_OPTIONAL = {"wn3_station_head": 15}
 LEADS = list(range(1, 8))
 CLIMO_WINDOW = 7      # +/- dni okoli koledarskega dne za klimatologijo
 MIN_CLIMO_SAMPLES = 15
@@ -99,7 +105,7 @@ def load_forecasts():
     data/forecast-forward-log.csv (sprotno, ARSO/Yr — če datoteka že obstaja).
     Ista shema vrstic, zato gresta v isti slovar."""
     rows = defaultdict(list)  # (model, lead) -> list of rows
-    for path in (ARCHIVE_PATH, FORWARD_LOG_PATH):
+    for path in (ARCHIVE_PATH, FORWARD_LOG_PATH, WN3_LOG_PATH):
         if not os.path.exists(path):
             continue
         with open(path, encoding="utf-8", newline="") as f:
@@ -325,21 +331,29 @@ def main():
     ai_first = None
     for lead in LEADS:
         by_model = {m: {r["valid_at"]: r for r in fc_by_key.get((m, lead), [])} for m in ai_models}
+
+        def days_of(m):
+            return {d for d, r in by_model[m].items() if r["tmax_c"] is not None and r["tmin_c"] is not None}
         common = set(obs)
         for m in ai_models:
-            common &= {d for d, r in by_model[m].items()
-                       if r["tmax_c"] is not None and r["tmin_c"] is not None}
+            if m not in AI_OPTIONAL:
+                common &= days_of(m)
+        used = [m for m in ai_models if m not in AI_OPTIONAL]
+        for m, min_days in AI_OPTIONAL.items():
+            both = common & days_of(m)
+            if m in ai_models and len(both) >= min_days:
+                common, used = both, used + [m]
         if not common:
             continue
         ai_first = min(common) if ai_first is None else min(ai_first, min(common))
         ai_results[lead] = {"n": len(common), "models": {}}
-        for m in ai_models:
+        for m in used:
             ai_results[lead]["models"][m] = {
                 "tmax": err_stats([by_model[m][d]["tmax_c"] - obs[d]["tmax"] for d in sorted(common)]),
                 "tmin": err_stats([by_model[m][d]["tmin_c"] - obs[d]["tmin"] for d in sorted(common)]),
             }
         print(f"  D+{lead} ({len(common)} dni): " + ", ".join(
-            f"{m.split('_')[0]}={ai_results[lead]['models'][m]['tmax'].get('mae')}" for m in ai_models))
+            f"{m.split('_')[0]}={ai_results[lead]['models'][m]['tmax'].get('mae')}" for m in used))
 
     out = {
         "generated_at": datetime.datetime.now().isoformat(timespec="seconds"),
@@ -354,7 +368,9 @@ def main():
         "forward_models": FORWARD_LABELS,
         "forward_results": forward_results,
         "forward_n": forward_n,
-        "ai_models": AI_ENSEMBLE_LABELS,
+        # stolpec in besedilo o modelu z obveznim krajšim arhivom (WN3) se pokažeta šele, ko je v primerjavi
+        "ai_models": {m: l for m, l in AI_ENSEMBLE_LABELS.items()
+                      if m not in AI_OPTIONAL or any(m in r["models"] for r in ai_results.values())},
         "ai_reference": {m: MODEL_LABELS[m] for m in AI_REFERENCE},
         "ai_results": ai_results,
         "ai_first_date": ai_first,

@@ -3,7 +3,7 @@
 tools/ai/eval_wn3.py — WeatherNext 3 proti meritvi IREICA1 in ostalim modelom (interno, nič ne gre na stran).
 
 Viri:
-  data/wn3-backfill.csv, data/wn3-forward-log.csv  — WN3 (tek 00 UTC; dnevni ekstremi ensemblskega povprečja urnih vrednosti)
+  data/wn3-forward-log.csv                         — WN3 (tek 00 UTC; dnevni ekstremi ensemblskega povprečja urnih vrednosti)
   data/forecast-archive.csv                         — Open-Meteo modeli (previous_dayN, isti lead_days)
   forecast_verification.json                        — MTR (samo D+1, zamrznjena napoved izpred dneva)
   history.json                                      — meritev (samo zunanja polja, brez dni src == era5)
@@ -30,7 +30,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
-from log_wn3 import RELEASE_DATE  # noqa: E402
+from log_wn3 import CELL_0P05, RELEASE_DATE  # noqa: E402
 
 WN3 = "wn3"
 OM_MODELS = {"ecmwf_ifs025": "ECMWF IFS", "icon_seamless": "ICON", "best_match": "Open-Meteo",
@@ -60,7 +60,7 @@ def _f(x):
 def load_wn3(lead):
     """{valid_at: {tmax, tmin, precip, p90, p10, issued}}; dnevnik naprej ima prednost pred backfillom za isti dan."""
     out = {}
-    for name in ("wn3-backfill.csv", "wn3-forward-log.csv"):
+    for name in ("wn3-forward-log.csv",):
         p = os.path.join(ROOT, "data", name)
         if not os.path.exists(p):
             continue
@@ -199,7 +199,11 @@ def report(lead):
 
 def cells_report(lead):
     """MAE in pristranskost Tmax/Tmin po celicah mreže iz data/wn3-cells.csv (samo teki po izidu)."""
-    from log_wn3 import parse_cell_model
+    import re
+
+    def parse_cell_model(name):
+        m = re.match(r"^wn3_cell_(-?\d+\.\d+)_(-?\d+\.\d+)$", name)
+        return (float(m.group(1)), float(m.group(2))) if m else None
     obs = load_obs()
     p = os.path.join(ROOT, "data", "wn3-cells.csv")
     if not os.path.exists(p):
@@ -225,7 +229,8 @@ def cells_report(lead):
            "Višina je DEM v točki vozlišča (ne povprečje celice in ne višina, ki jo uporablja model).", "",
            "| celica | višina | dni | MAE Tmax | pristr. Tmax | MAE Tmin | pristr. Tmin |", "|---|---|---|---|---|---|---|"]
     for _, ll, n, sx, sn, el in rows:
-        tag = " ← dosedanja" if (round(ll[0], 2), round(ll[1], 2)) == (46.35, 14.90) else ""
+        tag = (" ← prej (pobočje)" if (round(ll[0], 2), round(ll[1], 2)) == (46.35, 14.90) else
+               " ← zdaj (CELL_0P05)" if (round(ll[0], 2), round(ll[1], 2)) == tuple(CELL_0P05) else "")
         out.append(f"| {fmt(ll[0])} / {fmt(ll[1])}{tag} | {'' if el is None else int(el)} m | {n} | {fmt(sx['mae'])} | "
                    f"{fmt(sx['bias'])} | {fmt(sn['mae'])} | {fmt(sn['bias'])} |")
     return "\n".join(out) + "\n"

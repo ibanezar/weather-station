@@ -513,6 +513,27 @@ def compute_hourly_48h(hourly, times, idx_now):
 OM_RETRY_DELAYS_S = (5, 15, 45)   # 4 poskusi skupaj; en sam timeout ne sme pustiti strani na starih podatkih
 
 
+def om_wait_seconds(headers, default, now=None):
+    """Čakanje ob 429 po glavah Open-Meteo (X-RateLimit-Reset = epoha v sekundah, okno 60 s; Retry-After ima
+    prednost). Brez glav ali s smetjo vrne privzeto. Kopija: gobe_model.om_wait_seconds, worker.js _omWaitMs."""
+    import time
+
+    def num(name):
+        try:
+            v = headers.get(name) if headers is not None else None
+            return float(v) if v is not None else None
+        except (TypeError, ValueError):
+            return None
+    sec = num("Retry-After")
+    if sec is None:
+        reset = num("X-RateLimit-Reset")
+        if reset is not None:
+            sec = reset - (time.time() if now is None else now) if reset > 1e9 else reset
+    if sec is None or sec != sec:
+        return default
+    return min(60, max(1, sec + 1))
+
+
 def fetch_open_meteo_retry(sleep=None):
     """fetch_open_meteo() s ponovnimi poskusi (isti vzorec kot gobe_model.fetch_forecast). 25. 11. 2026 je en sam
     »handshake operation timed out« pustil crnivec.si in /zima/ en dan na podatkih z 24. 11. Po zadnjem poskusu
@@ -527,6 +548,8 @@ def fetch_open_meteo_retry(sleep=None):
             last = e
             if i < len(OM_RETRY_DELAYS_S):
                 d = OM_RETRY_DELAYS_S[i]
+                if isinstance(e, urllib.error.HTTPError) and e.code == 429:
+                    d = max(d, om_wait_seconds(e.headers, d))
                 log(f"Open-Meteo: poskus {i + 1}/{len(OM_RETRY_DELAYS_S) + 1} ni uspel ({e}) -- čakam {d} s")
                 sleep(d)
     raise last

@@ -116,6 +116,25 @@ def past_days_needed(rules):
 FETCH_RETRY_DELAYS_S = (5, 15, 45)
 
 
+def om_wait_seconds(headers, default, now=None):
+    """Čakanje ob 429 po glavah Open-Meteo (8. 12. 2026: X-RateLimit-Reset = epoha v sekundah, okno 60 s;
+    Retry-After ima prednost). Brez glav ali s smetjo vrne privzeto. Kopija: worker.js _omWaitMs,
+    winter_engine.om_wait_seconds."""
+    def num(name):
+        try:
+            return float(headers.get(name)) if headers is not None and headers.get(name) is not None else None
+        except (TypeError, ValueError):
+            return None
+    sec = num("Retry-After")
+    if sec is None:
+        reset = num("X-RateLimit-Reset")
+        if reset is not None:
+            sec = reset - (time.time() if now is None else now) if reset > 1e9 else reset
+    if sec is None or sec != sec:
+        return default
+    return min(60, max(1, sec + 1))
+
+
 def fetch_forecast(spots, past_days=MIN_PAST_DAYS):
     params = urllib.parse.urlencode({
         "latitude": ",".join(str(s["lat"]) for s in spots),
@@ -128,8 +147,9 @@ def fetch_forecast(spots, past_days=MIN_PAST_DAYS):
     }, safe=",")
     url = f"https://api.open-meteo.com/v1/forecast?{params}"
     req = urllib.request.Request(url, headers={"Accept": "application/json"})
-    delays = (0,) + FETCH_RETRY_DELAYS_S
-    for i, delay in enumerate(delays):
+    delays = [0] + list(FETCH_RETRY_DELAYS_S)
+    for i in range(len(delays)):
+        delay = delays[i]
         if delay:
             print(f"Open-Meteo poskus {i + 1}/{len(delays)} čez {delay}s …")
             time.sleep(delay)
@@ -141,6 +161,9 @@ def fetch_forecast(spots, past_days=MIN_PAST_DAYS):
             last_err = e
             if i < len(delays) - 1:
                 print(f"✗ Open-Meteo (poskus {i + 1}/{len(delays)}): {e} — poskusim znova")
+                if isinstance(e, urllib.error.HTTPError) and e.code == 429:
+                    # naslednji poskus počaka do ponastavitve okna, ne le privzetih 5/15/45 s
+                    delays[i + 1] = max(delays[i + 1], om_wait_seconds(e.headers, delays[i + 1]))
     raise last_err
 
 

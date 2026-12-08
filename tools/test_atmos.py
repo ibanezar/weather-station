@@ -61,6 +61,28 @@ check(st.idx_range(parts, "UGRD", 10) == "bytes=100-249", "idx: območje do nasl
 check(st.idx_range(parts, "TMP", 10) == "bytes=400-", "idx: zadnje polje brez konca")
 check(st.idx_range(parts, "UGRD", 50) is None, "idx: manjkajoč nivo je None")
 
+# AIFS ENS (8. 12. 2026): .index, povzetek članov, besedilo
+idx = "\n".join([
+    '{"param": "u", "levtype": "pl", "levelist": "10", "number": "35", "step": "24", "_offset": 1000, "_length": 50}',
+    '{"param": "u", "levtype": "pl", "levelist": "50", "number": "35", "step": "24", "_offset": 2000, "_length": 50}',
+    '{"param": "t", "levtype": "pl", "levelist": "10", "number": "35", "step": "24", "_offset": 3000, "_length": 50}',
+    '{"param": "u", "levtype": "sfc", "levelist": "10", "number": "36", "step": "24", "_offset": 4000, "_length": 50}',
+    '{"param": "u", "levtype": "pl", "levelist": "10", "step": "24", "_offset": 5000, "_length": 60}', ""])
+check(st.aifs_ranges(idx) == {35: (1000, 50), 0: (5000, 60)}, "AIFS: iz .index samo u na 10 hPa (pl), kontrola je član 0")
+sm = st.ens_summary([-2.0, 1.0, 3.0, 5.0, 10.0])
+check(sm["n"] == 5 and sm["n_neg"] == 1 and sm["min"] == -2.0 and sm["max"] == 10.0 and sm["mean"] == 3.4,
+      "AIFS: povzetek članov (število, obrati, razpon)")
+ens = {"init": "2026-12-08T00", "steps": [
+    {"date": "2026-12-08T00", "step": 0, "n": 51, "mean": 34.6, "p10": 34.4, "p90": 34.7, "min": 34, "max": 35, "n_neg": 0},
+    {"date": "2026-12-18T00", "step": 240, "n": 51, "mean": 10.0, "p10": -3.0, "p90": 20.0, "min": -9, "max": 25, "n_neg": 14},
+    {"date": "2026-12-23T00", "step": 360, "n": 51, "mean": 8.0, "p10": -5.0, "p90": 22.0, "min": -12, "max": 30, "n_neg": 9}]}
+t = st.ens_text(ens, True)
+check("14 od 51" in t and "+15 dni" in t, "AIFS: besedilo pozimi navede največ članov z obratom")
+check("obrat" not in st.ens_text(ens, False), "AIFS: poleti besedila o obratu ni")
+check("Noben od 51" in st.ens_text({**ens, "steps": [dict(s, n_neg=0) for s in ens["steps"]]}, True),
+      "AIFS: brez obratov to pove")
+check(st.ens_text({"init": "2026-12-08T00", "steps": ens["steps"][:2]}, True) == "", "AIFS: premalo korakov ni besedila")
+
 H = {"2026-12-15": {"u60": -2.0}}
 check(st.classify(H, [], D(2026, 12, 15))[0] == "ssw", "pozimi u < 0 = kriterij SSW")
 H = {"2026-12-15": {"u60": 12.0}}

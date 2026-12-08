@@ -24,7 +24,9 @@ import datetime
 import html as _html
 import math
 import os
+import random
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -36,7 +38,7 @@ CLIMA_PATH = os.path.join(ac.ROOT, "data", "stratosfera-klima.json")
 REL = "/stratosfera/"
 BACKFILL_DAYS = 75
 FC_STEPS = list(range(0, 241, 24))
-GREEN, PURPLE, AMBER = "#34d399", "#c084fc", "#fbbf24"
+GREEN, PURPLE, AMBER, BLUE = "#34d399", "#c084fc", "#fbbf24", "#60a5fa"
 
 FAQ = [
     ("Kaj je polarni vrtinec?",
@@ -55,9 +57,11 @@ FAQ = [
      "Povprečje zahodno-vzhodne komponente vetra vzdolž kroga 60 °N na višini 10 hPa (okoli 30 km). Pozitivno je "
      "zahodnik: vrtinec obstaja in je močan. Ko vrednost pade pod 0 pozimi, je izpolnjen kriterij za glavni SSW."),
     ("Od kod so podatki in kako sveži so?",
-     "Iz modela NOAA GFS (odprti podatki): analiza ob 00 UTC za zgodovino in determinističen tek do +10 dni. En "
-     "model je omejitev — pri SSW se napovedi različnih modelov pogosto razlikujejo za nekaj dni. Zgodovino "
-     "stran sama hrani od prve objave; razpon prejšnjih let je kratek vzorec (zadnji štiri do pet zim)."),
+     "Iz modela NOAA GFS (odprti podatki): analiza ob 00 UTC za zgodovino in determinističen tek do +10 dni. "
+     "Napoved do +15 dni dopolnjuje ansambel 51 članov ECMWF AIFS ENS (model strojnega učenja, odprti podatki "
+     "ECMWF, CC BY 4.0): razpon članov pokaže, koliko se napoved razhaja. Pri SSW se napovedi različnih modelov "
+     "pogosto razlikujejo za nekaj dni. Zgodovino stran sama hrani od prve objave; razpon prejšnjih let je kratek "
+     "vzorec (zadnji štiri do pet zim)."),
 ]
 
 
@@ -146,6 +150,150 @@ def fetch_forecast(init):
             valid = init + datetime.timedelta(hours=s)
             steps.append({"date": valid.strftime("%Y-%m-%dT%H"), "step": s, **res[s]})
     return steps
+
+
+# ── Ansambel ECMWF AIFS ENS (8. 12. 2026) ────────────────────────────────────
+# 51 članov (kontrola + 50), 0,25°, do +15 dni, odprti podatki ECMWF (CC BY 4.0) prek zrcala na AWS
+# (data.ecmwf.int hrani samo ~4 dni, zrcalo dlje). Iz vsakega člana vzamemo samo polje u na 10 hPa (bajtno območje
+# iz .index, ~0,5 MB), zato je dnevni prenos ~400 MB namesto 3 GB na korak. Zrcalo = isti podatki kot data.ecmwf.int.
+# Zrcala (ista struktura map in datotek): Google Cloud Storage in AWS. 8. 12. 2026 je AWS iz GitHub Actions vračal 503
+# že pri .index, iz razvojnega okolja pa je delal; zato se zrcalo izbere ob preverjanju razpoložljivosti.
+AIFS_MIRRORS = ["https://storage.googleapis.com/ecmwf-open-data",
+                "https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com"]
+AIFS = "{base}/{ymd}/{hh}z/aifs-ens/0p25/enfo/{ymd}{hh}0000-{step}h-enfo-{typ}"
+_mirror = [AIFS_MIRRORS[0]]
+ENS_STEPS = list(range(0, 361, 24))
+
+
+def aifs_url(init, step, typ):
+    return AIFS.format(base=_mirror[0], ymd=init.strftime("%Y%m%d"), hh=f"{init.hour:02d}", step=step, typ=typ)
+
+
+def aifs_ranges(index_text):
+    """Iz .index (JSON po vrsticah) vrne {številka člana: (odmik, dolžina)} za u na 10 hPa (levtype pl)."""
+    import json
+    out = {}
+    for ln in index_text.splitlines():
+        if not ln.strip():
+            continue
+        r = json.loads(ln)
+        if r.get("param") == "u" and r.get("levtype") == "pl" and str(r.get("levelist")) == "10":
+            out[int(r.get("number", 0))] = (int(r["_offset"]), int(r["_length"]))
+    return out
+
+
+def aifs_u60(blob):
+    """Zonalno povprečje u pri 60 °N iz enega polja GRIB (bajti)."""
+    import numpy as np
+    for _s, _l, _st, lats, _lons, vals in ac.grib_messages(blob):
+        return float(np.mean(vals[int(np.argmin(np.abs(lats - 60.0)))]))
+    return None
+
+
+def aifs_available(init):
+    """Ali ima tek zadnji korak? Preizkusi zrcala po vrsti in obdrži prvo, ki odgovori (`_mirror`)."""
+    for base in AIFS_MIRRORS:
+        _mirror[0] = base
+        try:
+            _retry_get(aifs_url(init, ENS_STEPS[-1], "pf") + ".index", tries=2, timeout=40)
+            return True
+        except Exception as e:  # noqa: BLE001
+            if getattr(e, "code", None) != 404:
+                print(f"  ! AIFS zrcalo {base}: {e}", file=sys.stderr)
+    _mirror[0] = AIFS_MIRRORS[0]
+    return False
+
+
+def latest_ens_run(now=None):
+    """Zadnji tek AIFS ENS, ki ima že zadnji korak (+360 h)."""
+    now = now or datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
+    t = datetime.datetime(now.year, now.month, now.day, (now.hour // 6) * 6)
+    for _ in range(6):
+        if aifs_available(t):
+            return t
+        t -= datetime.timedelta(hours=6)
+    return None
+
+
+def ens_summary(vals):
+    """Povzetek članov za en korak: povprečje, 10.–90. percentil, razpon in število članov z u < 0."""
+    import numpy as np
+    a = np.array(vals, dtype=float)
+    return {"n": int(a.size), "mean": round(float(a.mean()), 1), "p10": round(float(np.percentile(a, 10)), 1),
+            "p90": round(float(np.percentile(a, 90)), 1), "min": round(float(a.min()), 1),
+            "max": round(float(a.max()), 1), "n_neg": int((a < 0).sum())}
+
+
+def _retry_get(url, headers=None, tries=6, timeout=120):
+    """http_get s podaljšanim odmikom: zrcalo na AWS ob več sto vzporednih bajtnih območjih vrne 503 (omejitev
+    hitrosti), ki mine po nekaj sekundah. 8. 12. 2026: s 3 poskusi in 8 nitmi je padlo 8 od 16 korakov."""
+    last = None
+    for i in range(tries):
+        try:
+            return ac.http_get(url, headers=headers, timeout=timeout, tries=1)
+        except Exception as e:  # noqa: BLE001
+            last = e
+            if getattr(e, "code", None) in (403, 404):
+                raise
+            time.sleep(min(30, 2 ** i + random.random()))
+    raise last
+
+
+def fetch_ensemble(init, workers=4, min_members=40):
+    """u(60 °N, 10 hPa) vseh članov AIFS ENS po korakih ENS_STEPS. Posamezen član, ki ne uspe, se izpusti
+    (korak velja od `min_members` članov); korak, ki ne uspe, se izpusti."""
+    def field(step, typ, off, ln):
+        try:
+            return aifs_u60(_retry_get(aifs_url(init, step, typ) + ".grib2",
+                                       headers={"Range": f"bytes={off}-{off + ln - 1}"}))
+        except Exception as e:  # noqa: BLE001
+            print(f"  ! AIFS ENS +{step} h {typ}: {e}", file=sys.stderr)
+            return None
+
+    def one(step):
+        try:
+            jobs = []
+            for typ in ("pf", "cf"):
+                rng = aifs_ranges(_retry_get(aifs_url(init, step, typ) + ".index", timeout=90).decode())
+                jobs += [(typ, off, ln) for _n, (off, ln) in rng.items()]
+            with ThreadPoolExecutor(max_workers=workers) as ex:
+                vals = [v for v in ex.map(lambda j: field(step, *j), jobs) if v is not None]
+            if len(vals) < min_members:
+                raise RuntimeError(f"samo {len(vals)} članov")
+            return step, ens_summary(vals)
+        except Exception as e:  # noqa: BLE001
+            print(f"  ! AIFS ENS +{step} h: {e}", file=sys.stderr)
+            return step, None
+    steps = []
+    for s in ENS_STEPS:
+        step, st = one(s)
+        if st:
+            valid = init + datetime.timedelta(hours=step)
+            steps.append({"date": valid.strftime("%Y-%m-%dT%H"), "step": step, **st})
+    return {"model": "aifs-ens", "init": init.strftime("%Y-%m-%dT%H"), "steps": steps}
+
+
+def ens_text(ens, winter):
+    """Besedilo pod grafom: kam kaže povprečje članov in koliko jih pozimi napoveduje obrat zahodnika."""
+    steps = ens.get("steps") or []
+    if len(steps) < 3:
+        return ""
+    init = datetime.datetime.strptime(ens["init"], "%Y-%m-%dT%H")
+    last = steps[-1]
+    n = max(s["n"] for s in steps)
+    parts = [f"AIFS ENS ({n} članov, tek {ac.fmt_date(init.date())} ob {init.hour:02d} UTC): povprečje članov za "
+             f"+{last['step'] // 24} dni je {ac.num(last['mean'], 1)} m/s, 10.–90. percentil {ac.num(last['p10'], 1)} "
+             f"do {ac.num(last['p90'], 1)} m/s."]
+    if winter:
+        fut = [s for s in steps if s["step"] > 0]
+        any_neg = max((s["n_neg"] for s in fut), default=0)
+        if any_neg:
+            peak = max(fut, key=lambda s: s["n_neg"])
+            d = datetime.datetime.strptime(peak["date"], "%Y-%m-%dT%H").date()
+            parts.append(f"Največ članov z obratom (pod 0 m/s) je {peak['n_neg']} od {peak['n']} okoli {ac.fmt_date(d)}.")
+        else:
+            parts.append(f"Noben od {n} članov ne napoveduje obrata zahodnika (pod 0 m/s) v naslednjih 15 dneh.")
+    return " ".join(parts)
 
 
 def backfill(history, days):
@@ -280,12 +428,20 @@ def build_body(d, clima, stale_note=""):
         series.append({"name": "GFS", "color": PURPLE, "pts": [(last_d, series_u[-1][1])] + fc_u[1:], "width": 2,
                        "dash": "5 3"})
     leg = [(GREEN, "analiza GFS (00 UTC)", False), (PURPLE, "napoved GFS do +10 dni", True)]
+    ens = d.get("ensemble") or {}
+    ens_steps = ens.get("steps") or []
+    if len(ens_steps) >= 3:
+        ens_pts = [(datetime.datetime.strptime(e["date"], "%Y-%m-%dT%H").date(), e) for e in ens_steps]
+        series.append({"name": "AIFS ENS razpon", "color": BLUE, "pts": [],
+                       "band": [(a, e["p10"], e["p90"]) for a, e in ens_pts]})
+        series.append({"name": "AIFS ENS", "color": BLUE, "pts": [(a, e["mean"]) for a, e in ens_pts], "width": 1.8})
+        leg += [(BLUE, "povprečje in 10.–90. percentil članov AIFS ENS do +15 dni", False)]
     if band:
         leg += [(AMBER, "razpon in povprečje zim 2021–2025 (kratek vzorec)", True)]
     chart_u = ac.legend(leg) + ac.line_chart(
         series, marker=(last_d, "zadnja analiza"), unit="m/s", zero=True,
         aria=("Graf zonalnega vetra na 10 hPa pri 60 stopinj severne širine: analiza zadnjih "
-              f"{len(days)} dni in napoved GFS do +10 dni."), yfmt=lambda v: ac.num(v, 0))
+              f"{len(days)} dni, napoved GFS do +10 dni in ansambel AIFS ENS do +15 dni."), yfmt=lambda v: ac.num(v, 0))
     t_hist = [(datetime.date.fromisoformat(k), history[k]["t"]) for k in days if "t" in history[k]]
     t_fc = [(datetime.datetime.strptime(s["date"], "%Y-%m-%dT%H").date(), s["t"]) for s in fc if "t" in s]
     ser_t = [{"name": "analiza", "color": GREEN, "pts": t_hist, "width": 2.2}]
@@ -296,6 +452,10 @@ def build_body(d, clima, stale_note=""):
         ser_t, marker=(last_d, "zadnja analiza"), unit="°C", zero=False,
         aria="Graf povprečne temperature polarne kape (60–90 stopinj severne širine) na 10 hPa.",
         yfmt=lambda v: ac.num(v, 0)) if t_hist else ""
+    ens_txt = ens_text(ens, last_d.month in (11, 12, 1, 2, 3)) if ens_steps else ""
+    ens_para = (f'  <p class="archive-intro">{_html.escape(ens_txt)} AIFS ENS je model strojnega učenja; njegove '
+                f'zanesljivosti v stratosferi nismo preverjali, razpon članov pa pove, koliko se napoved razhaja. '
+                f'Vir: ECMWF, odprti podatki (CC BY 4.0).</p>') if ens_txt else ""
     cur = history[days[-1]]
     kpi = (f'  <div class="callout"><strong>Veter 10 hPa, 60 °N: {ac.num(cur["u60"], 1)} m/s</strong>'
            + (f' · <strong>polarna kapa: {ac.num(cur["t"], 1)} °C</strong>' if "t" in cur else "")
@@ -305,7 +465,8 @@ def build_body(d, clima, stale_note=""):
     return f'''  <h1 class="page-title">Stratosfera in polarni vrtinec: SSW, veter na 10 hPa</h1>
   <p class="archive-intro">Polarni vrtinec je zahodni veter v stratosferi okoli pola. Če se pozimi oslabi ali
   obrne, govorimo o nenadnem stratosferskem segrevanju (SSW), ki lahko v tednih sledi spremeni vreme v srednji
-  Evropi. Stran spremlja zonalni veter pri 60 °N in temperaturo polarne kape iz modela NOAA GFS. To je
+  Evropi. Stran spremlja zonalni veter pri 60 °N in temperaturo polarne kape iz modela NOAA GFS, napoved pa
+  dopolnjuje ansambel ECMWF AIFS ENS. To je
   <b>spremljanje, ne napoved vremena</b>: SSW ne pomeni nujno mraza v Rečici. Povezava s pritalnimi tokovi je
   na strani <a href="/indeksi/">indeksov AO in NAO</a>, razmere nad Evropo pa na
   <a href="/sinopticna/">sinoptični karti</a>.</p>
@@ -314,14 +475,15 @@ def build_body(d, clima, stale_note=""):
 {chart_u}
   <p class="muted-note">Pozitivno je zahodnik (vrtinec obstaja), pod 0 pozimi je kriterij za glavni SSW.
   Pasovi zim 2021–2025 so le kratek vzorec iz analiz GFS, ne uradna klimatologija.</p>
+{ens_para}
 {('  <h2>Temperatura polarne kape na 10 hPa</h2>' + chr(10) + chart_t) if chart_t else ''}
   <h2>Kaj je to za nas</h2>
   <p class="archive-intro">SSW se zgodi v približno polovici zim, a le v delu primerov mu v enem do šestih tednih
   sledi negativen AO in hladno obdobje nad srednjo Evropo. Zato ga obravnavamo kot dodatni signal, ne kot napoved.
   Za dolino Zgornje Savinjske je pri mrazu bolj kot stratosfera pomembna lokalna inverzija — poglej
   <a href="/zima/">MeteoZimo</a> in <a href="/klima/">klimo Rečice</a>.</p>
-  <p class="muted-note">Vir: NOAA GFS (odprti podatki, AWS Open Data). Izračun: povprečje po vseh dolžinah
-  vzdolž 60 °N (veter) in uteženo s cos φ za 60–90 °N (temperatura). En model, 0,25°.</p>'''
+  <p class="muted-note">Vir: NOAA GFS (odprti podatki, AWS Open Data) in ECMWF AIFS ENS (odprti podatki, CC BY 4.0).
+  Izračun: povprečje po vseh dolžinah vzdolž 60 °N (veter) in uteženo s cos φ za 60–90 °N (temperatura). 0,25°.</p>'''
 
 
 def main():
@@ -343,6 +505,16 @@ def main():
         if not d["forecast"]["steps"]:
             raise RuntimeError("prazna napoved")
         d["generated_at"] = ac.now_utc_iso()
+        try:
+            e_init = latest_ens_run()
+            if e_init is None:
+                raise RuntimeError("noben tek AIFS ENS ni dosegljiv")
+            ens = fetch_ensemble(e_init)
+            if len(ens["steps"]) < 3:
+                raise RuntimeError("premalo korakov")
+            d["ensemble"] = ens
+        except Exception as e:  # noqa: BLE001  ansambel je dodatek: ob izpadu ostane prejšnji, GFS stran vseeno gre
+            print(f"✗ AIFS ENS: {e}", file=sys.stderr)
         keep = sorted(d["history"])[-(args.backfill_days + 30):]
         d["history"] = {k: d["history"][k] for k in keep}
         ac.write_json(DATA_PATH, d)

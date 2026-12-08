@@ -1,3 +1,1 @@
 model,lead_days,valid_at,issued_at,init_time,tmax_c,tmin_c,tmax_p90_c,tmin_p10_c,precip_mm,grid_lat,grid_lon
-wn3_station_head,1,2026-12-08,2026-12-07,2026-12-07T00,4.0,-4.2,6.1,-6.4,0.0,46.350,14.900
-wn3_station_head,2,2026-12-09,2026-12-07,2026-12-07T00,3.3,0.5,5.4,-1.8,0.5,46.350,14.900

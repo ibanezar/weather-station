@@ -1,59 +1,44 @@
 name: WeatherNext 3 — zajem napovedi za Rečico
 
 # `probe` (ročno) izpiše strukturo zbirke in čas branja, nič ne zapiše. `log` doda napovedi (D+1, D+2, init 00 UTC) v
-# data/wn3-forward-log.csv; teče dnevno (cron) in ročno. Zbirka objavi mapo teka pred koncem zapisa, zato log_wn3.py preskoči
-# nepopoln tek in vzame prejšnjega (init_time je v vsaki vrstici). `backfill` (ročno) prebere pretekle teke 00 UTC v
-# data/wn3-backfill.csv (ločeno od dnevnika naprej), nadaljuje, kjer je ostal, in se ustavi pred časovno mejo.
-# Na semafor in na nobeno stran ne gre nič: Googlovi pogoji za realne podatke so odprti (CLAUDE.md, razdelek MTR). Vrstica v REGISTER (tools/check_freshness.py) spremlja svežino.
+# data/wn3-forward-log.csv; teče dnevno (cron) in ročno. `backfill` iz arhiva zbirke doda tek 00 UTC za vsak dan v obdobju
+# (ponovni zagon je varen). Zbirka objavi mapo teka pred koncem zapisa, zato log_wn3.py preskoči nepopoln tek in vzame
+# prejšnjega (init_time je v vsaki vrstici). Vrstica v REGISTER (tools/check_freshness.py) spremlja svežino.
 on:
   schedule:
     - cron: '40 9 * * *'
   workflow_dispatch:
     inputs:
       mode:
-        description: 'probe = samo preveri dostop in strukturo; log = zapiši napovedi v CSV'
+        description: 'probe = samo preveri dostop in strukturo; log = zapiši napovedi v CSV; backfill = za nazaj iz arhiva zbirke'
         required: true
         default: 'probe'
         type: choice
         options: [probe, log, backfill]
       days:
-        description: 'Koliko lokalnih dni naprej (log 1–7, backfill 1–15)'
+        description: 'Koliko lokalnih dni naprej (1–7; za log in backfill)'
         required: false
         default: '2'
-      od:
-        description: 'backfill: prvi tek (YYYY-MM-DD, init 00 UTC)'
+      from:
+        description: 'backfill: prvi dan (YYYY-MM-DD, tek 00 UTC, od 2026-01-01)'
         required: false
-        default: '2026-09-03'
-      do:
-        description: 'backfill: zadnji tek (YYYY-MM-DD)'
+        default: ''
+      to:
+        description: 'backfill: zadnji dan vključno (YYYY-MM-DD; prazno = včeraj)'
         required: false
-        default: '2026-12-06'
-      lite:
-        description: 'backfill: brez p10/p90 (trikrat manj branja)'
-        required: false
-        default: false
-        type: boolean
-      celice:
-        description: 'backfill: diagnostika, mreža 5 × 5 celic okoli Rečice (data/wn3-cells.csv)'
-        required: false
-        default: false
-        type: boolean
-      minute:
-        description: 'backfill: časovna meja za branje (min); kar ostane, nadaljuj z novim tekom'
-        required: false
-        default: '300'
+        default: ''
 
 permissions:
   contents: write
 
 concurrency:
-  group: wn3-log-${{ github.ref }}
+  group: wn3-log
   cancel-in-progress: false
 
 jobs:
   wn3:
     runs-on: ubuntu-latest
-    timeout-minutes: ${{ github.event.inputs.mode == 'backfill' && 350 || 60 }}
+    timeout-minutes: 340
     steps:
       - uses: actions/checkout@v5
 
@@ -93,27 +78,24 @@ jobs:
         env:
           MODE: ${{ github.event.inputs.mode || 'log' }}
           DAYS: ${{ github.event.inputs.days || '2' }}
-          OD: ${{ github.event.inputs.od }}
-          DO: ${{ github.event.inputs.do }}
-          LITE: ${{ github.event.inputs.lite }}
-          CELICE: ${{ github.event.inputs.celice }}
-          MINUTE: ${{ github.event.inputs.minute || '300' }}
+          FROM: ${{ github.event.inputs.from }}
+          TO: ${{ github.event.inputs.to }}
         run: |
           set -euo pipefail
           [[ "$MODE" =~ ^(probe|log|backfill)$ ]] || { echo "::error::mode: probe, log ali backfill"; exit 1; }
+          [[ "$DAYS" =~ ^[1-7]$ ]] || { echo "::error::days: 1–7"; exit 1; }
           out="$RUNNER_TEMP/wn3.txt"
-          if [ "$MODE" = "backfill" ]; then
-            [[ "$DAYS" =~ ^([1-9]|1[0-5])$ ]] || { echo "::error::days: 1–15"; exit 1; }
-            [[ "$OD" =~ ^20[0-9]{2}-[01][0-9]-[0-3][0-9]$ && "$DO" =~ ^20[0-9]{2}-[01][0-9]-[0-3][0-9]$ ]] || { echo "::error::od/do: YYYY-MM-DD"; exit 1; }
-            [[ "$MINUTE" =~ ^[0-9]{1,3}$ && "$MINUTE" -le 330 ]] || { echo "::error::minute: 1–330"; exit 1; }
-            extra=""
-            [ "$LITE" = "true" ] && extra="--lite"
-            [ "$CELICE" = "true" ] && extra="$extra --cells"
-            python3 -I tools/log_wn3.py --backfill --from "$OD" --to "$DO" --days "$DAYS" --max-minutes "$MINUTE" $extra 2>&1 | tee "$out"
-          elif [ "$MODE" = "probe" ]; then
+          if [ "$MODE" = "probe" ]; then
             python3 -I tools/log_wn3.py --probe 2>&1 | tee "$out"
+          elif [ "$MODE" = "backfill" ]; then
+            [[ "$FROM" =~ ^20[0-9]{2}-[0-9]{2}-[0-9]{2}$ ]] || { echo "::error::from: YYYY-MM-DD"; exit 1; }
+            args=(--backfill-from "$FROM" --days "$DAYS")
+            if [ -n "$TO" ]; then
+              [[ "$TO" =~ ^20[0-9]{2}-[0-9]{2}-[0-9]{2}$ ]] || { echo "::error::to: YYYY-MM-DD"; exit 1; }
+              args+=(--backfill-to "$TO")
+            fi
+            python3 -I tools/log_wn3.py "${args[@]}" 2>&1 | tee "$out"
           else
-            [[ "$DAYS" =~ ^[1-7]$ ]] || { echo "::error::days: 1–7"; exit 1; }
             python3 -I tools/log_wn3.py --days "$DAYS" 2>&1 | tee "$out"
           fi
           {
@@ -123,11 +105,11 @@ jobs:
             cat "$out"
             echo '```'
             echo
-            echo 'Nič od tega ni objavljeno na strani (Googlovi pogoji za realne podatke so odprti). `tmax_c`/`tmin_c` sta največ/najmanj ensemblskega povprečja urnih vrednosti.'
+            echo '`tmax_c`/`tmin_c` sta največ/najmanj ensemblskega povprečja urnih vrednosti. Javni prikaz: /test-napovedi/ (z opozorilom, da so Googlovi podatki eksperimentalni).'
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Shrani izpis (probe in backfill)
-        if: ${{ always() && (github.event.inputs.mode || 'log') != 'log' }}
+      - name: Shrani izpis (samo probe)
+        if: ${{ always() && (github.event.inputs.mode || 'log') == 'probe' }}
         uses: actions/upload-artifact@v4
         with:
           name: wn3-probe
@@ -135,19 +117,14 @@ jobs:
           retention-days: 14
           if-no-files-found: ignore
 
-      # Backfill shrani CSV po vsakem teku, zato commit teče tudi, če je branje padlo ali je potekel čas (always()).
-      - name: Commit & push (log in backfill)
-        if: ${{ always() && (github.event.inputs.mode || 'log') != 'probe' }}
-        env:
-          MODE: ${{ github.event.inputs.mode || 'log' }}
+      - name: Commit & push (samo log)
+        if: ${{ (github.event.inputs.mode || 'log') != 'probe' }}
         run: |
           git config user.name  "meteorec-bot"
           git config user.email "bot@meteorec.si"
-          for p in data/wn3-forward-log.csv data/wn3-backfill.csv data/wn3-cells.csv; do
-            if [ -e "$p" ]; then git add "$p"; fi
-          done
+          git add data/wn3-forward-log.csv
           git diff --cached --quiet && echo "Ni sprememb." && exit 0
-          git commit -m "wn3: $MODE $(date -u +%Y-%m-%d) [skip ci]"
+          git commit -m "wn3: zajem napovedi $(date -u +%Y-%m-%d) [skip ci]"
           for i in 1 2 3 4 5; do
             if git push; then
               exit 0

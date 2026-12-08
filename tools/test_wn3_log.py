@@ -86,42 +86,31 @@ with tempfile.TemporaryDirectory() as d:
     check((W.MODEL, "1", "2026-12-01", "2026-11-30T00") in seen, "CSV: ključ za dedup")
     check(open(p, encoding="utf-8").readline().strip().split(",") == W.FIELDS, "CSV: glava = FIELDS")
 
-# --lite: brez kvantilov sta polji prazni
-al = W.aggregate_day([1.0, 3.0], None, None, [0.0, 0.1])
-check(al["tmax_p90_c"] == "" and al["tmin_p10_c"] == "" and al["tmax_c"] == 3.0, f"aggregate_day --lite: {al}")
-
-# backfill: datumi, indeks map po datumu (najvišji idx, ura 00), preskok zapisanih dni
-bd = W.backfill_dates(datetime.date(2026, 9, 1), datetime.date(2026, 9, 3))
-check(bd == [datetime.date(2026, 9, d) for d in (1, 2, 3)], f"backfill_dates: {bd}")
-check(W.backfill_dates(datetime.date(2026, 9, 3), datetime.date(2026, 9, 1)) == [], "backfill_dates: prazno ob obrnjenem obsegu")
-lst = {"z/2024_to_2025": ["20251231_00hr_01_preds", "20251231_03hr_01_preds"],
-       "z/2026_to_present": ["20260101_00hr_01_preds", "20260101_00hr_02_preds", "20260101_01hr_01_preds", "junk"]}
-ix = W.index_inits(lst, 0)
-check(ix[datetime.date(2025, 12, 31)] == ("z/2024_to_2025", "20251231_00hr_01_preds"), f"index_inits arhiv: {ix}")
-check(ix[datetime.date(2026, 1, 1)] == ("z/2026_to_present", "20260101_00hr_02_preds"), "index_inits: najvišji idx")
-check(len(ix) == 2, "index_inits: samo teki ob 00 UTC")
-pl = W.plan_days(datetime.date(2026, 11, 30), 0, 3)
-seen1 = {(W.MODEL, "1", "2026-12-01", "2026-11-30T00")}
-check([p[0] for p in W.todo_days(pl, seen1, "2026-11-30T00")] == [2, 3], "todo_days preskoči zapisan D+1")
-check([p[0] for p in W.todo_days(pl, seen1, "2026-11-29T00")] == [1, 2, 3], "todo_days: drug tek ni zapisan")
-check(W.RELEASE_DATE == datetime.date(2026, 9, 3), "RELEASE_DATE = izid WN3")
-check(W.BACKFILL_PATH != W.OUT_PATH, "backfill gre v ločeno datoteko od dnevnika naprej")
-
-# mreža celic: ime, razčlenitev, okno indeksov
-check(W.cell_model(46.35, 14.9) == "wn3_cell_46.35_14.90", "cell_model")
-check(W.cell_model(46.35, 359.95) == "wn3_cell_46.35_-0.05", "cell_model: dolžina 0–360 → −180..180")
-check(W.parse_cell_model("wn3_cell_46.35_14.90") == (46.35, 14.9), "parse_cell_model")
-check(W.parse_cell_model(W.MODEL) is None, "parse_cell_model: glavni model ni celica")
-grid = [46.20 + 0.05 * i for i in range(7)]
-check(W.window(grid, 46.3258, 2) == [1, 2, 3, 4, 5], f"window 5 celic: {W.window(grid, 46.3258, 2)}")
-check(W.window(grid, 46.19, 2) == [0, 1, 2], "window na robu")
-check(W.CELLS_PATH not in (W.OUT_PATH, W.BACKFILL_PATH), "celice v ločeni datoteki")
-
 # committana datoteka ima pravilno glavo
 here = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "wn3-forward-log.csv")
 check(os.path.exists(here), "data/wn3-forward-log.csv obstaja (git add v workflowu)")
 if os.path.exists(here):
     check(open(here, encoding="utf-8").readline().strip().split(",") == W.FIELDS, "committana CSV ima glavo FIELDS")
+
+# backfill: razpon datumov
+import datetime as _dt
+check(W.date_range(_dt.date(2026, 12, 1), _dt.date(2026, 12, 3)) == [_dt.date(2026, 12, 1), _dt.date(2026, 12, 2), _dt.date(2026, 12, 3)],
+      "date_range vključuje oba konca")
+check(W.date_range(_dt.date(2026, 12, 3), _dt.date(2026, 12, 1)) == [], "date_range: start > end je prazno")
+
+# celica 0,05°: pravilo (najbližje vozlišče do 100 m nad postajo) na shranjenih višinah da CELL_0P05
+import json  # noqa: E402
+_el = json.load(open(W.ELEV_PATH, encoding="utf-8"))["celice"]
+check(W.pick_cell(_el) == W.CELL_0P05, f"pick_cell na data/wn3-cells-elev.json = CELL_0P05: {W.pick_cell(_el)}")
+check(W.CELL_0P05 != (46.35, 14.90), "celica ni vozlišče na pobočju (46,35 / 14,90, ~955 m)")
+check(W.pick_cell({"46.35_14.90": 955, "46.30_14.90": 413, "46.35_14.95": 383}) == (46.30, 14.90), "pick_cell: višina izloči bližje vozlišče")
+check(W.pick_cell({"46.35_14.90": 955}) is None, "pick_cell: brez primernega vozlišča None")
+check(W.RELEASE_DATE == datetime.date(2026, 9, 3), "RELEASE_DATE = izid WN3")
+if os.path.exists(os.path.join(os.path.dirname(W.OUT_PATH), "wn3-forward-log.csv")):
+    import csv as _csv  # noqa: E402
+    _bad = [r for r in _csv.DictReader(open(W.OUT_PATH, encoding="utf-8")) if r["grid_lat"] and
+            (abs(float(r["grid_lat"]) - W.CELL_0P05[0]) > 0.01 or abs(float(r["grid_lon"]) - W.CELL_0P05[1]) > 0.01)]
+    check(not _bad, f"dnevnik nima vrstic z drugo celico ({len(_bad)})")
 
 # nobenih notranjih meritev
 src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "log_wn3.py"), encoding="utf-8").read().lower()
