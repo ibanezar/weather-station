@@ -5050,3 +5050,44 @@ main .subscribe-box .sub-desc{font-size:var(--fs-sm);line-height:1.5}
   .sub-btn::after,.mode-intro-close::after,.tab-nav-arrow::after,.theme-btn::after{content:"";position:absolute;inset:-9px -3px}
   .sskj-toggle::after{content:"";position:absolute;inset:-16px}
 }
+
+/* ── Pasica NOVO: WeatherNext 3 (8. 12. 2026) ─────────────────────────────────────────────────────────────
+   Temna podlaga v obeh temah (kot stran /weathernext/), stalna višina (brez CLS). Utrip samo ob dovoljenem gibanju. */
+.wn-promo{position:relative;display:flex;align-items:center;gap:.7rem;min-height:52px;margin:.6rem 0 .5rem;padding:.55rem .7rem .55rem .6rem;
+  border-radius:16px;text-decoration:none;color:#eef2f8;overflow:hidden;isolation:isolate;
+  background:radial-gradient(420px 120px at 0% 0%,rgba(51,140,237,.45),transparent 70%),
+    radial-gradient(380px 120px at 100% 100%,rgba(152,135,239,.4),transparent 70%),linear-gradient(110deg,#0e1a33,#141f3d 55%,#1c1838);
+  border:1px solid rgba(160,185,255,.35);box-shadow:0 8px 24px -12px rgba(51,100,237,.55)}
+.wn-promo::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(90deg,#4285f4,#ea4335,#fbbc05,#34a853,#4285f4);background-size:200% 100%;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.9}
+.wn-promo:hover,.wn-promo:focus-visible{border-color:rgba(200,215,255,.6);box-shadow:0 10px 30px -10px rgba(51,100,237,.75)}
+.wn-promo:focus-visible{outline:2px solid #8fc2ff;outline-offset:2px}
+.wnp-badge{flex:none;font:800 .72rem/1 'Inter','Inter Fallback',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#1a1300;
+  background:linear-gradient(135deg,#ffd666,#ffb020);padding:.38rem .55rem;border-radius:999px;box-shadow:0 0 0 3px rgba(255,200,80,.18)}
+.wnp-dot{flex:none;width:10px;height:10px;border-radius:50%;background:conic-gradient(#4285f4 0 25%,#ea4335 0 50%,#fbbc05 0 75%,#34a853 0);
+  box-shadow:0 0 0 3px rgba(255,255,255,.1)}
+.wnp-txt{flex:1;min-width:0;font:500 .92rem/1.3 'Inter','Inter Fallback',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wnp-txt b{font-weight:750;color:#fff}
+.wnp-sub{color:#c3cee0}
+.wnp-go{flex:none;display:inline-flex;align-items:center;gap:.3rem;font:700 .85rem/1 'Inter','Inter Fallback',sans-serif;color:#0b1424;
+  background:#e9eef8;padding:.5rem .75rem;border-radius:999px}
+@media(prefers-reduced-motion:no-preference){
+  .wn-promo::before{animation:wnp-flow 6s linear infinite}
+  .wnp-badge{animation:wnp-pulse 2.4s ease-in-out infinite}
+}
+@keyframes wnp-flow{to{background-position:-200% 0}}
+@keyframes wnp-pulse{50%{box-shadow:0 0 0 6px rgba(255,200,80,.08)}}
+.wnp-sub2{display:none}
+@media(max-width:720px){.wnp-sub{display:none}}
+@media(max-width:560px){
+  main>.wn-promo{order:0;margin:.35rem 0 .45rem;min-height:56px;gap:.55rem}
+  .wnp-dot,.wnp-g{display:none}
+  .wnp-txt{display:flex;flex-direction:column;gap:.1rem;font-size:.9rem;line-height:1.2}
+  .wnp-txt b,.wnp-sub2{overflow:hidden;text-overflow:ellipsis}
+  .wnp-sub2{display:block;font-size:.76rem;color:#c3cee0}
+  .wnp-badge{padding:.34rem .48rem;font-size:.68rem}
+  .wnp-go{font-size:0;gap:0;padding:.5rem}
+}
+.wnp-ai2{display:none}
+@media(max-width:380px){.wnp-ai{display:none}.wnp-ai2{display:inline}}
