@@ -67,22 +67,25 @@ def parse_init(name):
     return d, int(m.group(2)), int(m.group(3))
 
 
-def pick_init(names, hour=0, on_or_before=None):
-    """Najnovejša mapa z dano uro tekа (UTC). `names` so zadnji segmenti poti. Vrne (ime, datum, ura, idx) ali None.
-    Ob več mapah isti dan in ure (različen idx) zmaga najvišji idx."""
-    best = None
+def rank_inits(names, hour=0, on_or_before=None):
+    """Vse mape z dano uro tekа, najnovejša prva (najprej datum, nato najvišji idx). Vrne [(ime, datum, ura, idx), ...]."""
+    found = []
     for n in names:
         p = parse_init(n)
         if not p or p[1] != hour:
             continue
         if on_or_before is not None and p[0] > on_or_before:
             continue
-        key = (p[0], p[2])
-        if best is None or key > best[0]:
-            best = (key, n, p)
-    if best is None:
-        return None
-    return best[1], best[2][0], best[2][1], best[2][2]
+        found.append(((p[0], p[2]), n, p))
+    found.sort(key=lambda x: x[0], reverse=True)
+    return [(n, p[0], p[1], p[2]) for _, n, p in found]
+
+
+def pick_init(names, hour=0, on_or_before=None):
+    """Najnovejša mapa z dano uro tekа (UTC). `names` so zadnji segmenti poti. Vrne (ime, datum, ura, idx) ali None.
+    Ob več mapah isti dan in ure (različen idx) zmaga najvišji idx."""
+    ranked = rank_inits(names, hour, on_or_before)
+    return ranked[0] if ranked else None
 
 
 def candidate_names(today, hour=0, days_back=2, idxs=(1, 2, 3)):
@@ -187,26 +190,45 @@ def list_inits():
     return names
 
 
+MAX_TRY = 4  # koliko najnovejših map preverimo, preden obupamo
+
+
+def is_complete(ds):
+    """Zbirka objavi mapo teka, preden so podatki zapisani (8. 12. 2026: tek 00 UTC je imel mapo, a same NaN). Tek šteje za
+    popoln, če ima zadnja vodilna ura vrednost v celici Rečice (zadnja se zapiše zadnja)."""
+    import numpy as np
+    last = ds["lead_time"].values.max()
+    v = ds["temperature_2m_mean"].sel({"lat_0p1": LAT, "lon_0p1": LON % 360}, method="nearest").sel(lead_time=last).load().values
+    return bool(np.isfinite(float(v)))
+
+
 def find_init(hour, today):
-    """(ds, ime, datum, ura, idx) najnovejšega teka z dano uro. Najprej izpis map; če ni dovoljen (403 ob list), poskusi
-    kandidate po imenu (račun na seznamu lahko bere znane poti, ne pa izpisuje bucketa)."""
+    """(ds, ime, datum, ura, idx) najnovejšega POPOLNEGA teka z dano uro. Najprej izpis map; če ni dovoljen (403 ob list),
+    poskusi kandidate po imenu (račun na seznamu lahko bere znane poti, ne pa izpisuje bucketa). Nepopolne teke (mapa je,
+    podatkov še ni) preskoči in to izpiše."""
     errs = []
+    ranked = []
     try:
-        names = list_inits()
-        pick = pick_init(names, hour=hour, on_or_before=today)
-        if pick:
-            return open_init(pick[0]), pick[0], pick[1], pick[2], pick[3]
-        errs.append("izpis map je uspel, a ni mape z uro %02d UTC" % hour)
+        ranked = rank_inits(list_inits(), hour, today)
+        if not ranked:
+            errs.append("izpis map je uspel, a ni mape z uro %02d UTC" % hour)
     except Exception as e:
         errs.append(f"izpis map: {type(e).__name__}: {str(e)[:160]}")
-    for name in candidate_names(today, hour):
+    if not ranked:
+        ranked = [(n, *parse_init(n)) for n in candidate_names(today, hour)]
+    tried = 0
+    for name, d, h, i in ranked:
+        if tried >= MAX_TRY:
+            break
+        tried += 1
         try:
             ds = open_init(name)
-            p = parse_init(name)
-            return ds, name, p[0], p[1], p[2]
+            if is_complete(ds):
+                return ds, name, d, h, i
+            print(f"preskočen {name}: podatki še niso zapisani (zadnja vodilna ura je prazna)")
         except Exception as e:
             errs.append(f"{name}: {type(e).__name__}: {str(e)[:120]}")
-    raise RuntimeError("ne najdem teka. " + " | ".join(errs[:6]))
+    raise RuntimeError("ne najdem popolnega teka. " + " | ".join(errs[:6]))
 
 
 def open_init(name):
