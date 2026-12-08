@@ -46,6 +46,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import atmos_common as ac  # noqa: E402
+import log_wn3 as wn3log  # noqa: E402  (samo public_forecast; brez težkih knjižnic ob uvozu)
 
 ROOT = ac.ROOT
 DATA_PATH = os.path.join(ROOT, "data", "wn3-page.json")
@@ -1020,7 +1021,10 @@ def faq_items():
 
 
 def forward_ok(f, now_utc):
-    """Napoved naprej je uporabna, če ima urne podatke in tek ni starejši od FWD_MAX_AGE_H."""
+    """Napoved naprej je uporabna, če je javni prikaz vklopljen (WN3_PUBLIC_FORECAST), ima urne podatke in tek ni starejši
+    od FWD_MAX_AGE_H."""
+    if not wn3log.public_forecast():
+        return False
     if not f or not (f.get("hourly") or {}).get("t"):
         return False
     return (now_utc - parse_utc(f["init"])).total_seconds() / 3600 <= FWD_MAX_AGE_H

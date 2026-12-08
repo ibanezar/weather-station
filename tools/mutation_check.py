@@ -23,6 +23,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # (opis, datoteka, staro, novo[, test])  — `staro` se mora v datoteki pojaviti natanko enkrat;
 # `test` je skripta v tools/ (privzeto test_parity.py)
 MUTACIJE = [
+    ("wn3 zastavica: stran ne spoštuje izklopa", "tools/generate_weathernext_page.py", "    if not wn3log.public_forecast():\n        return False\n", "", "test_wn3_log.py"),
+    ("wn3 zastavica: neznana vrednost vklopi", "tools/log_wn3.py", 'return v.strip().lower() in ("true", "1", "da", "yes")', 'return v.strip().lower() not in ("false", "0", "ne", "no")', "test_wn3_log.py"),
     ("wn3 semafor: tudi D+2", "tools/verify_forecasts.py", 'r.get("lead_days") != "1"', 'r.get("lead_days") not in ("1", "2")', "test_wn3_semafor.py"),
     ("wn3 semafor: tudi teki pred izidom", "tools/verify_forecasts.py", 'or r.get("issued_at", "") < release:', 'or False:', "test_wn3_semafor.py"),
     ("wn3 semafor: prepiše zamrznjeno napoved", "tools/verify_forecasts.py", 'if record.get("wn3") or day not in wn3_rows:', 'if day not in wn3_rows:', "test_wn3_semafor.py"),
