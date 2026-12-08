@@ -107,6 +107,16 @@ check([p[0] for p in W.todo_days(pl, seen1, "2026-11-29T00")] == [1, 2, 3], "tod
 check(W.RELEASE_DATE == datetime.date(2026, 9, 3), "RELEASE_DATE = izid WN3")
 check(W.BACKFILL_PATH != W.OUT_PATH, "backfill gre v ločeno datoteko od dnevnika naprej")
 
+# mreža celic: ime, razčlenitev, okno indeksov
+check(W.cell_model(46.35, 14.9) == "wn3_cell_46.35_14.90", "cell_model")
+check(W.cell_model(46.35, 359.95) == "wn3_cell_46.35_-0.05", "cell_model: dolžina 0–360 → −180..180")
+check(W.parse_cell_model("wn3_cell_46.35_14.90") == (46.35, 14.9), "parse_cell_model")
+check(W.parse_cell_model(W.MODEL) is None, "parse_cell_model: glavni model ni celica")
+grid = [46.20 + 0.05 * i for i in range(7)]
+check(W.window(grid, 46.3258, 2) == [1, 2, 3, 4, 5], f"window 5 celic: {W.window(grid, 46.3258, 2)}")
+check(W.window(grid, 46.19, 2) == [0, 1, 2], "window na robu")
+check(W.CELLS_PATH not in (W.OUT_PATH, W.BACKFILL_PATH), "celice v ločeni datoteki")
+
 # committana datoteka ima pravilno glavo
 here = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "wn3-forward-log.csv")
 check(os.path.exists(here), "data/wn3-forward-log.csv obstaja (git add v workflowu)")

@@ -43,6 +43,8 @@ import time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_PATH = os.path.join(ROOT, "data", "wn3-forward-log.csv")
 BACKFILL_PATH = os.path.join(ROOT, "data", "wn3-backfill.csv")
+CELLS_PATH = os.path.join(ROOT, "data", "wn3-cells.csv")   # diagnostika: Tmax/Tmin za mrežo celic okoli Rečice
+CELL_RADIUS = 2   # 5 × 5 celic po 0,05°; en kos je cela svetovna slika, zato je branje več celic skoraj zastonj
 RELEASE_DATE = datetime.date(2026, 9, 3)   # izid WN3; teki pred tem so naknadno izračunani
 
 LAT, LON = 46.325779, 14.921137       # IREICA1, Rečica ob Savinji (isto kot build_forecast_archive.py)
@@ -175,6 +177,24 @@ def index_inits(listing, hour=0):
             if p[0] not in best or key > best[p[0]][0]:
                 best[p[0]] = (key, base, n)
     return {d: (b, n) for d, (_, b, n) in best.items()}
+
+
+def cell_model(lat, lon):
+    """Ime »modela« za celico mreže v CELLS_PATH (zemljepisna dolžina v -180..180)."""
+    lon = lon - 360 if lon > 180 else lon
+    return f"wn3_cell_{lat:.2f}_{lon:.2f}"
+
+
+def parse_cell_model(name):
+    """'wn3_cell_46.35_14.90' -> (46.35, 14.9) ali None."""
+    m = re.match(r"^wn3_cell_(-?\d+\.\d+)_(-?\d+\.\d+)$", name)
+    return (float(m.group(1)), float(m.group(2))) if m else None
+
+
+def window(values, target, radius):
+    """Indeksi [i0-radius, i0+radius] okoli najbližje vrednosti (ne čez rob)."""
+    i0 = min(range(len(values)), key=lambda i: abs(values[i] - target))
+    return list(range(max(0, i0 - radius), min(len(values), i0 + radius + 1)))
 
 
 def todo_days(plan, seen, init_iso, model=MODEL):
@@ -558,13 +578,41 @@ def read_init(ds, plan, lite):
     return out
 
 
-def backfill(start, end, days, lite, max_minutes, dry_run):
+def read_cells(ds, plan):
+    """Tmax/Tmin ensemblskega povprečja (0,05°) za mrežo (2·CELL_RADIUS+1)² celic okoli Rečice, za vse dneve načrta."""
+    import numpy as np
+    leads = sorted({h for _, _, hours in plan for _, h in hours})
+    pos = {h: i for i, h in enumerate(leads)}
+    da = ds[TEMP_VARS["mean"]]
+    lats = np.asarray(da["lat_0p05"].values, dtype="float64")
+    lons = np.asarray(da["lon_0p05"].values, dtype="float64")
+    ii, jj = window(list(lats), LAT, CELL_RADIUS), window(list(lons), LON % 360, CELL_RADIUS)
+    block = da.isel(lat_0p05=ii, lon_0p05=jj).sel(lead_time=[np.timedelta64(h, "h") for h in leads]).load()
+    a = np.asarray(block.values, dtype="float64")   # (lead, lat, lon)
+    out = []
+    for bi, i in enumerate(ii):
+        for bj, j in enumerate(jj):
+            name = cell_model(float(lats[i]), float(lons[j]))
+            for k, day, hours in plan:
+                ser = [a[pos[h], bi, bj] for _, h in hours]
+                if not all(np.isfinite(ser)):
+                    continue
+                out.append({"model": name, "lead_days": str(k), "valid_at": day.isoformat(),
+                            "tmax_c": str(round(k_to_c(max(ser)), 1)), "tmin_c": str(round(k_to_c(min(ser)), 1)),
+                            "tmax_p90_c": "", "tmin_p10_c": "", "precip_mm": "",
+                            "grid_lat": f"{float(lats[i]):.3f}", "grid_lon": f"{float(lons[j]):.3f}"})
+    return out
+
+
+def backfill(start, end, days, lite, max_minutes, dry_run, cells=False):
     """Pretekli teki 00 UTC od start do end v BACKFILL_PATH. Že zapisane teke preskoči, shrani po vsakem teku in se ustavi,
     ko bi naslednji tek presegel časovno mejo (ocena = najdaljši dosedanji tek)."""
     t_start = time.time()
     listing = list_all_inits()
     index = index_inits(listing, 0)
-    existing, seen = load_existing(BACKFILL_PATH)
+    path = CELLS_PATH if cells else BACKFILL_PATH
+    existing, seen = load_existing(path)
+    done_inits = {r["init_time"] for r in existing}
     done = skipped = 0
     missing, failed = [], []
     slowest = 0.0
@@ -574,7 +622,11 @@ def backfill(start, end, days, lite, max_minutes, dry_run):
             continue
         base, name = index[d]
         init_iso = f"{d.isoformat()}T00"
-        plan = todo_days(plan_days(d, 0, days), seen, init_iso)
+        plan = plan_days(d, 0, days)
+        if cells:
+            plan = [] if init_iso in done_inits else plan
+        else:
+            plan = todo_days(plan, seen, init_iso)
         if not plan:
             skipped += 1
             continue
@@ -585,23 +637,26 @@ def backfill(start, end, days, lite, max_minutes, dry_run):
         t0 = time.time()
         try:
             ds = open_init(name, base)
-            rows = read_init(ds, plan, lite)
+            rows = read_cells(ds, plan) if cells else read_init(ds, plan, lite)
         except Exception as e:
             failed.append(f"{d}: {type(e).__name__}: {str(e)[:100]}")
             print(f"  {d}: NAPAKA {failed[-1]}")
             continue
         for r in rows:
             r.update({"issued_at": d.isoformat(), "init_time": init_iso})
-            seen.add((MODEL, r["lead_days"], r["valid_at"], init_iso))
+            seen.add((r["model"], r["lead_days"], r["valid_at"], init_iso))
         existing += rows
         dt = (time.time() - t0) / 60.0
         slowest = max(slowest, dt)
         done += 1
+        if not rows:
+            failed.append(f"{d}: ni vrednosti")
+            continue
         d1 = next((r for r in rows if r["lead_days"] == "1"), rows[0])
-        print(f"  {name} ({base.split('/')[-1]}): {len(rows)} dni, D+{d1['lead_days']} Tmax {d1['tmax_c']} Tmin {d1['tmin_c']}"
+        print(f"  {name} ({base.split('/')[-1]}): {len(rows)} vrstic, D+{d1['lead_days']} Tmax {d1['tmax_c']} Tmin {d1['tmin_c']}"
               f" pad. {d1['precip_mm']} mm; {dt:.1f} min")
         if not dry_run:
-            save_rows(existing, BACKFILL_PATH)
+            save_rows(existing, path)
     print(f"\nzapisanih tekov {done}, že prej zapisanih {skipped}, brez mape {len(missing)}, napak {len(failed)}")
     if missing:
         print("  brez teka 00 UTC: " + ", ".join(str(x) for x in missing[:20]) + (" …" if len(missing) > 20 else ""))
@@ -622,6 +677,7 @@ def main():
     ap.add_argument("--from", dest="date_from")
     ap.add_argument("--to", dest="date_to")
     ap.add_argument("--lite", action="store_true", help="brez p10/p90 (trikrat manj branja)")
+    ap.add_argument("--cells", action="store_true", help="diagnostika: mreža 5 × 5 celic v data/wn3-cells.csv")
     ap.add_argument("--max-minutes", type=float, default=50.0)
     a = ap.parse_args()
     try:
@@ -642,7 +698,7 @@ def main():
             if d1 < d0 or not 1 <= a.days <= 15:
                 print("--to mora biti ≥ --from, --days 1–15", file=sys.stderr)
                 return 2
-            return backfill(d0, d1, a.days, a.lite, a.max_minutes, a.dry_run)
+            return backfill(d0, d1, a.days, a.lite, a.max_minutes, a.dry_run, a.cells)
         if not 1 <= a.days <= 14:
             print("--days mora biti 1–14", file=sys.stderr)
             return 2

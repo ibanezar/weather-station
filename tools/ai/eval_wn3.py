@@ -18,6 +18,7 @@ Opombi pri primerjavi:
   - p10/p90 sta najmanj urnega p10 / največ urnega p90: to NI 10./90. percentil dnevnega ekstrema, pokritost je približek.
 
 Usage: python3 tools/ai/eval_wn3.py [--lead 1] [--md docs/analiza-wn3.md]
+       python3 tools/ai/eval_wn3.py --cells [--lead 1]   # katera celica 0,05° okoli Rečice se najbolje ujema z meritvijo
 """
 import argparse
 import csv
@@ -196,11 +197,50 @@ def report(lead):
     return "\n".join(lines)
 
 
+def cells_report(lead):
+    """MAE in pristranskost Tmax/Tmin po celicah mreže iz data/wn3-cells.csv (samo teki po izidu)."""
+    from log_wn3 import parse_cell_model
+    obs = load_obs()
+    p = os.path.join(ROOT, "data", "wn3-cells.csv")
+    if not os.path.exists(p):
+        return "data/wn3-cells.csv ne obstaja (poženi backfill --cells)."
+    ep = os.path.join(ROOT, "data", "wn3-cells-elev.json")
+    elev = json.load(open(ep, encoding="utf-8"))["celice"] if os.path.exists(ep) else {}
+    rel = RELEASE_DATE.isoformat()
+    per = {}
+    for r in csv.DictReader(open(p, encoding="utf-8")):
+        if r["lead_days"] != str(lead) or r["issued_at"] < rel or r["valid_at"] not in obs:
+            continue
+        o = obs[r["valid_at"]]
+        per.setdefault(r["model"], []).append((_f(r["tmax_c"]) - o["tmax"], _f(r["tmin_c"]) - o["tmin"]))
+    rows = []
+    for m, e in per.items():
+        ll = parse_cell_model(m)
+        if not ll or len(e) < 5:
+            continue
+        sx, sn = stats([x for x, _ in e]), stats([y for _, y in e])
+        rows.append((sx["mae"] + sn["mae"], ll, len(e), sx, sn, elev.get(f"{ll[0]:.2f}_{ll[1]:.2f}")))
+    rows.sort(key=lambda r: r[0])
+    out = [f"## Celice 0,05° okoli Rečice, D+{lead} (teki od {rel})", "",
+           "Višina je DEM v točki vozlišča (ne povprečje celice in ne višina, ki jo uporablja model).", "",
+           "| celica | višina | dni | MAE Tmax | pristr. Tmax | MAE Tmin | pristr. Tmin |", "|---|---|---|---|---|---|---|"]
+    for _, ll, n, sx, sn, el in rows:
+        tag = " ← dosedanja" if (round(ll[0], 2), round(ll[1], 2)) == (46.35, 14.90) else ""
+        out.append(f"| {fmt(ll[0])} / {fmt(ll[1])}{tag} | {'' if el is None else int(el)} m | {n} | {fmt(sx['mae'])} | "
+                   f"{fmt(sx['bias'])} | {fmt(sn['mae'])} | {fmt(sn['bias'])} |")
+    return "\n".join(out) + "\n"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--lead", type=int, nargs="*", default=[1, 2, 3])
     ap.add_argument("--md")
+    ap.add_argument("--cells", action="store_true")
     a = ap.parse_args()
+    if a.cells:
+        text = "\n".join(cells_report(l) for l in a.lead)
+        print(text)
+        return 0
     text = "\n".join(report(l) for l in a.lead)
     print(text)
     if a.md:

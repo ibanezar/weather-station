@@ -33,6 +33,11 @@ on:
         required: false
         default: false
         type: boolean
+      celice:
+        description: 'backfill: diagnostika, mreža 5 × 5 celic okoli Rečice (data/wn3-cells.csv)'
+        required: false
+        default: false
+        type: boolean
       minute:
         description: 'backfill: časovna meja za branje (min); kar ostane, nadaljuj z novim tekom'
         required: false
@@ -91,6 +96,7 @@ jobs:
           OD: ${{ github.event.inputs.od }}
           DO: ${{ github.event.inputs.do }}
           LITE: ${{ github.event.inputs.lite }}
+          CELICE: ${{ github.event.inputs.celice }}
           MINUTE: ${{ github.event.inputs.minute || '300' }}
         run: |
           set -euo pipefail
@@ -102,6 +108,7 @@ jobs:
             [[ "$MINUTE" =~ ^[0-9]{1,3}$ && "$MINUTE" -le 330 ]] || { echo "::error::minute: 1–330"; exit 1; }
             extra=""
             [ "$LITE" = "true" ] && extra="--lite"
+            [ "$CELICE" = "true" ] && extra="$extra --cells"
             python3 -I tools/log_wn3.py --backfill --from "$OD" --to "$DO" --days "$DAYS" --max-minutes "$MINUTE" $extra 2>&1 | tee "$out"
           elif [ "$MODE" = "probe" ]; then
             python3 -I tools/log_wn3.py --probe 2>&1 | tee "$out"
@@ -136,7 +143,7 @@ jobs:
         run: |
           git config user.name  "meteorec-bot"
           git config user.email "bot@meteorec.si"
-          for p in data/wn3-forward-log.csv data/wn3-backfill.csv; do
+          for p in data/wn3-forward-log.csv data/wn3-backfill.csv data/wn3-cells.csv; do
             if [ -e "$p" ]; then git add "$p"; fi
           done
           git diff --cached --quiet && echo "Ni sprememb." && exit 0
