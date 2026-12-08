@@ -228,6 +228,29 @@ def point(ds, var, lat_dim, lon_dim, leads):
     return vals, g_lat, g_lon
 
 
+def neighbourhood(ds, var, lat_dim, lon_dim, lead_h=24, radius=0.3):
+    """Diagnostika: koliko celic v okolici točke ima vrednost in katera je najbližja (razdalja v stopinjah)."""
+    import numpy as np
+    sub = ds[var].sel(
+        {lat_dim: slice(LAT - radius, LAT + radius), lon_dim: slice((LON - radius) % 360, (LON + radius) % 360)},
+        lead_time=np.timedelta64(lead_h, "h")).load()
+    a = np.asarray(sub.values, dtype="float64")
+    lats = np.asarray(sub[lat_dim].values, dtype="float64")
+    lons = np.asarray(sub[lon_dim].values, dtype="float64")
+    fin = np.isfinite(a)
+    print(f"  okolica ±{radius}° ({a.shape[0]}×{a.shape[1]} celic, vodilna ura {lead_h}): {int(fin.sum())} z vrednostjo")
+    if fin.any():
+        best = None
+        for i in range(a.shape[0]):
+            for j in range(a.shape[1]):
+                if fin[i, j]:
+                    d = ((lats[i] - LAT) ** 2 + (lons[j] - LON % 360) ** 2) ** 0.5
+                    if best is None or d < best[0]:
+                        best = (d, float(lats[i]), float(lons[j]), float(a[i, j]))
+        print(f"  najbližja s vrednostjo: ({best[1]:.3f}, {best[2]:.3f}), razdalja {best[0]:.3f}°, {k_to_c(best[3]):.2f} °C")
+    return a, lats, lons
+
+
 # ── načina dela ──────────────────────────────────────────────────────────────────────────────────────────────
 
 def probe():
@@ -262,9 +285,16 @@ def probe():
         return 1
     print("init_time:", ds["init_time"].values)
     t0 = time.time()
-    v05, glat, glon = point(ds, TEMP_VARS["mean"], "lat_0p05", "lon_0p05", [24])
-    dt05 = time.time() - t0
-    print(f"\nstation_head_temperature_2m_mean, lead 24 h: {k_to_c(v05[0]):.2f} °C v celici ({glat}, {glon}); branje {dt05:.1f} s")
+    try:
+        v05, glat, glon = point(ds, TEMP_VARS["mean"], "lat_0p05", "lon_0p05", [24])
+        dt05 = time.time() - t0
+        print(f"\nstation_head_temperature_2m_mean, lead 24 h: {k_to_c(v05[0]):.2f} °C v celici ({glat}, {glon}); branje {dt05:.1f} s")
+    except RuntimeError as e:
+        dt05 = time.time() - t0
+        print(f"\nstation_head_temperature_2m_mean: {e} (branje {dt05:.1f} s)")
+        neighbourhood(ds, TEMP_VARS["mean"], "lat_0p05", "lon_0p05")
+        print("  za primerjavo: temperature_2m_mean (0,1°) v okolici")
+        neighbourhood(ds, "temperature_2m_mean", "lat_0p1", "lon_0p1")
     t0 = time.time()
     v01, glat1, glon1 = point(ds, "temperature_2m_mean", "lat_0p1", "lon_0p1", [24])
     dt01 = time.time() - t0
