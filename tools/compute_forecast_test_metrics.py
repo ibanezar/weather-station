@@ -72,6 +72,10 @@ AI_ENSEMBLE_LABELS = {
 AI_REFERENCE = ["ecmwf_aifs025_single", "ecmwf_ifs025", "best_match"]
 # Model z obvezno krajšim arhivom v primerjavi ne sme skrčiti skupnih dni ostalih: vstopi šele z vsaj toliko skupnimi dnevi.
 AI_OPTIONAL = {"wn3_station_head": 15}
+# Teki WN3 pred izidom modela (3. 9. 2026) so izračunani naknadno in so lahko v učnem obdobju (uhajanje): v primerjavo ne
+# gredo, tudi če so v dnevniku. Ista meja kot RELEASE_DATE v tools/log_wn3.py (test_wn3_log.py ju primerja).
+WN3_MODEL = "wn3_station_head"
+WN3_RELEASE = "2026-09-03"
 LEADS = list(range(1, 8))
 CLIMO_WINDOW = 7      # +/- dni okoli koledarskega dne za klimatologijo
 MIN_CLIMO_SAMPLES = 15
@@ -110,6 +114,8 @@ def load_forecasts():
             continue
         with open(path, encoding="utf-8", newline="") as f:
             for r in csv.DictReader(f):
+                if r["model"] == WN3_MODEL and r.get("issued_at", "") < WN3_RELEASE:
+                    continue
                 r["lead_days"] = int(r["lead_days"])
                 r["tmax_c"] = float(r["tmax_c"]) if r["tmax_c"] not in ("", None) else None
                 r["tmin_c"] = float(r["tmin_c"]) if r["tmin_c"] not in ("", None) else None
