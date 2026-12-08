@@ -92,6 +92,12 @@ check(os.path.exists(here), "data/wn3-forward-log.csv obstaja (git add v workflo
 if os.path.exists(here):
     check(open(here, encoding="utf-8").readline().strip().split(",") == W.FIELDS, "committana CSV ima glavo FIELDS")
 
+# backfill: razpon datumov
+import datetime as _dt
+check(W.date_range(_dt.date(2026, 12, 1), _dt.date(2026, 12, 3)) == [_dt.date(2026, 12, 1), _dt.date(2026, 12, 2), _dt.date(2026, 12, 3)],
+      "date_range vključuje oba konca")
+check(W.date_range(_dt.date(2026, 12, 3), _dt.date(2026, 12, 1)) == [], "date_range: start > end je prazno")
+
 # nobenih notranjih meritev
 src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "log_wn3.py"), encoding="utf-8").read().lower()
 check("indoor" not in src and "tempinf" not in src, "skript ne omenja notranjih meritev")
