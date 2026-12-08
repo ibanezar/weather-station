@@ -37,8 +37,8 @@ RUN_HOURS = (18, 12, 6, 0)          # teki s 15-dnevnim obzorjem (vmesni imajo s
 MAX_LEAD = 360
 STEP3 = 3
 
-# Slovenija z robom (zemljevid): lat 45,35–46,95, lon 13,30–16,65
-MAP_BBOX = (45.35, 46.95, 13.30, 16.65)
+# Slovenija z robom (zemljevid; pokrije okvir reliefa zima/snezna-karta/relief.webp): lat 45,35–46,95, lon 13,25–16,75
+MAP_BBOX = (45.35, 46.95, 13.25, 16.75)
 
 HOURLY_05 = {"t": "station_head_temperature_2m_mean", "t10": "station_head_temperature_2m_p10",
              "t25": "station_head_temperature_2m_p25", "t75": "station_head_temperature_2m_p75",
