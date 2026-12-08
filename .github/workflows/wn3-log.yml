@@ -4,8 +4,9 @@ name: WeatherNext 3 — zajem napovedi za Rečico
 # data/wn3-forward-log.csv; teče dnevno (cron) in ročno. `backfill` iz arhiva zbirke doda tek 00 UTC za vsak dan v obdobju
 # (ponovni zagon je varen). Zbirka objavi mapo teka pred koncem zapisa, zato log_wn3.py preskoči nepopoln tek in vzame
 # prejšnjega (init_time je v vsaki vrstici). Vrstica v REGISTER (tools/check_freshness.py) spremlja svežino.
-# `page` (in vsak samodejni tek) sestavi stran /weathernext/ iz teka, katerega 15 dni je že mimo (fetch_wn3_page.py,
-# generate_weathernext_page.py): samo pretekli podatki, CC BY 4.0 (docs/wn3-pogoji.md).
+# `page` (in vsak samodejni tek) sestavi stran /weathernext/ (fetch_wn3_page.py, generate_weathernext_page.py): napoved
+# naprej iz najnovejšega popolnega teka (Filipova odločitev 8. 12. 2026, docs/wn3-pogoji.md) in preverba s tekom izpred
+# 15 dni (samo pretekle ure, CC BY 4.0).
 on:
   schedule:
     - cron: '40 9 * * *'
@@ -127,9 +128,8 @@ jobs:
             echo '`tmax_c`/`tmin_c` sta največ/najmanj ensemblskega povprečja urnih vrednosti. Javni prikaz: /test-napovedi/ (z opozorilom, da so Googlovi podatki eksperimentalni).'
           } >> "$GITHUB_STEP_SUMMARY"
 
-      # Stran /weathernext/: 15-dnevni tek izpred 15 dni (vse ure že mimo) + zemljevid za včeraj, ob meritvah IREICA1.
-      # fetch_wn3_page.py in generator zavrneta vsako uro z današnjim datumom ali pozneje (Googlovi pogoji). Napaka strani
-      # ne podre zajema v dnevnik (continue-on-error); stara stran ostane.
+      # Stran /weathernext/: napoved naprej (najnovejši popoln tek, zemljevid za jutri) in preverba (tek izpred 15 dni,
+      # samo pretekle ure, ob meritvah IREICA1). Napaka strani ne podre zajema v dnevnik (continue-on-error); stara stran ostane.
       - name: Stran /weathernext/ (zajem + generiranje)
         if: ${{ (github.event.inputs.mode || 'log') == 'log' || github.event.inputs.mode == 'page' }}
         continue-on-error: true

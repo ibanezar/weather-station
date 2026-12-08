@@ -3,17 +3,19 @@
 tools/generate_weathernext_page.py — /weathernext/ (8. 12. 2026)
 
 »WeatherNext 3 pod drobnogledom«: stran samo s podatki Google DeepMind / Google Research WeatherNext 3 za Rečico ob
-Savinji, postavljenimi ob meritve postaje IREICA1. Pokaže 15-dnevni tek ansambla (64 članov) IZPRED 15 DNI s kvantili
-in kaj se je potem res zgodilo: temperatura, dnevi, padavine, oblaki in sonce, veter, tlak, razpon proti dejanski napaki,
-zemljevid Slovenije za včeraj in preverjanje napovedi za naslednji dan od izida modela.
+Savinji. Dva dela:
 
-ZAKAJ PRETEKLO IN NE NAPOVED ZA NAPREJ: Googlovi pogoji (docs/wn3-pogoji.md, 8. 12. 2026) javnega prikaza nespremenjene
-napovedi WN3 za danes in naprej ne dovoljujejo (tudi ne kot graf, izrez ali izbor ur); podatki za čas pred več kot 1 uro so
-CC BY 4.0. Stran zato prikaže samo ure z lokalnim datumom pred dnem generiranja (`assert_past()` pade, če pride kaj
-drugega) in nosi navedbo © Google LLC, povezavo na licenco in opis sprememb (`ATTRIBUTION`).
+1. NAPOVED ZA NAPREJ (`forward` v podatkih): najnovejši 15-dnevni tek ansambla (64 članov) s kvantili: danes in jutri,
+   temperatura po urah, dnevi, padavine, oblaki in sonce, veter, tlak, negotovost po dnevih in zemljevid Slovenije za jutri.
+   Filip je 8. 12. 2026 odločil, da stran napoved za naprej prikaže (pravi, da ima Googlovo dovoljenje; pisnega v pošti ni,
+   glej docs/wn3-pogoji.md). Napoved, starejša od `FWD_MAX_AGE_H`, se ne prikaže.
+2. PRETEKLO (CC BY 4.0): tek izpred 15 dni ob meritvah postaje IREICA1, zemljevid za včeraj in preverjanje napovedi za
+   naslednji dan od izida modela. Za ta del velja `assert_past()` (nič z današnjim datumom ali pozneje).
+
+Vidna ostaneta oznaka »eksperimentalno, ni validirano« (`EXPERIMENTAL`) in navedba © Google LLC (`ATTRIBUTION`).
 
 Viri:
-- `data/wn3-page.json` (piše tools/fetch_wn3_page.py v wn3-log.yml; samo pretekle ure),
+- `data/wn3-page.json` (piše tools/fetch_wn3_page.py v wn3-log.yml),
 - `data/hourly-observations.csv` (urne meritve IREICA1, samo zunanja polja) in `history.json` (zunanji `tempHigh`,
   `tempLow`, `precipTotal`; brez ERA5),
 - `data/wn3-forward-log.csv` (D+1..D+3 od izida, tools/log_wn3.py) za razdelek »Kako se je odrezal od septembra«.
@@ -57,6 +59,7 @@ LAT, LON = 46.325779, 14.921137
 RELEASE_DATE = datetime.date(2026, 9, 3)
 PUBLISHED = "2026-12-08"
 VERIF_DAYS = 60
+FWD_MAX_AGE_H = 48        # napoved naprej, starejša od tega (od teka), se ne prikaže
 
 # Barve (validate_palette.js, temna podlaga #0b1424: vse prestanejo; vrstni red je preverjen kot sosednji par).
 # Meritev je vedno bela (#eef2f8): ni serija modela, ampak merilo.
@@ -65,16 +68,17 @@ C_PRESS = C_DEW      # tlak: turkizna (rosišča stran ne kaže), ločena od bel
 C_SUN = "#d28e05"
 C_OBS = "#eef2f8"
 
-TITLE = "WeatherNext 3 pod drobnogledom: AI napoved in Rečica"
-DESC = ("Kaj je Googlov AI model WeatherNext 3 pred 15 dnevi napovedal za Rečico ob Savinji in kaj je izmerila postaja: "
-        "razpon 64 članov, padavine, oblaki, veter, tlak in natančnost.")
+TITLE = "WeatherNext 3: AI napoved za Rečico ob Savinji, 15 dni"
+DESC = ("Googlov AI model WeatherNext 3 za Rečico ob Savinji: 15 dni po urah z razponom 64 članov, padavine, oblaki, "
+        "veter, zemljevid Slovenije za jutri in preverjanje z meritvami postaje.")
 EXPERIMENTAL = ("Googlovi podatki WeatherNext 3 so eksperimentalni in niso validirani za rabo v praksi. "
-                "Stran kaže samo pretekle napovedi; za odločitve veljajo uradne napovedi in opozorila ARSO.")
-ATTRIBUTION = ("© Google LLC, WeatherNext 3 (Google DeepMind in Google Research), licenca "
-               '<a href="https://creativecommons.org/licenses/by/4.0/deed.sl" rel="license">CC BY 4.0</a>. '
-               "Spremembe: izbor celice za Rečico (0,05° in 0,1°) in izreza Slovenije, pretvorba enot, dnevni povzetki "
-               "(najnižja, najvišja, vsota padavin), razredi deleža članov s padavinami, primerjava z meritvami postaje "
-               "IREICA1 in izris. Prikazane so samo pretekle napovedi (veljavne pred dnevom objave).")
+                "Za odločitve veljajo uradne napovedi in opozorila ARSO.")
+ATTRIBUTION = ("Podatki: © Google LLC, WeatherNext 3 (Google DeepMind in Google Research). Pretekle napovedi (veljavne pred "
+               'več kot eno uro) so pod licenco <a href="https://creativecommons.org/licenses/by/4.0/deed.sl" '
+               'rel="license">CC BY 4.0</a>; napoved za naprej je eksperimentalni podatek v realnem času po Googlovih '
+               "pogojih. Spremembe: izbor celice za Rečico (0,05° in 0,1°) in izreza Slovenije, pretvorba enot, dnevni "
+               "povzetki (najnižja, najvišja, vsota padavin), razredi deleža članov s padavinami, primerjava z meritvami "
+               "postaje IREICA1 in izris.")
 
 DNI = ["pon", "tor", "sre", "čet", "pet", "sob", "ned"]
 DNI_DOLGO = ["ponedeljek", "torek", "sreda", "četrtek", "petek", "sobota", "nedelja"]
@@ -462,8 +466,18 @@ def night_bands(win, X, top, bottom):
     return "".join(parts)
 
 
-def chart(kind, n, H, aria, inner, hit_bottom):
-    return (f'<svg class="wn-chart" viewBox="0 0 {W} {H}" role="img" data-wn="{kind}" data-x0="{PADL}" '
+def now_line(k, X, top, bottom):
+    """Navpična črta »zdaj« v napovedi za naprej (k = indeks trenutne ure)."""
+    if k is None:
+        return ""
+    x = X(k)
+    return (f'<rect class="wn-past" x="{PADL}" y="{top}" width="{max(0, x - PADL):.1f}" height="{bottom - top}"/>'
+            f'<line class="wn-nowl" x1="{x:.1f}" x2="{x:.1f}" y1="{top - 4}" y2="{bottom}"/>'
+            f'<text class="wn-nowt" x="{x + 5:.1f}" y="{top + 8}">zdaj</text>')
+
+
+def chart(kind, n, H, aria, inner, hit_bottom, ds="p"):
+    return (f'<svg class="wn-chart" viewBox="0 0 {W} {H}" role="img" data-wn="{kind}" data-set="{ds}" data-x0="{PADL}" '
             f'data-x1="{W - PADR}" data-n="{n}" aria-label="{esc(aria)}">{inner}'
             f'<g class="wn-cross" aria-hidden="true"><line y1="8" y2="{hit_bottom}"/></g>'
             f'<rect class="wn-hit" x="{PADL}" y="0" width="{W - PADL - PADR}" height="{hit_bottom}"/></svg>')
@@ -474,7 +488,7 @@ def obs_path(win, X, Y, key):
                  for k, h in enumerate(win)])
 
 
-def fan_svg(win):
+def fan_svg(win, ds="p", now=None):
     n = len(win)
     X = xscale(n)
     top, bottom, H = 18, 300, 340
@@ -488,6 +502,7 @@ def fan_svg(win):
     b50 = band(xs, [Y(h["t25"]) for h in win], [Y(h["t75"]) for h in win])
     mean = path([(X(k), Y(h["t"])) for k, h in enumerate(win)])
     obs = obs_path(win, X, Y, "t")
+    obs_el = f'<path class="wn-obs" d="{obs}"/>' if obs else ""
     kmin = min(range(n), key=lambda k: win[k]["t"])
     kmax = max(range(n), key=lambda k: win[k]["t"])
     ann = ""
@@ -498,15 +513,19 @@ def fan_svg(win):
         ann += (f'<circle class="wn-pt" cx="{x:.1f}" cy="{Y(h["t"]):.1f}" r="4" fill="{C_TEMP}"/>'
                 f'<text class="wn-ann {cls}" x="{x:.1f}" y="{Y(h["t"]) + dy:.1f}" text-anchor="{anchor}">'
                 f'napoved {deg(h["t"], 1)} · {DNI[h["loc"].weekday()]} {hstr(h["loc"])}</text>')
-    inner = (f'{night_bands(win, X, top, bottom)}{y_axis(ticks, Y, lambda t: n1(t, 0) + "°", zero_strong=True)}'
+    inner = (f'{night_bands(win, X, top, bottom)}{now_line(now, X, top, bottom)}'
+             f'{y_axis(ticks, Y, lambda t: n1(t, 0) + "°", zero_strong=True)}'
              f'{day_grid(win, X, top, bottom)}<path class="wn-b90" d="{b90}" fill="{C_TEMP}"/>'
              f'<path class="wn-b50" d="{b50}" fill="{C_TEMP}"/>'
-             f'<path class="wn-mean" d="{mean}" stroke="{C_TEMP}"/><path class="wn-obs" d="{obs}"/>{ann}')
-    return chart("fan", n, H, f"Temperatura v Rečici po urah, napoved WeatherNext 3 izpred {n // 24} dni s pasovoma 50 in "
-                 f"80 odstotkov članov in izmerjena temperatura na postaji IREICA1.", inner, bottom)
+             f'<path class="wn-mean" d="{mean}" stroke="{C_TEMP}"/>{obs_el}{ann}')
+    aria = (f"Temperatura v Rečici po urah za {n // 24} dni naprej, napoved WeatherNext 3 s pasovoma 50 in 80 odstotkov "
+            "članov." if ds == "f" else
+            f"Temperatura v Rečici po urah, napoved WeatherNext 3 izpred {n // 24} dni s pasovoma 50 in 80 odstotkov članov "
+            "in izmerjena temperatura na postaji IREICA1.")
+    return chart("fan", n, H, aria, inner, bottom, ds)
 
 
-def precip_svg(win):
+def precip_svg(win, ds="p", now=None):
     n = len(win)
     X = xscale(n)
     top, bottom, H = 14, 190, 262
@@ -531,18 +550,20 @@ def precip_svg(win):
         w = wet_class(h)
         if w:
             strip.append(f'<rect class="wc{w}" x="{x:.1f}" y="{sy}" width="{bw + 0.6:.1f}" height="{sh}"/>')
-    inner = (f'{night_bands(win, X, top, bottom)}{y_axis(ticks, Y, lambda t: n1(t, 1 if ticks[-1] < 2 else 0))}'
+    inner = (f'{night_bands(win, X, top, bottom)}{now_line(now, X, top, bottom)}'
+             f'{y_axis(ticks, Y, lambda t: n1(t, 1 if ticks[-1] < 2 else 0))}'
              f'{day_grid(win, X, top, bottom, labels=False)}'
              f'<g class="wn-pw" stroke="{C_PRECIP}">{"".join(whis)}</g><g fill="{C_PRECIP}">{"".join(bars)}</g>'
              f'<g class="wn-obsp" fill="{C_OBS}">{"".join(obs)}</g>'
              f'<text class="wn-ax" x="{PADL - 6}" y="{sy + 10}" text-anchor="end">člani</text>'
              f'<rect class="wn-strip0" x="{PADL}" y="{sy}" width="{W - PADL - PADR}" height="{sh}"/>'
              f'<g class="wn-strip">{"".join(strip)}</g>{day_grid(win, X, sy - 2, sy + sh + 2, labels=True)}')
-    return chart("precip", n, H + 10, "Padavine po urah: povprečje ansambla WeatherNext 3, zgornji rob p90 in izmerjene "
-                 "padavine na postaji, spodaj delež članov, ki so napovedali padavine.", inner, sy + sh)
+    return chart("precip", n, H + 10, "Padavine po urah: povprečje ansambla WeatherNext 3, zgornji rob p90"
+                 + ("" if ds == "f" else " in izmerjene padavine na postaji")
+                 + ", spodaj delež članov, ki so napovedali padavine.", inner, sy + sh, ds)
 
 
-def sky_svg(win, s3):
+def sky_svg(win, s3, ds="p", now=None):
     """Oblačnost po slojih (3-urne celice), napovedano in izmerjeno sončno obsevanje."""
     if not s3 or not win:
         return ""
@@ -581,12 +602,13 @@ def sky_svg(win, s3):
     parts.append(f'<path class="wn-obs thin" d="{obs_path(win, X, Ys, "ssr")}"/>')
     parts.append(f'<text class="wn-ax" x="{PADL - 6}" y="{ssr_y + sh - 6}" text-anchor="end">sonce</text>'
                  f'<line class="wn-g" x1="{PADL}" x2="{W - PADR}" y1="{ssr_y + sh}" y2="{ssr_y + sh}"/>')
-    inner = "".join(parts) + day_grid(win, X, top, ssr_y + sh, labels=True)
-    return chart("sky", n, ssr_y + sh + 36, "Oblačnost po slojih (visoki, srednji, nizki oblaki) na tri ure, napovedano "
-                 "sončno obsevanje in izmerjeno na postaji; svetlejša celica pomeni več oblakov.", inner, ssr_y + sh)
+    inner = now_line(now, X, top, ssr_y + sh) + "".join(parts) + day_grid(win, X, top, ssr_y + sh, labels=True)
+    return chart("sky", n, ssr_y + sh + 36, "Oblačnost po slojih (visoki, srednji, nizki oblaki) na tri ure in napovedano "
+                 "sončno obsevanje" + ("" if ds == "f" else " ter izmerjeno na postaji")
+                 + "; svetlejša celica pomeni več oblakov.", inner, ssr_y + sh, ds)
 
 
-def wind_svg(win, s3):
+def wind_svg(win, s3, ds="p", now=None):
     t0, t1 = win[0]["utc"], win[-1]["utc"]
     rows = [r for r in s3 if t0 <= r["utc"] <= t1 and r.get("ws") is not None]
     if not rows:
@@ -608,15 +630,15 @@ def wind_svg(win, s3):
             continue
         ang = math.degrees(math.atan2(r["u"], r["v"]))   # smer toka (kam piha), od severa v smeri urnega kazalca
         arrows.append(f'<path transform="translate({x:.1f},16) rotate({ang:.0f})" d="M0,-7L4,3L0,1L-4,3Z"/>')
-    inner = (f'{night_bands(win, X, top, bottom)}{y_axis(ticks, Y, lambda t: n1(t, 0))}{day_grid(win, X, top, bottom)}'
-             f'<g class="wn-arrows" fill="{C_WIND}">{"".join(arrows)}</g>'
+    inner = (f'{night_bands(win, X, top, bottom)}{now_line(now, X, top, bottom)}{y_axis(ticks, Y, lambda t: n1(t, 0))}'
+             f'{day_grid(win, X, top, bottom)}<g class="wn-arrows" fill="{C_WIND}">{"".join(arrows)}</g>'
              f'<path class="wn-b90" d="{b}" fill="{C_WIND}"/><path class="wn-mean" d="{line}" stroke="{C_WIND}"/>'
              f'<path class="wn-obs thin" d="{obs_path(win, X, Y, "ws")}"/>')
     return chart("wind", n, H + 18, "Veter na 10 m v kilometrih na uro: povprečje ansambla in p90, puščice kažejo, kam "
-                 "piha; bela črta je izmerjeni veter na postaji.", inner, bottom)
+                 "piha" + ("." if ds == "f" else "; bela črta je izmerjeni veter na postaji."), inner, bottom, ds)
 
 
-def pressure_svg(win, s3):
+def pressure_svg(win, s3, ds="p", now=None):
     t0, t1 = win[0]["utc"], win[-1]["utc"]
     rows = [r for r in s3 if t0 <= r["utc"] <= t1 and r.get("msl") is not None]
     if not rows:
@@ -634,11 +656,11 @@ def pressure_svg(win, s3):
     b = band([x for x, _ in pts], [Y(r.get("msl10") or r["msl"]) for _, r in pts],
              [Y(r.get("msl90") or r["msl"]) for _, r in pts])
     line = path([(x, Y(r["msl"])) for x, r in pts])
-    inner = (f'{y_axis(ticks, Y, lambda t: n1(t, 0))}{day_grid(win, X, top, bottom)}'
+    inner = (f'{now_line(now, X, top, bottom)}{y_axis(ticks, Y, lambda t: n1(t, 0))}{day_grid(win, X, top, bottom)}'
              f'<path class="wn-b90" d="{b}" fill="{C_PRESS}"/><path class="wn-mean" d="{line}" stroke="{C_PRESS}"/>'
              f'<path class="wn-obs thin" d="{obs_path(win, X, Y, "msl")}"/>')
     return chart("press", n, H + 18, "Zračni tlak na morski gladini v hektopaskalih: povprečje ansambla s pasom od p10 do "
-                 "p90 in izmerjeni tlak na postaji.", inner, bottom)
+                 "p90" + ("." if ds == "f" else " in izmerjeni tlak na postaji."), inner, bottom, ds)
 
 
 def spread_svg(days):
@@ -666,7 +688,7 @@ def spread_svg(days):
                      f'text-anchor="middle">{DNI[d["date"].weekday()]}</text>'
                      f'<text class="wn-dl2" x="{cx:.1f}" y="{bottom + 29}" text-anchor="middle">{d["date"].day}.</text>')
     return (f'<svg class="wn-chart" viewBox="0 0 {W} {H}" role="img" aria-label="Po dnevih: pol širine pasu 80 odstotkov '
-            f'članov in dejanska povprečna napaka urne temperature.">'
+            f'članov{"" if all(d["mae"] is None for d in days) else " in dejanska povprečna napaka urne temperature"}.">'
             f'{y_axis(ticks, Y, lambda t: n1(t, 0) + "°")}<g class="wn-sbars" fill="{C_TEMP}">{"".join(parts)}</g></svg>')
 
 
@@ -748,7 +770,7 @@ def section(sid, num, title, lead, inner, note=""):
             f'{"<p class=wn-note>" + note + "</p>" if note else ""}</section>')
 
 
-def days_html(days):
+def days_html(days, forward=False):
     vals = [d["tlo"] for d in days] + [d["thi"] for d in days]
     vals += [d["obs_min"] for d in days if d["obs_min"] is not None] + [d["obs_max"] for d in days if d["obs_max"] is not None]
     lo, hi = math.floor(min(vals)) - 1, math.ceil(max(vals)) + 1
@@ -761,17 +783,23 @@ def days_html(days):
         if d["obs_min"] is not None:
             ticks = (f'<b class="t" style="left:{temp_pos(d["obs_min"], lo, hi):.1f}%"></b>'
                      f'<b class="t" style="left:{temp_pos(d["obs_max"], lo, hi):.1f}%"></b>')
-        meas = (f'<span class="ob">izmerjeno {deg(d["obs_min"], 1)} in {deg(d["obs_max"], 1)}</span>'
-                if d["obs_min"] is not None else '<span class="ob">delni dan, brez dnevne meritve</span>')
+        if forward:
+            meas = f'<span class="ob">80 % članov: {deg(d["tlo"])} do {deg(d["thi"])}</span>'
+        else:
+            meas = (f'<span class="ob">izmerjeno {deg(d["obs_min"], 1)} in {deg(d["obs_max"], 1)}</span>'
+                    if d["obs_min"] is not None else '<span class="ob">delni dan, brez dnevne meritve</span>')
         kind = f" ({d['kind']})" if d["kind"] and d["wet"] >= 1 else ""
         pr_txt = f'{n1(d["pr"])} mm' if d["pr"] >= 0.1 else ("sledi" if d["wet"] else "0 mm")
         opr = f'izmerjeno {n1(d["obs_pr"])} mm' if d["obs_pr"] is not None else ""
         inside = f'{d["inside"] * 100:.0f} %' if d["inside"] is not None else "–"
+        last = (f'<div class="wn-dconf"><b>±{n1(d["spread"] / 2)}°</b><span>negotovost</span></div>' if forward else
+                f'<div class="wn-dconf"><b>{inside}</b><span>ur v pasu 80 %</span></div>')
+        name = ("Danes" if d.get("rel") == 0 else "Jutri" if d.get("rel") == 1 else DNI_DOLGO[dd.weekday()].capitalize())
         aria = (f'napoved od {deg(d["tmin"], 1)} do {deg(d["tmax"], 1)}, širše od {deg(d["tlo"], 1)} do {deg(d["thi"], 1)}'
                 + (f'; izmerjeno od {deg(d["obs_min"], 1)} do {deg(d["obs_max"], 1)}' if d["obs_min"] is not None else ""))
         rows.append(
             f'<li class="wn-day{" we" if dd.weekday() >= 5 else ""}">'
-            f'<div class="wn-dname"><b>{DNI_DOLGO[dd.weekday()].capitalize()}</b><span>{dstr(dd)}</span></div>'
+            f'<div class="wn-dname"><b>{name}</b><span>{dstr(dd)}</span></div>'
             f'<div class="wn-dicon">{icon(d["icon"], 40, sky_word(d["tcc"]))}</div>'
             f'<div class="wn-dtemp"><span class="lo">{deg(d["tmin"])}</span>'
             f'<span class="wn-rbar" style="--a:{p_lo:.1f}%;--b:{p_hi:.1f}%;--c:{m_lo:.1f}%;--d:{m_hi:.1f}%;'
@@ -782,15 +810,17 @@ def days_html(days):
             f'<span class="ob">{opr}</span></div>'
             f'<div class="wn-dwind"><b>{n1(d["ws"], 0) if d["ws"] is not None else "–"} km/h'
             f'{" " + d["dir"] if d["dir"] else ""}</b><span>sunki do {n1(d["gust"], 0) if d["gust"] is not None else "–"}</span></div>'
-            f'<div class="wn-dconf"><b>{inside}</b><span>ur v pasu 80 %</span></div>'
-            f'</li>')
-    return ('<div class="wn-dhead" aria-hidden="true"><span>dan</span><span></span><span>napoved (najnižja – najvišja), '
-            'bela črtica = izmerjeno</span><span>padavine</span><span>veter</span><span>zadetek</span></div>'
+            f'{last}</li>')
+    head = ('<span>napoved (najnižja – najvišja), bleda = 80 % članov</span><span>padavine</span><span>veter</span>'
+            '<span>negotovost</span>' if forward else
+            '<span>napoved (najnižja – najvišja), bela črtica = izmerjeno</span><span>padavine</span><span>veter</span>'
+            '<span>zadetek</span>')
+    return (f'<div class="wn-dhead" aria-hidden="true"><span>dan</span><span></span>{head}</div>'
             f'<ol class="wn-days">{"".join(rows)}</ol>')
 
 
-def hero_html(d, days, win):
-    init = parse_utc(d["init"]).astimezone(TZ)
+def past_facts(days, win):
+    """Ploščice za del »Pred 15 dnevi«: pokritost pasu, napaka po dnevih, najhladnejša noč, padavine."""
     cov, ncov = coverage(win)
     full = [x for x in days if x["mae"] is not None]
     first3 = _mean([x["mae"] for x in full[:3]])
@@ -802,33 +832,94 @@ def hero_html(d, days, win):
     tot_o = sum(x["obs_pr"] for x in measured if x["obs_pr"] is not None)
     facts = []
     if cov is not None:
-        facts.append(f'<li><span>Meritev v pasu 80 % članov</span><b>{cov * 100:.0f} %</b><em>{ncov} ur; dobro umerjen '
-                     f'ansambel ~80 %</em></li>')
+        facts.append(f'<li><span>Meritev v pasu 80 % članov</span><b>{cov * 100:.0f} %</b><em>{ncov} ur; dobro '
+                     f'umerjen ansambel ~80 %</em></li>')
     if first3 is not None and last3 is not None:
-        facts.append(f'<li><span>Napaka temperature</span><b>±{n1(first3)}° → ±{n1(last3)}°</b><em>prvi in zadnji trije dnevi'
-                     f'</em></li>')
+        facts.append(f'<li><span>Napaka temperature</span><b>±{n1(first3)}° → ±{n1(last3)}°</b><em>prvi in zadnji trije '
+                     f'dnevi</em></li>')
     if cold_o:
-        facts.append(f'<li><span>Najhladnejša noč</span><b>{deg(cold_o["obs_min"], 1)}</b><em>izmerjeno {DNI[cold_o["date"].weekday()]} '
-                     f'{dstr(cold_o["date"])}; napovedana najnižja {deg(cold_f["tmin"], 1)} za {DNI_TOZ[cold_f["date"].weekday()]} '
-                     f'{dstr(cold_f["date"])}</em></li>')
+        facts.append(f'<li><span>Najhladnejša noč</span><b>{deg(cold_o["obs_min"], 1)}</b><em>izmerjeno '
+                     f'{DNI[cold_o["date"].weekday()]} {dstr(cold_o["date"])}; napovedana najnižja {deg(cold_f["tmin"], 1)} '
+                     f'za {DNI_TOZ[cold_f["date"].weekday()]} {dstr(cold_f["date"])}</em></li>')
     if measured:
-        facts.append(f'<li><span>Padavine</span><b>{n1(tot_f, 0)} / {n1(tot_o, 0)} mm</b><em>napovedano (povprečje '
+        facts.append(f'<li><span>Padavine</span><b>{n1(tot_f, 0)} / {n1(tot_o, 0)} mm</b><em>napovedano (povprečje '
                      f'članov) / izmerjeno, celi dnevi</em></li>')
-    first_day, last_day = days[0]["date"], days[-1]["date"]
+    return f'<ul class="wn-facts wn-facts4">{"".join(facts)}</ul>'
+
+
+def wet_phrase(w):
+    return "brez padavin" if w == 0 else f"padavine {WET_LABEL[w]}"
+
+
+def today_card(d):
+    """Kartica Danes / Jutri v herou."""
+    lab = "Danes" if d["rel"] == 0 else "Jutri"
+    kind = f" ({d['kind']})" if d["kind"] and d["wet"] >= 1 else ""
+    pr = (f'{n1(d["pr"])} mm' if d["pr"] >= 0.1 else ("sledi" if d["wet"] else "brez padavin"))
+    return (f'<article class="wn-card"><p class="wn-cl1"><b>{lab}</b><span>{DNI[d["date"].weekday()]} {dstr(d["date"])}</span></p>'
+            f'<div class="wn-cmain">{icon(d["icon"], 64, sky_word(d["tcc"]))}<p class="wn-ct">'
+            f'<b>{n1(d["tmax"], 0)}°</b><span>{n1(d["tmin"], 0)}°</span></p></div>'
+            f'<p class="wn-cw">{esc(", ".join(x for x in (sky_word(d["tcc"]), wet_phrase(d["wet"]) + kind) if x))}</p>'
+            f'<ul class="wn-cs"><li><span>Padavine</span><b>{pr}</b></li>'
+            f'<li><span>Veter</span><b>{n1(d["ws"], 0) if d["ws"] is not None else "–"} km/h'
+            f'{" " + d["dir"] if d["dir"] else ""}</b></li>'
+            f'<li><span>80 % članov</span><b>{n1(d["tlo"], 0)}° do {n1(d["thi"], 0)}°</b></li></ul></article>')
+
+
+def fwd_facts(fdays):
+    """Kaj izstopa v 15 dneh: najhladnejša noč, najtoplejši dan, največ padavin, dnevi s snegom."""
+    rest = [x for x in fdays if not x["partial"]] or fdays
+    cold = min(rest, key=lambda x: x["tmin"])
+    warm = max(rest, key=lambda x: x["tmax"])
+    wet = max(rest, key=lambda x: x["pr"])
+    snow = [x for x in rest if x["kind"] == "sneg" and x["wet"] >= 2]
+    dry = [x for x in rest if x["wet"] == 0]
+    out = [f'<li><span>Najhladnejša noč</span><b>{deg(cold["tmin"])}</b><em>{DNI[cold["date"].weekday()]} '
+           f'{dstr(cold["date"])}, povprečje članov</em></li>',
+           f'<li><span>Najtoplejši dan</span><b>{deg(warm["tmax"])}</b><em>{DNI[warm["date"].weekday()]} '
+           f'{dstr(warm["date"])}</em></li>']
+    if wet["pr"] >= 0.5:
+        out.append(f'<li><span>Največ padavin</span><b>{n1(wet["pr"])} mm</b><em>{DNI[wet["date"].weekday()]} '
+                   f'{dstr(wet["date"])}{", " + wet["kind"] if wet["kind"] else ""}</em></li>')
+    else:
+        out.append('<li><span>Padavine</span><b>skoraj nič</b><em>noben dan nad 0,5 mm (povprečje članov)</em></li>')
+    if snow:
+        out.append(f'<li><span>Sneg po temperaturi</span><b>{len(snow)} {"dan" if len(snow) == 1 else "dni"}</b>'
+                   f'<em>prvi {DNI[snow[0]["date"].weekday()]} {dstr(snow[0]["date"])}; vrsta je ocena iz '
+                   f'temperature</em></li>')
+    else:
+        out.append(f'<li><span>Suhi dnevi</span><b>{len(dry)} od {len(rest)}</b><em>manj kot desetina članov s '
+                   f'padavinami</em></li>')
+    return f'<ul class="wn-facts wn-facts4">{"".join(out)}</ul>'
+
+
+def hero_html(f, fdays):
+    init = parse_utc(f["init"]).astimezone(TZ)
+    cards = "".join(today_card(x) for x in fdays if x.get("rel") in (0, 1))
+    gen = f.get("fetched") or f["init"]
     return (f'<header class="wn-hero">'
             f'<div class="wn-hero-l"><p class="wn-kick"><span class="wn-dot"></span>Google DeepMind · WeatherNext 3</p>'
-            f'<h1>Kaj je umetna inteligenca videla pred 15 dnevi</h1>'
-            f'<p class="wn-lead">Googlov model WeatherNext 3 je {init.day}. {init.month}. izračunal 64 različic vremena v '
-            f'Rečici za 15 dni naprej. Zdaj so vsi ti dnevi mimo: tu je njegova napoved ob tistem, kar je izmerila naša '
-            f'postaja.</p>'
-            f'<p class="wn-run">Tek {init.day}. {init.month}. ob {hstr(init)} · obdobje {dstr(first_day)} – {dstr(last_day)}'
-            f' · celica 5 km na dnu doline</p>'
-            f'<div class="wn-pills"><span>64 članov</span><span>15 dni</span><span>po urah</span><span>5 km</span>'
-            f'<span>meritev IREICA1</span></div></div>'
-            f'<div class="wn-hero-r"><ul class="wn-facts">{"".join(facts)}</ul></div></header>'
+            f'<h1>WeatherNext 3: AI napoved za Rečico ob Savinji</h1>'
+            f'<p class="wn-lead">Googlov model z umetno inteligenco izračuna 64 različic vremena za 15 dni naprej, po urah in '
+            f'na mreži 5 km. Tu je vse, kar je napovedal za Rečico, z razponom članov. Pod napovedjo je preverba: kaj je '
+            f'isti model napovedal pred 15 dnevi in kaj je izmerila naša postaja.</p>'
+            f'<p class="wn-run">Tek {init.day}. {init.month}. ob {hstr(init)} · celica 5 km na dnu doline'
+            f'<span class="wn-age" data-gen="{esc(gen)}"></span></p>'
+            f'<div class="wn-pills"><span>64 članov</span><span>15 dni</span><span>po urah</span><span>5 km</span></div>'
+            f'</div><div class="wn-hero-r wn-cards">{cards}</div></header>'
             f'<p class="wn-exp" role="note"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path '
             f'd="M12 3 2 21h20L12 3Zm0 6v6m0 3v.5" fill="none" stroke="currentColor" stroke-width="2" '
             f'stroke-linecap="round" stroke-linejoin="round"/></svg>{esc(EXPERIMENTAL)}</p>')
+
+
+def hero_past_only(d, days):
+    """Hero, kadar sveže napovedi naprej ni (izpad zajema): samo preverba."""
+    init = parse_utc(d["init"]).astimezone(TZ)
+    return (f'<header class="wn-hero wn-hero1"><div class="wn-hero-l"><p class="wn-kick"><span class="wn-dot"></span>'
+            f'Google DeepMind · WeatherNext 3</p><h1>WeatherNext 3: AI napoved za Rečico ob Savinji</h1>'
+            f'<p class="wn-lead">Sveža napoved trenutno ni na voljo. Spodaj je preverba: kaj je model {init.day}. '
+            f'{init.month}. napovedal za 15 dni in kaj je izmerila naša postaja.</p></div></header>'
+            f'<p class="wn-exp" role="note">{esc(EXPERIMENTAL)}</p>')
 
 
 def verif_html(ver):
@@ -859,34 +950,42 @@ def verif_html(ver):
     note = ('Povprečna absolutna napaka (±) in pristranskost (napoved − meritev). Dnevna najvišja in najnižja napovedi sta '
             'ekstrema povprečja članov po urah. Samo teki po izidu modela (3. 9. 2026). Primerjava z drugimi modeli na '
             'istih dneh: <a href="/test-napovedi/">Test napovedi</a>.')
-    return section("doslej", "08", "Kako se je odrezal od septembra", lead, inner, note)
+    return section("doslej", "11", "Kako se je odrezal od septembra", lead, inner, note)
 
 
-def map_html(d):
-    m = d.get("map")
-    if not m or not m.get("t"):
+def map_html(maps):
+    """Zemljevid Slovenije: jutri (napoved naprej) in včeraj (napoved dan prej, za primerjavo)."""
+    keys = [k for k in ("jutri", "vceraj") if maps.get(k) and maps[k].get("t") and maps[k]["t"].get("tmax")]
+    if not keys:
         return ""
+    m = maps[keys[0]]
     day = datetime.date.fromisoformat(m["day"])
-    t = m["t"]
-    vmax = [v for v in t.get("tmax", []) if v is not None]
-    vmin = [v for v in t.get("tmin", []) if v is not None]
-    if not vmax or not vmin:
-        return ""
-    lead = (f'Kako je WeatherNext 3 dan prej videl {DNI_TOZ[day.weekday()]}, {dstr(day)}, po vsej Sloveniji: najnižja in '
+    vmax = [v for v in m["t"]["tmax"] if v is not None]
+    vmin = [v for v in m["t"]["tmin"] if v is not None]
+    psum = [v for v in (m.get("p") or {}).get("sum", []) if v is not None]
+    when = "jutri" if keys[0] == "jutri" else "včeraj"
+    lead = (f'Kaj WeatherNext 3 vidi za {when}, {DNI_TOZ[day.weekday()]} {dstr(day)}, po vsej Sloveniji: najnižja in '
             f'najvišja temperatura na mreži 5 km in padavine na mreži 10 km, iz povprečja vseh članov. Najnižja od '
-            f'{deg(min(vmin))} do {deg(max(vmin))}, najvišja od {deg(min(vmax))} do {deg(max(vmax))}.')
-    inner = ('<div class="wn-maptabs wn-tabs" role="group" aria-label="Izbira zemljevida">'
+            f'{deg(min(vmin))} do {deg(max(vmin))}, najvišja od {deg(min(vmax))} do {deg(max(vmax))}'
+            + (f', največ padavin {n1(max(psum))} mm.' if psum and max(psum) >= 0.1 else ", brez omembe vrednih padavin."))
+    days = "".join(f'<button type="button" class="{"on" if k == keys[0] else ""}" data-d="{k}" '
+                   f'aria-pressed="{"true" if k == keys[0] else "false"}">'
+                   f'{"Jutri" if k == "jutri" else "Včeraj"}, {dstr(datetime.date.fromisoformat(maps[k]["day"]))}</button>'
+                   for k in keys)
+    inner = (f'<div class="wn-mapbar"><div class="wn-mapday wn-tabs" role="group" aria-label="Izbira dne">{days}</div>'
+             '<div class="wn-maptabs wn-tabs" role="group" aria-label="Izbira zemljevida">'
              '<button type="button" class="on" data-m="tmin" aria-pressed="true">Najnižja</button>'
              '<button type="button" data-m="tmax" aria-pressed="false">Najvišja</button>'
-             '<button type="button" data-m="sum" aria-pressed="false">Padavine</button></div>'
+             '<button type="button" data-m="sum" aria-pressed="false">Padavine</button></div></div>'
              '<div class="wn-mapwrap"><canvas id="wn-map" width="1100" height="485" role="img" '
              f'aria-label="Zemljevid Slovenije: napoved WeatherNext 3 za {dstr(day)}"></canvas>'
              '<div class="wn-maptip" hidden></div></div>'
              '<div class="wn-scale" id="wn-scale" aria-hidden="true"></div>'
              '<noscript><p class="wn-note">Zemljevid potrebuje JavaScript.</p></noscript>')
-    note = ('Podlaga: relief Copernicus DEM (© DLR, Airbus). Mreža 5 km ločuje dolino od pobočja grobo; ob jasnih nočeh je '
-            'v ozkih dolinah lahko hladneje, kot kaže zemljevid.')
-    return section("slovenija", "07", "Slovenija včeraj", lead, inner, note)
+    note = ('Včerajšnji zemljevid je iz teka dan prej (napoved za naslednji dan). Podlaga: relief Copernicus DEM (© DLR, '
+            'Airbus). Mreža 5 km ločuje dolino od pobočja grobo; ob jasnih nočeh je v ozkih dolinah lahko hladneje, kot '
+            'kaže zemljevid.')
+    return section("slovenija", "06", "Slovenija jutri" if keys[0] == "jutri" else "Slovenija včeraj", lead, inner, note)
 
 
 def faq_items():
@@ -895,14 +994,17 @@ def faq_items():
          "Globalni vremenski model Google DeepMind in Google Research, ki temelji na strojnem učenju. Objavljen je bil "
          "3. septembra 2026. Vsak tek ima 64 članov (različic) za 15 dni naprej po urah; temperaturo in rosišče računa "
          "na mreži 0,05° (okoli 5 km), ki je učena tudi na meritvah postaj, ostalo na mreži 0,1°."),
-        ("Zakaj stran kaže napoved izpred 15 dni in ne za naprej?",
-         "Googlovi pogoji za realne podatke WeatherNext 3 (napoved za čas, ki še ni mimo) ne dovoljujejo javnega prikaza "
-         "nespremenjene napovedi, tudi ne kot grafa. Pretekle napovedi so objavljene pod licenco CC BY 4.0. Zato stran "
-         "kaže tek, katerega vseh 15 dni je že mimo, in ga primerja z meritvami."),
         ("Kaj pomenita pasova okoli črte?",
-         "Kvantila ansambla za vsako uro: v temnejšem pasu je polovica članov, v svetlejšem 80 %. Če je ansambel dobro "
-         "umerjen, je izmerjena temperatura v svetlejšem pasu približno 80 % ur. Pri padavinah stran pove razred deleža "
-         "članov (vsaj polovica, četrtina ali desetina), ne natančne verjetnosti."),
+         "Kvantila ansambla za vsako uro: v temnejšem pasu je polovica članov, v svetlejšem 80 %. Širši pas pomeni, da se "
+         "člani razhajajo in je napoved manj gotova. Pri padavinah stran pove razred deleža članov (vsaj polovica, "
+         "četrtina ali desetina), ne natančne verjetnosti."),
+        ("Ali je to uradna napoved?",
+         "Ne. Googlovi podatki WeatherNext 3 so eksperimentalni in niso validirani za rabo v praksi. Za odločitve veljajo "
+         "napovedi in opozorila ARSO. Vrsta padavin (dež, sneg) je naša ocena iz temperature celice, ne izhod modela."),
+        ("Zakaj je zraven napoved izpred 15 dni?",
+         "Da se vidi, koliko lahko napovedi zaupate: isti model je pred 15 dnevi napovedal dneve, ki so zdaj mimo, in "
+         "stran jih postavi ob meritve naše postaje IREICA1. Spodaj je še natančnost napovedi za naslednji dan od "
+         "septembra 2026."),
         ("Zakaj celica 46,30 / 14,90 in ne najbližja točka?",
          "Rečica leži skoraj na sredini med dvema vozliščema mreže 5 km. Najbližje vozlišče je na pobočju (okoli 955 m) in "
          "je napovedovalo do 3,5 °C prenizko najvišjo temperaturo. Pravilo, izbrano vnaprej: najbližje vozlišče, ki ni "
@@ -912,11 +1014,38 @@ def faq_items():
          "natančnejši od ECMWF IFS, AIFS in WeatherNext 2; pri najnižji je slabši od ICON in našega modela MTR. Najvišjo "
          "praviloma napove nekoliko prenizko, najnižjo previsoko. Primerjava na istih dneh je na strani Test napovedi."),
         ("Kako pogosto se stran osveži?",
-         "Dvakrat na dan: vsak dan pride na vrsto tek, ki je bil izračunan 15 dni prej, in zemljevid za včeraj."),
+         "Dvakrat na dan: z najnovejšim popolnim tekom (Google jih izračuna štirikrat na dan), s tekom izpred 15 dni za "
+         "preverbo in z zemljevidoma za jutri in včeraj."),
     ]
 
 
-def build_body(d, ver, obs, dobs, today):
+def forward_ok(f, now_utc):
+    """Napoved naprej je uporabna, če ima urne podatke in tek ni starejši od FWD_MAX_AGE_H."""
+    if not f or not (f.get("hourly") or {}).get("t"):
+        return False
+    return (now_utc - parse_utc(f["init"])).total_seconds() / 3600 <= FWD_MAX_AGE_H
+
+
+def build_forward(f, today, now_utc):
+    """Urni zapisi, 3-urni zapisi, dnevi (z `rel` = dni od danes) in indeks trenutne ure za napoved naprej."""
+    fh = [h for h in build_hours(f) if h.get("t") is not None and h["loc"].date() >= today]
+    fs3 = [r for r in build_step3(f) if r["loc"].date() >= today]
+    for h in fh:
+        h["obs"] = None
+    for r in fs3:
+        r["obs"] = None
+    fdays = daily(fh, fs3, {})
+    for x in fdays:
+        x["rel"] = (x["date"] - today).days
+    cur = now_utc.replace(minute=0, second=0, microsecond=0)
+    now_k = next((k for k, h in enumerate(fh) if h["utc"] >= cur), None)
+    if now_k == 0:
+        now_k = None
+    return fh, fs3, fdays, now_k
+
+
+def build_body(d, ver, obs, dobs, today, now_utc=None):
+    now_utc = now_utc or datetime.datetime.now(datetime.timezone.utc)
     hours = [h for h in build_hours(d) if h.get("t") is not None]
     s3 = build_step3(d)
     assert_past(hours, s3, d, today)
@@ -925,56 +1054,104 @@ def build_body(d, ver, obs, dobs, today):
     if len(hours) < 48 or len(days) < 3:
         raise ValueError("premalo ur ali dni za stran")
     win = hours
+    f = d.get("forward")
+    fwd = forward_ok(f, now_utc)
+    ctx = {"win": win, "days": days, "s3": s3, "f": None}
+    parts = []
+    maps = {}
+    if fwd:
+        fh, fs3, fdays, now_k = build_forward(f, today, now_utc)
+        if len(fh) < 48 or len(fdays) < 3 or fdays[0]["date"] != today:
+            fwd = False
+        else:
+            ctx["f"] = {"win": fh, "s3": fs3, "days": fdays, "init": f["init"]}
+            nf = len(fdays)
+            parts.append(hero_html(f, fdays))
+            parts.append(section(
+                "napoved", "01", f"{nf} dni temperature po urah",
+                "Oranžna črta je povprečje vseh 64 članov, temnejši pas zajame polovico članov, svetlejši 80 %. Kjer se "
+                "pas razširi, se člani razhajajo in je napoved manj gotova. Zasenčeni del levo je že mimo.",
+                legend([("ln", C_TEMP, "napoved (povprečje)"), ("bd2", C_TEMP, "50 % članov"),
+                        ("bd1", C_TEMP, "80 % članov")])
+                + cwrap(fan_svg(fh, "f", now_k), "Graf temperature, drsi vodoravno")))
+            parts.append(section(
+                "dnevi", "02", "Dan za dnem",
+                "Svetla črta je razpon povprečja članov čez dan (najnižja do najvišja), bleda širši razpon članov (najnižji "
+                "p10 do najvišji p90). »Negotovost« je pol širine pasu 80 % članov, povprečje ur dneva.",
+                fwd_facts(fdays) + days_html(fdays, forward=True)))
+            parts.append(section(
+                "padavine", "03", "Padavine po urah",
+                "Modri stolpec je povprečje članov, tanka črta nad njim zgornji rob (p90). Trak spodaj pove, koliko članov "
+                "napoveduje vsaj 0,1 mm v uri.",
+                legend([("bx", C_PRECIP, "napoved, povprečje (mm/h)"), ("ln thin", C_PRECIP, "p90")])
+                + '<div class="wn-wcl" aria-hidden="true"><span><i class="wc3"></i>vsaj pol članov</span>'
+                  '<span><i class="wc2"></i>vsaj četrtina</span><span><i class="wc1"></i>vsaj desetina</span></div>'
+                + cwrap(precip_svg(fh, "f", now_k), "Graf padavin, drsi vodoravno"),
+                "Vrsta padavin (dež, sneg) je ocena iz temperature celice (do 0,5 °C sneg, od 2,5 °C dež), ne "
+                "izhod modela."))
+            parts.append(section(
+                "nebo", "04", "Oblaki po slojih in sonce",
+                "Svetlejša celica pomeni več oblakov v sloju (povprečje članov, na tri ure). Rumena ploskev je napovedano "
+                "sončno obsevanje: kjer je nizka čez dan, bo oblačno ali megleno.",
+                cwrap(sky_svg(fh, fs3, "f", now_k), "Oblačnost in sonce, drsi vodoravno")))
+            parts.append(section(
+                "veter", "05", "Veter in tlak",
+                "Veter na 10 m (povprečje in p90 članov), puščice kažejo, kam piha. Tlak na morski gladini s pasom 80 % "
+                "članov: padanje praviloma napove poslabšanje.",
+                f'<div class="wn-stack"><div><h3>Veter, km/h</h3>'
+                f'{cwrap(wind_svg(fh, fs3, "f", now_k), "Graf vetra, drsi vodoravno")}</div>'
+                f'<div><h3>Tlak, hPa</h3>{cwrap(pressure_svg(fh, fs3, "f", now_k), "Graf tlaka, drsi vodoravno")}</div></div>',
+                "Veter modela velja za mrežo 10 km; v zavetrni dolini je pri tleh praviloma šibkejši."))
+            if f.get("map"):
+                maps["jutri"] = f["map"]
+    if not fwd:
+        parts.append(hero_past_only(d, days))
+    if d.get("map"):
+        maps["vceraj"] = d["map"]
+    parts.append(map_html(maps))
+    if fwd:
+        parts.append(section(
+            "negotovost", "07", "Kako hitro raste negotovost",
+            "Pol širine pasu 80 % članov po dnevih napovedi. Spodaj ob preverbi je isto za napoved izpred 15 dni, "
+            "skupaj z dejansko napako.",
+            legend([("bx", C_TEMP, "pol širine pasu 80 %")])
+            + f'<div class="wn-cwrap">{scroller(spread_svg(ctx["f"]["days"]), "Negotovost po dnevih, drsi vodoravno")}</div>'))
+    init = parse_utc(d["init"]).astimezone(TZ)
     nd = len(days)
-    fan = section("15-dni", "01", f"{nd} dni temperature: napovedano in izmerjeno",
-                  "Oranžna črta je povprečje vseh 64 članov, temnejši pas zajame polovico članov, svetlejši 80 %. Bela "
-                  "črta je temperatura, ki jo je potem izmerila postaja. Kjer se pas razširi, model ni bil prepričan.",
-                  legend([("ln", C_TEMP, "napoved (povprečje)"), ("bd2", C_TEMP, "50 % članov"),
-                          ("bd1", C_TEMP, "80 % članov"), ("ln", C_OBS, "izmerjeno")])
-                  + cwrap(fan_svg(win), "Graf temperature, drsi vodoravno"))
-    dl = section("dnevi", "02", "Dan za dnem",
-                 "Svetla črta je razpon napovedi čez dan, bleda širši razpon članov (najnižji p10 do najvišji p90), beli "
-                 "črtici sta izmerjena najnižja in najvišja. »Zadetek« je delež ur, ko je bila meritev v pasu 80 % članov.",
-                 days_html(days))
-    pr = section("padavine", "03", "Padavine po urah",
-                 "Modri stolpec je povprečje članov, tanka črta nad njim zgornji rob (p90), bela črtica izmerjene padavine "
-                 "v tisti uri. Trak spodaj pove, koliko članov je napovedalo vsaj 0,1 mm.",
-                 legend([("bx", C_PRECIP, "napoved, povprečje (mm/h)"), ("ln thin", C_PRECIP, "p90"),
-                         ("dt", C_OBS, "izmerjeno")])
-                 + '<div class="wn-wcl" aria-hidden="true"><span><i class="wc3"></i>vsaj pol članov</span>'
-                   '<span><i class="wc2"></i>vsaj četrtina</span><span><i class="wc1"></i>vsaj desetina</span></div>'
-                 + cwrap(precip_svg(win), "Graf padavin, drsi vodoravno"),
-                 "Vrsta padavin (dež, sneg) je ocena iz temperature celice, ne izhod modela. Dežemer postaje ni ogrevan: "
-                 "sneg zapiše pozneje, ko se stali.")
-    sky = section("nebo", "04", "Oblaki po slojih in sonce",
-                  "Svetlejša celica pomeni več oblakov v sloju (povprečje članov, na tri ure). Rumena ploskev je napovedano "
-                  "sončno obsevanje, bela črta izmerjeno: kjer je bela pod rumeno, je bilo v resnici bolj oblačno ali megleno.",
-                  cwrap(sky_svg(win, s3), "Oblačnost in sonce, drsi vodoravno"),
-                  "Senzor sevanja na postaji je del dneva verjetno v senci (glej Sonce v dolini), zato je izmerjeno zjutraj "
-                  "in zvečer nižje.")
-    wp = section("veter", "05", "Veter in tlak",
-                 "Veter na 10 m (povprečje in p90 članov), puščice kažejo, kam piha. Tlak na morski gladini s pasom 80 % "
-                 "članov. Bela črta je meritev postaje.",
-                 f'<div class="wn-stack"><div><h3>Veter, km/h</h3>{cwrap(wind_svg(win, s3), "Graf vetra, drsi vodoravno")}</div>'
-                 f'<div><h3>Tlak, hPa</h3>{cwrap(pressure_svg(win, s3), "Graf tlaka, drsi vodoravno")}</div></div>',
-                 "Veter modela velja za mrežo 10 km; v zavetrni dolini je pri tleh praviloma šibkejši, zato bela črta "
-                 "običajno leži pod pasom.")
-    sp = section("negotovost", "06", "Razpon proti dejanski napaki",
-                 "Stolpec je pol širine pasu 80 % članov (koliko si je model dovolil zgrešiti), bela pika dejanska povprečna "
-                 "napaka urne temperature tisti dan. Pika pod vrhom stolpca pomeni, da je bil model dovolj previden.",
-                 legend([("bx", C_TEMP, "pol širine pasu 80 %"), ("dt", C_OBS, "dejanska napaka")])
-                 + f'<div class="wn-cwrap">{scroller(spread_svg(days), "Razpon in napaka po dnevih, drsi vodoravno")}</div>')
-    nav = ('<nav class="wn-nav" aria-label="Razdelki"><a href="#15-dni">15 dni</a><a href="#dnevi">Dnevi</a>'
-           '<a href="#padavine">Padavine</a><a href="#nebo">Nebo</a><a href="#veter">Veter</a>'
-           '<a href="#negotovost">Razpon</a><a href="#slovenija">Slovenija</a><a href="#doslej">Doslej</a></nav>')
+    parts.append(f'<div class="wn-part" id="preverba"><p class="wn-kick">Preverba</p><h2>Kaj je napovedal pred 15 dnevi</h2>'
+                 f'<p>Tek {init.day}. {init.month}. ob {hstr(init)}: vseh {nd} dni je mimo, zato ga lahko postavimo ob meritve '
+                 f'naše postaje IREICA1. Bela je vedno izmerjeno.</p>{past_facts(days, win)}</div>')
+    parts.append(section(
+        "pred-15-dnevi", "08", f"{nd} dni temperature: napovedano in izmerjeno",
+        "Oranžna črta je povprečje vseh 64 članov, pasova zajameta polovico in 80 % članov. Bela črta je temperatura, ki "
+        "jo je potem izmerila postaja.",
+        legend([("ln", C_TEMP, "napoved (povprečje)"), ("bd2", C_TEMP, "50 % članov"),
+                ("bd1", C_TEMP, "80 % članov"), ("ln", C_OBS, "izmerjeno")])
+        + cwrap(fan_svg(win), "Graf temperature izpred 15 dni, drsi vodoravno")))
+    parts.append(section(
+        "dnevi-prej", "09", "Dan za dnem: napovedano in izmerjeno",
+        "Svetla črta je razpon napovedi čez dan, bleda širši razpon članov, beli črtici sta izmerjena najnižja in "
+        "najvišja. »Zadetek« je delež ur, ko je bila meritev v pasu 80 % članov.",
+        days_html(days)))
+    parts.append(section(
+        "razpon", "10", "Razpon proti dejanski napaki",
+        "Stolpec je pol širine pasu 80 % članov (koliko si je model dovolil zgrešiti), bela pika dejanska povprečna "
+        "napaka urne temperature tisti dan. Pika pod vrhom stolpca pomeni, da je bil model dovolj previden.",
+        legend([("bx", C_TEMP, "pol širine pasu 80 %"), ("dt", C_OBS, "dejanska napaka")])
+        + f'<div class="wn-cwrap">{scroller(spread_svg(days), "Razpon in napaka po dnevih, drsi vodoravno")}</div>'))
+    parts.append(verif_html(ver))
+    nav = ('<nav class="wn-nav" aria-label="Razdelki">'
+           + ('<a href="#napoved">15 dni</a><a href="#dnevi">Dnevi</a><a href="#padavine">Padavine</a><a href="#nebo">Nebo</a>'
+              '<a href="#veter">Veter</a>' if fwd else '')
+           + '<a href="#slovenija">Slovenija</a><a href="#preverba">Pred 15 dnevi</a><a href="#doslej">Doslej</a></nav>')
     attr = (f'<section class="wn-sec wn-attr" id="vir"><h2>Vir in licenca</h2><p>{ATTRIBUTION}</p>'
             f'<p>{esc(EXPERIMENTAL)} Meritve: postaja IREICA1, Rečica ob Savinji (366 m).</p></section>')
-    body = hero_html(d, days, win) + nav + fan + dl + pr + sky + wp + sp + map_html(d) + verif_html(ver) + attr
-    return body, win, days, s3
+    body = parts[0] + nav + "".join(parts[1:]) + attr
+    ctx["maps"] = maps
+    return body, ctx
 
 
-def client_data(d, win, s3, ver):
-    """Kompaktni podatki za JS (oblački, zemljevid)."""
+def _dataset(win, s3, with_obs):
     hrs = {h["utc"]: k for k, h in enumerate(win)}
     rows3 = [r for r in s3 if r["utc"] in hrs]
 
@@ -987,16 +1164,27 @@ def client_data(d, win, s3, ver):
         "t0": win[0]["utc"].strftime("%Y-%m-%dT%H:%MZ"),
         "h": {k: col(k, 2 if k.startswith("pr") else 1)
               for k in ("t", "t10", "t25", "t75", "t90", "td", "pr", "pr50", "pr75", "pr90")},
-        "o": {k: ocol(k) for k in ("t", "pr", "ws", "msl", "ssr")},
         "s3": {"k": [hrs[r["utc"]] for r in rows3],
                **{k: [r.get(k) for r in rows3]
                   for k in ("ws", "ws90", "u", "v", "tcc", "lcc", "mcc", "hcc", "msl", "msl10", "msl90", "ssr")}},
-        "v": {w: [[r[0].isoformat(), r[1 if w == "x" else 2], r[3 if w == "x" else 4]] for r in ver[1][-VERIF_DAYS:]]
-              for w in ("x", "n")},
     }
-    m = d.get("map")
-    if m:
-        out["map"] = {"day": m["day"], "t": m["t"], "p": m.get("p"), "poly": slo_poly(), "cities": slo_cities()}
+    if with_obs:
+        out["o"] = {k: ocol(k) for k in ("t", "pr", "ws", "msl", "ssr")}
+    return out
+
+
+def client_data(ctx, ver):
+    """Kompaktni podatki za JS (oblački, zemljevid). Pretekli del je na vrhu (t0, h, o, s3), napoved naprej v `f`."""
+    out = _dataset(ctx["win"], ctx["s3"], True)
+    out["v"] = {w: [[r[0].isoformat(), r[1 if w == "x" else 2], r[3 if w == "x" else 4]] for r in ver[1][-VERIF_DAYS:]]
+                for w in ("x", "n")}
+    if ctx.get("f"):
+        out["f"] = _dataset(ctx["f"]["win"], ctx["f"]["s3"], False)
+    maps = ctx.get("maps") or {}
+    if maps:
+        out["maps"] = {k: {"day": m["day"], "t": m["t"], "p": m.get("p")} for k, m in maps.items()}
+        out["mpoly"] = slo_poly()
+        out["mcities"] = slo_cities()
     return out
 
 
@@ -1033,14 +1221,16 @@ def main():
         return 1
     today = datetime.date.fromisoformat(args.today) if args.today else datetime.datetime.now(TZ).date()
     ver = load_verification()
-    body, win, days, s3 = build_body(d, ver, load_hourly_obs(), load_daily_obs(), today)
-    data = client_data(d, win, s3, ver)
+    body, ctx = build_body(d, ver, load_hourly_obs(), load_daily_obs(), today)
+    data = client_data(ctx, ver)
     v = ver_hash(os.path.join(OUT_DIR, "wn.css"), os.path.join(OUT_DIR, "wn.js"))
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     inner = (f'<div class="wn" id="wn">{body}<script type="application/json" id="wn-data">{payload}</script></div>'
              f'<script src="/weathernext/wn.js?v={v}" defer></script>')
     extra = f'<link rel="stylesheet" href="/weathernext/wn.css?v={v}">'
     modified = parse_utc(d["generated"]).astimezone(TZ).date().isoformat()
+    if ctx.get("f"):
+        modified = max(modified, parse_utc(ctx["f"]["init"]).astimezone(TZ).date().isoformat())
     ac.write_site_page("weathernext/index.html", REL, TITLE, DESC, inner, faq_items(), "WeatherNext 3",
                        PUBLISHED, modified=max(modified, PUBLISHED), extra_head=extra)
     return 0

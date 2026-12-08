@@ -8,7 +8,7 @@
   var D;
   try { D = JSON.parse(el.textContent); } catch (e) { return; }
 
-  var T0 = Date.parse(D.t0);
+  var SETS = { p: D, f: D.f };   // pretekli del (z meritvami) in napoved naprej
   var fmtT = new Intl.DateTimeFormat('sl-SI', { timeZone: 'Europe/Ljubljana', weekday: 'short', day: 'numeric', month: 'numeric', hour: 'numeric', minute: '2-digit', hour12: false });
   function n1(x, d) {
     if (x === null || x === undefined || isNaN(x)) return '–';
@@ -30,8 +30,8 @@
     return COMPASS[Math.floor((a + 11.25) / 22.5) % 16];
   }
   var WET = ['manj kot desetina', 'vsaj desetina', 'vsaj četrtina', 'vsaj polovica'];
-  function wetClass(k) {
-    var h = D.h;
+  function wetClass(S, k) {
+    var h = S.h;
     if (h.pr50[k] >= 0.1) return 3;
     if (h.pr75[k] >= 0.1) return 2;
     if (h.pr90[k] >= 0.1) return 1;
@@ -40,8 +40,8 @@
   function row(dot, label, value) {
     return '<div class="r"><span>' + (dot ? '<i style="background:' + dot + '"></i>' : '') + label + '</span><span>' + value + '</span></div>';
   }
-  function near3(k) {
-    var ks = D.s3.k, best = -1, bd = 1e9;
+  function near3(S, k) {
+    var ks = S.s3.k, best = -1, bd = 1e9;
     for (var j = 0; j < ks.length; j++) {
       if (ks[j] === null) continue;
       var dd = Math.abs(ks[j] - k);
@@ -54,13 +54,13 @@
   var age = root.querySelector('.wn-age');
   if (age) {
     var h = (Date.now() - Date.parse(age.getAttribute('data-gen'))) / 3.6e6;
-    if (h > 30) { age.classList.add('old'); age.textContent += ' · podatki niso sveži (' + Math.round(h) + ' h)'; }
+    if (h > 30) { age.classList.add('old'); age.textContent = ' · napoved ni sveža (' + Math.round(h) + ' h)'; }
   }
 
   // ── kazalec in oblački ─────────────────────────────────
   var C = { temp: '#e76624', pr: '#338ced', wind: '#9887ef', press: '#00a888', obs: '#eef2f8' };
-  function tipFor(kind, k) {
-    var h = D.h, s = D.s3, O = D.o || {}, j, out = '';
+  function tipFor(S, kind, k) {
+    var h = S.h, s = S.s3, O = S.o || {}, T0 = Date.parse(S.t0), j, out = '';
     function ob(key) { return O[key] ? O[key][k] : null; }
     if (kind === 'fan') {
       out = '<b>' + when(T0 + k * 3.6e6) + '</b>' + row(C.temp, 'napoved', deg(h.t[k], 1))
@@ -71,10 +71,10 @@
     }
     if (kind === 'precip') {
       return '<b>' + when(T0 + k * 3.6e6) + '</b>' + row(C.pr, 'napoved', n1(h.pr[k], 1) + ' mm')
-        + row('', 'p90', n1(h.pr90[k], 1) + ' mm') + row('', 'članov z dežjem', WET[wetClass(k)])
+        + row('', 'p90', n1(h.pr90[k], 1) + ' mm') + row('', 'članov z dežjem', WET[wetClass(S, k)])
         + (ob('pr') !== null ? row(C.obs, 'izmerjeno', n1(ob('pr'), 1) + ' mm') : '');
     }
-    j = near3(k);
+    j = near3(S, k);
     if (j < 0) return '';
     var kj = s.k[j], t = T0 + kj * 3.6e6;
     function oj(key) { return O[key] ? O[key][kj] : null; }
@@ -109,10 +109,11 @@
     var wrap = svg.closest('.wn-cwrap') || svg.parentNode;
     var tip = wrap.querySelector('.wn-tip');
     var kind = svg.getAttribute('data-wn');
+    var S = SETS[svg.getAttribute('data-set') || 'p'];
     var x0 = +svg.getAttribute('data-x0'), x1 = +svg.getAttribute('data-x1'), n = +svg.getAttribute('data-n');
     var line = svg.querySelector('.wn-cross line');
     var hit = svg.querySelector('.wn-hit');
-    if (!hit || !line || !n) return;
+    if (!hit || !line || !n || (kind.indexOf('verif') !== 0 && !S)) return;
     if (!tip) { tip = document.createElement('div'); tip.className = 'wn-tip'; tip.hidden = true; wrap.style.position = 'relative'; wrap.appendChild(tip); }
     var vb = svg.viewBox.baseVal;
     function move(ev) {
@@ -123,7 +124,7 @@
       if (k < 0 || k >= n) return leave();
       var xs = x0 + (x1 - x0) * k / Math.max(n - 1, 1);
       line.setAttribute('x1', xs); line.setAttribute('x2', xs);
-      var html = kind.indexOf('verif') === 0 ? verifTip(kind.slice(5), k) : tipFor(kind, k);
+      var html = kind.indexOf('verif') === 0 ? verifTip(kind.slice(5), k) : tipFor(S, kind, k);
       if (!html) return leave();
       tip.innerHTML = html;
       tip.hidden = false;
@@ -156,8 +157,11 @@
 
   // ── zemljevid ──────────────────────────────────────────
   var cv = document.getElementById('wn-map');
-  if (!cv || !D.map) return;
-  var M = D.map;
+  if (!cv || !D.maps) return;
+  var dayKey = D.maps.jutri ? 'jutri' : 'vceraj';
+  var M = D.maps[dayKey];
+  if (!M) return;
+  Object.keys(D.maps).forEach(function (k) { D.maps[k].poly = D.mpoly; D.maps[k].cities = D.mcities || []; });
   var EXT = { lon0: 13.3, lon1: 16.7, lat0: 45.4, lat1: 46.9 };   // = okvir reliefa (tools/build_snow_relief.py)
   var COS = Math.cos(46.15 * Math.PI / 180);
   var Wd = 1100, Hd = Math.round(Wd * (EXT.lat1 - EXT.lat0) / ((EXT.lon1 - EXT.lon0) * COS));
@@ -289,6 +293,15 @@
     b.addEventListener('click', function () {
       mode = b.getAttribute('data-m');
       mt.querySelectorAll('button').forEach(function (o) { o.classList.toggle('on', o === b); o.setAttribute('aria-pressed', o === b); });
+      draw();
+    });
+  });
+  var md = root.querySelector('.wn-mapday');
+  if (md) md.querySelectorAll('button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      dayKey = b.getAttribute('data-d');
+      M = D.maps[dayKey];
+      md.querySelectorAll('button').forEach(function (o) { o.classList.toggle('on', o === b); o.setAttribute('aria-pressed', o === b); });
       draw();
     });
   });

@@ -2,10 +2,11 @@
 """
 tools/test_weathernext_page.py — stran /weathernext/ (fetch_wn3_page.py + generate_weathernext_page.py).
 
-Najpomembnejše pravilo (docs/wn3-pogoji.md): na javno stran in v javni repozitorij gre SAMO pretekla napoved WN3
-(lokalni datum pred današnjim in vsaj 1 h nazaj). Test preveri obe varovalki (`drop_future`, `assert_past`), committano
-stran (če obstaja), navedbo © Google LLC + CC BY 4.0 + opis sprememb, oznako »eksperimentalno«, pretvorbo enot,
-dnevne povzetke, razrede deleža članov s padavinami in sintakso ročno pisanega JS.
+Stran ima dva dela: napoved naprej (`forward`, Filipova odločitev 8. 12. 2026, docs/wn3-pogoji.md) in preverbo izpred
+15 dni, ki mora ostati SAMO pretekla (lokalni datum pred današnjim in vsaj 1 h nazaj). Test preveri obe varovalki
+preteklega dela (`drop_future`, `assert_past`), izbiro teka in ur za napoved naprej, izris obeh delov, committano stran
+(če obstaja), navedbo © Google LLC + CC BY 4.0 + opis sprememb, oznako »eksperimentalno«, pretvorbo enot, dnevne
+povzetke, razrede deleža članov s padavinami in sintakso ročno pisanega JS.
 """
 import datetime
 import json
@@ -30,7 +31,7 @@ def check(cond, msg):
         print("✗", msg)
 
 
-def synthetic(init="2026-11-23T00:00Z", hours=200, map_day="2026-12-07"):
+def synthetic(init="2026-11-23T00:00Z", hours=200, map_day="2026-12-07", forward=False):
     t = [2.0 + 3 * ((h % 24) / 24) for h in range(hours)]
     hr = {"t": t, "t10": [x - 2 for x in t], "t25": [x - 1 for x in t], "t75": [x + 1 for x in t],
           "t90": [x + 2 for x in t], "td": [x - 3 for x in t],
@@ -44,9 +45,16 @@ def synthetic(init="2026-11-23T00:00Z", hours=200, map_day="2026-12-07"):
     s3.update({"msl": [1015.0] * n3, "msl10": [1012.0] * n3, "msl90": [1018.0] * n3, "ssr": [100.0] * n3})
     first = (G.parse_utc(init) + datetime.timedelta(hours=1)).strftime("%Y-%m-%dT%H:00Z")
     grid = {"lat0": 45.4, "lon0": 13.3, "d": 0.1, "ny": 2, "nx": 2}
-    return {"generated": "2026-12-08T10:00:00Z", "init": init, "first_valid": first, "run": "x",
-            "hourly": hr, "step3": s3, "step3_first_lead": 3,
-            "map": {"day": map_day, "t": dict(grid, tmin=[1, 2, 3, 4], tmax=[5, 6, 7, 8]), "p": dict(grid, sum=[0, 1, 2, 3])}}
+    out = {"generated": "2026-12-08T10:00:00Z", "init": init, "first_valid": first, "run": "x",
+           "hourly": hr, "step3": s3, "step3_first_lead": 3,
+           "map": {"day": map_day, "t": dict(grid, tmin=[1, 2, 3, 4], tmax=[5, 6, 7, 8]), "p": dict(grid, sum=[0, 1, 2, 3])}}
+    if forward:
+        f = synthetic(init="2026-12-07T18:00Z", hours=300, map_day="2026-12-09")
+        f["first_valid"] = "2026-12-07T23:00Z"
+        f["fetched"] = "2026-12-08T09:00:00Z"
+        out["forward"] = {k: f[k] for k in ("run", "init", "first_valid", "hourly", "step3", "step3_first_lead", "map",
+                                            "fetched")}
+    return out
 
 
 def test_drop_future():
@@ -60,6 +68,24 @@ def test_drop_future():
     init = datetime.datetime(2026, 11, 23, 0)
     allowed = [h for h in range(1, 361) if F.drop_future(init + datetime.timedelta(hours=h), today)]
     check(allowed and max(allowed) == 358, f"tek izpred 15 dni: zadnja dovoljena ura je +358 h, ne {max(allowed or [0])}")
+
+
+def test_forward_fetch():
+    names = ["20261208_00hr_01_preds", "20261208_03hr_01_preds", "20261207_18hr_01_preds", "20261208_06hr_01_preds",
+             "20261208_06hr_02_preds", "20261209_00hr_01_preds", "x"]
+    r = F.rank_full_runs(names, datetime.date(2026, 12, 8))
+    check([n for n, *_ in r] == ["20261208_06hr_02_preds", "20261208_06hr_01_preds", "20261208_00hr_01_preds",
+                                 "20261207_18hr_01_preds"],
+          f"rank_full_runs: samo 00/06/12/18, najnovejši prvi, ne prihodnji ({[n for n, *_ in r]})")
+    # tek 18 UTC prejšnji dan: lokalna polnoč 8. 12. = 23 UTC 7. 12. → +5 h
+    lf = F.forward_leads(datetime.datetime(2026, 12, 7, 18), datetime.date(2026, 12, 8))
+    check(lf[0] == 5 and lf[-1] == 360, f"forward_leads: od lokalne polnoči (+5) do +360 ({lf[0]}, {lf[-1]})")
+    lf = F.forward_leads(datetime.datetime(2026, 12, 8, 6), datetime.date(2026, 12, 8))
+    check(lf[0] == 1, "forward_leads: tek po polnoči začne pri +1")
+    now = datetime.datetime(2026, 12, 8, 10, tzinfo=datetime.timezone.utc)
+    check(G.forward_ok({"init": "2026-12-08T00:00Z", "hourly": {"t": [1]}}, now), "forward_ok: svež tek")
+    check(not G.forward_ok({"init": "2026-12-05T00:00Z", "hourly": {"t": [1]}}, now), "forward_ok: star tek ne")
+    check(not G.forward_ok(None, now), "forward_ok: brez napovedi")
 
 
 def test_convert():
@@ -121,13 +147,23 @@ def test_page_build():
     d = synthetic()
     tmp = tempfile.mkdtemp()
     try:
-        body, win, days, s3 = G.build_body(d, {1: [], 2: [], 3: []}, {}, {}, datetime.date(2026, 12, 8))
+        body, ctx = G.build_body(d, {1: [], 2: [], 3: []}, {}, {}, datetime.date(2026, 12, 8))
+        check(ctx["f"] is None and "Sveža napoved trenutno ni na voljo" in body, "stran brez napovedi naprej: samo preverba")
         check(G.EXPERIMENTAL.split(".")[0] in body, "stran: manjka oznaka »eksperimentalno, ni validirano«")
         check("© Google LLC" in body and "creativecommons.org/licenses/by/4.0" in body and "Spremembe:" in body,
               "stran: manjka navedba © Google LLC, CC BY 4.0 ali opis sprememb")
         check("indoor" not in body.lower(), "stran: notranje meritve")
-        data = G.client_data(d, win, s3, {1: [], 2: [], 3: []})
-        check(data["map"]["poly"] and data["map"]["cities"], "client_data: obris in kraji iz app.js")
+        data = G.client_data(ctx, {1: [], 2: [], 3: []})
+        check(data["mpoly"] and data["mcities"] and data["maps"]["vceraj"], "client_data: obris, kraji, zemljevid včeraj")
+        df = synthetic(forward=True)
+        now = datetime.datetime(2026, 12, 8, 10, tzinfo=datetime.timezone.utc)
+        body, ctx = G.build_body(df, {1: [], 2: [], 3: []}, {}, {}, datetime.date(2026, 12, 8), now)
+        check(ctx["f"] and ctx["f"]["days"][0]["date"] == datetime.date(2026, 12, 8), "napoved naprej: prvi dan je danes")
+        check(">Danes<" in body and ">Jutri<" in body, "napoved naprej: kartici Danes in Jutri")
+        check('class="wn-nowl"' in body and 'data-set="f"' in body, "napoved naprej: oznaka zdaj in nabor f v grafih")
+        check('id="preverba"' in body and "izmerjeno" in body, "napoved naprej: preverba izpred 15 dni ostane")
+        data = G.client_data(ctx, {1: [], 2: [], 3: []})
+        check(data.get("f") and set(data["maps"]) == {"jutri", "vceraj"}, "client_data: nabor f in zemljevida jutri/včeraj")
         check(len(G.TITLE) <= 60, f"naslov > 60 znakov ({len(G.TITLE)})")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
@@ -150,8 +186,8 @@ def test_committed_page():
     t0 = G.parse_utc(data["t0"])
     last = (t0 + datetime.timedelta(hours=len(data["h"]["t"]) - 1)).astimezone(G.TZ).date()
     check(last < day, f"committana stran: zadnja ura napovedi ({last}) ni pred dnem objave ({day})")
-    if data.get("map"):
-        check(datetime.date.fromisoformat(data["map"]["day"]) < day, "committana stran: zemljevid ni za preteklost")
+    if (data.get("maps") or {}).get("vceraj"):
+        check(datetime.date.fromisoformat(data["maps"]["vceraj"]["day"]) < day, "committana stran: včerajšnji zemljevid")
     check("© Google LLC" in html and "CC BY 4.0" in html, "committana stran: navedba licence")
     check("eksperimentalni" in html, "committana stran: oznaka eksperimentalno")
     dp = os.path.join(ROOT, "data", "wn3-page.json")
@@ -175,7 +211,7 @@ def test_js():
 
 
 if __name__ == "__main__":
-    for fn in (test_drop_future, test_convert, test_assert_past, test_logic, test_page_build, test_committed_page, test_js):
+    for fn in (test_drop_future, test_forward_fetch, test_convert, test_assert_past, test_logic, test_page_build, test_committed_page, test_js):
         fn()
     if FAILS:
         print(f"✗ {len(FAILS)} napak")

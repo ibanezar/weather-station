@@ -116,7 +116,7 @@ REGISTER = [
      "test-napovedi-daily.yml → log_claef_snow.py"),
     ("Dnevnik: WeatherNext 3 (zajem z zamikom 4 dni)", "data/wn3-forward-log.csv", "csvcol", "issued_at", 168,
      "wn3-log.yml → log_wn3.py"),
-    ("Stran /weathernext/ (WN3 izpred 15 dni)", "data/wn3-page.json", "ts", "generated", 60,
+    ("Stran /weathernext/ (WN3, napoved in preverba)", "data/wn3-page.json", "ts", "generated", 60,
      "wn3-log.yml → fetch_wn3_page.py, generate_weathernext_page.py"),
     ("Dnevnik: ansambli (zajem naprej)", "data/ensemble-forward-log.csv", "csvcol", "issued_at", 60,
      "test-napovedi-daily.yml → log_ensemble_forecasts.py"),

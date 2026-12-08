@@ -2,22 +2,26 @@
 """
 tools/fetch_wn3_page.py — podatki za stran /weathernext/ (8. 12. 2026)
 
-SAMO PRETEKLI PODATKI. Googlovi pogoji (docs/wn3-pogoji.md): napoved WN3 za čas pred manj kot 1 uro ali za prihodnost
-je »Real-Time Experimental Data« in se nespremenjena ne sme javno deliti (tudi ne kot graf ali izrez); starejša je CC BY 4.0.
-Repozitorij in stran sta javna, zato skripta vzame tek, katerega 15 dni je že mimo (init 00 UTC pred `RUN_AGE_DAYS`
-dnevi), in iz njega zavrže vsako uro z lokalnim datumom od danes naprej (`drop_future()`, isto merilo kot
-`log_wn3.drop_realtime`). Zemljevid je za VČERAJ iz teka dan prej (napoved D+1). Brez tega pravila stran ne sme nastati.
+Dva dela v `data/wn3-page.json`:
+
+1. NAPOVED ZA NAPREJ (`forward`, od 8. 12. 2026): najnovejši popoln tek ob 00/06/12/18 UTC (ti segajo +360 h; vmesni teki
+   samo 48 h), urno od lokalne polnoči danes do konca teka, in zemljevid Slovenije za JUTRI. To so »Real-Time Experimental
+   Data«; Filip je 8. 12. 2026 odločil, da jih stran prikaže (pravi, da ima Googlovo dovoljenje; pisnega v pošti ni, glej
+   docs/wn3-pogoji.md). Ob napaki ostane prejšnji `forward` iz datoteke (generator ga ne prikaže, če je prestar).
+2. PRETEKLO (ključi na vrhu, kot prej): tek 00 UTC izpred `RUN_AGE_DAYS` dni, iz katerega se zavrže vsaka ura z lokalnim
+   datumom od danes naprej (`drop_future()`), in zemljevid za VČERAJ iz teka dan prej (D+1). Ta del je CC BY 4.0 in služi
+   primerjavi z meritvami IREICA1.
 
 Iz Googlove statistične zbirke WeatherNext 3 (Cloud Storage Zarr, `gs://weathernext3_statistics_spatial/…`, glej
-tools/log_wn3.py) zapiše `data/wn3-page.json`:
+tools/log_wn3.py) vsak del vsebuje:
 
-- celica Rečice, urno do +360 h: temperatura 2 m in rosišče na mreži 0,05° (»station head«, celica `CELL_0P05` iz
+- celica Rečice, urno: temperatura 2 m in rosišče na mreži 0,05° (»station head«, celica `CELL_0P05` iz
   log_wn3.py, NE najbližje vozlišče: to je na pobočju), z ansamblskimi kvantili p10/p25/p75/p90; padavine 0,1° (povprečje,
   p50, p75, p90);
 - celica Rečice, vsake 3 ure: veter 10 m (hitrost, povprečje in p90, smer iz povprečnih komponent), oblačnost (skupna, nizka,
   srednja, visoka), tlak na morski gladini (povprečje, p10, p90), sončno obsevanje;
-- zemljevid Slovenije za včerajšnji lokalni dan (tek predvčerajšnjim, D+1): najnižja in najvišja temperatura (0,05°, iz
-  urnih povprečij ansambla) in vsota padavin (0,1°, vsota urnih povprečij).
+- zemljevid Slovenije za en lokalni dan: najnižja in najvišja temperatura (0,05°, iz urnih povprečij ansambla) in vsota
+  padavin (0,1°, vsota urnih povprečij).
 
 Vse so ansamblske statistike 64 članov, ki jih objavi Google; skripta jih ne preračunava (razen enot in dnevnih vsot na
 zemljevidu). Kvantilov dnevnega ekstrema iz urnih kvantilov ni mogoče dobiti; zato jih stran ne trdi.
@@ -42,6 +46,8 @@ OUT_PATH = os.path.join(W.ROOT, "data", "wn3-page.json")
 RUN_AGE_DAYS = 15                   # init 00 UTC pred 15 dnevi: +360 h = danes 00 UTC; ure od danes naprej se zavržejo
 MAX_LEAD = 360
 STEP3 = 3
+FULL_HOURS = (0, 6, 12, 18)         # teki s +360 h (vmesni teki imajo samo 48 h)
+MAX_TRY_FWD = 6                     # koliko najnovejših tekov preverimo za napoved naprej
 
 # Slovenija z robom (zemljevid; pokrije okvir reliefa zima/snezna-karta/relief.webp): lat 45,35–46,95, lon 13,25–16,75
 MAP_BBOX = (45.35, 46.95, 13.25, 16.75)
@@ -88,6 +94,28 @@ def convert(key, v):
 def past_run_date(today_local, age=RUN_AGE_DAYS):
     """Datum teka 00 UTC, katerega 15 dni je mimo do današnjega lokalnega dne."""
     return today_local - datetime.timedelta(days=age)
+
+
+def rank_full_runs(names, today):
+    """Teki ob 00/06/12/18 UTC (do vključno `today`), najnovejši prvi: [(ime, datum, ura, idx)]. Ob več mapah istega teka
+    zmaga najvišji idx."""
+    found = []
+    for n in names:
+        p = W.parse_init(n)
+        if not p or p[1] not in FULL_HOURS or p[0] > today:
+            continue
+        found.append(((p[0], p[1], p[2]), n, p))
+    found.sort(key=lambda x: x[0], reverse=True)
+    return [(n, p[0], p[1], p[2]) for _, n, p in found]
+
+
+def forward_leads(init_dt, today_local, tz=W.TZ, max_lead=MAX_LEAD):
+    """Vodilne ure od lokalne polnoči današnjega dne (ali +1 h, če je tek poznejši) do konca teka."""
+    from zoneinfo import ZoneInfo
+    z = ZoneInfo(tz)
+    midnight = datetime.datetime(today_local.year, today_local.month, today_local.day, tzinfo=z)
+    start = (midnight.astimezone(datetime.timezone.utc).replace(tzinfo=None) - init_dt).total_seconds() / 3600
+    return list(range(max(1, int(math.ceil(start))), max_lead + 1))
 
 
 def drop_future(valid_utc, today_local, tz=W.TZ):
@@ -179,6 +207,80 @@ def read_map(ds, var, lat_dim, lon_dim, leads, how):
     return meta
 
 
+def latest_full_run(today):
+    """(ds, ime, init_dt) najnovejšega popolnega teka s +360 h. Najprej izpis map, sicer kandidati po imenu."""
+    try:
+        ranked = rank_full_runs(W.list_inits(), today)
+    except Exception as e:
+        print(f"  izpis map: {type(e).__name__}: {str(e)[:120]}", file=sys.stderr)
+        ranked = []
+    if not ranked:
+        names = [n for h in FULL_HOURS for n in W.candidate_names(today, h)]
+        ranked = rank_full_runs(names, today)
+    errs = []
+    for name, d, h, _ in ranked[:MAX_TRY_FWD]:
+        try:
+            ds = W.open_init(name)
+            import numpy as np
+            last = int(ds["lead_time"].values.max() / np.timedelta64(1, "h"))
+            if last < MAX_LEAD:
+                errs.append(f"{name}: samo +{last} h")
+                continue
+            if W.is_complete(ds):
+                return ds, name, datetime.datetime(d.year, d.month, d.day, h)
+            print(f"  preskočen {name}: podatki še niso zapisani")
+        except Exception as e:
+            errs.append(f"{name}: {type(e).__name__}: {str(e)[:100]}")
+    raise RuntimeError("ni popolnega teka za napoved naprej: " + " | ".join(errs[:4]))
+
+
+def fetch_part(ds, name, init_dt, leads1):
+    """Urne in 3-urne vrednosti v celici Rečice za dane vodilne ure (skupna oblika za oba dela strani)."""
+    leads3 = [h for h in leads1 if h % STEP3 == 0]
+    t = time.time()
+    h05, glat05, glon05 = read_point(ds, HOURLY_05, "lat_0p05", "lon_0p05", W.CELL_0P05, leads1)
+    if abs(glat05 - W.CELL_0P05[0]) > 0.01 or abs(glon05 - W.CELL_0P05[1] % 360) > 0.01:
+        raise RuntimeError(f"celica 0,05° ({glat05}, {glon05}) ni {W.CELL_0P05}")
+    h01, glat01, glon01 = read_point(ds, HOURLY_01, "lat_0p1", "lon_0p1", (W.LAT, W.LON), leads1)
+    s3, _, _ = read_point(ds, STEP3_01, "lat_0p1", "lon_0p1", (W.LAT, W.LON), leads3)
+    filled = sum(v is not None for v in h05["t"])
+    if filled < len(leads1) * 0.9:
+        raise RuntimeError(f"temperatura ima samo {filled}/{len(leads1)} vrednosti")
+    print(f"  {name}: {len(leads1)} ur, {time.time() - t:.0f} s")
+    return {
+        "run": name,
+        "init": init_dt.strftime("%Y-%m-%dT%H:00Z"),
+        "cell_t": [round(glat05, 3), round(((glon05 + 180) % 360) - 180, 3)],
+        "cell_p": [round(glat01, 3), round(((glon01 + 180) % 360) - 180, 3)],
+        "first_valid": (init_dt + datetime.timedelta(hours=leads1[0])).strftime("%Y-%m-%dT%H:00Z"),
+        "hourly": {**h05, **h01},
+        "step3": s3,
+        "step3_first_lead": leads3[0],
+    }
+
+
+def day_map(ds, name, init_dt, day):
+    ml = map_day_leads(init_dt, day)
+    if not ml:
+        return None
+    tmap = read_map(ds, HOURLY_05["t"], "lat_0p05", "lon_0p05", ml, "minmax")
+    pmap = read_map(ds, HOURLY_01["pr"], "lat_0p1", "lon_0p1", ml, "sum")
+    return {"day": day.isoformat(), "run": name, "t": tmap, "p": pmap}
+
+
+def fetch_forward(today):
+    ds, name, init_dt = latest_full_run(today)
+    leads = forward_leads(init_dt, today)
+    part = fetch_part(ds, name, init_dt, leads)
+    try:
+        part["map"] = day_map(ds, name, init_dt, today + datetime.timedelta(days=1))
+    except Exception as e:
+        print(f"  zemljevid za jutri: {type(e).__name__}: {str(e)[:160]}", file=sys.stderr)
+        part["map"] = None
+    part["fetched"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return part
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=OUT_PATH)
@@ -237,9 +339,24 @@ def main():
     except Exception as e:
         print(f"  zemljevid {yday}: {type(e).__name__}: {str(e)[:160]}", file=sys.stderr)
 
+    forward = None
+    try:
+        t = time.time()
+        forward = fetch_forward(today)
+        print(f"  napoved naprej {forward['run']}: {time.time() - t:.0f} s")
+    except Exception as e:
+        print(f"✗ napoved naprej: {type(e).__name__}: {str(e)[:200]}", file=sys.stderr)
+        try:
+            forward = (json.load(open(args.out, encoding="utf-8")) or {}).get("forward")
+            if forward:
+                print(f"  ostane prejšnja napoved naprej ({forward.get('run')})", file=sys.stderr)
+        except (OSError, ValueError):
+            forward = None
+
     out = {
         "source": "Google DeepMind / Google Research WeatherNext 3 (statistična zbirka, 64 članov)",
-        "license": "CC BY 4.0 (pretekli podatki, © Google LLC)",
+        "license": "Pretekli podatki CC BY 4.0 (© Google LLC); napoved naprej: GDM Real-Time Weather Forecasting "
+                   "Experimental Data Terms of Use",
         "generated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "run": name,
         "init": init_dt.strftime("%Y-%m-%dT%H:00Z"),
@@ -250,6 +367,7 @@ def main():
         "step3": s3,
         "step3_first_lead": leads3[0],
         "map": maps,
+        "forward": forward,
     }
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     tmp = args.out + ".tmp"
