@@ -2,16 +2,22 @@
 """
 tools/fetch_wn3_page.py — podatki za stran /weathernext/ (8. 12. 2026)
 
+SAMO PRETEKLI PODATKI. Googlovi pogoji (docs/wn3-pogoji.md): napoved WN3 za čas pred manj kot 1 uro ali za prihodnost
+je »Real-Time Experimental Data« in se nespremenjena ne sme javno deliti (tudi ne kot graf ali izrez); starejša je CC BY 4.0.
+Repozitorij in stran sta javna, zato skripta vzame tek, katerega 15 dni je že mimo (init 00 UTC pred `RUN_AGE_DAYS`
+dnevi), in iz njega zavrže vsako uro z lokalnim datumom od danes naprej (`drop_future()`, isto merilo kot
+`log_wn3.drop_realtime`). Zemljevid je za VČERAJ iz teka dan prej (napoved D+1). Brez tega pravila stran ne sme nastati.
+
 Iz Googlove statistične zbirke WeatherNext 3 (Cloud Storage Zarr, `gs://weathernext3_statistics_spatial/…`, glej
-tools/log_wn3.py) prebere ZADNJI POPOLN tek z obzorjem 15 dni (00, 06, 12 ali 18 UTC) in zapiše `data/wn3-page.json`:
+tools/log_wn3.py) zapiše `data/wn3-page.json`:
 
 - celica Rečice, urno do +360 h: temperatura 2 m in rosišče na mreži 0,05° (»station head«, celica `CELL_0P05` iz
   log_wn3.py, NE najbližje vozlišče: to je na pobočju), z ansamblskimi kvantili p10/p25/p75/p90; padavine 0,1° (povprečje,
   p50, p75, p90);
 - celica Rečice, vsake 3 ure: veter 10 m (hitrost, povprečje in p90, smer iz povprečnih komponent), oblačnost (skupna, nizka,
   srednja, visoka), tlak na morski gladini (povprečje, p10, p90), sončno obsevanje;
-- zemljevid Slovenije za jutrišnji lokalni dan: najnižja in najvišja temperatura (0,05°, iz urnih povprečij ansambla) in
-  vsota padavin (0,1°, vsota urnih povprečij).
+- zemljevid Slovenije za včerajšnji lokalni dan (tek predvčerajšnjim, D+1): najnižja in najvišja temperatura (0,05°, iz
+  urnih povprečij ansambla) in vsota padavin (0,1°, vsota urnih povprečij).
 
 Vse so ansamblske statistike 64 članov, ki jih objavi Google; skripta jih ne preračunava (razen enot in dnevnih vsot na
 zemljevidu). Kvantilov dnevnega ekstrema iz urnih kvantilov ni mogoče dobiti; zato jih stran ne trdi.
@@ -19,7 +25,7 @@ Overjanje in dostop: isto kot log_wn3.py (servisni račun, GOOGLE_APPLICATION_CR
 datoteka in skripta konča z 1.
 
 Usage:
-  python3 tools/fetch_wn3_page.py [--out data/wn3-page.json] [--hours 360]
+  python3 tools/fetch_wn3_page.py [--out data/wn3-page.json]
 """
 import argparse
 import datetime
@@ -33,7 +39,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import log_wn3 as W  # noqa: E402
 
 OUT_PATH = os.path.join(W.ROOT, "data", "wn3-page.json")
-RUN_HOURS = (18, 12, 6, 0)          # teki s 15-dnevnim obzorjem (vmesni imajo samo 48 h)
+RUN_AGE_DAYS = 15                   # init 00 UTC pred 15 dnevi: +360 h = danes 00 UTC; ure od danes naprej se zavržejo
 MAX_LEAD = 360
 STEP3 = 3
 
@@ -79,26 +85,18 @@ def convert(key, v):
     return round(v, 2)
 
 
-def rank_runs(names, today, hours=RUN_HOURS):
-    """Mape tekov z danimi urami, najnovejše prve (datum, ura, idx). Vrne [(ime, datum, ura, idx)]."""
-    found = []
-    for n in names:
-        p = W.parse_init(n)
-        if not p or p[1] not in hours or p[0] > today:
-            continue
-        found.append(((p[0], p[1], p[2]), n, p))
-    found.sort(key=lambda x: x[0], reverse=True)
-    return [(n, p[0], p[1], p[2]) for _, n, p in found]
+def past_run_date(today_local, age=RUN_AGE_DAYS):
+    """Datum teka 00 UTC, katerega 15 dni je mimo do današnjega lokalnega dne."""
+    return today_local - datetime.timedelta(days=age)
 
 
-def candidates(today, hours=RUN_HOURS, days_back=2):
-    out = []
-    for back in range(days_back + 1):
-        d = today - datetime.timedelta(days=back)
-        for h in hours:
-            for i in (1, 2, 3):
-                out.append(f"{d.strftime('%Y%m%d')}_{h:02d}hr_{i:02d}_preds")
-    return out
+def drop_future(valid_utc, today_local, tz=W.TZ):
+    """True za ure, ki jih SMEMO objaviti: lokalni datum veljavnosti je pred današnjim (dan se je končal) IN čas je vsaj
+    1 h v preteklosti. Drugo so po Googlovih pogojih realni podatki (docs/wn3-pogoji.md)."""
+    from zoneinfo import ZoneInfo
+    now = datetime.datetime.now(datetime.timezone.utc)
+    v = valid_utc.replace(tzinfo=datetime.timezone.utc) if valid_utc.tzinfo is None else valid_utc
+    return v.astimezone(ZoneInfo(tz)).date() < today_local and v <= now - datetime.timedelta(hours=1)
 
 
 def map_day_leads(init_dt, day, tz=W.TZ):
@@ -120,27 +118,19 @@ def grid_meta(lats, lons):
 
 # ── branje zbirke ──────────────────────────────────────────────────────────────────────────────────────────
 
-def find_run(today):
-    errs, ranked = [], []
-    try:
-        ranked = rank_runs(W.list_inits(), today)
-    except Exception as e:
-        errs.append(f"izpis map: {type(e).__name__}: {str(e)[:160]}")
-    if not ranked:
-        ranked = [(n, *W.parse_init(n)) for n in candidates(today)]
-    tried = 0
-    for name, d, h, i in ranked:
-        if tried >= 8:
-            break
-        tried += 1
+def open_run(d, hour=0):
+    """Popoln tek danega datuma (00 UTC); poskusi idx 01–03. Vrne (ds, ime) ali vrže napako."""
+    errs = []
+    for i in (1, 2, 3):
+        name = f"{d.strftime('%Y%m%d')}_{hour:02d}hr_{i:02d}_preds"
         try:
             ds = W.open_init(name)
             if W.is_complete(ds):
-                return ds, name, d, h
-            print(f"preskočen {name}: podatki še niso zapisani")
+                return ds, name
+            errs.append(f"{name}: nepopoln")
         except Exception as e:
-            errs.append(f"{name}: {type(e).__name__}: {str(e)[:120]}")
-    raise RuntimeError("ne najdem popolnega 15-dnevnega teka. " + " | ".join(errs[:6]))
+            errs.append(f"{name}: {type(e).__name__}: {str(e)[:100]}")
+    raise RuntimeError(" | ".join(errs))
 
 
 def read_point(ds, names, lat_dim, lon_dim, cell, leads):
@@ -192,25 +182,25 @@ def read_map(ds, var, lat_dim, lon_dim, leads, how):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=OUT_PATH)
-    ap.add_argument("--hours", type=int, default=MAX_LEAD)
     args = ap.parse_args()
+    W.preload_libs()
     try:
         import dask
         dask.config.set(scheduler="threads", num_workers=16)
     except Exception:
         pass
-    today = datetime.datetime.now(datetime.timezone.utc).date()
+    today = W.local_today()
     t0 = time.time()
+    run_date = past_run_date(today)
     try:
-        ds, name, init_date, hour = find_run(today)
+        ds, name = open_run(run_date)
     except Exception as e:
-        print(f"✗ {e}", file=sys.stderr)
+        print(f"✗ tek {run_date}: {e}", file=sys.stderr)
         return 1
-    init_dt = datetime.datetime(init_date.year, init_date.month, init_date.day, hour)
-    print(f"uporabljam {name} (init {init_date} {hour:02d} UTC)")
-    hours = max(3, min(args.hours, MAX_LEAD))
-    leads1 = list(range(1, hours + 1))
-    leads3 = list(range(STEP3, hours + 1, STEP3))
+    init_dt = datetime.datetime(run_date.year, run_date.month, run_date.day, 0)
+    leads1 = [h for h in range(1, MAX_LEAD + 1) if drop_future(init_dt + datetime.timedelta(hours=h), today)]
+    leads3 = [h for h in leads1 if h % STEP3 == 0]
+    print(f"uporabljam {name}: {len(leads1)} preteklih ur (do {init_dt + datetime.timedelta(hours=leads1[-1])} UTC)")
 
     t = time.time()
     h05, glat05, glon05 = read_point(ds, HOURLY_05, "lat_0p05", "lon_0p05", W.CELL_0P05, leads1)
@@ -230,34 +220,35 @@ def main():
         print(f"✗ temperatura ima samo {filled}/{len(leads1)} vrednosti", file=sys.stderr)
         return 1
 
-    from zoneinfo import ZoneInfo
-    local_today = datetime.datetime.now(ZoneInfo(W.TZ)).date()
     maps = None
-    for k in (1, 0):
-        day = local_today + datetime.timedelta(days=k)
-        ml = map_day_leads(init_dt, day)
-        if ml:
-            try:
-                t = time.time()
-                tmap = read_map(ds, HOURLY_05["t"], "lat_0p05", "lon_0p05", ml, "minmax")
-                pmap = read_map(ds, HOURLY_01["pr"], "lat_0p1", "lon_0p1", ml, "sum")
-                maps = {"day": day.isoformat(), "t": tmap, "p": pmap}
-                print(f"  zemljevid {day}: {tmap['ny']}×{tmap['nx']} (0,05°), {pmap['ny']}×{pmap['nx']} (0,1°), "
-                      f"{time.time() - t:.0f} s")
-            except Exception as e:
-                print(f"  zemljevid {day}: {type(e).__name__}: {str(e)[:160]}", file=sys.stderr)
-            break
+    yday = today - datetime.timedelta(days=1)
+    mrun = yday - datetime.timedelta(days=1)
+    try:
+        mds, mname = open_run(mrun)
+        minit = datetime.datetime(mrun.year, mrun.month, mrun.day, 0)
+        ml = map_day_leads(minit, yday)
+        if ml and all(drop_future(minit + datetime.timedelta(hours=h), today) for h in ml):
+            t = time.time()
+            tmap = read_map(mds, HOURLY_05["t"], "lat_0p05", "lon_0p05", ml, "minmax")
+            pmap = read_map(mds, HOURLY_01["pr"], "lat_0p1", "lon_0p1", ml, "sum")
+            maps = {"day": yday.isoformat(), "run": mname, "t": tmap, "p": pmap}
+            print(f"  zemljevid {yday} (tek {mname}): {tmap['ny']}×{tmap['nx']} (0,05°), {pmap['ny']}×{pmap['nx']} (0,1°), "
+                  f"{time.time() - t:.0f} s")
+    except Exception as e:
+        print(f"  zemljevid {yday}: {type(e).__name__}: {str(e)[:160]}", file=sys.stderr)
 
     out = {
         "source": "Google DeepMind / Google Research WeatherNext 3 (statistična zbirka, 64 članov)",
+        "license": "CC BY 4.0 (pretekli podatki, © Google LLC)",
         "generated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "run": name,
         "init": init_dt.strftime("%Y-%m-%dT%H:00Z"),
         "cell_t": [round(glat05, 3), round(((glon05 + 180) % 360) - 180, 3)],
         "cell_p": [round(glat01, 3), round(((glon01 + 180) % 360) - 180, 3)],
-        "first_valid": (init_dt + datetime.timedelta(hours=1)).strftime("%Y-%m-%dT%H:00Z"),
+        "first_valid": (init_dt + datetime.timedelta(hours=leads1[0])).strftime("%Y-%m-%dT%H:00Z"),
         "hourly": {**h05, **h01},
         "step3": s3,
+        "step3_first_lead": leads3[0],
         "map": maps,
     }
     os.makedirs(os.path.dirname(args.out), exist_ok=True)

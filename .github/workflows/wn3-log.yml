@@ -4,17 +4,20 @@ name: WeatherNext 3 — zajem napovedi za Rečico
 # data/wn3-forward-log.csv; teče dnevno (cron) in ročno. `backfill` iz arhiva zbirke doda tek 00 UTC za vsak dan v obdobju
 # (ponovni zagon je varen). Zbirka objavi mapo teka pred koncem zapisa, zato log_wn3.py preskoči nepopoln tek in vzame
 # prejšnjega (init_time je v vsaki vrstici). Vrstica v REGISTER (tools/check_freshness.py) spremlja svežino.
+# `page` (in vsak samodejni tek) sestavi stran /weathernext/ iz teka, katerega 15 dni je že mimo (fetch_wn3_page.py,
+# generate_weathernext_page.py): samo pretekli podatki, CC BY 4.0 (docs/wn3-pogoji.md).
 on:
   schedule:
     - cron: '40 9 * * *'
+    - cron: '20 21 * * *'
   workflow_dispatch:
     inputs:
       mode:
-        description: 'probe = samo preveri dostop in strukturo; log = zapiši napovedi v CSV; backfill = za nazaj iz arhiva zbirke'
+        description: 'probe = samo preveri dostop in strukturo; log = zapiši napovedi v CSV; backfill = za nazaj iz arhiva zbirke; page = samo stran /weathernext/'
         required: true
         default: 'probe'
         type: choice
-        options: [probe, log, backfill]
+        options: [probe, log, backfill, page]
       days:
         description: 'Koliko lokalnih dni naprej (1–7; za log in backfill)'
         required: false
@@ -93,7 +96,8 @@ jobs:
           MINUTE: ${{ github.event.inputs.minute || '300' }}
         run: |
           set -euo pipefail
-          [[ "$MODE" =~ ^(probe|log|backfill)$ ]] || { echo "::error::mode: probe, log ali backfill"; exit 1; }
+          [[ "$MODE" =~ ^(probe|log|backfill|page)$ ]] || { echo "::error::mode: probe, log, backfill ali page"; exit 1; }
+          if [ "$MODE" = "page" ]; then echo "page: samo stran /weathernext/ (naslednji korak)"; exit 0; fi
           [[ "$DAYS" =~ ^[1-7]$ ]] || { echo "::error::days: 1–7"; exit 1; }
           out="$RUNNER_TEMP/wn3.txt"
           if [ "$MODE" = "probe" ]; then
@@ -123,6 +127,28 @@ jobs:
             echo '`tmax_c`/`tmin_c` sta največ/najmanj ensemblskega povprečja urnih vrednosti. Javni prikaz: /test-napovedi/ (z opozorilom, da so Googlovi podatki eksperimentalni).'
           } >> "$GITHUB_STEP_SUMMARY"
 
+      # Stran /weathernext/: 15-dnevni tek izpred 15 dni (vse ure že mimo) + zemljevid za včeraj, ob meritvah IREICA1.
+      # fetch_wn3_page.py in generator zavrneta vsako uro z današnjim datumom ali pozneje (Googlovi pogoji). Napaka strani
+      # ne podre zajema v dnevnik (continue-on-error); stara stran ostane.
+      - name: Stran /weathernext/ (zajem + generiranje)
+        if: ${{ (github.event.inputs.mode || 'log') == 'log' || github.event.inputs.mode == 'page' }}
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/wn3-page.txt"
+          ok=1
+          { python3 -I tools/fetch_wn3_page.py && python3 tools/generate_weathernext_page.py \
+            && python3 tools/test_weathernext_page.py; } > "$out" 2>&1 || ok=0
+          { echo "## Stran /weathernext/"; echo; echo '```'; tail -40 "$out"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$ok" = 0 ]; then
+            # nič od tega teka ne gre v commit: stara stran ostane
+            for f in data/wn3-page.json weathernext/index.html; do
+              if git ls-files --error-unmatch "$f" >/dev/null 2>&1; then git checkout -- "$f"; else rm -f "$f"; fi
+            done
+            cat "$out"
+            exit 1
+          fi
+
       - name: Shrani izpis (samo probe)
         if: ${{ always() && (github.event.inputs.mode || 'log') == 'probe' }}
         uses: actions/upload-artifact@v4
@@ -137,18 +163,19 @@ jobs:
         run: |
           git config user.name  "meteorec-bot"
           git config user.email "bot@meteorec.si"
-          for p in data/wn3-forward-log.csv data/wn3-archive.csv; do
+          for p in data/wn3-forward-log.csv data/wn3-archive.csv data/wn3-page.json weathernext/index.html; do
             if [ -e "$p" ]; then git add "$p"; fi
           done
           git diff --cached --quiet && echo "Ni sprememb." && exit 0
           git commit -m "wn3: zajem napovedi $(date -u +%Y-%m-%d) [skip ci]"
+          branch="${GITHUB_REF_NAME}"
           for i in 1 2 3 4 5; do
-            if git push; then
+            if git push origin "HEAD:${branch}"; then
               exit 0
             fi
-            echo "Push zavrnjen (poskus $i/5) -- rebase na najnovejši main in ponovni poskus …"
-            git fetch origin main
-            git rebase origin/main
+            echo "Push zavrnjen (poskus $i/5) -- rebase na najnovejši ${branch} in ponovni poskus …"
+            git fetch origin "${branch}"
+            git rebase "origin/${branch}"
             sleep $((i * 3))
           done
           echo "Push ni uspel po 5 poskusih." >&2

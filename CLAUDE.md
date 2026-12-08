@@ -1074,6 +1074,16 @@ drug ob drugem ali razlika A − B (diverging lestvica); dotik karte pokaže vre
   (proxy 403, imena parametrov so iz `…/metadata`): **po deployu preveri `/modeli-karta.json` in `/modeli-karta2.json` (model `claef`, `failed` prazen; oblačnost med 0 in 100,
   tlak okoli 1000 hPa, sunki smiselni) in zavihek Modelske karte**.
 
+## WeatherNext 3 pod drobnogledom (`/weathernext/`, 8. 12. 2026)
+
+Stran samo s podatki Google WeatherNext 3 (Filip: »samo s podatki iz weathernext«), postavljenimi ob meritve IREICA1. **Kaže samo PRETEKLE napovedi**: Googlovi pogoji za realne podatke (`docs/wn3-pogoji.md`) javnega prikaza nespremenjene napovedi za danes in naprej ne dovoljujejo (tudi ne kot graf, izrez ali izbor ur); podatki za čas pred več kot 1 uro so CC BY 4.0. Prva različica (15 dni naprej) je bila zato zavrnjena, preden je šla ven; tek na veji je bil preklican pred commitom.
+
+- **Zajem** `tools/fetch_wn3_page.py` (korak v `wn3-log.yml`, dvakrat na dan in način `page`): tek 00 UTC izpred `RUN_AGE_DAYS` = 15 dni (vse ure že mimo), celica `CELL_0P05` (dno doline, ne najbližje vozlišče), urno temperatura in rosišče 0,05° s p10/p25/p75/p90, padavine 0,1° (povprečje, p50/p75/p90), na 3 ure veter, oblačnost po slojih, tlak (p10/p90), obsevanje; zemljevid Slovenije za **včeraj** iz teka predvčerajšnjim (D+1). `drop_future()` zavrže vsako uro z lokalnim datumom od danes ali mlajšo od 1 h. Izhod `data/wn3-page.json` (CC BY 4.0).
+- **Generator** `tools/generate_weathernext_page.py` + ročno pisana `weathernext/wn.css`, `wn.js` (`?v=` pečat): 01 pahljača temperature (povprečje, pasova 50/80 % članov, bela = izmerjeno), 02 dnevi (razpon napovedi, bele črtice = izmerjena Tmin/Tmax, »zadetek« = delež ur v pasu 80 %), 03 padavine po urah (povprečje, p90, izmerjeno, trak deleža članov iz kvantilov), 04 oblaki po slojih + sonce (napovedano/izmerjeno), 05 veter in tlak, 06 pol širine pasu 80 % proti dejanski napaki, 07 zemljevid (canvas na reliefu `zima/snezna-karta/relief.webp`, Tmin/Tmax/padavine), 08 D+1..D+3 od izida (`wn3-forward-log.csv`). `assert_past()` pade, če je v podatkih kaj z današnjim datumom ali pozneje. Na ozkem zaslonu grafi drsijo vodoravno (`.wn-scroll`, dostopna regija).
+- **Obvezno na strani**: oznaka »eksperimentalni, niso validirani za rabo v praksi« (pod herom) in navedba `ATTRIBUTION` (© Google LLC, povezava na CC BY 4.0, opis sprememb). Meritev je vedno bela; barve serij so preverjene z `validate_palette.js` na podlagi #0b1424. »Delež članov s padavinami« je razred iz kvantilov (vsaj 50/25/10 %), ne verjetnost; dnevni razpon (p10/p90 urnih vrednosti) ni kvantil dnevnega ekstrema; vrsta padavin je ocena iz temperature (pravilo `precipKind`).
+- Ob napaki zajema ali testa korak obnovi stari `data/wn3-page.json` in stran (nič od teka ne gre v commit). Vrstica v `REGISTER` (60 h), `CORE`, `llms.txt`, `related_links()`. Test: `tools/test_weathernext_page.py` (v `parity.yml`).
+- **Ni narejeno:** napoved za naprej (zahteva pisno dovoljenje Googla, weathernext@google.com), arhiv več tekov (vsak dan se prepiše isti JSON), primerjava zemljevida z meritvami drugih postaj, OG slika strani.
+
 ## Primerjava modelov (`/primerjava-modelov/`, 7. 10. 2026)
 
 Zamisel je Neurje.si-jeva primerjava modelov (ICON-D2, ICON-EU, ALADIN/SI, C-LAEF 1 km), prirejena našim
