@@ -114,6 +114,8 @@ REGISTER = [
      "test-napovedi-daily.yml → log_profile_forecasts.py"),
     ("Dnevnik: sneg C-LAEF/ICON-D2 (zajem naprej)", "data/claef-snow-log.csv", "csvcol", "issued_at", 60,
      "test-napovedi-daily.yml → log_claef_snow.py"),
+    ("Dnevnik: WeatherNext 3 (zajem naprej)", "data/wn3-forward-log.csv", "csvcol", "issued_at", 72,
+     "wn3-log.yml → log_wn3.py"),
     ("Dnevnik: ansambli (zajem naprej)", "data/ensemble-forward-log.csv", "csvcol", "issued_at", 60,
      "test-napovedi-daily.yml → log_ensemble_forecasts.py"),
     ("Dnevnik: ARSO in Yr (zajem naprej)", "data/forecast-forward-log.csv", "csvcol", "issued_at", 60,

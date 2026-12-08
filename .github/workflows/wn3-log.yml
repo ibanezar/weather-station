@@ -1,11 +1,12 @@
 name: WeatherNext 3 — zajem napovedi za Rečico
 
-# Ročni zagon. Prvi korak je VEDNO `probe` (izpiše strukturo zbirke in čas branja, nič ne zapiše): potrdi, da servisni račun
-# (secret GCP_SA_KEY) sploh sme brati zbirko (Google ga mora dodati na seznam, obrazec WeatherNext Data Request).
-# `log` doda dnevne napovedi (D+1, D+2, init 00 UTC) v data/wn3-forward-log.csv. Na semafor in na nobeno stran ne gre nič:
-# Googlovi pogoji za realne podatke so odprti (CLAUDE.md, razdelek MTR). Dnevnega urnika še ni: dodaj ga šele, ko probe uspe,
-# in dodaj vrstico v REGISTER (tools/check_freshness.py).
+# `probe` (ročno) izpiše strukturo zbirke in čas branja, nič ne zapiše. `log` doda napovedi (D+1, D+2, init 00 UTC) v
+# data/wn3-forward-log.csv; teče dnevno (cron) in ročno. Zbirka objavi mapo teka pred koncem zapisa, zato log_wn3.py preskoči
+# nepopoln tek in vzame prejšnjega (init_time je v vsaki vrstici). Na semafor in na nobeno stran ne gre nič: Googlovi pogoji za
+# realne podatke so odprti (CLAUDE.md, razdelek MTR). Vrstica v REGISTER (tools/check_freshness.py) spremlja svežino.
 on:
+  schedule:
+    - cron: '40 9 * * *'
   workflow_dispatch:
     inputs:
       mode:
@@ -67,7 +68,7 @@ jobs:
 
       - name: Poženi
         env:
-          MODE: ${{ github.event.inputs.mode || 'probe' }}
+          MODE: ${{ github.event.inputs.mode || 'log' }}
           DAYS: ${{ github.event.inputs.days || '2' }}
         run: |
           set -euo pipefail
@@ -90,7 +91,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Shrani izpis (samo probe)
-        if: ${{ always() && (github.event.inputs.mode || 'probe') == 'probe' }}
+        if: ${{ always() && (github.event.inputs.mode || 'log') == 'probe' }}
         uses: actions/upload-artifact@v4
         with:
           name: wn3-probe
@@ -99,7 +100,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Commit & push (samo log)
-        if: ${{ (github.event.inputs.mode || 'probe') == 'log' }}
+        if: ${{ (github.event.inputs.mode || 'log') == 'log' }}
         run: |
           git config user.name  "meteorec-bot"
           git config user.email "bot@meteorec.si"
