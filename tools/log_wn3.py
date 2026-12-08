@@ -67,22 +67,25 @@ def parse_init(name):
     return d, int(m.group(2)), int(m.group(3))
 
 
-def pick_init(names, hour=0, on_or_before=None):
-    """Najnovejša mapa z dano uro tekа (UTC). `names` so zadnji segmenti poti. Vrne (ime, datum, ura, idx) ali None.
-    Ob več mapah isti dan in ure (različen idx) zmaga najvišji idx."""
-    best = None
+def rank_inits(names, hour=0, on_or_before=None):
+    """Vse mape z dano uro tekа, najnovejša prva (najprej datum, nato najvišji idx). Vrne [(ime, datum, ura, idx), ...]."""
+    found = []
     for n in names:
         p = parse_init(n)
         if not p or p[1] != hour:
             continue
         if on_or_before is not None and p[0] > on_or_before:
             continue
-        key = (p[0], p[2])
-        if best is None or key > best[0]:
-            best = (key, n, p)
-    if best is None:
-        return None
-    return best[1], best[2][0], best[2][1], best[2][2]
+        found.append(((p[0], p[2]), n, p))
+    found.sort(key=lambda x: x[0], reverse=True)
+    return [(n, p[0], p[1], p[2]) for _, n, p in found]
+
+
+def pick_init(names, hour=0, on_or_before=None):
+    """Najnovejša mapa z dano uro tekа (UTC). `names` so zadnji segmenti poti. Vrne (ime, datum, ura, idx) ali None.
+    Ob več mapah isti dan in ure (različen idx) zmaga najvišji idx."""
+    ranked = rank_inits(names, hour, on_or_before)
+    return ranked[0] if ranked else None
 
 
 def candidate_names(today, hour=0, days_back=2, idxs=(1, 2, 3)):
@@ -187,26 +190,45 @@ def list_inits():
     return names
 
 
+MAX_TRY = 4  # koliko najnovejših map preverimo, preden obupamo
+
+
+def is_complete(ds):
+    """Zbirka objavi mapo teka, preden so podatki zapisani (8. 12. 2026: tek 00 UTC je imel mapo, a same NaN). Tek šteje za
+    popoln, če ima zadnja vodilna ura vrednost v celici Rečice (zadnja se zapiše zadnja)."""
+    import numpy as np
+    last = ds["lead_time"].values.max()
+    v = ds["temperature_2m_mean"].sel({"lat_0p1": LAT, "lon_0p1": LON % 360}, method="nearest").sel(lead_time=last).load().values
+    return bool(np.isfinite(float(v)))
+
+
 def find_init(hour, today):
-    """(ds, ime, datum, ura, idx) najnovejšega teka z dano uro. Najprej izpis map; če ni dovoljen (403 ob list), poskusi
-    kandidate po imenu (račun na seznamu lahko bere znane poti, ne pa izpisuje bucketa)."""
+    """(ds, ime, datum, ura, idx) najnovejšega POPOLNEGA teka z dano uro. Najprej izpis map; če ni dovoljen (403 ob list),
+    poskusi kandidate po imenu (račun na seznamu lahko bere znane poti, ne pa izpisuje bucketa). Nepopolne teke (mapa je,
+    podatkov še ni) preskoči in to izpiše."""
     errs = []
+    ranked = []
     try:
-        names = list_inits()
-        pick = pick_init(names, hour=hour, on_or_before=today)
-        if pick:
-            return open_init(pick[0]), pick[0], pick[1], pick[2], pick[3]
-        errs.append("izpis map je uspel, a ni mape z uro %02d UTC" % hour)
+        ranked = rank_inits(list_inits(), hour, today)
+        if not ranked:
+            errs.append("izpis map je uspel, a ni mape z uro %02d UTC" % hour)
     except Exception as e:
         errs.append(f"izpis map: {type(e).__name__}: {str(e)[:160]}")
-    for name in candidate_names(today, hour):
+    if not ranked:
+        ranked = [(n, *parse_init(n)) for n in candidate_names(today, hour)]
+    tried = 0
+    for name, d, h, i in ranked:
+        if tried >= MAX_TRY:
+            break
+        tried += 1
         try:
             ds = open_init(name)
-            p = parse_init(name)
-            return ds, name, p[0], p[1], p[2]
+            if is_complete(ds):
+                return ds, name, d, h, i
+            print(f"preskočen {name}: podatki še niso zapisani (zadnja vodilna ura je prazna)")
         except Exception as e:
             errs.append(f"{name}: {type(e).__name__}: {str(e)[:120]}")
-    raise RuntimeError("ne najdem teka. " + " | ".join(errs[:6]))
+    raise RuntimeError("ne najdem popolnega teka. " + " | ".join(errs[:6]))
 
 
 def open_init(name):
@@ -226,6 +248,48 @@ def point(ds, var, lat_dim, lon_dim, leads):
     if not np.isfinite(vals).all():
         raise RuntimeError(f"{var}: v celici ({g_lat}, {g_lon}) so manjkajoče vrednosti (NaN)")
     return vals, g_lat, g_lon
+
+
+def neighbourhood(ds, var, lat_dim, lon_dim, lead_h=24, radius=0.3):
+    """Diagnostika: koliko celic v okolici točke ima vrednost in katera je najbližja (razdalja v stopinjah)."""
+    import numpy as np
+    sub = ds[var].sel({
+        lat_dim: slice(LAT - radius, LAT + radius),
+        lon_dim: slice((LON - radius) % 360, (LON + radius) % 360),
+        "lead_time": np.timedelta64(lead_h, "h"),
+    }).load()
+    a = np.asarray(sub.values, dtype="float64")
+    lats = np.asarray(sub[lat_dim].values, dtype="float64")
+    lons = np.asarray(sub[lon_dim].values, dtype="float64")
+    fin = np.isfinite(a)
+    print(f"  okolica ±{radius}° ({a.shape[0]}×{a.shape[1]} celic, vodilna ura {lead_h}): {int(fin.sum())} z vrednostjo")
+    if fin.any():
+        best = None
+        for i in range(a.shape[0]):
+            for j in range(a.shape[1]):
+                if fin[i, j]:
+                    d = ((lats[i] - LAT) ** 2 + (lons[j] - LON % 360) ** 2) ** 0.5
+                    if best is None or d < best[0]:
+                        best = (d, float(lats[i]), float(lons[j]), float(a[i, j]))
+        print(f"  najbližja s vrednostjo: ({best[1]:.3f}, {best[2]:.3f}), razdalja {best[0]:.3f}°, {k_to_c(best[3]):.2f} °C")
+    return a, lats, lons
+
+
+def availability(ds, label, leads=(1, 6, 24, 48, 72, 168, 360)):
+    """Diagnostika: za vsako vodilno uro pove, ali ima najbližja celica Rečice vrednost (0,05° station head in 0,1° temperatura)."""
+    import numpy as np
+    out = []
+    for h in leads:
+        row = []
+        for var, la, lo in (("station_head_temperature_2m_mean", "lat_0p05", "lon_0p05"),
+                            ("temperature_2m_mean", "lat_0p1", "lon_0p1")):
+            try:
+                v = ds[var].sel({la: LAT, lo: LON % 360}, method="nearest").sel(lead_time=np.timedelta64(h, "h")).load().values
+                row.append("DA" if np.isfinite(float(v)) else "NaN")
+            except Exception as e:
+                row.append(type(e).__name__)
+        out.append(f"{h}h:{row[0]}/{row[1]}")
+    print(f"  {label}: " + "  ".join(out) + "   (station_head 0,05° / temperatura 0,1°)")
 
 
 # ── načina dela ──────────────────────────────────────────────────────────────────────────────────────────────
@@ -262,9 +326,27 @@ def probe():
         return 1
     print("init_time:", ds["init_time"].values)
     t0 = time.time()
-    v05, glat, glon = point(ds, TEMP_VARS["mean"], "lat_0p05", "lon_0p05", [24])
-    dt05 = time.time() - t0
-    print(f"\nstation_head_temperature_2m_mean, lead 24 h: {k_to_c(v05[0]):.2f} °C v celici ({glat}, {glon}); branje {dt05:.1f} s")
+    try:
+        v05, glat, glon = point(ds, TEMP_VARS["mean"], "lat_0p05", "lon_0p05", [24])
+        dt05 = time.time() - t0
+        print(f"\nstation_head_temperature_2m_mean, lead 24 h: {k_to_c(v05[0]):.2f} °C v celici ({glat}, {glon}); branje {dt05:.1f} s")
+    except RuntimeError as e:
+        dt05 = time.time() - t0
+        print(f"\nstation_head_temperature_2m_mean: {e} (branje {dt05:.1f} s)")
+        print("razpoložljivost po vodilnih urah (celica Rečice):")
+        availability(ds, name)
+        for other in (f"{(datetime.datetime.strptime(name[:8], '%Y%m%d') - datetime.timedelta(days=d)):%Y%m%d}_00hr_01_preds"
+                      for d in (1, 2, 7)):
+            try:
+                availability(open_init(other), other)
+            except Exception as e2:
+                print(f"  {other}: {type(e2).__name__}: {str(e2)[:100]}")
+        try:
+            availability(open_init(DOC_EXAMPLE), DOC_EXAMPLE)
+        except Exception as e2:
+            print(f"  {DOC_EXAMPLE}: {type(e2).__name__}: {str(e2)[:100]}")
+        print("okolica (lead 24):")
+        neighbourhood(ds, TEMP_VARS["mean"], "lat_0p05", "lon_0p05")
     t0 = time.time()
     v01, glat1, glon1 = point(ds, "temperature_2m_mean", "lat_0p1", "lon_0p1", [24])
     dt01 = time.time() - t0

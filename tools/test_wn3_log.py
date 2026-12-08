@@ -28,6 +28,14 @@ check(W.pick_init(names, 6)[0] == "20261129_06hr_01_preds", "pick_init: ura 06")
 check(W.pick_init(names, 0, on_or_before=datetime.date(2026, 11, 29))[0] == "20261129_00hr_01_preds", "pick_init: on_or_before")
 check(W.pick_init(names, 12) is None, "pick_init: brez ure 12")
 
+# vrstni red map: najnovejša prva; pick_init = prva
+r = W.rank_inits(names, 0)
+check([x[0] for x in r] == ["20261130_00hr_02_preds", "20261130_00hr_01_preds", "20261129_00hr_01_preds",
+                            "20261128_00hr_01_preds"], f"rank_inits vrstni red: {[x[0] for x in r]}")
+check(W.pick_init(names, 0) == r[0], "pick_init je prvi iz rank_inits")
+check(W.rank_inits(names, 12) == [], "rank_inits brez ure 12")
+check([x[0] for x in W.rank_inits(names, 0, datetime.date(2026, 11, 29))][0] == "20261129_00hr_01_preds", "rank_inits on_or_before")
+
 # kandidati po imenu, ko izpis map ni dovoljen
 cn = W.candidate_names(datetime.date(2026, 11, 30), 0, days_back=1, idxs=(1, 2))
 check(cn == ["20261130_00hr_01_preds", "20261130_00hr_02_preds", "20261129_00hr_01_preds", "20261129_00hr_02_preds"],
