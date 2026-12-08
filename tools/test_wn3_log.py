@@ -138,6 +138,13 @@ if os.path.exists(W.OUT_PATH):
 _gen = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "generate_test_napovedi_page.py"), encoding="utf-8").read()
 check("Google LLC" in _gen and "creativecommons.org/licenses/by/4.0" in _gen, "test-napovedi: navedba © Google LLC in CC BY 4.0 za WN3")
 
+# tabela AI na /test-napovedi/: teki pred izidom ne gredo v primerjavo (ista meja kot RELEASE_DATE)
+import compute_forecast_test_metrics as _M  # noqa: E402
+check(_M.WN3_RELEASE == W.RELEASE_DATE.isoformat() and _M.WN3_MODEL == W.MODEL,
+      "compute_forecast_test_metrics: WN3_RELEASE/WN3_MODEL = log_wn3.RELEASE_DATE/MODEL")
+check(all(r["issued_at"] >= _M.WN3_RELEASE for rs in _M.load_forecasts().values() for r in rs if r["model"] == _M.WN3_MODEL),
+      "load_forecasts izpusti teke WN3 pred izidom")
+
 # nobenih notranjih meritev
 src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "log_wn3.py"), encoding="utf-8").read().lower()
 check("indoor" not in src and "tempinf" not in src, "skript ne omenja notranjih meritev")

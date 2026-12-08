@@ -40,6 +40,14 @@ on:
         description: 'backfill: časovna meja branja v minutah (ponovni zagon nadaljuje)'
         required: false
         default: '300'
+      korak:
+        description: 'backfill: vsak N-ti dan (1 = vsak; vzorec za arhiv, branje dneva traja ~2,5 min)'
+        required: false
+        default: '1'
+      niti:
+        description: 'backfill: vzporedne niti (1–8)'
+        required: false
+        default: '3'
 
 permissions:
   contents: write
@@ -95,6 +103,8 @@ jobs:
           TO: ${{ github.event.inputs.to }}
           ARHIV: ${{ github.event.inputs.arhiv }}
           MINUTE: ${{ github.event.inputs.minute || '300' }}
+          KORAK: ${{ github.event.inputs.korak || '1' }}
+          NITI: ${{ github.event.inputs.niti || '3' }}
         run: |
           set -euo pipefail
           [[ "$MODE" =~ ^(probe|log|backfill|page)$ ]] || { echo "::error::mode: probe, log, backfill ali page"; exit 1; }
@@ -112,6 +122,9 @@ jobs:
             fi
             [[ "$MINUTE" =~ ^[0-9]{1,3}$ && "$MINUTE" -le 320 ]] || { echo "::error::minute: 1–320"; exit 1; }
             args+=(--max-minutes "$MINUTE")
+            [[ "$KORAK" =~ ^([1-9]|1[0-4])$ ]] || { echo "::error::korak: 1–14"; exit 1; }
+            [[ "$NITI" =~ ^[1-8]$ ]] || { echo "::error::niti: 1–8"; exit 1; }
+            args+=(--step "$KORAK" --workers "$NITI")
             [ "$ARHIV" = "true" ] && args+=(--archive)
             python3 -I tools/log_wn3.py "${args[@]}" 2>&1 | tee "$out"
           else
@@ -155,6 +168,18 @@ jobs:
         with:
           name: wn3-probe
           path: ${{ runner.temp }}/wn3.txt
+          retention-days: 14
+          if-no-files-found: ignore
+
+      # Podatki backfilla so ure branja: shranjeni kot artefakt tudi, če commit ali push ne uspe (8. 12. 2026 izgubljenih 360 dni).
+      - name: Shrani CSV (backfill)
+        if: ${{ always() && github.event.inputs.mode == 'backfill' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: wn3-backfill
+          path: |
+            data/wn3-forward-log.csv
+            data/wn3-archive.csv
           retention-days: 14
           if-no-files-found: ignore
 

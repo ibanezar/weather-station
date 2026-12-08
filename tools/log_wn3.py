@@ -501,10 +501,11 @@ def open_archive_init(d, hour=0):
     return ds.sel(init_time=t)
 
 
-def backfill(start, end, days, init_hour=0, workers=3, path=OUT_PATH, max_minutes=None):
+def backfill(start, end, days, init_hour=0, workers=3, path=OUT_PATH, max_minutes=None, step=1):
     """Za nazaj (8. 12. 2026): iz arhiva zbirke vzame tek `init_hour` UTC vsakega dne med `start` in `end` in doda manjkajoče
     vrstice. Že zapisane (isti model, vodilni čas, veljavni dan, tek) preskoči, zato je ponovni zagon varen. Dan brez popolnega
-    teka se izpusti in izpiše. Datoteka se zapiše na koncu in po vsakih 20 dnevih (prekinitev ne izgubi vsega)."""
+    teka se izpusti in izpiše. Datoteka se zapiše na koncu in po vsakih 20 dnevih (prekinitev ne izgubi vsega).
+    `step` > 1 vzame vsak step-ti dan od `start` (vzorec za oceno arhiva: branje dneva traja ~2,5 min)."""
     from concurrent.futures import ThreadPoolExecutor
     try:
         names = list_inits()
@@ -551,7 +552,7 @@ def backfill(start, end, days, init_hour=0, workers=3, path=OUT_PATH, max_minute
                 last = f"{name}: {type(e).__name__}: {str(e)[:100]}"
         return d, [], last
 
-    dates = date_range(start, end)
+    dates = date_range(start, end)[::max(1, step)]
     done = 0
     added = 0
     for i in range(0, len(dates), 20):
@@ -581,6 +582,8 @@ def main():
     ap.add_argument("--archive", action="store_true",
                     help="teki pred izidom (od 2024) v data/wn3-archive.csv namesto v dnevnik")
     ap.add_argument("--max-minutes", type=float, help="ustavi backfill pred to mejo (ponovni zagon nadaljuje)")
+    ap.add_argument("--step", type=int, default=1, help="backfill: vsak N-ti dan (vzorec)")
+    ap.add_argument("--workers", type=int, default=3, help="backfill: vzporedne niti (1–8)")
     ap.add_argument("--days", type=int, default=3)
     ap.add_argument("--init-hour", type=int, default=0)
     ap.add_argument("--dry-run", action="store_true")
@@ -591,6 +594,9 @@ def main():
         if not 1 <= a.days <= 14:
             print("--days mora biti 1–14", file=sys.stderr)
             return 2
+        if not 1 <= a.step <= 14 or not 1 <= a.workers <= 8:
+            print("--step 1–14, --workers 1–8", file=sys.stderr)
+            return 2
         if a.backfill_from:
             start = datetime.date.fromisoformat(a.backfill_from)
             end = (datetime.date.fromisoformat(a.backfill_to) if a.backfill_to
@@ -599,11 +605,12 @@ def main():
                 if start < datetime.date(2024, 1, 1) or end >= RELEASE_DATE or end < start:
                     print(f"--archive: od 2024-01-01 do dneva pred izidom ({RELEASE_DATE})", file=sys.stderr)
                     return 2
-                return backfill(start, end, a.days, a.init_hour, path=ARCHIVE_PATH, max_minutes=a.max_minutes)
+                return backfill(start, end, a.days, a.init_hour, workers=a.workers, path=ARCHIVE_PATH,
+                                max_minutes=a.max_minutes, step=a.step)
             if start < datetime.date(2026, 1, 1) or end < start or (end - start).days > 400:
                 print("--backfill-from/to: od 2026-01-01, največ 400 dni", file=sys.stderr)
                 return 2
-            return backfill(start, end, a.days, a.init_hour, max_minutes=a.max_minutes)
+            return backfill(start, end, a.days, a.init_hour, workers=a.workers, max_minutes=a.max_minutes, step=a.step)
         return log(a.days, a.init_hour, a.dry_run)
     except Exception as e:  # dostop zavrnjen, omrežje, struktura: jasno sporočilo in izhod 1 (brez ključa v izpisu)
         print(f"NAPAKA: {type(e).__name__}: {str(e)[:400]}", file=sys.stderr)
