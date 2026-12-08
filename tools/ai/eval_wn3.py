@@ -3,7 +3,7 @@
 tools/ai/eval_wn3.py — WeatherNext 3 proti meritvi IREICA1 in ostalim modelom (interno, nič ne gre na stran).
 
 Viri:
-  data/wn3-forward-log.csv                         — WN3 (tek 00 UTC; dnevni ekstremi ensemblskega povprečja urnih vrednosti)
+  data/wn3-forward-log.csv, data/wn3-archive.csv  — WN3 (arhiv: teki pred izidom, 2024 …) (tek 00 UTC; dnevni ekstremi ensemblskega povprečja urnih vrednosti)
   data/forecast-archive.csv                         — Open-Meteo modeli (previous_dayN, isti lead_days)
   forecast_verification.json                        — MTR (samo D+1, zamrznjena napoved izpred dneva)
   history.json                                      — meritev (samo zunanja polja, brez dni src == era5)
@@ -60,7 +60,7 @@ def _f(x):
 def load_wn3(lead):
     """{valid_at: {tmax, tmin, precip, p90, p10, issued}}; dnevnik naprej ima prednost pred backfillom za isti dan."""
     out = {}
-    for name in ("wn3-forward-log.csv",):
+    for name in ("wn3-archive.csv", "wn3-forward-log.csv"):   # arhiv = teki pred izidom (ločen razdelek poročila)
         p = os.path.join(ROOT, "data", name)
         if not os.path.exists(p):
             continue
