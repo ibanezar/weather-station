@@ -1,0 +1,136 @@
+Zakaj gobe najdemo pod snegom, čeprav je že zmrzal
+
+META OPIS: Jurčki in marele pod snegom so začeli rasti že pred sneženjem, po 82,5 mm dežja sredi novembra. Sneg je ohranil toploto tal. Kdaj zmrzal poškoduje gobo?
+
+UVOD
+Konec novembra so po spletu krožile fotografije jurčkov in marel, ki so kukali iz snega. Med njimi so bili tudi povsem mladi primerki. Gobe niso zrasle v snegu. Začele so rasti teden ali dva prej, po obilnem dežju 12. in 13. novembra, ko je v Rečici padlo 82,5 mm padavin. Sneg jih je torej ujel sredi rastnega vala. Pod njim so bila tla še vedno nad ničlo.
+
+01 — ODGOVOR -- Goba je začela rasti pred snegom
+
+Mlada goba pod svežim snegom. Vrsta ni določena. Foto: Pexels, licenca Pexels.
+
+Kratek odgovor: goba, ki jo najdete pod snegom, je skoraj vedno začela rasti, še preden je sneg zapadel. Trosnjak ne zraste v enem dnevu. Njegova zasnova nastane v tleh, nato pa se v nekaj dneh poveča. To sem podrobneje razložil v članku »Goba zraste čez noč? Odločilo se je pred tedni«. Enako velja tudi pozimi.
+
+Letos so se razmere še posebej dobro ujele. 12. in 13. novembra je v Rečici padlo 82,5 mm dežja, 19. novembra pa še 21,9 mm. Gobarski model za jurčka predvideva od 8 do 16 dni od dežja do pojava trosnjaka. Po prvem dežju je bilo to časovno okno med 20. in 29. novembrom. Prvi sneg je zapadel v noči na 26. november, torej sredi obdobja, ko so se po modelu lahko razvijali jurčki.
+
+Marela se razvija hitreje: njen časovni zamik je od 2 do 8 dni. Po dežju 19. novembra je bilo njeno rastno okno med 21. in 27. novembrom. Tudi marele je torej sneg ujel sredi rasti.
+
+Dež, časovna okna rasti po dežju in sneg v Rečici
+
+padavine na postaji jurček: 8–16 dni po dežju marela: 2–8 dni po dežju snežna odeja, ročna meritev
+
+Okna predstavljajo časovne zamike iz baze vrst gobarskega modela Meteorec, štete od dneva, ko je padlo vsaj 10 mm dežja. Marela ima dve časovni okni, ker je dovolj dežja padlo dvakrat. Višino snežne odeje sem izmeril ročno; postaja IREICA1 snega ne meri.
+
+82,5 mmdež, ki je v Rečici padel 12. in 13. novembra
+20.–29. 11.časovno okno pojava jurčka po prvem deževnem dogodku
+26. 11.prvi sneg v dolini
+17 cmnajvečja izmerjena višina snežne odeje 26. novembra
+
+02 — TLA -- Sneg deluje kot odeja za tla
+
+Drugi del odgovora se skriva v tleh. Sneg je dober toplotni izolator, saj vsebuje veliko zraka. Pod snežno odejo se tla ohlajajo počasi, medtem ko se lahko zrak nad njo ponoči močno ohladi.
+
+Na postaji je bila od 26. do 30. novembra najnižja temperatura zraka –2,8 °C. Po modelu so tla v zgornjih 7 cm v tem obdobju ostala nad 1 °C, globlje, v plasti od 7 do 28 cm, pa nad 2 °C. Tla so še ohranjala toploto, nabrano jeseni, sneg pa je preprečil, da bi jo hitro izgubila. Že 15. novembra, še preden je zapadel sneg, je bila zjutraj temperatura zraka –2,7 °C, tla pa so po modelu ostala nad 1 °C.
+
+Zrak se je ohladil pod ničlo, tla pod snegom pa ne
+
+najnižja temperatura zraka, postaja tla 0–7 cm, model tla 7–28 cm, model
+
+Temperatura zraka je meritev postaje IREICA1 (najnižja dnevna vrednost). Temperatura tal in višina snežne odeje sta modelski oceni Open-Meteo za celico, ki pokriva območje Rečice. Podatki o temperaturi tal so na voljo v šesturnih korakih. Ne gre za meritve v gozdu.
+
+Graf pokaže tudi meje zaščite, ki jo zagotavlja sneg. V začetku decembra je bilo snežne odeje le še okoli 5 cm (ročna meritev 1. decembra), postaja pa je 2. decembra zjutraj izmerila –8,5 °C. Zgornja plast tal je po modelu zmrznila in se do 3. decembra ohladila na –3,4 °C, globlja plast pa je ostala nad 1 °C. Tanek snežni pokrov torej ne zadrži vsega mraza.
+
+To se ujema tudi z ugotovitvami raziskav. V gozdovih Vermonta so raziskovalci pod snežno odejo izmerili povprečne dnevne temperature tal nad 0 °C, na površinah, kjer so sneg odstranili, pa so bile pogosto nižje od –3 °C (Decker in sod., 2003). Na območju Hubbard Brook je bilo potrebnih približno 22–35 cm snega, da je snežna odeja plitva tla povsem ločila od temperature zraka (Wilson in sod., 2020). Jesenska snežna odeja je navadno tanka in zato slabo izolira (Grundstein in sod., 2005). Letošnjih 17 cm je torej pomagalo, vendar tal ni povsem zaščitilo.
+
+Gobe z lističi sredi snega. Vrsta ni določena. Foto: Pexels, licenca Pexels.
+
+03 — MLADE GOBE -- Zakaj so pod snegom tudi mlade gobe?
+
+Gobe ne rastejo povsem enako kot rastline. Ko je zasnova trosnjaka že oblikovana, se njegova velikost večinoma povečuje z napihovanjem: obstoječe celice vsrkavajo vodo in se podaljšujejo. Novih celic pri tem nastaja zelo malo (Kües, 2000; Moore, 1996). Pregled raziskav o gojenih gobah ugotavlja, da se trosnjak povečuje predvsem zato, ker celice vsrkavajo vodo, ki jo dobijo iz micelija (Herman in Bleichrodt, 2021).
+
+Za takšno povečevanje trosnjaka je pomembna voda, ki je pod mokrim snegom praviloma ne manjka. Raziskovalci tako imenovanih »snežnih« gob v Severni Ameriki so opisali, kako se trosnjaki razvijejo pod snegom in rastejo ob vodi, ki se cedi iz talečega se snega (Pendleton, 2009; Cooke, 1955).
+
+Mraz rast upočasni. Gobarski model za jurčka upošteva spodnjo mejo temperature tal 3,5 °C, za marelo pa 7,5 °C. Pri tem se uporablja povprečna temperatura obeh plasti tal. Po modelu so bila tla nad spodnjo temperaturno mejo za jurčka nazadnje 23. novembra. Od 24. novembra naprej so bila pod njo, torej dva dni pred sneženjem. Jurčki, ki so se do takrat že začeli razvijati, so ostali, novih pa po modelu ni bilo več. Mlada goba pod snegom je torej najverjetneje obstala: ni več rasla, vendar tudi ni razpadla. Mraz jo ohranja, podobno kot bi jo hranili v hladilniku.
+
+Tudi zato je lahko goba, ki jo najdemo v snegu, videti »sveža«. Toda njen videz ne pove, ali je že zmrznila.
+
+Prvi sneg na gobah, Bled, 22. novembra 2013. Vrsta ni določena. Foto: Simon Wa, CC BY 2.0, Wikimedia Commons.
+
+Pri mareli pa se pokaže zanimivo neskladje, ki ga je vredno omeniti. Po modelu so bila tla nad njeno temperaturno mejo nazadnje 19. novembra, v celotnem časovnem oknu po dežju 19. novembra pa so bila že pod njo. Marele so kljub temu konec novembra rasle. Dušan Nolimal jih je nabiral pod Toškim čelom.
+
+Na podlagi teh podatkov ne morem ugotoviti, ali je temperaturna meja v modelu za pozno jesen prestroga ali pa so bila tla pod listjem toplejša od povprečja v modelski celici. Zapisal sem si, da moram to še preveriti.
+
+04 — ZMRZAL -- Kaj zmrzal naredi gobi?
+
+Gobe so po besedah Luke Šparla iz Gobarsko mikološkega društva Ljubljana sestavljene iz 85–95 % vode. Ko voda v njih zmrzne, ledeni kristali poškodujejo celične stene. Po odtajanju je meso razmočeno, v njem pa se hitro razmnožijo bakterije in plesni.
+
+Goba iz rodu dežnikov (Macrolepiota, vrsta ni določena) z ivjem, Wales, 27. decembra 2025. Gobarji svetujejo, da takšno gobo pustimo v gozdu. Foto: Kieran Roy Powell, CC BY 4.0, Wikimedia Commons.
+
+Nekatere vrste mraz oziroma zmrzovanje prenesejo. Zimska panjevka lahko zmrzne, po odjugi pa raste naprej in sprošča trose tudi pri temperaturah pod ničlo (Ingold, 1978 in 1981). Bukov ostrigar po besedah Bojana Dobrotiča iz Gobarskega društva Lisička Maribor pri temperaturah pod lediščem ne raste, ampak zamrzne. Po otoplitvi pa ga lahko naberemo. Zimska kolobarnica oziroma sivka po besedah Dušana Nolimala vztraja tudi po prvi zmrzali.
+
+Jurček in marela nista med vrstami, ki bi takšne razmere dobro prenašale. Šparl je za N1 povedal, da gobe z lističi ali cevkami, med katere spadajo tudi gobani, niso primerne za uživanje, če ne vemo, kolikokrat so že zmrznile in se odtajale. Dr. Katja Rebolj je opozorila na primere zastrupitev z užitnimi gobami, ki so več noči zapored zmrznile in se nato odtajale. Pri zmrznjenih in odtajanih mušnicah se lahko zmotijo tudi izkušeni gobarji.
+
+Goba, ki je bila pod debelejšo snežno odejo in je še vedno čvrsta, ni nujno zmrznila. Vendar tega ne morete vedeti z gotovostjo.
+
+Če ima goba kiselkast ali zatohel vonj, razmočeno meso ali sive lističe, jo pustite v gozdu.
+
+Po nočeh z močnim mrazom in tanko snežno odejo, kakršne so bile v začetku decembra, lahko zmrzne tudi zgornja plast tal. Gobe nad njo so bile zato verjetno izpostavljene zmrzali.
+
+Gobo, ki jo kljub temu naberete, pripravite takoj. Zmrznjene gobe se hitro pokvarijo.
+
+05 — LETOS -- Letos je sezona zamujala
+
+Fotografije gob pod snegom niso bile naključje. Slavko Šerod iz Gobarskega društva Lisička Maribor je sredi novembra povedal, da se je po njihovih popisih v Kozjanskem parku rast gob letos zamaknila za približno mesec dni, saj je poletna suša zavrla njihovo rast. Dušan Nolimal je za Slovenske novice povedal, da se gobarji konec novembra vračajo iz gozda s sivkami, črnimi trobentami in marelami.
+
+Podobno je bilo tudi v dolini. Novembra je padlo dovolj dežja za močan rastni val, tla pa so bila na začetku meseca hladnejša kot v prejšnjih letih (članek z dne 9. novembra). Ko je zapadel sneg, je bil rastni val mikoriznih vrst še v teku.
+
+O tem, kdaj se gobarska sezona sploh konča, sem pisal v članku o prvi slani. Sezona se namreč ne konča nujno ob prvi slani, ampak praviloma že v začetku novembra. Letos je bilo drugače.
+
+06 — OMEJITVE -- Česa podatki ne povedo?
+
+Temperatura tal je modelska ocena. Open-Meteo izračunava povprečje za modelsko celico, veliko nekaj kilometrov. V gozdu pod listjem in mahom so tla lahko toplejša, na odprtem pa hladnejša. Meritev v gozdu nimam.
+
+Časovna okna po dežju izhajajo iz modela. Zamiki v bazi vrst so ocena, ne neposredna meritev biologije posamezne gobe. Časovno okno pove, kdaj je rast verjetna, ne pa, da je goba v tem obdobju zagotovo zrasla.
+
+Izvora fotografij s spleta nisem preveril. Zato ne vem, kje in kdaj so nastale. Razlaga velja za Rečico in podobne nižinske gozdove; v višjih legah so bile razmere drugačne.
+
+Raziskave o snegu izhajajo iz tujih gozdov. Navedene količine snega (22–35 cm) niso neposredno prenosljive na naše razmere, smer učinka pa je primerljiva.
+
+To ni nasvet o užitnosti gob. Nabirajte samo gobe, ki jih zanesljivo prepoznate. Ob sumu zastrupitve poiščite nujno medicinsko pomoč.
+
+07 — ZA GOBARJE -- Kaj to pomeni za nabiranje?
+
+Ko najdete gobo pod snegom, pomislite, da je najverjetneje začela rasti teden ali dva prej, ko je bilo še toplo in mokro. Sneg jo je pokril in zaščitil tla pod njo, vendar to še ne pomeni, da je primerna za uživanje.
+
+Pozimi lahko v gozdu najdete tudi vrste, ki mraz bolje prenašajo: zimsko panjevko ob potokih, bukovega ostrigarja na bukvah in v zgodnji pomladi marčno polževko. Za aktualne razmere preverite gobarsko napoved in kalkulator rasti po dežju. Več o nevarnih zamenjavah si lahko preberete na strani Strupene gobe.
+
+Uporaba vsebine: Besedilo, grafe in podatke lahko povzemate le z navedbo avtorja (Filip Eremita, Meteorec) in neposredno povezavo na ta članek. Za prepis ali vdelavo grafov in izračunov se predhodno dogovorite z avtorjem.
+
+08 — VIRI -- Viri
+
+Decker, K. L. M. in sod. (2003): Snow removal and ambient air temperature effects on forest soil temperatures in northern Vermont. Soil Science Society of America Journal.
+
+Wilson, G. in sod. (2020): Snowpack affects soil microclimate throughout the year. Climatic Change (PDF, USDA).
+
+Grundstein, A. in sod. (2005): Snowpack control over the thermal offset of air and soil temperatures. Geophysical Research Letters.
+
+Kües, U. (2000): Life history and developmental processes in the basidiomycete Coprinus cinereus. Microbiology and Molecular Biology Reviews.
+
+Moore, D. (1996): Inside the developing mushroom. PDF.
+
+Herman, K. C., Bleichrodt, R.-J. (2021): Go with the flow: mechanisms driving water transport during vegetative growth and fruiting. Fungal Biology Reviews.
+
+Pendleton, J. (2009): Snowbank fungi revisited. Fungi Magazine (PDF); Cooke, W. B.: Subalpine fungi and snowbanks. MykoWeb (PDF).
+
+Ingold, C. T. (1978, 1981): Survival of Flammulina velutipes in severe frost; Flammulina velutipes in relation to drying and freezing. Bulletin of the British Mycological Society.
+
+N1 (7. 10. 2025): Previdno: zaradi zmrzali lahko tudi užitne gobe postanejo neužitne (Luka Šparl, dr. Katja Rebolj, Bojan Arzenšek).
+
+Maribor24 (9. 1. 2026): Gobarimo lahko tudi v snegu (Bojan Dobrotič); Maribor24 (14. 11. 2026): Gobarska sezona še ni končana (Slavko Šerod).
+
+Slovenske novice (2. 12. 2026): Podnebne spremembe narekujejo gobarsko sezono (Dušan Nolimal).
+
+Fotografije: Pexels (dve, licenca Pexels); Simon Wa, Bled 2013 (CC BY 2.0); Kieran Roy Powell, Wales 2025 (CC BY 4.0), obe prek Wikimedia Commons.
+
+VIRI
+Viri: postaja IREICA1 (padavine in najnižja dnevna temperatura, zunanji senzor); ročna meritev snežne odeje v Rečici; Open-Meteo (temperatura tal in snežna odeja, model, točka Rečica ob Savinji, zajem 7. 12. 2026); baza vrst gobarskega modela Meteorec. Podatki: data/gobe-pod-snegom-1207.json, data/snegofili-recica.json.
