@@ -1065,7 +1065,10 @@ def build_body(d, ver, obs, dobs, today, now_utc=None):
     maps = {}
     if fwd:
         fh, fs3, fdays, now_k = build_forward(f, today, now_utc)
-        if len(fh) < 48 or len(fdays) < 3 or fdays[0]["date"] != today:
+        # Prvi dan je danes ali jutri: tek, ki je izračunan čez dan (npr. ob 12 UTC), pokrije le del današnjega dne
+        # (< 12 ur ga `daily()` zavrže), zato večerni tek strani (21:20 UTC) sicer vsak dan skrije napoved.
+        if (len(fh) < 48 or len(fdays) < 3
+                or fdays[0]["date"] not in (today, today + datetime.timedelta(days=1))):
             fwd = False
         else:
             ctx["f"] = {"win": fh, "s3": fs3, "days": fdays, "init": f["init"]}
