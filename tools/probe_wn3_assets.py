@@ -22,6 +22,7 @@ EE_CANDIDATES = [
 ]
 
 _REDACT = set()
+_REDACT_RE = []
 
 
 def _creds():
@@ -32,6 +33,9 @@ def _creds():
     for k in ("project_id", "client_email", "client_id", "private_key_id"):
         if d.get(k):
             _REDACT.add(str(d[k]))
+    # številka projekta (v sporočilih Googla, npr. »project 123456789012«) tudi ni za javni dnevnik
+    import re
+    _REDACT_RE.append(re.compile(r"\b\d{10,14}\b"))
     return path, d
 
 
@@ -39,6 +43,8 @@ def say(*a):
     s = " ".join(str(x) for x in a)
     for r in sorted(_REDACT, key=len, reverse=True):
         s = s.replace(r, "<skrito>")
+    for rx in _REDACT_RE:
+        s = rx.sub("<skrito>", s)
     print(s, flush=True)
 
 
