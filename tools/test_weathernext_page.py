@@ -165,6 +165,18 @@ def test_page_build():
         data = G.client_data(ctx, {1: [], 2: [], 3: []})
         check(data.get("f") and set(data["maps"]) == {"jutri", "vceraj"}, "client_data: nabor f in zemljevida jutri/včeraj")
         check(len(G.TITLE) <= 60, f"naslov > 60 znakov ({len(G.TITLE)})")
+        # Večerni tek strani: najnovejši popoln tek je ob 12 UTC, današnji dan ima po njem < 12 ur (daily() ga zavrže).
+        # Napoved naprej mora ostati (prvi dan = jutri), ne pasti na »sveža napoved ni na voljo«.
+        de = synthetic(forward=True)
+        fe = synthetic(init="2026-12-08T12:00Z", hours=300, map_day="2026-12-09")
+        de["forward"] = {k: fe[k] for k in ("run", "init", "first_valid", "hourly", "step3", "step3_first_lead", "map")}
+        de["forward"]["fetched"] = "2026-12-08T21:53:24Z"
+        evening = datetime.datetime(2026, 12, 8, 21, 53, tzinfo=datetime.timezone.utc)
+        body, ctx = G.build_body(de, {1: [], 2: [], 3: []}, {}, {}, datetime.date(2026, 12, 8), evening)
+        check(ctx["f"] and ctx["f"]["days"][0]["date"] == datetime.date(2026, 12, 9),
+              "večerni tek (tek ob 12 UTC): napoved naprej ostane, prvi dan je jutri")
+        check("Sveža napoved trenutno ni na voljo" not in body and ">Jutri<" in body and ">Danes<" not in body,
+              "večerni tek: kartica Jutri brez Danes")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
