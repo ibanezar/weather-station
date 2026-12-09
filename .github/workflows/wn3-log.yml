@@ -14,11 +14,11 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'probe = samo preveri dostop in strukturo; log = zapiši napovedi v CSV; backfill = za nazaj iz arhiva zbirke; page = samo stran /weathernext/'
+        description: 'probe = samo preveri dostop in strukturo; assets = surovi ansambel, BigQuery in Earth Engine (samo seznami, nič ne zapiše); log = zapiši napovedi v CSV; backfill = za nazaj iz arhiva zbirke; page = samo stran /weathernext/'
         required: true
         default: 'probe'
         type: choice
-        options: [probe, log, backfill, page]
+        options: [probe, assets, log, backfill, page]
       days:
         description: 'Koliko lokalnih dni naprej (1–7; za log in backfill)'
         required: false
@@ -70,6 +70,10 @@ jobs:
       - name: Namesti odvisnosti (samo za to orodje)
         run: pip install numpy xarray zarr obstore dask --quiet
 
+      - name: Namesti odvisnosti za BigQuery in Earth Engine (samo način assets)
+        if: ${{ github.event.inputs.mode == 'assets' }}
+        run: pip install google-cloud-bigquery earthengine-api requests --quiet
+
       # Ključ gre iz secreta v datoteko samo za ta tek (umask 077); izpiše se NIČ iz njega.
       - name: Pripravi poverilnice za servisni račun
         env:
@@ -107,12 +111,15 @@ jobs:
           NITI: ${{ github.event.inputs.niti || '3' }}
         run: |
           set -euo pipefail
-          [[ "$MODE" =~ ^(probe|log|backfill|page)$ ]] || { echo "::error::mode: probe, log, backfill ali page"; exit 1; }
+          [[ "$MODE" =~ ^(probe|assets|log|backfill|page)$ ]] || { echo "::error::mode: probe, assets, log, backfill ali page"; exit 1; }
           if [ "$MODE" = "page" ]; then echo "page: samo stran /weathernext/ (naslednji korak)"; exit 0; fi
           [[ "$DAYS" =~ ^[1-7]$ ]] || { echo "::error::days: 1–7"; exit 1; }
           out="$RUNNER_TEMP/wn3.txt"
           if [ "$MODE" = "probe" ]; then
             python3 -I tools/log_wn3.py --probe 2>&1 | tee "$out"
+          elif [ "$MODE" = "assets" ]; then
+            # izpis je javen: ime projekta in e-naslov računa tools/probe_wn3_assets.py zbriše
+            python3 -I tools/probe_wn3_assets.py 2>&1 | tee "$out"
           elif [ "$MODE" = "backfill" ]; then
             [[ "$FROM" =~ ^20[0-9]{2}-[0-9]{2}-[0-9]{2}$ ]] || { echo "::error::from: YYYY-MM-DD"; exit 1; }
             args=(--backfill-from "$FROM" --days "$DAYS")
@@ -167,7 +174,7 @@ jobs:
           fi
 
       - name: Shrani izpis (samo probe)
-        if: ${{ always() && (github.event.inputs.mode || 'log') == 'probe' }}
+        if: ${{ always() && ((github.event.inputs.mode || 'log') == 'probe' || github.event.inputs.mode == 'assets') }}
         uses: actions/upload-artifact@v4
         with:
           name: wn3-probe
@@ -188,7 +195,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Commit & push (log in backfill)
-        if: ${{ always() && (github.event.inputs.mode || 'log') != 'probe' }}
+        if: ${{ always() && (github.event.inputs.mode || 'log') != 'probe' && github.event.inputs.mode != 'assets' }}
         run: |
           git config user.name  "meteorec-bot"
           git config user.email "bot@meteorec.si"
