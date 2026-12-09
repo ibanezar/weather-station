@@ -26,6 +26,13 @@ Usage:
   python3 tools/log_wn3.py --probe            # izpiše strukturo, najnovejše teke in čas branja enega kosa; nič ne zapiše
   python3 tools/log_wn3.py [--days 3] [--init-hour 0] [--dry-run]   # dnevni zajem z zamikom (teki, ki so v celoti mimo)
   python3 tools/log_wn3.py --backfill-from 2026-09-01 [--backfill-to 2026-12-06] [--days 3]   # za nazaj iz arhiva zbirke
+  python3 tools/log_wn3.py --hourly [--backfill-from 2026-07-01]   # URNI dnevnik (ocena po vodilnih urah), z zamikom 6 dni
+
+Urni dnevnik (`data/wn3-hourly-log.csv`, 9. 12. 2026): temperatura v celici Rečice (0,05°, ensemblsko povprečje + p10/p90) za
+VSAKO uro vodilnih časov 1–24, vsake 3 h do 72 in vsakih 6 h do 120, iz tekov 00/06/12/18 UTC. Namen: ocena po vodilnih časih
+v URAH (+6 … +120 h) proti urnim meritvam IREICA1 (tools/ai/eval_wn3_hourly.py); dnevni dnevnik tega ne omogoča. Tudi tu samo z
+zamikom: tek se zapiše šele, ko je njegova zadnja vodilna ura (120 h) že mimo (Googlovi pogoji: realni podatki se ne delijo javno).
+Samo temperatura (padavine in veter v urah ne gredo v dnevnik). Notranjih meritev ni.
 """
 import argparse
 import csv
@@ -590,6 +597,132 @@ def backfill(start, end, days, init_hour=0, workers=3, path=OUT_PATH, max_minute
     return 0
 
 
+# ── urni dnevnik (9. 12. 2026) ───────────────────────────────────────────────────────────────────────────────
+
+HOURLY_PATH = os.path.join(ROOT, "data", "wn3-hourly-log.csv")
+HOURLY_FIELDS = ["model", "lead_h", "valid_at", "issued_at", "init_time", "temp_c", "temp_p10_c", "temp_p90_c"]
+HOURLY_MODEL = "wn3_station_head_hourly"
+HOURLY_LEADS = tuple(range(1, 25)) + tuple(range(27, 73, 3)) + tuple(range(78, 121, 6))   # 24 + 16 + 8 = 48 vodilnih ur
+HOURLY_MAX_LEAD = HOURLY_LEADS[-1]
+HOURLY_INIT_HOURS = (0, 6, 12, 18)    # vsi štirje imajo 360 h; kratki vodilni časi bi iz enega samega teka padli vedno na isto uro dneva
+HOURLY_FIRST_DAY = datetime.date(2026, 7, 1)   # urne meritve IREICA1 so od 13. 7. 2026 (hourly-observations.csv)
+
+
+def hourly_rows(init_date, init_hour, leads, t_mean_c, t_p10_c, t_p90_c):
+    """Vrstice urnega dnevnika za en tek: valid_at je UTC ura veljavnosti (`YYYY-MM-DDTHH`), temperature v °C na 2 decimalki."""
+    init_dt = datetime.datetime(init_date.year, init_date.month, init_date.day, init_hour)
+    init_iso = f"{init_date.isoformat()}T{init_hour:02d}"
+    rows = []
+    for h, m, lo, hi in zip(leads, t_mean_c, t_p10_c, t_p90_c):
+        valid = init_dt + datetime.timedelta(hours=h)
+        rows.append({"model": HOURLY_MODEL, "lead_h": str(h), "valid_at": valid.strftime("%Y-%m-%dT%H"),
+                     "issued_at": init_date.isoformat(), "init_time": init_iso,
+                     "temp_c": f"{m:.2f}", "temp_p10_c": f"{lo:.2f}", "temp_p90_c": f"{hi:.2f}"})
+    return rows
+
+
+def hourly_window(today, lookback=14):
+    """Teki, katerih VSE vodilne ure (do 120 h) so že mimo: zadnji tek ob 18 UTC dne today−6 doseže najpozneje
+    today−1 18 UTC, kar je še pred lokalno polnočjo današnjega dne (tudi poleti)."""
+    return today - datetime.timedelta(days=lookback), today - datetime.timedelta(days=HOURLY_MAX_LEAD // 24 + 1)
+
+
+def valid_local_date(valid_at, tz=TZ):
+    """Lokalni datum (ISO) veljavnosti `YYYY-MM-DDTHH` (UTC)."""
+    from zoneinfo import ZoneInfo
+    t = datetime.datetime.strptime(valid_at, "%Y-%m-%dT%H").replace(tzinfo=datetime.timezone.utc)
+    return t.astimezone(ZoneInfo(tz)).date().isoformat()
+
+
+def drop_realtime_hourly(rows, today):
+    """Kot drop_realtime(): samo ure, ki so se po lokalnem datumu že končale (valid_at < današnji lokalni datum)."""
+    t = today.isoformat()
+    return [r for r in rows if valid_local_date(r["valid_at"]) < t]
+
+
+def load_hourly(path=HOURLY_PATH):
+    rows, inits = [], set()
+    if os.path.exists(path):
+        with open(path, encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f):
+                rows.append(r)
+                inits.add(r["init_time"])
+    return rows, inits
+
+
+def save_hourly(rows, path=HOURLY_PATH, today=None):
+    rows = drop_realtime_hourly(rows, today or local_today())
+    rows = sorted(rows, key=lambda r: (r["init_time"], int(r["lead_h"])))
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=HOURLY_FIELDS)
+        w.writeheader()
+        for r in rows:
+            w.writerow({k: r.get(k, "") for k in HOURLY_FIELDS})
+
+
+def hourly_todo(start, end, inits, hours=HOURLY_INIT_HOURS):
+    """Teki (datum, ura), ki jih urni dnevnik še nima (tek je zapisan celoten ali nič)."""
+    return [(d, h) for d in date_range(start, end) for h in hours if f"{d.isoformat()}T{h:02d}" not in inits]
+
+
+def hourly_one(d, hour, names):
+    """Preberi en tek: vrne (vrstice, info). Nepopoln ali manjkajoč tek da prazen seznam in razlog."""
+    cands = [n for n, dd, _h, _i in rank_inits(names, hour) if dd == d] or \
+            [f"{d.strftime('%Y%m%d')}_{hour:02d}hr_{i:02d}_preds" for i in (3, 2, 1)]
+    last = "ni mape"
+    for name in cands:
+        try:
+            ds = open_init(name)
+            if not is_complete(ds):
+                last = f"{name}: nepopoln"
+                continue
+            t_mean, _, _ = point(ds, TEMP_VARS["mean"], "lat_0p05", "lon_0p05", HOURLY_LEADS)
+            t_p10, _, _ = point(ds, TEMP_VARS["p10"], "lat_0p05", "lon_0p05", HOURLY_LEADS)
+            t_p90, _, _ = point(ds, TEMP_VARS["p90"], "lat_0p05", "lon_0p05", HOURLY_LEADS)
+            return hourly_rows(d, hour, HOURLY_LEADS, [k_to_c(x) for x in t_mean], [k_to_c(x) for x in t_p10],
+                               [k_to_c(x) for x in t_p90]), name
+        except Exception as e:  # noqa: BLE001
+            last = f"{name}: {type(e).__name__}: {str(e)[:100]}"
+    return [], last
+
+
+def hourly_log(start, end, workers=3, path=HOURLY_PATH, max_minutes=None):
+    """Urni dnevnik za teke 00/06/12/18 UTC med `start` in `end` (vključno); že zapisane preskoči (ponovni zagon je varen).
+    Datoteka se zapiše po vsakih 12 tekih (prekinitev ne izgubi vsega)."""
+    from concurrent.futures import ThreadPoolExecutor
+    start = max(start, HOURLY_FIRST_DAY)
+    try:
+        names = list_inits()
+    except Exception as e:  # noqa: BLE001
+        print(f"izpis map ni uspel ({type(e).__name__}); poskušam po imenih", file=sys.stderr)
+        names = []
+    existing, inits = load_hourly(path)
+    rows = list(existing)
+    todo = hourly_todo(start, end, inits)
+    print(f"urni dnevnik: teki {start} … {end}, za zapis {len(todo)} (že zapisanih {len(inits)})", flush=True)
+    if not todo:
+        return 0
+    preload_libs()
+    t_start = time.time()
+    added = 0
+    for i in range(0, len(todo), 12):
+        if max_minutes and (time.time() - t_start) / 60.0 > max_minutes:
+            print(f"časovna meja {max_minutes} min: ustavljeno (ponovni zagon nadaljuje)", flush=True)
+            break
+        with ThreadPoolExecutor(max_workers=workers) as ex:
+            for (d, h), (out, info) in zip(todo[i:i + 12], ex.map(lambda t: hourly_one(t[0], t[1], names), todo[i:i + 12])):
+                if out:
+                    rows += out
+                    added += len(out)
+                    print(f"  {d} {h:02d} UTC: +{len(out)} ({info})", flush=True)
+                else:
+                    print(f"  {d} {h:02d} UTC: preskočeno ({info})", flush=True)
+        save_hourly(rows, path)
+        print(f"-- zapisanih novih vrstic: {added}", flush=True)
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--probe", action="store_true")
@@ -600,6 +733,8 @@ def main():
     ap.add_argument("--max-minutes", type=float, help="ustavi backfill pred to mejo (ponovni zagon nadaljuje)")
     ap.add_argument("--step", type=int, default=1, help="backfill: vsak N-ti dan (vzorec)")
     ap.add_argument("--workers", type=int, default=3, help="backfill: vzporedne niti (1–8)")
+    ap.add_argument("--hourly", action="store_true",
+                    help="urni dnevnik (data/wn3-hourly-log.csv): z zamikom 6 dni; skupaj z --backfill-from za nazaj")
     ap.add_argument("--days", type=int, default=3)
     ap.add_argument("--init-hour", type=int, default=0)
     ap.add_argument("--dry-run", action="store_true")
@@ -607,6 +742,19 @@ def main():
     try:
         if a.probe:
             return probe()
+        if a.hourly:
+            if not 1 <= a.workers <= 8:
+                print("--workers 1–8", file=sys.stderr)
+                return 2
+            w_start, w_end = hourly_window(local_today())
+            if a.backfill_from:
+                w_start = datetime.date.fromisoformat(a.backfill_from)
+                if a.backfill_to:
+                    w_end = min(w_end, datetime.date.fromisoformat(a.backfill_to))
+            if a.dry_run:
+                print(f"--dry-run: teki {w_start} … {w_end}, nič ni zapisano")
+                return 0
+            return hourly_log(w_start, w_end, workers=a.workers, max_minutes=a.max_minutes)
         if not 1 <= a.days <= 14:
             print("--days mora biti 1–14", file=sys.stderr)
             return 2

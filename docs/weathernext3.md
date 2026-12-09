@@ -49,9 +49,21 @@ zadnji dnevi semaforja WN3 dobijo pozneje; vrstni red `wn3-log.yml` in `forecast
 - Strošek: statistična zbirka brez Requester Pays, torej 0 €. BigQuery se ne uporablja (ni poizvedb, ni `maximum_bytes_billed`).
   Faza 4 bo prva s stroškom (prenos iz `us-east1`); pred njo meritev.
 
+## Urni dnevnik in ocena po vodilnih urah (9. 12. 2026, brez obračunavanja)
+
+`log_wn3.py --hourly` → `data/wn3-hourly-log.csv`: temperatura v celici Rečice (0,05°, ensemblsko povprečje + p10/p90) za 48 vodilnih
+ur (1–24 vsako uro, do 72 vsake 3 h, do 120 vsakih 6 h) iz tekov 00/06/12/18 UTC (vsi štirje imajo 360 h; en sam tek bi dal kratke
+vodilne čase vedno ob isti uri dneva). **Samo z zamikom:** tek se zapiše šele 6 dni po izdaji, ko je zadnja ura (120 h) že mimo
+(`hourly_window()`), kot dnevni dnevnik. Statistična zbirka je brez Requester Pays (0 €); en tek je ~3 min branja. Ocena:
+`python3 tools/ai/eval_wn3_hourly.py [--md …]` (MAE, pristranskost, RMSE, pokritost p10–p90 po razredih 1–6 … 73–120 h proti persistenci in
+dnevnemu hodu; pod 20 dni na razred brez sklepa). **Primerjava z Open-Meteo/MTR po urah ni mogoča** (njihovih urnih napovedi za nazaj nimamo).
+`wn3-log.yml` dnevni tek doda urni del sam (napaka ga ne podre); za nazaj: `mode=hourly`, `from=2026-07-13` (urne meritve so od 13. 7. 2026).
+**Po prvem uspešnem teku dodaj vrstico v `REGISTER` (`tools/check_freshness.py`, `csvcol` `issued_at`, prag ~10 dni)**: test svežine zahteva,
+da se vrstica razreši, datoteke pa pred prvim tekom ni. Test: `tools/test_wn3_hourly.py`, 5 mutacij `wn3 urno: …`.
+
 ## Naslednji koraki
 
-1. Ocena po vodilnih časih v urah (+6/+12/+24/+48/+72/+120 h): urne meritve so v `data/hourly-observations.csv` šele od
-   sredine 2026, urne napovedi WN3 pa se v dnevnik ne zapisujejo (samo dnevni povzetek); potrebuje nov dnevnik urnih vrednosti.
+1. Zaženi `wn3-log.yml` z `mode=hourly`, `from=2026-07-13` (več ponovnih zagonov, če pade časovna meja), nato `eval_wn3_hourly.py` in
+   rezultat v `docs/` (ocena po vodilnih časih).
 2. Faza 4: GCP projekt z obračunavanjem, meritev bajtov enega branja točke na 1000/925/850 hPa.
 3. Faza 3 v marcu 2027 (walk-forward po mesecih v `train_recica_mos.py`).

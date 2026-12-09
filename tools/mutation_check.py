@@ -25,6 +25,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MUTACIJE = [
     ("wn3 zastavica: stran ne spoštuje izklopa", "tools/generate_weathernext_page.py", "    if not wn3log.public_forecast():\n        return False\n", "", "test_wn3_log.py"),
     ("wn3 zastavica: neznana vrednost vklopi", "tools/log_wn3.py", 'return v.strip().lower() in ("true", "1", "da", "yes")', 'return v.strip().lower() not in ("false", "0", "ne", "no")', "test_wn3_log.py"),
+    ("wn3 urno: okno ne počaka na zadnjo vodilno uro", "tools/log_wn3.py", "HOURLY_MAX_LEAD // 24 + 1)", "HOURLY_MAX_LEAD // 24)", "test_wn3_hourly.py"),
+    ("wn3 urno: v dnevnik pridejo ure od danes naprej", "tools/log_wn3.py", "if valid_local_date(r[\"valid_at\"]) < t]", "if True]", "test_wn3_hourly.py"),
+    ("wn3 urno: veljavni čas ni tek + vodilna ura", "tools/log_wn3.py", "valid = init_dt + datetime.timedelta(hours=h)\n        rows.append", "valid = init_dt\n        rows.append", "test_wn3_hourly.py"),
+    ("wn3 urno: pokritost pasa obrnjena", "tools/ai/eval_wn3_hourly.py", "1.0 if p[\"p10\"] <= p[\"obs\"] <= p[\"p90\"] else 0.0", "0.0 if p[\"p10\"] <= p[\"obs\"] <= p[\"p90\"] else 1.0", "test_wn3_hourly.py"),
+    ("wn3 urno: ocena šteje tudi delne ure meritev", "tools/ai/eval_wn3_hourly.py", "r.get(\"quality_flag\") != \"ok\"", "False", "test_wn3_hourly.py"),
     ("wn3 semafor: tudi D+2", "tools/verify_forecasts.py", 'r.get("lead_days") != "1"', 'r.get("lead_days") not in ("1", "2")', "test_wn3_semafor.py"),
     ("wn3 semafor: tudi teki pred izidom", "tools/verify_forecasts.py", 'or r.get("issued_at", "") < release:', 'or False:', "test_wn3_semafor.py"),
     ("wn3 semafor: prepiše zamrznjeno napoved", "tools/verify_forecasts.py", 'if record.get("wn3") or day not in wn3_rows:', 'if day not in wn3_rows:', "test_wn3_semafor.py"),
