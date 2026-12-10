@@ -1,6 +1,16 @@
 [
   {
     "type": "rekord-dneva-mraz",
+    "date": "2026-12-09",
+    "value": -2.2,
+    "prev_value": -1.5,
+    "param": "tempLow",
+    "label": "Rekord za ta koledarski dan — mraz",
+    "slug": "rekord-dneva-mraz-2026-12-09",
+    "years_covered": 7
+  },
+  {
+    "type": "rekord-dneva-mraz",
     "date": "2026-12-03",
     "value": -5.4,
     "prev_value": -4.8,
