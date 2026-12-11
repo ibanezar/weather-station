@@ -1,0 +1,20 @@
+# cam-upload — slike vremenske kamere (telefon -> R2 -> meteorec.si). Glej README.md v tej mapi.
+#
+# Deploy (iz te mape):  npx wrangler deploy
+# Skrivnost (NE v repozitorij):  npx wrangler secret put CAM_TOKEN
+# Dokler CAM_TOKEN ni nastavljen, POST /upload vrne 503 (zaprto, ne odprto).
+name = "cam-upload"
+main = "worker.js"
+compatibility_date = "2026-09-01"
+
+# Naslov: https://cam-upload.<poddomena-računa>.workers.dev (isti račun kot weatherireica1).
+workers_dev = true
+
+[[r2_buckets]]
+binding = "CAM_R2"
+bucket_name = "meteorec-cam"
+
+[vars]
+# Izvori, ki smejo brati /latest.json (CORS). Slika (<img>) CORS ne potrebuje.
+# Več izvorov ločiš z vejico.
+ALLOWED_ORIGINS = "https://meteorec.si"

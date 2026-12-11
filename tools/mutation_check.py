@@ -364,6 +364,18 @@ MUTACIJE = [
     ("nebo alarm: isti tag kot splošni alarm", "worker.js", 'tag: "wx-aurora", icon: "/icon-192.png" };\n  if (showerGo)', 'tag: "nebo-sij", icon: "/icon-192.png" };\n  if (showerGo)', "test_nebo_alarm.mjs"),
     ("nebo alarm: dan vrha roja", "worker.js", 's.peak[0] === mo && s.peak[1] === d', 's.peak[1] === d', "test_nebo_alarm.mjs"),
     ("nebo alarm: NOAA objekti time_tag", "worker.js", 't = r.time_tag; v = r.kp;', 't = r.time; v = r.kp;', "test_nebo_alarm.mjs"),
+    ('kamera: brez žetona ni zaščite [11.12.]', 'cam-worker/worker.js', "if (!(await tokenOk(request.headers.get('X-Cam-Token'), env.CAM_TOKEN))) return json({ error: 'unauthorized' }, 401);", "if (false) return json({ error: 'unauthorized' }, 401);", "test_cam_worker.mjs"),
+    ('kamera: brez secreta ni več zaprto [11.12.]', 'cam-worker/worker.js', "if (!env.CAM_TOKEN) return json({ error: 'upload_disabled' }, 503);", "if (false) return json({ error: 'upload_disabled' }, 503);", "test_cam_worker.mjs"),
+    ('kamera: meja 2 MB [11.12.]', 'cam-worker/worker.js', 'const MAX_BYTES = 2 * 1024 * 1024;', 'const MAX_BYTES = 3 * 1024 * 1024;', "test_cam_worker.mjs"),
+    ('kamera: meja velja tudi brez Content-Length [11.12.]', 'cam-worker/worker.js', 'if (total > max) {', 'if (total > max * 2) {', "test_cam_worker.mjs"),
+    ('kamera: samo JPEG (začetni bajti) [11.12.]', 'cam-worker/worker.js', 'const isJpeg = body.length >= MIN_BYTES && body[0] === 0xff && body[1] === 0xd8 && body[2] === 0xff;', 'const isJpeg = true;', "test_cam_worker.mjs"),
+    ('kamera: tip image/jpeg [11.12.]', 'cam-worker/worker.js', "if (ct !== 'image/jpeg') return", 'if (false) return', "test_cam_worker.mjs"),
+    ('kamera: arhiv po ljubljanskem času [11.12.]', 'cam-worker/worker.js', "const TZ = 'Europe/Ljubljana';", "const TZ = 'UTC';", "test_cam_worker.mjs"),
+    ('kamera: polnoč ni 24 [11.12.]', 'cam-worker/worker.js', "hour: '2-digit', minute: '2-digit', hourCycle: 'h23',", "hour: '2-digit', minute: '2-digit', hourCycle: 'h24',", "test_cam_worker.mjs"),
+    ('kamera: Cache-Control slike 60 s [11.12.]', 'cam-worker/worker.js', "headers.set('Cache-Control', 'public, max-age=60');", "headers.set('Cache-Control', 'public, max-age=600');", "test_cam_worker.mjs"),
+    ('kamera: pogojni zahtevek (304) [11.12.]', 'cam-worker/worker.js', '{ onlyIf: request.headers }', '{}', "test_cam_worker.mjs"),
+    ('kamera: CORS samo za dovoljene izvore [11.12.]', 'cam-worker/worker.js', 'if (origin && allowed.includes(origin)) {', 'if (origin) {', "test_cam_worker.mjs"),
+    ('kamera: neuspel arhiv ne podre nalaganja [11.12.]', 'cam-worker/worker.js', "if (latest.status !== 'fulfilled') return", "if (latest.status !== 'fulfilled' || archive.status !== 'fulfilled') return", "test_cam_worker.mjs"),
 ]
 
 

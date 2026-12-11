@@ -1,0 +1,162 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# cam.sh — vremenska kamera: telefon (Termux + Termux:API) vsakih 5 minut posname sliko in jo pošlje
+# v Cloudflare worker cam-upload (R2). Navodila: cam-worker/README.md.
+#
+#   ~/cam.sh           zanka (privzeto vsakih 300 s)
+#   ~/cam.sh --once    en posnetek in izhod (preizkus; nočni premor se ne upošteva)
+#
+# Nastavitve (neobvezno) v ~/.cam.conf (navadna lupinska datoteka), npr.:
+#   CAM_URL="https://cam-upload.<racun>.workers.dev/upload"
+#   INTERVAL=300  NIGHT_INTERVAL=1200  WARMUP=1
+# Žeton je v ~/.cam_token (ena vrstica), NIKOLI v tej skripti.
+
+set -u
+
+CONF="$HOME/.cam.conf"
+# shellcheck disable=SC1090
+[ -f "$CONF" ] && . "$CONF"
+
+CAM_URL="${CAM_URL:-https://cam-upload.filip-eremita.workers.dev/upload}"
+CAM_ID="${CAM_ID:-0}"                      # 0 = zadnja kamera, 1 = sprednja (termux-camera-info)
+INTERVAL="${INTERVAL:-300}"                # dan: sekunde med posnetki
+NIGHT_FROM="${NIGHT_FROM:-22}"             # noč se začne ob tej uri (lokalni čas CAM_TZ) ...
+NIGHT_TO="${NIGHT_TO:-5}"                  # ... in konča ob tej uri
+NIGHT_INTERVAL="${NIGHT_INTERVAL:-1200}"   # ponoči redkeje; 0 = ponoči sploh ne snema
+CAM_TZ="${CAM_TZ:-Europe/Ljubljana}"
+MAX_SIDE="${MAX_SIDE:-1600}"               # daljša stranica po zmanjšanju (px)
+JPEG_QUALITY="${JPEG_QUALITY:-80}"
+MAX_BYTES="${MAX_BYTES:-1900000}"          # worker sprejme do 2 097 152; rezerva
+WARMUP="${WARMUP:-0}"                      # 1 = prvi posnetek zavrži (če so slike temne/prekrite)
+TOKEN_FILE="${TOKEN_FILE:-$HOME/.cam_token}"
+LOG="${LOG:-$HOME/cam.log}"
+PIDFILE="${PIDFILE:-$HOME/.cam.pid}"
+SHOT="$HOME/.cam-shot.jpg"
+OUT="$HOME/.cam-out.jpg"
+RESP="$HOME/.cam-resp.txt"
+
+ONCE=0
+[ "${1:-}" = "--once" ] && ONCE=1
+
+log() { printf '%s %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$*" >> "$LOG"; }
+
+# Dnevnik ne sme rasti v nedogled (telefon ima malo prostora).
+rotate_log() {
+  [ -f "$LOG" ] || return 0
+  local size
+  size=$(stat -c %s "$LOG" 2>/dev/null || echo 0)
+  if [ "$size" -gt 262144 ]; then
+    tail -n 300 "$LOG" > "$LOG.tmp" && mv "$LOG.tmp" "$LOG"
+  fi
+}
+
+# Ali je zdaj noč po lokalnem času CAM_TZ (potrebuje paket tzdata, sicer ura ni prava).
+in_night() {
+  local h
+  h=$(TZ="$CAM_TZ" date +%-H)
+  if [ "$NIGHT_FROM" -gt "$NIGHT_TO" ]; then
+    [ "$h" -ge "$NIGHT_FROM" ] || [ "$h" -lt "$NIGHT_TO" ]
+  else
+    [ "$h" -ge "$NIGHT_FROM" ] && [ "$h" -lt "$NIGHT_TO" ]
+  fi
+}
+
+# Zmanjšaj in počisti sliko: samodejni zasuk, brez EXIF (telefon lahko zapiše GPS lokacijo, slika je javna!),
+# daljša stranica MAX_SIDE. Brez ImageMagicka pošljemo izvirnik, a samo če je dovolj majhen.
+prepare() {
+  local im=""
+  if command -v magick >/dev/null 2>&1; then im=magick
+  elif command -v convert >/dev/null 2>&1; then im=convert
+  fi
+  if [ -n "$im" ]; then
+    "$im" "$SHOT" -auto-orient -strip -resize "${MAX_SIDE}x${MAX_SIDE}>" -quality "$JPEG_QUALITY" "$OUT" 2>>"$LOG" || return 1
+    return 0
+  fi
+  log "OPOZORILO: ni ImageMagicka (pkg install imagemagick); EXIF z lokacijo ostane v sliki"
+  cp "$SHOT" "$OUT"
+}
+
+take_photo() {
+  rm -f "$SHOT"
+  if [ "$WARMUP" = "1" ]; then
+    timeout 40 termux-camera-photo -c "$CAM_ID" "$SHOT" >/dev/null 2>&1
+    rm -f "$SHOT"
+    sleep 2
+  fi
+  timeout 40 termux-camera-photo -c "$CAM_ID" "$SHOT" >>"$LOG" 2>&1
+  [ -s "$SHOT" ]
+}
+
+upload() {
+  local token code rc
+  token=$(tr -d '\r\n ' < "$TOKEN_FILE")
+  code=$(curl -sS -m 60 --retry 3 --retry-delay 10 \
+    -X POST -H "X-Cam-Token: $token" -H "Content-Type: image/jpeg" \
+    --data-binary @"$OUT" -o "$RESP" -w '%{http_code}' "$CAM_URL" 2>>"$LOG")
+  rc=$?
+  if [ "$rc" -eq 0 ] && [ "$code" = "200" ]; then
+    log "OK $(( $(stat -c %s "$OUT") / 1024 )) kB"
+    return 0
+  fi
+  log "NAPAKA curl=$rc http=$code $(head -c 200 "$RESP" 2>/dev/null)"
+  return 1
+}
+
+capture_once() {
+  if ! take_photo; then log "NAPAKA: termux-camera-photo ni naredil slike (dovoljenje za kamero? Termux:API nameščen?)"; return 1; fi
+  if ! prepare; then log "NAPAKA: obdelava slike ni uspela"; return 1; fi
+  local size
+  size=$(stat -c %s "$OUT")
+  if [ "$size" -gt "$MAX_BYTES" ]; then log "NAPAKA: slika ($size B) je večja od $MAX_BYTES B, preskočeno"; return 1; fi
+  upload
+}
+
+# ── zagon ──
+if [ ! -s "$TOKEN_FILE" ]; then
+  echo "Manjka žeton: vpiši ga v $TOKEN_FILE (chmod 600). Glej README." >&2
+  exit 1
+fi
+# Pidfile preživi ponovni zagon telefona, številke procesov pa se po zagonu ponovijo: zato ne zadošča
+# kill -0, preveriti je treba, da je to res cam.sh.
+if [ -f "$PIDFILE" ]; then
+  oldpid=$(cat "$PIDFILE" 2>/dev/null)
+  if [ -n "$oldpid" ] && kill -0 "$oldpid" 2>/dev/null && tr '\0' ' ' < "/proc/$oldpid/cmdline" 2>/dev/null | grep -q 'cam\.sh'; then
+    echo "cam.sh že teče (pid $oldpid)." >&2
+    exit 0
+  fi
+fi
+echo $$ > "$PIDFILE"
+# TERM/INT/HUP: brez tega bash EXIT trap ob ustavitvi (zaprtje Terminala, kill) ne požene.
+trap 'exit 143' TERM INT HUP
+trap 'rm -f "$PIDFILE" "$SHOT" "$OUT" "$RESP"' EXIT
+
+if ! TZ="$CAM_TZ" date +%Z | grep -q '^CE'; then
+  log "OPOZORILO: ura v $CAM_TZ ni prava (pkg install tzdata), nočni premor bo zamaknjen"
+fi
+log "zagon: url=$CAM_URL interval=${INTERVAL}s noč=${NIGHT_FROM}-${NIGHT_TO} (${NIGHT_INTERVAL}s) warmup=$WARMUP"
+
+if [ "$ONCE" = "1" ]; then
+  capture_once
+  exit $?
+fi
+
+while :; do
+  rotate_log
+  start=$(date +%s)
+  iv=$INTERVAL
+  if in_night; then
+    if [ "$NIGHT_INTERVAL" -eq 0 ]; then
+      :   # ponoči brez posnetkov: samo ponovno preverimo uro čez INTERVAL
+    else
+      iv=$NIGHT_INTERVAL
+      capture_once
+    fi
+  else
+    capture_once
+  fi
+  elapsed=$(( $(date +%s) - start ))
+  wait=$(( iv - elapsed ))
+  [ "$wait" -lt 5 ] && wait=5
+  # sleep v ozadju + wait: signal (TERM) prekine čakanje takoj, ne šele čez 20 minut
+  sleep "$wait" &
+  wait $!
+done

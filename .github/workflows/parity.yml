@@ -20,6 +20,7 @@ on:
       - 'nebo-nocoj/**'
       - 'snegofili/**'
       - 'crnivec-igra/**'
+      - 'cam-worker/**'
       - 'crnivec-site/**'
       - 'gobarska-napoved/index.html'
       - 'meteogasilec/gasilec.js'
@@ -38,6 +39,7 @@ on:
       - 'nebo-nocoj/**'
       - 'snegofili/**'
       - 'crnivec-igra/**'
+      - 'cam-worker/**'
       - 'meteogasilec/gasilec.js'
       - 'vodostaj-savinje/reka.js'
       - 'tools/**'
@@ -346,3 +348,6 @@ jobs:
 
       - name: Test poti meteorec.si/tv-api/ za stran /tv/ (pravi worker.js, lažen fetch)
         run: node tools/test_tv_api.mjs
+
+      - name: Test workerja vremenske kamere (cam-worker/worker.js, lažen R2)
+        run: node tools/test_cam_worker.mjs

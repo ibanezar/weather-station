@@ -1,0 +1,153 @@
+# Vremenska kamera za meteorec.si
+
+Star Android telefon (Termux) vsakih 5 minut posname sliko neba in pokrajine ter jo pošlje v Cloudflare R2
+prek workerja `cam-upload`. Stran meteorec.si (GitHub Pages) prikazuje zadnjo sliko. Ločenega Pi-ja ali PC-ja ni.
+
+```
+telefon (cam.sh) ──POST /upload──▶ worker cam-upload ──▶ R2 meteorec-cam
+                                        │                 ├─ latest.jpg
+meteorec.si (cam/cam.js) ◀──GET latest.json, latest.jpg   └─ archive/YYYY/MM/DD/HHMM.jpg (30 dni)
+```
+
+| Mapa / datoteka | Kaj je |
+| --- | --- |
+| `cam-worker/worker.js`, `wrangler.toml` | worker (JS, brez odvisnosti) |
+| `cam-worker/termux/cam.sh`, `start-cam.sh` | skripta za telefon in zagon ob bootu |
+| `cam/cam.js`, `cam/cam.css` | komponenta za stran (še ni vstavljena v noben HTML, glej spodaj) |
+| `tools/test_cam_worker.mjs` | test workerja (v `parity.yml`) |
+| `tools/test_cam_ui.mjs` | test komponente v brskalniku (ročno, Playwright) |
+
+## 1. Cloudflare (enkrat, iz te mape)
+
+```bash
+cd cam-worker
+npx wrangler login                      # ali: export CLOUDFLARE_API_TOKEN=… CLOUDFLARE_ACCOUNT_ID=…
+
+# R2 bucket in samodejno brisanje arhiva po 30 dneh (samo pod archive/, latest.jpg ostane)
+npx wrangler r2 bucket create meteorec-cam
+npx wrangler r2 bucket lifecycle add meteorec-cam archive-30d archive/ --expire-days 30
+npx wrangler r2 bucket lifecycle list meteorec-cam      # preveri pravilo
+
+# worker (izpiše naslov https://cam-upload.<račun>.workers.dev)
+npx wrangler deploy
+
+# žeton: dolg, naključen; shrani ga v upravljalnik gesel, NE v repozitorij
+openssl rand -hex 32
+npx wrangler secret put CAM_TOKEN       # prilepi žeton
+```
+
+Dokler `CAM_TOKEN` ni nastavljen, `POST /upload` vrne 503 (zaprto, ne odprto).
+Če je naslov workerja drugačen od `https://cam-upload.filip-eremita.workers.dev`, ga popravi v `termux/cam.sh`
+(`CAM_URL`) in v `cam/cam.js` (`DEFAULT_BASE`), ali ga podaj v `~/.cam.conf` oziroma `data-base`.
+
+Preizkus z računalnika (`$T` je žeton, `slika.jpg` katera koli JPEG slika do 2 MB):
+
+```bash
+U=https://cam-upload.<račun>.workers.dev
+curl -i -X POST -H "X-Cam-Token: $T" -H "Content-Type: image/jpeg" --data-binary @slika.jpg $U/upload   # 200
+curl -i -X POST -H "X-Cam-Token: napacen" -H "Content-Type: image/jpeg" --data-binary @slika.jpg $U/upload  # 401
+curl -s -H "Origin: https://meteorec.si" $U/latest.json       # {"updated":"…","size":…,"age_s":…}
+curl -sI $U/latest.jpg                                        # 200, Cache-Control: public, max-age=60, ETag
+```
+
+Končne točke: `POST /upload` (glava `X-Cam-Token`, telo `image/jpeg` do 2 MB), `GET /latest.jpg`, `GET /latest.json`.
+CORS je dovoljen samo za izvore v `ALLOWED_ORIGINS` (`wrangler.toml`, privzeto `https://meteorec.si`); slika v `<img>` CORS ne potrebuje.
+
+**Menjava žetona:** `npx wrangler secret put CAM_TOKEN` z novim, nato novega zapiši v `~/.cam_token` na telefonu.
+Do tedaj telefon dobiva 401 (vidno v `~/cam.log`).
+
+## 2. Telefon (Termux)
+
+1. Namesti **Termux**, **Termux:API** in **Termux:Boot** iz **F-Droid** (vse tri iz istega vira, sicer se podpisi ne ujemajo; različica iz Google Play je zastarela).
+2. Android → Nastavitve → Aplikacije → **Termux:API** → Dovoljenja → **Kamera: dovoli**.
+   Isti zaslon za **Termux**, **Termux:API** in **Termux:Boot**: Baterija → **Neomejeno** (izklop optimizacije baterije).
+   **Termux:Boot** po namestitvi enkrat ročno odpri, sicer ob zagonu telefona ne dobi dovoljenja.
+3. V Termuxu:
+
+   ```bash
+   pkg update && pkg install termux-api curl imagemagick tzdata
+   ```
+
+   `imagemagick` je nujen: surov posnetek starega telefona (8 do 13 Mpx) je pogosto več kot 2 MB, worker pa take zavrne (413).
+   Skripta sliko pred pošiljanjem zmanjša (daljša stranica 1600 px, kakovost 80), jo zasuka po EXIF in **izbriše EXIF (telefon vanj lahko zapiše GPS lokacijo)**.
+   `tzdata` je za nočni premor po lokalnem času.
+
+4. Skripti (po združitvi v `main`, sicer prenesi z veje ali prepiši ročno):
+
+   ```bash
+   B=https://raw.githubusercontent.com/ibanezar/weather-station/main/cam-worker/termux
+   curl -fsSLo ~/cam.sh "$B/cam.sh" && chmod +x ~/cam.sh
+   mkdir -p ~/.termux/boot
+   curl -fsSLo ~/.termux/boot/start-cam.sh "$B/start-cam.sh" && chmod +x ~/.termux/boot/start-cam.sh
+   printf '%s\n' 'TUKAJ-ŽETON' > ~/.cam_token && chmod 600 ~/.cam_token
+   ```
+
+5. Preizkus po korakih:
+
+   ```bash
+   termux-camera-photo -c 0 ~/test.jpg && ls -l ~/test.jpg   # ali nastane slika? (-c 1 = sprednja kamera)
+   ~/cam.sh --once; tail -n 5 ~/cam.log                       # pričakuj »OK … kB«
+   ```
+
+   Preveri še z **ugasnjenim zaslonom** (počakaj, da se telefon zaklene, nato poglej `~/cam.log`): nekateri telefoni (Android 10 in novejši)
+   kamere iz ozadja ne dajo. Če slike takrat odpovejo, poskusi v Možnostih za razvijalce »Stay awake« (zaslon ostane prižgan ob polnjenju) in zmanjšaj svetlost.
+
+6. Zagon: `~/.termux/boot/start-cam.sh` požene `termux-wake-lock` in po 30 s `cam.sh`. Poženeš ga lahko tudi ročno: `nohup ~/cam.sh >/dev/null 2>&1 &`.
+   Ustavitev: `kill $(cat ~/.cam.pid)`.
+
+Nastavitve (neobvezno, `~/.cam.conf`, navadna lupinska datoteka):
+
+```bash
+INTERVAL=300          # dan: sekunde med posnetki
+NIGHT_FROM=22 NIGHT_TO=5   # nočno obdobje (ura po Europe/Ljubljana)
+NIGHT_INTERVAL=1200   # ponoči redkeje (20 min); 0 = ponoči sploh ne snema
+WARMUP=0              # 1 = prvi posnetek zavrže (če so slike temne, ker se kamera še ne prilagodi svetlobi)
+CAM_ID=0              # 0 = zadnja kamera
+```
+
+**Nočni premor in stran:** stran pokaže »Kamera trenutno ni na voljo«, ko je slika starejša od 30 min. Privzeti nočni korak 20 min je zato pod tem pragom
+in stran ponoči ne utripa. Z `NIGHT_INTERVAL=0` bo stran vsako noč pokazala »ni na voljo«.
+
+Dnevnik: `~/cam.log` (en vnos na posnetek, se sam skrči, ko preseže 256 kB). Napake ne zrušijo zanke: brez wifija curl 3× ponovi
+(10 s razmika), nato skripta počaka do naslednjega koraka.
+
+**Baterija:** telefon, ki je stalno na polnilcu, je lahko nevaren (napihnjena baterija). Če je mogoče, omeji polnjenje (80 %) ali telefon napajaj brez baterije,
+stran od vročine (v škatli na soncu poleti).
+
+## 3. Stran meteorec.si
+
+Komponenta je v `cam/` in **še ni vstavljena v noben HTML**: najprej se potrdi mesto (glej odgovor ob predaji). Vstavljanje:
+
+```html
+<!-- v <head> ali ob kartici -->
+<link rel="stylesheet" href="/cam/cam.css">
+
+<div class="card chart-card wxcam" data-wxcam style="margin-bottom:1rem">
+  <div class="chart-hdr">
+    <span class="clabel" style="margin:0"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg> Kamera</span>
+    <span class="chart-range" data-wxcam-time></span>
+  </div>
+  <div data-wxcam-frame></div>
+</div>
+
+<script src="/cam/cam.js" defer></script>
+```
+
+- Okvir ima stalno razmerje stranic (privzeto 4/3, `style="--wxcam-ar:16/9"` ga spremeni): ni premika postavitve (CLS 0 v preizkusu).
+- Nič se ne prenese, dokler kartica ni blizu zaslona in zavihek viden; v preprostem pogledu (kartica skrita) ni nobene zahteve.
+- `latest.json` najpogosteje vsakih 5 min; ob napaki 30 s, 60 s … do 5 min. Naslov slike nosi `?t=<čas posnetka>`, zato brskalnik prenese samo novo sliko.
+- Starost se šteje po uri strežnika (`age_s`), ne po uri obiskovalčevega telefona. Starejša od 30 min ali nedosegljiv vir: »Kamera trenutno ni na voljo«.
+- Po vstavitvi: `?v=<hash>` na `cam.js` in `cam.css` (Cloudflare in brskalnik datoteke dolgo hranita) ter odstavek v `zasebnost.html` (slika, arhiv 30 dni).
+
+## 4. Stroški in omejitve
+
+- Vsako nalaganje = 2 zapisa v R2 (`latest.jpg` + arhiv). Ob 5 min podnevi in 20 min ponoči je to okoli 450 zapisov na dan (≈ 14.000 na mesec; brezplačnih je 1 milijon).
+  Branje (R2 razred B, 10 milijonov na mesec brezplačno) in prenos iz R2 sta brezplačna ali zanemarljiva.
+- Prostor: slika 1600 px je okoli 0,2 do 0,4 MB; 30 dni arhiva je nekaj GB (ocena; brezplačnih je 10 GB). Izmeri po prvem tednu: `npx wrangler r2 bucket info meteorec-cam`.
+- Ob prehodu na zimski čas se ena lokalna ura (02:xx) ponovi, zato druga slika prepiše prvo z istim imenom v arhivu. Za arhiv ni pomembno.
+
+## 5. Zasebnost
+
+- Slika je **javna** (`/latest.jpg` brez prijave), arhiv se hrani 30 dni. Kamero usmeri tako, da ni prepoznavnih oseb, registrskih tablic ali tujih zasebnih prostorov.
+- EXIF (lokacija) se izbriše na telefonu, ne v workerju: če kdaj nalagaš sliko drugače kot s `cam.sh`, jo najprej počisti (`convert in.jpg -strip out.jpg`).
+- Kamera naj ne gleda v notranjost hiše (zasebno, kot notranje meritve postaje) ali na sosedovo dvorišče.
