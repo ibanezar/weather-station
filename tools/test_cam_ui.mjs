@@ -7,6 +7,8 @@
  *   - starost se šteje po uri strežnika in sama preide v »ni na voljo«, ko mine 30 min,
  *   - anketiranje na 5 min, ob napaki z naraščajočim zamikom (30 s, 60 s …), nova slika = nov naslov (?t=),
  *   - skrit element (preprosti pogled) ne naredi nobene zahteve, skrit zavihek ustavi anketiranje,
+ *   - ponoči (sonce pod −3°) je kartica skrita in ne naredi nobene zahteve; ob zori se pokaže in začne
+ *     anketirati; ko se zvečer stemni, izgine in anketiranje stoji; data-always skrivanje izklopi,
  *   - dostopnost: alt, role=status, ime povezave.
  * Poganjanje: PW=$(npm root -g)/playwright node tools/test_cam_ui.mjs
  */
@@ -37,12 +39,12 @@ function makeServer() {
   return s;
 }
 
-async function open(browser, srv, { hidden = false, ratio = '' } = {}) {
+async function open(browser, srv, { hidden = false, ratio = '', time = '2026-12-11T10:00:00Z', attrs = '' } = {}) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
-  await page.clock.install({ time: new Date('2026-12-11T10:00:00Z') });
+  await page.clock.install({ time: new Date(time) });
   await page.route(`${BASE}/**`, async (route) => {
     const u = new URL(route.request().url());
     const cors = { 'access-control-allow-origin': 'https://meteorec.si' };
@@ -62,7 +64,7 @@ async function open(browser, srv, { hidden = false, ratio = '' } = {}) {
 .card{margin:16px;padding:16px;border-radius:20px;background:#121a2b}.chart-hdr{display:flex;justify-content:space-between;margin-bottom:8px}</style>
 <style>${CSS}</style></head><body>
 <div style="height:${hidden ? 0 : 0}px"></div>
-<div class="card chart-card wxcam" data-wxcam ${ratio ? `style="--wxcam-ar:${ratio}"` : ''} ${hidden ? 'hidden' : ''}>
+<div class="card chart-card wxcam" data-wxcam ${attrs} ${ratio ? `style="--wxcam-ar:${ratio}"` : ''} ${hidden ? 'hidden' : ''}>
   <div class="chart-hdr"><span>Kamera v Rečici</span><span class="chart-range" data-wxcam-time></span></div>
   <div data-wxcam-frame></div>
 </div>
@@ -225,6 +227,54 @@ try {
     await page.waitForSelector('[data-wxcam-state="live"]');
     const box = await frameBox(page);
     check(Math.abs(box.w / box.h - 16 / 9) < 0.01, 'razmerje 16/9 prek CSS spremenljivke (' + (box.w / box.h).toFixed(3) + ')');
+    await ctx.close();
+  }
+
+  // ── 10. ponoči je kartica skrita in brez zahtev; ob zori se pokaže ──
+  {
+    const srv = makeServer();
+    srv.fresh(5);
+    // 11. 12. ob 19:00 UTC je trdna noč (sonce ~ −30°)
+    const { ctx, page } = await open(browser, srv, { time: '2026-12-11T19:00:00Z' });
+    await page.clock.runFor(2000); await settle(page);
+    const disp = await page.evaluate(() => getComputedStyle(document.querySelector('[data-wxcam]')).display);
+    check(disp === 'none', 'ponoči je kartica skrita (display ' + disp + ')');
+    check(srv.jsonHits === 0 && srv.jpgUrls.length === 0, 'ponoči nobene zahteve (json ' + srv.jsonHits + ', slik ' + srv.jpgUrls.length + ')');
+    await page.clock.runFor(5 * 60 * 60 * 1000); await settle(page);   // do 00:00 UTC: še vedno noč
+    check(srv.jsonHits === 0, 'cele noči nobene zahteve (' + srv.jsonHits + ')');
+    // zora: 12. 12. sonce preseže −3° okoli 06:10 UTC; do 06:30 UTC je zagotovo gor
+    await page.clock.runFor(6.5 * 60 * 60 * 1000); await settle(page, 1500);
+    const disp2 = await page.evaluate(() => getComputedStyle(document.querySelector('[data-wxcam]')).display);
+    check(disp2 !== 'none', 'ob zori se kartica spet pokaže (display ' + disp2 + ')');
+    await page.waitForFunction(() => document.querySelector('[data-wxcam]').dataset.wxcamState === 'live', null, { timeout: 5000 }).catch(() => {});
+    check(srv.jsonHits >= 1, 'po zori se začne anketirati (' + srv.jsonHits + ')');
+    await ctx.close();
+  }
+
+  // ── 11. stemni se med ogledom: kartica izgine in anketiranje stoji ──
+  {
+    const srv = makeServer();
+    srv.fresh(5);
+    // 11. 12. ob 14:00 UTC je še dan (sonce ~ +4°), −3° preseže okoli 15:20 UTC
+    const { ctx, page } = await open(browser, srv, { time: '2026-12-11T14:00:00Z' });
+    await page.waitForSelector('[data-wxcam-state="live"]', { timeout: 5000 });
+    check(await page.evaluate(() => getComputedStyle(document.querySelector('[data-wxcam]')).display) !== 'none', 'popoldne je kartica vidna');
+    await page.clock.runFor(2 * 60 * 60 * 1000); await settle(page);   // 16:00 UTC: noč
+    check(await page.evaluate(() => getComputedStyle(document.querySelector('[data-wxcam]')).display) === 'none', 'ob mraku kartica izgine');
+    const hits = srv.jsonHits;
+    srv.fresh(5);
+    await page.clock.runFor(30 * 60 * 1000); await settle(page);
+    check(srv.jsonHits === hits, 'po mraku ni več zahtev (' + hits + ' → ' + srv.jsonHits + ')');
+    await ctx.close();
+  }
+
+  // ── 12. data-always: kartica ostane tudi ponoči ──
+  {
+    const srv = makeServer();
+    srv.fresh(5);
+    const { ctx, page } = await open(browser, srv, { time: '2026-12-11T19:00:00Z', attrs: 'data-always' });
+    await page.waitForSelector('[data-wxcam-state="live"]', { timeout: 5000 });
+    check(await page.evaluate(() => getComputedStyle(document.querySelector('[data-wxcam]')).display) !== 'none', 'data-always: kartica je vidna tudi ponoči');
     await ctx.close();
   }
 } finally {

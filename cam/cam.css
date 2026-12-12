@@ -1,5 +1,7 @@
 /* cam.css — vremenska kamera (cam.js). Okvir ima stalno razmerje stranic: brez premika postavitve (CLS). */
 .wxcam{--wxcam-ar:4/3}
+/* ponoči skrita (cam.js nastavi data-wxcam-night): brez zahtev, brez črne slike */
+.wxcam[data-wxcam-night]{display:none}
 .wxcam .wxcam-frame{position:relative;width:100%;aspect-ratio:var(--wxcam-ar,4/3);overflow:hidden;border-radius:var(--r-md,14px);background:rgba(127,127,127,.14)}
 .wxcam .wxcam-link{position:absolute;inset:0;display:block}
 .wxcam .wxcam-link[hidden],.wxcam .wxcam-msg[hidden]{display:none}

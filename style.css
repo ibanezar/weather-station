@@ -4518,6 +4518,7 @@ html[data-mode="simple"] .hero.hero-b .hero-metrics>.hm:nth-child(3){grid-column
   .hero.hero-b>.hero-metrics{grid-area:met;grid-auto-rows:1fr}
   .hero-b .hb-more{grid-area:more}
   .hero-b .hb-cam{grid-area:cam;--wxcam-ar:21/9}
+  .hero.hero-b:has(.hb-cam[data-wxcam-night]){grid-template-areas:"main met" "day met" "more more" "foot foot" "sc sc" "qa qa"}
   .hero-b .hb-foot{grid-area:foot}
   .hero-b .sc-bar{grid-area:sc}
   .hero-b .qa-bar{grid-area:qa}
