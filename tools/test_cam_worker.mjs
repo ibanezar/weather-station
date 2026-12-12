@@ -5,7 +5,8 @@
  *   - uspešno nalaganje zapiše latest.jpg in arhiv po ljubljanskem času (poletni/zimski čas, polnoč),
  *   - GET /latest.jpg (Cache-Control 60 s, ETag, If-None-Match -> 304), /latest.json (updated, size, age_s),
  *   - CORS samo za meteorec.si, ne-dovoljen izvor ne dobi glave,
- *   - neuspel zapis arhiva nalaganja ne podre, neuspel zapis latest.jpg je 502.
+ *   - neuspel zapis arhiva nalaganja ne podre, neuspel zapis latest.jpg je 502,
+ *   - temen signal (X-Cam-Dark): žeton velja, slike ne shrani, zapiše samo seen.json, latest.json pove seen/dark.
  * Poganjanje: node tools/test_cam_worker.mjs
  */
 import fs from 'node:fs';
@@ -152,6 +153,50 @@ mock.timers.setTime(Date.now() + 90_000);
 }
 check((await send('/neznano')).status === 404, 'neznana pot: 404');
 check((await send('/latest.jpg', { method: 'POST', body: 'x' })).status === 405, 'POST /latest.jpg: 405');
+
+// ── temna slika: telefon samo javi, da je živ ──
+{
+  const before = new Map([...r2.store].map(([k, v]) => [k, v.bytes.length]));
+  const archiveBefore = [...r2.store.keys()].filter(k => k.startsWith('archive/')).length;
+  const hdr = (v, extra = {}) => ({ 'X-Cam-Dark': v, ...extra });
+  check((await upload(new Uint8Array(0), hdr('3'), { ...env, CAM_TOKEN: undefined })).status === 503, 'temen signal brez secreta: 503');
+  check((await upload(new Uint8Array(0), hdr('3', { 'X-Cam-Token': 'napacen' }))).status === 401, 'temen signal z napačnim žetonom: 401 (žeton velja tudi tu)');
+  for (const bad of ['abc', '-1', '256', '1.5', '', '1000', '3 4']) {
+    check((await upload(new Uint8Array(0), hdr(bad))).status === 400, `temen signal z neveljavno vrednostjo »${bad}«: 400`);
+  }
+  check(!r2.store.has('seen.json'), 'zavrnjeni temni signali ne zapišejo ničesar');
+
+  mock.timers.setTime(Date.parse('2026-12-12T09:00:00Z'));
+  const res = await upload(new Uint8Array(0), hdr('4', { 'Content-Type': 'text/plain' }));
+  const j = await res.json();
+  check(res.status === 200 && j.ok === true && j.dark === 4 && j.stored === false, 'temen signal: 200 {ok, dark, stored:false} (tip in telo se ne preverjata)');
+  check(r2.store.has('seen.json'), 'temen signal zapiše seen.json');
+  check(r2.store.get('latest.jpg').bytes.length === before.get('latest.jpg'), 'temen signal ne povozi latest.jpg');
+  check([...r2.store.keys()].filter(k => k.startsWith('archive/')).length === archiveBefore, 'temen signal ne doda v arhiv');
+  check((await upload(new Uint8Array(0), hdr('0'))).status === 200 && (await upload(new Uint8Array(0), hdr('255'))).status === 200, 'meji 0 in 255 sta veljavni');
+
+  // latest.json: novejši temen stik, starejša slika
+  mock.timers.setTime(Date.parse('2026-12-12T09:10:00Z'));
+  await upload(new Uint8Array(0), hdr('7'));
+  mock.timers.setTime(Date.parse('2026-12-12T09:12:00Z'));
+  const lj = await (await send('/latest.json')).json();
+  check(lj.seen_age_s === 120 && lj.dark === 7, 'latest.json: seen = zadnji temen stik (starost 120 s), dark = 7 (' + JSON.stringify(lj) + ')');
+  check(lj.age_s > lj.seen_age_s, 'latest.json: age_s (zadnja prava slika) ostane starejši od seen_age_s');
+
+  // nova prava slika je novejša od temnega signala: dark = null
+  mock.timers.setTime(Date.parse('2026-12-12T09:15:00Z'));
+  check((await upload(jpeg(7000))).status === 200, 'prava slika po temnem signalu je sprejeta');
+  mock.timers.setTime(Date.parse('2026-12-12T09:16:00Z'));
+  const lj2 = await (await send('/latest.json')).json();
+  check(lj2.dark === null && lj2.seen_age_s === 60 && lj2.age_s === 60, 'po novi sliki: dark = null, seen = updated (' + JSON.stringify(lj2) + ')');
+
+  // pokvarjen seen.json ne podre latest.json
+  r2.store.set('seen.json', { bytes: new TextEncoder().encode('{ne json'), etag: 'x', uploaded: new Date(), contentType: 'application/json' });
+  const lj3 = await send('/latest.json');
+  check(lj3.status === 200 && (await lj3.json()).dark === null, 'pokvarjen seen.json: latest.json še vedno 200');
+  // seen.json ni na voljo javno
+  check((await send('/seen.json')).status === 404, '/seen.json ni javna pot (404)');
+}
 
 // ── prazen bucket ──
 {

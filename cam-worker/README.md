@@ -102,8 +102,21 @@ INTERVAL=300          # dan: sekunde med posnetki
 NIGHT_FROM=22 NIGHT_TO=5   # nočno obdobje (ura po Europe/Ljubljana)
 NIGHT_INTERVAL=1200   # ponoči redkeje (20 min); 0 = ponoči sploh ne snema
 WARMUP=0              # 1 = prvi posnetek zavrže (če so slike temne, ker se kamera še ne prilagodi svetlobi)
+DARK_MIN=12           # povprečna svetlost (0-255) pod to mejo = temna slika; 0 = preverjanje izklopljeno
+DARK_RETRIES=2        # tolikokrat poskusi znova, preden temno sliko opustiš
+DARK_WAIT=15          # sekund med ponovnimi poskusi
 CAM_ID=0              # 0 = zadnja kamera
 ```
+
+**Temne slike (črn kvadrat na strani):** `cam.sh` po posnetku izmeri povprečno svetlost (ImageMagick, `pkg install imagemagick`). Če je pod `DARK_MIN`, posnetek zavrže in
+ga do `DARK_RETRIES`-krat ponovi (ponovni poskus vedno zavrže prvi kader, ker kamera iz ozadja ob prvem kadru nima osvetlitve). Če je slika še vedno temna, je **ne pošlje**: stran
+ostane na zadnji svetli sliki (po 30 min pokaže »ni na voljo«), v dnevniku piše `TEMNA slika (svetlost …)`, workerju pa gre klic z glavo `X-Cam-Dark` (brez slike), da ve, da je telefon živ.
+Brez ImageMagicka se svetlost ne more izmeriti, slika gre ven kot prej (v dnevniku je opozorilo). Ob zori in mraku je meja `12/255` nastavljena nizko, da prava (a temnejša) slika še gre ven.
+**Po posodobitvi `cam.sh` na telefonu** ponovno zaženi zanko (`kill $(cat ~/.cam.pid); sleep 3; nohup ~/cam.sh >/dev/null 2>&1 &`), **worker pa objavi znova** (`npx wrangler deploy`),
+sicer ta ne pozna glave `X-Cam-Dark` in jo zavrne (415 »unsupported_media_type«), skripta pa to zapiše v dnevnik kot `NAPAKA (temen signal)`.
+
+**Varuh svežine:** `tools/check_freshness.py` (`freshness-watch.yml`, 06:40 in 18:40 UTC) bere `latest.json` in odpre GitHub issue, če (1) telefon več kot 3 h ne javi ničesar
+(ne slike ne temnega signala: baterija, wifi, Termux uspavan) ali (2) več kot 30 h ni bilo nobene svetle slike (leča zakrita, kamera brez osvetlitve).
 
 **Nočni premor in stran:** stran pokaže »Kamera trenutno ni na voljo«, ko je slika starejša od 30 min. Privzeti nočni korak 20 min je zato pod tem pragom
 in stran ponoči ne utripa. Z `NIGHT_INTERVAL=0` bo stran vsako noč pokazala »ni na voljo«.
@@ -116,7 +129,7 @@ stran od vročine (v škatli na soncu poleti).
 
 ## 3. Stran meteorec.si
 
-Komponenta je v `cam/` in je **vstavljena na naslovnico** (`index.html`, v hero kartici tik nad »Pokaži vse meritve«; v preprostem pogledu je skrita in ne naredi nobene zahteve; **ponoči je skrita tudi sicer**: ko je sonce pod −3°, `cam.js` kartico skrije in ne kliče workerja, ob zori se spet pokaže). Za vstavitev drugam:
+Komponenta je v `cam/` in je **vstavljena na naslovnico** (`index.html`, v hero kartici tik nad »Pokaži vse meritve«; v preprostem pogledu je skrita in ne naredi nobene zahteve; **ponoči je skrita tudi sicer**: zjutraj, ko je sonce pod −3°, in zvečer, ko je pod −12° (ob mraku še vidna, 12. 12. do ~17:30), `cam.js` kartico skrije in ne kliče workerja, ob zori se spet pokaže). Za vstavitev drugam:
 
 ```html
 <!-- v <head> ali ob kartici -->

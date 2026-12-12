@@ -7,7 +7,7 @@
  *   - starost se šteje po uri strežnika in sama preide v »ni na voljo«, ko mine 30 min,
  *   - anketiranje na 5 min, ob napaki z naraščajočim zamikom (30 s, 60 s …), nova slika = nov naslov (?t=),
  *   - skrit element (preprosti pogled) ne naredi nobene zahteve, skrit zavihek ustavi anketiranje,
- *   - ponoči (sonce pod −3°) je kartica skrita in ne naredi nobene zahteve; ob zori se pokaže in začne
+ *   - ponoči (zjutraj sonce pod −3°, zvečer pod −12°) je kartica skrita in ne naredi nobene zahteve; ob zori se pokaže in začne
  *     anketirati; ko se zvečer stemni, izgine in anketiranje stoji; data-always skrivanje izklopi,
  *   - dostopnost: alt, role=status, ime povezave.
  * Poganjanje: PW=$(npm root -g)/playwright node tools/test_cam_ui.mjs
@@ -242,7 +242,7 @@ try {
     check(srv.jsonHits === 0 && srv.jpgUrls.length === 0, 'ponoči nobene zahteve (json ' + srv.jsonHits + ', slik ' + srv.jpgUrls.length + ')');
     await page.clock.runFor(5 * 60 * 60 * 1000); await settle(page);   // do 00:00 UTC: še vedno noč
     check(srv.jsonHits === 0, 'cele noči nobene zahteve (' + srv.jsonHits + ')');
-    // zora: 12. 12. sonce preseže −3° okoli 06:10 UTC; do 06:30 UTC je zagotovo gor
+    // zora: 12. 12. sonce preseže −3° (zjutraj velja ta meja) okoli 06:10 UTC; do 06:30 UTC je zagotovo gor
     await page.clock.runFor(6.5 * 60 * 60 * 1000); await settle(page, 1500);
     const disp2 = await page.evaluate(() => getComputedStyle(document.querySelector('[data-wxcam]')).display);
     check(disp2 !== 'none', 'ob zori se kartica spet pokaže (display ' + disp2 + ')');
@@ -255,12 +255,14 @@ try {
   {
     const srv = makeServer();
     srv.fresh(5);
-    // 11. 12. ob 14:00 UTC je še dan (sonce ~ +4°), −3° preseže okoli 15:20 UTC
+    // 11. 12. ob 14:00 UTC je še dan (sonce ~ +4°); zvečer pade pod −12° okoli 16:28 UTC (17:28 po naši uri)
     const { ctx, page } = await open(browser, srv, { time: '2026-12-11T14:00:00Z' });
     await page.waitForSelector('[data-wxcam-state="live"]', { timeout: 5000 });
     check(await page.evaluate(() => getComputedStyle(document.querySelector('[data-wxcam]')).display) !== 'none', 'popoldne je kartica vidna');
-    await page.clock.runFor(2 * 60 * 60 * 1000); await settle(page);   // 16:00 UTC: noč
-    check(await page.evaluate(() => getComputedStyle(document.querySelector('[data-wxcam]')).display) === 'none', 'ob mraku kartica izgine');
+    await page.clock.runFor(2 * 60 * 60 * 1000 + 15 * 60 * 1000); await settle(page);   // 16:15 UTC = 17:15: mrak, še vidna
+    check(await page.evaluate(() => getComputedStyle(document.querySelector('[data-wxcam]')).display) !== 'none', 'ob 17:15 (mrak) je kartica še vidna');
+    await page.clock.runFor(30 * 60 * 1000); await settle(page);   // 16:45 UTC = 17:45: noč
+    check(await page.evaluate(() => getComputedStyle(document.querySelector('[data-wxcam]')).display) === 'none', 'ob 17:45 kartica izgine');
     const hits = srv.jsonHits;
     srv.fresh(5);
     await page.clock.runFor(30 * 60 * 1000); await settle(page);

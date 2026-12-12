@@ -356,3 +356,6 @@ jobs:
 
       - name: Test nočnega skrivanja kamere (cam/cam.js, višina sonca proti sonce_horizont.py)
         run: python3 tools/test_cam_night.py
+
+      - name: Test skripte telefona (cam.sh, zaznava temnih slik, lažna kamera in curl)
+        run: python3 tools/test_cam_sh.py

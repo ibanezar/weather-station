@@ -16,11 +16,14 @@
  *   - klic latest.json najpogosteje na 5 minut, ob napaki z naraščajočim zamikom;
  *   - slika starejša od 30 min ali nedosegljiv vir = »Kamera trenutno ni na voljo«, nikoli stara slika
  *     brez oznake. Starost se šteje od ure STREŽNIKA (age_s), ne od ure obiskovalčevega telefona;
- *   - ponoči je kartica SKRITA (12. 12. 2026, Filip: nočne slike so črne): ko je sonce pod
- *     NIGHT_ALT_DEG (privzeto −3°, malo za sončnim zahodom), dobi element atribut data-wxcam-night,
- *     CSS ga skrije in zahtev ni (IntersectionObserver skritega elementa ne sproži). Višina sonca je
- *     izračun za postajo (isti NOAA/Meeus kot tools/sonce_horizont.py), ne ura, ker je pozimi tema že
- *     ob 16:30. Atributa na elementu: data-night-alt (drug prag v stopinjah), data-always (brez skrivanja).
+ *   - ponoči je kartica SKRITA (12. 12. 2026, Filip: nočne slike so črne): ko je sonce pod mejo, dobi
+ *     element atribut data-wxcam-night, CSS ga skrije in zahtev ni (IntersectionObserver skritega
+ *     elementa ne sproži). Meja je asimetrična: ZJUTRAJ (sonce se dviga) DAWN_ALT_DEG = −3°, ker so
+ *     slike pred zoro črne; ZVEČER (sonce zahaja) DUSK_ALT_DEG = −12° (konec nautičnega mraka), ker
+ *     kamera z avtomatsko osvetlitvijo mrak še dobro posname (Filip: »do 17:30 kaži sliko«; 12. 12.
+ *     je −12° ob 17:28). Višina sonca je izračun za postajo (isti NOAA/Meeus kot tools/sonce_horizont.py),
+ *     ne ura, ker se čas mraka čez leto spreminja. Atributa na elementu: data-night-alt (ena meja
+ *     v stopinjah za zjutraj in zvečer), data-always (brez skrivanja).
  */
 (() => {
   'use strict';
@@ -34,7 +37,9 @@
   // Koordinate postaje so javne (kot LAT/LON v app.js); višina sonca je za kartico dovolj natančna.
   const LAT = 46.325779;
   const LON = 14.921137;
-  const NIGHT_ALT_DEG = -3;
+  const DAWN_ALT_DEG = -3;     // zjutraj: kartica se pokaže, ko sonce preseže to mejo
+  const DUSK_ALT_DEG = -12;    // zvečer: kartica se skrije, ko sonce pade pod to mejo
+  const RISING_PROBE_MS = 5 * 60 * 1000;
   const NIGHT_CHECK_MS = 60 * 1000;
   const DEFAULT_ALT = 'Zadnja slika vremenske kamere v Rečici ob Savinji: nebo in pokrajina';
 
@@ -72,10 +77,15 @@
     return 90 - (180 / Math.PI) * Math.acos(Math.max(-1, Math.min(1, cosz)));
   }
 
-  /** Ali je na postaji tema za kamero: sonce je pod mejo (privzeto −3°). */
+  /**
+   * Ali je na postaji tema za kamero: sonce je pod mejo. Brez `limitDeg` je meja zjutraj (sonce se dviga)
+   * DAWN_ALT_DEG, zvečer in ponoči do sončne polnoči DUSK_ALT_DEG; z `limitDeg` ena meja za oba.
+   */
   function isNight(ms, limitDeg) {
-    const lim = Number.isFinite(limitDeg) ? limitDeg : NIGHT_ALT_DEG;
-    return sunAltitudeDeg(LAT, LON, ms) < lim;
+    const alt = sunAltitudeDeg(LAT, LON, ms);
+    if (Number.isFinite(limitDeg)) return alt < limitDeg;
+    const rising = sunAltitudeDeg(LAT, LON, ms + RISING_PROBE_MS) > alt;
+    return alt < (rising ? DAWN_ALT_DEG : DUSK_ALT_DEG);
   }
 
   /** »pred 3 min«, »pred 2 h«. */
@@ -288,7 +298,7 @@
   }
 
   // Za test (Node): isti izračun, ki ga dobi brskalnik. V brskalniku `module` ne obstaja.
-  if (typeof module === 'object' && module && module.exports) module.exports = { sunAltitudeDeg, isNight, LAT, LON, NIGHT_ALT_DEG };
+  if (typeof module === 'object' && module && module.exports) module.exports = { sunAltitudeDeg, isNight, LAT, LON, DAWN_ALT_DEG, DUSK_ALT_DEG };
   if (typeof document === 'undefined') return;
 
   function boot() {
