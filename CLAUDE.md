@@ -3082,17 +3082,11 @@ Open-Meteo/MTR. Brez dokaza proti IREICA1 ne nastane nobena stran, kartica ali z
 - **WPS_GEOG** je samo na `www2.mmm.ucar.edu`, katerega potrdilo ima nepopolno verigo (v peskovniku curl pade) — TLS preverjanja ne izklapljaj.
 - Notranjih meritev cevovod ne bere. Ni narejeno: samodejen najem strežnika (Hetzner), umerjanje fizike, ansambel.
 
-## Anketa obiskovalcev (popup, 22. 10. 2026)
+## Anketa obiskovalcev (popup ODSTRANJEN 12. 12. 2026)
 
-Kratka anonimna anketa (5 vprašanj, vsa neobvezna: kaj jih je pripeljalo, kaj jim je všeč, kako so nas našli, ali si želijo aplikacijo (`q5`), kaj manjka).
-
-- `initSurvey()` v lazy-paketu `app.js` (DOM se zgradi v JS, `#survey` je fiksen prekrivni element: brez vpliva na CLS, CSS na koncu `style.css`).
-  **Samo od 2. obiska** in ko piškotno soglasje ni več čakajoče (isto pravilo kot `initNotifHint`; na prvem obisku sta že pasica in ponudba pogleda). Največ 3 prikazi; `wx-survey` = `done`/`dismissed` jo ugasne za vedno.
-- Worker: `POST /anketa` (honeypot `website`, 5 oddaj/uro po IP v KV `anketa_rl:<ip>`, dedup) → R2 `feedback/anketa.json` (cap 2000). **IP in user-agent se ne shranita.** `GET /anketa/rezultati` samo z `Bearer DELETE_SECRET` (isti zaklep kot galerija).
-- `ANKETA_Q1/Q2/Q3/Q5` (worker) in `SURVEY_OPTS` (app.js) sta namerna podvojitev: `test_parity.konstante_workerja`. Test endpointa: `tools/test_anketa.mjs` (v `parity.yml`).
-- Branje: ročno `python3 tools/anketa_rezultati.py [--csv]` (`DELETE_SECRET`), ni v nobenem workflowu. Nova različica ankete = nov `v` v workerju (zdaj `2026-10`) in `wx-survey` ključ.
-- **Skrita stran za rezultate** `/anketa-rezultati/` (ročno pisan `anketa-rezultati/index.html`): noindex, ni v `CORE`/sitemapu in ni povezana od nikoder (isti vzorec kot `/gobarska-napoved/orodje-naslovi/`). Geslo `DELETE_SECRET` vpišeš v obrazec; hrani se samo v `sessionStorage` zavihka in gre kot `Bearer` na `GET /anketa/rezultati`. Besedila izpiše samo prek `textContent`. Oznake možnosti so podvojitev `SURVEY_OPTS` (samo prikaz).
-- `zasebnost.html` ima razdelek »Anketa obiskovalcev«; notranjih meritev anketa ne dotika.
+Filip je anketo (popup od 2. obiska, `initSurvey()` v lazy paketu `app.js`, `#survey` v `style.css`) **odstranil za vselej**: kode in sloga ni več, `SURVEY_OPTS` tudi ne. **Ne vračaj je brez Filipove odločitve.**
+Ostalo je samo branje že zbranih odgovorov: worker `POST /anketa` (+ `ANKETA_Q1/Q2/Q3/Q5`), `GET /anketa/rezultati` (`Bearer DELETE_SECRET`), `tools/anketa_rezultati.py` in skrita stran `/anketa-rezultati/`.
+Ker popupa ni, nič več ne pošilja odgovorov; endpoint in stran se lahko kasneje tudi odstranita (skupaj z razdelkom v `zasebnost.html` in `tools/test_anketa.mjs`), če odgovorov ne rabiš več.
 
 ## Podoba naslovnice: premium poliranje (26. 10. 2026, PR #1284 in nadaljevanje)
 
