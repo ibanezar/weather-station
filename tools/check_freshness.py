@@ -266,6 +266,45 @@ def worker_health(fetch=None):
     return out
 
 
+# Vremenska kamera (cam-worker/, telefon + Termux). Naslov je podvojen v cam/cam.js (DEFAULT_BASE) in cam.sh (CAM_URL).
+CAM = "https://cam-upload.filip-eremita.workers.dev"
+CAM_SEEN_MAX_H = 3     # telefon pošlje sliko ali temen signal vsaj na 20 min (noč) / 5 min (dan)
+CAM_IMAGE_MAX_H = 30   # prava (svetla) slika vsaj enkrat na dan; pozimi je zadnja ~16:00, prva ~8:00 (16 h)
+
+
+def camera_health(fetch=None):
+    """Zdravje vremenske kamere iz cam-upload /latest.json (glej cam-worker/worker.js). Dve vrstici:
+      - »telefon pošilja«: starost zadnjega STIKA (`seen`: slika ali temen signal X-Cam-Dark). Telefon ob temni
+        sliki ne pošlje slike, a javi, da je živ, zato to vrstico ponoči in ob zakriti leči ne zbudi.
+      - »svetla slika«: starost zadnje prave slike (`age_s`). Ujame zakrito lečo ali kamero brez osvetlitve, ki traja dan.
+    Starejši worker (brez `seen`) javi samo `age_s`, ki je tedaj tudi zadnji stik. `fetch` je za teste."""
+    try:
+        if fetch is None:
+            import urllib.request
+            with urllib.request.urlopen(urllib.request.Request(f"{CAM}/latest.json", headers={"User-Agent": WORKER_UA}), timeout=20) as r:
+                data = json.load(r)
+        else:
+            data = fetch()
+        image_age = float(data["age_s"]) / 3600
+        seen_age = float(data["seen_age_s"]) / 3600 if data.get("seen_age_s") is not None else image_age
+    except Exception as e:  # noqa: BLE001
+        return [{"name": "Kamera: telefon pošilja", "path": "/latest.json (cam-upload)", "status": "unreadable", "age_h": None,
+                 "max_h": CAM_SEEN_MAX_H, "hint": f"latest.json ni dosegljiv ali ni veljaven ({type(e).__name__}) — worker cam-upload, README cam-worker/"}]
+    dark = data.get("dark")
+    out = []
+    for name, age, max_h, hint in (
+        ("Kamera: telefon pošilja", seen_age, CAM_SEEN_MAX_H,
+         "telefon ne javi nič (ne slike ne temnega signala): baterija, wifi, Termux uspavan? `tail ~/cam.log`, README cam-worker/"),
+        ("Kamera: svetla slika", image_age, CAM_IMAGE_MAX_H,
+         "telefon je živ, a ves dan ne pošlje svetle slike: leča zakrita ali kamera brez osvetlitve (WARMUP=1, DARK_MIN)" +
+         (f"; zadnji temen signal: svetlost {dark}/255" if dark is not None else "")),
+    ):
+        age = round(age, 1)
+        out.append({"name": name, "path": "/latest.json (cam-upload)", "status": "stale" if age > max_h else "ok",
+                    "age_h": age, "max_h": max_h, "hint": hint if age > max_h else "ok", "updated": f"pred {fmt_age(age)}"})
+    return out
+
+
 def fmt_age(h):
     if h is None:
         return "—"
@@ -290,7 +329,7 @@ def report(results):
 
 
 def main():
-    results = evaluate() + worker_health()
+    results = evaluate() + worker_health() + camera_health()
     text, n_bad = report(results)
     print(text)
     if "--report" in sys.argv:

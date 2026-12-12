@@ -2,7 +2,7 @@
 """
 Test nočnega skrivanja kamere (cam/cam.js): izračun višine sonca v JS proti Python referenci.
 
-cam.js izračuna višino sonca za postajo, da ponoči (sonce pod −3°) kartica izgine. Ta izračun je namerna
+cam.js izračuna višino sonca za postajo, da ponoči kartica izgine (zjutraj, ko se sonce dviga, pod −3°; zvečer, ko zahaja, pod −12°, da je ob mraku še vidna). Ta izračun je namerna
 kopija `sun_position()` iz tools/sonce_horizont.py (NOAA/Meeus); test ju primerja na mreži časov skozi
 vse leto in preveri mejne primere (vzhod/zahod pozimi in poleti, polnoč, pravilo praga). Node je potreben
 samo za zagon cam.js (ni brskalnika).
@@ -47,10 +47,10 @@ for day in range(0, 365, 10):
     for k in range(0, 24 * 60, 37):
         times.append(int((t0 + timedelta(days=day, minutes=k)).timestamp() * 1000))
 
-lat_lon = node_json("const c=require('./cam/cam.js');console.log(JSON.stringify([c.LAT,c.LON,c.NIGHT_ALT_DEG]))")
-LAT, LON, NIGHT = lat_lon
+lat_lon = node_json("const c=require('./cam/cam.js');console.log(JSON.stringify([c.LAT,c.LON,c.DAWN_ALT_DEG,c.DUSK_ALT_DEG]))")
+LAT, LON, DAWN, DUSK = lat_lon
 check(abs(LAT - 46.3258) < 0.01 and abs(LON - 14.9211) < 0.01, f"koordinate postaje v cam.js so Rečica ({LAT}, {LON})")
-check(NIGHT == -3, f"prag noči je −3° (je {NIGHT})")
+check(DAWN == -3 and DUSK == -12, f"meja zjutraj −3°, zvečer −12° (je {DAWN}, {DUSK})")
 
 js_alt = node_json(
     "const c=require('./cam/cam.js');const t=%s;console.log(JSON.stringify(t.map(ms=>c.sunAltitudeDeg(c.LAT,c.LON,ms))))"
@@ -64,7 +64,12 @@ check(worst < 1e-6, f"JS in Python izračun višine sonca se ujemata na {len(tim
 nights = node_json(
     "const c=require('./cam/cam.js');const t=%s;console.log(JSON.stringify(t.map(ms=>c.isNight(ms))))" % json.dumps(times)
 )
-check(all(n == (a < NIGHT) for n, a in zip(nights, py_alt)), "isNight() velja natanko, ko je sonce pod −3°")
+# zjutraj (sonce se dviga) velja −3°, zvečer (zahaja) −12°; smer pove višina čez 5 min
+py_alt_later, _ = sh.sun_position(LAT, LON, [ms / 1000 + 300 for ms in times])
+want = [a < (DAWN if later > a else DUSK) for a, later in zip(py_alt, py_alt_later)]
+check(all(n == w for n, w in zip(nights, want)), "isNight(): zjutraj pod −3°, zvečer pod −12°")
+check(any(a < DAWN and a >= DUSK for a in py_alt) and any(w != (a < DAWN) for w, a in zip(want, py_alt)),
+      "mreža vsebuje točke, kjer meji dawn in dusk dasta različen izid")
 check(any(nights) and not all(nights), "čez leto je del točk dan in del noč")
 
 
@@ -76,11 +81,14 @@ def local(y, mo, d, h, mi):
 
 cases = [
     ("pozimi opoldne je dan", local(2026, 12, 12, 12, 0), False),
-    ("pozimi ob 17:30 je že noč", local(2026, 12, 12, 17, 30), True),
+    ("pozimi ob 16:45 je kartica še vidna (sonce zašlo ob 16:20, mrak)", local(2026, 12, 12, 16, 45), False),
+    ("pozimi ob 17:20 je še vidna (Filip: do 17:30)", local(2026, 12, 12, 17, 20), False),
+    ("pozimi ob 17:40 je že noč", local(2026, 12, 12, 17, 40), True),
     ("pozimi ob 6:30 je še noč", local(2026, 12, 12, 6, 30), True),
     ("pozimi ob 8:00 je dan", local(2026, 12, 12, 8, 0), False),
     ("poleti ob 5:00 je dan", local(2026, 6, 21, 5, 0), False),
-    ("poleti ob 21:30 je že temno (mrak)", local(2026, 6, 21, 21, 30), True),
+    ("poleti ob 21:30 je še vidna (mrak)", local(2026, 6, 21, 21, 30), False),
+    ("poleti ob 23:00 je noč", local(2026, 6, 21, 23, 0), True),
     ("poleti ob 20:00 je še dan", local(2026, 6, 21, 20, 0), False),
     ("polnoč je noč", local(2026, 6, 21, 0, 30), True),
 ]

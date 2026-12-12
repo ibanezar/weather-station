@@ -8,6 +8,7 @@
 # Nastavitve (neobvezno) v ~/.cam.conf (navadna lupinska datoteka), npr.:
 #   CAM_URL="https://cam-upload.<racun>.workers.dev/upload"
 #   INTERVAL=300  NIGHT_INTERVAL=1200  WARMUP=1
+#   DARK_MIN=12 DARK_RETRIES=2   (temne slike: glej spodaj; DARK_MIN=0 izklopi preverjanje)
 # Žeton je v ~/.cam_token (ena vrstica), NIKOLI v tej skripti.
 
 set -u
@@ -27,6 +28,9 @@ MAX_SIDE="${MAX_SIDE:-1600}"               # daljša stranica po zmanjšanju (px
 JPEG_QUALITY="${JPEG_QUALITY:-80}"
 MAX_BYTES="${MAX_BYTES:-1900000}"          # worker sprejme do 2 097 152; rezerva
 WARMUP="${WARMUP:-0}"                      # 1 = prvi posnetek zavrži (če so slike temne/prekrite)
+DARK_MIN="${DARK_MIN:-12}"                 # povprečna svetlost (0-255) pod to mejo = temna slika; 0 = ne preverjaj
+DARK_RETRIES="${DARK_RETRIES:-2}"          # tolikokrat poskusi znova, preden temno sliko opustiš
+DARK_WAIT="${DARK_WAIT:-15}"               # sekund med ponovnimi poskusi
 TOKEN_FILE="${TOKEN_FILE:-$HOME/.cam_token}"
 LOG="${LOG:-$HOME/cam.log}"
 PIDFILE="${PIDFILE:-$HOME/.cam.pid}"
@@ -97,9 +101,11 @@ prepare() {
   cp "$SHOT" "$OUT"
 }
 
+# $1 = 1: prvi posnetek zavrži ne glede na WARMUP (ponovni poskus po temni sliki: kamera iz ozadja
+# ob prvem kadru pogosto še nima osvetlitve).
 take_photo() {
   rm -f "$SHOT"
-  if [ "$WARMUP" = "1" ]; then
+  if [ "$WARMUP" = "1" ] || [ "${1:-0}" = "1" ]; then
     timeout 40 termux-camera-photo -c "$CAM_ID" "$SHOT" >/dev/null 2>&1
     rm -f "$SHOT"
     sleep 2
@@ -123,10 +129,51 @@ upload() {
   return 1
 }
 
+# Povprečna svetlost pripravljene slike, celo število 0-255 (0 = črna). Prazno, če je ni mogoče izmeriti
+# (brez ImageMagicka): tedaj se temna slika ne zazna in gre sliko v vsakem primeru ven.
+brightness() {
+  local im="" v
+  if command -v magick >/dev/null 2>&1; then im=magick
+  elif command -v convert >/dev/null 2>&1; then im=convert
+  fi
+  [ -n "$im" ] || return 0
+  v=$("$im" "$OUT" -colorspace Gray -format '%[fx:round(mean*255)]' info: 2>/dev/null)
+  case "$v" in ''|*[!0-9]*) return 0 ;; esac
+  printf '%s' "$v"
+}
+
+# Temne slike ne pošljemo (stran bi pokazala črn kvadrat), a workerju javimo, da je telefon živ in kako temno je:
+# glava X-Cam-Dark, brez telesa. Tako varuh svežine loči »telefon ne pošilja« od »slike so temne«.
+ping_dark() {
+  local token code rc
+  token=$(tr -d '\r\n ' < "$TOKEN_FILE")
+  code=$(curl -sS -m 30 --retry 2 --retry-delay 10 \
+    -X POST -H "X-Cam-Token: $token" -H "X-Cam-Dark: $1" -d '' \
+    -o "$RESP" -w '%{http_code}' "$CAM_URL" 2>>"$LOG")
+  rc=$?
+  if [ "$rc" -eq 0 ] && [ "$code" = "200" ]; then return 0; fi
+  log "NAPAKA (temen signal) curl=$rc http=$code $(head -c 200 "$RESP" 2>/dev/null)"
+  return 1
+}
+
 capture_once() {
-  if ! take_photo; then log "NAPAKA: termux-camera-photo ni naredil slike (dovoljenje za kamero? Termux:API nameščen?)"; return 1; fi
-  if ! prepare; then log "NAPAKA: obdelava slike ni uspela"; return 1; fi
-  local size
+  local attempt=0 warm=0 size bright=""
+  while :; do
+    if ! take_photo "$warm"; then log "NAPAKA: termux-camera-photo ni naredil slike (dovoljenje za kamero? Termux:API nameščen?)"; return 1; fi
+    if ! prepare; then log "NAPAKA: obdelava slike ni uspela"; return 1; fi
+    bright=""
+    [ "$DARK_MIN" -gt 0 ] && bright=$(brightness)
+    # Slika je dovolj svetla (ali svetlosti ni mogoče izmeriti): gre ven.
+    if [ -z "$bright" ] || [ "$bright" -ge "$DARK_MIN" ]; then break; fi
+    if [ "$attempt" -ge "$DARK_RETRIES" ]; then
+      log "TEMNA slika (svetlost $bright/255 < $DARK_MIN) tudi po $attempt ponovnih poskusih: ne pošljem, javim samo, da sem živ"
+      ping_dark "$bright"
+      return 1
+    fi
+    attempt=$((attempt + 1)); warm=1
+    log "temna slika (svetlost $bright/255 < $DARK_MIN), ponovni poskus $attempt/$DARK_RETRIES čez ${DARK_WAIT}s"
+    sleep "$DARK_WAIT"
+  done
   size=$(stat -c %s "$OUT")
   if [ "$size" -gt "$MAX_BYTES" ]; then log "NAPAKA: slika ($size B) je večja od $MAX_BYTES B, preskočeno"; return 1; fi
   upload
@@ -154,7 +201,10 @@ trap 'rm -f "$PIDFILE" "$SHOT" "$OUT" "$RESP"' EXIT
 if ! TZ="$CAM_TZ" date +%Z 2>/dev/null | grep -q '^CE' && [ "$CAM_TZ" != "Europe/Ljubljana" ]; then
   log "OPOZORILO: Termux ne pozna pasu $CAM_TZ, nočni premor bo ob napačni uri (UTC)"
 fi
-log "zagon: url=$CAM_URL interval=${INTERVAL}s noč=${NIGHT_FROM}-${NIGHT_TO} (${NIGHT_INTERVAL}s) warmup=$WARMUP"
+log "zagon: url=$CAM_URL interval=${INTERVAL}s noč=${NIGHT_FROM}-${NIGHT_TO} (${NIGHT_INTERVAL}s) warmup=$WARMUP temno<${DARK_MIN} (${DARK_RETRIES}x)"
+if [ "$DARK_MIN" -gt 0 ] && ! command -v magick >/dev/null 2>&1 && ! command -v convert >/dev/null 2>&1; then
+  log "OPOZORILO: brez ImageMagicka se temne slike ne zaznajo (pkg install imagemagick)"
+fi
 
 if [ "$ONCE" = "1" ]; then
   capture_once

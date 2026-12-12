@@ -4,7 +4,12 @@
  *   POST /upload       glava X-Cam-Token (== secret CAM_TOKEN), telo image/jpeg do 2 MB.
  *                      Shrani latest.jpg in archive/YYYY/MM/DD/HHMM.jpg (čas Europe/Ljubljana).
  *   GET  /latest.jpg   javno, Cache-Control max-age=60, ETag (If-None-Match -> 304).
- *   GET  /latest.json  {"updated": ISO, "size": bajti, "age_s": starost ob odgovoru}.
+ *   POST /upload       z glavo X-Cam-Dark: <0-255> je »temna slika«: telefon je posnel skoraj črno sličico (leča zakrita,
+ *                      kamera brez osvetlitve) in je ne pošlje. Worker slike ne shrani (ne latest.jpg, ne arhiv), samo
+ *                      zabeleži, da je telefon živ (seen.json). Telo se ne prebere.
+ *   GET  /latest.json  {"updated": ISO, "size": bajti, "age_s": starost ob odgovoru,
+ *                       "seen": ISO zadnjega stika telefona (slika ALI temen signal), "seen_age_s",
+ *                       "dark": povprečna svetlost zadnje zavržene slike ali null, če je zadnji stik prava slika}.
  *
  * R2: vezava CAM_R2 (bucket meteorec-cam). Arhiv po 30 dneh briše lifecycle pravilo bucketa
  * (glej README.md), ne ta koda. CORS samo za izvore iz ALLOWED_ORIGINS (privzeto meteorec.si).
@@ -20,6 +25,7 @@ const MAX_BYTES = 2 * 1024 * 1024;
 const MIN_BYTES = 1024;
 const TZ = 'Europe/Ljubljana';
 const LATEST = 'latest.jpg';
+const SEEN = 'seen.json';   // zadnji stik telefona, ki ni slika (temen signal)
 
 function json(obj, status = 200, extra = {}) {
   return new Response(JSON.stringify(obj), {
@@ -105,6 +111,16 @@ async function handleUpload(request, env) {
   if (!env.CAM_TOKEN) return json({ error: 'upload_disabled' }, 503);
   if (!(await tokenOk(request.headers.get('X-Cam-Token'), env.CAM_TOKEN))) return json({ error: 'unauthorized' }, 401);
 
+  // Temna slika: samo »živ sem«, nobene slike. Veljati mora celo število 0-255.
+  const darkHdr = request.headers.get('X-Cam-Dark');
+  if (darkHdr !== null) {
+    const mean = /^\d{1,3}$/.test(darkHdr.trim()) ? Number(darkHdr.trim()) : NaN;
+    if (!(mean >= 0 && mean <= 255)) return json({ error: 'bad_dark_value' }, 400);
+    await env.CAM_R2.put(SEEN, JSON.stringify({ seen: new Date().toISOString(), dark: mean }),
+      { httpMetadata: { contentType: 'application/json' } });
+    return json({ ok: true, dark: mean, stored: false });
+  }
+
   const ct = (request.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase();
   if (ct !== 'image/jpeg') return json({ error: 'unsupported_media_type', expected: 'image/jpeg' }, 415);
 
@@ -143,9 +159,27 @@ async function handleLatestJpg(request, env, cors) {
 async function handleLatestJson(env, cors) {
   const head = await env.CAM_R2.head(LATEST);
   if (!head) return json({ error: 'no_image' }, 404, cors);
-  const ageS = Math.max(0, Math.round((Date.now() - head.uploaded.getTime()) / 1000));
+  const now = Date.now();
+  const ageS = Math.max(0, Math.round((now - head.uploaded.getTime()) / 1000));
+  // Zadnji stik telefona: prava slika ali temen signal, kar je novejše.
+  let seenMs = head.uploaded.getTime();
+  let dark = null;
+  try {
+    const obj = await env.CAM_R2.get(SEEN);
+    if (obj && obj.body) {
+      const rec = JSON.parse(await new Response(obj.body).text());
+      const t = Date.parse(rec && rec.seen);
+      if (Number.isFinite(t) && t > seenMs) {
+        seenMs = t;
+        dark = Number.isInteger(rec.dark) ? rec.dark : null;
+      }
+    }
+  } catch (_) { /* seen.json je dodatek: pokvarjen zapis ne sme podreti latest.json */ }
   return json(
-    { updated: head.uploaded.toISOString(), size: head.size, age_s: ageS },
+    {
+      updated: head.uploaded.toISOString(), size: head.size, age_s: ageS,
+      seen: new Date(seenMs).toISOString(), seen_age_s: Math.max(0, Math.round((now - seenMs) / 1000)), dark,
+    },
     200,
     { ...cors, 'Cache-Control': 'public, max-age=30' },
   );

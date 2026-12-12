@@ -162,5 +162,35 @@ if r:
     check(r["since_set"] and r["waiting"]["waiting"] and not r["waiting"]["stale"], "/health: dnevno opravilo po deployu čaka na prvi tek")
     check(r["health"]["ok"] is False, "/health: celota ni ok, če je eno opravilo slabo")
 
+print("zdravje kamere")
+H = 3600
+cam = lambda d: {r["name"]: r for r in cf.camera_health(lambda: d)}  # noqa: E731
+# živ telefon, svetla slika pred 5 min
+c = cam({"updated": "x", "size": 1, "age_s": 300, "seen_age_s": 300, "dark": None})
+check(c["Kamera: telefon pošilja"]["status"] == "ok" and c["Kamera: svetla slika"]["status"] == "ok", "kamera: vse v redu")
+# pozimi ponoči: zadnja svetla slika pred 15 h, a telefon javlja temen signal pred 10 min -> NI alarma
+c = cam({"age_s": 15 * H, "seen_age_s": 600, "dark": 2})
+check(c["Kamera: telefon pošilja"]["status"] == "ok" and c["Kamera: svetla slika"]["status"] == "ok",
+      "kamera: noč (slika pred 15 h, temen signal pred 10 min) ne sproži alarma", str(c))
+# telefon molči: ni ne slike ne temnega signala 5 h
+c = cam({"age_s": 5 * H, "seen_age_s": 5 * H, "dark": None})
+check(c["Kamera: telefon pošilja"]["status"] == "stale", "kamera: telefon molči 5 h -> alarm", str(c["Kamera: telefon pošilja"]))
+check(c["Kamera: svetla slika"]["status"] == "ok", "kamera: svetla slika pred 5 h je še v mejah")
+# živ telefon, a ves dan temne slike (zakrita leča)
+c = cam({"age_s": 31 * H, "seen_age_s": 600, "dark": 1})
+check(c["Kamera: telefon pošilja"]["status"] == "ok" and c["Kamera: svetla slika"]["status"] == "stale", "kamera: ves dan temno -> alarm samo pri svetli sliki", str(c))
+check("svetlost 1/255" in c["Kamera: svetla slika"]["hint"], "kamera: v namigu je zadnja svetlost")
+# starejši worker brez `seen_age_s`: zadnji stik je kar starost slike
+c = cam({"age_s": 4 * H})
+check(c["Kamera: telefon pošilja"]["status"] == "stale" and c["Kamera: telefon pošilja"]["age_h"] == 4.0, "kamera: brez seen_age_s velja age_s", str(c))
+# nedosegljiv worker je napaka, ne tišina
+bad = cf.camera_health(lambda: (_ for _ in ()).throw(OSError("x")))
+check(len(bad) == 1 and bad[0]["status"] == "unreadable", "kamera: nedosegljiv latest.json je napaka, ne tišina")
+bad = cf.camera_health(lambda: {"error": "no_image"})
+check(len(bad) == 1 and bad[0]["status"] == "unreadable", "kamera: odgovor brez age_s (404 no_image) je napaka")
+text, n = cf.report(list(cam({"age_s": 31 * H, "seen_age_s": 5 * H, "dark": None}).values()))
+check(n == 2 and "zastarelo" in text, "kamera: poročilo šteje obe vrstici", f"n={n}")
+check(cf.CAM_SEEN_MAX_H <= 6 and cf.CAM_IMAGE_MAX_H >= 24, "kamera: meji (telefon ≤ 6 h, svetla slika ≥ 24 h, sicer zima ponoči alarmira)")
+
 print(f"\n{CHECKS} preverjanj, {len(FAILS)} napak")
 sys.exit(1 if FAILS else 0)
