@@ -1,19 +1,19 @@
 {
- "generated": "2026-12-10",
- "dni_z_obema": 34,
+ "generated": "2026-12-11",
+ "dni_z_obema": 35,
  "jutro": {
-  "n": 11,
-  "mediana_min": -10.0,
-  "mad_min": 40.0,
+  "n": 12,
+  "mediana_min": -15.0,
+  "mad_min": 25.0,
   "min_min": -215.0,
   "max_min": 75.0
  },
  "vecer": {
-  "n": 1,
-  "mediana_min": -40.0,
-  "mad_min": 0.0,
+  "n": 2,
+  "mediana_min": -20.0,
+  "mad_min": 20.0,
   "min_min": -40.0,
-  "max_min": -40.0
+  "max_min": 0.0
  },
  "min_dni": 15,
  "prag_min": 30.0,

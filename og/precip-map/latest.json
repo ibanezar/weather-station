@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-11",
-  "issued": "11.12.2026 7:00 CET",
-  "issued_at": "2026-12-11T07:30:36.708074+01:00",
-  "top_station": "Vojsko",
-  "top_mm": 5,
+  "date": "2026-12-12",
+  "issued": "12.12.2026 7:00 CET",
+  "issued_at": "2026-12-12T07:30:38.651392+01:00",
+  "top_station": "Bilje",
+  "top_mm": 0,
   "n_stations": 20,
-  "station_mm": 0.2,
+  "station_mm": 0.0,
   "should_post": false,
-  "image": "https://meteorec.si/og/precip-map/2026-12-11.jpg",
-  "image_story": "https://meteorec.si/og/precip-map/2026-12-11-story.jpg"
+  "image": "https://meteorec.si/og/precip-map/2026-12-12.jpg",
+  "image_story": "https://meteorec.si/og/precip-map/2026-12-12-story.jpg"
 }
