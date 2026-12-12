@@ -21,6 +21,7 @@ on:
       - 'snegofili/**'
       - 'crnivec-igra/**'
       - 'cam-worker/**'
+      - 'cam/**'
       - 'crnivec-site/**'
       - 'gobarska-napoved/index.html'
       - 'meteogasilec/gasilec.js'
@@ -40,6 +41,7 @@ on:
       - 'snegofili/**'
       - 'crnivec-igra/**'
       - 'cam-worker/**'
+      - 'cam/**'
       - 'meteogasilec/gasilec.js'
       - 'vodostaj-savinje/reka.js'
       - 'tools/**'
@@ -351,3 +353,6 @@ jobs:
 
       - name: Test workerja vremenske kamere (cam-worker/worker.js, lažen R2)
         run: node tools/test_cam_worker.mjs
+
+      - name: Test nočnega skrivanja kamere (cam/cam.js, višina sonca proti sonce_horizont.py)
+        run: python3 tools/test_cam_night.py

@@ -15,7 +15,12 @@
  *     kartica skrita, torej IntersectionObserver ne sproži nič);
  *   - klic latest.json najpogosteje na 5 minut, ob napaki z naraščajočim zamikom;
  *   - slika starejša od 30 min ali nedosegljiv vir = »Kamera trenutno ni na voljo«, nikoli stara slika
- *     brez oznake. Starost se šteje od ure STREŽNIKA (age_s), ne od ure obiskovalčevega telefona.
+ *     brez oznake. Starost se šteje od ure STREŽNIKA (age_s), ne od ure obiskovalčevega telefona;
+ *   - ponoči je kartica SKRITA (12. 12. 2026, Filip: nočne slike so črne): ko je sonce pod
+ *     NIGHT_ALT_DEG (privzeto −3°, malo za sončnim zahodom), dobi element atribut data-wxcam-night,
+ *     CSS ga skrije in zahtev ni (IntersectionObserver skritega elementa ne sproži). Višina sonca je
+ *     izračun za postajo (isti NOAA/Meeus kot tools/sonce_horizont.py), ne ura, ker je pozimi tema že
+ *     ob 16:30. Atributa na elementu: data-night-alt (drug prag v stopinjah), data-always (brez skrivanja).
  */
 (() => {
   'use strict';
@@ -26,11 +31,52 @@
   const TICK_MS = 30 * 1000;
   const FETCH_TIMEOUT_MS = 10 * 1000;
   const TZ = 'Europe/Ljubljana';
+  // Koordinate postaje so javne (kot LAT/LON v app.js); višina sonca je za kartico dovolj natančna.
+  const LAT = 46.325779;
+  const LON = 14.921137;
+  const NIGHT_ALT_DEG = -3;
+  const NIGHT_CHECK_MS = 60 * 1000;
   const DEFAULT_ALT = 'Zadnja slika vremenske kamere v Rečici ob Savinji: nebo in pokrajina';
 
   const fmtClock = new Intl.DateTimeFormat('sl-SI', { timeZone: TZ, hour: 'numeric', minute: '2-digit', hourCycle: 'h23' });
   const fmtDate = new Intl.DateTimeFormat('sl-SI', { timeZone: TZ, day: 'numeric', month: 'numeric' });
   const fmtKey = new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' });
+
+  /**
+   * Višina sonca (°) za lat/lon ob času ms (UTC): NOAA/Meeus, enako kot sun_position() v
+   * tools/sonce_horizont.py (test_cam_night.py primerja obe). Brez zračne refrakcije.
+   */
+  function sunAltitudeDeg(lat, lon, ms) {
+    const rad = (d) => (d * Math.PI) / 180;
+    const unix = ms / 1000;
+    const jd = unix / 86400 + 2440587.5;
+    const t = (jd - 2451545) / 36525;
+    const l0 = (((280.46646 + t * (36000.76983 + t * 0.0003032)) % 360) + 360) % 360;
+    const m = 357.52911 + t * (35999.05029 - 0.0001537 * t);
+    const e = 0.016708634 - t * (0.000042037 + 0.0000001267 * t);
+    const c = Math.sin(rad(m)) * (1.914602 - t * (0.004817 + 0.000014 * t))
+      + Math.sin(rad(2 * m)) * (0.019993 - 0.000101 * t) + Math.sin(rad(3 * m)) * 0.000289;
+    const appLong = l0 + c - 0.00569 - 0.00478 * Math.sin(rad(125.04 - 1934.136 * t));
+    const eps0 = 23 + (26 + (21.448 - t * (46.815 + t * (0.00059 - t * 0.001813))) / 60) / 60;
+    const eps = eps0 + 0.00256 * Math.cos(rad(125.04 - 1934.136 * t));
+    const decl = Math.asin(Math.sin(rad(eps)) * Math.sin(rad(appLong)));
+    const y = Math.tan(rad(eps / 2)) ** 2;
+    const eqt = 4 * (180 / Math.PI) * (y * Math.sin(rad(2 * l0)) - 2 * e * Math.sin(rad(m))
+      + 4 * e * y * Math.sin(rad(m)) * Math.cos(rad(2 * l0))
+      - 0.5 * y * y * Math.sin(rad(4 * l0)) - 1.25 * e * e * Math.sin(rad(2 * m)));
+    const utcMin = (((unix / 60) % 1440) + 1440) % 1440;
+    const tst = (((utcMin + eqt + 4 * lon) % 1440) + 1440) % 1440;
+    const ha = rad(tst / 4 - 180);
+    const la = rad(lat);
+    const cosz = Math.sin(la) * Math.sin(decl) + Math.cos(la) * Math.cos(decl) * Math.cos(ha);
+    return 90 - (180 / Math.PI) * Math.acos(Math.max(-1, Math.min(1, cosz)));
+  }
+
+  /** Ali je na postaji tema za kamero: sonce je pod mejo (privzeto −3°). */
+  function isNight(ms, limitDeg) {
+    const lim = Number.isFinite(limitDeg) ? limitDeg : NIGHT_ALT_DEG;
+    return sunAltitudeDeg(LAT, LON, ms) < lim;
+  }
 
   /** »pred 3 min«, »pred 2 h«. */
   function ageText(ms) {
@@ -214,6 +260,19 @@
       }
     }
 
+    // Ponoči kartica izgine (CSS), ob tem IntersectionObserver javi »ni v vidnem polju« in sync() ustavi
+    // klice. Ko se zdani, atribut izgine, kartica se spet pokaže in observer sproži prvi klic.
+    const nightLimit = root.dataset.nightAlt !== undefined ? Number(root.dataset.nightAlt) : NaN;
+    function dayNight() {
+      const night = root.dataset.always === undefined && isNight(Date.now(), nightLimit);
+      if (night === (root.dataset.wxcamNight !== undefined)) return;
+      if (night) root.dataset.wxcamNight = '1';
+      else delete root.dataset.wxcamNight;
+      if (!('IntersectionObserver' in window)) { st.inView = !night; sync(); }
+    }
+    dayNight();
+    setInterval(dayNight, NIGHT_CHECK_MS);
+
     render();
     document.addEventListener('visibilitychange', sync);
     if ('IntersectionObserver' in window) {
@@ -227,6 +286,10 @@
       sync();
     }
   }
+
+  // Za test (Node): isti izračun, ki ga dobi brskalnik. V brskalniku `module` ne obstaja.
+  if (typeof module === 'object' && module && module.exports) module.exports = { sunAltitudeDeg, isNight, LAT, LON, NIGHT_ALT_DEG };
+  if (typeof document === 'undefined') return;
 
   function boot() {
     document.querySelectorAll('[data-wxcam]').forEach(init);

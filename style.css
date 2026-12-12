@@ -4503,16 +4503,22 @@ main>.hero-station.is-stale{color:var(--c-warm-text);font-weight:600}
 
 /* preprosti pogled: brez podrobnosti, tri ploščice (tlak je skrit) */
 html[data-mode="simple"] .hero-b .hb-more{display:none}
+/* kamera (cam/cam.js): v kartici nad »Pokaži vse meritve«; v preprostem pogledu skrita, brez zahtev */
+.hero-b .hb-cam{padding:var(--u-pad,1rem 1.2rem 1.1rem)}
+.hero-b .hb-cam .chart-hdr{margin-bottom:.7rem}
+html[data-mode="simple"] .hero-b .hb-cam{display:none}
 html[data-mode="simple"] .hero.hero-b .hero-metrics>.hm:nth-child(3){grid-column:1/-1}
 
 @media (max-width:360px){.hero-b .hm,.hero-b .hm.hm-secondary{padding:.7rem .7rem}.hero-b .hero-top{padding:1rem .95rem}.hb-more>summary{gap:.65rem;padding-left:.75rem}.hb-more-ic{width:2.4rem;height:2.4rem}}
 @media (min-width:760px){
   .hero.hero-b{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:.6rem;
-    grid-template-areas:"main met" "day met" "more more" "foot foot" "sc sc" "qa qa"}
+    grid-template-areas:"main met" "day met" "cam cam" "more more" "foot foot" "sc sc" "qa qa"}
   .hero-b .hero-top{grid-area:main;padding:1.5rem 1.5rem 1.3rem}
   .hero-b .hb-day{grid-area:day}
   .hero.hero-b>.hero-metrics{grid-area:met;grid-auto-rows:1fr}
   .hero-b .hb-more{grid-area:more}
+  .hero-b .hb-cam{grid-area:cam;--wxcam-ar:21/9}
+  .hero.hero-b:has(.hb-cam[data-wxcam-night]){grid-template-areas:"main met" "day met" "more more" "foot foot" "sc sc" "qa qa"}
   .hero-b .hb-foot{grid-area:foot}
   .hero-b .sc-bar{grid-area:sc}
   .hero-b .qa-bar{grid-area:qa}

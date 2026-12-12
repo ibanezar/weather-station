@@ -376,6 +376,11 @@ MUTACIJE = [
     ('kamera: pogojni zahtevek (304) [11.12.]', 'cam-worker/worker.js', '{ onlyIf: request.headers }', '{}', "test_cam_worker.mjs"),
     ('kamera: CORS samo za dovoljene izvore [11.12.]', 'cam-worker/worker.js', 'if (origin && allowed.includes(origin)) {', 'if (origin) {', "test_cam_worker.mjs"),
     ('kamera: neuspel arhiv ne podre nalaganja [11.12.]', 'cam-worker/worker.js', "if (latest.status !== 'fulfilled') return", "if (latest.status !== 'fulfilled' || archive.status !== 'fulfilled') return", "test_cam_worker.mjs"),
+    ('kamera: prag noči −3° [12.12.]', 'cam/cam.js', 'const NIGHT_ALT_DEG = -3;', 'const NIGHT_ALT_DEG = -30;', "test_cam_night.py"),
+    ('kamera: noč je sonce POD mejo [12.12.]', 'cam/cam.js', 'return sunAltitudeDeg(LAT, LON, ms) < lim;', 'return sunAltitudeDeg(LAT, LON, ms) > lim;', "test_cam_night.py"),
+    ('kamera: sonce po dolžini postaje [12.12.]', 'cam/cam.js', 'const tst = (((utcMin + eqt + 4 * lon) % 1440) + 1440) % 1440;', 'const tst = (((utcMin + eqt) % 1440) + 1440) % 1440;', "test_cam_night.py"),
+    ('kamera: ponoči se kartica skrije [12.12.]', 'cam/cam.js', "if (night) root.dataset.wxcamNight = '1';", "if (night) root.dataset.wxcamNightX = '1';", "test_cam_ui.mjs"),
+    ('kamera: data-always izklopi skrivanje [12.12.]', 'cam/cam.js', 'const night = root.dataset.always === undefined && isNight(Date.now(), nightLimit);', 'const night = isNight(Date.now(), nightLimit);', "test_cam_ui.mjs"),
 ]
 
 
