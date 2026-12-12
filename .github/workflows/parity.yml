@@ -354,5 +354,5 @@ jobs:
       - name: Test workerja vremenske kamere (cam-worker/worker.js, lažen R2)
         run: node tools/test_cam_worker.mjs
 
-      - name: Test nočnega skrivanja kamere (cam/cam.js: višina sonca proti sonce_horizont.py)
+      - name: Test nočnega skrivanja kamere (cam/cam.js, višina sonca proti sonce_horizont.py)
         run: python3 tools/test_cam_night.py
