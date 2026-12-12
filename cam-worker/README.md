@@ -116,7 +116,7 @@ stran od vročine (v škatli na soncu poleti).
 
 ## 3. Stran meteorec.si
 
-Komponenta je v `cam/` in **še ni vstavljena v noben HTML**: najprej se potrdi mesto (glej odgovor ob predaji). Vstavljanje:
+Komponenta je v `cam/` in je **vstavljena na naslovnico** (`index.html`, takoj za kartico »Pogled v dolino«, brez `simple-keep`: v preprostem pogledu je skrita in ne naredi nobene zahteve). Za vstavitev drugam:
 
 ```html
 <!-- v <head> ali ob kartici -->
@@ -137,7 +137,7 @@ Komponenta je v `cam/` in **še ni vstavljena v noben HTML**: najprej se potrdi 
 - Nič se ne prenese, dokler kartica ni blizu zaslona in zavihek viden; v preprostem pogledu (kartica skrita) ni nobene zahteve.
 - `latest.json` najpogosteje vsakih 5 min; ob napaki 30 s, 60 s … do 5 min. Naslov slike nosi `?t=<čas posnetka>`, zato brskalnik prenese samo novo sliko.
 - Starost se šteje po uri strežnika (`age_s`), ne po uri obiskovalčevega telefona. Starejša od 30 min ali nedosegljiv vir: »Kamera trenutno ni na voljo«.
-- Po vstavitvi: `?v=<hash>` na `cam.js` in `cam.css` (Cloudflare in brskalnik datoteke dolgo hranita) ter odstavek v `zasebnost.html` (slika, arhiv 30 dni).
+- `?v=<hash>` na `cam.js` in `cam.css` vzdržuje `tools/update_asset_versions.py` (`asset-versions.yml`); odstavek o kameri je v `zasebnost.html`.
 
 ## 4. Stroški in omejitve
 
