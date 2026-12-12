@@ -12069,16 +12069,31 @@ function updateBgFromObs(obs){
 // odstavku); spremenila sta se samo oblika in dolžina besedila. Vse je izpeljano iz meritve postaje, ne iz
 // napovedi — zato nota pod ploščicami. Besedilo je vstavljeno prek innerHTML samo iz nizov v tej funkciji
 // (številke so lokalne spremenljivke), brez uporabniškega vnosa.
+// Polepšano 12. 12. 2026: barvni poudarek po stanju (data-tone), vodni žig z ikono, velika ključna številka v nogi ploščice
+// (o.big: tlak, rosišče, časovni okvir), čipi z ikonami in lestvica v barvi stanja z oznako sredine (o.scale.m).
+// Pogoji, pragovi in besedila odstavkov so nespremenjeni.
 function _whyTile(o){
-  const chips=(o.chips||[]).map(c=>'<span class="why-chip">'+c+'</span>').join('');
-  const scale=o.scale?'<span class="hm-scale hm-scale-'+o.scale.k+'" data-on="1" style="--p:'+o.scale.p.toFixed(1)+'%"><i></i></span>'
-    +'<span class="why-scale-cap"><span>'+o.scale.a+'</span><span>'+o.scale.b+'</span></span>':'';
+  const chips=(o.chips||[]).map(c=>{
+    const t=typeof c==='string'?c:c.t, ic=typeof c==='string'?'':(c.ic||'');
+    return '<span class="why-chip">'+(ic?_ico(ic):'')+t+'</span>';
+  }).join('');
+  const sc=o.scale;
+  const scale=sc?'<span class="hm-scale hm-scale-'+sc.k+'" data-on="1" style="--p:'+sc.p.toFixed(1)+'%"><i></i></span>'
+    +'<span class="why-scale-cap"><span>'+sc.a+'</span>'
+    +(sc.m?'<span class="why-scale-mid" style="--m:'+sc.m.p.toFixed(1)+'%">'+sc.m.t+'</span>':'')
+    +'<span>'+sc.b+'</span></span>':'';
+  const b=o.big;
+  const big=b?'<div class="why-stat"><div class="why-stat-main"><span class="why-stat-v'+(b.txt?' is-txt':'')+'">'+b.v+'</span>'
+    +(b.u?'<span class="why-stat-u">'+b.u+'</span>':'')+'<span class="why-stat-cap">'+b.cap+'</span></div>'
+    +(chips?'<div class="why-chips">'+chips+'</div>':'')+'</div>'
+    :(chips?'<div class="why-chips">'+chips+'</div>':'');
   return '<div class="why-tile" data-tone="'+(o.tone||'info')+'">'
+    +'<span class="why-tile-art" aria-hidden="true">'+_ico(o.ic)+'</span>'
     +'<div class="why-tile-hd"><span class="hm-ic">'+_ico(o.ic)+'</span><span class="why-tile-lbl">'+o.lbl+'</span></div>'
     +'<div class="why-tile-title">'+o.title+'</div>'
     +'<p class="why-tile-text">'+o.text+'</p>'
     +scale
-    +(chips?'<div class="why-chips">'+chips+'</div>':'')
+    +big
     +'</div>';
 }
 
@@ -12118,8 +12133,9 @@ function generateWhyWeather(obs){
     p={tone:'info',title:'Prehodno stanje',text:'Tlak je povprečen in brez sprememb, med anticiklonom in ciklonom.'};
   }
   p.ic='waves';p.lbl='Tlačni sistem';
-  p.chips=[dcm(pres)+' hPa',trendTxt];
-  p.scale={k:'pres',p:Math.max(0,Math.min(100,(pres-980)/60*100)),a:'nizek',b:'visok'};
+  p.big={v:String(pres),u:'hPa',cap:'tlak zraka'};
+  p.chips=[{t:trendTxt,ic:!old?'hourglass':pTrend>0.3?'trending-up':pTrend<-0.3?'trending-down':''}];
+  p.scale={k:'pres',p:Math.max(0,Math.min(100,(pres-980)/60*100)),a:'nizek',b:'visok',m:{p:(1013-980)/60*100,t:'1013'}};
 
   // ── 2. Zrak v dolini ─────────────────────────────────
   let a;
@@ -12141,28 +12157,30 @@ function generateWhyWeather(obs){
     a={tone:'info',ic:'sun',title:'Razmeroma suh zrak',text:'Za Savinjsko dolino je to neznačilno.'};
   }
   a.lbl='Zrak v dolini';
-  a.chips=['do rosišča '+dcm(dep)+' °C',dcm(hum)+' % vlage','veter '+wind+' km/h'];
+  a.big={v:dcm(dep),u:'°C',cap:'do rosišča'};
+  a.chips=[{t:dcm(hum)+' % vlage',ic:'droplets'},{t:'veter '+wind+' km/h',ic:'wind'}];
   a.scale={k:'dew',p:Math.max(0,Math.min(100,dep/8*100)),a:'nasičeno',b:'suho'};
 
   // ── 3. Kaj sledi ─────────────────────────────────────
   let s;
   const isAM=hour<13, isPM=hour>=13&&hour<20, isEvening=hour>=20;
   if(dep<2&&wind<5&&pres>1015&&isAM){
-    s={tone:'ok',ic:'sunrise',title:'Megla se dvigne dopoldne',text:'Sonce bo vlažno plast počasi razkrojilo, običajno med 9. in 11. uro. Popoldne sončno in prijetno.'};
+    s={tone:'ok',ic:'sunrise',title:'Megla se dvigne dopoldne',when:'do 11. ure',text:'Sonce bo vlažno plast počasi razkrojilo, običajno med 9. in 11. uro. Popoldne sončno in prijetno.'};
   } else if(pTrend<-2&&rain<0.5){
-    s={tone:'alert',ic:'cloud-lightning',title:'Poslabšanje vremena',text:'Oblačnost se bo gostila, pojavile se bodo padavine, lokalno so možni močnejši sunki vetra.'};
+    s={tone:'alert',ic:'cloud-lightning',title:'Poslabšanje vremena',when:'v naslednjih urah',text:'Oblačnost se bo gostila, pojavile se bodo padavine, lokalno so možni močnejši sunki vetra.'};
   } else if(pres>1020&&hum<65&&wind<15&&rain<0.1){
-    s={tone:'ok',ic:'sun',title:'Stabilno do večera',text:'Idealen dan za aktivnosti na prostem.'};
+    s={tone:'ok',ic:'sun',title:'Stabilno do večera',when:'do večera',text:'Idealen dan za aktivnosti na prostem.'};
   } else if(isEvening&&T<10&&wind<5){
-    s={tone:'info',ic:'moon',title:'Hladna in mirna noč',text:'Pogoji za jutranjo temperaturno inverzijo. Na vegetaciji lahko pričakujete '+(T-3>0?'roso':'slano')+'.'};
+    s={tone:'info',ic:'moon',title:'Hladna in mirna noč',when:'čez noč',text:'Pogoji za jutranjo temperaturno inverzijo. Na vegetaciji lahko pričakujete '+(T-3>0?'roso':'slano')+'.'};
   } else if(rain>0.5){
-    s={tone:'info',ic:'cloud-rain',title:'Padavine slabijo',text:'Za natančnejši čas razjasnitve spremljajte radar padavin.'};
+    s={tone:'info',ic:'cloud-rain',title:'Padavine slabijo',when:'v naslednjih urah',text:'Za natančnejši čas razjasnitve spremljajte radar padavin.'};
   } else if(isPM&&T>22&&hum>60){
-    s={tone:'warn',ic:'cloud-lightning',title:'Možne popoldanske plohe',text:'Nad okoliškimi pobočji se lahko razvijejo lokalne plohe ali nevihte (termična konvekcija).'};
+    s={tone:'warn',ic:'cloud-lightning',title:'Možne popoldanske plohe',when:'popoldne',text:'Nad okoliškimi pobočji se lahko razvijejo lokalne plohe ali nevihte (termična konvekcija).'};
   } else {
-    s={tone:'info',ic:'clock',title:'Brez bistvenih sprememb',text:'Vreme se v prihodnjih urah ne bo bistveno spremenilo.'};
+    s={tone:'info',ic:'clock',title:'Brez bistvenih sprememb',when:'v naslednjih urah',text:'Vreme se v prihodnjih urah ne bo bistveno spremenilo.'};
   }
   s.lbl='Kaj sledi';
+  s.big={v:s.when,cap:'časovni okvir',txt:true};
 
   el.innerHTML='<div class="why-tiles">'+_whyTile(p)+_whyTile(a)+_whyTile(s)+'</div>'
     +'<p class="why-note">Razlaga je izpeljana iz meritev postaje (tlak, rosišče, veter, vlaga), ni napoved.</p>';

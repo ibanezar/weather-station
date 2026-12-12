@@ -4645,24 +4645,43 @@ html[data-mode="simple"] .hero.hero-b .hero-metrics>.hm:nth-child(3){grid-column
 .why-text{max-width:none;min-height:0;line-height:1.4;font-size:inherit}
 .why-tiles{display:grid;grid-template-columns:minmax(0,1fr);gap:.6rem}
 @media (min-width:760px){.why-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}}
-.why-tile{--hm-accent:var(--c-cool);display:flex;flex-direction:column;gap:.4rem;padding:.9rem 1rem;box-sizing:border-box;
-  background:var(--tile-bg,var(--fc-bg));border:1px solid var(--tile-bd,var(--fc-border));border-radius:var(--r-md)}
+.why-tile{--hm-accent:var(--c-cool);position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;gap:.45rem;padding:1rem 1.05rem 1.05rem;box-sizing:border-box;
+  background:radial-gradient(130% 85% at 100% 0%,color-mix(in srgb,var(--hm-accent) 15%,transparent),transparent 62%),var(--tile-bg,var(--fc-bg));
+  border:1px solid color-mix(in srgb,var(--hm-accent) 26%,var(--tile-bd,var(--fc-border)));border-radius:var(--r-lg)}
 .why-tile[data-tone="ok"]{--hm-accent:var(--c-accent)}
 .why-tile[data-tone="warn"]{--hm-accent:var(--c-warm-text)}
 .why-tile[data-tone="alert"]{--hm-accent:#f87171}
 :root:not([data-theme="dark"]) .why-tile[data-tone="alert"]{--hm-accent:#b91c1c}
-.why-tile-hd{display:flex;align-items:center;gap:.5rem}
-.why-tile-lbl{font-size:var(--fs-xs);font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
-.why-tile-title{font-size:1.1rem;font-weight:700;line-height:1.25;letter-spacing:-.015em;color:var(--text)}
-.why-tile-text{margin:0;font-size:var(--fs-sm);line-height:1.5;color:var(--muted)}
-.why-tile .hm-scale{margin-top:.35rem}
-.why-scale-cap{display:flex;justify-content:space-between;margin-top:-.05rem;font-size:var(--fs-xs);color:var(--muted)}
-.why-chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:auto;padding-top:.45rem}
-.why-chip{font-size:var(--fs-xs);line-height:1;padding:.35rem .6rem;border-radius:var(--r-pill);white-space:nowrap;color:var(--text);font-variant-numeric:tabular-nums;
-  background:color-mix(in srgb,var(--text) 8%,transparent)}
+/* Vodni žig: velika ikona stanja v kotu (samo okras, pod besedilom) */
+.why-tile-art{position:absolute;z-index:-1;right:-.9rem;top:-.9rem;width:7rem;height:7rem;color:var(--hm-accent);opacity:.1;pointer-events:none;transform:rotate(-8deg)}
+.why-tile-art .ic{width:100%;height:100%;stroke-width:1.1}
+.why-tile-hd{display:flex;align-items:center;gap:.6rem;margin-bottom:.15rem}
+.why-tile .hm-ic{width:2.1rem;height:2.1rem;background:color-mix(in srgb,var(--hm-accent) 20%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--hm-accent) 30%,transparent)}
+.why-tile .hm-ic .ic{width:1.1rem;height:1.1rem}
+.why-tile-lbl{font-size:var(--fs-xs);font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:color-mix(in srgb,var(--hm-accent) 70%,var(--text))}
+.why-tile-title{font-size:1.25rem;font-weight:800;line-height:1.2;letter-spacing:-.02em;color:var(--text)}
+.why-tile-text{margin:0;font-size:var(--fs-sm);line-height:1.55;color:var(--muted)}
+/* Lestvica v barvi stanja: od prazne proti polni, večja ročica z robom stanja, oznaka sredine */
+.why-tile .hm-scale{height:8px;margin:.55rem 0 .1rem;--sc-bg:linear-gradient(90deg,color-mix(in srgb,var(--hm-accent) 10%,transparent),color-mix(in srgb,var(--hm-accent) 62%,transparent))}
+.why-tile .hm-scale>i{width:15px;height:15px;margin:-7.5px 0 0 -7.5px;background:#fff;box-shadow:0 0 0 3px var(--hm-accent),0 2px 6px rgba(0,0,0,.35)}
+.why-tile .hm-scale-pres::after{left:55%;top:-3px;bottom:-3px;opacity:.5}
+.why-scale-cap{position:relative;display:flex;justify-content:space-between;margin-top:.1rem;font-size:var(--fs-xs);color:var(--muted)}
+.why-scale-mid{position:absolute;left:var(--m,50%);transform:translateX(-50%);font-variant-numeric:tabular-nums}
+/* Noga: velika ključna številka (ločena s črto) in čipi z ikonami */
+.why-stat{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.5rem .7rem;margin-top:auto;padding-top:.8rem;
+  border-top:1px solid color-mix(in srgb,var(--text) 10%,transparent)}
+.why-stat-main{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .3rem;min-width:0}
+.why-stat-v{font-family:'Inter','Inter Fallback',sans-serif;font-size:var(--fs-val);font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--text)}
+.why-stat-v.is-txt{font-size:var(--fs-md);font-weight:700;letter-spacing:-.015em;line-height:1.2}
+.why-stat-u{font-size:var(--fs-sm);font-weight:600;color:var(--muted)}
+.why-stat-cap{flex-basis:100%;margin-top:.3rem;font-size:var(--fs-xs);color:var(--muted);line-height:1.2}
+.why-chips{display:flex;flex-wrap:wrap;gap:.35rem}
+.why-chip{display:inline-flex;align-items:center;gap:.3rem;font-size:var(--fs-xs);line-height:1;padding:.4rem .65rem;border-radius:var(--r-pill);white-space:nowrap;color:var(--text);font-variant-numeric:tabular-nums;
+  background:color-mix(in srgb,var(--text) 8%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--text) 6%,transparent)}
+.why-chip .ic{width:.9em;height:.9em;color:var(--hm-accent)}
 .why-note{margin:.8rem 0 0;font-size:var(--fs-xs);color:var(--muted);line-height:1.4}
-.why-skel .why-tile{justify-content:center;min-height:8.5rem}
-@media (min-width:760px){.why-skel .why-tile{min-height:12rem}}
+.why-skel .why-tile{justify-content:center;min-height:15rem}
+@media (min-width:760px){.why-skel .why-tile{min-height:18.6rem}}
 
 /* Ploščice v karticah: ena podlaga, en rob, en polmer; brez levih barvnih robov (pomen nosi ikona ali oznaka, ne rob) */
 #tab-current :is(.anom-item,.bio-item,.ms-item,.photo-macro-item,.streak-item,.mtr-why){background:var(--tile-bg);border:1px solid var(--tile-bd);border-radius:var(--tile-r)}
