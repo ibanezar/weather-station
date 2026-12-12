@@ -5095,3 +5095,31 @@ main .subscribe-box .sub-desc{font-size:var(--fs-sm);line-height:1.5}
 }
 .wnp-ai2{display:none}
 @media(max-width:380px){.wnp-ai{display:none}.wnp-ai2{display:inline}}
+
+/* ── Povzetek dneva: barva po temperaturi, lestvica in primerjava z običajnim (12. 12. 2026) ── */
+#tab-current .ds-high .ds-temp,#tab-current .ds-low .ds-temp,#tab-current .ds-avg .ds-temp{color:var(--ds-c,var(--text))}
+#tab-current .ds-item:is(.ds-high,.ds-low,.ds-avg)[style*="--ds-c"]{border-color:color-mix(in srgb,var(--ds-c) 30%,var(--tile-solo-bd))}
+#tab-current .ds-scale{height:6px;margin:.35rem 0 .1rem}
+#tab-current .ds-scale-t{--sc-bg:color-mix(in srgb,var(--text) 14%,transparent)}
+#tab-current .ds-scale>i{width:11px;height:11px;margin:-5.5px 0 0 -5.5px}
+#tab-current .ds-scale.hm-scale-rain>i{width:var(--p,0%);height:100%;margin:0}
+#tab-current .ds-cmp{display:block;min-height:1.35em;font-size:var(--fs-xs);line-height:1.35;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* ── Sneg v dolini — MTR: ko je povsod pod 5 %, ploščice strnemo ── */
+.snow-card.is-calm{min-height:0}
+.snow-card.is-calm .snow-bar,.snow-card.is-calm .snow-day-lv,.snow-card.is-calm .snow-day-meta{display:none}
+.snow-card.is-calm .snow-day{padding:.5rem .3rem}
+.snow-card.is-calm .snow-day-val{margin:.25rem 0 0;font-size:1.05rem;color:var(--muted)}
+.snow-card.is-calm .snow-head{min-height:0;margin-bottom:.6rem}
+
+/* ── Tlak: velika številka, trend, lestvica z oznako 1013 ── */
+#tab-current .pressure-body{display:block}
+#tab-current .pressure-top{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+#tab-current .pressure-top .p-trend{margin-top:0}
+#tab-current .p-scale{height:8px;margin:.8rem 0 .15rem}
+#tab-current .p-scale>i{width:15px;height:15px;margin:-7.5px 0 0 -7.5px;box-shadow:0 0 0 3px var(--c-cool),0 2px 6px rgba(0,0,0,.35)}
+#tab-current .p-scale::after{top:-3px;bottom:-3px;opacity:.5}
+#tab-current .p-scale-cap{position:relative;display:flex;justify-content:space-between;font-size:var(--fs-xs);color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.35}
+#tab-current .p-scale-mid{position:absolute;left:55%;transform:translateX(-50%)}
+#tab-current .pressure-body .p-rate{margin-top:.6rem;min-height:1.4em}
+#tab-current .pressure-body .csub{margin-top:.2rem;font-weight:600;color:var(--text)}

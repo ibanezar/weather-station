@@ -482,9 +482,10 @@ function setBgEffect(type){
 
 // ── Pressure arc ──────────────────────────────────────────
 function updatePressureArc(p){
-  const t=Math.max(0,Math.min(1,(p-970)/80));
-  const cx=65,cy=62,r=52,theta=Math.PI*(1-t),x=cx+r*Math.cos(theta),y=cy-r*Math.sin(theta);
-  const dot=document.getElementById('p-dot');if(dot){dot.setAttribute('cx',x.toFixed(1));dot.setAttribute('cy',y.toFixed(1));}
+  // Lestvica 980–1040 hPa (isti razpon kot ploščica tlaka in kartica »Zakaj …«), črtica pri 1013.
+  const sc=document.getElementById('p-scale');if(!sc||!isFinite(p))return;
+  sc.style.setProperty('--p',(Math.max(0,Math.min(1,(p-980)/60))*100).toFixed(1)+'%');
+  sc.dataset.on='1';
 }
 
 // ── Charts ────────────────────────────────────────────────
@@ -2358,6 +2359,7 @@ function applyDayStats(observations){
     if(o.uvHigh!=null)noteTodayUv(o.uvHigh,t);
   });
   updateTodayPercentile(maxT);
+  renderDayTiles(maxT,minT,tempSum/tempCount,totalRain);
 }
 
 // ── Najmočnejši dnevni sunek na junaški kartici ───────────
@@ -2457,6 +2459,45 @@ function renderHeroPressureTrend(pNow){
   el.style.color=d>1?'var(--green)':d<-1?'var(--red)':'var(--muted)';
   el.hidden=false;
 }
+
+
+// ── Povzetek dneva: barva po temperaturi, lestvica in primerjava z običajnim ──
+let _dayTilesLast=null;
+const _DS_T0=-10,_DS_T1=35; // lestvica temperature ploščic (prikaz, ne prag)
+function _dayNormals(){
+  try{
+    const todayKey=_localDateStr(new Date());
+    const sample=_insSameDate(_insStore(),_mmdd(new Date()),3).filter(r=>r.date!==todayKey);
+    if(sample.length<8)return null;
+    const av=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+    return{hi:av(sample.map(r=>_tHi(r.m)).filter(v=>v!=null)),lo:av(sample.map(r=>_tLo(r.m)).filter(v=>v!=null)),
+      av:av(sample.map(r=>_tAv(r.m)).filter(v=>v!=null)),rain:av(sample.map(r=>_rain(r.m)))};
+  }catch(_){return null;}
+}
+function renderDayTiles(maxT,minT,avgT,rain){
+  _dayTilesLast=[maxT,minT,avgT,rain];
+  const root=document.querySelector('.day-summary');if(!root)return;
+  const grad='linear-gradient(90deg,'+[-10,0,8,15,22,30,35].map(t=>tempColorChart(t)+' '+((t-_DS_T0)/(_DS_T1-_DS_T0)*100).toFixed(0)+'%').join(',')+')';
+  const pos=v=>(Math.max(0,Math.min(1,(v-_DS_T0)/(_DS_T1-_DS_T0)))*100).toFixed(1)+'%';
+  const nrm=_dayNormals();
+  const cmp=(id,val,norm,unit)=>{
+    const el=document.getElementById('ds-cmp-'+id);if(!el)return;
+    if(norm==null||!isFinite(norm)){el.textContent='';return;}
+    el.textContent='običajno\u00A0'+_fmtN(norm,1)+'\u00A0'+unit;
+  };
+  [['high',maxT,nrm&&nrm.hi],['low',minT,nrm&&nrm.lo],['avg',avgT,nrm&&nrm.av]].forEach(([id,v,norm])=>{
+    const item=root.querySelector('.ds-'+id),sc=document.getElementById('ds-sc-'+id);
+    if(!item||v==null||!isFinite(v))return;
+    const c=tempColorChart(v);
+    item.style.setProperty('--hm-accent',c);item.style.setProperty('--ds-c',c);
+    if(sc){sc.style.setProperty('--sc-bg',grad);sc.style.setProperty('--p',pos(v));sc.dataset.on='1';}
+    cmp(id,v,norm,'°C');
+  });
+  const rs=document.getElementById('ds-sc-rain');
+  if(rs&&rain!=null&&isFinite(rain)){rs.style.setProperty('--p',(Math.min(1,Math.sqrt(Math.max(0,rain)/30))*100).toFixed(1)+'%');rs.dataset.on='1';}
+  cmp('rain',rain,nrm&&nrm.rain,'mm');
+}
+_themeRedraw.add(()=>{if(_dayTilesLast)renderDayTiles(..._dayTilesLast);});
 
 // ── Zgodovinski kontekst: kje se današnji vrh uvršča med vsemi
 //    istimi koledarskimi dnevi (mesec+dan) v celotni zgodovini postaje ──
@@ -8386,6 +8427,8 @@ function renderSnowCard(j){
   head.textContent=top.p_snow<.05
     ?'Prihodnjih '+days.length+' dni merljiv sneg v dolini ni verjeten.'
     :'Največ možnosti za merljiv sneg v dolini: '+tn.long+' ('+_snowPct(top.p_snow).replace(' ',' ')+').';
+  // Vsi dnevi pod 5 %: ploščice so strnjene (samo dan in vrednost), kartica ni višja, kot je treba.
+  card.classList.toggle('is-calm',top.p_snow<.05);
   const ageH=j.generated_at?(Date.now()-Date.parse(j.generated_at))/36e5:null;
   if(ageH!==null&&Number.isFinite(ageH)){
     const stale=ageH>SNOW_STALE_H;
