@@ -161,6 +161,12 @@ if [ "$ONCE" = "1" ]; then
   exit $?
 fi
 
+# Brez wake locka Android med čakanjem uspava Termux in zanka zamudi posnetke (ročni zagon ga ni imel;
+# postavi ga samo start-cam.sh ob zagonu telefona).
+if command -v termux-wake-lock >/dev/null 2>&1; then
+  termux-wake-lock 2>/dev/null && log "wake lock postavljen" || log "OPOZORILO: wake lock ni uspel"
+fi
+
 while :; do
   rotate_log
   start=$(date +%s)
