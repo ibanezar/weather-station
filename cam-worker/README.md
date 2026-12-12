@@ -116,7 +116,7 @@ stran od vročine (v škatli na soncu poleti).
 
 ## 3. Stran meteorec.si
 
-Komponenta je v `cam/` in je **vstavljena na naslovnico** (`index.html`, takoj za kartico »Pogled v dolino«, brez `simple-keep`: v preprostem pogledu je skrita in ne naredi nobene zahteve). Za vstavitev drugam:
+Komponenta je v `cam/` in je **vstavljena na naslovnico** (`index.html`, v hero kartici tik nad »Pokaži vse meritve«; v preprostem pogledu je skrita in ne naredi nobene zahteve). Za vstavitev drugam:
 
 ```html
 <!-- v <head> ali ob kartici -->
