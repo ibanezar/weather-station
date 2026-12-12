@@ -887,10 +887,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <!-- Day summary -->
   <div class="day-summary card--wide simple-keep">
-    <div class="ds-item ds-high"><span class="ds-arrow"><span class="hm-ic" aria-hidden="true"><svg class="ic"><use href="#i-thermometer"/></svg></span>Najvišja</span><span class="ds-temp"><span id="day-high">7,0</span><span class="ds-unit"> °C</span></span><span class="ds-lbl">ob <span class="ds-time" id="day-hi-time">12:49</span></span><span class="ds-percentile" id="day-high-percentile"></span></div>
-    <div class="ds-item ds-low"><span class="ds-arrow"><span class="hm-ic" aria-hidden="true"><svg class="ic"><use href="#i-thermometer-snowflake"/></svg></span>Najnižja</span><span class="ds-temp"><span id="day-low">-3,8</span><span class="ds-unit"> °C</span></span><span class="ds-lbl">ob <span class="ds-time" id="day-lo-time">07:59</span></span></div>
-    <div class="ds-item ds-rain"><span class="ds-arrow"><span class="hm-ic" aria-hidden="true"><svg class="ic"><use href="#i-cloud-rain"/></svg></span>Dež danes</span><span class="ds-temp"><span id="day-rain" class="skel-shimmer">—</span><span class="ds-unit"> mm</span></span><span class="ds-lbl">skupaj</span></div>
-    <div class="ds-item ds-avg"><span class="ds-arrow"><span class="hm-ic" aria-hidden="true"><svg class="ic"><use href="#i-chart-column"/></svg></span>Povprečje</span><span class="ds-temp"><span id="day-avg">-0,4</span><span class="ds-unit"> °C</span></span><span class="ds-lbl"></span></div>
+    <div class="ds-item ds-high"><span class="ds-arrow"><span class="hm-ic" aria-hidden="true"><svg class="ic"><use href="#i-thermometer"/></svg></span>Najvišja</span><span class="ds-temp"><span id="day-high">7,0</span><span class="ds-unit"> °C</span></span><span class="ds-lbl">ob <span class="ds-time" id="day-hi-time">12:49</span></span><span class="ds-percentile" id="day-high-percentile"></span><span class="hm-scale ds-scale ds-scale-t" id="ds-sc-high" aria-hidden="true"><i></i></span><span class="ds-cmp" id="ds-cmp-high"></span></div>
+    <div class="ds-item ds-low"><span class="ds-arrow"><span class="hm-ic" aria-hidden="true"><svg class="ic"><use href="#i-thermometer-snowflake"/></svg></span>Najnižja</span><span class="ds-temp"><span id="day-low">-3,8</span><span class="ds-unit"> °C</span></span><span class="ds-lbl">ob <span class="ds-time" id="day-lo-time">07:59</span></span><span class="hm-scale ds-scale ds-scale-t" id="ds-sc-low" aria-hidden="true"><i></i></span><span class="ds-cmp" id="ds-cmp-low"></span></div>
+    <div class="ds-item ds-rain"><span class="ds-arrow"><span class="hm-ic" aria-hidden="true"><svg class="ic"><use href="#i-cloud-rain"/></svg></span>Dež danes</span><span class="ds-temp"><span id="day-rain" class="skel-shimmer">—</span><span class="ds-unit"> mm</span></span><span class="ds-lbl">skupaj</span><span class="hm-scale ds-scale hm-scale-rain" id="ds-sc-rain" aria-hidden="true"><i></i></span><span class="ds-cmp" id="ds-cmp-rain"></span></div>
+    <div class="ds-item ds-avg"><span class="ds-arrow"><span class="hm-ic" aria-hidden="true"><svg class="ic"><use href="#i-chart-column"/></svg></span>Povprečje</span><span class="ds-temp"><span id="day-avg">-0,4</span><span class="ds-unit"> °C</span></span><span class="ds-lbl"></span><span class="hm-scale ds-scale ds-scale-t" id="ds-sc-avg" aria-hidden="true"><i></i></span><span class="ds-cmp" id="ds-cmp-avg"></span></div>
   </div>
 
   <!-- Dolina zdaj: shematski prerez z izmerjenimi temperaturami (app.js fetchHeroValley); samo napredni pogled -->
@@ -946,7 +946,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <button class="radar-btn active" data-mrad-view="sirok" onclick="switchMeteorecRadarView('sirok')">Širše</button>
       <button class="radar-btn" data-mrad-view="savinja" onclick="switchMeteorecRadarView('savinja')">Zgornja Savinjska</button>
     </div>
-    <small class="mrad-hint">V pogledu "Zgornja Savinjska" se trak po zadnji uri radarja nadaljuje s 6-urno ICON napovedjo. Obarvane pike so sledene nevihtne celice, vidne v obeh pogledih — dotakni se pike za smer in hitrost. Dotik na prazen del zemljevida odpre modelsko napoved padavin za tisto točko (ni radar). Stalno oznako ima le celica, ki prihaja proti Rečici.</small>
+    <details class="mrad-more"><summary>Kako brati prikaz</summary><small class="mrad-hint">V pogledu "Zgornja Savinjska" se trak po zadnji uri radarja nadaljuje s 6-urno ICON napovedjo. Obarvane pike so sledene nevihtne celice, vidne v obeh pogledih — dotakni se pike za smer in hitrost. Dotik na prazen del zemljevida odpre modelsko napoved padavin za tisto točko (ni radar). Stalno oznako ima le celica, ki prihaja proti Rečici.</small></details>
     <div class="radar-legend">
       <div class="mrad-legend">
         <div class="mrad-bar" id="mrad-scale"></div>
@@ -1109,22 +1109,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="card">
       <div class="clabel"><svg class="ic" aria-hidden="true"><use href="#i-chart-column"/></svg> Tlak</div>
       <div class="pressure-body">
-        <div class="pressure-left">
+        <div class="pressure-top">
           <div class="cval skel-shimmer" id="pressure-val">—<span class="unit"> hPa</span></div>
-          <div id="p-trend" class="p-trend t-flat skel-shimmer" style="margin-top:.5rem">— stabilno</div>
-          <div id="p-rate" class="p-rate"></div>
-          <div class="csub skel-shimmer" id="pressure-label">—</div>
+          <div id="p-trend" class="p-trend t-flat skel-shimmer">— stabilno</div>
         </div>
-        <div class="pressure-right">
-          <svg style="width:100%;display:block" viewBox="0 0 130 70">
-            <defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#f87171"/><stop offset="50%" stop-color="#059669"/><stop offset="100%" stop-color="#2563eb"/></linearGradient></defs>
-            <path class="p-arc-track" d="M 13 62 A 52 52 0 0 1 117 62" fill="none" stroke-width="5" stroke-linecap="round"/>
-            <path d="M 13 62 A 52 52 0 0 1 117 62" fill="none" stroke="url(#pg)" stroke-width="5" stroke-linecap="round" opacity=".4"/>
-            <circle id="p-dot" cx="65" cy="10" r="5" fill="var(--blue)" style="filter:drop-shadow(0 2px 4px rgba(37,99,235,.5))"/>
-            <text class="p-arc-lbl" x="13"  y="70" font-size="8">Nizek</text>
-            <text class="p-arc-lbl" x="117" y="70" font-size="8" text-anchor="end">Visok</text>
-          </svg>
-        </div>
+        <span class="hm-scale hm-scale-pres p-scale" id="p-scale" aria-hidden="true"><i></i></span>
+        <div class="p-scale-cap" aria-hidden="true"><span>980</span><span class="p-scale-mid">1013</span><span>1040</span></div>
+        <div id="p-rate" class="p-rate"></div>
+        <div class="csub skel-shimmer" id="pressure-label">—</div>
       </div>
     </div>
   </div>
@@ -1298,6 +1290,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <button class="ai-brief-btn" id="brief-refresh-btn" onclick="fetchAIBrief(true)" title="Osveži" aria-label="Osveži"><svg class="ic" aria-hidden="true"><use href="#i-rotate-cw"/></svg></button>
         </div>
       </div>
+      <div class="ab-chips" id="ai-brief-chips"></div>
       <div class="ai-brief-text" id="ai-brief-text"><span class="skel"><span class="skel-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="visually-hidden">Nalaganje…</span></span></div>
       <div class="ai-brief-meta" id="ai-brief-meta"></div>
     </div>

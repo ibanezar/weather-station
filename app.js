@@ -482,9 +482,10 @@ function setBgEffect(type){
 
 // ── Pressure arc ──────────────────────────────────────────
 function updatePressureArc(p){
-  const t=Math.max(0,Math.min(1,(p-970)/80));
-  const cx=65,cy=62,r=52,theta=Math.PI*(1-t),x=cx+r*Math.cos(theta),y=cy-r*Math.sin(theta);
-  const dot=document.getElementById('p-dot');if(dot){dot.setAttribute('cx',x.toFixed(1));dot.setAttribute('cy',y.toFixed(1));}
+  // Lestvica 980–1040 hPa (isti razpon kot ploščica tlaka in kartica »Zakaj …«), črtica pri 1013.
+  const sc=document.getElementById('p-scale');if(!sc||!isFinite(p))return;
+  sc.style.setProperty('--p',(Math.max(0,Math.min(1,(p-980)/60))*100).toFixed(1)+'%');
+  sc.dataset.on='1';
 }
 
 // ── Charts ────────────────────────────────────────────────
@@ -2358,6 +2359,7 @@ function applyDayStats(observations){
     if(o.uvHigh!=null)noteTodayUv(o.uvHigh,t);
   });
   updateTodayPercentile(maxT);
+  renderDayTiles(maxT,minT,tempSum/tempCount,totalRain);
 }
 
 // ── Najmočnejši dnevni sunek na junaški kartici ───────────
@@ -2457,6 +2459,45 @@ function renderHeroPressureTrend(pNow){
   el.style.color=d>1?'var(--green)':d<-1?'var(--red)':'var(--muted)';
   el.hidden=false;
 }
+
+
+// ── Povzetek dneva: barva po temperaturi, lestvica in primerjava z običajnim ──
+let _dayTilesLast=null;
+const _DS_T0=-10,_DS_T1=35; // lestvica temperature ploščic (prikaz, ne prag)
+function _dayNormals(){
+  try{
+    const todayKey=_localDateStr(new Date());
+    const sample=_insSameDate(_insStore(),_mmdd(new Date()),3).filter(r=>r.date!==todayKey);
+    if(sample.length<8)return null;
+    const av=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+    return{hi:av(sample.map(r=>_tHi(r.m)).filter(v=>v!=null)),lo:av(sample.map(r=>_tLo(r.m)).filter(v=>v!=null)),
+      av:av(sample.map(r=>_tAv(r.m)).filter(v=>v!=null)),rain:av(sample.map(r=>_rain(r.m)))};
+  }catch(_){return null;}
+}
+function renderDayTiles(maxT,minT,avgT,rain){
+  _dayTilesLast=[maxT,minT,avgT,rain];
+  const root=document.querySelector('.day-summary');if(!root)return;
+  const grad='linear-gradient(90deg,'+[-10,0,8,15,22,30,35].map(t=>tempColorChart(t)+' '+((t-_DS_T0)/(_DS_T1-_DS_T0)*100).toFixed(0)+'%').join(',')+')';
+  const pos=v=>(Math.max(0,Math.min(1,(v-_DS_T0)/(_DS_T1-_DS_T0)))*100).toFixed(1)+'%';
+  const nrm=_dayNormals();
+  const cmp=(id,val,norm,unit)=>{
+    const el=document.getElementById('ds-cmp-'+id);if(!el)return;
+    if(norm==null||!isFinite(norm)){el.textContent='';return;}
+    el.textContent='običajno\u00A0'+_fmtN(norm,1)+'\u00A0'+unit;
+  };
+  [['high',maxT,nrm&&nrm.hi],['low',minT,nrm&&nrm.lo],['avg',avgT,nrm&&nrm.av]].forEach(([id,v,norm])=>{
+    const item=root.querySelector('.ds-'+id),sc=document.getElementById('ds-sc-'+id);
+    if(!item||v==null||!isFinite(v))return;
+    const c=tempColorChart(v);
+    item.style.setProperty('--hm-accent',c);item.style.setProperty('--ds-c',c);
+    if(sc){sc.style.setProperty('--sc-bg',grad);sc.style.setProperty('--p',pos(v));sc.dataset.on='1';}
+    cmp(id,v,norm,'°C');
+  });
+  const rs=document.getElementById('ds-sc-rain');
+  if(rs&&rain!=null&&isFinite(rain)){rs.style.setProperty('--p',(Math.min(1,Math.sqrt(Math.max(0,rain)/30))*100).toFixed(1)+'%');rs.dataset.on='1';}
+  cmp('rain',rain,nrm&&nrm.rain,'mm');
+}
+_themeRedraw.add(()=>{if(_dayTilesLast)renderDayTiles(..._dayTilesLast);});
 
 // ── Zgodovinski kontekst: kje se današnji vrh uvršča med vsemi
 //    istimi koledarskimi dnevi (mesec+dan) v celotni zgodovini postaje ──
@@ -5205,9 +5246,9 @@ function drawWindRose(observations){
   const calm=usingClimo?null:Math.round(observations.filter(o=>(o.metric?.windspeedAvg??o.metric?.windSpeed??0)<2).length/(observations.length||1)*100);
   const el=document.getElementById('wind-rose-stats');
   if(el){
-    el.innerHTML=`Prevladujoča smer: <strong style="color:var(--text)">${labels[dom]}</strong> (${domPct}\u00A0% časa)`
-      +(calm!=null?`<br>Mirno: ${calm}\u00A0% časa`:'')
-      +(usingClimo?`<br><span style="font-size:.64rem;opacity:.8">📊 Klimatologija 2019–2026 (premalo svežih meritev)</span>`:'');
+    el.innerHTML=`<span class="wr-chip">${_ico('wind')}<span>Prevladuje <strong>${labels[dom]}</strong> · ${domPct}\u00A0% časa</span></span>`
+      +(calm!=null?`<span class="wr-chip">${_ico('moon')}<span>Mirno <strong>${calm}\u00A0%</strong> časa</span></span>`:'')
+      +(usingClimo?`<span class="wr-note">Klimatologija 2019–2026 (premalo svežih meritev)</span>`:'');
   }
 
   // Update card title to reflect data source
@@ -6818,13 +6859,22 @@ function renderMonthCard(){
     {icon:'thermometer',lbl:'Povp. temperatura',val:_fmtN(s.avgT)+'\u00A0°C'+anomHtml,col:'var(--text)'},
     {icon:'droplet',lbl:'Padavine skupaj',val:_fmtN(s.totR)+'\u00A0mm',sub:(_climRain?Math.round(s.totR/_climRain.avg*100)+' % običajnega · ':'')+s.rainyDays+' deževnih dni',col:'var(--rain-col)',seg:_climRain?s.totR/_climRain.avg:null},
     {icon:'flame',lbl:'Najtoplejši dan',val:_fmtN(s.maxT)+'\u00A0°C',sub:s.maxDate?fmtD(s.maxDate):'',col:'var(--red)'},
-    {icon:'thermometer-snowflake',lbl:'Najhladnejši dan',val:_fmtN(s.minT)+'\u00A0°C',sub:s.minDate?fmtD(s.minDate):'',col:'var(--blue)'},
+    {icon:'thermometer-snowflake',lbl:'Najhladnejši dan',val:_fmtN(s.minT)+'\u00A0°C',sub:s.minDate?fmtD(s.minDate):'',col:'var(--c-cool)'},
   ];
-  if(s.frostDays>0)items.push({icon:'snowflake',lbl:'Zmrzujoči dnevi',val:s.frostDays,col:'var(--blue)'});
+  if(s.frostDays>0){
+    // Trak dni v mesecu: modro = dan z minimumom pod 0 °C, polno = dan z meritvijo brez zmrzali, prazno = brez meritve ali še prihaja.
+    const now=new Date(),dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),pfx=s.entries[0][0].slice(0,8);
+    const byDay={};s.entries.forEach(([k,v])=>{byDay[+k.slice(8,10)]=v;});
+    let strip='';
+    for(let d=1;d<=dim;d++){const v=byDay[d],lo=v&&v.tempLow!=null?v.tempLow:null;
+      strip+='<i class="'+(lo==null?'':lo<0?'fr':'ok')+'" title="'+d+'. '+(lo==null?'brez meritve':_fmtN(lo)+'\u00A0°C')+'"></i>';}
+    items.push({icon:'snowflake',lbl:'Zmrzujoči dnevi',val:s.frostDays+'\u00A0<span class="yr-of">od '+s.entries.length+' dni z meritvijo</span>',col:'var(--blue)',wide:true,strip});
+  }
   wrap.innerHTML=items.map(it=>
-    '<div class="yr-item">'+_yrHead(it.icon,it.lbl,it.col)
+    '<div class="yr-item'+(it.wide?' yr-wide':'')+'">'+_yrHead(it.icon,it.lbl,it.col)
     +'<div class="yr-val" style="color:'+it.col+'">'+it.val+'</div>'
     +(it.seg!=null?_segBar(it.seg):'')
+    +(it.strip?'<div class="yr-days" aria-hidden="true">'+it.strip+'</div>':'')
     +(it.sub?'<div class="yr-dt">'+it.sub+'</div>':'')
     +'</div>'
   ).join('');
@@ -8386,6 +8436,8 @@ function renderSnowCard(j){
   head.textContent=top.p_snow<.05
     ?'Prihodnjih '+days.length+' dni merljiv sneg v dolini ni verjeten.'
     :'Največ možnosti za merljiv sneg v dolini: '+tn.long+' ('+_snowPct(top.p_snow).replace(' ',' ')+').';
+  // Vsi dnevi pod 5 %: ploščice so strnjene (samo dan in vrednost), kartica ni višja, kot je treba.
+  card.classList.toggle('is-calm',top.p_snow<.05);
   const ageH=j.generated_at?(Date.now()-Date.parse(j.generated_at))/36e5:null;
   if(ageH!==null&&Number.isFinite(ageH)){
     const stale=ageH>SNOW_STALE_H;
@@ -12069,16 +12121,31 @@ function updateBgFromObs(obs){
 // odstavku); spremenila sta se samo oblika in dolžina besedila. Vse je izpeljano iz meritve postaje, ne iz
 // napovedi — zato nota pod ploščicami. Besedilo je vstavljeno prek innerHTML samo iz nizov v tej funkciji
 // (številke so lokalne spremenljivke), brez uporabniškega vnosa.
+// Polepšano 12. 12. 2026: barvni poudarek po stanju (data-tone), vodni žig z ikono, velika ključna številka v nogi ploščice
+// (o.big: tlak, rosišče, časovni okvir), čipi z ikonami in lestvica v barvi stanja z oznako sredine (o.scale.m).
+// Pogoji, pragovi in besedila odstavkov so nespremenjeni.
 function _whyTile(o){
-  const chips=(o.chips||[]).map(c=>'<span class="why-chip">'+c+'</span>').join('');
-  const scale=o.scale?'<span class="hm-scale hm-scale-'+o.scale.k+'" data-on="1" style="--p:'+o.scale.p.toFixed(1)+'%"><i></i></span>'
-    +'<span class="why-scale-cap"><span>'+o.scale.a+'</span><span>'+o.scale.b+'</span></span>':'';
+  const chips=(o.chips||[]).map(c=>{
+    const t=typeof c==='string'?c:c.t, ic=typeof c==='string'?'':(c.ic||'');
+    return '<span class="why-chip">'+(ic?_ico(ic):'')+t+'</span>';
+  }).join('');
+  const sc=o.scale;
+  const scale=sc?'<span class="hm-scale hm-scale-'+sc.k+'" data-on="1" style="--p:'+sc.p.toFixed(1)+'%"><i></i></span>'
+    +'<span class="why-scale-cap"><span>'+sc.a+'</span>'
+    +(sc.m?'<span class="why-scale-mid" style="--m:'+sc.m.p.toFixed(1)+'%">'+sc.m.t+'</span>':'')
+    +'<span>'+sc.b+'</span></span>':'';
+  const b=o.big;
+  const big=b?'<div class="why-stat"><div class="why-stat-main"><span class="why-stat-v'+(b.txt?' is-txt':'')+'">'+b.v+'</span>'
+    +(b.u?'<span class="why-stat-u">'+b.u+'</span>':'')+'<span class="why-stat-cap">'+b.cap+'</span></div>'
+    +(chips?'<div class="why-chips">'+chips+'</div>':'')+'</div>'
+    :(chips?'<div class="why-chips">'+chips+'</div>':'');
   return '<div class="why-tile" data-tone="'+(o.tone||'info')+'">'
+    +'<span class="why-tile-art" aria-hidden="true">'+_ico(o.ic)+'</span>'
     +'<div class="why-tile-hd"><span class="hm-ic">'+_ico(o.ic)+'</span><span class="why-tile-lbl">'+o.lbl+'</span></div>'
     +'<div class="why-tile-title">'+o.title+'</div>'
     +'<p class="why-tile-text">'+o.text+'</p>'
     +scale
-    +(chips?'<div class="why-chips">'+chips+'</div>':'')
+    +big
     +'</div>';
 }
 
@@ -12118,8 +12185,9 @@ function generateWhyWeather(obs){
     p={tone:'info',title:'Prehodno stanje',text:'Tlak je povprečen in brez sprememb, med anticiklonom in ciklonom.'};
   }
   p.ic='waves';p.lbl='Tlačni sistem';
-  p.chips=[dcm(pres)+' hPa',trendTxt];
-  p.scale={k:'pres',p:Math.max(0,Math.min(100,(pres-980)/60*100)),a:'nizek',b:'visok'};
+  p.big={v:String(pres),u:'hPa',cap:'tlak zraka'};
+  p.chips=[{t:trendTxt,ic:!old?'hourglass':pTrend>0.3?'trending-up':pTrend<-0.3?'trending-down':''}];
+  p.scale={k:'pres',p:Math.max(0,Math.min(100,(pres-980)/60*100)),a:'nizek',b:'visok',m:{p:(1013-980)/60*100,t:'1013'}};
 
   // ── 2. Zrak v dolini ─────────────────────────────────
   let a;
@@ -12141,28 +12209,30 @@ function generateWhyWeather(obs){
     a={tone:'info',ic:'sun',title:'Razmeroma suh zrak',text:'Za Savinjsko dolino je to neznačilno.'};
   }
   a.lbl='Zrak v dolini';
-  a.chips=['do rosišča '+dcm(dep)+' °C',dcm(hum)+' % vlage','veter '+wind+' km/h'];
+  a.big={v:dcm(dep),u:'°C',cap:'do rosišča'};
+  a.chips=[{t:dcm(hum)+' % vlage',ic:'droplets'},{t:'veter '+wind+' km/h',ic:'wind'}];
   a.scale={k:'dew',p:Math.max(0,Math.min(100,dep/8*100)),a:'nasičeno',b:'suho'};
 
   // ── 3. Kaj sledi ─────────────────────────────────────
   let s;
   const isAM=hour<13, isPM=hour>=13&&hour<20, isEvening=hour>=20;
   if(dep<2&&wind<5&&pres>1015&&isAM){
-    s={tone:'ok',ic:'sunrise',title:'Megla se dvigne dopoldne',text:'Sonce bo vlažno plast počasi razkrojilo, običajno med 9. in 11. uro. Popoldne sončno in prijetno.'};
+    s={tone:'ok',ic:'sunrise',title:'Megla se dvigne dopoldne',when:'do 11. ure',text:'Sonce bo vlažno plast počasi razkrojilo, običajno med 9. in 11. uro. Popoldne sončno in prijetno.'};
   } else if(pTrend<-2&&rain<0.5){
-    s={tone:'alert',ic:'cloud-lightning',title:'Poslabšanje vremena',text:'Oblačnost se bo gostila, pojavile se bodo padavine, lokalno so možni močnejši sunki vetra.'};
+    s={tone:'alert',ic:'cloud-lightning',title:'Poslabšanje vremena',when:'v naslednjih urah',text:'Oblačnost se bo gostila, pojavile se bodo padavine, lokalno so možni močnejši sunki vetra.'};
   } else if(pres>1020&&hum<65&&wind<15&&rain<0.1){
-    s={tone:'ok',ic:'sun',title:'Stabilno do večera',text:'Idealen dan za aktivnosti na prostem.'};
+    s={tone:'ok',ic:'sun',title:'Stabilno do večera',when:'do večera',text:'Idealen dan za aktivnosti na prostem.'};
   } else if(isEvening&&T<10&&wind<5){
-    s={tone:'info',ic:'moon',title:'Hladna in mirna noč',text:'Pogoji za jutranjo temperaturno inverzijo. Na vegetaciji lahko pričakujete '+(T-3>0?'roso':'slano')+'.'};
+    s={tone:'info',ic:'moon',title:'Hladna in mirna noč',when:'čez noč',text:'Pogoji za jutranjo temperaturno inverzijo. Na vegetaciji lahko pričakujete '+(T-3>0?'roso':'slano')+'.'};
   } else if(rain>0.5){
-    s={tone:'info',ic:'cloud-rain',title:'Padavine slabijo',text:'Za natančnejši čas razjasnitve spremljajte radar padavin.'};
+    s={tone:'info',ic:'cloud-rain',title:'Padavine slabijo',when:'v naslednjih urah',text:'Za natančnejši čas razjasnitve spremljajte radar padavin.'};
   } else if(isPM&&T>22&&hum>60){
-    s={tone:'warn',ic:'cloud-lightning',title:'Možne popoldanske plohe',text:'Nad okoliškimi pobočji se lahko razvijejo lokalne plohe ali nevihte (termična konvekcija).'};
+    s={tone:'warn',ic:'cloud-lightning',title:'Možne popoldanske plohe',when:'popoldne',text:'Nad okoliškimi pobočji se lahko razvijejo lokalne plohe ali nevihte (termična konvekcija).'};
   } else {
-    s={tone:'info',ic:'clock',title:'Brez bistvenih sprememb',text:'Vreme se v prihodnjih urah ne bo bistveno spremenilo.'};
+    s={tone:'info',ic:'clock',title:'Brez bistvenih sprememb',when:'v naslednjih urah',text:'Vreme se v prihodnjih urah ne bo bistveno spremenilo.'};
   }
   s.lbl='Kaj sledi';
+  s.big={v:s.when,cap:'časovni okvir',txt:true};
 
   el.innerHTML='<div class="why-tiles">'+_whyTile(p)+_whyTile(a)+_whyTile(s)+'</div>'
     +'<p class="why-note">Razlaga je izpeljana iz meritev postaje (tlak, rosišče, veter, vlaga), ni napoved.</p>';
@@ -12840,7 +12910,17 @@ async function fetchAIBrief(force=false){
     showAIBrief(brief,today,'Lokalni generator');
   }
 }
+function renderBriefChips(){
+  const box=document.getElementById('ai-brief-chips');if(!box)return;
+  let pt={},moon=null;try{pt=calcPhotoTimes()||{};moon=calcMoon();}catch(_){}
+  const chip=(ic,l,v)=>'<span class="ab-chip"><span class="hm-ic" aria-hidden="true">'+_ico(ic)+'</span><span class="ab-t"><span class="ab-l">'+l+'</span><span class="ab-v">'+v+'</span></span></span>';
+  const ok=v=>v&&v!=='—';
+  box.innerHTML=(ok(pt.goldAM)?chip('sunrise','Zlata ura zjutraj',pt.goldAM):'')
+    +(ok(pt.goldPM)?chip('sun','Zlata ura zvečer',pt.goldPM):'')
+    +(moon?chip('moon','Luna',(moon.phase||'—')+' · '+(moon.illum!=null?moon.illum+'\u00A0%':'')):'');
+}
 function showAIBrief(text,date,source){
+  renderBriefChips();
   const el=document.getElementById('ai-brief-text');if(el)el.textContent=text;
   const meta=document.getElementById('ai-brief-meta');
   if(meta)meta.textContent=source+' · '+new Date(date||Date.now()).toLocaleDateString('sl',{weekday:'long',day:'numeric',month:'long'});
@@ -12853,8 +12933,8 @@ function generateRuleBasedBrief(p){
   const subjects=gdd<120?'lesko in teloh':gdd<300?'spomladanske cvetlice in prve čebele':gdd<500?'metulje in hrošče':gdd<700?'kačje pastirje in kobilice':'pajke in jesenske cvetlice';
   const time=h<9?p.goldAM?`Danes je zlata ura ob ${p.goldAM} — izvrsten čas za makro!`:'Jutranjo roso ujemi zgodaj.':h>18&&p.goldPM?`Večerna zlata ura ob ${p.goldPM} se bliža.`:'';
   const loc=gdd<300?'gozdnem robu nad Rečico ali ob potoku':gdd<600?'mokrotnih travnikih ob Savinji':'bregovih Savinje ali visokem travišču';
-  const cond=rain>0?'Po dežju so rastline mokre — idealno za kapljice.':`Pri ${T}°C je aktivnost ${T>=18?'žuželk odlična':'žuželk zmerna — išči zavetišče'}.`;
-  return `${time} Danes so aktivni ${subjects}. Najboljša lokacija: ${loc}. ${cond} Luna (${p.moon||'—'}, ${p.moonIllum||0}%) vpliva na nočne subjekte.`;
+  const cond=rain>0?'Po dežju so rastline mokre — idealno za kapljice.':`Pri ${_fmtN(T,1)}\u00A0°C je aktivnost ${T>=18?'žuželk odlična':'žuželk zmerna — išči zavetišče'}.`;
+  return `${time} Danes so aktivni ${subjects}. Najboljša lokacija: ${loc}. ${cond} Luna (${p.moon||'—'}, ${p.moonIllum||0}\u00A0%) vpliva na nočne subjekte.`;
 }
 
 // ══════════════════════════════════════════════════════════
@@ -18732,7 +18812,6 @@ async function init(){
   try{initNotifBtn();}catch(_){}
   try{initMenuHint();}catch(_){}
   try{initNotifHint();}catch(_){}
-  try{_whenIdle(()=>{try{initSurvey();}catch(_){}},4000);}catch(_){}
   try{initWeatherQA();}catch(_){}
   try{initChartScrollHints();}catch(_){}
   try{initNowcast();}catch(_){}
@@ -22733,118 +22812,6 @@ function renderSmRanking(list){
   });
   html+='</div>';
   el.innerHTML=html;
-}
-
-// ═══ ANKETA OBISKOVALCEV (popup od 2. obiska, 22. 10. 2026) ═══
-// Anonimna, vsa vprašanja neobvezna. Možnosti so namerna podvojitev z ANKETA_Q1/Q2/Q3 v worker.js
-// (preverja tools/test_parity.py). DOM se zgradi tu (fiksen prekrivni element: brez vpliva na postavitev/CLS).
-const SURVEY_KEY='wx-survey', SURVEY_SHOWN_KEY='wx-survey-shown';
-const SURVEY_OPTS={
-  q1:{t:'Kaj te je danes pripeljalo?',o:[['trenutno','Trenutno vreme'],['napoved','Napoved'],['gobe','Gobe'],['nevihte','Nevihte'],['crnivec','Črnivec'],['drugo','Drugo']]},
-  q2:{t:'Kaj ti je na strani najbolj všeč?',o:[['trenutno','Trenutno vreme'],['napoved','Napoved'],['radar','Radar'],['gobe','Gobe'],['nevihte','Nevihte'],['crnivec','Črnivec'],['igre','Igre'],['drugo','Drugo']]},
-  q3:{t:'Kako si nas našel?',o:[['google','Google'],['facebook','Facebook'],['instagram','Instagram'],['prijatelj','Prijatelj'],['drugo','Drugo']]},
-  q5:{t:'Bi si želel aplikacijo za telefon?',o:[['android','Android'],['iphone','iPhone'],['oba','Oba'],['ne','Ne rabim je']]}
-};
-function _surveyLs(k,v){
-  try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(_){}
-  return null;
-}
-let _svPrevFocus=null;
-function _surveyClose(state){
-  const el=document.getElementById('survey');
-  if(el)el.remove();
-  document.removeEventListener('keydown',_surveyKey);
-  if(state)_surveyLs(SURVEY_KEY,state);
-  // fokus nazaj tja, kjer je bil (tipkovnica/bralnik zaslona ne ostane na izginulem elementu)
-  try{ if(_svPrevFocus&&document.contains(_svPrevFocus))_svPrevFocus.focus({preventScroll:true}); }catch(_){}
-  _svPrevFocus=null;
-}
-function _surveyKey(e){
-  if(e.key==='Escape'){ _surveyClose('dismissed'); return; }
-  if(e.key!=='Tab')return;
-  // aria-modal: Tab ostane v oknu ankete
-  const el=document.getElementById('survey'); if(!el)return;
-  const f=[...el.querySelectorAll('button,input,select,textarea,a[href],[tabindex]:not([tabindex="-1"])')].filter(n=>!n.disabled&&n.offsetParent!==null);
-  if(!f.length)return;
-  const first=f[0], last=f[f.length-1], act=document.activeElement;
-  if(!el.contains(act)){ e.preventDefault(); first.focus(); }
-  else if(e.shiftKey&&act===first){ e.preventDefault(); last.focus(); }
-  else if(!e.shiftKey&&act===last){ e.preventDefault(); first.focus(); }
-}
-function _surveySend(ans,box){
-  const body=Object.assign({website:''},ans);
-  box.querySelector('.sv-send').disabled=true;
-  fetch(PROXY+'/anketa',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
-    .then(r=>{ if(!r.ok&&r.status!==429)throw new Error('http '+r.status); return r.ok; })
-    .then(ok=>{
-      box.querySelector('.sv-body').textContent=ok?'Hvala! Tvoj odgovor nam pomaga izboljšati stran.':'Danes je odgovorov že preveč — poskusi jutri. Hvala!';
-      _surveyLs(SURVEY_KEY,'done');
-      setTimeout(()=>_surveyClose(),2200);
-    })
-    .catch(()=>{
-      box.querySelector('.sv-send').disabled=false;
-      const m=box.querySelector('.sv-msg'); if(m)m.textContent='Pošiljanje ni uspelo. Poskusi znova.';
-    });
-}
-function initSurvey(){
-  if(document.getElementById('survey'))return;
-  const st=_surveyLs(SURVEY_KEY);
-  if(st==='done'||st==='dismissed')return;
-  const shown=parseInt(_surveyLs(SURVEY_SHOWN_KEY)||'0',10)||0;
-  if(shown>=3)return;
-  // Ne na prvem obisku in ne, dokler čaka piškotni banner (isto pravilo kot initNotifHint).
-  let consentPending=true; try{consentPending=!localStorage.getItem('wx-cookie-consent');}catch(_){}
-  if((window._wxVisitCount||1)<2||consentPending)return;
-  const intro=document.getElementById('mode-intro');
-  if(intro&&!intro.hidden)return;
-  setTimeout(()=>{
-    if(document.getElementById('survey')||document.hidden)return;
-    _surveyLs(SURVEY_SHOWN_KEY,String(shown+1));
-    const ans={};
-    const el=document.createElement('div');
-    el.id='survey'; el.setAttribute('role','dialog'); el.setAttribute('aria-modal','true'); el.setAttribute('aria-labelledby','sv-title');
-    const box=document.createElement('div'); box.className='sv-box';
-    const x=document.createElement('button'); x.type='button'; x.className='sv-x'; x.setAttribute('aria-label','Zapri'); x.textContent='✕';
-    x.onclick=()=>_surveyClose('dismissed');
-    const h=document.createElement('h2'); h.id='sv-title'; h.textContent='Pomagaj nam izboljšati Meteorec';
-    const p=document.createElement('p'); p.className='sv-sub'; p.textContent='5 kratkih vprašanj, vsa neobvezna. Odgovori so anonimni.';
-    const body=document.createElement('div'); body.className='sv-body';
-    Object.keys(SURVEY_OPTS).forEach(q=>{
-      const g=document.createElement('div'); g.className='sv-q';
-      const t=document.createElement('div'); t.className='sv-t'; t.textContent=SURVEY_OPTS[q].t;
-      const chips=document.createElement('div'); chips.className='sv-chips';
-      SURVEY_OPTS[q].o.forEach(([val,lab])=>{
-        const b=document.createElement('button'); b.type='button'; b.className='sv-chip'; b.textContent=lab; b.setAttribute('aria-pressed','false');
-        b.onclick=()=>{
-          const on=ans[q]!==val; ans[q]=on?val:undefined;
-          chips.querySelectorAll('.sv-chip').forEach(c=>c.setAttribute('aria-pressed','false'));
-          if(on)b.setAttribute('aria-pressed','true');
-        };
-        chips.appendChild(b);
-      });
-      g.append(t,chips); body.appendChild(g);
-    });
-    const g4=document.createElement('div'); g4.className='sv-q';
-    const l4=document.createElement('label'); l4.className='sv-t'; l4.htmlFor='sv-q4'; l4.textContent='Kaj ti na strani manjka?';
-    const ta=document.createElement('textarea'); ta.id='sv-q4'; ta.maxLength=300; ta.rows=3; ta.placeholder='Npr. napoved za drug kraj, nova funkcija …';
-    ta.oninput=()=>{ ans.q4=ta.value.trim()||undefined; };
-    g4.append(l4,ta); body.appendChild(g4);
-    const msg=document.createElement('div'); msg.className='sv-msg'; msg.setAttribute('role','status');
-    const act=document.createElement('div'); act.className='sv-act';
-    const later=document.createElement('button'); later.type='button'; later.className='sv-later'; later.textContent='Ne zdaj'; later.onclick=()=>_surveyClose('dismissed');
-    const send=document.createElement('button'); send.type='button'; send.className='sv-send'; send.textContent='Pošlji';
-    send.onclick=()=>{
-      if(!Object.keys(ans).some(k=>ans[k])){ msg.textContent='Odgovori vsaj na eno vprašanje.'; return; }
-      msg.textContent=''; _surveySend(ans,box);
-    };
-    act.append(later,send);
-    body.append(msg,act);
-    box.append(x,h,p,body); el.appendChild(box);
-    document.body.appendChild(el);
-    _svPrevFocus=document.activeElement;
-    document.addEventListener('keydown',_surveyKey);
-    send.focus({preventScroll:true});
-  },3000);
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
