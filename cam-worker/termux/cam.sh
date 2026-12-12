@@ -49,10 +49,32 @@ rotate_log() {
   fi
 }
 
-# Ali je zdaj noč po lokalnem času CAM_TZ (potrebuje paket tzdata, sicer ura ni prava).
+# Lokalna ura (0-23) v CAM_TZ. Termux nima paketa tzdata, zato `TZ=Europe/Ljubljana date` pogosto ne
+# pozna pasu in tiho vrne UTC. V tem primeru (in samo za Europe/Ljubljana) izračunamo uro iz UTC po
+# pravilih EU: poletni čas od zadnje nedelje v marcu do zadnje nedelje v oktobru, oboje ob 01:00 UTC.
+# CAM_NOW_UTC (epoha) je samo za preizkus.
+local_hour() {
+  if TZ="$CAM_TZ" date +%Z 2>/dev/null | grep -q '^CE'; then
+    TZ="$CAM_TZ" date +%-H
+    return
+  fi
+  [ "$CAM_TZ" = "Europe/Ljubljana" ] || { TZ="$CAM_TZ" date +%-H; return; }
+  local now y wd dm do dst_start dst_end off
+  now="${CAM_NOW_UTC:-$(date -u +%s)}"
+  y=$(date -u -d "@$now" +%Y)
+  wd=$(date -u -d "$y-03-31" +%u); dm=$((31 - wd % 7))   # zadnja nedelja v marcu
+  wd=$(date -u -d "$y-10-31" +%u); do=$((31 - wd % 7))   # zadnja nedelja v oktobru
+  dst_start=$(date -u -d "$y-03-$dm 01:00:00" +%s)
+  dst_end=$(date -u -d "$y-10-$do 01:00:00" +%s)
+  off=3600
+  if [ "$now" -ge "$dst_start" ] && [ "$now" -lt "$dst_end" ]; then off=7200; fi
+  date -u -d "@$((now + off))" +%-H
+}
+
+# Ali je zdaj noč po lokalnem času.
 in_night() {
   local h
-  h=$(TZ="$CAM_TZ" date +%-H)
+  h=$(local_hour)
   if [ "$NIGHT_FROM" -gt "$NIGHT_TO" ]; then
     [ "$h" -ge "$NIGHT_FROM" ] || [ "$h" -lt "$NIGHT_TO" ]
   else
@@ -129,8 +151,8 @@ echo $$ > "$PIDFILE"
 trap 'exit 143' TERM INT HUP
 trap 'rm -f "$PIDFILE" "$SHOT" "$OUT" "$RESP"' EXIT
 
-if ! TZ="$CAM_TZ" date +%Z | grep -q '^CE'; then
-  log "OPOZORILO: ura v $CAM_TZ ni prava (pkg install tzdata), nočni premor bo zamaknjen"
+if ! TZ="$CAM_TZ" date +%Z 2>/dev/null | grep -q '^CE' && [ "$CAM_TZ" != "Europe/Ljubljana" ]; then
+  log "OPOZORILO: Termux ne pozna pasu $CAM_TZ, nočni premor bo ob napačni uri (UTC)"
 fi
 log "zagon: url=$CAM_URL interval=${INTERVAL}s noč=${NIGHT_FROM}-${NIGHT_TO} (${NIGHT_INTERVAL}s) warmup=$WARMUP"
 

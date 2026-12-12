@@ -65,12 +65,12 @@ Do tedaj telefon dobiva 401 (vidno v `~/cam.log`).
 3. V Termuxu:
 
    ```bash
-   pkg update && pkg install termux-api curl imagemagick tzdata
+   pkg update && pkg install termux-api curl imagemagick
    ```
 
    `imagemagick` je nujen: surov posnetek starega telefona (8 do 13 Mpx) je pogosto več kot 2 MB, worker pa take zavrne (413).
    Skripta sliko pred pošiljanjem zmanjša (daljša stranica 1600 px, kakovost 80), jo zasuka po EXIF in **izbriše EXIF (telefon vanj lahko zapiše GPS lokacijo)**.
-   `tzdata` je za nočni premor po lokalnem času.
+   Paketa `tzdata` v Termuxu ni; nočni premor zato uro izračuna sam (pravila EU za Europe/Ljubljana, preizkušeno proti `zoneinfo` na 2860 točkah).
 
 4. Skripti (po združitvi v `main`, sicer prenesi z veje ali prepiši ročno):
 
