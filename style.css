@@ -5143,3 +5143,21 @@ main .subscribe-box .sub-desc{font-size:var(--fs-sm);line-height:1.5}
 .mrad-more>summary::before{content:'';width:.45rem;height:.45rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s}
 .mrad-more[open]>summary::before{transform:rotate(45deg)}
 .mrad-more .mrad-hint{font-size:var(--fs-xs);margin-top:.2rem}
+
+/* ── Ta mesec: zmrzali kot trak dni (12. 12. 2026) ── */
+#tab-current .yr-item.yr-wide{grid-column:1/-1}
+#tab-current .yr-of{font-size:var(--fs-sm);font-weight:400;color:var(--muted)}
+.yr-days{display:grid;grid-template-columns:repeat(auto-fit,minmax(6px,1fr));gap:2px;margin:.55rem 0 .15rem;max-width:34rem}
+.yr-days i{display:block;height:14px;border-radius:3px;border:1px solid color-mix(in srgb,var(--text) 18%,transparent)}
+.yr-days i.ok{background:color-mix(in srgb,var(--text) 16%,transparent);border-color:transparent}
+.yr-days i.fr{background:var(--c-cool);border-color:transparent}
+
+/* ── Fotografski namig: čipi s časi zlate ure in luno, besedilo v ploščici ── */
+.ab-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.55rem 0 .2rem;min-height:3.1rem}
+.ab-chip{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .7rem .4rem .45rem;border-radius:var(--r-pill);background:var(--tile-bg);border:1px solid var(--tile-bd);min-width:0}
+.ab-chip .hm-ic{--hm-accent:var(--amber)}
+.ab-chip:nth-child(3) .hm-ic{--hm-accent:var(--purple)}
+.ab-t{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.ab-l{font-size:var(--fs-xs);color:var(--muted)}
+.ab-v{font-size:var(--fs-sm);font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
+#tab-current #ai-brief-text{margin-top:.5rem;padding:.8rem .9rem;background:var(--tile-bg);border:1px solid var(--tile-bd);border-radius:var(--tile-r);font-size:var(--fs-sm);line-height:1.65}

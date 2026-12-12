@@ -6859,13 +6859,22 @@ function renderMonthCard(){
     {icon:'thermometer',lbl:'Povp. temperatura',val:_fmtN(s.avgT)+'\u00A0°C'+anomHtml,col:'var(--text)'},
     {icon:'droplet',lbl:'Padavine skupaj',val:_fmtN(s.totR)+'\u00A0mm',sub:(_climRain?Math.round(s.totR/_climRain.avg*100)+' % običajnega · ':'')+s.rainyDays+' deževnih dni',col:'var(--rain-col)',seg:_climRain?s.totR/_climRain.avg:null},
     {icon:'flame',lbl:'Najtoplejši dan',val:_fmtN(s.maxT)+'\u00A0°C',sub:s.maxDate?fmtD(s.maxDate):'',col:'var(--red)'},
-    {icon:'thermometer-snowflake',lbl:'Najhladnejši dan',val:_fmtN(s.minT)+'\u00A0°C',sub:s.minDate?fmtD(s.minDate):'',col:'var(--blue)'},
+    {icon:'thermometer-snowflake',lbl:'Najhladnejši dan',val:_fmtN(s.minT)+'\u00A0°C',sub:s.minDate?fmtD(s.minDate):'',col:'var(--c-cool)'},
   ];
-  if(s.frostDays>0)items.push({icon:'snowflake',lbl:'Zmrzujoči dnevi',val:s.frostDays,col:'var(--blue)'});
+  if(s.frostDays>0){
+    // Trak dni v mesecu: modro = dan z minimumom pod 0 °C, polno = dan z meritvijo brez zmrzali, prazno = brez meritve ali še prihaja.
+    const now=new Date(),dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),pfx=s.entries[0][0].slice(0,8);
+    const byDay={};s.entries.forEach(([k,v])=>{byDay[+k.slice(8,10)]=v;});
+    let strip='';
+    for(let d=1;d<=dim;d++){const v=byDay[d],lo=v&&v.tempLow!=null?v.tempLow:null;
+      strip+='<i class="'+(lo==null?'':lo<0?'fr':'ok')+'" title="'+d+'. '+(lo==null?'brez meritve':_fmtN(lo)+'\u00A0°C')+'"></i>';}
+    items.push({icon:'snowflake',lbl:'Zmrzujoči dnevi',val:s.frostDays+'\u00A0<span class="yr-of">od '+s.entries.length+' dni z meritvijo</span>',col:'var(--blue)',wide:true,strip});
+  }
   wrap.innerHTML=items.map(it=>
-    '<div class="yr-item">'+_yrHead(it.icon,it.lbl,it.col)
+    '<div class="yr-item'+(it.wide?' yr-wide':'')+'">'+_yrHead(it.icon,it.lbl,it.col)
     +'<div class="yr-val" style="color:'+it.col+'">'+it.val+'</div>'
     +(it.seg!=null?_segBar(it.seg):'')
+    +(it.strip?'<div class="yr-days" aria-hidden="true">'+it.strip+'</div>':'')
     +(it.sub?'<div class="yr-dt">'+it.sub+'</div>':'')
     +'</div>'
   ).join('');
@@ -12901,7 +12910,17 @@ async function fetchAIBrief(force=false){
     showAIBrief(brief,today,'Lokalni generator');
   }
 }
+function renderBriefChips(){
+  const box=document.getElementById('ai-brief-chips');if(!box)return;
+  let pt={},moon=null;try{pt=calcPhotoTimes()||{};moon=calcMoon();}catch(_){}
+  const chip=(ic,l,v)=>'<span class="ab-chip"><span class="hm-ic" aria-hidden="true">'+_ico(ic)+'</span><span class="ab-t"><span class="ab-l">'+l+'</span><span class="ab-v">'+v+'</span></span></span>';
+  const ok=v=>v&&v!=='—';
+  box.innerHTML=(ok(pt.goldAM)?chip('sunrise','Zlata ura zjutraj',pt.goldAM):'')
+    +(ok(pt.goldPM)?chip('sun','Zlata ura zvečer',pt.goldPM):'')
+    +(moon?chip('moon','Luna',(moon.phase||'—')+' · '+(moon.illum!=null?moon.illum+'\u00A0%':'')):'');
+}
 function showAIBrief(text,date,source){
+  renderBriefChips();
   const el=document.getElementById('ai-brief-text');if(el)el.textContent=text;
   const meta=document.getElementById('ai-brief-meta');
   if(meta)meta.textContent=source+' · '+new Date(date||Date.now()).toLocaleDateString('sl',{weekday:'long',day:'numeric',month:'long'});
@@ -12914,8 +12933,8 @@ function generateRuleBasedBrief(p){
   const subjects=gdd<120?'lesko in teloh':gdd<300?'spomladanske cvetlice in prve čebele':gdd<500?'metulje in hrošče':gdd<700?'kačje pastirje in kobilice':'pajke in jesenske cvetlice';
   const time=h<9?p.goldAM?`Danes je zlata ura ob ${p.goldAM} — izvrsten čas za makro!`:'Jutranjo roso ujemi zgodaj.':h>18&&p.goldPM?`Večerna zlata ura ob ${p.goldPM} se bliža.`:'';
   const loc=gdd<300?'gozdnem robu nad Rečico ali ob potoku':gdd<600?'mokrotnih travnikih ob Savinji':'bregovih Savinje ali visokem travišču';
-  const cond=rain>0?'Po dežju so rastline mokre — idealno za kapljice.':`Pri ${T}°C je aktivnost ${T>=18?'žuželk odlična':'žuželk zmerna — išči zavetišče'}.`;
-  return `${time} Danes so aktivni ${subjects}. Najboljša lokacija: ${loc}. ${cond} Luna (${p.moon||'—'}, ${p.moonIllum||0}%) vpliva na nočne subjekte.`;
+  const cond=rain>0?'Po dežju so rastline mokre — idealno za kapljice.':`Pri ${_fmtN(T,1)}\u00A0°C je aktivnost ${T>=18?'žuželk odlična':'žuželk zmerna — išči zavetišče'}.`;
+  return `${time} Danes so aktivni ${subjects}. Najboljša lokacija: ${loc}. ${cond} Luna (${p.moon||'—'}, ${p.moonIllum||0}\u00A0%) vpliva na nočne subjekte.`;
 }
 
 // ══════════════════════════════════════════════════════════
