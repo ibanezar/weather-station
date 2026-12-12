@@ -5246,9 +5246,9 @@ function drawWindRose(observations){
   const calm=usingClimo?null:Math.round(observations.filter(o=>(o.metric?.windspeedAvg??o.metric?.windSpeed??0)<2).length/(observations.length||1)*100);
   const el=document.getElementById('wind-rose-stats');
   if(el){
-    el.innerHTML=`Prevladujoča smer: <strong style="color:var(--text)">${labels[dom]}</strong> (${domPct}\u00A0% časa)`
-      +(calm!=null?`<br>Mirno: ${calm}\u00A0% časa`:'')
-      +(usingClimo?`<br><span style="font-size:.64rem;opacity:.8">📊 Klimatologija 2019–2026 (premalo svežih meritev)</span>`:'');
+    el.innerHTML=`<span class="wr-chip">${_ico('wind')}<span>Prevladuje <strong>${labels[dom]}</strong> · ${domPct}\u00A0% časa</span></span>`
+      +(calm!=null?`<span class="wr-chip">${_ico('moon')}<span>Mirno <strong>${calm}\u00A0%</strong> časa</span></span>`:'')
+      +(usingClimo?`<span class="wr-note">Klimatologija 2019–2026 (premalo svežih meritev)</span>`:'');
   }
 
   // Update card title to reflect data source
