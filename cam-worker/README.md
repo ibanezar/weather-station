@@ -105,6 +105,8 @@ INTERVAL=300          # dan: sekunde med posnetki
 NIGHT_FROM=22 NIGHT_TO=5   # nočno obdobje (ura po Europe/Ljubljana)
 NIGHT_INTERVAL=1200   # ponoči redkeje (20 min); 0 = ponoči sploh ne snema
 WARMUP=0              # 1 = prvi posnetek zavrže (če so slike temne, ker se kamera še ne prilagodi svetlobi)
+GAMMA=1               # posvetlitev slike po preverjanju temnih slik: 1 = brez, 1.3–1.6 za pretemne posnetke (dovoljeno 0.5–3)
+AUTO_LEVEL=0          # 1 = raztegni kontrast (ImageMagick -auto-level)
 FOCUS_SHOTS=1         # koliko slik posname za vsak posnetek; pošlje najostrejšo (npr. 3; potrebuje ImageMagick; 1 = brez izbire)
 FOCUS_WAIT=2          # sekund med ogrevalnim in pravim posnetkom ter med zaporednimi slikami
 ROTATE=0              # zasuk slike v stopinjah v smeri urnega kazalca: -90 = 90° v levo, 90 = v desno, 180 = na glavo (potrebuje ImageMagick)

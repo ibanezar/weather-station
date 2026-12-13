@@ -9,6 +9,7 @@
 #   CAM_URL="https://cam-upload.<racun>.workers.dev/upload"
 #   INTERVAL=300  NIGHT_INTERVAL=1200  WARMUP=1
 #   DARK_MIN=12 DARK_RETRIES=2   (temne slike: glej spodaj; DARK_MIN=0 izklopi preverjanje)
+#   GAMMA=1.4 AUTO_LEVEL=1       posvetli temne slike: GAMMA > 1 posvetli (0,5–3; 1 = brez), AUTO_LEVEL=1 raztegne kontrast
 #   FOCUS_SHOTS=3 FOCUS_WAIT=3   ostrenje: posname 3 slike in pošlje najostrejšo (potrebuje ImageMagick); privzeto 1 slika
 #   ROTATE=-90   zasuk slike v stopinjah v smeri urnega kazalca: -90 = 90° v levo, 90 = v desno, 180 = na glavo
 #                (dovoljeno: 0, 90, 180, 270 in njihovi negativi; potrebuje ImageMagick)
@@ -30,6 +31,8 @@ CAM_TZ="${CAM_TZ:-Europe/Ljubljana}"
 MAX_SIDE="${MAX_SIDE:-1600}"               # daljša stranica po zmanjšanju (px)
 JPEG_QUALITY="${JPEG_QUALITY:-80}"
 ROTATE="${ROTATE:-0}"                      # zasuk slike (°, v smeri urnega kazalca; -90 = v levo)
+GAMMA="${GAMMA:-1}"                        # posvetlitev slike (1 = brez; 1.3–1.6 za temne posnetke); po preverjanju temnih slik
+AUTO_LEVEL="${AUTO_LEVEL:-0}"              # 1 = raztegni kontrast (ImageMagick -auto-level)
 FOCUS_SHOTS="${FOCUS_SHOTS:-1}"            # koliko slik posname za vsak posnetek; pošlje najostrejšo (1 = brez izbire)
 FOCUS_WAIT="${FOCUS_WAIT:-2}"              # sekund med ogrevalnim in pravim posnetkom ter med zaporednimi slikami
 MAX_BYTES="${MAX_BYTES:-1900000}"          # worker sprejme do 2 097 152; rezerva
@@ -166,6 +169,27 @@ pick_sharpest() {
   log "ostrina: $all (obdržim $best)"
 }
 
+# Posvetlitev po preverjanju temnih slik (sicer bi gamma črn šum pretvorila v »svetlo« sliko in temnega signala ne bi bilo).
+# Brez ImageMagicka ali pri neveljavnih vrednostih se slika ne spremeni.
+enhance() {
+  local im="" args=()
+  if command -v magick >/dev/null 2>&1; then im=magick
+  elif command -v convert >/dev/null 2>&1; then im=convert
+  else return 0; fi
+  [ "$AUTO_LEVEL" = "1" ] && args+=(-auto-level)
+  case "$GAMMA" in
+    1|1.0|"") ;;
+    *)
+      if printf '%s' "$GAMMA" | grep -Eq '^(0[.][5-9][0-9]?|[12]([.][0-9]{1,2})?|3([.]0{1,2})?)$'; then
+        args+=(-gamma "$GAMMA")
+      else
+        log "OPOZORILO: GAMMA=$GAMMA ni dovoljen (0,5–3); slike ne posvetlim"
+      fi ;;
+  esac
+  [ "${#args[@]}" -gt 0 ] || return 0
+  "$im" "$OUT" "${args[@]}" -quality "$JPEG_QUALITY" "$OUT.tmp" 2>>"$LOG" && mv -f "$OUT.tmp" "$OUT" || rm -f "$OUT.tmp"
+}
+
 upload() {
   local token code rc
   token=$(tr -d '\r\n ' < "$TOKEN_FILE")
@@ -226,6 +250,8 @@ capture_once() {
     log "temna slika (svetlost $bright/255 < $DARK_MIN), ponovni poskus $attempt/$DARK_RETRIES čez ${DARK_WAIT}s"
     sleep "$DARK_WAIT"
   done
+  [ -n "$bright" ] && log "svetlost $bright/255"
+  enhance
   size=$(stat -c %s "$OUT")
   if [ "$size" -gt "$MAX_BYTES" ]; then log "NAPAKA: slika ($size B) je večja od $MAX_BYTES B, preskočeno"; return 1; fi
   upload
