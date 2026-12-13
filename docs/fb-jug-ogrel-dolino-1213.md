@@ -4,8 +4,8 @@ Kartice (izdela jih `python3 tools/generate_jug_ogrel_dolino_card.py`, z `--stor
 
 | Datoteka | Format | Fotografija | Vsebina |
 |---|---|---|---|
-| `og/jug-ogrel-dolino-v-eni-uri-1213-kartica-1.jpg` | feed 1080×1350 | rdeče osvetljen oblak | preskok: 7,5 °C v urnem zapisu 12.00–13.00, sunek 51,5 km/h |
-| `og/jug-ogrel-dolino-v-eni-uri-1213-kartica-2.jpg` | feed 1080×1350 | večerno nebo nad drevesi | napovedi: izmerjeni min/max proti MTR, 5 od 11 virov zadelo vrh |
+| `og/jug-ogrel-dolino-v-eni-uri-1213-kartica-1.jpg` | feed 1080×1350 | sončni zahod z drevesi ob cesti (foto-3) | preskok: 7,5 °C v urnem zapisu 12.00–13.00, sunek 51,5 km/h |
+| `og/jug-ogrel-dolino-v-eni-uri-1213-kartica-2.jpg` | feed 1080×1350 | rdeče nebo nad smrekami (foto-4) | napovedi: izmerjeni min/max proti MTR, 5 od 11 virov zadelo vrh |
 | `og/jug-ogrel-dolino-v-eni-uri-1213-zgodba-1.jpg` | zgodba 1080×1920 | kot kartica 1 | isto |
 | `og/jug-ogrel-dolino-v-eni-uri-1213-zgodba-2.jpg` | zgodba 1080×1920 | kot kartica 2 | isto |
 
