@@ -7,6 +7,8 @@
 .wxcam .wxcam-link[hidden],.wxcam .wxcam-msg[hidden]{display:none}
 .wxcam .wxcam-img{display:block;width:100%;height:100%;object-fit:cover}
 .wxcam .wxcam-msg{position:absolute;inset:0;margin:0;padding:1rem;display:flex;align-items:center;justify-content:center;text-align:center;font-size:var(--fs-sm,13px);color:var(--muted,#8a94a6)}
+/* Smer kamere (JZ): žig na sliki, ne v glavi (na telefonu bi prelomil vrstico). Samo ko je slika vidna; besedilo je tudi v alt. */
+.wxcam:not([data-wxcam-video]) .wxcam-frame:has(.wxcam-link:not([hidden]))::after{content:"Pogled proti JZ";position:absolute;left:.5rem;top:.5rem;padding:.2rem .55rem;border-radius:var(--r-pill,999px);background:rgba(0,0,0,.6);color:#fff;font-size:var(--fs-xs,12px);font-weight:600;line-height:1.3;pointer-events:none}
 .wxcam .wxcam-cap{margin:.5rem 0 0;font-size:var(--fs-xs,12px);color:var(--muted,#8a94a6)}
 .wxcam .wxcam-link:focus-visible{outline:2px solid var(--blue,#3b82f6);outline-offset:-2px}
 /* časovni zdrs (13. 12. 2026): gumb in izbirnik sta prekrita znotraj okvirja, zato ne premakneta postavitve */
