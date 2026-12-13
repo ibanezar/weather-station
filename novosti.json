@@ -1,5 +1,15 @@
 [
   {
+    "type": "rekord-dneva-vrocina",
+    "date": "2026-12-12",
+    "value": 10.3,
+    "prev_value": 7.9,
+    "param": "tempHigh",
+    "label": "Rekord za ta koledarski dan — vročina",
+    "slug": "rekord-dneva-vrocina-2026-12-12",
+    "years_covered": 7
+  },
+  {
     "type": "rekord-dneva-mraz",
     "date": "2026-12-09",
     "value": -2.2,
