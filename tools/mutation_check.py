@@ -23,6 +23,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # (opis, datoteka, staro, novo[, test])  — `staro` se mora v datoteki pojaviti natanko enkrat;
 # `test` je skripta v tools/ (privzeto test_parity.py)
 MUTACIJE = [
+    ("mtr pas: napovedovalnik ne uporabi sezonskega K", "tools/predict_recica_mos.py", 'band_k = mos.band_k_at((entry.get("band_k") or {}).get(target), feats["sin_doy"], feats["cos_doy"], SD_OOS_K)', 'band_k = SD_OOS_K', "test_mtr_extras.py"),
+    ("mtr pas: pozimi se pas lahko zoži", "tools/train_recica_mos.py", "    if not cold or cold <= base:\n        return base", "    if not cold:\n        return base", "test_mtr_extras.py"),
+    ("mtr pas: premajhen vzorec se objavi", "tools/train_recica_mos.py", 'cold["n"] < BAND_MIN_COLD or cold["k"] <= BAND_BASE_K', 'cold["k"] <= BAND_BASE_K', "test_mtr_extras.py"),
+    ("mtr pas: K pod osnovnim se objavi", "tools/train_recica_mos.py", 'cold["n"] < BAND_MIN_COLD or cold["k"] <= BAND_BASE_K', 'cold["n"] < BAND_MIN_COLD', "test_mtr_extras.py"),
+    ("mtr pas: kvantil 50 % namesto 80 %", "tools/train_recica_mos.py", "int(math.ceil(0.8 * len(s))) - 1", "int(math.ceil(0.5 * len(s))) - 1", "test_mtr_extras.py"),
+    ("mtr pas: zima se začne prepozno", "tools/train_recica_mos.py", "BAND_COLD_FULL_DAYS = 62 ", "BAND_COLD_FULL_DAYS = 30 ", "test_mtr_extras.py"),
+    ("mtr pas: osnovni K razhajan", "tools/train_recica_mos.py", "BAND_BASE_K = 1.05 ", "BAND_BASE_K = 1.10 ", "test_mtr_extras.py"),
+    ("mtr pas: walk-forward ne meri pasu", "tools/train_recica_mos.py", '    out["band"] = band_summary(band_z)\n', '    out["band"] = band_summary([])\n', "test_mtr_extras.py"),
     ("wn3 zastavica: stran ne spoštuje izklopa", "tools/generate_weathernext_page.py", "    if not wn3log.public_forecast():\n        return False\n", "", "test_wn3_log.py"),
     ("wn3 zastavica: neznana vrednost vklopi", "tools/log_wn3.py", 'return v.strip().lower() in ("true", "1", "da", "yes")', 'return v.strip().lower() not in ("false", "0", "ne", "no")', "test_wn3_log.py"),
     ("wn3 semafor: tudi D+2", "tools/verify_forecasts.py", 'r.get("lead_days") != "1"', 'r.get("lead_days") not in ("1", "2")', "test_wn3_semafor.py"),
