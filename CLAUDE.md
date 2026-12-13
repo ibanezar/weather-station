@@ -1696,6 +1696,7 @@ kodo v stavek (ne podvajaj pragov). `/trendi/` kaže zanesljivostni diagram
 (`data/mtr-reliability.json`, ročno z `tools/ai/export_reliability.py`; BACKTEST, ne živo).
 **Kazalnika zaupanja iz razhajanja modelov ni** (`tools/ai/eval_confidence.py`: Spearman
 0,04–0,19, pri Tmin D+1 in D+3 brez učinka) — semafor, ki ne napove napake, bi bil laž.
+**Zima in pas P10–P90 (13. 12. 2026, `docs/model-recica.md`, `tools/ai/eval_mtr8_winter.py`):** zima je težja tudi za surov Open-Meteo, dobitek MTR je pozimi ~11 % proti ~18 % čez vse leto, novembra in decembra 2026 je MTR pri Tmax celo slabši od surovega (pristranskost +0,9 / +1,25 °C). Z dnevnimi značilkami je mogoče pridobiti kvečjemu ~0,05 °C; napake prejšnjih dni in drsni popravek ne pomagajo. Jasna napaka je bil enoten K = 1,05 v pasu: pozimi je bila pokritost 59–73 % (živo novembra in decembra 60 %) namesto 80 %, zato `walk_forward_cv` meri pokritost po sezonah in učenje zapiše `band_k.<cilj>.cold` (samo razširitev, ≥ 60 hladnih dni; `predict_day` ga uporabi z linearnim prehodom 14. 10.–1. 11. in 3. 3.–20. 3.). Točkovna napoved in `p_frost` se ne spremenita; učinek po ponovnem učenju (`mos-train.yml`).
 
 ### Kartica MTR na naslovni strani je GRAFIČNA, ne tabela
 

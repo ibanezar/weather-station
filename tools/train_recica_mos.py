@@ -880,7 +880,8 @@ def residual_sd_by_regime(samples, coefs, target, with_aifs=False, use_bias=Fals
 # ── Sezonski pas negotovosti (13. 12. 2026) ──────────────────────────────────
 # Pas na kartici je napoved ± 1,2816 · sd · K (označen P10–P90). K = 1,05 je bil izbran za vse leto skupaj, a je
 # zimska napaka večja: živo je bila novembra in decembra 2026 meritev znotraj pasu pri Tmax le v 60 % dni (cilj 80 %),
-# v izven-vzorčnem preizkusu je hladna polovica leta zadela 72–77 % (Tmax) in 66–77 % (Tmin), topla 83–88 %.
+# v izven-vzorčnem preizkusu (tools/ai/eval_mtr8_winter.py band) je hladna polovica leta zadela 68–73 % (Tmax) in
+# 59–71 % (Tmin), topla 81–85 %.
 # Zato se K v hladnem delu leta poveča na vrednost, pri kateri izven-vzorčna pokritost doseže 80 %. Samo širina pasu:
 # točkovna napoved in p_frost se ne spremenita. Pozimi se pas širi samo (K nikoli ne pade pod BAND_BASE_K).
 BAND_BASE_K = 1.05            # enak SD_OOS_K v predict_recica_mos.py (test to preveri)

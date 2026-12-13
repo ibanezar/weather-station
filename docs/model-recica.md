@@ -569,3 +569,38 @@ Preizkus v GitHub Actions (`tools/ai/eval_snowfall_openmeteo.py`, `sneg-snowfall
 - **V kombinaciji ne pomaga**: logit + zastavica »snowfall > 0« ima pri izpuščeni zimi skill −0,27 / +0,19 / −0,01 / −0,04 / +0,07 proti +0,04 / +0,21 / +0,08 / +0,24 / +0,16 pri sedanjem modelu (samo intercept na logitu); AUC pri D+1 pade z 0,92 na 0,86.
   **Ne dodajaj `snowfall` v MTR sneg**, dokler ni več zim (na dveh zimah in 34 dogodkih je bolj šum kot signal).
 - Živa napoved za 9.–15. 11. 2026 (Rečica, best_match/IFS/GFS): `snowfall` = 0,0 cm in `snow_depth` = 0 vseh sedem dni, tudi v soboto/nedeljo (T povp. 1–4 °C, padavin < 2 mm); kartica kaže < 5 %. Neodvisna, a ne dokazana potrditev.
+
+## Zima za MTR: zakaj je dobitek manjši in kaj se še da (13. 12. 2026)
+
+Povod (Filip): MTR je poleti in jeseni veliko natančnejši kot pozimi. Skripta: `tools/ai/eval_mtr8_winter.py` (brez omrežja; ponovi vse številke spodaj).
+
+**Kaj kažejo podatki.**
+- **Zima je težja tudi za surov Open-Meteo**: MAE Tmax D+1 je decembra in januarja ~1,8–1,9 °C, poleti 0,8–1,3 °C (`data/forecast-archive.csv`, D+1 best_match, postajni dnevi). Dobitek MTR je zato pozimi manjši: v hladnem delu leta (nov–feb od 2025-11) je dnevni posnetek modela 1,56 → 1,39 °C (~11 %) pri Tmax D+1, čez vse leto 1,37 → 1,13 °C (~18 %). Produkcijski walk-forward (`leads.1.skill.tmax.per_month`): dec 2025 1,76 → 1,56, jan 1,83 → 1,46, feb 1,30 → 1,01 °C, a **maja 2026 1,04 → 1,74 in novembra 2026 1,27 → 1,64 °C (slabše od surovega)**.
+- **Živo (verification, MTR D+1, napoved − meritev)**: Tmax nov 2026 pristranskost **+0,88** (surov OM −0,05), MAE 1,68 proti 1,36 (n = 30); dec 2026 (10 dni) +1,25 proti −0,29, MAE 2,03 proti 1,57. Tmin je nov 1,31 proti 1,15, dec 0,97 proti 1,56. MTR torej pozimi še vedno doda ~+1 °C k Tmax, ki se ga je naučil na sončnih dneh preteklih zim, medtem ko je bil Open-Meteo novembra in decembra 2026 skoraj brez pristranskosti (megleni, motni dnevi). Pristranskost MTR se iz meseca v mesec premika (Tmax avg–dec: −0,60, −0,21, +0,35, +0,88, +1,25).
+- **Zimske napake so večdnevni nizi**: obratno od pričakovanja so dolgi nizi (≥ 3 dni z ≥ 2 °C) **vsi pozitivni** (meritev toplejša od Open-Meteo za 3–4 °C): 14.–18. 12. 2024, 27.–30. 12. 2024, 18.–20. 12. 2025, 11.–16. 1. 2026, 18.–20. 1. 2026. Avtokorelacija napake Open-Meteo Tmax pozimi je r = 0,23 (lag 1) in 0,15 (lag 2, kar je ob izdaji D+1 že znano), torej majhna.
+
+**Poskusi na dnevnem posnetku (NI produkcijski model: nima urnih značilk).** Hladno obdobje nov–feb od 2025-11 (n = 158), Δ = MAE osnove − MAE variante, uparjen 7-dnevni blokovni bootstrap, pozitivno = boljše:
+
+| varianta | Tmax D+1 / D+2 / D+3 | Tmin D+1 / D+2 / D+3 |
+|---|---|---|
+| zimski naklon (`W` × om_tmax, povprečje modelov, razpršenost, padavine) | šum / šum / šum (+0,00 / +0,04 / +0,03) | **+0,06 [+0,00; +0,11]** / +0,05 / **+0,05 [+0,01; +0,08]** |
+| hinge pri hladni Tmax (5 °C) in topli (18 °C) | +0,07 [−0,01; +0,16] / +0,02 / +0,01 | šum |
+| napake prejšnjih dni (lag1/ma3/ma7), tudi × zima | šum / šum / šum | šum |
+| opazovani režim včerajšnjega dne (DTR, vlaga postaje) | +0,04 [−0,01; +0,10] / −0,02 / +0,01 | šum |
+| sezonsko lokalna utež učnih dni (τ = 60 d) | +0,03 / +0,02 / +0,03 | +0,02 / +0,04 / +0,05 |
+| **prilagodljiv popravek iz lastnih zadnjih napak MTR** (okno 7–45 d, α 0,3–1,0) | največ +0,04 (Tmax, 14 d, v šumu), **pri Tmin škodi** (−0,02 … −0,25) | škoda |
+
+Torej: **z dnevnimi značilkami je v zimi mogoče pridobiti kvečjemu ~0,05 °C (≈ 3 %), skoraj nič je zunaj šuma**. Značilke napak prejšnjih dni in prilagodljiv popravek (obstoječe ugotovitve iz 24. 10. potrjene tudi za zimo) ne pomagajo; pristranskost MTR je torej mesečno spremenljiva, a ne dovolj počasna in predvidljiva, da bi jo ujel drsni popravek. **Ne vgrajuj nobene od teh variant brez potrditve z urnimi značilkami.**
+
+**Kaj je vgrajeno: sezonsko umerjen pas P10–P90** (samo širina pasu, ne točkovna napoved in ne `p_frost`). Pas na kartici je napoved ± 1,2816 · sd · K z enim K = 1,05 za vse leto. Izmerjeno:
+- živo (Tmax D+1, meritev znotraj pasu; globalna sd, režimske sd ni v zapisu): avg 93 %, sep 79 %, okt 81 %, **nov 60 %, dec 60 %** (cilj 80 %); Tmin 89 / 97 / 81 / 80 / 100 %;
+- izven vzorca na dnevnem posnetku (nov–feb proti mar–okt, pri K = 1,05): Tmax D+1..D+3 hladno 68 / 72 / 73 %, toplo 85 / 82 / 82 %; Tmin hladno 71 / 59 / 60 %, toplo 81 / 84 / 82 %; K za 80 % je pozimi 1,16–1,29, poleti 0,88–1,14;
+- izven časa (K iz napak do maja 2026, test nov–dec 2026, n = 42): pokritost Tmax D+1 62 → 69 %, D+2 76 → 83 %, Tmin D+1 81 → 88 %. Preostanek pri Tmax D+1 je dejanska pristranskost (+1 °C), ne širina pasu: ozek pas je simptom, ne vzrok.
+
+Izvedba: `walk_forward_cv` zdaj za vsak testni dan zapiše |napaka| / sd (tista sd, ki bi jo kartica pokazala: v-vzorčna sd rezine, za Tmax po režimu noči) in iz tega `band` (`n`, `k` = kvantil 80 % / 1,2816, `coverage_base`) za hladni (1. 11. – 3. 3.) in topli del leta (20. 3. – 14. 10., vmes prehod; `cold_weight_doy()`). Učenje zapiše `leads.<N>.band_k.<cilj>.cold` **samo, če je ≥ 60 hladnih izven-vzorčnih dni in K presega osnovnih 1,05** (pas se pozimi samo razširi; poletni pas se ne spreminja). `predict_day` ga uporabi z linearnim prehodom (`band_k_at()`); brez `band_k` (stari model) velja SD_OOS_K kot prej. Test: `tools/test_mtr_extras.py`, 8 mutacij `mtr pas: …`. **Zaživi šele po ponovnem učenju** (`mos-train.yml`, ročno ali 1. 1. 2027): do takrat model nima `band_k` in kartica kaže stari pas. Po učenju preveri v dnevniku vrstice »pas P10–P90 (hladno …)« in `band_k` v `model/recica-mos.json`. Opozorilo: K se oceni iz ene zime in Nov 2026 (~120 hladnih dni), zato je ocena nenatančna (± ~10 %); ponovi po zimi 2026/27.
+
+**Kar ni preizkušeno in kaj je pravi vzvod.**
+1. **Več zim učnih podatkov.** Arhiv napovedi `previous_dayN` je od maja 2024: v učni množici sta le dve zimi (2024/25, 2025/26), november in december 2026 sta prva izven nje. Največ izboljšave zimi je pričakovati od zime 2026/27 (tretja zima); ponovi `mos-train.yml --report` in ta eval po koncu zime. Ali kak model ponuja `previous_dayN` za več zim, nisem preveril (`om-models-probe.yml` je tu orodje).
+2. **Urne zimske značilke** (`W` × oblačnost, vlaga, tlak, veter, sevanje, `coldpool`; indeks jasnega neba; hinge pri hladni Tmax) bi bilo treba izmeriti na pravem urnem arhivu (`eval_mtr3.py` z novimi `EXTRAS`, zajem `fetch_hourly_cache.py` na GitHub runnerju: `historical-forecast-api.open-meteo.com` iz razvojnega okolja ni dosegljiv). Dnevni posnetek jih ne vidi, zato je njihov morebitni dobitek neznan; pričakovanje (iz zgornje tabele) je ≤ ~0,05 °C.
+3. **Sneg na tleh** (odeja in megla) bi bila fizikalno najbolj smiselna zimska značilka, a je v vzorcu ~20 dni s snegom > 1 cm (glej poskus 24. 10.): ni preizkušljivo.
+4. Dnevnik živih osvežitev (`data/mtr-live-log.csv`) in `data/profile-forward-log.csv` bosta po tej zimi prvič dovolj dolga za pošteno oceno (glej razdelka od 24. 10.).
