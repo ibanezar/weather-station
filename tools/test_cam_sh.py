@@ -234,6 +234,45 @@ check(calls == 1 and std is not None, "neveljaven FOCUS_SHOTS: ena slika", f"cal
 calls, std, log = focus_run(["m", "o", "m"], "FOCUS_SHOTS=3\nFOCUS_WAIT=0\n", with_im=False)
 check(calls == 1 and std is not None and "FOCUS_SHOTS" in log, "brez ImageMagicka: ena slika in opozorilo", f"calls={calls}\n{log}")
 
+print("posvetlitev (GAMMA, AUTO_LEVEL)")
+def mean_sent(grey, conf):
+    home, binp, fake, env = setup([grey], conf=conf)
+    subprocess.run([shutil.which("bash"), SCRIPT, "--once"], env=env, capture_output=True, text=True, timeout=120)
+    log = open(os.path.join(home, "cam.log"), encoding="utf-8").read()
+    try:
+        m = ImageStat.Stat(Image.open(os.path.join(fake, "sent.jpg")).convert("L")).mean[0]
+    except OSError:
+        m = None
+    curl = open(os.path.join(fake, "curl.log"), encoding="utf-8").read() if os.path.exists(os.path.join(fake, "curl.log")) else ""
+    return m, log, curl
+
+
+m0, log0, _ = mean_sent(60, "")
+m1, log1, _ = mean_sent(60, "GAMMA=1.5\n")
+check(m0 is not None and m1 is not None and abs(m0 - 60) < 3 and m1 > m0 + 25, "GAMMA=1.5 posvetli sliko (60 → več kot 85)", f"{m0} {m1}")
+m2, log2, _ = mean_sent(60, "GAMMA=0.7\n")
+check(m2 is not None and m2 < m0 - 8, "GAMMA=0.7 potemni sliko", f"{m0} {m2}")
+for bad in ("5", "abc", "0.1", "1.5;x", "-1"):
+    mb, logb, _ = mean_sent(60, f"GAMMA='{bad}'\n")
+    check(mb is not None and abs(mb - m0) < 2 and "ni dovoljen" in logb, f"GAMMA={bad} se zavrne, slika nespremenjena", f"{mb} {logb}")
+# AUTO_LEVEL: slika z majhnim kontrastom (sivina 60-80) se raztegne
+home, binp, fake, env = setup([130], conf="AUTO_LEVEL=1\n")
+lowc = Image.new("RGB", (64, 64), (60, 60, 60))
+for x in range(32, 64):
+    for y in range(64):
+        lowc.putpixel((x, y), (80, 80, 80))
+lowc.save(os.path.join(fake, "i0.jpg"), quality=98)
+subprocess.run([shutil.which("bash"), SCRIPT, "--once"], env=env, capture_output=True, text=True, timeout=120)
+sd = ImageStat.Stat(Image.open(os.path.join(fake, "sent.jpg")).convert("L")).stddev[0]
+check(sd > 60, "AUTO_LEVEL=1 raztegne kontrast", str(sd))
+# temna slika ostane temna tudi z GAMMA: posvetlitev je PO preverjanju (brez tega bi gamma črn šum »osvetlila« čez mejo)
+home, binp, fake, env = setup([10], conf="GAMMA=3\nDARK_RETRIES=0\n")
+subprocess.run([shutil.which("bash"), SCRIPT, "--once"], env=env, capture_output=True, text=True, timeout=120)
+curl = open(os.path.join(fake, "curl.log"), encoding="utf-8").read()
+check("X-Cam-Dark" in curl and "--data-binary" not in curl, "temna slika se ne pošlje, tudi če bi jo GAMMA posvetlil", curl)
+m3, log3, _ = mean_sent(130, "")
+check("svetlost 130/255" in log3 or "svetlost 129/255" in log3 or "svetlost 131/255" in log3, "dnevnik zapiše svetlost", log3)
+
 print()
 if FAILS:
     print(f"NAPAKE: {len(FAILS)} od {CHECKS}")
