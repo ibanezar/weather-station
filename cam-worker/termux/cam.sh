@@ -9,6 +9,8 @@
 #   CAM_URL="https://cam-upload.<racun>.workers.dev/upload"
 #   INTERVAL=300  NIGHT_INTERVAL=1200  WARMUP=1
 #   DARK_MIN=12 DARK_RETRIES=2   (temne slike: glej spodaj; DARK_MIN=0 izklopi preverjanje)
+#   ROTATE=-90   zasuk slike v stopinjah v smeri urnega kazalca: -90 = 90° v levo, 90 = v desno, 180 = na glavo
+#                (dovoljeno: 0, 90, 180, 270 in njihovi negativi; potrebuje ImageMagick)
 # Žeton je v ~/.cam_token (ena vrstica), NIKOLI v tej skripti.
 
 set -u
@@ -26,6 +28,7 @@ NIGHT_INTERVAL="${NIGHT_INTERVAL:-1200}"   # ponoči redkeje; 0 = ponoči sploh 
 CAM_TZ="${CAM_TZ:-Europe/Ljubljana}"
 MAX_SIDE="${MAX_SIDE:-1600}"               # daljša stranica po zmanjšanju (px)
 JPEG_QUALITY="${JPEG_QUALITY:-80}"
+ROTATE="${ROTATE:-0}"                      # zasuk slike (°, v smeri urnega kazalca; -90 = v levo)
 MAX_BYTES="${MAX_BYTES:-1900000}"          # worker sprejme do 2 097 152; rezerva
 WARMUP="${WARMUP:-0}"                      # 1 = prvi posnetek zavrži (če so slike temne/prekrite)
 DARK_MIN="${DARK_MIN:-12}"                 # povprečna svetlost (0-255) pod to mejo = temna slika; 0 = ne preverjaj
@@ -94,9 +97,16 @@ prepare() {
   elif command -v convert >/dev/null 2>&1; then im=convert
   fi
   if [ -n "$im" ]; then
-    "$im" "$SHOT" -auto-orient -strip -resize "${MAX_SIDE}x${MAX_SIDE}>" -quality "$JPEG_QUALITY" "$OUT" 2>>"$LOG" || return 1
+    local rot=()
+    case "$ROTATE" in
+      0|"") ;;
+      90|180|270|-90|-180|-270) rot=(-rotate "$ROTATE") ;;
+      *) log "OPOZORILO: ROTATE=$ROTATE ni dovoljen (0, ±90, ±180, ±270); slike ne zasukam" ;;
+    esac
+    "$im" "$SHOT" -auto-orient ${rot[@]+"${rot[@]}"} -strip -resize "${MAX_SIDE}x${MAX_SIDE}>" -quality "$JPEG_QUALITY" "$OUT" 2>>"$LOG" || return 1
     return 0
   fi
+  [ "$ROTATE" != "0" ] && [ -n "$ROTATE" ] && log "OPOZORILO: ROTATE=$ROTATE brez ImageMagicka ni mogoč (pkg install imagemagick); slika ni zasukana"
   log "OPOZORILO: ni ImageMagicka (pkg install imagemagick); EXIF z lokacijo ostane v sliki"
   cp "$SHOT" "$OUT"
 }

@@ -389,6 +389,8 @@ MUTACIJE = [
     ('kamera: novejša prava slika izniči temen signal [12.12.]', 'cam-worker/worker.js', "if (Number.isFinite(t) && t > seenMs) {", "if (Number.isFinite(t)) {", "test_cam_worker.mjs"),
     ('kamera: telefon: meja svetlosti 12 [12.12.]', 'cam-worker/termux/cam.sh', 'DARK_MIN="${DARK_MIN:-12}"', 'DARK_MIN="${DARK_MIN:-3}"', "test_cam_sh.py"),
     ('kamera: telefon: svetlost na meji je še svetla [12.12.]', 'cam-worker/termux/cam.sh', '[ "$bright" -ge "$DARK_MIN" ]', '[ "$bright" -gt "$DARK_MIN" ]', "test_cam_sh.py"),
+    ('kamera: telefon: zasuk -90 je v levo [13.12.]', 'cam-worker/termux/cam.sh', '90|180|270|-90|-180|-270) rot=(-rotate "$ROTATE") ;;', '90|180|270|-90|-180|-270) rot=(-rotate "${ROTATE#-}") ;;', "test_cam_sh.py"),
+    ('kamera: telefon: zasuk samo dovoljene vrednosti [13.12.]', 'cam-worker/termux/cam.sh', '90|180|270|-90|-180|-270) rot=(-rotate "$ROTATE") ;;', '*) rot=(-rotate "$ROTATE") ;;', "test_cam_sh.py"),
     ('kamera: telefon: število ponovnih poskusov [12.12.]', 'cam-worker/termux/cam.sh', 'if [ "$attempt" -ge "$DARK_RETRIES" ]; then', 'if [ "$attempt" -gt "$DARK_RETRIES" ]; then', "test_cam_sh.py"),
     ('kamera: telefon: ponovni poskus zavrže prvi kader [12.12.]', 'cam-worker/termux/cam.sh', 'attempt=$((attempt + 1)); warm=1', 'attempt=$((attempt + 1)); warm=0', "test_cam_sh.py"),
     ('kamera: telefon: temen signal gre ven [12.12.]', 'cam-worker/termux/cam.sh', '      ping_dark "$bright"\n', '      :\n', "test_cam_sh.py"),

@@ -56,6 +56,8 @@ args=("$@"); out=""
 for ((i = 0; i < ${#args[@]}; i++)); do [ "${args[$i]}" = "-o" ] && out="${args[$((i + 1))]}"; done
 printf '%s\n' "$*" >> "$FAKE_DIR/curl.log"
 [ -n "$out" ] && echo '{"ok":true}' > "$out"
+# poslano telo (--data-binary @datoteka) shrani za preverjanje zasuka
+for ((i = 0; i < ${#args[@]}; i++)); do [ "${args[$i]}" = "--data-binary" ] && cp "${args[$((i + 1))]#@}" "$FAKE_DIR/sent.jpg"; done
 printf '%s' "${FAKE_HTTP:-200}"
 """
 
@@ -149,6 +151,44 @@ print("brez ImageMagicka")
 r = run([0], with_im=False)
 check("--data-binary" in r["curl"] and "X-Cam-Dark" not in r["curl"], "brez ImageMagicka slika gre ven (ni mogoče izmeriti)", r["curl"])
 check("brez ImageMagicka" in r["log"] or "ImageMagicka" in r["log"], "dnevnik opozori na manjkajoči ImageMagick", r["log"])
+
+print("zasuk slike (ROTATE)")
+def rot_run(rotate, size=(80, 40)):
+    home, binp, fake, env = setup([130], conf=f"ROTATE={rotate}\n" if rotate is not None else "")
+    img = Image.new("RGB", size, (130, 130, 130))
+    img.putpixel((size[0] - 1, 0), (255, 0, 0))          # rdeča točka zgoraj desno
+    for dx in range(-3, 1):
+        for dy in range(0, 4):
+            img.putpixel((size[0] - 1 + dx, dy), (255, 0, 0))
+    img.save(os.path.join(fake, "i0.jpg"), quality=98)
+    subprocess.run([shutil.which("bash"), SCRIPT, "--once"], env=env, capture_output=True, text=True, timeout=120)
+    try:
+        sent = Image.open(os.path.join(fake, "sent.jpg")).convert("RGB")
+    except OSError:
+        return None, ""
+    log = open(os.path.join(home, "cam.log"), encoding="utf-8").read()
+    return sent, log
+
+
+def corner_red(im):
+    w, h = im.size
+    pts = {"zgoraj levo": (1, 1), "zgoraj desno": (w - 2, 1), "spodaj levo": (1, h - 2), "spodaj desno": (w - 2, h - 2)}
+    return [k for k, xy in pts.items() if im.getpixel(xy)[0] > 200 and im.getpixel(xy)[1] < 80]
+
+
+im, log = rot_run(None)
+check(im is not None and im.size == (80, 40) and corner_red(im) == ["zgoraj desno"], "brez ROTATE: slika nespremenjena", str(im and (im.size, corner_red(im))))
+im, log = rot_run(-90)
+check(im is not None and im.size == (40, 80), "ROTATE=-90: mere 80×40 → 40×80", str(im and im.size))
+check(im is not None and corner_red(im) == ["zgoraj levo"], "ROTATE=-90: zasuk v LEVO (zgoraj desno → zgoraj levo)", str(im and corner_red(im)))
+im, log = rot_run(90)
+check(im is not None and corner_red(im) == ["spodaj desno"], "ROTATE=90: zasuk v desno (zgoraj desno → spodaj desno)", str(im and corner_red(im)))
+im, log = rot_run(180)
+check(im is not None and im.size == (80, 40) and corner_red(im) == ["spodaj levo"], "ROTATE=180: na glavo", str(im and corner_red(im)))
+im, log = rot_run("45")
+check(im is not None and im.size == (80, 40) and corner_red(im) == ["zgoraj desno"] and "ni dovoljen" in log, "ROTATE=45: slika se ne zasuka, dnevnik opozori", log)
+im, log = rot_run("'-90 -draw x'")
+check(im is not None and im.size == (80, 40) and "ni dovoljen" in log, "ROTATE z dodatnimi argumenti ImageMagicku se zavrne", log)
 
 print()
 if FAILS:
