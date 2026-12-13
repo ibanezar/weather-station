@@ -28,6 +28,7 @@ import urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from generate_slane_se_ni_post import STYLE as BASE_STYLE, num, fig, tiles, legend  # noqa: E402  (skupni pomočniki, ne podvojeni)
+import jug_animacija as ja  # noqa: E402  (animirana razlaga; isti vir za članek in video)
 
 STYLE = BASE_STYLE.replace("</style>", ".jz-m{fill:var(--muted)}.jz-g{stroke:var(--card-border)}.jz-k{fill:var(--text)}"
                            ".jz-q{background:var(--card-bg);border:1px solid var(--card-border);border-radius:14px;padding:.8rem 1rem;margin:1.2rem 0}"
@@ -500,6 +501,8 @@ def build_article(S):
     p1 = [
         "<strong>Kratek odgovor:</strong> Po meritvah je v dolino zapihal toplejši zrak z juga in izpodrinil mrzlega, ki se je tam nabral čez noč. "
         "Sonce samo takšnega skoka verjetno ne bi moglo povzročiti: sončno sevanje je bilo opoldne šibkejše kot dan prej, dvig urnega povprečja temperature pa več kot dvakrat večji.",
+        "<h3>Razlaga v 40 sekundah</h3>Za vse, ki vremena ne spremljate: kratka animacija, zakaj se je dolina tako hitro ogrela. Brez zvoka, predvajanje lahko ustavite ali premikate z drsnikom.",
+        ja.inline_html(ja.build_data(S.S)),
         f"Do 12. ure je bilo v dolini mirno. Povprečna hitrost vetra v posamezni uri ni presegla {num(night_w)} km/h, relativna vlažnost pa je bila med {night_rh_lo} in {night_rh_hi} %. "
         f"Najnižjo temperaturo, {temp(tmin)}, je postaja izmerila ob {h_tmin}. uri zjutraj. Nato so se v eni uri spremenili veter, temperatura in vlažnost.",
         tiles([

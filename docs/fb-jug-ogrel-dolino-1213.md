@@ -52,3 +52,28 @@ Kaj bi vi raje vedeli vnaprej: najvišjo temperaturo ali jutranji mraz?
 ## Zgodba (brez podpisa)
 
 Uporabite `zgodba-1.jpg` (preskok) zvečer, `zgodba-2.jpg` (napovedi) jutri. Povezave v zgodbi ni mogoče narediti klikabilne (glej CLAUDE.md): napišite na sliko ali v bio.
+
+## Video: razlaga v 40 sekundah (za bralce brez predznanja)
+
+Datoteke (brez zvoka, napisi so v sliki, delujejo pri izklopljenem zvoku):
+
+| Datoteka | Format | Uporaba |
+|---|---|---|
+| `img/blog/jug-ogrel-dolino-v-eni-uri-1213/razlaga.mp4` | feed / Reels 1080×1350 (4:5), 40 s | FB objava ali IG feed |
+| `img/blog/jug-ogrel-dolino-v-eni-uri-1213/razlaga-zgodba.mp4` | zgodba 1080×1920 (9:16), 40 s | FB/IG zgodba (besedilo je zunaj zgornjih 250 px in spodnjih 300 px) |
+
+Isto animacijo ima članek (razdelek 01, predvajalnik z drsnikom). Generator: `tools/jug_animacija.py` (`--video` posname oba MP4; brez ročnega urejanja).
+
+Objava (FB, video objava; povezava v prvem komentarju ali v besedilu):
+
+Zakaj se je dolina včeraj v eni uri ogrela za več kot 6 stopinj? 40 sekund, brez zvoka, brez predznanja.
+
+Ponoči se mrzel zrak useda na dno doline kot voda v skledo. Čez dan je pri tleh mirno, nad dolino pa lahko piha toplejši jug. Ob 12.00 je prodrl do tal in izpodrinil mrzli zrak: povprečje ure z 0,5 na 6,5 °C. Večina napovedi je zadela vrh dneva, mrzle noči (–6,7 °C) pa nobena.
+
+Ste tudi pri vas opazili, da se je ob jugu naenkrat naredilo toplo?
+
+👉 https://meteorec.si/blog/jug-ogrel-dolino-v-eni-uri-1213.html?utm_source=facebook&utm_medium=social&utm_campaign=jug-ogrel-dolino-video-1213
+
+(Shematski prikaz moje razlage, ne meritev: višinskih meritev za danes nimamo. Temperature in veter v okvirju so urna povprečja postaje IREICA1.)
+
+IG podpis (krajše): Zakaj je jug dolino v eni uri ogrel z 0,5 na 6,5 °C? 40 sekund razlage, brez predznanja. Celoten članek: meteorec.si/blog (povezava v bio).
