@@ -9,6 +9,8 @@
 #   CAM_URL="https://cam-upload.<racun>.workers.dev/upload"
 #   INTERVAL=300  NIGHT_INTERVAL=1200  WARMUP=1
 #   DARK_MIN=12 DARK_RETRIES=2   (temne slike: glej spodaj; DARK_MIN=0 izklopi preverjanje)
+#   AUTO_BRIGHT=110              samodejna svetlost: slika se posvetli/potemni proti tej povprečni svetlosti (1–254); nadomesti GAMMA
+#   SOURCE_URL=http://127.0.0.1:8080/shot.jpg   slike ne snema Termux, ampak jo prebere s tega naslova (npr. IP Webcam)
 #   GAMMA=1.4 AUTO_LEVEL=1       posvetli temne slike: GAMMA > 1 posvetli (0,5–3; 1 = brez), AUTO_LEVEL=1 raztegne kontrast
 #   FOCUS_SHOTS=3 FOCUS_WAIT=3   ostrenje: posname 3 slike in pošlje najostrejšo (potrebuje ImageMagick); privzeto 1 slika
 #   ROTATE=-90   zasuk slike v stopinjah v smeri urnega kazalca: -90 = 90° v levo, 90 = v desno, 180 = na glavo
@@ -33,6 +35,8 @@ JPEG_QUALITY="${JPEG_QUALITY:-80}"
 ROTATE="${ROTATE:-0}"                      # zasuk slike (°, v smeri urnega kazalca; -90 = v levo)
 GAMMA="${GAMMA:-1}"                        # posvetlitev slike (1 = brez; 1.3–1.6 za temne posnetke); po preverjanju temnih slik
 AUTO_LEVEL="${AUTO_LEVEL:-0}"              # 1 = raztegni kontrast (ImageMagick -auto-level)
+AUTO_BRIGHT="${AUTO_BRIGHT:-0}"            # ciljna povprečna svetlost 1–254; 0 = izklopljeno (gamma omejena na 0,8–2,5)
+SOURCE_URL="${SOURCE_URL:-}"               # če je nastavljen, slike ne posname termux-camera-photo, ampak jo prenese s tega naslova
 FOCUS_SHOTS="${FOCUS_SHOTS:-1}"            # koliko slik posname za vsak posnetek; pošlje najostrejšo (1 = brez izbire)
 FOCUS_WAIT="${FOCUS_WAIT:-2}"              # sekund med ogrevalnim in pravim posnetkom ter med zaporednimi slikami
 MAX_BYTES="${MAX_BYTES:-1900000}"          # worker sprejme do 2 097 152; rezerva
@@ -120,14 +124,25 @@ prepare() {
 
 # $1 = 1: prvi posnetek zavrži ne glede na WARMUP (ponovni poskus po temni sliki: kamera iz ozadja
 # ob prvem kadru pogosto še nima osvetlitve).
+# $1 = izhodna datoteka. Slika pride iz termux-camera-photo ali, če je nastavljen SOURCE_URL, iz aplikacije, ki ima kamero
+# ves čas odprto (npr. IP Webcam): tam osvetlitev in ostrenje ostaneta stabilna, ker se kamera ne odpira pri vsakem posnetku.
+shoot() {
+  if [ -n "$SOURCE_URL" ]; then
+    curl -sS -m 30 -o "$1" "$SOURCE_URL" >>"$LOG" 2>&1 || rm -f "$1"
+  else
+    timeout 40 termux-camera-photo -c "$CAM_ID" "$1" >>"$LOG" 2>&1
+  fi
+}
+
 take_photo() {
   rm -f "$SHOT" "$SHOT2"
-  if [ "$WARMUP" = "1" ] || [ "${1:-0}" = "1" ]; then
+  # Ogrevalni posnetek je smiseln samo pri kameri, ki se odpira ob vsakem posnetku (SOURCE_URL je ves čas odprt).
+  if [ -z "$SOURCE_URL" ] && { [ "$WARMUP" = "1" ] || [ "${1:-0}" = "1" ]; }; then
     timeout 40 termux-camera-photo -c "$CAM_ID" "$SHOT" >/dev/null 2>&1
     rm -f "$SHOT"
     sleep "$FOCUS_WAIT"
   fi
-  timeout 40 termux-camera-photo -c "$CAM_ID" "$SHOT" >>"$LOG" 2>&1
+  shoot "$SHOT"
   [ -s "$SHOT" ] || return 1
   pick_sharpest
   return 0
@@ -158,7 +173,7 @@ pick_sharpest() {
     n=$((n + 1))
     sleep "$FOCUS_WAIT"
     rm -f "$SHOT2"
-    timeout 40 termux-camera-photo -c "$CAM_ID" "$SHOT2" >>"$LOG" 2>&1
+    shoot "$SHOT2"
     [ -s "$SHOT2" ] || continue
     cur=$(sharpness "$SHOT2")
     [ -n "$cur" ] || continue
@@ -177,6 +192,21 @@ enhance() {
   elif command -v convert >/dev/null 2>&1; then im=convert
   else return 0; fi
   [ "$AUTO_LEVEL" = "1" ] && args+=(-auto-level)
+  local g=""
+  case "$AUTO_BRIGHT" in
+    0|"") ;;
+    *[!0-9]*) log "OPOZORILO: AUTO_BRIGHT=$AUTO_BRIGHT ni dovoljen (celo število 1–254); slike ne posvetlim" ;;
+    *)
+      if [ "$AUTO_BRIGHT" -ge 1 ] && [ "$AUTO_BRIGHT" -le 254 ]; then
+        # gamma, pri kateri povprečna svetlost doseže cilj: g = ln(povprečje) / ln(cilj/255), omejena na 0,8–2,5
+        g=$("$im" "$OUT" -colorspace Gray -format "%[fx:min(2.5,max(0.8,log(max(mean,0.0001))/log($AUTO_BRIGHT/255)))]" info: 2>/dev/null)
+        case "$g" in ''|*[!0-9.]*) g="" ;; esac
+        [ -n "$g" ] && args+=(-gamma "$g")
+      else
+        log "OPOZORILO: AUTO_BRIGHT=$AUTO_BRIGHT ni dovoljen (celo število 1–254); slike ne posvetlim"
+      fi ;;
+  esac
+  [ -n "$g" ] && GAMMA=1
   case "$GAMMA" in
     1|1.0|"") ;;
     *)
