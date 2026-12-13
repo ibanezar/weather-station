@@ -104,6 +104,21 @@ ms = local(2026, 6, 21, 22, 0)
 a = node_json("const c=require('./cam/cam.js');console.log(JSON.stringify([c.isNight(%d,-3),c.isNight(%d,-12)]))" % (ms, ms))
 check(a == [True, False], "drug prag (−12°) premakne mejo noči")
 
+# Pogodba app.js ↔ cam.js za temperaturo na sliki: app.js objavi window.__wxObs = {temp, t} in dogodek wx:obs, cam.js ju bere.
+import os
+import re
+_R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+APP = open(os.path.join(_R, "app.js"), encoding="utf-8").read()
+CAM = open(os.path.join(_R, "cam", "cam.js"), encoding="utf-8").read()
+m = re.search(r"window\.__wxObs=\{([^}]*)\}", APP)
+check(m is not None, "app.js objavi window.__wxObs")
+check(m is not None and set(re.findall(r"(\w+):", m.group(1))) == {"temp", "t"}, "window.__wxObs nosi samo temp in t (nobenih drugih polj)")
+check("'wx:obs'" in APP and "'wx:obs'" in CAM, "oba uporabljata dogodek wx:obs")
+check("window.__wxObs" in CAM, "cam.js bere window.__wxObs")
+sig = re.search(r"window\.__wxObs=.*?\n", APP)
+check(sig is not None and "indoor" not in sig.group(0).lower() and "tempinf" not in sig.group(0).lower(), "objava temperature ne omenja notranjih meritev")
+check("_lastObsTime" in (sig.group(0) if sig else ""), "čas meritve je čas postaje (_lastObsTime), ne čas klica")
+
 if fails:
     print(f"\n{fails} napak")
     sys.exit(1)

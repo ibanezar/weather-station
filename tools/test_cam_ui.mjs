@@ -103,6 +103,7 @@ async function open(browser, srv, { hidden = false, ratio = '', time = '2026-12-
 </div>
 <script>${JS}</script></body></html>`;
   await page.route(PAGE_URL, (r) => r.fulfill({ status: 200, contentType: 'text/html', body: html }));
+  await page.route('https://meteorec.si/logo.svg', (r) => r.fulfill({ status: 200, contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="20" fill="#f59e0b"/></svg>' }));
   await page.addInitScript(() => {
     window.__cls = 0;
     new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true });
@@ -136,7 +137,35 @@ try {
     check(await page.evaluate(() => document.querySelector('.wxcam-msg').getAttribute('role') === 'status'), 'sporočilo ima role=status');
     check(await page.evaluate(() => !!document.querySelector('.wxcam-link').getAttribute('aria-label')), 'povezava ima ime (aria-label)');
     check(await page.evaluate(() => document.querySelector('.wxcam-msg').hidden), 'sporočilo je skrito, ko je slika vidna');
+    check(await page.evaluate(() => getComputedStyle(document.querySelector('.wxcam-frame'), '::after').content) === '"Pogled proti JZ"', 'žig »Pogled proti JZ« je na sliki');
+    check((await page.evaluate(() => document.querySelector('.wxcam-img').alt)).includes('jugozahod'), 'alt besedilo omenja jugozahod');
     check(await page.evaluate(() => window.__cls) < 0.01, 'CLS < 0,01 (' + (await page.evaluate(() => window.__cls)).toFixed(4) + ')');
+    // ── logotip in temperatura na sliki ──
+    const disp = (sel) => page.evaluate((q) => { const e = document.querySelector(q); return e ? getComputedStyle(e).display : 'ni'; }, sel);
+    check(await disp('.wxcam-brand') !== 'none', 'logotip je viden na živi sliki');
+    check(await page.evaluate(() => document.querySelector('.wxcam-brand img').naturalWidth > 0), 'logotip se naloži (/logo.svg)');
+    check(await disp('.wxcam-temp') === 'none' && await page.evaluate(() => document.querySelector('.wxcam-temp').hidden), 'brez meritve temperature ni (ni izmišljene vrednosti)');
+    const sendObs = (temp, ageMin) => page.evaluate(([t, a]) => { window.__wxObs = { temp: t, t: Date.now() - a * 60000 }; document.dispatchEvent(new CustomEvent('wx:obs', { detail: window.__wxObs })); }, [temp, ageMin]);
+    await sendObs(-6.04, 2);
+    check((await text(page, '.wxcam-temp')) === '\u22126,0\u00a0°C', 'temperatura: pravi minus, decimalna vejica, nelomljiv presledek (' + await text(page, '.wxcam-temp') + ')');
+    check(await disp('.wxcam-temp') !== 'none', 'sveža temperatura je vidna');
+    check(await page.evaluate(() => /IREICA1/.test(document.querySelector('.wxcam-temp').title)), 'temperatura v naslovu pove vir (IREICA1)');
+    await sendObs(-0.04, 2);
+    check((await text(page, '.wxcam-temp')) === '0,0\u00a0°C', '−0,04 se izpiše kot 0,0 (brez »−0,0«)');
+    await sendObs(12.46, 2);
+    check((await text(page, '.wxcam-temp')) === '12,5\u00a0°C', 'pozitivna: 12,5 °C');
+    await sendObs(5, 31);
+    check(await page.evaluate(() => document.querySelector('.wxcam-temp').hidden), 'meritev starejša od 30 min se ne prikaže');
+    await sendObs(5, -20);
+    check(await page.evaluate(() => document.querySelector('.wxcam-temp').hidden), 'meritev iz prihodnosti se ne prikaže');
+    await page.evaluate(() => { window.__wxObs = { temp: NaN, t: Date.now() }; document.dispatchEvent(new CustomEvent('wx:obs')); });
+    check(await page.evaluate(() => document.querySelector('.wxcam-temp').hidden), 'neveljavna vrednost se ne prikaže');
+    await sendObs(7.2, 1);
+    const bb = await page.evaluate(() => { const f = document.querySelector('.wxcam-frame').getBoundingClientRect(); const b = document.querySelector('.wxcam-brand').getBoundingClientRect(); const t = document.querySelector('.wxcam-temp').getBoundingClientRect();
+      return { brandInside: b.left >= f.left && b.bottom <= f.bottom + 0.5, tempInside: t.right <= f.right + 0.5 && t.top >= f.top, brandBottom: b.top > f.top + f.height / 2, tempTop: t.bottom < f.top + f.height / 2 }; });
+    check(bb.brandInside && bb.brandBottom, 'logotip je znotraj okvirja spodaj levo');
+    check(bb.tempInside && bb.tempTop, 'temperatura je znotraj okvirja zgoraj desno');
+    check(await page.evaluate(() => window.__cls) < 0.01, 'dodatka na sliki ne premakneta postavitve (CLS ' + (await page.evaluate(() => window.__cls)).toFixed(4) + ')');
     check(errors.length === 0, 'brez napak v konzoli');
     await ctx.close();
   }
@@ -165,6 +194,8 @@ try {
     check((await text(page, '[data-wxcam-time]')).startsWith('zadnja slika '), 'prikazan je čas zadnje slike (' + await text(page, '[data-wxcam-time]') + ')');
     check(await page.evaluate(() => document.querySelector('.wxcam-link').hidden), 'slika ni vidna');
     check(srv.jpgUrls.length === 0, 'zastarele slike se sploh ne prenese');
+    check(await page.evaluate(() => getComputedStyle(document.querySelector('.wxcam-frame'), '::after').content) === 'none', 'brez slike (ni na voljo) tudi žiga smeri ni');
+    check(await page.evaluate(() => getComputedStyle(document.querySelector('.wxcam-brand')).display) === 'none', 'brez slike tudi logotipa ni');
     const box = await frameBox(page);
     check(Math.abs(box.w / box.h - 4 / 3) < 0.01, 'okvir ostane enake velikosti tudi brez slike');
     await ctx.close();
@@ -384,6 +415,8 @@ try {
     const during = await frameBox(page);
     check(Math.abs(during.h - before.h) < 1 && Math.abs(during.w - before.w) < 1, 'med videom ima okvir isto velikost kot prej (brez premika strani)');
     check(v.mode === '1' && !v.linkShown && !v.openShown, 'v video načinu: žive slike in gumba »Časovni zdrs« ni');
+    check(await page.evaluate(() => getComputedStyle(document.querySelector('.wxcam-frame'), '::after').content) === 'none', 'v video načinu žiga smeri ni (ne prekriva vrstice za dan)');
+    check(await page.evaluate(() => getComputedStyle(document.querySelector('.wxcam-brand')).display === 'none' && getComputedStyle(document.querySelector('.wxcam-temp')).display === 'none'), 'v video načinu logotipa in temperature ni (posnetek ima lasten napis)');
     check(/Časovni zdrs/.test(v.label || ''), 'video ima aria-label (' + v.label + ')');
     check(/wxcam-tl-close/.test(v.focus), 'fokus gre na »Nazaj na sliko«');
     check(/^Časovni zdrs · /.test(await text(page, '[data-wxcam-time]')), 'naslov kartice pove dan posnetka (' + await text(page, '[data-wxcam-time]') + ')');

@@ -55,7 +55,8 @@
   const TL_RETRY_MS = 10 * 60 * 1000;
   const TL_MAX_DAYS = 7;
   const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
-  const DEFAULT_ALT = 'Zadnja slika vremenske kamere v Rečici ob Savinji: nebo in pokrajina';
+  const TEMP_MAX_AGE_MS = 30 * 60 * 1000;   // starejše meritve na sliki ne prikažemo (postaja javlja vsakih 5 min)
+  const DEFAULT_ALT = 'Zadnja slika vremenske kamere v Rečici ob Savinji, pogled proti jugozahodu: nebo in pokrajina';
 
   const fmtClock = new Intl.DateTimeFormat('sl-SI', { timeZone: TZ, hour: 'numeric', minute: '2-digit', hourCycle: 'h23' });
   const fmtDate = new Intl.DateTimeFormat('sl-SI', { timeZone: TZ, day: 'numeric', month: 'numeric' });
@@ -193,7 +194,40 @@
     tlClose.textContent = '✕ Nazaj na sliko';
     tlClose.setAttribute('aria-label', 'Nazaj na sliko v živo');
     tlBar.append(tlSel, tlClose);
-    frame.append(tlBtn, tlBar);
+    // Dodatka na sliki (samo ko je vidna živa slika): logotip spodaj levo, zunanja temperatura postaje zgoraj desno.
+    // Temperatura pride iz app.js (window.__wxObs / dogodek wx:obs); brez sveže meritve (≤ 30 min) je ni.
+    const brand = document.createElement('span');
+    brand.className = 'wxcam-brand';
+    brand.setAttribute('aria-hidden', 'true');
+    const logo = document.createElement('img');
+    logo.src = '/logo.svg';
+    logo.alt = '';
+    logo.width = 20;
+    logo.height = 20;
+    brand.append(logo, 'meteorec.si');
+    const tempEl = document.createElement('span');
+    tempEl.className = 'wxcam-temp';
+    tempEl.hidden = true;
+    frame.append(brand, tempEl, tlBtn, tlBar);
+
+    function fmtTemp(t) {
+      let r = Math.round(t * 10) / 10;
+      if (Object.is(r, -0)) r = 0;
+      return r.toFixed(1).replace('.', ',').replace('-', '\u2212') + '\u00a0°C';
+    }
+
+    function paintTemp() {
+      const o = window.__wxObs;
+      const age = o ? Date.now() - o.t : NaN;
+      if (!o || !Number.isFinite(o.temp) || !Number.isFinite(age) || age > TEMP_MAX_AGE_MS || age < -5 * 60 * 1000) {
+        tempEl.hidden = true;
+        return;
+      }
+      tempEl.textContent = fmtTemp(o.temp);
+      tempEl.title = `Zunanja temperatura, postaja IREICA1, ${ageText(Math.max(0, age))}`;
+      tempEl.hidden = false;
+    }
+    document.addEventListener('wx:obs', paintTemp);
     let video = null;
 
     const active = () => st.inView && !document.hidden;
@@ -205,6 +239,7 @@
       link.hidden = !showImg;
       msg.hidden = showImg;
       if (!showImg) msg.textContent = text;
+      paintTemp();
       if (tl.open) return;   // med časovnim zdrsom naslov kaže dan posnetka
       timeEl.textContent = time || '';
       if (title) timeEl.title = title; else timeEl.removeAttribute('title');
