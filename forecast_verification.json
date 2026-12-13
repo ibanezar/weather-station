@@ -8273,6 +8273,17 @@
       "err_tmin": 2.1,
       "err_precip": 0.1
     },
+    "wn3": {
+      "tmax": 8.9,
+      "tmin": -0.7,
+      "precip": 0.4,
+      "model": "wn3_station_head",
+      "src": "log",
+      "err_tmax": 1.1,
+      "err_tmin": 2.3,
+      "err_precip": 0.2,
+      "init": "2026-12-09T00"
+    },
     "meteorec": {
       "tmax": 6.5,
       "tmin": -2.1,
@@ -8338,6 +8349,61 @@
       "err_tmin": 1.4,
       "wet": 0.0,
       "brier": 0.137
+    }
+  },
+  "2026-12-12": {
+    "date": "2026-12-12",
+    "made_at": "2026-12-11",
+    "actual": {
+      "tmax": 10.3,
+      "tmin": -5.6,
+      "precip": 0.0
+    },
+    "arso": {
+      "tmax": 3,
+      "tmin": -5,
+      "loc": "Ljubno ob Savinji",
+      "err_tmax": 7.3,
+      "err_tmin": 0.6
+    },
+    "open_meteo": {
+      "tmax": 5.1,
+      "tmin": -1.2,
+      "precip": 0.0,
+      "err_tmax": 5.2,
+      "err_tmin": 4.4,
+      "err_precip": 0.0
+    },
+    "aifs": {
+      "tmax": 6.6,
+      "tmin": -2.4,
+      "precip": 0.2,
+      "model": "ecmwf_aifs025_single",
+      "src": "live",
+      "err_tmax": 3.7,
+      "err_tmin": 3.2,
+      "err_precip": 0.2
+    },
+    "wn2": {
+      "tmax": 5.4,
+      "tmin": -3.1,
+      "precip": 0.3,
+      "model": "google_weathernext2_ensemble_mean",
+      "src": "live",
+      "err_tmax": 4.9,
+      "err_tmin": 2.5,
+      "err_precip": 0.3
+    },
+    "meteorec": {
+      "tmax": 7.4,
+      "tmin": -4.4,
+      "pop": 0.27,
+      "lead": 1,
+      "model_version": "1.0",
+      "err_tmax": 2.9,
+      "err_tmin": 1.2,
+      "wet": 0.0,
+      "brier": 0.073
     }
   }
 }

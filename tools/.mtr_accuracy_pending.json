@@ -1,23 +1,5 @@
 [
   {
-    "target_date": "2026-12-12",
-    "lead": 2,
-    "made_at": "2026-12-10",
-    "mtr_tmax": 7.5,
-    "mtr_tmin": -7.2,
-    "om_tmax": 6.7,
-    "om_tmin": -2.9
-  },
-  {
-    "target_date": "2026-12-12",
-    "lead": 1,
-    "made_at": "2026-12-11",
-    "mtr_tmax": 7.4,
-    "mtr_tmin": -4.4,
-    "om_tmax": 5.0,
-    "om_tmin": -1.2
-  },
-  {
     "target_date": "2026-12-13",
     "lead": 2,
     "made_at": "2026-12-11",
@@ -43,5 +25,23 @@
     "mtr_tmin": -2.1,
     "om_tmax": 4.8,
     "om_tmin": -0.1
+  },
+  {
+    "target_date": "2026-12-14",
+    "lead": 1,
+    "made_at": "2026-12-13",
+    "mtr_tmax": 7.1,
+    "mtr_tmin": -2.5,
+    "om_tmax": 4.8,
+    "om_tmin": 0.1
+  },
+  {
+    "target_date": "2026-12-15",
+    "lead": 2,
+    "made_at": "2026-12-13",
+    "mtr_tmax": 7.8,
+    "mtr_tmin": -3.1,
+    "om_tmax": 7.7,
+    "om_tmin": 0.2
   }
 ]
