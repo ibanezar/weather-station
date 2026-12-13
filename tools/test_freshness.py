@@ -210,6 +210,8 @@ check(r and r["status"] == "stale" and "cam-timelapse.yml" in r["hint"] and "202
 check(tlrow({"days": []}) is None and tlrow({"days": None}) is None and tlrow({}) is None, "zdrs: brez posnetkov vrstice ni (funkcija še ni nastavljena)")
 check(tlrow(None) is None, "zdrs: neberljiv seznam ni okvara kamere (vrstice ni)")
 check(tlrow({"days": [{"date": "ne-datum"}, {"nodate": 1}, "x"]}) is None, "zdrs: neveljavni zapisi se prezrejo")
+r = tlrow({"days": [{"nodate": 1}, "x", None, {"date": 5}, {"date": "2026-12-13"}]})
+check(r and r["status"] == "ok" and r["updated"] == "dan 2026-12-13", "zdrs: neveljaven zapis med veljavnimi ne izbriše vrstice (veljavni dan se še vedno šteje)", str(r))
 r = tlrow({"days": [{"date": "2026-12-12"}, {"date": "2026-12-13"}]})
 check(r and r["updated"] == "dan 2026-12-13", "zdrs: šteje najnovejši dan, ne vrstni red seznama", str(r))
 # prehod poletni -> zimski čas (25. 10. 2026 ob 3:00): dan 24. 10. se konča ob 22:00 UTC; 72 h pozneje je 27. 10. ob 22:00 UTC
