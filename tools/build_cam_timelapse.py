@@ -115,8 +115,11 @@ def ffmpeg_cmd(frames_dir, out_path, fps=FPS, crf=CRF):
     return [
         "ffmpeg", "-y", "-loglevel", "error",
         "-framerate", str(fps), "-i", os.path.join(frames_dir, "%05d.jpg"),
+        # JPEG-i imajo poln razpon (yuvj420p); nekatere različice ffmpeg ga ohranijo in iPhone je do tega občutljiv:
+        # izrecno pretvori v običajni razpon (tv) in yuv420p.
+        "-vf", "scale=in_range=pc:out_range=tv,format=yuv420p",
         "-c:v", "libx264", "-preset", "medium", "-crf", str(crf),
-        "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an", out_path,
+        "-pix_fmt", "yuv420p", "-color_range", "tv", "-movflags", "+faststart", "-an", out_path,
     ]
 
 
