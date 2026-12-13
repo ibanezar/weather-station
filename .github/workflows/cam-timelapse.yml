@@ -1,0 +1,62 @@
+name: Časovni zdrs kamere
+
+# Vsak dan iz arhiva slik vremenske kamere (R2, archive/LETO/MESEC/DAN/HHMM.jpg) sestavi posnetek
+# zaključenega dne in ga naloži nazaj (timelapse/YYYY-MM-DD.mp4); stran (cam/cam.js) ga predvaja po kliku.
+# Poskusi zadnje tri zaključene dneve, zato en zamujen ali padel tek popravi naslednji (GitHubov cron
+# zamuja ure: za »včerajšnji dan« to ne moti). Nič se ne commita v repozitorij.
+#
+# Potrebuje secret CAM_ADMIN_TOKEN (isti niz kot na workerju: `wrangler secret put CAM_ADMIN_TOKEN` v cam-worker/).
+# Ločen je od žetona telefona (CAM_TOKEN): kdor ukrade telefon, ne more brati arhiva ali pisati posnetkov.
+# Brez secreta tek pade (rdeč): tiha zelena kljukica bi skrila, da posnetkov ni.
+
+on:
+  schedule:
+    - cron: '20 2 * * *'
+  workflow_dispatch:
+    inputs:
+      datum:
+        description: 'Samo ta dan (YYYY-MM-DD, zaključen ljubljanski dan); prazno = manjkajoči dnevi'
+        required: false
+        default: ''
+      force:
+        description: 'Znova sestavi tudi dan, ki že ima posnetek'
+        type: boolean
+        default: false
+
+concurrency:
+  group: cam-timelapse
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sestavi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Namesti Pillow in ffmpeg
+        run: |
+          pip install Pillow --quiet
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          ffmpeg -hide_banner -encoders 2>/dev/null | grep -q libx264
+
+      - name: Sestavi in naloži posnetke
+        env:
+          CAM_ADMIN_TOKEN: ${{ secrets.CAM_ADMIN_TOKEN }}
+          IN_DATUM: ${{ github.event.inputs.datum }}
+          IN_FORCE: ${{ github.event.inputs.force }}
+        run: |
+          args=()
+          if [ -n "$IN_DATUM" ]; then args+=(--datum "$IN_DATUM"); fi
+          if [ "$IN_FORCE" = "true" ]; then args+=(--force); fi
+          python3 tools/build_cam_timelapse.py "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"

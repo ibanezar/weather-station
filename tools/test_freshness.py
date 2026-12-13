@@ -192,5 +192,36 @@ text, n = cf.report(list(cam({"age_s": 31 * H, "seen_age_s": 5 * H, "dark": None
 check(n == 2 and "zastarelo" in text, "kamera: poročilo šteje obe vrstici", f"n={n}")
 check(cf.CAM_SEEN_MAX_H <= 6 and cf.CAM_IMAGE_MAX_H >= 24, "kamera: meji (telefon ≤ 6 h, svetla slika ≥ 24 h, sicer zima ponoči alarmira)")
 
+print("časovni zdrs kamere")
+import datetime as _dt
+from zoneinfo import ZoneInfo as _Z
+_tz = _Z("Europe/Ljubljana")
+_now = _dt.datetime(2026, 12, 14, 8, 40, tzinfo=_tz)   # ponedeljek zjutraj
+_live = {"age_s": 300, "seen_age_s": 300, "dark": None}
+def tlrow(days, now=_now, **kw):
+    rows = {r["name"]: r for r in cf.camera_health(lambda: _live, (lambda: days) if days is not None else (lambda: None), now)}
+    return rows.get("Kamera: časovni zdrs")
+r = tlrow({"days": [{"date": "2026-12-13"}, {"date": "2026-12-12"}]})
+check(r and r["status"] == "ok" and 8 < r["age_h"] < 9, "zdrs: včerajšnji posnetek je svež (starost od konca dneva ~8,7 h)", str(r))
+r = tlrow({"days": [{"date": "2026-12-11"}]})
+check(r and r["status"] == "ok", "zdrs: najnovejši posnetek za pred-predvčerajšnji dan je še v mejah (dva dneva brez posnetka ne sprožita alarma)", str(r))
+r = tlrow({"days": [{"date": "2026-12-10"}]})
+check(r and r["status"] == "stale" and "cam-timelapse.yml" in r["hint"] and "2026-12-10" in r["hint"], "zdrs: tretji dan brez posnetka (zadnji je 10. 12., zdaj 14. 12.) -> alarm z namigom", str(r))
+check(tlrow({"days": []}) is None and tlrow({"days": None}) is None and tlrow({}) is None, "zdrs: brez posnetkov vrstice ni (funkcija še ni nastavljena)")
+check(tlrow(None) is None, "zdrs: neberljiv seznam ni okvara kamere (vrstice ni)")
+check(tlrow({"days": [{"date": "ne-datum"}, {"nodate": 1}, "x"]}) is None, "zdrs: neveljavni zapisi se prezrejo")
+r = tlrow({"days": [{"date": "2026-12-12"}, {"date": "2026-12-13"}]})
+check(r and r["updated"] == "dan 2026-12-13", "zdrs: šteje najnovejši dan, ne vrstni red seznama", str(r))
+# prehod poletni -> zimski čas (25. 10. 2026 ob 3:00): dan 24. 10. se konča ob 22:00 UTC; 72 h pozneje je 27. 10. ob 22:00 UTC
+r = tlrow({"days": [{"date": "2026-10-24"}]}, now=_dt.datetime(2026, 10, 27, 22, 30, tzinfo=_tz))   # 21:30 UTC: 71,5 h
+check(r and r["status"] == "ok", "zdrs: pred mejo 72 h (čez prehod na zimski čas) še ni alarma", str(r))
+r = tlrow({"days": [{"date": "2026-10-24"}]}, now=_dt.datetime(2026, 10, 27, 23, 30, tzinfo=_tz))   # 22:30 UTC: 72,5 h
+check(r and r["status"] == "stale", "zdrs: za mejo 72 h je alarm; ura prehoda ne zamakne meje (odštevanje v UTC)", str(r))
+# brez podanega fetch_timelapse (stari klici) se vrstica ne pojavi: obstoječe vedenje se ne spremeni
+check(len(cf.camera_health(lambda: _live)) == 2, "zdrs: klic brez fetch_timelapse ostane pri dveh vrsticah")
+text, n = cf.report([tlrow({"days": [{"date": "2026-12-10"}]})])
+check(n == 1 and "Kamera: časovni zdrs" in text, "zdrs: poročilo vsebuje vrstico", text[:120])
+check(cf.CAM_TIMELAPSE_MAX_H >= 72, "zdrs: meja ni ožja od treh dni (GitHubov cron zamuja ure)")
+
 print(f"\n{CHECKS} preverjanj, {len(FAILS)} napak")
 sys.exit(1 if FAILS else 0)
