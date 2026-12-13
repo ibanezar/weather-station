@@ -748,6 +748,7 @@ def walk_forward_cv(samples, target, om_key, with_aifs=False, use_bias=False, us
     test_months = months[min_train_months:][-outer_folds:]
     om_err, mos_err, per_month = [], [], {}
     season_errs = {}
+    band_z = []   # (sin_doy, cos_doy, |napaka| / sd, ki bi ga kartica pokazala) — glej band_summary
     for tm in test_months:
         tr = [s for s in samples if s["date"][:7] < tm]
         te = [s for s in samples if s["date"][:7] == tm]
@@ -756,12 +757,20 @@ def walk_forward_cv(samples, target, om_key, with_aifs=False, use_bias=False, us
         lam = select_lambda(tr, target, with_aifs, use_bias, use_cond, use_multi=use_multi)
         coefs = solve_ridge([temp_vector(s["f"], target, with_aifs, use_bias, use_cond, use_multi) for s in tr],
                             [s[target] for s in tr], lam)
+        # sd, kakršno bi kartica pokazala ob tej rezini (v-vzorčni ostanki učne množice, za tmax po režimu noči;
+        # isti postopek kot v main() in predict_day()), da se pokritost pasu meri izven vzorca na dejanskem pasu.
+        fold_sd = residual_sd(tr, coefs, target, with_aifs, use_bias, use_cond, use_multi)
+        fold_regime = (residual_sd_by_regime(tr, coefs, target, with_aifs, use_bias, use_cond, use_multi)
+                       if target == "tmax" else {})
         eo, em = [], []
         for s in te:
             pred = predict_linear(coefs, temp_vector(s["f"], target, with_aifs, use_bias, use_cond, use_multi))
             e_om, e_mos = abs(s["f"][om_key] - s[target]), abs(pred - s[target])
             eo.append(e_om)
             em.append(e_mos)
+            sd_day = fold_regime.get(night_regime(s["f"]["cloud_n"], s["f"]["wind_n"])) or fold_sd
+            if sd_day:
+                band_z.append((s["f"]["sin_doy"], s["f"]["cos_doy"], e_mos / sd_day))
             se = season_errs.setdefault(_season_of(s["date"]), {"om": [], "mos": []})
             se["om"].append(e_om)
             se["mos"].append(e_mos)
@@ -785,6 +794,7 @@ def walk_forward_cv(samples, target, om_key, with_aifs=False, use_bias=False, us
     out = _skill(om_err, mos_err)
     out["per_month"] = per_month
     out["per_season"] = {s: _skill(v["om"], v["mos"]) for s, v in season_errs.items()}
+    out["band"] = band_summary(band_z)
     return out
 
 
@@ -865,6 +875,66 @@ def residual_sd_by_regime(samples, coefs, target, with_aifs=False, use_bias=Fals
             m = sum(v) / len(v)
             out[k] = round(math.sqrt(sum((x - m) ** 2 for x in v) / (len(v) - 1)), 2)
     return out
+
+
+# ── Sezonski pas negotovosti (13. 12. 2026) ──────────────────────────────────
+# Pas na kartici je napoved ± 1,2816 · sd · K (označen P10–P90). K = 1,05 je bil izbran za vse leto skupaj, a je
+# zimska napaka večja: živo je bila novembra in decembra 2026 meritev znotraj pasu pri Tmax le v 60 % dni (cilj 80 %),
+# v izven-vzorčnem preizkusu je hladna polovica leta zadela 72–77 % (Tmax) in 66–77 % (Tmin), topla 83–88 %.
+# Zato se K v hladnem delu leta poveča na vrednost, pri kateri izven-vzorčna pokritost doseže 80 %. Samo širina pasu:
+# točkovna napoved in p_frost se ne spremenita. Pozimi se pas širi samo (K nikoli ne pade pod BAND_BASE_K).
+BAND_BASE_K = 1.05            # enak SD_OOS_K v predict_recica_mos.py (test to preveri)
+BAND_Z80 = 1.2816             # 80 % dvostranski interval normalne porazdelitve (P10–P90)
+BAND_COLD_FULL_DAYS = 62      # polno hladno: do toliko dni od 31. 12. (1. 11. – 3. 3.)
+BAND_COLD_ZERO_DAYS = 78      # toplo: od toliko dni od 31. 12. (14. 10. in 20. 3.), vmes linearen prehod
+BAND_MIN_COLD = 60            # najmanj izven-vzorčnih hladnih dni za oceno K (sicer ostane BAND_BASE_K)
+BAND_MIN_WARM = 120           # enako za toplo (samo za poročilo pokritosti)
+
+
+def cold_weight_doy(sin_doy, cos_doy):
+    """Utež hladnega dela leta (0..1) iz sin/cos dneva v letu, ki ju že imajo značilke. Trapez po razdalji do 31. 12.:
+    1 do BAND_COLD_FULL_DAYS, 0 od BAND_COLD_ZERO_DAYS, vmes linearno (brez skoka širine pasu ob prehodu meseca)."""
+    doy = (math.atan2(sin_doy, cos_doy) / (2 * math.pi) * 365.25) % 365.25
+    d = min(doy, 365.25 - doy)
+    if d <= BAND_COLD_FULL_DAYS:
+        return 1.0
+    if d >= BAND_COLD_ZERO_DAYS:
+        return 0.0
+    return (BAND_COLD_ZERO_DAYS - d) / (BAND_COLD_ZERO_DAYS - BAND_COLD_FULL_DAYS)
+
+
+def _band_group(zs):
+    if not zs:
+        return None
+    s = sorted(zs)
+    q80 = s[min(len(s) - 1, int(math.ceil(0.8 * len(s))) - 1)]
+    return {"n": len(s), "k": round(q80 / BAND_Z80, 2),
+            "coverage_base": round(sum(1 for z in s if z <= BAND_Z80 * BAND_BASE_K) / len(s), 3)}
+
+
+def band_summary(band_z):
+    """Iz izven-vzorčnih |napaka| / sd (glej walk_forward_cv) za hladni (utež 1) in topli (utež 0) del leta:
+    n, K (kvantil 80 % / 1,2816) in delež dni znotraj pasu pri BAND_BASE_K."""
+    cold = [z for sn, cs, z in band_z if cold_weight_doy(sn, cs) == 1.0]
+    warm = [z for sn, cs, z in band_z if cold_weight_doy(sn, cs) == 0.0]
+    return {"cold": _band_group(cold), "warm": _band_group(warm)}
+
+
+def band_k_fit(band):
+    """K za hladni del leta iz `band_summary`, ali None (ostane BAND_BASE_K), kadar je izven-vzorčnih dni premalo
+    ali ocena ne presega osnovnega K — pas se pozimi samo razširi."""
+    cold = (band or {}).get("cold")
+    if not cold or cold["n"] < BAND_MIN_COLD or cold["k"] <= BAND_BASE_K:
+        return None
+    return cold["k"]
+
+
+def band_k_at(band_k, sin_doy, cos_doy, base=BAND_BASE_K):
+    """Množitelj sd za dan z danima sin/cos: osnovni K, poleti, in naučeni hladni K, pozimi (z linearnim prehodom)."""
+    cold = (band_k or {}).get("cold")
+    if not cold or cold <= base:
+        return base
+    return base + (cold - base) * cold_weight_doy(sin_doy, cos_doy)
 
 
 # ── Predpomnilnik ───────────────────────────────────────────────────────────
@@ -1035,7 +1105,7 @@ def main():
         entry = {"n_samples": len(samples),
                  "date_range": {"from": samples[0]["date"], "to": samples[-1]["date"]},
                  "skill": {}, "coefficients": {}, "residual_sd": {}, "residual_sd_regime": {},
-                 "lambda": {}}
+                 "band_k": {}, "lambda": {}}
 
         for target, om_key in (("tmax", "om_tmax"), ("tmin", "om_tmin")):
             use_bias, use_cond = use_bias_for[target], use_cond_for[target]
@@ -1065,6 +1135,17 @@ def main():
             if skill:
                 print(f"  {target}: Open-Meteo {skill['mae_open_meteo']} °C → "
                       f"naš {skill['mae_meteorec']} °C  ({skill['improvement_pct']:+.1f} %, λ={lam})")
+                band = skill.get("band") or {}
+                bk = band_k_fit(band)
+                if bk:
+                    entry["band_k"][target] = {"cold": bk, "n_cold": band["cold"]["n"], "base": BAND_BASE_K}
+                for part, label in (("cold", "hladno"), ("warm", "toplo")):
+                    g = band.get(part)
+                    if g:
+                        print(f"    pas P10–P90 ({label}, n={g['n']}): pokritost pri K={BAND_BASE_K} je "
+                              f"{100 * g['coverage_base']:.0f} %, K za 80 % = {g['k']}"
+                              + (f"  → objavljen hladni K = {bk}" if part == "cold" and bk else
+                                 "  (ostane osnovni K)" if part == "cold" else ""))
 
         pop_skill = blocked_cv_pop(samples, args.aifs)
         pop_coefs = solve_logistic([pop_vector(s["f"], args.aifs) for s in samples],

@@ -229,7 +229,9 @@ def predict_day(model, lead, feats):
             night_regime(feats["cloud_n"], feats["wind_n"]))
         if regime_sd:
             raw_sd = regime_sd
-        out[f"{target}_sd"] = round(raw_sd * SD_OOS_K, 2) if raw_sd else raw_sd
+        # Pas je pozimi širši (train_recica_mos.band_k_at); brez naučenega K (stari model) velja SD_OOS_K kot prej.
+        band_k = mos.band_k_at((entry.get("band_k") or {}).get(target), feats["sin_doy"], feats["cos_doy"], SD_OOS_K)
+        out[f"{target}_sd"] = round(raw_sd * band_k, 2) if raw_sd else raw_sd
         raw_sds[target] = raw_sd
         skill = (entry.get("skill") or {}).get(target) or {}
         out[f"{target}_mae"] = skill.get("mae_meteorec")
