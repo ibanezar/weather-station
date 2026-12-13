@@ -454,16 +454,16 @@ def build_article(S):
              f"veter v povprečju doseže {num(b13['w'])} km/h, najmočnejši sunek je {num(gmax)} km/h.")
     fig1 = fig("Temperatura in veter v Rečici, 11.–13. december",
                fig_timeline(S, hours, aria1),
-               f"Meritve postaje IREICA1, urni povzetki: ura XX pomeni zapis od XX.00 do XX.59. Pokončna palica prikazuje razpon temperature (najnižja do najvišja vrednost) v zapisu 12.00–13.00 v nedeljo. "
-               f"Zadnji prikazani zapis je 17.00–17.59.")
+               "Meritve postaje IREICA1. Urni zapis z oznako XX.00 predstavlja obdobje od XX.00 do XX.59. Navpična črta prikazuje razpon temperature (od najnižje do najvišje vrednosti) v zapisu od 12.00 do 12.59 v nedeljo. "
+               "Zadnji prikazani zapis zajema obdobje od 17.00 do 17.59.")
     leg1 = legend([("Urno povprečje temperature", C_TEMP, ""), ("Povprečni veter v uri", C_WIND, ""), ("Najmočnejši sunek v uri", C_WIND, "op")])
     err_rows = [(r[0], r[2], r[3]) for r in rows]
     aria2 = (f"Napaka enajstih napovedi za 13. december, izdanih 12. decembra, glede na meritev. Najvišja temperatura: pet napovedi je od meritve oddaljenih do 1 °C, pet je prenizkih za {num(low_lo)} do {num(low_hi)} °C, "
              f"ena za {num(abs(mid[0][2]))} °C. Najnižja temperatura: vseh enajst napovedi je pretoplih, za {num(err_lo)} do {num(err_hi)} °C.")
     fig2 = fig("Napake napovedi za 13. december (izdane 12. decembra)",
                fig_errors(err_rows).replace("{ARIA}", aria2),
-               f"Napoved minus meritev. Izmerjeno do {t_now}: najvišja {temp(tmax)}, najnižja {temp(tmin)}. ARSO je napoved za Ljubno ob Savinji, ostalo velja za koordinate postaje. "
-               "Open-Meteo (best match) in ICON sta dala enako napoved, zato sta ena vrstica.")
+               f"Napaka je izračunana kot napoved minus meritev. Izmerjeni vrednosti do {t_now}: najvišja {temp(tmax)}, najnižja {temp(tmin)}. Napoved ARSO velja za Ljubno ob Savinji, preostale napovedi pa za koordinate postaje. "
+               "Open-Meteo (best match) in ICON sta podala enako napoved, zato sta prikazana v eni vrstici.")
     leg2 = legend([("Najvišja temperatura", C_TMAX, ""), ("Najnižja temperatura", C_TMIN, "")])
 
     # ── dodatni izračuni za besedilo ──
@@ -483,20 +483,20 @@ def build_article(S):
     calm_now = now["wind"] < 8 and now["gust"] < 15
     ratio_w = round(a13 - a12, 1)
 
-    # ── besedilo (slogovno po docs/slog-pisanja.md; lektura prek workflowa je izklopljena) ──
-    lead = (f"V Rečici je bilo v nedeljo v zapisu od 12.00 do 13.00 najprej {temp(lo12)}, nato {temp(hi12)}: v eni uri se je ogrelo za {num(jump)} °C. "
-            f"Ob tem je zapihal južni do jugozahodni veter s sunki do {num(gmax)} km/h, v dolini, kjer povprečje dnevnih hitrosti vetra decembra znaša {num(dec_w)} km/h. "
-            f"Najvišjo temperaturo dneva je do 1 °C natančno napovedalo {numw(len(near))} od {numw(n_src)}ih virov, jutranjega minimuma {temp(tmin)} pa noben.")
+    # ── besedilo: lektorirana različica (Filip, 13. 12. 2026); številke ostajajo izračunane ──
+    lead = (f"V Rečici je bilo v nedeljo v urnem zapisu od 12.00 do 13.00 najprej {temp(lo12)}, nato pa {temp(hi12)}. Razlika med najnižjo in najvišjo vrednostjo je torej znašala {num(jump)} °C. "
+            f"Ob tem je zapihal južni do jugozahodni veter s sunki do {num(gmax)} km/h. To je precejšen preobrat v dolini, kjer povprečna dnevna hitrost vetra decembra znaša le {num(dec_w)} km/h. "
+            f"Najvišjo temperaturo dneva je z odstopanjem največ 1 °C napovedalo {numw(len(near))} od {numw(n_src)}ih virov, jutranjega minimuma {temp(tmin)} pa ni zadel nobeden.")
 
     p1 = [
-        "<strong>Kratek odgovor:</strong> po meritvah je v dolino zapihal toplejši zrak z juga in izpodrinil mrzlega, ki se je tam nabral čez noč. "
-        "Sonce samo tega verjetno ne bi zmoglo: sevanje je bilo opoldne šibkejše kot včeraj, temperatura pa je poskočila več kot dvakrat hitreje.",
-        f"Do 12. ure je bilo v dolini mirno: povprečna hitrost vetra v uri ni presegla {num(night_w)} km/h, relativna vlažnost je bila {night_rh_lo}–{night_rh_hi} %. "
-        f"Najnižja temperatura {temp(tmin)} je bila ob {h_tmin}. uri zjutraj. Potem so se v eni uri spremenili veter, temperatura in vlaga.",
+        "<strong>Kratek odgovor:</strong> Po meritvah je v dolino zapihal toplejši zrak z juga in izpodrinil mrzlega, ki se je tam nabral čez noč. "
+        "Sonce samo takšnega skoka verjetno ne bi moglo povzročiti: sončno sevanje je bilo opoldne šibkejše kot dan prej, dvig urnega povprečja temperature pa več kot dvakrat večji.",
+        f"Do 12. ure je bilo v dolini mirno. Povprečna hitrost vetra v posamezni uri ni presegla {num(night_w)} km/h, relativna vlažnost pa je bila med {night_rh_lo} in {night_rh_hi} %. "
+        f"Najnižjo temperaturo, {temp(tmin)}, je postaja izmerila ob {h_tmin}. uri zjutraj. Nato so se v eni uri spremenili veter, temperatura in vlažnost.",
         tiles([
-            (num(jump), "°C", f"razlika med najnižjo ({num(lo12).replace('-', '–')}) in najvišjo ({num(hi12)}) vrednostjo v zapisu 12.00–13.00.", True),
-            (num(gmax), "km/h", f"najmočnejši sunek do {t_now}, v zapisu {g_hour}.00–{g_hour}.59 (urni povzetek postaje).", False),
-            (num(b13["w"]), "km/h", f"povprečna hitrost vetra v zapisih 13.00 in 14.00. Povprečje dnevnih povprečij decembra: {num(dec_w)} km/h.", False),
+            (num(jump), "°C", f"razlika med najnižjo ({temp(lo12)}) in najvišjo ({temp(hi12)}) temperaturo v urnem zapisu od 12.00 do 13.00.", True),
+            (num(gmax), "km/h", f"najmočnejši sunek vetra do {t_now}, zabeležen v urnem zapisu od {g_hour}.00 do {g_hour}.59 (urni povzetek postaje).", False),
+            (num(b13["w"]), "km/h", f"povprečna hitrost vetra v urnih zapisih ob 13.00 in 14.00. Povprečje dnevnih povprečnih hitrosti vetra decembra znaša {num(dec_w)} km/h.", False),
             (num(tmin).replace("-", "–"), "°C", f"najnižja temperatura do {t_now}, izmerjena ob {h_tmin}. uri zjutraj.", False),
             (num(dp), "hPa", f"padec zračnega tlaka od polnoči ({num(p_mid)} hPa) do {t_now} ({num(p_now)} hPa).", False),
         ]),
@@ -504,68 +504,76 @@ def build_article(S):
 
     p2 = [
         leg1 + fig1,
-        f"V zapisu od 12.00 do 13.00 se je veter obrnil na {b12['dir']}° (jugojugozahod), povprečje je poskočilo na {num(b12['w'])} km/h, sunki pa na {num(b12['g'])} km/h. "
-        f"Povprečna temperatura ure 13.00–13.59 je bila za {num(ratio_w)} °C višja od povprečja ure 12.00–12.59 ({num(a13)} proti {num(a12)} °C). "
-        f"Veter je potem do 16. ure ostal med {min(dirs)}° in {max(dirs)}°, popoldne pa oslabel: v zapisu 17.00–17.59 je bilo povprečje {num(at(13, 17)['w'])} km/h.",
-        f"Zvečer je zanimiva primerjava z včerajšnjim dnem. Včeraj je temperatura popoldne hitro padla, z {temp(y13)} v zapisu 13.00 na {temp(y17)} v zapisu 17.00. "
-        f"Danes je od 13. do 18. ure ostala med {temp(min(pm))} in {temp(max(pm))}.",
-        f"Ni bil prvi vetrovni preobrat ta teden. V petek zvečer je pihal suh severni veter (sunki do {num(f_gmax)} km/h, vlažnost {at(11, 20)['rh']} %): "
-        f"temperatura je v zapisu 18.00–18.59 dosegla {temp(f19['tavg'])}, a do polnoči padla na {temp(f_midnight)}. "
-        f"V soboto povprečna hitrost vetra v uri ni presegla {num(y_wmax)} km/h, zato se je mrzel zrak ponoči spet nabral v dolini.",
+        f"V urnem zapisu od 12.00 do 12.59 se je veter obrnil na {b12['dir']}° (jugojugozahod). Povprečna hitrost je poskočila na {num(b12['w'])} km/h, sunki pa na {num(b12['g'])} km/h. "
+        f"Povprečna temperatura v naslednji uri, od 13.00 do 13.59, je bila za {num(ratio_w)} °C višja od povprečja predhodne ure: {temp(a13)} v primerjavi z {temp(a12)}. "
+        f"Veter je nato do 16. ure ostal med {min(dirs)}° in {max(dirs)}°, popoldne pa je oslabel. V zapisu od 17.00 do 17.59 je bila njegova povprečna hitrost {num(at(13, 17)['w'])} km/h.",
+        f"Zvečer je zanimiva primerjava z včerajšnjim dnem. Včeraj je temperatura popoldne hitro padla: z {temp(y13)} v zapisu ob 13.00 na {temp(y17)} v zapisu ob 17.00. "
+        f"Danes je med 13. in 18. uro ostala med {num(min(pm))} in {temp(max(pm))}.",
+        f"To ni bil prvi vetrovni preobrat v tem tednu. V petek zvečer je pihal suh severni veter s sunki do {num(f_gmax)} km/h, relativna vlažnost pa je padla na {at(11, 20)['rh']} %. "
+        f"Temperatura je v urnem zapisu od 18.00 do 18.59 dosegla {temp(f19['tavg'])}, a se je do polnoči spustila na {temp(f_midnight)}. "
+        f"V soboto povprečna urna hitrost vetra ni presegla {num(y_wmax)} km/h, zato se je mrzel zrak ponoči v dolini znova nabral.",
     ]
 
     p3 = [
-        f"Za primerjavo imam urna povprečja temperature od 13. julija: {n_pairs} parov zaporednih ur. Današnji dvig, {num(best)} °C od ure 12.00–12.59 do ure 13.00–13.59, je največji med njimi. "
-        f"Naslednji je {num(R[1][0])} °C (7. oktobra); še {numw(len(others))} dvigov je bilo vsaj 5 °C.",
-        f"Teh {numw(len(others))} dvigov je bilo avgusta, septembra in oktobra, zjutraj med 9. in 11. uro, ko sonce po hladni noči začne greti. Veter je pihal do 5 km/h, sevanje pa je bilo v arhivu urnih zapisov vedno nad 120 W/m². "
-        f"Današnji dvig je med njimi edini ob vetru nad 5 km/h ({num(b13['w'])} km/h) in ob tako šibkem sevanju: v zapisih 12.00 in 13.00 je bilo največje sevanje {num(sol12_13, 0)} in {num(sol13_13, 0)} W/m², včeraj ob istih urah {num(sol12_12, 0)} in {num(sol13_12, 0)} W/m². "
-        f"Največji urni dvig je bil včeraj {num(y_rise)} °C.",
-        f"Najbližji dvig v novembru in decembru je bil 10. decembra zvečer, v zapisu 19.00–19.59: {num(nd[0])} °C, ob sunkih do {num(gust_nd, 0)} km/h.",
+        f"Za primerjavo imam na voljo urna povprečja temperature od 13. julija: skupaj {n_pairs} parov zaporednih ur. Današnji dvig za {num(best)} °C med urama 12.00–12.59 in 13.00–13.59 je največji v tem obdobju. "
+        f"Naslednji največji je znašal {num(R[1][0])} °C in se je zgodil 7. oktobra. Še {numw(len(others))} dvigov je bilo vsaj 5 °C.",
+        f"Teh {numw(len(others))} dvigov se je zgodilo avgusta, septembra in oktobra, zjutraj med 9. in 11. uro, ko sonce po hladni noči začne segrevati ozračje. "
+        "Veter je takrat pihal s hitrostjo do 5 km/h, sončno sevanje pa je bilo v arhivu urnih zapisov vedno nad 120 W/m².",
+        f"Današnji dvig je med njimi edini, ki se je zgodil ob vetru s povprečno hitrostjo nad 5 km/h ({num(b13['w'])} km/h) in ob tako šibkem sončnem sevanju. "
+        f"V urnih zapisih ob 12.00 in 13.00 je največje izmerjeno sevanje znašalo {num(sol12_13, 0)} oziroma {num(sol13_13, 0)} W/m². Včeraj je bilo ob istih urah precej močnejše: {num(sol12_12, 0)} in {num(sol13_12, 0)} W/m². "
+        f"Največji urni dvig temperature je bil včeraj {num(y_rise)} °C.",
+        f"Največji primerljiv dvig v novembru in decembru pred današnjim dnem se je zgodil 10. decembra zvečer, v urnem zapisu od 19.00 do 19.59. Znašal je {num(nd[0])} °C, ob sunkih vetra do {num(gust_nd, 0)} km/h.",
     ]
 
     p4 = [
-        f"Primerjal sem napovedi za 13. december, izdane 12. decembra (en dan vnaprej), iz {numw(n_src)}ih virov, ki jih hranimo v arhivu, med njimi tudi naš napovedni model MTR. "
-        f"Najvišjo temperaturo dneva ({temp(tmax)} do {t_now}) je do 1 °C natančno zadelo {numw(len(near))} virov ({num(near_lo)}–{num(near_hi)} °C): MTR, Yr, ICON, ECMWF IFS in ARPEGE. "
-        f"GFS je bil za {num(abs(mid[0][2]))} °C prenizek, ARSO, AIFS, AIFS ENS, AIFS Europe ENS in WeatherNext 2 pa za {num(low_lo)}–{num(low_hi)} °C.",
-        f"Pri najnižji temperaturi so bili pretopli vsi: najbližja napoved je bila {num(err_lo)} °C mimo, najdlje {num(err_hi)} °C. MTR je napovedal {temp(mtr['tmin'])}, izmerjeno pa je bilo {temp(tmin)}.",
+        "Primerjal sem napovedi za 13. december, izdane 12. decembra (en dan vnaprej). "
+        f"V arhivu hranimo napovedi {numw(n_src)}ih virov, med njimi tudi naš napovedni model MTR.",
+        f"Najvišjo temperaturo dneva, ki je do {t_now} znašala {temp(tmax)}, je z odstopanjem največ 1 °C napovedalo {numw(len(near))} virov: MTR, Yr, ICON, ECMWF IFS in ARPEGE. Njihove napovedi so bile med {num(near_lo)} in {temp(near_hi)}. "
+        f"GFS je bil za {num(abs(mid[0][2]))} °C prenizek, ARSO, AIFS, AIFS ENS, AIFS Europe ENS in WeatherNext 2 pa so temperaturo podcenili za {num(low_lo)}–{num(low_hi)} °C.",
+        f"Pri najnižji temperaturi so bile vse napovedi pretople. Najbližja je zgrešila za {num(err_lo)} °C, najbolj oddaljena pa za {num(err_hi)} °C. MTR je napovedal {temp(mtr['tmin'])}, izmerjena vrednost pa je bila {temp(tmin)}.",
         leg2 + fig2,
-        f"Vetra MTR ni zaznal. Za današnji dan je napovedal povprečno hitrost {num(mtr['wind'])} km/h in sunke do {num(mtr['gust'], 0)} km/h, do {t_now} pa je povprečje urnih povprečij {num(w_day)} km/h, najmočnejši sunek pa {num(gmax)} km/h. "
-        "Napovedi vetra drugih modelov nimamo shranjene, zato o njih ne sodim. Tudi urnih napovedi izpred dneva nimamo, zato ne vem, ali je katera predvidela čas preskoka. Primerjava je dnevna.",
-        f"Podoben zgrešek smo imeli že v soboto. Najvišja temperatura je bila {temp(V['actual']['tmax'])}, napovedi vseh petih virov na semaforju so bile za {num(min(v_hi))}–{num(max(v_hi))} °C prenizke, najnižja {temp(V['actual']['tmin'])} pa je bila v vseh pretopla (za {num(min(v_lo))}–{num(max(v_lo))} °C). "
-        "Dva dni zapored so napovedi podcenile razpon, ki ga naredi dolina. Stalno pristranskost virov za našo postajo spremljamo na strani " + a("/tocnost-napovedi/", "Točnost napovedi") + ".",
+        f"MTR ni zaznal niti današnje okrepljene vetrovnosti. Za današnji dan je napovedal povprečno hitrost vetra {num(mtr['wind'])} km/h in sunke do {num(mtr['gust'], 0)} km/h. "
+        f"Do {t_now} pa je povprečje urnih povprečnih hitrosti znašalo {num(w_day)} km/h, najmočnejši sunek pa {num(gmax)} km/h. "
+        "Napovedi vetra drugih modelov nimamo shranjene, zato jih ne morem oceniti. Prav tako nimamo shranjenih urnih napovedi, izdanih dan prej, zato ne vem, ali je kateri od modelov predvidel čas nenadnega temperaturnega skoka. "
+        "Primerjava je omejena na dnevne napovedi.",
+        f"Podoben zgrešek smo imeli že v soboto. Najvišja temperatura je bila {temp(V['actual']['tmax'])}, napovedi vseh petih virov na semaforju pa so bile za {num(min(v_hi))}–{num(max(v_hi))} °C prenizke. "
+        f"Tudi najnižja temperatura, {temp(V['actual']['tmin'])}, je bila v vseh napovedih previsoka, in sicer za {num(min(v_lo))}–{num(max(v_lo))} °C. "
+        "Dva dni zapored so torej napovedi podcenile temperaturni razpon, ki se lahko pojavi v dolini. Stalno pristranskost napovednih virov za našo postajo spremljamo na strani " + a("/tocnost-napovedi/", "Točnost napovedi") + ".",
     ]
 
     p5 = [
-        "Spodaj je moja razlaga, ne meritev. Po mirni noči se v dolini nabere mrzla plast zraka, nad njo pa lahko piha toplejši zrak z juga. Dokler je veter nad dolino šibek, spodnja plast obstane. "
-        "Ko se plasti zmešata ali jo veter izpodrine, zrak z juga seže do tal: temperatura skoči, veter se okrepi in spremeni se tudi vlažnost.",
-        f"Meritve to podpirajo, a ne dokazujejo. Rosišče se je med zapisoma 11.00 in 13.00 dvignilo z {temp(dew11)} na {temp(dew13)}. Če bi zrak samo segrelo sonce, bi pri rosišču {temp(dew11)} relativna vlažnost ob {temp(a13)} padla na okoli {num(rh_if_sun, 0)} % (izračun po Magnusovi formuli). "
-        f"Izmerjenih je bilo {b13['rh']} %, kar kaže, da je dotekel tudi vlažnejši zrak. Tlak je od polnoči padal. "
-        "Višinskih meritev (radiosondaža, postaja na grebenu) za danes nimam, zato ne morem pokazati, kje je bil topli zrak pred opoldnevom.",
-        "Podoben pojav smo opisali že novembra: " + a("/blog/juzni-veter-ze-drugi-dan-1118.html", "Južni veter že drugi dan") + ".",
+        "To je moja razlaga, ne neposredna meritev. Po mirni noči se v dolini nabere plast hladnega zraka, nad njo pa lahko piha toplejši zrak z juga. Dokler je veter nad dolino šibek, spodnja plast ostaja na mestu. "
+        "Ko se plasti premešata ali veter spodnjo plast izpodrine, toplejši zrak z juga doseže tudi tla. Temperatura poskoči, veter se okrepi, spremeni pa se tudi vlažnost.",
+        f"Meritve takšno razlago podpirajo, vendar je ne dokazujejo. Rosišče se je med urnima zapisoma ob 11.00 in 13.00 dvignilo z {temp(dew11)} na {temp(dew13)}. "
+        f"Če bi zrak segrelo samo sonce, bi relativna vlažnost pri temperaturi {temp(a13)} in nespremenjenem rosišču {temp(dew11)} padla na približno {num(rh_if_sun, 0)} % (izračun po Magnusovi formuli). "
+        f"Izmerjena je bila {b13['rh']}-odstotna relativna vlažnost, kar kaže, da je dotekal tudi vlažnejši zrak.",
+        "Zračni tlak je od polnoči padal. Višinskih meritev za danes, kot sta radiosondaža ali meritev na grebenu, nimam, zato ne morem pokazati, kje se je toplejši zrak nahajal pred opoldnevom.",
+        "Podoben pojav smo opisali že novembra v članku »" + a("/blog/juzni-veter-ze-drugi-dan-1118.html", "Južni veter že drugi dan") + "«.",
     ]
 
-    ow = f"{iss.day}. {iss.month}. ob {hm(iss)}"
     p6 = [
-        f"Ob {t_now} je bilo v Rečici {temp(now_t)}, veter je pihal s hitrostjo {num(now['wind'], 0)} km/h iz smeri {now['dir']}°, sunki pa so dosegali {num(now['gust'])} km/h. "
+        f"Ob {t_now} je bilo v Rečici {temp(now_t)}. Veter je pihal s hitrostjo {num(now['wind'], 0)} km/h iz smeri {now['dir']}°, sunki pa so dosegali {num(now['gust'])} km/h. "
         "To so trenutne vrednosti, ne povprečja."
-        + (" Veter je torej oslabel." if calm_now else " Veter torej še ni povsem pojenjal."),
-        f"Uradno opozorilo ARSO: rumeno opozorilo za veter v nedeljo, 13. 12., od {hm(vs)} do {hm(ve)}, »{al['desc']}« (vir: Agencija Republike Slovenije za okolje, izdano {ow}). "
-        "Naš vir opozoril je državni in ne pove, za katere pokrajine velja, zato ga ne morem povezati z dolino. V Rečici so bili najmočnejši sunki med 12. in 17. uro.",
-        f"Jutri ARSO za Ljubno napoveduje {tint(a14['tmax'])} °C čez dan in {tint(a14['tmin'])} °C ponoči, MTR pa {num(m14['tmax'])} in {num(m14['tmin']).replace('-', '–')} °C z verjetnostjo zmrzali {round(m14['p_frost'] * 100)} %. "
-        f"Današnja izkušnja opozarja: če se bo veter ponoči umiril in bo jasno, se lahko mrzel zrak vrne. Napovedi minimuma so bile zadnji dve noči pretople. "
-        f"Za naslednji teden ARSO od 18. decembra napoveduje dež ({num(rain[0], 0)}, {num(rain[1], 0)} in {num(rain[2], 0)} mm na dan), a je to še daleč.",
+        + (" Veter je torej do takrat že oslabel." if calm_now else " Veter torej še ni povsem pojenjal."),
+        f"ARSO je za nedeljo, 13. decembra, izdal rumeno opozorilo za veter, ki je veljalo od {hm(vs)} do {hm(ve)}: »{al['desc']}« "
+        f"Vir: Agencija Republike Slovenije za okolje, opozorilo izdano {iss.day}. decembra ob {hm(iss)}. "
+        "Naš vir opozoril ne navaja območja, za katero opozorilo velja, zato ga ne morem neposredno povezati z razmerami v dolini. V Rečici so bili najmočnejši sunki izmerjeni med 12. in 17. uro.",
+        f"ARSO za Ljubno jutri napoveduje najvišjo dnevno temperaturo {tint(a14['tmax'])} °C in najnižjo nočno {tint(a14['tmin'])} °C. MTR napoveduje {temp(m14['tmax'])} in {temp(m14['tmin'])}, verjetnost zmrzali pa ocenjuje na {round(m14['p_frost'] * 100)} %. "
+        "Današnja izkušnja opozarja, da se lahko ob umiritvi vetra in jasnem vremenu ponoči v dolino znova vrne mrzel zrak. Napovedi najnižje temperature so bile zadnji dve noči pretople.",
+        f"Za naslednji teden ARSO od 18. decembra napoveduje dež, in sicer {num(rain[0], 0)}, {num(rain[1], 0)} in {num(rain[2], 0)} mm na dan. Vendar je ta napoved še precej oddaljena.",
     ]
 
+    assert round(n_g / n_ge) == 104 and round(n_g / n48) == 52, (n_g / n_ge, n_g / n48)    # »vsak stoti«, »vsak dvainpetdeseti«
     omej = [
         "<ul>"
-        f"<li><strong>Dan še ni končan.</strong> Podatki segajo do {t_now}. Najnižja ({temp(tmin)}) in najvišja ({temp(tmax)}) temperatura sta začasni, dnevni povzetek bo znan jutri.</li>"
-        f"<li><strong>Urni zapisi niso minutni.</strong> Ne vem, ali je dvig trajal 20 ali 50 minut. »{num(jump)} °C v eni uri« je razlika med najnižjo in najvišjo vrednostjo v urnem zapisu.</li>"
-        "<li><strong>Zgodovina urnih zapisov je kratka.</strong> Urna povprečja imamo od 13. julija 2026, torej brez drugih zim. Primerjava sevanja z arhivom je okvirna, ker arhiv urnih zapisov hrani drugačno statistiko kot današnji povzetek.</li>"
-        f"<li><strong>Sunki so iz urnih povzetkov.</strong> Dnevni zapis se lahko razlikuje: 11. decembra je urni povzetek kazal {num(f_gmax)} km/h, dnevni zapis {num(HI['2026-12-11']['windgustHigh'])} km/h. "
-        f"Zato primerjava z zgodovino dnevnih sunkov ni natančna: sunek vsaj {num(gmax)} km/h je od 17. marca 2021 dosegel {n_ge} od {n_g} dni (približno vsak stoti dan), vsaj 48 km/h pa {n48} dni (približno vsak petdeseti).</li>"
-        "<li><strong>Napovedi so dnevne.</strong> Urnih napovedi izpred dneva nimamo, napovedi vetra pa imamo samo za MTR. ARSO je napoved za Ljubno ob Savinji, ne za Rečico.</li>"
-        "<li><strong>Razlaga vzroka ni izmerjena.</strong> Višinskih meritev danes nimam; meritve ob tleh pojav le podpirajo.</li>"
-        "<li><strong>Opozorilo ARSO.</strong> Naš vir ne pove območja opozorila, zato ga ni mogoče povezati z dolino.</li>"
+        f"<li><strong>Dan še ni končan.</strong> Podatki segajo do {t_now}. Najnižja ({temp(tmin)}) in najvišja ({temp(tmax)}) temperatura sta začasni. Končni dnevni povzetek bo znan jutri.</li>"
+        f"<li><strong>Urni zapisi niso minutni.</strong> Ne vem, ali je temperaturni skok trajal 20 ali 50 minut. Razlika {num(jump)} °C je razlika med najnižjo in najvišjo vrednostjo v posameznem urnem zapisu, ne izmerjeni dvig v natančno eni uri.</li>"
+        "<li><strong>Zgodovina urnih zapisov je kratka.</strong> Urna povprečja so na voljo od 13. julija 2026, zato primerjava ne vključuje drugih zim. Primerjava sončnega sevanja z arhivom je okvirna, saj arhiv urnih zapisov hrani drugačen statistični podatek kot današnji povzetek.</li>"
+        f"<li><strong>Sunki so povzeti iz urnih zapisov.</strong> Dnevni povzetek se lahko razlikuje. Za 11. december je urni povzetek kazal sunek {num(f_gmax)} km/h, dnevni zapis pa {num(HI['2026-12-11']['windgustHigh'])} km/h. "
+        f"Zato primerjava z zgodovino dnevnih sunkov ni povsem natančna. Sunek vsaj {num(gmax)} km/h je od 17. marca 2021 doseglo {n_ge} od {n_g} dni (približno vsak stoti dan), sunek vsaj 48 km/h pa {n48} dni (približno vsak dvainpetdeseti dan).</li>"
+        "<li><strong>Napovedi so dnevne.</strong> Urnih napovedi, izdanih dan prej, nimamo shranjenih. Napovedi vetra imamo samo za MTR. Napoved ARSO velja za Ljubno ob Savinji, ne za Rečico.</li>"
+        "<li><strong>Razlaga vzroka ni neposredno izmerjena.</strong> Višinskih meritev za danes nimam; meritve pri tleh pojav le podpirajo.</li>"
+        "<li><strong>Opozorilo ARSO.</strong> Naš vir ne navaja območja opozorila, zato ga ne morem neposredno povezati z razmerami v dolini.</li>"
         "</ul>",
     ]
 
@@ -578,13 +586,13 @@ def build_article(S):
 
     title = "Jug je dolino v eni uri ogrel z –1 na 6 °C"
     assert len(title) <= 60, len(title)
-    desc = f"Z {num(lo12).replace('-', '–')} na {num(hi12)} °C v eni uri in sunki do {num(gmax)} km/h: kako je jug prepihal dolino in kaj so o tem napovedali modeli."
+    desc = f"Z {num(lo12).replace('-', '–')} na {num(hi12)} °C v eni uri in sunki do {num(gmax)} km/h: kako je južni veter prepihal dolino in kaj so napovedali vremenski modeli."
     assert len(desc) <= 160, len(desc)
     sections = [
         {"label": "01 — odgovor", "heading": "Toplejši zrak z juga je izpodrinil mrzlega", "id": "odgovor", "paragraphs": p1},
         {"label": "02 — ura za uro", "heading": "Do opoldneva mirno in mrzlo, nato je zapihalo", "id": "ura", "paragraphs": p2},
         {"label": "03 — zgodovina", "heading": f"Največji urni dvig od julija: {num(best)} °C", "id": "dvig", "paragraphs": p3},
-        {"label": "04 — napovedi", "heading": "Dnevni vrh je zadela polovica napovedi, nočnega minimuma nobena", "id": "napovedi", "paragraphs": p4},
+        {"label": "04 — napovedi", "heading": "Dnevni vrh je zadela skoraj polovica napovedi, nočnega minimuma nobena", "id": "napovedi", "paragraphs": p4},
         {"label": "05 — vzrok", "heading": "Zakaj je jug prišel do dna doline? Moja razlaga", "id": "vzrok", "paragraphs": p5},
         {"label": "06 — kaj sledi", "heading": "Opozorilo, jutrišnja noč in naslednji teden", "id": "naprej", "paragraphs": p6},
         {"label": "07 — omejitve", "heading": "Česa podatki ne povedo?", "id": "omejitve", "paragraphs": omej},
@@ -600,7 +608,7 @@ def build_article(S):
         "lead": lead, "sections": sections, "callout": None,
         "sources_note": ("Meritve postaje IREICA1 (urni povzetki, trenutna meritev in urna povprečja od 13. 7. 2026); napovedi za 13. 12., izdane 12. 12.: Open-Meteo Previous Runs (ICON, ECMWF IFS, GFS, ARPEGE, AIFS, WeatherNext 2, "
                          "CC BY 4.0), MET Norway (Yr), ARSO (Ljubno ob Savinji), model MTR (Meteorec); uradno opozorilo ARSO (vir: Agencija Republike Slovenije za okolje). "
-                         f"Prenos podatkov {S.fetched.day}. {S.fetched.month}. {S.fetched.year}. Podatki za članek: data/jug-ogrel-dolino-1213.json."),
+                         f"Podatki so bili preneseni {S.fetched.day}. {S.fetched.month}. {S.fetched.year}. Podatki za članek: data/jug-ogrel-dolino-1213.json."),
     }
 
 
