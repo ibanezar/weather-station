@@ -32,6 +32,10 @@ from generate_slane_se_ni_post import STYLE as BASE_STYLE, num, fig, tiles, lege
 STYLE = BASE_STYLE.replace("</style>", ".jz-m{fill:var(--muted)}.jz-g{stroke:var(--card-border)}.jz-k{fill:var(--text)}"
                            ".jz-q{background:var(--card-bg);border:1px solid var(--card-border);border-radius:14px;padding:.8rem 1rem;margin:1.2rem 0}"
                            ".jz-q p{margin:.3rem 0}"
+                           ".jz-ph{margin:1.4rem 0}.jz-ph img{display:block;width:100%;height:auto;border-radius:14px;background:#0a0f1c}"
+                           ".jz-ph figcaption{color:var(--muted);font-size:.88rem;line-height:1.55;margin-top:.5rem}"
+                           ".jz-pair{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:1.4rem 0}.jz-pair .jz-ph{margin:0}"
+                           "@media(max-width:560px){.jz-pair{grid-template-columns:1fr}}"
                            "</style>")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -46,6 +50,7 @@ FORWARD = os.path.join(ROOT, "data", "forecast-forward-log.csv")
 VERIF = os.path.join(ROOT, "forecast_verification.json")
 MODEL = os.path.join(ROOT, "napoved-modela.json")
 SLUG = "jug-ogrel-dolino-v-eni-uri-1213"
+IMG = f"/img/blog/{SLUG}"
 TEXT_OUT = os.path.join(ROOT, "docs", "lektura-jug-ogrel-dolino.txt")
 NBSP = " "
 LINK = 'style="color:var(--blue)"'
@@ -99,6 +104,10 @@ def magnus_rh(t, td):
 
 def sgn(x, d=1):
     return f"{x:+.{d}f}".replace(".", ",").replace("-", "–")
+
+
+def photo(n, w, h, alt, cap):
+    return f'<figure class="jz-ph"><img src="{IMG}/foto-{n}.jpg" alt="{alt}" width="{w}" height="{h}" loading="lazy" decoding="async"><figcaption>{cap}</figcaption></figure>'
 
 
 def hm(dt):
@@ -551,6 +560,18 @@ def build_article(S):
         "Podoben pojav smo opisali že novembra v članku »" + a("/blog/juzni-veter-ze-drugi-dan-1118.html", "Južni veter že drugi dan") + "«.",
     ]
 
+    p5b = [
+        "Zvečer so oblaki nad grebeni dobili razčlenjene robove. Na fotografijah so videti kot lečasti ali valovni oblaki, ki pogosto nastanejo, ko zrak z močnim vetrom valovi čez gore. "
+        "Oblake sem določil po videzu in ne z meritvami, zato je to ocena. Rdečo in oranžno barvo daje nizko sonce, ki osvetljuje spodnje strani oblakov.",
+        photo(2, 1600, 1200, "Rdeče osvetljen lečast oblak nad gorskim grebenom, v ospredju veje brez listja", "Rdeče osvetljen oblak z razčlenjenim robom nad grebenom."),
+        '<div class="jz-pair">'
+        + photo(1, 1200, 1600, "Lečast oblak z razčlenjenim robom, osvetljen z zlato svetlobo, nad temnim grebenom", "Oblak z razčlenjenim robom, osvetljen z zahajajočim soncem.")
+        + photo(4, 1200, 1600, "Rdeče nebo z dolgimi oblaki nad silhuetami smrek", "Rdeče nebo nad smrekami.")
+        + "</div>",
+        photo(3, 1600, 1200, "Oranžno in vijoličasto večerno nebo nad drevesi in cesto z ostanki snega", "Večerno nebo nad dolino. Na tleh so ostanki snega."),
+        "Oblaki sami ne povedo, ali veter doseže dno doline. Danes ga je, kot kažejo meritve v razdelku 02. Fotografije: Filip Eremita.",
+    ]
+
     p6 = [
         f"Ob {t_now} je bilo v Rečici {temp(now_t)}. Veter je pihal s hitrostjo {num(now['wind'], 0)} km/h iz smeri {now['dir']}°, sunki pa so dosegali {num(now['gust'])} km/h. "
         "To so trenutne vrednosti, ne povprečja."
@@ -573,6 +594,7 @@ def build_article(S):
         f"Zato primerjava z zgodovino dnevnih sunkov ni povsem natančna. Sunek vsaj {num(gmax)} km/h je od 17. marca 2021 doseglo {n_ge} od {n_g} dni (približno vsak stoti dan), sunek vsaj 48 km/h pa {n48} dni (približno vsak dvainpetdeseti dan).</li>"
         "<li><strong>Napovedi so dnevne.</strong> Urnih napovedi, izdanih dan prej, nimamo shranjenih. Napovedi vetra imamo samo za MTR. Napoved ARSO velja za Ljubno ob Savinji, ne za Rečico.</li>"
         "<li><strong>Razlaga vzroka ni neposredno izmerjena.</strong> Višinskih meritev za danes nimam; meritve pri tleh pojav le podpirajo.</li>"
+        "<li><strong>Fotografije niso meritev.</strong> Vrsto oblakov sem določil po videzu, ne z meritvami.</li>"
         "<li><strong>Opozorilo ARSO.</strong> Naš vir ne navaja območja opozorila, zato ga ne morem neposredno povezati z razmerami v dolini.</li>"
         "</ul>",
     ]
@@ -594,21 +616,22 @@ def build_article(S):
         {"label": "03 — zgodovina", "heading": f"Največji urni dvig od julija: {num(best)} °C", "id": "dvig", "paragraphs": p3},
         {"label": "04 — napovedi", "heading": "Dnevni vrh je zadela skoraj polovica napovedi, nočnega minimuma nobena", "id": "napovedi", "paragraphs": p4},
         {"label": "05 — vzrok", "heading": "Zakaj je jug prišel do dna doline? Moja razlaga", "id": "vzrok", "paragraphs": p5},
-        {"label": "06 — kaj sledi", "heading": "Opozorilo, jutrišnja noč in naslednji teden", "id": "naprej", "paragraphs": p6},
-        {"label": "07 — omejitve", "heading": "Česa podatki ne povedo?", "id": "omejitve", "paragraphs": omej},
-        {"label": "08 — praktično", "heading": "Kaj lahko naredite?", "id": "prakticno", "paragraphs": p8},
+        {"label": "06 — nebo", "heading": "Zvečer so oblaki nad grebeni kazali veter v višini", "id": "nebo", "paragraphs": p5b},
+        {"label": "07 — kaj sledi", "heading": "Opozorilo, jutrišnja noč in naslednji teden", "id": "naprej", "paragraphs": p6},
+        {"label": "08 — omejitve", "heading": "Česa podatki ne povedo?", "id": "omejitve", "paragraphs": omej},
+        {"label": "09 — praktično", "heading": "Kaj lahko naredite?", "id": "prakticno", "paragraphs": p8},
     ]
     lead = nbsp(lead)
     for sec in sections:
-        sec["paragraphs"] = [x if ("<svg" in x or "<script" in x or "<figure" in x or "vs-note" in x) else nbsp(x) for x in sec["paragraphs"]]
+        sec["paragraphs"] = [x if ("<svg" in x or "<script" in x or "<figure" in x or "jz-pair" in x or "vs-note" in x) else nbsp(x) for x in sec["paragraphs"]]
     return {
         "title": title, "meta_description": desc,
         "tags": ["veter", "jug", "otoplitev", "december", "napoved", "dolina"],
-        "section_label": "Vremenski dogodek", "og_photo": "misty-valley", "og_accent_hex": "#fb923c",
+        "section_label": "Vremenski dogodek", "og_photo": "jug-ogrel-dolino-1213", "og_accent_hex": "#fb923c",
         "lead": lead, "sections": sections, "callout": None,
         "sources_note": ("Meritve postaje IREICA1 (urni povzetki, trenutna meritev in urna povprečja od 13. 7. 2026); napovedi za 13. 12., izdane 12. 12.: Open-Meteo Previous Runs (ICON, ECMWF IFS, GFS, ARPEGE, AIFS, WeatherNext 2, "
                          "CC BY 4.0), MET Norway (Yr), ARSO (Ljubno ob Savinji), model MTR (Meteorec); uradno opozorilo ARSO (vir: Agencija Republike Slovenije za okolje). "
-                         f"Podatki so bili preneseni {S.fetched.day}. {S.fetched.month}. {S.fetched.year}. Podatki za članek: data/jug-ogrel-dolino-1213.json."),
+                         f"Fotografije: Filip Eremita. Podatki so bili preneseni {S.fetched.day}. {S.fetched.month}. {S.fetched.year}. Podatki za članek: data/jug-ogrel-dolino-1213.json."),
     }
 
 

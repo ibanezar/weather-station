@@ -78,7 +78,21 @@ Zračni tlak je od polnoči padal. Višinskih meritev za danes, kot sta radioson
 
 Podoben pojav smo opisali že novembra v članku »Južni veter že drugi dan«.
 
-06 — KAJ SLEDI -- Opozorilo, jutrišnja noč in naslednji teden
+06 — NEBO -- Zvečer so oblaki nad grebeni kazali veter v višini
+
+Zvečer so oblaki nad grebeni dobili razčlenjene robove. Na fotografijah so videti kot lečasti ali valovni oblaki, ki pogosto nastanejo, ko zrak z močnim vetrom valovi čez gore. Oblake sem določil po videzu in ne z meritvami, zato je to ocena. Rdečo in oranžno barvo daje nizko sonce, ki osvetljuje spodnje strani oblakov.
+
+Rdeče osvetljen oblak z razčlenjenim robom nad grebenom.
+
+Oblak z razčlenjenim robom, osvetljen z zahajajočim soncem.
+
+Rdeče nebo nad smrekami.
+
+Večerno nebo nad dolino. Na tleh so ostanki snega.
+
+Oblaki sami ne povedo, ali veter doseže dno doline. Danes ga je, kot kažejo meritve v razdelku 02. Fotografije: Filip Eremita.
+
+07 — KAJ SLEDI -- Opozorilo, jutrišnja noč in naslednji teden
 
 Ob 18.29 je bilo v Rečici 6,2 °C. Veter je pihal s hitrostjo 6 km/h iz smeri 155°, sunki pa so dosegali 9,3 km/h. To so trenutne vrednosti, ne povprečja. Veter je torej do takrat že oslabel.
 
@@ -88,7 +102,7 @@ ARSO za Ljubno jutri napoveduje najvišjo dnevno temperaturo 5 °C in najnižjo 
 
 Za naslednji teden ARSO od 18. decembra napoveduje dež, in sicer 12, 17 in 17 mm na dan. Vendar je ta napoved še precej oddaljena.
 
-07 — OMEJITVE -- Česa podatki ne povedo?
+08 — OMEJITVE -- Česa podatki ne povedo?
 
 Dan še ni končan. Podatki segajo do 18.29. Najnižja (–6,7 °C) in najvišja (6,7 °C) temperatura sta začasni. Končni dnevni povzetek bo znan jutri.
 
@@ -102,13 +116,15 @@ Napovedi so dnevne. Urnih napovedi, izdanih dan prej, nimamo shranjenih. Napoved
 
 Razlaga vzroka ni neposredno izmerjena. Višinskih meritev za danes nimam; meritve pri tleh pojav le podpirajo.
 
+Fotografije niso meritev. Vrsto oblakov sem določil po videzu, ne z meritvami.
+
 Opozorilo ARSO. Naš vir ne navaja območja opozorila, zato ga ne morem neposredno povezati z razmerami v dolini.
 
-08 — PRAKTIČNO -- Kaj lahko naredite?
+09 — PRAKTIČNO -- Kaj lahko naredite?
 
 Veter s sunki okoli 50 km/h premika predmete na prostem, v gozdu pa lahko lomi veje. Pri ukrepanju ob močnem vetru upoštevajte uradna opozorila ARSO. Opozorila najdete tudi na strani Nevihte, meritve v živo pa na strani za Rečico ob Savinji.
 
 Uporaba vsebine: Besedilo, grafe in podatke lahko povzemate le ob navedbi avtorja (Filip Eremita, Meteorec) in neposredne povezave na ta članek. Za prepis ali vdelavo grafov in izračunov se predhodno dogovorite z avtorjem.
 
 VIRI
-Meritve postaje IREICA1 (urni povzetki, trenutna meritev in urna povprečja od 13. 7. 2026); napovedi za 13. 12., izdane 12. 12.: Open-Meteo Previous Runs (ICON, ECMWF IFS, GFS, ARPEGE, AIFS, WeatherNext 2, CC BY 4.0), MET Norway (Yr), ARSO (Ljubno ob Savinji), model MTR (Meteorec); uradno opozorilo ARSO (vir: Agencija Republike Slovenije za okolje). Podatki so bili preneseni 13. 12. 2026. Podatki za članek: data/jug-ogrel-dolino-1213.json.
+Meritve postaje IREICA1 (urni povzetki, trenutna meritev in urna povprečja od 13. 7. 2026); napovedi za 13. 12., izdane 12. 12.: Open-Meteo Previous Runs (ICON, ECMWF IFS, GFS, ARPEGE, AIFS, WeatherNext 2, CC BY 4.0), MET Norway (Yr), ARSO (Ljubno ob Savinji), model MTR (Meteorec); uradno opozorilo ARSO (vir: Agencija Republike Slovenije za okolje). Fotografije: Filip Eremita. Podatki so bili preneseni 13. 12. 2026. Podatki za članek: data/jug-ogrel-dolino-1213.json.
