@@ -3199,6 +3199,7 @@ function applyObs(obs){
   set('cond-icon',cond.icon);set('cond-label',cond.label);
   if(obs.obsTimeLocal){const t=new Date(obs.obsTimeLocal.replace(' ','T'));if(!isNaN(t)){_lastObsTime=t;updateHeroStationTime();}}
   const tempEl=document.getElementById('temp-val');
+  if(m.temp!=null&&_lastObsTime){try{window.__wxObs={temp:m.temp,t:_lastObsTime.getTime()};document.dispatchEvent(new CustomEvent('wx:obs',{detail:window.__wxObs}));}catch(e){}} // za kartico kamere (cam/cam.js): samo zunanja temperatura in čas meritve
   if(tempEl&&m.temp!=null){_lastTemp=m.temp;_liveTemp=m.temp;_liveTempColor=tempColor(m.temp);if(!_sliderActive){tempEl.style.color=_liveTempColor;countUp('temp-val',m.temp,1,'',1200);}
     // Urna zgodovina je lahko prispela PRED živo meritvijo (applyYesterdayDelta takrat ni imel _lastTemp in je čip pustil praznega
     // do naslednje osvežitve čez 5 min) -- čip »od včeraj« zato izpolnimo tudi tukaj.
