@@ -4,8 +4,8 @@ Kartice (izdela jih `python3 tools/generate_jug_ogrel_dolino_card.py`, z `--stor
 
 | Datoteka | Format | Fotografija | Vsebina |
 |---|---|---|---|
-| `og/jug-ogrel-dolino-v-eni-uri-1213-kartica-1.jpg` | feed 1080×1350 | rdeče osvetljen oblak | preskok: 7,5 °C v urnem zapisu 12.00–13.00, sunek 51,5 km/h |
-| `og/jug-ogrel-dolino-v-eni-uri-1213-kartica-2.jpg` | feed 1080×1350 | večerno nebo nad drevesi | napovedi: izmerjeni min/max proti MTR, 5 od 11 virov zadelo vrh |
+| `og/jug-ogrel-dolino-v-eni-uri-1213-kartica-1.jpg` | feed 1080×1350 | sončni zahod z drevesi ob cesti (foto-3) | preskok: 7,5 °C v urnem zapisu 12.00–13.00, sunek 51,5 km/h |
+| `og/jug-ogrel-dolino-v-eni-uri-1213-kartica-2.jpg` | feed 1080×1350 | rdeče nebo nad smrekami (foto-4) | napovedi: izmerjeni min/max proti MTR, 5 od 11 virov zadelo vrh |
 | `og/jug-ogrel-dolino-v-eni-uri-1213-zgodba-1.jpg` | zgodba 1080×1920 | kot kartica 1 | isto |
 | `og/jug-ogrel-dolino-v-eni-uri-1213-zgodba-2.jpg` | zgodba 1080×1920 | kot kartica 2 | isto |
 
@@ -52,3 +52,34 @@ Kaj bi vi raje vedeli vnaprej: najvišjo temperaturo ali jutranji mraz?
 ## Zgodba (brez podpisa)
 
 Uporabite `zgodba-1.jpg` (preskok) zvečer, `zgodba-2.jpg` (napovedi) jutri. Povezave v zgodbi ni mogoče narediti klikabilne (glej CLAUDE.md): napišite na sliko ali v bio.
+
+## Video: razlaga v 40 sekundah (za bralce brez predznanja)
+
+Datoteke (brez zvoka, napisi so v sliki, delujejo pri izklopljenem zvoku):
+
+| Datoteka | Format | Uporaba |
+|---|---|---|
+| `img/blog/jug-ogrel-dolino-v-eni-uri-1213/razlaga.mp4` | feed / Reels 1080×1350 (4:5), 40 s | FB objava ali IG feed |
+| `img/blog/jug-ogrel-dolino-v-eni-uri-1213/razlaga-zgodba.mp4` | zgodba 1080×1920 (9:16), 40 s | FB/IG zgodba (besedilo je zunaj zgornjih 250 px in spodnjih 300 px) |
+
+Isto animacijo ima članek (razdelek 01, predvajalnik z drsnikom). Generator: `tools/jug_animacija.py` (`--video` posname oba MP4; brez ročnega urejanja).
+
+Objava (FB, video objava; povezava v prvem komentarju ali v besedilu; besedilo je lektorirano 13. 12. 2026):
+
+Zakaj se je dolina danes v eni uri ogrela za 6 °C? 40 sekund razlage, brez zvoka in brez predznanja.
+
+Ponoči se mrzel zrak useda na dno doline kot voda v skledo. Do poldneva je pri tleh mirno, nad dolino pa lahko piha toplejši južni veter. Ob 12.00 je jug prodrl do tal in izpodrinil mrzli zrak. Povprečna temperatura ure se je z 0,5 dvignila na 6,5 °C, sunki vetra pa so dosegli 51,5 km/h.
+
+Večina napovedi je zadela vrh dnevne temperature, mrzle noči (–6,7 °C) pa ni napovedal noben vir.
+
+Ste tudi pri vas opazili, kdaj je zapihalo in je naenkrat zadišalo po pomladi?
+
+👉 https://meteorec.si/blog/jug-ogrel-dolino-v-eni-uri-1213.html?utm_source=facebook&utm_medium=social&utm_campaign=jug-ogrel-dolino-video-1213
+
+Shematski prikaz moje razlage, ne meritev. Višinskih meritev za danes nimamo. Temperature in povprečna hitrost vetra v videu so urna povprečja postaje IREICA1; sunki vetra so izmerjene najvišje vrednosti.
+
+IG podpis:
+
+Zakaj je jug dolino v eni uri ogrel z 0,5 na 6,5 °C? 40 sekund razlage, brez predznanja.
+
+Celoten članek: meteorec.si/blog

@@ -9,6 +9,19 @@ V Rečici je bilo v nedeljo v urnem zapisu od 12.00 do 13.00 najprej –1,2 °C,
 
 Kratek odgovor: Po meritvah je v dolino zapihal toplejši zrak z juga in izpodrinil mrzlega, ki se je tam nabral čez noč. Sonce samo takšnega skoka verjetno ne bi moglo povzročiti: sončno sevanje je bilo opoldne šibkejše kot dan prej, dvig urnega povprečja temperature pa več kot dvakrat večji.
 
+Razlaga v 40 sekundah
+Za vse, ki vremena ne spremljate podrobno: kratka animacija pojasni, zakaj se je dolina tako hitro ogrela. Brez zvoka. Predvajanje lahko ustavite ali premikate z drsnikom.
+
+Shematski prikaz moje razlage, ne meritev. Temperature in povprečna hitrost vetra v prikazu so urna povprečja postaje IREICA1; sunki vetra so izmerjene najvišje vrednosti. Višinskih meritev za danes nimamo. Brez zvoka.
+
+Mirna in jasna noč: mrzel zrak je težji od toplega, zato se zbira na dnu doline. Ob 3.00 je bilo –6,7 °C.
+
+Do poldneva je pri tleh mirno (veter do 2,2 km/h), temperatura pa narašča le počasi. Nad dolino lahko medtem piha toplejši južni veter.
+
+Ob 12.00 jug prodre do tal in izpodrine mrzli zrak: povprečna temperatura se z ene ure na drugo dvigne z 0,5 na 6,5 °C, sunki vetra pa dosežejo 51,5 km/h.
+
+Vrh dnevne temperature je pravilno napovedalo 5 od 11 virov, tako mrzle noči pa ni napovedal nobeden.
+
 Do 12. ure je bilo v dolini mirno. Povprečna hitrost vetra v posamezni uri ni presegla 2,2 km/h, relativna vlažnost pa je bila med 92 in 97 %. Najnižjo temperaturo, –6,7 °C, je postaja izmerila ob 3. uri zjutraj. Nato so se v eni uri spremenili veter, temperatura in vlažnost.
 
 7,5 °C
@@ -78,9 +91,9 @@ Zračni tlak je od polnoči padal. Višinskih meritev za danes, kot sta radioson
 
 Podoben pojav smo opisali že novembra v članku »Južni veter že drugi dan«.
 
-06 — NEBO -- Zvečer so oblaki nad grebeni kazali veter v višini
+06 — NEBO -- Zvečer so oblaki nad grebeni kazali na veter v višjih plasteh ozračja
 
-Zvečer so oblaki nad grebeni dobili razčlenjene robove. Na fotografijah so videti kot lečasti ali valovni oblaki, ki pogosto nastanejo, ko zrak z močnim vetrom valovi čez gore. Oblake sem določil po videzu in ne z meritvami, zato je to ocena. Rdečo in oranžno barvo daje nizko sonce, ki osvetljuje spodnje strani oblakov.
+Zvečer so se robovi oblakov nad grebeni razčlenili. Po videzu spominjajo na lečaste ali valovne oblake, ki pogosto nastanejo, ko močan veter povzroča valovanje zraka ob prehajanju čez gore. Vrsto oblakov sem določil na podlagi njihovega videza, ne z meritvami, zato gre za oceno. Rdečo in oranžno barvo oblakom daje nizko sonce, ki osvetljuje njihove spodnje strani.
 
 Rdeče osvetljen oblak z razčlenjenim robom nad grebenom.
 
@@ -88,9 +101,9 @@ Oblak z razčlenjenim robom, osvetljen z zahajajočim soncem.
 
 Rdeče nebo nad smrekami.
 
-Večerno nebo nad dolino. Na tleh so ostanki snega.
+Večerno nebo nad dolino. Na tleh so še ostanki snega.
 
-Oblaki sami ne povedo, ali veter doseže dno doline. Danes ga je, kot kažejo meritve v razdelku 02. Fotografije: Filip Eremita.
+Oblaki sami ne povedo, ali veter doseže tudi dno doline. Danes ga je, kot kažejo meritve v razdelku 02. Fotografije: Filip Eremita.
 
 07 — KAJ SLEDI -- Opozorilo, jutrišnja noč in naslednji teden
 
@@ -116,7 +129,7 @@ Napovedi so dnevne. Urnih napovedi, izdanih dan prej, nimamo shranjenih. Napoved
 
 Razlaga vzroka ni neposredno izmerjena. Višinskih meritev za danes nimam; meritve pri tleh pojav le podpirajo.
 
-Fotografije niso meritev. Vrsto oblakov sem določil po videzu, ne z meritvami.
+Fotografije niso meritev. Vrsto oblakov sem določil na podlagi njihovega videza, ne z meritvami.
 
 Opozorilo ARSO. Naš vir ne navaja območja opozorila, zato ga ne morem neposredno povezati z razmerami v dolini.
 

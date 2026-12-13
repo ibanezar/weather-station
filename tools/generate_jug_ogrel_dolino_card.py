@@ -3,8 +3,8 @@
 tools/generate_jug_ogrel_dolino_card.py -- kartice za FB/IG objavo članka »Jug je dolino v eni uri ogrel z –1 na 6 °C« (13. 12. 2026).
 
 Dve kartici 1080×1350 (feed) in ista dva v 1080×1920 (zgodba, z `--story`):
-  1 -- preskok: fotografija 2 (rdeče osvetljen oblak), +7,5 °C v urnem zapisu in sunek 51,5 km/h;
-  2 -- napovedi: fotografija 3 (večerno nebo), izmerjeni min/max proti napovedi MTR in delež virov, ki so zadeli vrh.
+  1 -- preskok: fotografija 1 (zlato osvetljen lečast oblak, izrez), +7,5 °C v urnem zapisu in sunek 51,5 km/h;
+  2 -- napovedi: fotografija 4 (rdeče nebo nad smrekami, izrez), izmerjeni min/max proti napovedi MTR in delež virov, ki so zadeli vrh.
 Številke so iz ISTEGA izračuna kot članek (`build_article` se zažene, zato veljajo iste varovalke). Notranjih meritev ne uporablja.
 
 Usage:
@@ -22,7 +22,7 @@ ROOT = post.ROOT
 STORY = "--story" in sys.argv
 W, H, PAD = 1080, (1920 if STORY else 1350), 64
 Y0 = 330 if STORY else 0                   # zgornji rob fotografije (zgodba: pod prekritim pasom)
-PH = 810                                   # fotografiji 2 in 3 (4:3) → 1080×810, brez povečave
+PH = 810                                   # izrez 4:3 → 1080×810
 FONT_DIR = "/usr/share/fonts/truetype/liberation/"
 B, R = "LiberationSans-Bold.ttf", "LiberationSans-Regular.ttf"
 BG, WHITE, MUTED, DIM = (8, 11, 20), (255, 255, 255), (200, 210, 228), (150, 160, 182)
@@ -33,9 +33,18 @@ def font(name, size):
     return ImageFont.truetype(FONT_DIR + name, size)
 
 
-def card(n, photo, title, sub, items, out):
+def fit(path, cy):
+    """Izrez 4:3 iz fotografije (pokončno: navpično središče `cy` v 0–1), pomanjšan na 1080×810."""
+    im = Image.open(path).convert("RGB")
+    w, h = im.size
+    ch = min(h, round(w * PH / W))
+    top = max(0, min(h - ch, round(cy * h - ch / 2)))
+    return im.crop((0, top, w, top + ch)).resize((W, PH), Image.LANCZOS)
+
+
+def card(n, photo, title, sub, items, out, cy=0.5):
     img = Image.new("RGB", (W, H), BG)
-    ph = Image.open(os.path.join(ROOT, "img", "blog", post.SLUG, photo)).convert("RGB").resize((W, PH), Image.LANCZOS)
+    ph = fit(os.path.join(ROOT, "img", "blog", post.SLUG, photo), cy)
     img.paste(ph, (0, Y0))
     d = ImageDraw.Draw(img)
     logo = Image.open(os.path.join(ROOT, "icon-512.png")).convert("RGBA").resize((64, 64), Image.LANCZOS)
@@ -71,16 +80,16 @@ def main():
     t_now = post.hm(S.t_now)
     suffix = "zgodba" if STORY else "kartica"
     out_dir = sys.argv[sys.argv.index("--out-dir") + 1] if "--out-dir" in sys.argv else os.path.join(ROOT, "og")
-    card(1, "foto-2.jpg", "Jug je dolino v eni uri ogrel",
+    card(1, "foto-3.jpg", "Jug je dolino v eni uri ogrel",
          f"Z {nums(b12['tlo'])} na {nums(b12['thi'])} °C, veter s sunki do {nums(gmax)} km/h.",
          [(f"{nums(jump)} °C", "razlika v urnem zapisu\n12.00–13.00"),
           (f"{nums(gmax)} km/h", "najmočnejši sunek (decembra\npovprečje vetra: 1,6 km/h)")],
-         os.path.join(out_dir, f"{post.SLUG}-{suffix}-1.jpg"))
-    card(2, "foto-3.jpg", "Napovedi: vrh da, noč ne",
+         os.path.join(out_dir, f"{post.SLUG}-{suffix}-1.jpg"), cy=0.5)
+    card(2, "foto-4.jpg", "Napovedi: vrh da, noč ne",
          "Najvišjo temperaturo je zadelo 5 od 11 virov, minimuma noben.",
          [(f"{nums(tmin)} °C", f"izmerjeni minimum do {t_now}\n(napoved MTR: {nums(mtr['tmin'])} °C)"),
           (f"{nums(tmax)} °C", f"izmerjeni vrh do {t_now}\n(napoved MTR: {nums(mtr['tmax'])} °C)")],
-         os.path.join(out_dir, f"{post.SLUG}-{suffix}-2.jpg"))
+         os.path.join(out_dir, f"{post.SLUG}-{suffix}-2.jpg"), cy=0.52)
 
 
 if __name__ == "__main__":

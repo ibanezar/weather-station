@@ -28,6 +28,7 @@ import urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from generate_slane_se_ni_post import STYLE as BASE_STYLE, num, fig, tiles, legend  # noqa: E402  (skupni pomočniki, ne podvojeni)
+import jug_animacija as ja  # noqa: E402  (animirana razlaga; isti vir za članek in video)
 
 STYLE = BASE_STYLE.replace("</style>", ".jz-m{fill:var(--muted)}.jz-g{stroke:var(--card-border)}.jz-k{fill:var(--text)}"
                            ".jz-q{background:var(--card-bg);border:1px solid var(--card-border);border-radius:14px;padding:.8rem 1rem;margin:1.2rem 0}"
@@ -500,6 +501,8 @@ def build_article(S):
     p1 = [
         "<strong>Kratek odgovor:</strong> Po meritvah je v dolino zapihal toplejši zrak z juga in izpodrinil mrzlega, ki se je tam nabral čez noč. "
         "Sonce samo takšnega skoka verjetno ne bi moglo povzročiti: sončno sevanje je bilo opoldne šibkejše kot dan prej, dvig urnega povprečja temperature pa več kot dvakrat večji.",
+        "<h3>Razlaga v 40 sekundah</h3>Za vse, ki vremena ne spremljate podrobno: kratka animacija pojasni, zakaj se je dolina tako hitro ogrela. Brez zvoka. Predvajanje lahko ustavite ali premikate z drsnikom.",
+        ja.inline_html(ja.build_data(S.S)),
         f"Do 12. ure je bilo v dolini mirno. Povprečna hitrost vetra v posamezni uri ni presegla {num(night_w)} km/h, relativna vlažnost pa je bila med {night_rh_lo} in {night_rh_hi} %. "
         f"Najnižjo temperaturo, {temp(tmin)}, je postaja izmerila ob {h_tmin}. uri zjutraj. Nato so se v eni uri spremenili veter, temperatura in vlažnost.",
         tiles([
@@ -561,15 +564,15 @@ def build_article(S):
     ]
 
     p5b = [
-        "Zvečer so oblaki nad grebeni dobili razčlenjene robove. Na fotografijah so videti kot lečasti ali valovni oblaki, ki pogosto nastanejo, ko zrak z močnim vetrom valovi čez gore. "
-        "Oblake sem določil po videzu in ne z meritvami, zato je to ocena. Rdečo in oranžno barvo daje nizko sonce, ki osvetljuje spodnje strani oblakov.",
+        "Zvečer so se robovi oblakov nad grebeni razčlenili. Po videzu spominjajo na lečaste ali valovne oblake, ki pogosto nastanejo, ko močan veter povzroča valovanje zraka ob prehajanju čez gore. "
+        "Vrsto oblakov sem določil na podlagi njihovega videza, ne z meritvami, zato gre za oceno. Rdečo in oranžno barvo oblakom daje nizko sonce, ki osvetljuje njihove spodnje strani.",
         photo(2, 1600, 1200, "Rdeče osvetljen lečast oblak nad gorskim grebenom, v ospredju veje brez listja", "Rdeče osvetljen oblak z razčlenjenim robom nad grebenom."),
         '<div class="jz-pair">'
         + photo(1, 1200, 1600, "Lečast oblak z razčlenjenim robom, osvetljen z zlato svetlobo, nad temnim grebenom", "Oblak z razčlenjenim robom, osvetljen z zahajajočim soncem.")
         + photo(4, 1200, 1600, "Rdeče nebo z dolgimi oblaki nad silhuetami smrek", "Rdeče nebo nad smrekami.")
         + "</div>",
-        photo(3, 1600, 1200, "Oranžno in vijoličasto večerno nebo nad drevesi in cesto z ostanki snega", "Večerno nebo nad dolino. Na tleh so ostanki snega."),
-        "Oblaki sami ne povedo, ali veter doseže dno doline. Danes ga je, kot kažejo meritve v razdelku 02. Fotografije: Filip Eremita.",
+        photo(3, 1600, 1200, "Oranžno in vijoličasto večerno nebo nad drevesi in cesto z ostanki snega", "Večerno nebo nad dolino. Na tleh so še ostanki snega."),
+        "Oblaki sami ne povedo, ali veter doseže tudi dno doline. Danes ga je, kot kažejo meritve v razdelku 02. Fotografije: Filip Eremita.",
     ]
 
     p6 = [
@@ -594,7 +597,7 @@ def build_article(S):
         f"Zato primerjava z zgodovino dnevnih sunkov ni povsem natančna. Sunek vsaj {num(gmax)} km/h je od 17. marca 2021 doseglo {n_ge} od {n_g} dni (približno vsak stoti dan), sunek vsaj 48 km/h pa {n48} dni (približno vsak dvainpetdeseti dan).</li>"
         "<li><strong>Napovedi so dnevne.</strong> Urnih napovedi, izdanih dan prej, nimamo shranjenih. Napovedi vetra imamo samo za MTR. Napoved ARSO velja za Ljubno ob Savinji, ne za Rečico.</li>"
         "<li><strong>Razlaga vzroka ni neposredno izmerjena.</strong> Višinskih meritev za danes nimam; meritve pri tleh pojav le podpirajo.</li>"
-        "<li><strong>Fotografije niso meritev.</strong> Vrsto oblakov sem določil po videzu, ne z meritvami.</li>"
+        "<li><strong>Fotografije niso meritev.</strong> Vrsto oblakov sem določil na podlagi njihovega videza, ne z meritvami.</li>"
         "<li><strong>Opozorilo ARSO.</strong> Naš vir ne navaja območja opozorila, zato ga ne morem neposredno povezati z razmerami v dolini.</li>"
         "</ul>",
     ]
@@ -616,7 +619,7 @@ def build_article(S):
         {"label": "03 — zgodovina", "heading": f"Največji urni dvig od julija: {num(best)} °C", "id": "dvig", "paragraphs": p3},
         {"label": "04 — napovedi", "heading": "Dnevni vrh je zadela skoraj polovica napovedi, nočnega minimuma nobena", "id": "napovedi", "paragraphs": p4},
         {"label": "05 — vzrok", "heading": "Zakaj je jug prišel do dna doline? Moja razlaga", "id": "vzrok", "paragraphs": p5},
-        {"label": "06 — nebo", "heading": "Zvečer so oblaki nad grebeni kazali veter v višini", "id": "nebo", "paragraphs": p5b},
+        {"label": "06 — nebo", "heading": "Zvečer so oblaki nad grebeni kazali na veter v višjih plasteh ozračja", "id": "nebo", "paragraphs": p5b},
         {"label": "07 — kaj sledi", "heading": "Opozorilo, jutrišnja noč in naslednji teden", "id": "naprej", "paragraphs": p6},
         {"label": "08 — omejitve", "heading": "Česa podatki ne povedo?", "id": "omejitve", "paragraphs": omej},
         {"label": "09 — praktično", "heading": "Kaj lahko naredite?", "id": "prakticno", "paragraphs": p8},
