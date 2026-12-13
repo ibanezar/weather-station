@@ -30,7 +30,7 @@ TOTAL = 40.0
 def nf(x, d=1):
     """Število po slovensko: decimalna vejica, pravi minus."""
     s = f"{abs(x):.{d}f}".replace(".", ",")
-    return ("−" if x < 0 and float(f"{abs(x):.{d}f}") != 0 else "") + s
+    return ("–" if x < 0 and float(f"{abs(x):.{d}f}") != 0 else "") + s
 
 
 def build_data(S):
@@ -60,11 +60,12 @@ def build_data(S):
     jump = tavg[13] - tavg[12]
     assert round(jump, 1) == 6.0, jump
     d = lambda v: f"{nf(v)}{NB}°C"
+    dh = lambda v: f"{nf(v).replace('–', '–' + chr(0x2060))}{NB}°C"      # v besedilu članka: pomišljaj se ne loči od števke
     steps = [
-        f"Mirna in jasna noč: mrzel zrak je težji od toplega, zato se useda na dno doline. Ob 3.00 je bilo {d(obs_min)}.",
-        f"Do poldneva je pri tleh mirno (veter do {nf(max(wind[0:12]))}{NB}km/h), temperatura pa le počasi raste. Nad dolino lahko piha toplejši jug.",
-        f"Ob 12.00 jug prodre do tal in izpodrine mrzli zrak: povprečje ure se dvigne z {nf(tavg[12])} na {d(tavg[13])}, sunki dosežejo {nf(gmax)}{NB}km/h.",
-        f"Vrh dneva je zadelo {near} od 11 napovedi, mrzle noči pa nobena: najbližja je napovedala {d(closest)}.",
+        f"Mirna in jasna noč: mrzel zrak je težji od toplega, zato se zbira na dnu doline. Ob 3.00 je bilo {dh(obs_min)}.",
+        f"Do poldneva je pri tleh mirno (veter do {nf(max(wind[0:12]))}{NB}km/h), temperatura pa narašča le počasi. Nad dolino lahko medtem piha toplejši južni veter.",
+        f"Ob 12.00 jug prodre do tal in izpodrine mrzli zrak: povprečna temperatura se z ene ure na drugo dvigne z {nf(tavg[12])} na {dh(tavg[13])}, sunki vetra pa dosežejo {nf(gmax)}{NB}km/h.",
+        f"Vrh dnevne temperature je pravilno napovedalo {near} od 11 virov, tako mrzle noči pa ni napovedal nobeden.",
     ]
     scenes = [
         {"a": 0.0, "b": 6.5, "head": "Mrzla, mirna noč",
@@ -72,26 +73,26 @@ def build_data(S):
         {"a": 6.5, "b": 13.0, "head": "Hladen zrak je težji",
          "sub": ["Zato se useda na dno doline,", "kot voda v skledo."]},
         {"a": 13.0, "b": 20.0, "head": "Do poldneva se nič ne zgane",
-         "sub": ["Pri tleh je mirno, nad dolino pa", "lahko piha toplejši jug."]},
+         "sub": ["Pri tleh je mirno, nad dolino pa", "lahko piha toplejši južni veter."]},
         {"a": 20.0, "b": 28.0, "head": "Ob 12.00 zapiha jug",
-         "sub": ["Veter izpodrine mrzli zrak z dna doline.", f"Povprečje ure: z {nf(tavg[12])} na {d(tavg[13])}."]},
+         "sub": ["Veter izpodrine mrzli zrak z dna doline.", f"Povprečna temperatura ure: z {nf(tavg[12])} na {d(tavg[13])}."]},
         {"a": 28.0, "b": 34.5, "head": "Modeli so zgrešili noč",
-         "sub": [f"Vrh dneva je zadelo {near} od 11 napovedi,", "tako mrzle noči pa nobena."]},
+         "sub": ["Vrh dnevne temperature je pravilno", f"napovedalo {near} od 11 virov, tako mrzle", "noči pa ni napovedal nobeden."]},
         {"a": 34.5, "b": TOTAL, "head": "Na kratko", "sub": []},
     ]
     summary = [
-        ["Mrzla noč", "Mrzel zrak se useda na dno doline."],
-        ["Jug nad dolino", "Toplejši veter piha više, pri tleh je mirno."],
-        ["Jug prodre do tal", f"Mrzel zrak izpodrine: +{nf(jump)}{NB}°C v eni uri."],
+        ["Mrzla noč", ["Mrzel zrak se useda na dno doline."]],
+        ["Jug nad dolino", ["Toplejši veter piha više, pri tleh pa je mirno."]],
+        ["Jug prodre do tal", ["Izpodrine mrzli zrak.", f"Temperatura se v eni uri dvigne za {nf(jump)}{NB}°C."]],
     ]
     return {
         "total": TOTAL, "tavg": tavg, "wind": wind, "gust": gust,
         "obsMin": obs_min, "forecast": tmins, "closest": closest,
         "scenes": scenes, "summary": summary,
         "labels": {"cold": "hladen zrak", "warm": "toplejši zrak", "calm": "pri tleh: mirno", "south": "JUG",
-                   "station": "IREICA1", "measured": f"izmerjeno {d(obs_min)}", "closest": f"najbližja: {d(closest)}",
+                   "station": "IREICA1", "measured": f"izmerjeno {d(obs_min)}", "closest": f"najbližja napoved: {d(closest)}",
                    "legend": "napoved najnižje temperature, 11 virov",
-                   "cause": ["Verjeten razlog: modeli računajo na mreži točk", "in ozke kotanje z mrzlim zrakom slabo vidijo."],
+                   "cause": ["Verjeten razlog: modeli računajo na mreži točk,", "zato ozke kotanje z mrzlim zrakom težko zaznajo."],
                    "foot": "Shematski prikaz razlage, ne meritev · postaja IREICA1 · meteorec.si",
                    "note": "To je naša razlaga. Višinskih meritev za danes nimamo.",
                    "clock": "ura", "avg": "povprečje ure", "wind": "veter", "gustl": "sunki"},
@@ -164,7 +165,7 @@ function cl(x,a,b){return x<a?a:x>b?b:x}
 function sm(x){x=cl(x,0,1);return x*x*(3-2*x)}
 function seg(t,a,b){return sm((t-a)/(b-a))}
 function lerp(a,b,x){return a+(b-a)*x}
-function fmt(v,d){var a=Math.abs(v).toFixed(d);return ((v<0&&parseFloat(a)!==0)?'−':'')+a.replace('.',',')}
+function fmt(v,d){var a=Math.abs(v).toFixed(d);return ((v<0&&parseFloat(a)!==0)?'\u2013':'')+a.replace('.',',')}
 function hex(c){return [parseInt(c.substr(1,2),16),parseInt(c.substr(3,2),16),parseInt(c.substr(5,2),16)]}
 function mix(a,b,x){a=hex(a);b=hex(b);return 'rgb('+Math.round(lerp(a[0],b[0],x))+','+Math.round(lerp(a[1],b[1],x))+','+Math.round(lerp(a[2],b[2],x))+')'}
 function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -232,7 +233,7 @@ var sumG=$('ja-sum'),sumI=[];
 D.summary.forEach(function(s,i){var y=430+i*200,g=el('g',{opacity:0},sumG);
  el('circle',{cx:100,cy:y,r:42,fill:'#fb923c'},g);var n=el('text',{x:100,y:y+17,'font-size':50,'font-weight':800,fill:'#0b1220','text-anchor':'middle'},g);n.textContent=String(i+1);
  var a=el('text',{x:170,y:y-4,'font-size':48,'font-weight':800,fill:'#f1f5ff'},g);a.textContent=s[0];
- var b=el('text',{x:170,y:y+44,'font-size':32,fill:'#a9bbdc'},g);b.textContent=s[1];sumI.push({g:g,t:35.0+i*0.9});});
+ s[1].forEach(function(l,k){var b=el('text',{x:170,y:y+44+k*40,'font-size':32,fill:'#a9bbdc'},g);b.textContent=l;});sumI.push({g:g,t:35.0+i*0.9});});
 var note=el('text',{x:540,y:1080,'font-size':28,fill:'#8da2c9','text-anchor':'middle',opacity:0},sumG);note.textContent=D.labels.note;
 
 /* naslovi prizorov */
@@ -363,8 +364,8 @@ def inline_html(d):
         f'<div class="ja-ctl"><button type="button" class="ja-b" id="ja-play" aria-label="Predvajaj">{icons}</button>'
         f'<input type="range" id="ja-scrub" min="0" max="{int(d["total"] * 10)}" value="0" step="1" aria-label="Premik po animaciji">'
         '<span class="ja-time" id="ja-time" aria-hidden="true"></span></div>'
-        '<figcaption class="ja-cap">Shematski prikaz moje razlage, ne meritev. Temperature in veter v okvirju so urna povprečja postaje IREICA1; '
-        'višinskih meritev za danes nimamo. Brez zvoka.</figcaption></figure>'
+        '<figcaption class="ja-cap">Shematski prikaz moje razlage, ne meritev. Temperature in povprečna hitrost vetra v prikazu so urna povprečja postaje IREICA1; '
+        'sunki vetra so izmerjene najvišje vrednosti. Višinskih meritev za danes nimamo. Brez zvoka.</figcaption></figure>'
         f'<ol class="ja-steps">{steps}</ol>'
         f"<script>window.JA_DATA={json.dumps(d, ensure_ascii=False, separators=(',', ':'))};{JS}</script>"
     )

@@ -64,16 +64,22 @@ Datoteke (brez zvoka, napisi so v sliki, delujejo pri izklopljenem zvoku):
 
 Isto animacijo ima članek (razdelek 01, predvajalnik z drsnikom). Generator: `tools/jug_animacija.py` (`--video` posname oba MP4; brez ročnega urejanja).
 
-Objava (FB, video objava; povezava v prvem komentarju ali v besedilu):
+Objava (FB, video objava; povezava v prvem komentarju ali v besedilu; besedilo je lektorirano 13. 12. 2026):
 
-Zakaj se je dolina včeraj v eni uri ogrela za več kot 6 stopinj? 40 sekund, brez zvoka, brez predznanja.
+Zakaj se je dolina danes v eni uri ogrela za 6 °C? 40 sekund razlage, brez zvoka in brez predznanja.
 
-Ponoči se mrzel zrak useda na dno doline kot voda v skledo. Čez dan je pri tleh mirno, nad dolino pa lahko piha toplejši jug. Ob 12.00 je prodrl do tal in izpodrinil mrzli zrak: povprečje ure z 0,5 na 6,5 °C. Večina napovedi je zadela vrh dneva, mrzle noči (–6,7 °C) pa nobena.
+Ponoči se mrzel zrak useda na dno doline kot voda v skledo. Do poldneva je pri tleh mirno, nad dolino pa lahko piha toplejši južni veter. Ob 12.00 je jug prodrl do tal in izpodrinil mrzli zrak. Povprečna temperatura ure se je z 0,5 dvignila na 6,5 °C, sunki vetra pa so dosegli 51,5 km/h.
 
-Ste tudi pri vas opazili, da se je ob jugu naenkrat naredilo toplo?
+Večina napovedi je zadela vrh dnevne temperature, mrzle noči (–6,7 °C) pa ni napovedal noben vir.
+
+Ste tudi pri vas opazili, kdaj je zapihalo in je naenkrat zadišalo po pomladi?
 
 👉 https://meteorec.si/blog/jug-ogrel-dolino-v-eni-uri-1213.html?utm_source=facebook&utm_medium=social&utm_campaign=jug-ogrel-dolino-video-1213
 
-(Shematski prikaz moje razlage, ne meritev: višinskih meritev za danes nimamo. Temperature in veter v okvirju so urna povprečja postaje IREICA1.)
+Shematski prikaz moje razlage, ne meritev. Višinskih meritev za danes nimamo. Temperature in povprečna hitrost vetra v videu so urna povprečja postaje IREICA1; sunki vetra so izmerjene najvišje vrednosti.
 
-IG podpis (krajše): Zakaj je jug dolino v eni uri ogrel z 0,5 na 6,5 °C? 40 sekund razlage, brez predznanja. Celoten članek: meteorec.si/blog (povezava v bio).
+IG podpis:
+
+Zakaj je jug dolino v eni uri ogrel z 0,5 na 6,5 °C? 40 sekund razlage, brez predznanja.
+
+Celoten članek: meteorec.si/blog
