@@ -397,6 +397,7 @@ MUTACIJE = [
     ('kamera: telefon: auto svetlost nadomesti gamo [13.12.]', 'cam-worker/termux/cam.sh', '[ -n "$g" ] && GAMMA=1', '[ -n "$g" ] && GAMMA="$GAMMA"', "test_cam_sh.py"),
     ('kamera: telefon: vir slike prebere SOURCE_URL [13.12.]', 'cam-worker/termux/cam.sh', 'curl -sS -m 30 -o "$1" "$SOURCE_URL"', 'curl -sS -m 30 -o "$1" "http://127.0.0.1:9/x"', "test_cam_sh.py"),
     ('kamera: telefon: SOURCE_URL brez ogrevalnega posnetka [13.12.]', 'cam-worker/termux/cam.sh', '[ -z "$SOURCE_URL" ] && { [ "$WARMUP" = "1" ]', 'true && { [ "$WARMUP" = "1" ]', "test_cam_sh.py"),
+    ('kamera: smer JZ: žig ni v video načinu [13.12.]', 'cam/cam.css', '.wxcam:not([data-wxcam-video]) .wxcam-frame:has(', '.wxcam .wxcam-frame:has(', "test_cam_ui.mjs"),
     ('kamera: telefon: gamma se uporabi [13.12.]', 'cam-worker/termux/cam.sh', 'args+=(-gamma "$GAMMA")', 'args+=(-gamma 1)', "test_cam_sh.py"),
     ('kamera: telefon: gamma samo dovoljene vrednosti [13.12.]', 'cam-worker/termux/cam.sh', "grep -Eq '^(0[.][5-9][0-9]?|", "grep -Eq '^(.*|", "test_cam_sh.py"),
     ('kamera: telefon: auto-level [13.12.]', 'cam-worker/termux/cam.sh', '[ "$AUTO_LEVEL" = "1" ] && args+=(-auto-level)', '[ "$AUTO_LEVEL" = "0" ] && args+=(-auto-level)', "test_cam_sh.py"),
