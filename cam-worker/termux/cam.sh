@@ -9,6 +9,7 @@
 #   CAM_URL="https://cam-upload.<racun>.workers.dev/upload"
 #   INTERVAL=300  NIGHT_INTERVAL=1200  WARMUP=1
 #   DARK_MIN=12 DARK_RETRIES=2   (temne slike: glej spodaj; DARK_MIN=0 izklopi preverjanje)
+#   FOCUS_SHOTS=3 FOCUS_WAIT=3   ostrenje: posname 3 slike in pošlje najostrejšo (potrebuje ImageMagick); privzeto 1 slika
 #   ROTATE=-90   zasuk slike v stopinjah v smeri urnega kazalca: -90 = 90° v levo, 90 = v desno, 180 = na glavo
 #                (dovoljeno: 0, 90, 180, 270 in njihovi negativi; potrebuje ImageMagick)
 # Žeton je v ~/.cam_token (ena vrstica), NIKOLI v tej skripti.
@@ -29,6 +30,8 @@ CAM_TZ="${CAM_TZ:-Europe/Ljubljana}"
 MAX_SIDE="${MAX_SIDE:-1600}"               # daljša stranica po zmanjšanju (px)
 JPEG_QUALITY="${JPEG_QUALITY:-80}"
 ROTATE="${ROTATE:-0}"                      # zasuk slike (°, v smeri urnega kazalca; -90 = v levo)
+FOCUS_SHOTS="${FOCUS_SHOTS:-1}"            # koliko slik posname za vsak posnetek; pošlje najostrejšo (1 = brez izbire)
+FOCUS_WAIT="${FOCUS_WAIT:-2}"              # sekund med ogrevalnim in pravim posnetkom ter med zaporednimi slikami
 MAX_BYTES="${MAX_BYTES:-1900000}"          # worker sprejme do 2 097 152; rezerva
 WARMUP="${WARMUP:-0}"                      # 1 = prvi posnetek zavrži (če so slike temne/prekrite)
 DARK_MIN="${DARK_MIN:-12}"                 # povprečna svetlost (0-255) pod to mejo = temna slika; 0 = ne preverjaj
@@ -38,6 +41,7 @@ TOKEN_FILE="${TOKEN_FILE:-$HOME/.cam_token}"
 LOG="${LOG:-$HOME/cam.log}"
 PIDFILE="${PIDFILE:-$HOME/.cam.pid}"
 SHOT="$HOME/.cam-shot.jpg"
+SHOT2="$HOME/.cam-shot2.jpg"
 OUT="$HOME/.cam-out.jpg"
 RESP="$HOME/.cam-resp.txt"
 
@@ -114,14 +118,52 @@ prepare() {
 # $1 = 1: prvi posnetek zavrži ne glede na WARMUP (ponovni poskus po temni sliki: kamera iz ozadja
 # ob prvem kadru pogosto še nima osvetlitve).
 take_photo() {
-  rm -f "$SHOT"
+  rm -f "$SHOT" "$SHOT2"
   if [ "$WARMUP" = "1" ] || [ "${1:-0}" = "1" ]; then
     timeout 40 termux-camera-photo -c "$CAM_ID" "$SHOT" >/dev/null 2>&1
     rm -f "$SHOT"
-    sleep 2
+    sleep "$FOCUS_WAIT"
   fi
   timeout 40 termux-camera-photo -c "$CAM_ID" "$SHOT" >>"$LOG" 2>&1
-  [ -s "$SHOT" ]
+  [ -s "$SHOT" ] || return 1
+  pick_sharpest
+  return 0
+}
+
+# Ostrenje: kamera se pri vsakem posnetku odpre znova in ostrenje včasih ne ujame. Zato FOCUS_SHOTS slik zaporedoma,
+# obdržimo najostrejšo (varianca Laplaceovega filtra na pomanjšani sivinski sliki; večja = ostreje).
+# Brez ImageMagicka se ne da izmeriti: ostane prva slika.
+sharpness() {
+  local im="" v
+  if command -v magick >/dev/null 2>&1; then im=magick
+  elif command -v convert >/dev/null 2>&1; then im=convert
+  else return 0; fi
+  v=$("$im" -define jpeg:size=800x800 "$1" -auto-orient -colorspace Gray -resize '800x800>' \
+      -morphology Convolve '3x3: 0,-1,0 -1,4,-1 0,-1,0' -format '%[fx:round(standard_deviation*100000)]' info: 2>/dev/null)
+  case "$v" in ''|*[!0-9]*) return 0 ;; esac
+  printf '%s' "$v"
+}
+
+pick_sharpest() {
+  local n=1 best cur all
+  case "$FOCUS_SHOTS" in ''|*[!0-9]*) return 0 ;; esac
+  [ "$FOCUS_SHOTS" -gt 1 ] || return 0
+  best=$(sharpness "$SHOT")
+  if [ -z "$best" ]; then log "OPOZORILO: FOCUS_SHOTS=$FOCUS_SHOTS brez ImageMagicka ni mogoč (pkg install imagemagick)"; return 0; fi
+  all="$best"
+  while [ "$n" -lt "$FOCUS_SHOTS" ]; do
+    n=$((n + 1))
+    sleep "$FOCUS_WAIT"
+    rm -f "$SHOT2"
+    timeout 40 termux-camera-photo -c "$CAM_ID" "$SHOT2" >>"$LOG" 2>&1
+    [ -s "$SHOT2" ] || continue
+    cur=$(sharpness "$SHOT2")
+    [ -n "$cur" ] || continue
+    all="$all $cur"
+    if [ "$cur" -gt "$best" ]; then mv -f "$SHOT2" "$SHOT"; best="$cur"; fi
+  done
+  rm -f "$SHOT2"
+  log "ostrina: $all (obdržim $best)"
 }
 
 upload() {
@@ -206,7 +248,7 @@ fi
 echo $$ > "$PIDFILE"
 # TERM/INT/HUP: brez tega bash EXIT trap ob ustavitvi (zaprtje Terminala, kill) ne požene.
 trap 'exit 143' TERM INT HUP
-trap 'rm -f "$PIDFILE" "$SHOT" "$OUT" "$RESP"' EXIT
+trap 'rm -f "$PIDFILE" "$SHOT" "$SHOT2" "$OUT" "$RESP"' EXIT
 
 if ! TZ="$CAM_TZ" date +%Z 2>/dev/null | grep -q '^CE' && [ "$CAM_TZ" != "Europe/Ljubljana" ]; then
   log "OPOZORILO: Termux ne pozna pasu $CAM_TZ, nočni premor bo ob napačni uri (UTC)"

@@ -190,6 +190,50 @@ check(im is not None and im.size == (80, 40) and corner_red(im) == ["zgoraj desn
 im, log = rot_run("'-90 -draw x'")
 check(im is not None and im.size == (80, 40) and "ni dovoljen" in log, "ROTATE z dodatnimi argumenti ImageMagicku se zavrne", log)
 
+print("ostrenje (FOCUS_SHOTS)")
+from PIL import ImageFilter, ImageStat
+
+
+def checker(blur):
+    im = Image.new("RGB", (400, 300))
+    px = im.load()
+    for x in range(400):
+        for y in range(300):
+            v = 200 if ((x // 8) + (y // 8)) % 2 else 40
+            px[x, y] = (v, v, v)
+    return im.filter(ImageFilter.GaussianBlur(blur)) if blur else im
+
+
+def focus_run(order, conf, **kw):
+    """order: seznam 'o' (ostra) / 'm' (megla) slik, ki jih lažna kamera vrača po vrsti."""
+    home, binp, fake, env = setup([130] * len(order), conf=conf, **kw)
+    for i, k in enumerate(order):
+        checker(0 if k == "o" else 3).save(os.path.join(fake, f"i{i}.jpg"), quality=95)
+    subprocess.run([shutil.which("bash"), SCRIPT, "--once"], env=env, capture_output=True, text=True, timeout=120)
+    calls = int((open(os.path.join(fake, "n")).read().strip() or 0)) if os.path.exists(os.path.join(fake, "n")) else 0
+    log = open(os.path.join(home, "cam.log"), encoding="utf-8").read()
+    try:
+        sent = Image.open(os.path.join(fake, "sent.jpg")).convert("L")
+        std = ImageStat.Stat(sent).stddev[0]
+    except OSError:
+        std = None
+    return calls, std, log
+
+
+calls, std, log = focus_run(["m", "o", "m"], "FOCUS_SHOTS=3\nFOCUS_WAIT=0\n")
+check(calls == 3 and std is not None and std > 70, "FOCUS_SHOTS=3: poslana je najostrejša (druga) slika", f"calls={calls} std={std}\n{log}")
+check("ostrina:" in log and "obdržim" in log, "dnevnik pove ostrine in izbrano", log)
+calls, std, log = focus_run(["o", "m", "m"], "FOCUS_SHOTS=3\nFOCUS_WAIT=0\n")
+check(calls == 3 and std is not None and std > 70, "FOCUS_SHOTS=3: prva ostra slika ostane", f"calls={calls} std={std}")
+calls, std, log = focus_run(["m", "m", "o"], "FOCUS_SHOTS=3\nFOCUS_WAIT=0\n")
+check(calls == 3 and std is not None and std > 70, "FOCUS_SHOTS=3: ostra slika je tretja", f"calls={calls} std={std}")
+calls, std, log = focus_run(["m", "o", "m"], "FOCUS_WAIT=0\n")
+check(calls == 1 and std is not None and std < 70 and "ostrina" not in log, "privzeto (FOCUS_SHOTS=1): ena slika, brez izbire", f"calls={calls} std={std}")
+calls, std, log = focus_run(["m", "o"], "FOCUS_SHOTS=abc\nFOCUS_WAIT=0\n")
+check(calls == 1 and std is not None, "neveljaven FOCUS_SHOTS: ena slika", f"calls={calls}")
+calls, std, log = focus_run(["m", "o", "m"], "FOCUS_SHOTS=3\nFOCUS_WAIT=0\n", with_im=False)
+check(calls == 1 and std is not None and "FOCUS_SHOTS" in log, "brez ImageMagicka: ena slika in opozorilo", f"calls={calls}\n{log}")
+
 print()
 if FAILS:
     print(f"NAPAKE: {len(FAILS)} od {CHECKS}")
