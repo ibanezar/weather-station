@@ -55,6 +55,7 @@ FAKE_CURL = r"""#!/bin/bash
 args=("$@"); out=""
 for ((i = 0; i < ${#args[@]}; i++)); do [ "${args[$i]}" = "-o" ] && out="${args[$((i + 1))]}"; done
 printf '%s\n' "$*" >> "$FAKE_DIR/curl.log"
+if [ -n "${FAKE_SRC_IMG:-}" ] && [[ "$*" == *"$FAKE_SRC_URL"* ]]; then cp "$FAKE_SRC_IMG" "$out"; printf '200'; exit 0; fi
 [ -n "$out" ] && echo '{"ok":true}' > "$out"
 # poslano telo (--data-binary @datoteka) shrani za preverjanje zasuka
 for ((i = 0; i < ${#args[@]}; i++)); do [ "${args[$i]}" = "--data-binary" ] && cp "${args[$((i + 1))]#@}" "$FAKE_DIR/sent.jpg"; done
@@ -272,6 +273,37 @@ curl = open(os.path.join(fake, "curl.log"), encoding="utf-8").read()
 check("X-Cam-Dark" in curl and "--data-binary" not in curl, "temna slika se ne pošlje, tudi če bi jo GAMMA posvetlil", curl)
 m3, log3, _ = mean_sent(130, "")
 check("svetlost 130/255" in log3 or "svetlost 129/255" in log3 or "svetlost 131/255" in log3, "dnevnik zapiše svetlost", log3)
+
+print("samodejna svetlost (AUTO_BRIGHT)")
+mA, logA, _ = mean_sent(60, "AUTO_BRIGHT=110\n")
+check(mA is not None and abs(mA - 110) < 12, "AUTO_BRIGHT=110: temna slika (60) se posvetli proti 110", f"{mA}")
+mB, logB, _ = mean_sent(130, "AUTO_BRIGHT=110\n")
+check(mB is not None and abs(mB - 110) < 12, "AUTO_BRIGHT=110: svetlejša slika (130) se potemni proti 110", f"{mB}")
+mC, logC, _ = mean_sent(13, "AUTO_BRIGHT=110\n")
+check(mC is not None and 50 < mC < 100, "AUTO_BRIGHT: posvetlitev je omejena (gamma največ 2,5: 13 ne doseže 110)", f"{mC}")
+mD, logD, _ = mean_sent(60, "AUTO_BRIGHT=110\nGAMMA=3\n")
+check(mD is not None and abs(mD - mA) < 3, "AUTO_BRIGHT nadomesti GAMMA", f"{mD} {mA}")
+for bad in ("300", "abc", "-5", "1;x"):
+    mb, logb, _ = mean_sent(60, f"AUTO_BRIGHT='{bad}'\n")
+    check(mb is not None and abs(mb - 60) < 3 and "AUTO_BRIGHT" in logb, f"AUTO_BRIGHT={bad} se zavrne, slika nespremenjena", f"{mb} {logb}")
+home, binp, fake, env = setup([10], conf="AUTO_BRIGHT=110\nDARK_RETRIES=0\n")
+subprocess.run([shutil.which("bash"), SCRIPT, "--once"], env=env, capture_output=True, text=True, timeout=120)
+curl = open(os.path.join(fake, "curl.log"), encoding="utf-8").read()
+check("X-Cam-Dark" in curl and "--data-binary" not in curl, "AUTO_BRIGHT ne posvetli temne slike pred preverjanjem", curl)
+
+print("vir slike (SOURCE_URL)")
+src = "http://127.0.0.1:8080/shot.jpg"
+home, binp, fake, env = setup([130], conf=f"SOURCE_URL={src}\nWARMUP=1\n")
+checker(0).save(os.path.join(fake, "src.jpg"), quality=95)
+env.update({"FAKE_SRC_IMG": os.path.join(fake, "src.jpg"), "FAKE_SRC_URL": src})
+r2 = subprocess.run([shutil.which("bash"), SCRIPT, "--once"], env=env, capture_output=True, text=True, timeout=120)
+n_cam = int(open(os.path.join(fake, "n")).read().strip()) if os.path.exists(os.path.join(fake, "n")) else 0
+sent = ImageStat.Stat(Image.open(os.path.join(fake, "sent.jpg")).convert("L")).stddev[0]
+curl = open(os.path.join(fake, "curl.log"), encoding="utf-8").read()
+check(n_cam == 0, "SOURCE_URL: termux-camera-photo se ne pokliče (tudi z WARMUP=1)", str(n_cam))
+check(sent > 70 and src in curl and "--data-binary" in curl, "SOURCE_URL: poslana je slika z naslova", f"{sent}\n{curl}")
+check(any(src in ln for ln in curl.splitlines()) and not any(src in ln and TOKEN in ln for ln in curl.splitlines()), "SOURCE_URL: žeton ne gre na naslov vira", curl)
+check(r2.returncode == 0, "SOURCE_URL: izhod 0")
 
 print()
 if FAILS:

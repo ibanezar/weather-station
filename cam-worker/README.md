@@ -105,6 +105,8 @@ INTERVAL=300          # dan: sekunde med posnetki
 NIGHT_FROM=22 NIGHT_TO=5   # nočno obdobje (ura po Europe/Ljubljana)
 NIGHT_INTERVAL=1200   # ponoči redkeje (20 min); 0 = ponoči sploh ne snema
 WARMUP=0              # 1 = prvi posnetek zavrže (če so slike temne, ker se kamera še ne prilagodi svetlobi)
+AUTO_BRIGHT=0          # ciljna povprečna svetlost 1–254 (npr. 110): vsaka slika se posvetli/potemni proti njej (gamma 0,8–2,5); nadomesti GAMMA
+SOURCE_URL=           # npr. http://127.0.0.1:8080/shot.jpg: sliko prebere iz aplikacije, ki ima kamero ves čas odprto (IP Webcam); namesto termux-camera-photo
 GAMMA=1               # posvetlitev slike po preverjanju temnih slik: 1 = brez, 1.3–1.6 za pretemne posnetke (dovoljeno 0.5–3)
 AUTO_LEVEL=0          # 1 = raztegni kontrast (ImageMagick -auto-level)
 FOCUS_SHOTS=1         # koliko slik posname za vsak posnetek; pošlje najostrejšo (npr. 3; potrebuje ImageMagick; 1 = brez izbire)
