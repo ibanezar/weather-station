@@ -6,7 +6,9 @@
  *   - GET /latest.jpg (Cache-Control 60 s, ETag, If-None-Match -> 304), /latest.json (updated, size, age_s),
  *   - CORS samo za meteorec.si, ne-dovoljen izvor ne dobi glave,
  *   - neuspel zapis arhiva nalaganja ne podre, neuspel zapis latest.jpg je 502,
- *   - temen signal (X-Cam-Dark): žeton velja, slike ne shrani, zapiše samo seen.json, latest.json pove seen/dark.
+ *   - temen signal (X-Cam-Dark): žeton velja, slike ne shrani, zapiše samo seen.json, latest.json pove seen/dark,
+ *   - časovni zdrs: admin končne točke (seznam dneva, slika iz arhiva, nalaganje mp4) z ločenim žetonom CAM_ADMIN_TOKEN,
+ *     javni /timelapse.json in /timelapse/DATUM.mp4 z Range (206/416).
  * Poganjanje: node tools/test_cam_worker.mjs
  */
 import fs from 'node:fs';
@@ -41,7 +43,25 @@ class FakeR2 {
     const m = this.meta(key, r);
     const inm = opts?.onlyIf?.get?.('If-None-Match');
     if (inm && inm === m.httpEtag) return m; // pogoj ni izpolnjen: objekt brez telesa (kot R2)
+    this.lastGetOpts = opts;
+    if (opts?.range) {
+      const { offset, length } = opts.range;
+      return { ...m, body: new Response(r.bytes.slice(offset, offset + length)).body };
+    }
     return { ...m, body: new Response(r.bytes).body };
+  }
+  // R2 list: urejeno po ključu, `limit` na stran, cursor = ključ zadnjega objekta prejšnje strani.
+  async list({ prefix = '', cursor, limit = 1000 } = {}) {
+    this.listCalls = (this.listCalls || 0) + 1;
+    const keys = [...this.store.keys()].filter(k => k.startsWith(prefix)).sort();
+    const from = cursor ? keys.findIndex(k => k > cursor) : 0;
+    const rest = from < 0 ? [] : keys.slice(from);
+    const page = rest.slice(0, limit);
+    return {
+      objects: page.map(k => this.meta(k, this.store.get(k))),
+      truncated: rest.length > limit,
+      cursor: page.length ? page[page.length - 1] : undefined,
+    };
   }
 }
 
@@ -196,6 +216,136 @@ check((await send('/latest.jpg', { method: 'POST', body: 'x' })).status === 405,
   check(lj3.status === 200 && (await lj3.json()).dark === null, 'pokvarjen seen.json: latest.json še vedno 200');
   // seen.json ni na voljo javno
   check((await send('/seen.json')).status === 404, '/seen.json ni javna pot (404)');
+}
+
+// ── časovni zdrs: admin končne točke z ločenim žetonom ──
+{
+  const ADM = 'adm-' + 'y'.repeat(40);
+  const aenv = { ...env, CAM_R2: new FakeR2(), CAM_ADMIN_TOKEN: ADM };
+  const A = (p, init = {}, e = aenv, tok = ADM) => send(p, { ...init, headers: { 'X-Cam-Admin-Token': tok, ...(init.headers || {}) } }, e);
+  const put = async (key, bytes) => aenv.CAM_R2.put(key, bytes, { httpMetadata: { contentType: 'image/jpeg' } });
+  const mp4 = (n = 5000, fill = 3) => { const b = new Uint8Array(n).fill(fill); b.set([0, 0, 0, 0x18, 0x66, 0x74, 0x79, 0x70, 0x69, 0x73, 0x6f, 0x6d], 0); return b; };
+
+  // zaprtost
+  check((await send('/admin/day?datum=2026-12-12', {}, { ...env, CAM_ADMIN_TOKEN: undefined })).status === 503, 'admin brez secreta CAM_ADMIN_TOKEN: 503');
+  check((await A('/admin/day?datum=2026-12-12', {}, aenv, 'napacen')).status === 401, 'admin z napačnim žetonom: 401');
+  check((await send('/admin/day?datum=2026-12-12', {}, aenv)).status === 401, 'admin brez glave: 401');
+  check((await A('/admin/day?datum=2026-12-12', {}, aenv, env.CAM_TOKEN)).status === 401, 'žeton telefona (CAM_TOKEN) NE odpre admin poti: 401');
+  {
+    const res = await send('/upload', { method: 'POST', headers: { 'X-Cam-Token': ADM, 'Content-Type': 'image/jpeg' }, body: jpeg() }, aenv);
+    check(res.status === 401, 'admin žeton NE odpre nalaganja slik: 401');
+  }
+  check((await A('/admin/neznano')).status === 404, 'neznana admin pot (z veljavnim žetonom): 404');
+
+  // seznam dneva
+  for (const k of ['archive/2026/12/12/0905.jpg', 'archive/2026/12/12/0800.jpg', 'archive/2026/12/12/1215.jpg',
+                   'archive/2026/12/11/2355.jpg', 'archive/2026/12/13/0000.jpg', 'archive/2026/12/12/skrito.txt']) await put(k, jpeg(3000));
+  {
+    const res = await A('/admin/day?datum=2026-12-12');
+    const j = await res.json();
+    check(res.status === 200 && j.datum === '2026-12-12', '/admin/day: 200 z datumom');
+    check(JSON.stringify(j.frames.map(f => f.key)) === JSON.stringify(['archive/2026/12/12/0800.jpg', 'archive/2026/12/12/0905.jpg', 'archive/2026/12/12/1215.jpg']),
+      '/admin/day: samo slike tistega dne, urejene po času (' + j.frames.map(f => f.key.slice(-8)).join(',') + ')');
+    check(j.frames.every(f => f.size === 3000), '/admin/day: vsaka slika ima velikost');
+    check(res.headers.get('Cache-Control') === 'no-store' && !res.headers.get('Access-Control-Allow-Origin'), '/admin/day: no-store in brez CORS');
+  }
+  for (const bad of ['', '2026-13-01', '2026-02-30', '12.12.2026', '2026-12-12/../x', '1999-01-01', '2026-1-1']) {
+    check((await A('/admin/day?datum=' + encodeURIComponent(bad))).status === 400, `/admin/day z neveljavnim datumom »${bad}«: 400`);
+  }
+  check((await A('/admin/day')).status === 400, '/admin/day brez datuma: 400');
+  check((await A('/admin/day?datum=2026-12-12', { method: 'POST', body: 'x' })).status === 405, 'POST /admin/day: 405');
+  check((await (await A('/admin/day?datum=2026-12-20')).json()).frames.length === 0, 'dan brez slik: prazen seznam, ne napaka');
+  {
+    // več kot ena stran R2 (1000): seznam mora prebrati vse strani
+    const big = new FakeR2();
+    for (let i = 0; i < 1100; i++) big.store.set(`archive/2026/12/14/${String(Math.floor(i / 60)).padStart(2, '0')}${String(i % 60).padStart(2, '0')}.jpg`, { bytes: new Uint8Array(10), etag: 'e', uploaded: new Date() });
+    const j = await (await A('/admin/day?datum=2026-12-14', {}, { ...aenv, CAM_R2: big })).json();
+    check(j.frames.length === 1100 && big.listCalls === 2, 'seznam dneva prebere vse strani R2 (1100 slik v 2 klicih)');
+  }
+
+  // slika iz arhiva
+  {
+    const res = await A('/admin/archive?key=' + encodeURIComponent('archive/2026/12/12/0905.jpg'));
+    const buf = Buffer.from(await res.arrayBuffer());
+    check(res.status === 200 && res.headers.get('Content-Type') === 'image/jpeg' && buf.length === 3000 && buf[0] === 0xff, '/admin/archive: vrne sliko');
+    check((await A('/admin/archive?key=' + encodeURIComponent('archive/2026/12/12/0001.jpg'))).status === 404, '/admin/archive: ni slike = 404');
+    for (const bad of ['latest.jpg', 'seen.json', 'archive/../seen.json', 'archive/2026/12/12/0905.jpg/../../x', 'timelapse/2026-12-12.mp4', 'archive/2026/12/12/skrito.txt', '']) {
+      check((await A('/admin/archive?key=' + encodeURIComponent(bad))).status === 400, `/admin/archive s ključem »${bad}«: 400 (samo slike iz arhiva)`);
+    }
+  }
+
+  // nalaganje posnetka
+  {
+    const up = (body, d = '2026-12-12', init = {}) => A('/admin/timelapse?datum=' + d, { method: 'PUT', body, ...init });
+    const body = mp4(6000);
+    const res = await up(body);
+    const j = await res.json();
+    check(res.status === 200 && j.ok && j.key === 'timelapse/2026-12-12.mp4' && j.size === 6000, 'PUT /admin/timelapse: 200 {ok, key, size}');
+    check(aenv.CAM_R2.store.get('timelapse/2026-12-12.mp4').contentType === 'video/mp4', 'posnetek se shrani kot video/mp4');
+    check((await up(new Uint8Array(6000).fill(1))).status === 400, 'telo, ki ni MP4: 400');
+    check((await up(mp4(200))).status === 400, 'premajhno telo: 400');
+    check((await up(jpeg(6000))).status === 400, 'JPEG kot posnetek: 400');
+    check((await up(mp4(6000), '2026-02-30')).status === 400, 'neveljaven datum: 400');
+    check((await up(mp4(25 * 1024 * 1024 + 1))).status === 413, 'večje od 25 MB: 413');
+    check((await up(mp4(6000), '2026-12-12', { method: 'POST' })).status === 405, 'POST namesto PUT: 405');
+    {
+      const big = mp4(25 * 1024 * 1024 + 8192);
+      const stream = new ReadableStream({ start(c) { for (let i = 0; i < big.length; i += 65536) c.enqueue(big.slice(i, i + 65536)); c.close(); } });
+      const r = await A('/admin/timelapse?datum=2026-12-12', { method: 'PUT', duplex: 'half', body: stream });
+      check(r.status === 413, 'večje od 25 MB brez Content-Length (pretok): 413');
+    }
+    check((await A('/admin/timelapse?datum=2026-12-12', { method: 'PUT', body: mp4(6000) }, aenv, 'napacen')).status === 401, 'nalaganje posnetka z napačnim žetonom: 401');
+    check(Buffer.from(aenv.CAM_R2.store.get('timelapse/2026-12-12.mp4').bytes).equals(Buffer.from(body)), 'zavrnjena nalaganja ne povozijo shranjenega posnetka');
+    const flaky = new FakeR2(); flaky.failKeys.add('timelapse/*');
+    check((await A('/admin/timelapse?datum=2026-12-12', { method: 'PUT', body: mp4(6000) }, { ...aenv, CAM_R2: flaky })).status === 500, 'odpoved R2 pri nalaganju: 500 (ne 200)');
+  }
+
+  // javni seznam in strežba
+  {
+    const pub = { ...aenv, CAM_R2: new FakeR2() };
+    check((await (await send('/timelapse.json', {}, pub)).json()).days.length === 0, '/timelapse.json brez posnetkov: {days:[]} (ne 404)');
+    for (const d of ['2026-12-10', '2026-12-12', '2026-12-11']) await pub.CAM_R2.put(`timelapse/${d}.mp4`, mp4(4000), { httpMetadata: { contentType: 'video/mp4' } });
+    await pub.CAM_R2.put('timelapse/skrito.txt', new Uint8Array(5), {});
+    await pub.CAM_R2.put('archive/2026/12/12/0905.jpg', jpeg(3000), {});
+    const res = await send('/timelapse.json', { headers: { Origin: 'https://meteorec.si' } }, pub);
+    const j = await res.json();
+    check(res.status === 200 && j.days.map(d => d.date).join() === '2026-12-12,2026-12-11,2026-12-10', '/timelapse.json: najnovejši dan prvi, brez tujih ključev (' + j.days.map(d => d.date) + ')');
+    check(j.days[0].url === '/timelapse/2026-12-12.mp4' && j.days[0].size === 4000, '/timelapse.json: url in velikost');
+    check(res.headers.get('Access-Control-Allow-Origin') === 'https://meteorec.si' && res.headers.get('Cache-Control') === 'public, max-age=300', '/timelapse.json: CORS in predpomnilnik 5 min');
+    check(!(await (await send('/timelapse.json', {}, pub)).text()).includes('archive'), '/timelapse.json ne izda poti arhiva');
+
+    const full = await send('/timelapse/2026-12-12.mp4', { headers: { Origin: 'https://meteorec.si' } }, pub);
+    const fb = Buffer.from(await full.arrayBuffer());
+    check(full.status === 200 && full.headers.get('Content-Type') === 'video/mp4' && fb.length === 4000, 'GET posnetka: 200 video/mp4, cela datoteka');
+    check(full.headers.get('Accept-Ranges') === 'bytes' && full.headers.get('Content-Length') === '4000', 'GET posnetka: Accept-Ranges in Content-Length');
+    check(full.headers.get('Cross-Origin-Resource-Policy') === 'cross-origin' && full.headers.get('Cache-Control') === 'public, max-age=3600', 'GET posnetka: CORP in predpomnilnik');
+    const head = await send('/timelapse/2026-12-12.mp4', { method: 'HEAD' }, pub);
+    check(head.status === 200 && head.headers.get('Content-Length') === '4000', 'HEAD posnetka: 200 z velikostjo');
+
+    const R = (r, d = '2026-12-12') => send(`/timelapse/${d}.mp4`, { headers: { Range: r } }, pub);
+    let r = await R('bytes=0-99');
+    check(r.status === 206 && r.headers.get('Content-Range') === 'bytes 0-99/4000' && (await r.arrayBuffer()).byteLength === 100, 'Range 0-99: 206, Content-Range 0-99/4000, 100 bajtov');
+    r = await R('bytes=3900-');
+    check(r.status === 206 && r.headers.get('Content-Range') === 'bytes 3900-3999/4000' && r.headers.get('Content-Length') === '100', 'Range od 3900 do konca: 206');
+    r = await R('bytes=-50');
+    check(r.status === 206 && r.headers.get('Content-Range') === 'bytes 3950-3999/4000', 'Range zadnjih 50 bajtov: 206');
+    r = await R('bytes=3990-99999');
+    check(r.status === 206 && r.headers.get('Content-Range') === 'bytes 3990-3999/4000', 'Range čez konec se skrajša na velikost: 206');
+    r = await R('bytes=4000-');
+    check(r.status === 416 && r.headers.get('Content-Range') === 'bytes */4000', 'Range za koncem: 416 z Content-Range */4000');
+    r = await R('bytes=0-1,5-6');
+    check(r.status === 200 && (await r.arrayBuffer()).byteLength === 4000, 'več območij naenkrat: celotna datoteka (200)');
+    r = await R('items=0-5');
+    check(r.status === 200, 'neznana enota Range: celotna datoteka (200)');
+    r = await R('bytes=50-10');
+    check(r.status === 200, 'Range z obrnjenim območjem: celotna datoteka (200)');
+    check((await send('/timelapse/2026-12-09.mp4', {}, pub)).status === 404, 'posnetka ni: 404');
+    check((await send('/timelapse/2026-02-30.mp4', {}, pub)).status === 404, 'neveljaven datum v poti: 404');
+    check((await send('/timelapse/skrito.txt', {}, pub)).status === 404, 'tuja pot pod /timelapse/: 404');
+    check((await send('/timelapse/2026-12-12.mp4', { method: 'POST', body: 'x' }, pub)).status === 405, 'POST posnetka: 405');
+    const pre = await send('/timelapse/2026-12-12.mp4', { method: 'OPTIONS', headers: { Origin: 'https://meteorec.si', 'Access-Control-Request-Headers': 'range' } }, pub);
+    check(pre.status === 204 && /Range/.test(pre.headers.get('Access-Control-Allow-Headers') || ''), 'OPTIONS: Range je dovoljen glavi');
+  }
 }
 
 // ── prazen bucket ──

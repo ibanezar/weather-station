@@ -6,15 +6,18 @@ prek workerja `cam-upload`. Stran meteorec.si (GitHub Pages) prikazuje zadnjo sl
 ```
 telefon (cam.sh) ──POST /upload──▶ worker cam-upload ──▶ R2 meteorec-cam
                                         │                 ├─ latest.jpg
-meteorec.si (cam/cam.js) ◀──GET latest.json, latest.jpg   └─ archive/YYYY/MM/DD/HHMM.jpg (30 dni)
+meteorec.si (cam/cam.js) ◀──GET latest.json, latest.jpg   ├─ archive/YYYY/MM/DD/HHMM.jpg (30 dni)
+                                                          └─ timelapse/YYYY-MM-DD.mp4 (dnevni posnetek, 30 dni)
+GitHub Actions (cam-timelapse.yml) ──GET /admin/day, /admin/archive, PUT /admin/timelapse──▶ worker
 ```
 
 | Mapa / datoteka | Kaj je |
 | --- | --- |
 | `cam-worker/worker.js`, `wrangler.toml` | worker (JS, brez odvisnosti) |
 | `cam-worker/termux/cam.sh`, `start-cam.sh` | skripta za telefon in zagon ob bootu |
-| `cam/cam.js`, `cam/cam.css` | komponenta za stran (še ni vstavljena v noben HTML, glej spodaj) |
-| `tools/test_cam_worker.mjs` | test workerja (v `parity.yml`) |
+| `cam/cam.js`, `cam/cam.css` | komponenta za stran (vstavljena na naslovnico, glej razdelek 3) |
+| `tools/build_cam_timelapse.py`, `.github/workflows/cam-timelapse.yml` | dnevni časovni zdrs (razdelek 6) |
+| `tools/test_cam_worker.mjs`, `test_cam_timelapse.py`, `test_cam_sh.py`, `test_cam_night.py` | testi (v `parity.yml`) |
 | `tools/test_cam_ui.mjs` | test komponente v brskalniku (ročno, Playwright) |
 
 ## 1. Cloudflare (enkrat, iz te mape)
@@ -161,6 +164,47 @@ Komponenta je v `cam/` in je **vstavljena na naslovnico** (`index.html`, v hero 
 
 ## 5. Zasebnost
 
-- Slika je **javna** (`/latest.jpg` brez prijave), arhiv se hrani 30 dni. Kamero usmeri tako, da ni prepoznavnih oseb, registrskih tablic ali tujih zasebnih prostorov.
+- Slika je **javna** (`/latest.jpg` brez prijave), arhiv se hrani 30 dni; dnevni časovni zdrs (`/timelapse/*.mp4`) je prav tako javen in iz istih slik. Kamero usmeri tako, da ni prepoznavnih oseb, registrskih tablic ali tujih zasebnih prostorov.
 - EXIF (lokacija) se izbriše na telefonu, ne v workerju: če kdaj nalagaš sliko drugače kot s `cam.sh`, jo najprej počisti (`convert in.jpg -strip out.jpg`).
 - Kamera naj ne gleda v notranjost hiše (zasebno, kot notranje meritve postaje) ali na sosedovo dvorišče.
+
+## 6. Časovni zdrs (dnevni posnetek)
+
+Vsak dan ~02:20 UTC (`cam-timelapse.yml`; GitHubov cron zamuja ure, zato poskusi zadnje tri zaključene dneve) skript
+`tools/build_cam_timelapse.py` iz arhiva sestavi MP4 zaključenega dne in ga naloži nazaj (`timelapse/YYYY-MM-DD.mp4`):
+slike prebere prek `GET /admin/day` in `/admin/archive`, temne (svetlost < 12/255) zavrže, doda uro in datum, ffmpeg
+(H.264, `yuv420p`, `faststart`: predvaja tudi iPhone) pa sestavi posnetek (~12 kadrov/s; pričakuj nekaj MB). Dan z manj kot
+12 svetlimi slikami se preskoči. Stran (`cam/cam.js`) prebere javni `/timelapse.json` in pokaže gumb »Časovni zdrs«;
+`<video>` se ustvari šele po kliku.
+
+**Nastavitev (enkrat), ločen žeton od telefonskega** (kdor ukrade telefon, ne more brati arhiva ali pisati posnetkov):
+
+```bash
+# 1. nov žeton (Windows brez openssl: node ukaz); shrani ga v upravljalnik gesel, ne v klepet in ne v repozitorij
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+
+# 2. na worker (iz mape cam-worker), nato ponovno objavi worker
+npx wrangler secret put CAM_ADMIN_TOKEN
+npx wrangler deploy
+
+# 3. brisanje posnetkov po 30 dneh (arhiv slik že ima svoje pravilo)
+npx wrangler r2 bucket lifecycle add meteorec-cam timelapse-30d timelapse/ --expire-days 30
+npx wrangler r2 bucket lifecycle list meteorec-cam
+```
+
+4. GitHub → Settings → Secrets and variables → Actions → **New repository secret**: ime `CAM_ADMIN_TOKEN`, isti niz kot na workerju.
+5. Actions → »Časovni zdrs kamere« → Run workflow (prazen `datum` = manjkajoči dnevi; `datum` = določen dan, `force` = znova).
+
+Brez secreta na GitHubu tek pade (rdeč), brez secreta na workerju so admin poti zaprte (503). Poti `/admin/*` odpre samo
+`CAM_ADMIN_TOKEN` (žeton telefona ne); `/admin/archive` sprejme samo ključe `archive/LLLL/MM/DD/HHMM.jpg`.
+Posnetek `GET /timelapse/YYYY-MM-DD.mp4` je javen, s podporo Range (206/416).
+
+Lokalni preizkus brez nalaganja (ffmpeg in Pillow na računalniku):
+
+```bash
+CAM_ADMIN_TOKEN=… python3 tools/build_cam_timelapse.py --datum 2026-12-12 --no-upload --out ./zdrs
+```
+
+Varuh svežine (`freshness-watch.yml`) doda vrstico »Kamera: časovni zdrs«, ko je v `/timelapse.json` vsaj en dan: opozori,
+če od konca najnovejšega dneva mine > 72 h. **Ni preizkušeno v živo:** pravi R2 (`list`, `range`), pravi tek v GitHub Actions
+in ffmpeg na njihovem strežniku (preizkušeno je z lažnim R2, lokalnim ffmpeg in Chromiumom).

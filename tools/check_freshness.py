@@ -270,14 +270,24 @@ def worker_health(fetch=None):
 CAM = "https://cam-upload.filip-eremita.workers.dev"
 CAM_SEEN_MAX_H = 3     # telefon pošlje sliko ali temen signal vsaj na 20 min (noč) / 5 min (dan)
 CAM_IMAGE_MAX_H = 30   # prava (svetla) slika vsaj enkrat na dan; pozimi je zadnja ~16:00, prva ~8:00 (16 h)
+# Časovni zdrs (cam-timelapse.yml, vsak dan ~02:20 UTC, poskusi zadnje tri zaključene dneve): od KONCA najnovejšega dneva
+# s posnetkom sme preteči največ 72 h. Normalno je najnovejši dan včerajšnji (starost ob pregledu 7-18 h) ali, če je cron
+# zamudil, predvčerajšnji (do ~32 h); en ali dva dneva brez posnetka (padel tek, dan brez svetlih slik) ne sprožita
+# alarma, tretji zaporedni dan brez posnetka pa.
+CAM_TIMELAPSE_MAX_H = 72
 
 
-def camera_health(fetch=None):
-    """Zdravje vremenske kamere iz cam-upload /latest.json (glej cam-worker/worker.js). Dve vrstici:
+def camera_health(fetch=None, fetch_timelapse=False, now=None):
+    """Zdravje vremenske kamere iz cam-upload /latest.json (glej cam-worker/worker.js). Do tri vrstice:
       - »telefon pošilja«: starost zadnjega STIKA (`seen`: slika ali temen signal X-Cam-Dark). Telefon ob temni
         sliki ne pošlje slike, a javi, da je živ, zato to vrstico ponoči in ob zakriti leči ne zbudi.
       - »svetla slika«: starost zadnje prave slike (`age_s`). Ujame zakrito lečo ali kamero brez osvetlitve, ki traja dan.
-    Starejši worker (brez `seen`) javi samo `age_s`, ki je tedaj tudi zadnji stik. `fetch` je za teste."""
+      - »časovni zdrs« (samo če je funkcija v uporabi, torej javni /timelapse.json vrne vsaj en dan): starost najnovejšega
+        dneva s posnetkom. Brez posnetkov (funkcija še ni nastavljena, secret CAM_ADMIN_TOKEN) vrstice ni: tedaj tek
+        cam-timelapse.yml pade (rdeč) in to je opozorilo; nastavitev se ne šteje za okvaro kamere.
+    Starejši worker (brez `seen`) javi samo `age_s`, ki je tedaj tudi zadnji stik.
+    `fetch` in `fetch_timelapse` (funkcija, ki vrne slovar /timelapse.json, ali None) sta za teste; ob `fetch=None` se
+    oba prebereta z omrežja, ob podanem `fetch` brez `fetch_timelapse` časovnega zdrsa ne preverja. `now`: za teste."""
     try:
         if fetch is None:
             import urllib.request
@@ -302,7 +312,40 @@ def camera_health(fetch=None):
         age = round(age, 1)
         out.append({"name": name, "path": "/latest.json (cam-upload)", "status": "stale" if age > max_h else "ok",
                     "age_h": age, "max_h": max_h, "hint": hint if age > max_h else "ok", "updated": f"pred {fmt_age(age)}"})
+    tl = _timelapse_row(fetch, fetch_timelapse, now)
+    if tl:
+        out.append(tl)
     return out
+
+
+def _timelapse_row(fetch, fetch_timelapse, now):
+    """Vrstica »časovni zdrs« ali None (ni posnetkov / ni bilo mogoče prebrati: to ni okvara kamere)."""
+    try:
+        if fetch_timelapse is False:
+            if fetch is not None:
+                return None
+            import urllib.request
+            with urllib.request.urlopen(urllib.request.Request(f"{CAM}/timelapse.json", headers={"User-Agent": WORKER_UA}), timeout=20) as r:
+                data = json.load(r)
+        else:
+            data = fetch_timelapse() if fetch_timelapse else None
+        dates = sorted(d["date"] for d in (data or {}).get("days", []) if isinstance(d, dict) and isinstance(d.get("date"), str))
+        if not dates:
+            return None
+        from zoneinfo import ZoneInfo
+        tz = ZoneInfo("Europe/Ljubljana")
+        newest = datetime.date.fromisoformat(dates[-1])
+        end = datetime.datetime.combine(newest + datetime.timedelta(days=1), datetime.time(0, 0), tz)
+        # v UTC: odštevanje dveh časov z istim tzinfo je »stensko« in ob prehodu na zimski/poletni čas zamakne uro
+        age = round(((now or datetime.datetime.now(tz)).astimezone(datetime.timezone.utc) - end.astimezone(datetime.timezone.utc)).total_seconds() / 3600, 1)
+    except Exception:  # noqa: BLE001
+        return None
+    stale = age > CAM_TIMELAPSE_MAX_H
+    return {"name": "Kamera: časovni zdrs", "path": "/timelapse.json (cam-upload)", "status": "stale" if stale else "ok",
+            "age_h": max(age, 0.0), "max_h": CAM_TIMELAPSE_MAX_H,
+            "hint": ("zadnji posnetek je za dan " + dates[-1] + ": poglej tek »Časovni zdrs kamere« (cam-timelapse.yml), secret CAM_ADMIN_TOKEN; "
+                     "ali telefon ta dva dni ni pošiljal svetlih slik?") if stale else "ok",
+            "updated": f"dan {dates[-1]}"}
 
 
 def fmt_age(h):

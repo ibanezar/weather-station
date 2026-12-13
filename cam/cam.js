@@ -24,6 +24,16 @@
  *     je −12° ob 17:28). Višina sonca je izračun za postajo (isti NOAA/Meeus kot tools/sonce_horizont.py),
  *     ne ura, ker se čas mraka čez leto spreminja. Atributa na elementu: data-night-alt (ena meja
  *     v stopinjah za zjutraj in zvečer), data-always (brez skrivanja).
+ *   - ČASOVNI ZDRS (13. 12. 2026): delovni tok cam-timelapse.yml vsak dan sestavi posnetek zaključenega
+ *     dne (timelapse/YYYY-MM-DD.mp4 na istem workerju). Ko je kartica na zaslonu, se enkrat prebere javni
+ *     /timelapse.json (največ na 6 ur, ob napaki na 10 min); če so dnevi, se na sliki pokaže gumb
+ *     »Časovni zdrs« (prekrit znotraj okvirja: brez premika postavitve). <video> se ustvari šele po
+ *     kliku (nič se ne prenese vnaprej), brez zvoka, v zanki; ob prefers-reduced-motion se ne zažene sam.
+ *     Okvir ostane enak (video je v njem vsebovan, object-fit: contain, na črnem): odpiranje in zapiranje
+ *     ne premakneta strani, na širokem zaslonu (21/9) ima video črna robova, na telefonu (4/3) ga zapolni.
+ *     Ob več dneh je v video načinu izbirnik dneva (največ 7), »Nazaj na sliko« (ali Esc) vrne živo
+ *     sliko. Ko kartica ni v vidnem polju ali je zavihek skrit, se video ustavi. Naslov videa se sestavi
+ *     iz datuma (YYYY-MM-DD, preverjen), ne iz polja `url` odgovora.
  */
 (() => {
   'use strict';
@@ -41,6 +51,10 @@
   const DUSK_ALT_DEG = -12;    // zvečer: kartica se skrije, ko sonce pade pod to mejo
   const RISING_PROBE_MS = 5 * 60 * 1000;
   const NIGHT_CHECK_MS = 60 * 1000;
+  const TL_REFRESH_MS = 6 * 60 * 60 * 1000;   // seznam posnetkov se spremeni enkrat na dan
+  const TL_RETRY_MS = 10 * 60 * 1000;
+  const TL_MAX_DAYS = 7;
+  const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
   const DEFAULT_ALT = 'Zadnja slika vremenske kamere v Rečici ob Savinji: nebo in pokrajina';
 
   const fmtClock = new Intl.DateTimeFormat('sl-SI', { timeZone: TZ, hour: 'numeric', minute: '2-digit', hourCycle: 'h23' });
@@ -159,6 +173,29 @@
       imgFailed: false,
     };
 
+    // Časovni zdrs: gumb in izbirnik sta prekrita znotraj okvirja (position:absolute), da pojav gumba ne premakne postavitve.
+    const tl = { days: null, at: 0, failedAt: 0, loading: false, open: false, idx: 0 };
+    const tlBtn = document.createElement('button');
+    tlBtn.type = 'button';
+    tlBtn.className = 'wxcam-pill wxcam-tl-open';
+    tlBtn.hidden = true;
+    tlBtn.textContent = '▶ Časovni zdrs';
+    tlBtn.setAttribute('aria-label', 'Predvajaj časovni zdrs kamere za zadnji dan');
+    const tlBar = document.createElement('div');
+    tlBar.className = 'wxcam-tl-bar';
+    tlBar.hidden = true;
+    const tlSel = document.createElement('select');
+    tlSel.className = 'wxcam-pill wxcam-tl-day';
+    tlSel.setAttribute('aria-label', 'Dan časovnega zdrsa');
+    const tlClose = document.createElement('button');
+    tlClose.type = 'button';
+    tlClose.className = 'wxcam-pill wxcam-tl-close';
+    tlClose.textContent = '✕ Nazaj na sliko';
+    tlClose.setAttribute('aria-label', 'Nazaj na sliko v živo');
+    tlBar.append(tlSel, tlClose);
+    frame.append(tlBtn, tlBar);
+    let video = null;
+
     const active = () => st.inView && !document.hidden;
     const ageNow = () => (st.meta ? st.meta.ageMs + (Date.now() - st.meta.fetchedAt) : Infinity);
 
@@ -168,6 +205,7 @@
       link.hidden = !showImg;
       msg.hidden = showImg;
       if (!showImg) msg.textContent = text;
+      if (tl.open) return;   // med časovnim zdrsom naslov kaže dan posnetka
       timeEl.textContent = time || '';
       if (title) timeEl.title = title; else timeEl.removeAttribute('title');
     }
@@ -235,6 +273,105 @@
       }
     }
 
+    /** »Včeraj« ali »11. 12.« (ljubljanski dan); datum je že preverjen z DATE_RE. */
+    function dayLabel(date) {
+      if (date === fmtKey.format(new Date(Date.now() - 86400000))) return 'Včeraj';
+      const [, m, d] = date.split('-').map(Number);
+      return `${d}. ${m}.`;
+    }
+
+    function paintTl() {
+      const days = tl.days || [];
+      tlBtn.hidden = days.length === 0;
+      tlSel.replaceChildren(...days.map((d, i) => {
+        const o = document.createElement('option');
+        o.value = String(i);
+        o.textContent = dayLabel(d.date);
+        return o;
+      }));
+      tlSel.hidden = days.length < 2;
+      if (tl.open) tlSel.value = String(tl.idx);
+    }
+
+    async function loadTimelapse() {
+      const now = Date.now();
+      if (tl.loading) return;
+      if (tl.days && now - tl.at < TL_REFRESH_MS) return;
+      if (tl.failedAt && now - tl.failedAt < TL_RETRY_MS) return;
+      tl.loading = true;
+      const ctl = new AbortController();
+      const t = setTimeout(() => ctl.abort(), FETCH_TIMEOUT_MS);
+      try {
+        const res = await fetch(`${base}/timelapse.json`, { signal: ctl.signal });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const j = await res.json();
+        tl.days = (Array.isArray(j.days) ? j.days : [])
+          .filter((d) => d && typeof d.date === 'string' && DATE_RE.test(d.date))
+          .slice(0, TL_MAX_DAYS);
+        tl.at = Date.now();
+        tl.failedAt = 0;
+      } catch (_) {
+        tl.failedAt = Date.now();   // stari seznam (če je) ostane; gumba brez seznama ni
+      } finally {
+        clearTimeout(t);
+        tl.loading = false;
+      }
+      paintTl();
+    }
+
+    function playDay(idx) {
+      const day = tl.days && tl.days[idx];
+      if (!day) return;
+      tl.idx = idx;
+      tlSel.value = String(idx);
+      if (!video) {
+        video = document.createElement('video');
+        video.className = 'wxcam-video';
+        video.controls = true;
+        video.muted = true;
+        video.loop = true;
+        video.playsInline = true;
+        video.setAttribute('playsinline', '');
+        video.preload = 'metadata';
+        video.addEventListener('error', () => {
+          if (!tl.open) return;
+          closeVideo();
+          timeEl.textContent = 'Posnetka ni mogoče predvajati';
+        });
+        frame.appendChild(video);
+      }
+      video.setAttribute('aria-label', `Časovni zdrs kamere, ${dayLabel(day.date)}`);
+      video.src = `${base}/timelapse/${day.date}.mp4`;
+      timeEl.textContent = `Časovni zdrs · ${dayLabel(day.date)}`;
+      timeEl.removeAttribute('title');
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduced) { const p = video.play(); if (p && p.catch) p.catch(() => {}); }
+    }
+
+    function openVideo() {
+      if (!tl.days || !tl.days.length) return;
+      tl.open = true;
+      root.dataset.wxcamVideo = '1';
+      tlBar.hidden = false;
+      playDay(0);
+      tlClose.focus();
+    }
+
+    function closeVideo() {
+      if (!tl.open) return;
+      tl.open = false;
+      delete root.dataset.wxcamVideo;
+      tlBar.hidden = true;
+      if (video) { video.pause(); video.removeAttribute('src'); video.load(); }
+      render();
+      if (!tlBtn.hidden) tlBtn.focus();
+    }
+
+    tlBtn.addEventListener('click', openVideo);
+    tlClose.addEventListener('click', closeVideo);
+    tlSel.addEventListener('change', () => playDay(Number(tlSel.value)));
+    root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && tl.open) closeVideo(); });
+
     function schedule(delay) {
       clearTimeout(st.timer);
       if (active()) st.timer = setTimeout(refresh, delay);
@@ -251,6 +388,7 @@
         st.fails += 1;
       }
       render();
+      loadTimelapse();   // največ enkrat na 6 h in samo ko je kartica na zaslonu (refresh teče samo takrat)
       // Ob napaki 30 s, 60 s, 2 min … do običajnih 5 min; nikoli pogosteje kot na pol minute.
       schedule(st.fails ? Math.min(POLL_MS, 30000 * 2 ** (st.fails - 1)) : POLL_MS);
     }
@@ -259,6 +397,7 @@
       clearInterval(st.tick);
       if (!active()) {
         clearTimeout(st.timer);
+        if (video && !video.paused) video.pause();   // video ne teče za zaslonom ali v skritem zavihku
         return;
       }
       st.tick = setInterval(render, TICK_MS);
@@ -276,7 +415,7 @@
     function dayNight() {
       const night = root.dataset.always === undefined && isNight(Date.now(), nightLimit);
       if (night === (root.dataset.wxcamNight !== undefined)) return;
-      if (night) root.dataset.wxcamNight = '1';
+      if (night) { closeVideo(); root.dataset.wxcamNight = '1'; }
       else delete root.dataset.wxcamNight;
       if (!('IntersectionObserver' in window)) { st.inView = !night; sync(); }
     }

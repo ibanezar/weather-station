@@ -359,3 +359,10 @@ jobs:
 
       - name: Test skripte telefona (cam.sh, zaznava temnih slik, lažna kamera in curl)
         run: python3 tools/test_cam_sh.py
+
+      # ffmpeg je na ubuntu-latest običajno že nameščen; test sestavljanja posnetka ga zahteva (v CI se brez njega ne preskoči, ampak pade).
+      - name: Test časovnega zdrsa kamere (tools/build_cam_timelapse.py, pravi ffmpeg in Pillow)
+        run: |
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+          pip install Pillow --quiet
+          python3 tools/test_cam_timelapse.py
