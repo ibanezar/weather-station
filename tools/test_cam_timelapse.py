@@ -142,7 +142,7 @@ if HAVE_FFMPEG:
         info = json.loads(subprocess.run(
             ["ffprobe", "-v", "error", "-count_frames", "-select_streams", "v:0", "-show_entries",
              "stream=codec_name,pix_fmt,width,height,nb_read_frames", "-of", "json", path], capture_output=True, text=True).stdout)["streams"][0]
-        check(info["codec_name"] == "h264" and info["pix_fmt"] == "yuv420p", "H.264, yuv420p (predvaja tudi iPhone)")
+        check(info["codec_name"] == "h264" and info["pix_fmt"] == "yuv420p", "H.264, yuv420p (predvaja tudi iPhone) [ffprobe: %r]" % (info,))
         check((int(info["width"]), int(info["height"])) == (960, 720), "mere 960×720")
         check(int(info["nb_read_frames"]) == 40, f"40 svetlih kadrov v posnetku, 10 temnih zavrženih ({info['nb_read_frames']})")
         check(len(data) < 3 * 1024 * 1024, f"majhen posnetek ({len(data) // 1024} kB)")
