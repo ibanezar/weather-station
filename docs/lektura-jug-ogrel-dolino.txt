@@ -1,0 +1,106 @@
+Jug je dolino v eni uri ogrel z –1 na 6 °C
+
+META OPIS: Z –1,2 na 6,3 °C v eni uri in sunki do 51,5 km/h: kako je jug prepihal dolino in kaj so o tem napovedali modeli.
+
+UVOD
+V Rečici je bilo v nedeljo v zapisu od 12.00 do 13.00 najprej –1,2 °C, nato 6,3 °C: v eni uri se je ogrelo za 7,5 °C. Ob tem je zapihal južni do jugozahodni veter s sunki do 51,5 km/h, v dolini, kjer povprečje dnevnih hitrosti vetra decembra znaša 1,6 km/h. Najvišjo temperaturo dneva je do 1 °C natančno napovedalo pet od enajstih virov, jutranjega minimuma –6,7 °C pa noben.
+
+01 — ODGOVOR -- Toplejši zrak z juga je izpodrinil mrzlega
+
+Kratek odgovor: po meritvah je v dolino zapihal toplejši zrak z juga in izpodrinil mrzlega, ki se je tam nabral čez noč. Sonce samo tega verjetno ne bi zmoglo: sevanje je bilo opoldne šibkejše kot včeraj, temperatura pa je poskočila več kot dvakrat hitreje.
+
+Do 12. ure je bilo v dolini mirno: povprečna hitrost vetra v uri ni presegla 2,2 km/h, relativna vlažnost je bila 92–97 %. Najnižja temperatura –6,7 °C je bila ob 3. uri zjutraj. Potem so se v eni uri spremenili veter, temperatura in vlaga.
+
+7,5 °C
+razlika med najnižjo (–1,2) in najvišjo (6,3) vrednostjo v zapisu 12.00–13.00.
+
+51,5 km/h
+najmočnejši sunek do 18.29, v zapisu 14.00–14.59 (urni povzetek postaje).
+
+13,4 km/h
+povprečna hitrost vetra v zapisih 13.00 in 14.00. Povprečje dnevnih povprečij decembra: 1,6 km/h.
+
+–6,7 °C
+najnižja temperatura do 18.29, izmerjena ob 3. uri zjutraj.
+
+6,0 hPa
+padec zračnega tlaka od polnoči (1019,3 hPa) do 18.29 (1013,3 hPa).
+
+02 — URA ZA URO -- Do opoldneva mirno in mrzlo, nato je zapihalo
+
+Urno povprečje temperature Povprečni veter v uri Najmočnejši sunek v uri
+
+Temperatura in veter v Rečici, 11.–13. december
+
+Meritve postaje IREICA1, urni povzetki: ura XX pomeni zapis od XX.00 do XX.59. Pokončna palica prikazuje razpon temperature (najnižja do najvišja vrednost) v zapisu 12.00–13.00 v nedeljo. Zadnji prikazani zapis je 17.00–17.59.
+
+V zapisu od 12.00 do 13.00 se je veter obrnil na 210° (jugojugozahod), povprečje je poskočilo na 5,3 km/h, sunki pa na 36,7 km/h. Povprečna temperatura ure 13.00–13.59 je bila za 6,0 °C višja od povprečja ure 12.00–12.59 (6,5 proti 0,5 °C). Veter je potem do 16. ure ostal med 210° in 225°, popoldne pa oslabel: v zapisu 17.00–17.59 je bilo povprečje 4,3 km/h.
+
+Zvečer je zanimiva primerjava z včerajšnjim dnem. Včeraj je temperatura popoldne hitro padla, z 9,2 °C v zapisu 13.00 na –0,9 °C v zapisu 17.00. Danes je od 13. do 18. ure ostala med 6,0 °C in 6,6 °C.
+
+Ni bil prvi vetrovni preobrat ta teden. V petek zvečer je pihal suh severni veter (sunki do 43,9 km/h, vlažnost 38 %): temperatura je v zapisu 18.00–18.59 dosegla 7,5 °C, a do polnoči padla na 0,8 °C. V soboto povprečna hitrost vetra v uri ni presegla 3,2 km/h, zato se je mrzel zrak ponoči spet nabral v dolini.
+
+03 — ZGODOVINA -- Največji urni dvig od julija: 6,0 °C
+
+Za primerjavo imam urna povprečja temperature od 13. julija: 3634 parov zaporednih ur. Današnji dvig, 6,0 °C od ure 12.00–12.59 do ure 13.00–13.59, je največji med njimi. Naslednji je 5,9 °C (7. oktobra); še dvanajst dvigov je bilo vsaj 5 °C.
+
+Teh dvanajst dvigov je bilo avgusta, septembra in oktobra, zjutraj med 9. in 11. uro, ko sonce po hladni noči začne greti. Veter je pihal do 5 km/h, sevanje pa je bilo v arhivu urnih zapisov vedno nad 120 W/m². Današnji dvig je med njimi edini ob vetru nad 5 km/h (13,4 km/h) in ob tako šibkem sevanju: v zapisih 12.00 in 13.00 je bilo največje sevanje 94 in 102 W/m², včeraj ob istih urah 175 in 148 W/m². Največji urni dvig je bil včeraj 2,9 °C.
+
+Najbližji dvig v novembru in decembru je bil 10. decembra zvečer, v zapisu 19.00–19.59: 4,3 °C, ob sunkih do 20 km/h.
+
+04 — NAPOVEDI -- Dnevni vrh je zadela polovica napovedi, nočnega minimuma nobena
+
+Primerjal sem napovedi za 13. december, izdane 12. decembra (en dan vnaprej), iz enajstih virov, ki jih hranimo v arhivu, med njimi tudi naš napovedni model MTR. Najvišjo temperaturo dneva (6,7 °C do 18.29) je do 1 °C natančno zadelo pet virov (6,0–6,5 °C): MTR, Yr, ICON, ECMWF IFS in ARPEGE. GFS je bil za 1,8 °C prenizek, ARSO, AIFS, AIFS ENS, AIFS Europe ENS in WeatherNext 2 pa za 2,8–3,7 °C.
+
+Pri najnižji temperaturi so bili pretopli vsi: najbližja napoved je bila 3,0 °C mimo, najdlje 6,7 °C. MTR je napovedal –3,6 °C, izmerjeno pa je bilo –6,7 °C.
+
+Najvišja temperatura Najnižja temperatura
+
+Napake napovedi za 13. december (izdane 12. decembra)
+
+Napoved minus meritev. Izmerjeno do 18.29: najvišja 6,7 °C, najnižja –6,7 °C. ARSO je napoved za Ljubno ob Savinji, ostalo velja za koordinate postaje. Open-Meteo (best match) in ICON sta dala enako napoved, zato sta ena vrstica.
+
+Vetra MTR ni zaznal. Za današnji dan je napovedal povprečno hitrost 1,7 km/h in sunke do 22 km/h, do 18.29 pa je povprečje urnih povprečij 3,7 km/h, najmočnejši sunek pa 51,5 km/h. Napovedi vetra drugih modelov nimamo shranjene, zato o njih ne sodim. Tudi urnih napovedi izpred dneva nimamo, zato ne vem, ali je katera predvidela čas preskoka. Primerjava je dnevna.
+
+Podoben zgrešek smo imeli že v soboto. Najvišja temperatura je bila 10,3 °C, napovedi vseh petih virov na semaforju so bile za 2,9–7,3 °C prenizke, najnižja –5,6 °C pa je bila v vseh pretopla (za 0,6–4,4 °C). Dva dni zapored so napovedi podcenile razpon, ki ga naredi dolina. Stalno pristranskost virov za našo postajo spremljamo na strani Točnost napovedi.
+
+05 — VZROK -- Zakaj je jug prišel do dna doline? Moja razlaga
+
+Spodaj je moja razlaga, ne meritev. Po mirni noči se v dolini nabere mrzla plast zraka, nad njo pa lahko piha toplejši zrak z juga. Dokler je veter nad dolino šibek, spodnja plast obstane. Ko se plasti zmešata ali jo veter izpodrine, zrak z juga seže do tal: temperatura skoči, veter se okrepi in spremeni se tudi vlažnost.
+
+Meritve to podpirajo, a ne dokazujejo. Rosišče se je med zapisoma 11.00 in 13.00 dvignilo z –2,8 °C na 0,8 °C. Če bi zrak samo segrelo sonce, bi pri rosišču –2,8 °C relativna vlažnost ob 6,5 °C padla na okoli 51 % (izračun po Magnusovi formuli). Izmerjenih je bilo 67 %, kar kaže, da je dotekel tudi vlažnejši zrak. Tlak je od polnoči padal. Višinskih meritev (radiosondaža, postaja na grebenu) za danes nimam, zato ne morem pokazati, kje je bil topli zrak pred opoldnevom.
+
+Podoben pojav smo opisali že novembra: Južni veter že drugi dan.
+
+06 — KAJ SLEDI -- Opozorilo, jutrišnja noč in naslednji teden
+
+Ob 18.29 je bilo v Rečici 6,2 °C, veter je pihal s hitrostjo 6 km/h iz smeri 155°, sunki pa so dosegali 9,3 km/h. To so trenutne vrednosti, ne povprečja. Veter je torej oslabel.
+
+Uradno opozorilo ARSO: rumeno opozorilo za veter v nedeljo, 13. 12., od 17.00 do 19.59, »Pričakovati je močnejše sunke vetra.« (vir: Agencija Republike Slovenije za okolje, izdano 13. 12. ob 9.27). Naš vir opozoril je državni in ne pove, za katere pokrajine velja, zato ga ne morem povezati z dolino. V Rečici so bili najmočnejši sunki med 12. in 17. uro.
+
+Jutri ARSO za Ljubno napoveduje 5 °C čez dan in –4 °C ponoči, MTR pa 7,1 in –2,5 °C z verjetnostjo zmrzali 93 %. Današnja izkušnja opozarja: če se bo veter ponoči umiril in bo jasno, se lahko mrzel zrak vrne. Napovedi minimuma so bile zadnji dve noči pretople. Za naslednji teden ARSO od 18. decembra napoveduje dež (12, 17 in 17 mm na dan), a je to še daleč.
+
+07 — OMEJITVE -- Česa podatki ne povedo?
+
+Dan še ni končan. Podatki segajo do 18.29. Najnižja (–6,7 °C) in najvišja (6,7 °C) temperatura sta začasni, dnevni povzetek bo znan jutri.
+
+Urni zapisi niso minutni. Ne vem, ali je dvig trajal 20 ali 50 minut. »7,5 °C v eni uri« je razlika med najnižjo in najvišjo vrednostjo v urnem zapisu.
+
+Zgodovina urnih zapisov je kratka. Urna povprečja imamo od 13. julija 2026, torej brez drugih zim. Primerjava sevanja z arhivom je okvirna, ker arhiv urnih zapisov hrani drugačno statistiko kot današnji povzetek.
+
+Sunki so iz urnih povzetkov. Dnevni zapis se lahko razlikuje: 11. decembra je urni povzetek kazal 43,9 km/h, dnevni zapis 40,4 km/h. Zato primerjava z zgodovino dnevnih sunkov ni natančna: sunek vsaj 51,5 km/h je od 17. marca 2021 dosegel 20 od 2089 dni (približno vsak stoti dan), vsaj 48 km/h pa 40 dni (približno vsak petdeseti).
+
+Napovedi so dnevne. Urnih napovedi izpred dneva nimamo, napovedi vetra pa imamo samo za MTR. ARSO je napoved za Ljubno ob Savinji, ne za Rečico.
+
+Razlaga vzroka ni izmerjena. Višinskih meritev danes nimam; meritve ob tleh pojav le podpirajo.
+
+Opozorilo ARSO. Naš vir ne pove območja opozorila, zato ga ni mogoče povezati z dolino.
+
+08 — PRAKTIČNO -- Kaj lahko naredite?
+
+Veter s sunki okoli 50 km/h premika predmete na prostem, v gozdu pa lahko lomi veje. Pri ukrepanju ob močnem vetru upoštevajte uradna opozorila ARSO. Opozorila najdete tudi na strani Nevihte, meritve v živo pa na strani za Rečico ob Savinji.
+
+Uporaba vsebine: Besedilo, grafe in podatke lahko povzemate le ob navedbi avtorja (Filip Eremita, Meteorec) in neposredne povezave na ta članek. Za prepis ali vdelavo grafov in izračunov se predhodno dogovorite z avtorjem.
+
+VIRI
+Meritve postaje IREICA1 (urni povzetki, trenutna meritev in urna povprečja od 13. 7. 2026); napovedi za 13. 12., izdane 12. 12.: Open-Meteo Previous Runs (ICON, ECMWF IFS, GFS, ARPEGE, AIFS, WeatherNext 2, CC BY 4.0), MET Norway (Yr), ARSO (Ljubno ob Savinji), model MTR (Meteorec); uradno opozorilo ARSO (vir: Agencija Republike Slovenije za okolje). Prenos podatkov 13. 12. 2026. Podatki za članek: data/jug-ogrel-dolino-1213.json.

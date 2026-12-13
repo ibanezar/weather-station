@@ -5,8 +5,21 @@
     <link>https://meteorec.si/blog/</link>
     <description>Vremenski povzetki, rekordi in analize iz Rečice ob Savinji (postaja IREICA1).</description>
     <language>sl</language>
-    <lastBuildDate>Mon, 07 Dec 2026 17:58:50 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 17:34:54 +0000</lastBuildDate>
     <atom:link href="https://meteorec.si/blog/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Jug je dolino v eni uri ogrel z –1 na 6 °C</title>
+      <link>https://meteorec.si/blog/jug-ogrel-dolino-v-eni-uri-1213.html</link>
+      <guid isPermaLink="true">https://meteorec.si/blog/jug-ogrel-dolino-v-eni-uri-1213.html</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 +0000</pubDate>
+      <description>Z –1,2 na 6,3 °C v eni uri in sunki do 51,5 km/h: kako je jug prepihal dolino in kaj so o tem napovedali modeli.</description>
+      <category>veter</category>
+      <category>jug</category>
+      <category>otoplitev</category>
+      <category>december</category>
+      <category>napoved</category>
+      <category>dolina</category>
+    </item>
     <item>
       <title>Zakaj gobe najdemo pod snegom, čeprav je že zmrzal</title>
       <link>https://meteorec.si/blog/gobe-pod-snegom-zakaj-rastejo-1207.html</link>
