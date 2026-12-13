@@ -136,6 +136,8 @@ try {
     check(await page.evaluate(() => document.querySelector('.wxcam-msg').getAttribute('role') === 'status'), 'sporočilo ima role=status');
     check(await page.evaluate(() => !!document.querySelector('.wxcam-link').getAttribute('aria-label')), 'povezava ima ime (aria-label)');
     check(await page.evaluate(() => document.querySelector('.wxcam-msg').hidden), 'sporočilo je skrito, ko je slika vidna');
+    check(await page.evaluate(() => getComputedStyle(document.querySelector('.wxcam-frame'), '::after').content) === '"Pogled proti JZ"', 'žig »Pogled proti JZ« je na sliki');
+    check((await page.evaluate(() => document.querySelector('.wxcam-img').alt)).includes('jugozahod'), 'alt besedilo omenja jugozahod');
     check(await page.evaluate(() => window.__cls) < 0.01, 'CLS < 0,01 (' + (await page.evaluate(() => window.__cls)).toFixed(4) + ')');
     check(errors.length === 0, 'brez napak v konzoli');
     await ctx.close();
@@ -165,6 +167,7 @@ try {
     check((await text(page, '[data-wxcam-time]')).startsWith('zadnja slika '), 'prikazan je čas zadnje slike (' + await text(page, '[data-wxcam-time]') + ')');
     check(await page.evaluate(() => document.querySelector('.wxcam-link').hidden), 'slika ni vidna');
     check(srv.jpgUrls.length === 0, 'zastarele slike se sploh ne prenese');
+    check(await page.evaluate(() => getComputedStyle(document.querySelector('.wxcam-frame'), '::after').content) === 'none', 'brez slike (ni na voljo) tudi žiga smeri ni');
     const box = await frameBox(page);
     check(Math.abs(box.w / box.h - 4 / 3) < 0.01, 'okvir ostane enake velikosti tudi brez slike');
     await ctx.close();
@@ -384,6 +387,7 @@ try {
     const during = await frameBox(page);
     check(Math.abs(during.h - before.h) < 1 && Math.abs(during.w - before.w) < 1, 'med videom ima okvir isto velikost kot prej (brez premika strani)');
     check(v.mode === '1' && !v.linkShown && !v.openShown, 'v video načinu: žive slike in gumba »Časovni zdrs« ni');
+    check(await page.evaluate(() => getComputedStyle(document.querySelector('.wxcam-frame'), '::after').content) === 'none', 'v video načinu žiga smeri ni (ne prekriva vrstice za dan)');
     check(/Časovni zdrs/.test(v.label || ''), 'video ima aria-label (' + v.label + ')');
     check(/wxcam-tl-close/.test(v.focus), 'fokus gre na »Nazaj na sliko«');
     check(/^Časovni zdrs · /.test(await text(page, '[data-wxcam-time]')), 'naslov kartice pove dan posnetka (' + await text(page, '[data-wxcam-time]') + ')');
