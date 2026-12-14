@@ -156,7 +156,7 @@
   "id": "d10",
   "kat": "zivali",
   "pod": "domace",
-  "q": "KDO PRAVI BEE?",
+  "q": "KDO BLEJA?",
   "a": [
    "OVCA",
    "KRAVA",
@@ -173,7 +173,7 @@
   "id": "d11",
   "kat": "zivali",
   "pod": "domace",
-  "q": "MLADIČ PSA JE?",
+  "q": "KAKO SE IMENUJE MLADIČ PSA?",
   "a": [
    "KUŽEK",
    "TELIČEK",
@@ -190,7 +190,7 @@
   "id": "d12",
   "kat": "zivali",
   "pod": "domace",
-  "q": "MLADIČ KRAVE JE?",
+  "q": "KAKO SE IMENUJE MLADIČ KRAVE?",
   "a": [
    "TELIČEK",
    "ŽREBIČEK",
@@ -207,7 +207,7 @@
   "id": "d13",
   "kat": "zivali",
   "pod": "domace",
-  "q": "MLADIČ KONJA JE?",
+  "q": "KAKO SE IMENUJE MLADIČ KONJA?",
   "a": [
    "ŽREBIČEK",
    "PUJSEK",
@@ -224,7 +224,7 @@
   "id": "d14",
   "kat": "zivali",
   "pod": "domace",
-  "q": "MLADIČ OVCE JE?",
+  "q": "KAKO SE IMENUJE MLADIČ OVCE?",
   "a": [
    "JAGENJČEK",
    "KOZLIČEK",
@@ -241,7 +241,7 @@
   "id": "d15",
   "kat": "zivali",
   "pod": "domace",
-  "q": "MLADIČ KOKOŠI JE?",
+  "q": "KAKO SE IMENUJE MLADIČ KOKOŠI?",
   "a": [
    "PIŠČANČEK",
    "RAČKA",
@@ -275,7 +275,7 @@
   "id": "g17",
   "kat": "zivali",
   "pod": "gozd",
-  "q": "KDO REGA?",
+  "q": "KDO REGLJA?",
   "a": [
    "ŽABA",
    "KAČA",
@@ -513,7 +513,7 @@
   "id": "g31",
   "kat": "zivali",
   "pod": "gozd",
-  "q": "KAJ ZRASTE IZ PAGLAVCA?",
+  "q": "V KAJ SE SPREMENI PAGLAVEC?",
   "a": [
    "ŽABA",
    "RIBA",
@@ -564,7 +564,7 @@
   "id": "d34",
   "kat": "zivali",
   "pod": "divje",
-  "q": "KDO JE ČRTAST KONJ?",
+  "q": "KDO JE PODOBEN KONJU IN IMA PROGE?",
   "a": [
    "ZEBRA",
    "KAMELA",
@@ -632,7 +632,7 @@
   "id": "d38",
   "kat": "zivali",
   "pod": "divje",
-  "q": "KDO IMA VREČO ZA MLADIČA?",
+  "q": "KDO NOSI MLADIČA V VREČI?",
   "a": [
    "KENGURU",
    "SLON",
@@ -838,7 +838,7 @@
   "pod": "morje",
   "q": "KDO HODI POSTRANI?",
   "a": [
-   "RAKOVICA",
+   "RAK",
    "KIT",
    "RIBA"
   ],
@@ -853,7 +853,7 @@
   "id": "m51",
   "kat": "zivali",
   "pod": "morje",
-  "q": "KDO IMA VELIKE OSTRE ZOBE?",
+  "q": "KDO IMA VELIKE OŠTRE ZOBE?",
   "a": [
    "MORSKI PES",
    "MORSKI KONJIČEK",
@@ -873,7 +873,7 @@
   "q": "KDO SKAČE IZ MORJA IN ŽVIŽGA?",
   "a": [
    "DELFIN",
-   "RAKOVICA",
+   "RAK",
    "ŠKOLJKA"
   ],
   "qp": "t:valovi",
@@ -904,7 +904,7 @@
   "id": "m54",
   "kat": "zivali",
   "pod": "morje",
-  "q": "KDO JE MEHEK IN PEČE?",
+  "q": "KDO IMA MEHKO TELO IN LAHKO OŽGE?",
   "a": [
    "MEDUZA",
    "DELFIN",
@@ -972,7 +972,7 @@
   "id": "m58",
   "kat": "zivali",
   "pod": "morje",
-  "q": "KATERA PTICA PLAVA, A NE LETI?",
+  "q": "KATERA PTICA PLAVA, A NE ZNA LETETI?",
   "a": [
    "PINGVIN",
    "GALEB",
@@ -1198,7 +1198,7 @@
  {
   "id": "s72",
   "kat": "stevila",
-  "q": "KATERO JE NAJVEČJE?",
+  "q": "KATERO ŠTEVILO JE NAJVEČJE?",
   "a": [
    "8",
    "3",
@@ -1246,7 +1246,7 @@
  {
   "id": "s75",
   "kat": "stevila",
-  "q": "KAJ PRIDE ZA 6?",
+  "q": "KATERO ŠTEVILO PRIDE ZA 6?",
   "a": [
    "7",
    "5",
@@ -1390,7 +1390,7 @@
  {
   "id": "b84",
   "kat": "barve",
-  "q": "MODRA IN RUMENA DASTA?",
+  "q": "KAJ DOBIMO, ČE ZMEŠAMO MODRO IN RUMENO?",
   "a": [
    "ZELENO",
    "RDEČO",
@@ -1504,7 +1504,7 @@
   "kat": "telo",
   "q": "KAJ NAREDIŠ PRED JEDJO?",
   "a": [
-   "UMIJEM ROKE",
+   "UMIJEM SI ROKE",
    "GREM SPAT",
    "OBUJEM ŠKORNJE"
   ],
@@ -1518,7 +1518,7 @@
  {
   "id": "t92",
   "kat": "telo",
-  "q": "KAJ PIJEŠ, KO TE ŽEJA?",
+  "q": "KAJ PIJEŠ, KO SI ŽEJEN?",
   "a": [
    "VODO",
    "PESEK",
@@ -1534,7 +1534,7 @@
  {
   "id": "p93",
   "kat": "promet",
-  "q": "SVETI RDEČA. KAJ NAREDIŠ?",
+  "q": "NA SEMAFORJU SVETI RDEČA LUČ. KAJ NAREDIŠ?",
   "a": [
    "STOJIM",
    "TEČEM",
@@ -1550,9 +1550,9 @@
  {
   "id": "p94",
   "kat": "promet",
-  "q": "KJE GREMO ČEZ CESTO?",
+  "q": "KJE PREČKAMO CESTO?",
   "a": [
-   "NA PREHODU",
+   "NA PREHODU ZA PEŠCE",
    "ZA OVINKOM",
    "MED AVTI"
   ],
@@ -1598,7 +1598,7 @@
  {
   "id": "p97",
   "kat": "promet",
-  "q": "KAJ NOSIŠ NA KOLESU?",
+  "q": "KAJ NOSIŠ NA GLAVI, KO SE PELJEŠ S KOLESOM?",
   "a": [
    "ČELADO",
    "LONEC",
@@ -1630,9 +1630,9 @@
  {
   "id": "p99",
   "kat": "promet",
-  "q": "KAJ ZAPNEŠ V AVTU?",
+  "q": "KAJ SI ZAPNEŠ V AVTU?",
   "a": [
-   "PAS",
+   "VARNOSTNI PAS",
    "ŠAL",
    "COPATE"
   ],
@@ -1678,7 +1678,7 @@
  {
   "id": "j102",
   "kat": "junaki",
-  "q": "KDAJ PRIDE HULK?",
+  "q": "KDAJ SE HULK POJAVI?",
   "a": [
    "KO SE RAZJEZI",
    "KO SPI",
@@ -1694,7 +1694,7 @@
  {
   "id": "j103",
   "kat": "junaki",
-  "q": "KAJ JE HULK?",
+  "q": "KAKŠEN JE HULK?",
   "a": [
    "ZELO MOČAN",
    "ZELO MAJHEN",
@@ -1710,7 +1710,7 @@
  {
   "id": "j104",
   "kat": "junaki",
-  "q": "KDO SE SPREMENI V HULKA?",
+  "q": "KDO POSTANE HULK?",
   "a": [
    "BRUCE BANNER",
    "TONY STARK",
@@ -1742,7 +1742,7 @@
  {
   "id": "j106",
   "kat": "junaki",
-  "q": "KAKŠEN PLAŠČ IMA SUPERMAN?",
+  "q": "KAKŠEN PLAŠČ NOSI SUPERMAN?",
   "a": [
    "RDEČ",
    "ZELEN",
@@ -1758,7 +1758,7 @@
  {
   "id": "j107",
   "kat": "junaki",
-  "q": "KATERO ČRKO IMA SUPERMAN?",
+  "q": "KATERO ČRKO IMA SUPERMAN NA PRSIH?",
   "a": [
    "S",
    "B",
@@ -1790,7 +1790,7 @@
  {
   "id": "j109",
   "kat": "junaki",
-  "q": "KDO JE S PLANETA KRIPTON?",
+  "q": "KDO PRIHAJA S PLANETA KRIPTON?",
   "a": [
    "SUPERMAN",
    "BATMAN",
@@ -1806,7 +1806,7 @@
  {
   "id": "j110",
   "kat": "junaki",
-  "q": "KDO IMA ŽELEZEN OKLEP?",
+  "q": "KDO NOSI ŽELEZNO OBLEKO?",
   "a": [
    "IRON MAN",
    "HULK",
@@ -1838,11 +1838,11 @@
  {
   "id": "j112",
   "kat": "junaki",
-  "q": "KAKŠEN JE IRON MAN?",
+  "q": "KAKŠNE BARVE JE OBLEKA IRON MANA?",
   "a": [
-   "RDEČ IN ZLAT",
-   "ZELEN IN BEL",
-   "MODER IN ROZA"
+   "RDEČE IN ZLATE",
+   "ZELENE IN BELE",
+   "MODRE IN ROZA"
   ],
   "qp": "t:robot-obris",
   "ap": [
@@ -1854,7 +1854,7 @@
  {
   "id": "j113",
   "kat": "junaki",
-  "q": "KDO MEČE MREŽO?",
+  "q": "KDO IZSTRELJUJE PAJKOVE MREŽE?",
   "a": [
    "SPIDERMAN",
    "BATMAN",
@@ -2110,7 +2110,7 @@
  {
   "id": "j129",
   "kat": "junaki",
-  "q": "KDO SE SKRČI KOT MRAVLJA?",
+  "q": "KDO SE LAHKO SKRČI NA VELIKOST MRAVLJE?",
   "a": [
    "ANT-MAN",
    "THOR",
@@ -2190,7 +2190,7 @@
  {
   "id": "j134",
   "kat": "junaki",
-  "q": "KAJ JE PANTER?",
+  "q": "ALI JE PANTER PTICA, RIBA ALI MAČKA?",
   "a": [
    "MAČKA",
    "PTICA",
@@ -2238,7 +2238,7 @@
  {
   "id": "f1",
   "kat": "stevila",
-  "q": "EMA IMA 2 JABOLKI, IZAK 1. KOLIKO JIH JE?",
+  "q": "EMA IMA 2 JABOLKI, IZAK PA 1. KOLIKO JABOLK IMATA SKUPAJ?",
   "a": [
    "3",
    "2",
@@ -2254,7 +2254,7 @@
  {
   "id": "f2",
   "kat": "stevila",
-  "q": "MOJCA IMA 5 PIŠKOTOV, 2 POJE IZAK. KOLIKO OSTANE?",
+  "q": "MOJCA IMA 5 PIŠKOTOV. IZAK POJE 2. KOLIKO JIH OSTANE?",
   "a": [
    "3",
    "2",
@@ -2270,7 +2270,7 @@
  {
   "id": "f3",
   "kat": "stevila",
-  "q": "FILIP NAJDE 4 GOBE, IZAK ŠE 4. KOLIKO GOB JE?",
+  "q": "FILIP NAJDE 4 GOBE, IZAK PA ŠE 4. KOLIKO GOB IMATA SKUPAJ?",
   "a": [
    "8",
    "6",
@@ -2302,7 +2302,7 @@
  {
   "id": "f5",
   "kat": "telo",
-  "q": "MOJCA DA IZAKU KAPO. KAM JO DA?",
+  "q": "MOJCA IZAKU NADENE KAPO. KAM MU JO DA?",
   "a": [
    "NA GLAVO",
    "NA NOGO",
@@ -2318,7 +2318,7 @@
  {
   "id": "f6",
   "kat": "promet",
-  "q": "EMA SE PELJE S KOLESOM. KAJ NOSI?",
+  "q": "EMA SE PELJE S KOLESOM. KAJ NOSI NA GLAVI?",
   "a": [
    "ČELADO",
    "LONEC",
@@ -2334,9 +2334,9 @@
  {
   "id": "f7",
   "kat": "promet",
-  "q": "FILIP VOZI AVTO. KAJ ZAPNE IZAK?",
+  "q": "FILIP VOZI AVTO. KAJ SI IZAK ZAPNE?",
   "a": [
-   "PAS",
+   "VARNOSTNI PAS",
    "ŠAL",
    "COPATE"
   ],
@@ -2451,7 +2451,7 @@
   "id": "d65",
   "kat": "zivali",
   "pod": "domace",
-  "q": "MLADIČ PRAŠIČA JE?",
+  "q": "KAKO SE IMENUJE MLADIČ PRAŠIČA?",
   "a": [
    "PUJSEK",
    "KUŽEK",
@@ -2468,7 +2468,7 @@
   "id": "d66",
   "kat": "zivali",
   "pod": "domace",
-  "q": "MLADIČ KOZE JE?",
+  "q": "KAKO SE IMENUJE MLADIČ KOZE?",
   "a": [
    "KOZLIČEK",
    "ŽREBIČEK",
@@ -2485,7 +2485,7 @@
   "id": "d67",
   "kat": "zivali",
   "pod": "domace",
-  "q": "MLADIČ MAČKE JE?",
+  "q": "KAKO SE IMENUJE MLADIČ MAČKE?",
   "a": [
    "MUCEK",
    "KUŽEK",
@@ -2519,7 +2519,7 @@
   "id": "g69",
   "kat": "zivali",
   "pod": "gozd",
-  "q": "KDO PLEZA PO DREVESIH IN ZBIRA OREHE?",
+  "q": "KDO PLEZA PO DREVESIH IN NABIRA OREHE?",
   "a": [
    "VEVERICA",
    "KRT",
@@ -2859,7 +2859,7 @@
   "id": "z90",
   "kat": "zivali",
   "pod": "znalci",
-  "q": "KDO SPI ZIMO V BRLOGU?",
+  "q": "KDO POZIMI SPI V BRLOGU?",
   "a": [
    "MEDVED",
    "SRNA",
@@ -2944,7 +2944,7 @@
   "id": "z95",
   "kat": "zivali",
   "pod": "znalci",
-  "q": "KDO ZGUBI ROGOVJE VSAKO LETO?",
+  "q": "KDO IZGUBI ROGOVJE VSAKO LETO?",
   "a": [
    "JELEN",
    "NOSOROG",
@@ -2961,9 +2961,9 @@
   "id": "z96",
   "kat": "zivali",
   "pod": "znalci",
-  "q": "KAJ JE V KAMELINI GRBI?",
+  "q": "KAJ JE SHRANJENO V KAMELINI GRBI?",
   "a": [
-   "SHRANJENA HRANA",
+   "MAŠČOBA",
    "VODA",
    "PESEK"
   ],
@@ -2978,7 +2978,7 @@
   "id": "z97",
   "kat": "zivali",
   "pod": "znalci",
-  "q": "KDO S PLESOM POVE, KJE JE CVET?",
+  "q": "KDO S PLESOM POKAŽE, KJE JE CVET?",
   "a": [
    "ČEBELA",
    "METULJ",
@@ -3014,7 +3014,7 @@
   "pod": "znalci",
   "q": "KAM ODLETI LASTOVKA JESENI?",
   "a": [
-   "NA TOPLO",
+   "V TOPLE KRAJE",
    "NA LED",
    "V MORJE"
   ],
@@ -3114,7 +3114,7 @@
   "id": "z105",
   "kat": "zivali",
   "pod": "znalci",
-  "q": "KDO NOSI VELIKO VEČ, KOT SAM TEŽI?",
+  "q": "KDO LAHKO NOSI VEČKRATNO TEŽO SVOJEGA TELESA?",
   "a": [
    "MRAVLJA",
    "SLON",
@@ -3131,7 +3131,7 @@
   "id": "z106",
   "kat": "zivali",
   "pod": "znalci",
-  "q": "KDO GREJE JAJCE NA NOGAH?",
+  "q": "KDO NA SVOJIH NOGAH GREJE JAJCE?",
   "a": [
    "PINGVIN",
    "GALEB",
@@ -3216,7 +3216,7 @@
   "id": "z111",
   "kat": "zivali",
   "pod": "znalci",
-  "q": "KDO ŽIVI ZELO DOLGO, VEČ KOT 100 LET?",
+  "q": "KDO LAHKO ŽIVI VEČ KOT 100 LET?",
   "a": [
    "ŽELVA",
    "PES",
@@ -3233,7 +3233,7 @@
   "id": "z112",
   "kat": "zivali",
   "pod": "znalci",
-  "q": "KDO IMA OČETA, KI NOSI JAJČKA V TORBI?",
+  "q": "PRI KATERI ŽIVALI SAMEC NOSI JAJČECA V VREČI?",
   "a": [
    "MORSKI KONJIČEK",
    "KIT",

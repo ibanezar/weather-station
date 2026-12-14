@@ -12,7 +12,7 @@ export const paperSize = (land: boolean) => (land ? { w: LONG_SIDE, h: SHORT_SID
 export const COLORS = ['#E8574A', '#F29E4C', '#FFD166', '#4F9D69', '#5BA8D9', '#9B7EDE', '#F28AAE', '#8A5A32', '#2F3E46'];
 const COLOR_NAMES = ['RDEČA', 'ORANŽNA', 'RUMENA', 'ZELENA', 'MODRA', 'VIJOLIČNA', 'ROŽNATA', 'RJAVA', 'ČRNA'];
 export const SIZES = [7, 16, 34];
-const SIZE_NAMES = ['TANKO', 'SREDNJE', 'DEBELO'];
+const SIZE_NAMES = ['TANKA', 'SREDNJA', 'DEBELA'];
 
 export interface Stroke { c: string; w: number; pts: number[]; clear?: boolean }
 
