@@ -1,30 +1,30 @@
 {
-  "generated_at": "2026-12-13T14:56:31Z",
-  "n_records": 230,
+  "generated_at": "2026-12-14T16:17:08Z",
+  "n_records": 232,
   "date_range": {
     "from": "2026-08-04",
-    "to": "2026-12-12"
+    "to": "2026-12-13"
   },
   "rolling_window_days": 30,
   "leads": {
     "1": {
-      "n": 128,
+      "n": 129,
       "date_range": {
         "from": "2026-08-04",
-        "to": "2026-12-12"
+        "to": "2026-12-13"
       },
       "all_time": {
         "tmax": {
-          "n": 128,
-          "mae_mtr": 1.28,
-          "mae_om": 1.61,
-          "improvement_pct": 20.5
+          "n": 129,
+          "mae_mtr": 1.27,
+          "mae_om": 1.6,
+          "improvement_pct": 20.6
         },
         "tmin": {
-          "n": 128,
-          "mae_mtr": 1.08,
-          "mae_om": 1.47,
-          "improvement_pct": 26.5
+          "n": 129,
+          "mae_mtr": 1.1,
+          "mae_om": 1.51,
+          "improvement_pct": 27.2
         }
       },
       "rolling": {
@@ -896,6 +896,13 @@
             "mae_mtr": 1.95,
             "mae_om": 1.72,
             "improvement_pct": -13.4
+          },
+          {
+            "date": "2026-12-13",
+            "n": 29,
+            "mae_mtr": 1.93,
+            "mae_om": 1.7,
+            "improvement_pct": -13.5
           }
         ],
         "tmin": [
@@ -1766,28 +1773,35 @@
             "mae_mtr": 1.02,
             "mae_om": 1.27,
             "improvement_pct": 19.7
+          },
+          {
+            "date": "2026-12-13",
+            "n": 29,
+            "mae_mtr": 1.09,
+            "mae_om": 1.48,
+            "improvement_pct": 26.4
           }
         ]
       }
     },
     "2": {
-      "n": 102,
+      "n": 103,
       "date_range": {
         "from": "2026-08-31",
-        "to": "2026-12-12"
+        "to": "2026-12-13"
       },
       "all_time": {
         "tmax": {
-          "n": 102,
-          "mae_mtr": 1.45,
-          "mae_om": 1.85,
-          "improvement_pct": 21.6
+          "n": 103,
+          "mae_mtr": 1.46,
+          "mae_om": 1.84,
+          "improvement_pct": 20.7
         },
         "tmin": {
-          "n": 102,
-          "mae_mtr": 1.37,
-          "mae_om": 2.09,
-          "improvement_pct": 34.4
+          "n": 103,
+          "mae_mtr": 1.38,
+          "mae_om": 2.12,
+          "improvement_pct": 34.9
         }
       },
       "rolling": {
@@ -2477,6 +2491,13 @@
             "mae_mtr": 1.66,
             "mae_om": 1.62,
             "improvement_pct": -2.5
+          },
+          {
+            "date": "2026-12-13",
+            "n": 29,
+            "mae_mtr": 1.73,
+            "mae_om": 1.64,
+            "improvement_pct": -5.5
           }
         ],
         "tmin": [
@@ -3165,6 +3186,13 @@
             "mae_mtr": 1.11,
             "mae_om": 1.56,
             "improvement_pct": 28.8
+          },
+          {
+            "date": "2026-12-13",
+            "n": 29,
+            "mae_mtr": 1.19,
+            "mae_om": 1.73,
+            "improvement_pct": 31.2
           }
         ]
       }
@@ -3173,33 +3201,33 @@
   "seasons": {
     "zima": {
       "1": {
-        "n": 11,
+        "n": 12,
         "tmax": {
-          "n": 11,
-          "mae_mtr": 2.11,
-          "mae_om": 1.95,
-          "improvement_pct": -8.2
+          "n": 12,
+          "mae_mtr": 1.99,
+          "mae_om": 1.86,
+          "improvement_pct": -7.0
         },
         "tmin": {
-          "n": 11,
-          "mae_mtr": 0.99,
-          "mae_om": 1.68,
-          "improvement_pct": 41.1
+          "n": 12,
+          "mae_mtr": 1.17,
+          "mae_om": 2.12,
+          "improvement_pct": 44.8
         }
       },
       "2": {
-        "n": 11,
+        "n": 12,
         "tmax": {
-          "n": 11,
+          "n": 12,
           "mae_mtr": 2.25,
-          "mae_om": 2.15,
-          "improvement_pct": -4.7
+          "mae_om": 2.08,
+          "improvement_pct": -8.2
         },
         "tmin": {
-          "n": 11,
-          "mae_mtr": 1.42,
-          "mae_om": 1.69,
-          "improvement_pct": 16.0
+          "n": 12,
+          "mae_mtr": 1.53,
+          "mae_om": 2.03,
+          "improvement_pct": 24.6
         }
       }
     },
@@ -3303,18 +3331,18 @@
     },
     "vmes": {
       "label": "oblačno ali vetrovno, brez dežja",
-      "n": 47,
+      "n": 48,
       "tmax": {
-        "n": 47,
-        "mae_mtr": 1.75,
-        "mae_om": 1.6,
-        "improvement_pct": -9.4
+        "n": 48,
+        "mae_mtr": 1.73,
+        "mae_om": 1.59,
+        "improvement_pct": -8.8
       },
       "tmin": {
-        "n": 47,
-        "mae_mtr": 1.09,
-        "mae_om": 1.29,
-        "improvement_pct": 15.5
+        "n": 48,
+        "mae_mtr": 1.14,
+        "mae_om": 1.4,
+        "improvement_pct": 18.6
       }
     }
   }
