@@ -67,6 +67,14 @@ const TILES: Record<string, () => ReactNode> = {
       <path d="M20 184 L180 184" stroke="#3C4A52" strokeWidth={8} strokeLinecap="round" />
     </g>
   ),
+  anglescina: () => (
+    <g>
+      <Disc c="#fff" />
+      <path d="M100 26 C 150 26 178 48 178 78 C 178 108 150 128 100 128 C 94 128 88 128 82 127 L54 152 L60 122 C 38 112 22 96 22 78 C 22 48 50 26 100 26Z" fill="#E0689A" />
+      <text x={100} y={92} textAnchor="middle" fontFamily="Nunito, sans-serif" fontWeight={900} fontSize={54} fill="#fff">HI!</text>
+      <path d="M128 140 C 160 140 182 154 182 172 C 182 186 170 196 150 198 L168 214 L144 202 C 134 202 126 200 120 197 C 108 192 104 184 104 172 C 104 154 112 140 128 140Z" fill="#FFD166" transform="translate(0 -22) scale(.96 .96) translate(4 8)" />
+    </g>
+  ),
   domace: () => (<g><Disc c="#fff" />{at('krava', -18, 22, 0.9)}{at('kokos', 100, 70, 0.62)}</g>),
   gozd: () => (<g><Disc c="#fff" /><path d="M150 176 L150 100 M150 100 L128 134 H172Z M150 74 L124 116 H176Z M150 46 L118 96 H182Z" fill="#3F8F5A" stroke="#3F8F5A" strokeWidth={2} strokeLinejoin="round" />{at('jez', -6, 40, 0.8)}</g>),
   divje: () => (<g><Disc c="#fff" />{at('slon', -22, 18, 0.9)}{at('kenguru', 88, 70, 0.62)}</g>),
