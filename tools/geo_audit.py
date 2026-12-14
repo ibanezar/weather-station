@@ -50,7 +50,7 @@ TODAY = datetime.date.today().isoformat()
 
 LDJSON_RE = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
 # 365-0: ločen projekt (Vite aplikacija, ne del strani meteorec.si).
-SKIP_DIRS = {".git", "node_modules", "tools", ".github", "365-0", "365-0-game", "jezkov-kviz"}
+SKIP_DIRS = {".git", "node_modules", "tools", ".github", "365-0", "365-0-game", "jezkov-kviz", "izakov-kviz"}
 
 
 def read(path):

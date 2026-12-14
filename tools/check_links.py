@@ -28,7 +28,7 @@ from collections import defaultdict
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LINK_RE = re.compile(r'''(?:(?<![\w-])(?:href|src)\s*=\s*["']|data-(?:src|href)\s*=\s*["'](?=/))([^"'#?\s][^"'\s]*)["']''', re.I)  # data-src=«meas» (oznaka) se ne šteje, data-src=«/pot» (leno naložena slika) da
 # 365-0: ločen projekt (Vite aplikacija, ne del strani meteorec.si).
-SKIP_DIRS = ("node_modules", ".git", "makro-inbox", "365-0", "365-0-game", "jezkov-kviz")
+SKIP_DIRS = ("node_modules", ".git", "makro-inbox", "365-0", "365-0-game", "jezkov-kviz", "izakov-kviz")
 # Strani, ki niso objavljene ali so namenoma predloge.
 SKIP_FILES = ("crnivec-brand/",)
 # Brskalniški UA: nekateri strežniki (npr. Weather Underground) robotom vrnejo 404.
