@@ -25,7 +25,7 @@ async function layoutChecks(p, tag, w, h) {
     }
     const q = document.querySelector('.question');
     if (q) {
-      const fs = parseFloat(getComputedStyle(q).fontSize), need = innerWidth >= 700 ? 40 : 30;
+      const fs = parseFloat(getComputedStyle(q).fontSize), need = (innerWidth >= 700 && innerHeight >= 520) ? 40 : 30;
       if (fs < need - 0.1) out.push(`vprašanje ${fs}px < ${need}`);
       const st = document.querySelector('.stage').getBoundingClientRect(), qr = q.getBoundingClientRect();
       if (qr.bottom > st.bottom + 1 || qr.top < st.top - 1 || q.scrollWidth > q.clientWidth + 1) out.push('vprašanje štrli iz kartice');
