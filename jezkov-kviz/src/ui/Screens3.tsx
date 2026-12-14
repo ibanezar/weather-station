@@ -8,6 +8,7 @@ import { QUESTIONS } from '../data/questions';
 import { DEFAULTS, today, type Saved, type Settings } from '../logic/store';
 import { FAMILY } from '../data/family';
 import { HomeButton, PikHero } from './common';
+import { clearDrawings, countDrawings } from '../logic/gallery';
 
 /* ---------- gozd z nagradami ---------- */
 export interface Item { kind: RewardKind; v: number; x: number; y: number }
@@ -198,6 +199,9 @@ function Toggle({ label, on, set }: { label: string; on: boolean; set: (v: boole
 
 export function ParentScreen({ saved, setSaved, onHome }: { saved: Saved; setSaved: (s: Saved) => void; onHome: () => void }) {
   const [confirm, setConfirm] = useState(false);
+  const [confirmArt, setConfirmArt] = useState(false);
+  const [nDraw, setNDraw] = useState<number | null>(null);
+  useEffect(() => { countDrawings().then(setNDraw).catch(() => setNDraw(0)); }, []);
   const d = saved.days[today()] ?? 0;
   const seen = new Set(saved.seen);
   const set = (p: Partial<Settings>) => setSaved({ ...saved, settings: { ...saved.settings, ...p } });
@@ -211,6 +215,7 @@ export function ParentScreen({ saved, setSaved, onHome }: { saved: Saved; setSav
             <div className="stat"><b>{d}</b><span>KROGOV DANES (OD {saved.settings.rounds})</span></div>
             <div className="stat"><b>{saved.total}</b><span>KROGOV SKUPAJ</span></div>
             <div className="stat"><b>{saved.forest.length}</b><span>NAGRAD V GOZDU</span></div>
+            <div className="stat"><b>{nDraw ?? 0}</b><span>RISB V GALERIJI</span></div>
           </div>
         </section>
         <section className="psec">
@@ -240,6 +245,21 @@ export function ParentScreen({ saved, setSaved, onHome }: { saved: Saved; setSav
           </div>
           <Toggle label="GIBALNI ODMOR PO DVEH KROGIH" on={saved.settings.breaks} set={(v) => set({ breaks: v })} />
           <Toggle label="MANJ ANIMACIJ" on={saved.settings.calm} set={(v) => set({ calm: v })} />
+        </section>
+        <section className="psec">
+          <h2>RISBE</h2>
+          {!confirmArt
+            ? <button className="danger" onClick={() => setConfirmArt(true)} disabled={!nDraw}>IZBRIŠI VSE RISBE</button>
+            : (
+              <div className="confirm">
+                <div className="pnote strong">RES IZBRIŠEM VSE RISBE?</div>
+                <div className="confirm-row">
+                  <button className="danger" onClick={async () => { await clearDrawings(); setNDraw(0); setConfirmArt(false); }}>DA, IZBRIŠI</button>
+                  <button className="plain" onClick={() => setConfirmArt(false)}>NE</button>
+                </div>
+              </div>
+            )}
+          <p className="pnote">RISBE SO SHRANJENE SAMO V TEJ NAPRAVI. »IZBRIŠI NAPREDEK« JIH NE IZBRIŠE.</p>
         </section>
         <section className="psec">
           <h2>NAPREDEK</h2>
