@@ -68,6 +68,7 @@ svg { display: block; }
 .tile-art svg { width: 100%; height: 100%; }
 .tile-label { flex: none; font-weight: 900; text-align: center; line-height: 1.05; text-shadow: 0 2px 0 rgba(0, 0, 0, .14); }
 .tile-big .tile-label { font-size: clamp(22px, 6vw, 40px); }
+.subs-grid .tile-label { font-size: clamp(17px, 5vw, 40px); }
 .tile-small .tile-label { font-size: clamp(14px, 3.6vw, 20px); }
 
 .pick-body, .subs-grid { flex: 1 1 0; min-height: 0; width: 100%; max-width: 900px; margin: 0 auto; padding-bottom: 8px; }
@@ -187,7 +188,7 @@ svg { display: block; }
 }
 
 /* pozdrav na začetku */
-.hello { position: absolute; z-index: 5; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); white-space: nowrap; font-weight: 900; font-size: clamp(20px, 5vw, 30px); color: var(--ink); background: rgba(255, 246, 229, .94); padding: 6px 22px; border-radius: 24px; box-shadow: 0 4px 0 rgba(47, 62, 70, .14); }
+.hello { pointer-events: none; position: absolute; z-index: 5; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); white-space: nowrap; font-weight: 900; font-size: clamp(20px, 5vw, 30px); color: var(--ink); background: rgba(255, 246, 229, .94); padding: 6px 22px; border-radius: 24px; box-shadow: 0 4px 0 rgba(47, 62, 70, .14); }
 
 /* ---------- faza 3: nagrade, odmor, spanje, starši ---------- */
 .forest-btn, .parent-btn {
@@ -399,4 +400,105 @@ svg { display: block; }
   .start-actions { gap: 14px; order: 2; }
   .start .play.draw-btn { min-height: 80px; font-size: 32px; padding: 0 26px; }
   .palette { grid-template-columns: repeat(3, 80px); padding: 14px; }
+}
+
+/* ---------- tablica (največ uporabljena naprava): večji gumbi, večje črke, več prostora ---------- */
+@media (min-width: 700px) and (min-height: 600px) {
+  :root { --gap: 20px; --edge: 18px; }
+  .home, .forest-btn, .parent-btn { width: 100px; height: 100px; border-radius: 32px; font-size: 15px; gap: 4px; }
+  .home svg { width: 48px; height: 48px; }
+  .forest-btn svg { width: 46px; height: 46px; }
+  .forest-btn { font-size: 14px; }
+  .band { height: 100px; margin-left: 120px; }
+  .leaf { width: clamp(44px, 5.6vw, 64px); }
+  .leaves { gap: 12px; padding: 10px 20px; }
+  .pill { font-size: 30px; padding: 10px 28px; top: -26px; }
+  .fb-pik { width: clamp(100px, 12vw, 150px); }
+  .tick { width: 48px; height: 48px; }
+
+  .sign { padding: 16px 64px 26px; border-radius: 42px; }
+  .sign span { font-size: clamp(48px, 7vw, 92px); }
+  .sign b { font-size: clamp(96px, 14vw, 190px); }
+  .start .pik-hero.big { width: clamp(240px, 36vh, 480px); }
+  .start { gap: clamp(14px, 3vh, 40px); }
+  .play { min-height: 116px; min-width: 360px; font-size: 56px; border-radius: 58px; padding: 0 56px; }
+  .play svg { width: 54px; height: 54px; }
+  .start .play.draw-btn { min-height: 104px; font-size: 50px; }
+  .start .play.draw-btn svg { width: 54px; height: 54px; }
+  .start-actions { gap: 22px; }
+  .hello { font-size: 34px; padding: 8px 32px; bottom: max(24px, env(safe-area-inset-bottom)); }
+  .start { padding-bottom: 104px; }
+
+  .pick-body, .subs-grid { max-width: min(1180px, 100%); }
+  .tile-big .tile-label { font-size: clamp(32px, 4.2vw, 56px); }
+  .tile-small .tile-label { font-size: clamp(19px, 2.5vw, 30px); }
+  .tile { border-radius: 36px; padding: 12px 10px 14px; }
+  .subs-grid .tile-label { font-size: clamp(30px, 3.8vw, 48px); }
+
+  .quiz-body { max-width: min(1180px, 100%); }
+  .ans { border-radius: 34px; }
+  .stage { border-radius: 38px; padding: 20px 20px 16px; }
+
+  .result-card { padding: 32px 56px 40px; gap: 24px; border-radius: 52px; }
+  .result-card .pik-hero { width: min(32vh, 300px); }
+  .result-title { font-size: clamp(64px, 8vw, 112px); }
+  .result .play { min-height: 108px; min-width: 320px; font-size: 52px; }
+
+  .reward-opts { max-width: min(1180px, 100%); grid-template-rows: minmax(0, 520px); }
+  .opt-label { font-size: clamp(36px, 4.4vw, 58px); text-align: center; }
+  .opt { border-radius: 38px; }
+  .meadow-item { width: clamp(90px, 14vmin, 170px); }
+  .meadow-item.preview { width: clamp(120px, 18vmin, 210px); }
+
+  .break-card, .sleep-card { max-width: min(92vw, 820px); padding: 28px 44px 36px; gap: 18px; }
+  .parent-body { max-width: 900px; }
+  .stat b { font-size: 52px; } .stat span { font-size: 15px; }
+
+  /* risanje */
+  .draw-top { height: 104px; margin-left: 120px; gap: 16px; }
+  .idea { height: 104px; border-radius: 32px; padding: 0 16px 0 12px; gap: 14px; }
+  .idea-art { width: 80px; height: 80px; border-radius: 24px; }
+  .idea-text small { font-size: 20px; }
+  .idea-text b { font-size: clamp(30px, 3.8vw, 44px); }
+  .idea-dice { right: 14px; top: 10px; } .idea-dice svg { width: 30px; height: 30px; }
+  .tool { min-width: 104px; min-height: 104px; border-radius: 32px; font-size: 18px; gap: 6px; }
+  .tool svg { width: 46px; height: 46px; }
+  .tool.gal { width: 104px; }
+  .tool.tcol .swatch-dot { width: 30px; height: 30px; top: 12px; right: 12px; }
+  .draw-tools { gap: 20px; }
+  .paper { border-radius: 30px; }
+  .draw-toast { font-size: 34px; padding: 8px 32px 8px 10px; top: 20px; } .draw-toast-pik { width: 64px; height: 64px; }
+  .palette { grid-template-columns: repeat(3, 120px); gap: 22px; padding: 30px; border-radius: 44px; }
+  .pcol { width: 120px; height: 120px; border-radius: 36px; }
+  .pcol svg { width: 52px; height: 52px; }
+  .gal-actions .tool { min-height: 104px; min-width: 170px; font-size: 20px; }
+  .gal-new { min-height: 108px; min-width: 300px; font-size: 50px; }
+  .gal-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 1000px) and (min-height: 600px) {
+  .gal-grid { grid-template-columns: repeat(4, 1fr); }
+}
+/* ležeča tablica: vprašanje levo, odgovori v stolpcu desno; orodja za risanje ob strani, da je list čim večji */
+@media (min-width: 900px) and (min-height: 600px) and (orientation: landscape) {
+  .quiz-body { max-width: min(1400px, 100%); flex-direction: row; align-items: stretch; padding-top: 12px; }
+  .stage { flex: 1.1 1 0; margin: 0; }
+  .answers { flex: 1 1 0; min-width: 0; flex-direction: column; justify-content: center; }
+  .ans { flex: 1 1 0; min-height: 120px; max-height: 240px; flex-direction: row; justify-content: flex-start; text-align: left; padding: 10px 24px 10px 12px; font-size: clamp(30px, 3.4vw, 44px); gap: 20px; }
+  .thumb { width: min(150px, 100%); height: auto; aspect-ratio: 1; flex: none; max-height: 100%; }
+  .ans-text { flex: 1; }
+  .draw { display: grid; grid-template-columns: minmax(0, 1fr) 260px; grid-template-rows: auto minmax(0, 1fr); column-gap: 20px; row-gap: 14px; }
+  .draw-top { grid-column: 1; grid-row: 1; }
+  .draw-stage { grid-column: 1; grid-row: 2; }
+  .draw-tools { grid-column: 2; grid-row: 1 / span 2; grid-template-columns: repeat(2, 120px); grid-auto-rows: 120px; align-content: center; justify-content: end; }
+  .tool { min-width: 0; }
+  /* začetni zaslon: naslov, ježek in gumbi v vrsti */
+  .start { flex-direction: row; gap: clamp(20px, 3vw, 48px); padding: 0 var(--edge) 70px; }
+  .start .sign { order: 0; padding: 14px 40px 22px; }
+  .start .sign span { font-size: clamp(36px, 4.6vw, 64px); }
+  .start .sign b { font-size: clamp(72px, 9vw, 140px); }
+  .start .pik-hero.big { order: 1; width: min(30vw, 46vh, 400px); }
+  .start-actions { order: 2; }
+  .start .play { min-width: clamp(250px, 24vw, 340px); min-height: 104px; font-size: clamp(40px, 4.4vw, 52px); padding: 0 32px; }
+  .start .play.draw-btn { min-height: 96px; font-size: clamp(38px, 4vw, 46px); }
+  .reward-opts { grid-template-rows: minmax(0, 440px); }
 }
