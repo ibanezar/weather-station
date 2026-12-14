@@ -167,7 +167,7 @@ async function openZivali(p, sub) {
     await q.click('.seg button:nth-child(4)'); await q.click('.switch:nth-of-type(1)').catch(() => {});
     await q.evaluate(() => { document.querySelector('.parent-body').scrollTop = 99999; }); await q.waitForTimeout(200);
     await layoutChecks(q, 'starsi-dno', w, h, true);
-    await q.click('text=IZBRIŠI NAPREDEK'); await q.waitForTimeout(200); await layoutChecks(q, 'starsi-potrdi', w, h, true);
+    await q.click('button:has-text("IZBRIŠI NAPREDEK")'); await q.waitForTimeout(200); await layoutChecks(q, 'starsi-potrdi', w, h, true);
     await q.click('.confirm-row .danger'); await q.waitForTimeout(300);
     const total = await q.evaluate(() => JSON.parse(localStorage.getItem('jezkov-kviz-v1')).total); if (total !== 0) bad(`izbris napredka ni deloval ${w}x${h}`);
     e3.forEach((e) => bad(`konzola3 ${w}x${h}: ${e}`));
