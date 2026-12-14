@@ -1,7 +1,7 @@
 {
   "name": "JEŽKOV KVIZ",
   "short_name": "KVIZ",
-  "description": "KVIZ ZA ŠESTLETNIKE. BREZ ZVOKA, BREZ OGLASOV, BREZ POVEZAVE Z DRUGIMI.",
+  "description": "KVIZ ZA ŠESTLETNIKE. BREZ ZVOKA, BREZ OGLASOV, BREZ SPLETNE POVEZAVE.",
   "lang": "sl",
   "start_url": "./",
   "scope": "./",

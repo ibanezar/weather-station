@@ -146,7 +146,7 @@ export function SleepScreen({ onHome }: { onHome: () => void }) {
         <div className="pik-hero big sleepy"><Svg vb="0 0 200 200"><Pik pose="sleep" /></Svg></div>
         <div className="sleep-title">GOZD GRE SPAT.</div>
         <div className="sleep-sub">SE VIDIMO JUTRI, {FAMILY.child}!</div>
-        <div className="sleep-family" aria-label="LAHKO NOČ VSA DRUŽINA">
+        <div className="sleep-family" aria-label="LAHKO NOČ, DRUŽINA!">
           {(['mojca', 'filip', 'ema', 'izak'] as const).map((w) => <span key={w} className="sleep-face"><Art id={`p:${w}`} /></span>)}
         </div>
       </div>
@@ -225,7 +225,7 @@ export function ParentScreen({ saved, setSaved, onHome }: { saved: Saved; setSav
         </section>
         <section className="psec">
           <h2>VPRAŠANJA PO KATEGORIJAH</h2>
-          <p className="pnote">KOLIKO RAZLIČNIH VPRAŠANJ JE OTROK ŽE VIDEL.</p>
+          <p className="pnote">ŠTEVILO RAZLIČNIH VPRAŠANJ, KI JIH JE OTROK ŽE VIDEL</p>
           {CATS.map((c) => {
             const all = QUESTIONS.filter((q) => q.kat === c.id);
             const n = all.filter((q) => seen.has(q.id)).length;
@@ -255,7 +255,7 @@ export function ParentScreen({ saved, setSaved, onHome }: { saved: Saved; setSav
           <section className="psec">
             <h2>ZAKLEP</h2>
             <button className="plain lockbtn" onClick={lock}>ZAKLENI APLIKACIJO</button>
-            <p className="pnote">PO ZAKLEPU JE TREBA ZNOVA VPISATI GESLO. FOTOGRAFIJE DRUŽINE SO SHRANJENE ŠIFRIRANO.</p>
+            <p className="pnote">PO ZAKLEPU JE TREBA ZNOVA VNESTI GESLO. FOTOGRAFIJE DRUŽINE SO SHRANJENE V ŠIFRIRANI OBLIKI.</p>
           </section>
         )}
         <section className="psec">
@@ -264,14 +264,14 @@ export function ParentScreen({ saved, setSaved, onHome }: { saved: Saved; setSav
             ? <button className="danger" onClick={() => setConfirmArt(true)} disabled={!nDraw}>IZBRIŠI VSE RISBE</button>
             : (
               <div className="confirm">
-                <div className="pnote strong">RES IZBRIŠEM VSE RISBE?</div>
+                <div className="pnote strong">ALI RES ŽELIŠ IZBRISATI VSE RISBE?</div>
                 <div className="confirm-row">
                   <button className="danger" onClick={async () => { await clearDrawings(); setNDraw(0); setConfirmArt(false); }}>DA, IZBRIŠI</button>
                   <button className="plain" onClick={() => setConfirmArt(false)}>NE</button>
                 </div>
               </div>
             )}
-          <p className="pnote">RISBE SO SHRANJENE SAMO V TEJ NAPRAVI. »IZBRIŠI NAPREDEK« JIH NE IZBRIŠE.</p>
+          <p className="pnote">RISBE SO SHRANJENE SAMO V TEJ NAPRAVI. UKAZ »IZBRIŠI NAPREDEK« JIH NE IZBRIŠE.</p>
         </section>
         <section className="psec">
           <h2>NAPREDEK</h2>
@@ -279,7 +279,7 @@ export function ParentScreen({ saved, setSaved, onHome }: { saved: Saved; setSav
             ? <button className="danger" onClick={() => setConfirm(true)}>IZBRIŠI NAPREDEK</button>
             : (
               <div className="confirm">
-                <div className="pnote strong">RES IZBRIŠEM VSE KROGE IN GOZD?</div>
+                <div className="pnote strong">ALI RES ŽELIŠ IZBRISATI VSE KROGE IN GOZD?</div>
                 <div className="confirm-row">
                   <button className="danger" onClick={() => { setSaved({ ...DEFAULTS, settings: saved.settings }); setConfirm(false); }}>DA, IZBRIŠI</button>
                   <button className="plain" onClick={() => setConfirm(false)}>NE</button>
