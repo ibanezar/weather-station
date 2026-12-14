@@ -19,11 +19,17 @@ async function layoutChecks(p, tag, w, h, loose = false) {
       if (!loose && (r.left < -1 || r.top < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1)) out.push(`gumb izven zaslona ${b.className} ${Math.round(r.left)},${Math.round(r.top)},${Math.round(r.right)},${Math.round(r.bottom)}`);
     });
     const pbody = document.querySelector('.parent-body')?.getBoundingClientRect();
-    const bs = [...document.querySelectorAll('button')].filter((b) => b.offsetParent !== null || getComputedStyle(b).position === 'fixed').filter((b) => { if (!pbody || !b.closest('.parent-body')) return true; const r = b.getBoundingClientRect(); return r.top >= pbody.top - 1 && r.bottom <= pbody.bottom + 1; }).map((b) => [b, b.getBoundingClientRect()]);
+    const pw = document.querySelector('.palette-wrap');
+    const bs = [...document.querySelectorAll('button')].filter((b) => !pw || pw.contains(b)).filter((b) => b.offsetParent !== null || getComputedStyle(b).position === 'fixed').filter((b) => { if (!pbody || !b.closest('.parent-body')) return true; const r = b.getBoundingClientRect(); return r.top >= pbody.top - 1 && r.bottom <= pbody.bottom + 1; }).map((b) => [b, b.getBoundingClientRect()]);
     for (let i = 0; i < bs.length; i++) for (let j = i + 1; j < bs.length; j++) {
       const a = bs[i][1], c = bs[j][1];
       if (a.left < c.right - 1 && c.left < a.right - 1 && a.top < c.bottom - 1 && c.top < a.bottom - 1 && !bs[i][0].classList.contains('meadow-item') && !bs[j][0].classList.contains('meadow-item')) out.push(`gumba se prekrivata ${bs[i][0].className} / ${bs[j][0].className}`);
     }
+    document.querySelectorAll('.tile').forEach((t) => {
+      const l = t.querySelector('.tile-label'); if (!l) return;
+      const a = t.getBoundingClientRect(), r = l.getBoundingClientRect();
+      if (r.left < a.left - 1 || r.right > a.right + 1 || r.bottom > a.bottom + 1 || l.scrollWidth > l.clientWidth + 1) out.push('napis na ploščici je odrezan: ' + l.textContent);
+    });
     const ans = [...document.querySelectorAll('.ans')].map((b) => b.getBoundingClientRect());
     for (let i = 1; i < ans.length; i++) {
       const gapV = ans[i].top - ans[i - 1].bottom, gapH = ans[i].left - ans[i - 1].right;
@@ -85,7 +91,7 @@ async function openZivali(p, sub) {
     await p.click('.play'); await p.waitForTimeout(450); await layoutChecks(p, 'izbira', w, h);
     await p.click('.tiles-big .tile:first-child'); await p.waitForTimeout(450); await layoutChecks(p, 'podkategorije', w, h);
     await p.click('.home'); await p.waitForTimeout(300); await p.click('.play'); await p.waitForTimeout(300);
-    for (let sub = 1; sub <= 4; sub++) {
+    for (let sub = 1; sub <= 6; sub++) {
       for (let rounds = 0; rounds < ROUNDS; rounds++) {
         await openZivali(p, sub);
         for (let qn = 0; qn < 5; qn++) {
@@ -166,6 +172,46 @@ async function openZivali(p, sub) {
     const total = await q.evaluate(() => JSON.parse(localStorage.getItem('jezkov-kviz-v1')).total); if (total !== 0) bad(`izbris napredka ni deloval ${w}x${h}`);
     e3.forEach((e) => bad(`konzola3 ${w}x${h}: ${e}`));
     await c3.close();
+
+    // ---- risanje in galerija ----
+    const c4 = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true });
+    const d = await c4.newPage(); const e4 = []; d.on('pageerror', (e) => e4.push(e.message)); d.on('console', (m) => m.type() === 'error' && e4.push(m.text()));
+    await d.goto(URL); await d.waitForTimeout(500);
+    await d.click('.draw-btn'); await d.waitForTimeout(450); await layoutChecks(d, 'risanje', w, h);
+    const ink = () => d.evaluate(() => { const c = document.querySelector('canvas'); const x = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < x.length; i += 4) if (x[i + 2] < 235 || x[i + 1] < 235 || x[i] < 235) n++; return n; });
+    const dims = await d.evaluate(() => { const c = document.querySelector('canvas'); return [c.width, c.height]; });
+    if ((w >= h) !== (dims[0] > dims[1])) bad(`risanje ${w}x${h}: usmerjenost lista ${dims}`);
+    if ((await ink()) !== 0) bad(`risanje ${w}x${h}: list ni prazen`);
+    const stroke = async (k) => { const bx = await d.locator('canvas').boundingBox(); const cx = bx.x + bx.width / 2, cy = bx.y + bx.height * (0.3 + 0.2 * k); await d.mouse.move(cx - bx.width * .3, cy); await d.mouse.down(); for (let i = 0; i <= 24; i++) await d.mouse.move(cx - bx.width * .3 + i * bx.width * .025, cy + Math.sin(i / 3) * bx.height * .06); await d.mouse.up(); };
+    await stroke(0);
+    const ink1 = await ink(); if (ink1 < 500) bad(`risanje ${w}x${h}: potez ni viden (${ink1})`);
+    await d.click('.tcol'); await d.waitForTimeout(250); await layoutChecks(d, 'paleta', w, h);
+    await d.click('.pcol:nth-child(5)'); await d.waitForTimeout(200);
+    await d.click('.tsize'); await stroke(1);
+    const ink2 = await ink(); if (ink2 <= ink1) bad(`risanje ${w}x${h}: drugi potez ni viden`);
+    await d.click('.tundo'); await d.waitForTimeout(100);
+    const ink3 = await ink(); if (Math.abs(ink3 - ink1) > ink1 * 0.03) bad(`risanje ${w}x${h}: nazaj ne vrne stanja (${ink1} / ${ink3})`);
+    await d.click('.terase'); await stroke(0); await d.click('.terase'); // guma čez prvi potez
+    const ink4 = await ink(); if (ink4 >= ink1 * 0.5) bad(`risanje ${w}x${h}: guma ne briše (${ink1} -> ${ink4})`);
+    await d.click('.tundo'); await d.waitForTimeout(100);
+    for (let k = 0; k < 12; k++) await d.evaluate(() => document.querySelector('.idea')?.click()); // hitro tapkanje po ideji
+    await d.click('.tsave'); await d.waitForSelector('.draw-toast'); await layoutChecks(d, 'risanje-shranjeno', w, h);
+    await d.waitForTimeout(1700);
+    await d.click('.gal'); await d.waitForSelector('.gal-item'); await d.waitForTimeout(300);
+    await layoutChecks(d, 'galerija', w, h);
+    if ((await d.$$('.gal-item')).length !== 1) bad(`galerija ${w}x${h}: ni ene risbe`);
+    await d.click('.gal-item'); await d.waitForTimeout(300); await layoutChecks(d, 'risba', w, h);
+    await d.click('.gok'); await d.waitForSelector('canvas'); await d.waitForTimeout(400);
+    if ((await ink()) < 200) bad(`nadaljuj ${w}x${h}: stara risba se ni naložila`);
+    await stroke(2); await d.click('.home'); await d.waitForTimeout(600); // DOMOV samodejno shrani
+    const count = await d.evaluate(() => new Promise((res) => { const r = indexedDB.open('jezkov-kviz-risbe', 1); r.onsuccess = () => { const q = r.result.transaction('risbe').objectStore('risbe').count(); q.onsuccess = () => res(q.result); }; }));
+    if (count !== 1) bad(`risanje ${w}x${h}: po nadaljevanju je risb ${count}, pričakovana 1 (prepis iste risbe)`);
+    await d.click('.draw-btn'); await d.waitForTimeout(300); await d.click('.gal'); await d.waitForSelector('.gal-item'); await d.waitForTimeout(300);
+    await d.click('.gal-item'); await d.waitForTimeout(200); await d.click('.gdel'); await d.waitForTimeout(150); await layoutChecks(d, 'risba-potrdi', w, h); await d.click('.gdel.yes'); await d.waitForTimeout(500);
+    if (!(await d.$('.gal-empty'))) bad(`galerija ${w}x${h}: izbris ni deloval`); else await layoutChecks(d, 'galerija-prazna', w, h);
+    console.log(`risanje ${w}x${h}: potezi, paleta, guma, nazaj, shranjevanje, nadaljevanje, izbris preverjeni`);
+    e4.forEach((e) => bad(`konzola4 ${w}x${h}: ${e}`));
+    await c4.close();
     errs.forEach((e) => bad(`konzola ${w}x${h}: ${e}`));
   }
   await b.close();

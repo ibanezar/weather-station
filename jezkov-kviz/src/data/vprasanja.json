@@ -2378,5 +2378,872 @@
    "t:poletje",
    "t:nikoli"
   ]
+ },
+ {
+  "id": "d61",
+  "kat": "zivali",
+  "pod": "domace",
+  "q": "KDO PRAVI MUU?",
+  "a": [
+   "KRAVA",
+   "OVCA",
+   "PES"
+  ],
+  "qp": "b:MUUU!",
+  "ap": [
+   "krava",
+   "ovca",
+   "pes"
+  ]
+ },
+ {
+  "id": "d62",
+  "kat": "zivali",
+  "pod": "domace",
+  "q": "KDO PRAVI KVAK?",
+  "a": [
+   "RACA",
+   "PES",
+   "KONJ"
+  ],
+  "qp": "b:KVAK KVAK!",
+  "ap": [
+   "raca",
+   "pes",
+   "konj"
+  ]
+ },
+ {
+  "id": "d63",
+  "kat": "zivali",
+  "pod": "domace",
+  "q": "KDO ČUVA HIŠO?",
+  "a": [
+   "PES",
+   "KRAVA",
+   "PRAŠIČ"
+  ],
+  "qp": "b:HAV!",
+  "ap": [
+   "pes",
+   "krava",
+   "prasic"
+  ]
+ },
+ {
+  "id": "d64",
+  "kat": "zivali",
+  "pod": "domace",
+  "q": "KDO LOVI MIŠI?",
+  "a": [
+   "MAČKA",
+   "KRAVA",
+   "KOKOŠ"
+  ],
+  "qp": "mis",
+  "ap": [
+   "macka",
+   "krava",
+   "kokos"
+  ]
+ },
+ {
+  "id": "d65",
+  "kat": "zivali",
+  "pod": "domace",
+  "q": "MLADIČ PRAŠIČA JE?",
+  "a": [
+   "PUJSEK",
+   "KUŽEK",
+   "TELIČEK"
+  ],
+  "qp": "prasic",
+  "ap": [
+   "pujsek",
+   "kuzek",
+   "telicek"
+  ]
+ },
+ {
+  "id": "d66",
+  "kat": "zivali",
+  "pod": "domace",
+  "q": "MLADIČ KOZE JE?",
+  "a": [
+   "KOZLIČEK",
+   "ŽREBIČEK",
+   "JAGENJČEK"
+  ],
+  "qp": "koza",
+  "ap": [
+   "kozlicek",
+   "zrebicek",
+   "jagenjcek"
+  ]
+ },
+ {
+  "id": "d67",
+  "kat": "zivali",
+  "pod": "domace",
+  "q": "MLADIČ MAČKE JE?",
+  "a": [
+   "MUCEK",
+   "KUŽEK",
+   "PUJSEK"
+  ],
+  "qp": "macka",
+  "ap": [
+   "mucek",
+   "kuzek",
+   "pujsek"
+  ]
+ },
+ {
+  "id": "g68",
+  "kat": "zivali",
+  "pod": "gozd",
+  "q": "KDO ŽIVI V MRAVLJIŠČU?",
+  "a": [
+   "MRAVLJA",
+   "ČEBELA",
+   "POLŽ"
+  ],
+  "qp": "t:gozd",
+  "ap": [
+   "mravlja",
+   "cebela",
+   "polz"
+  ]
+ },
+ {
+  "id": "g69",
+  "kat": "zivali",
+  "pod": "gozd",
+  "q": "KDO PLEZA PO DREVESIH IN ZBIRA OREHE?",
+  "a": [
+   "VEVERICA",
+   "KRT",
+   "DEŽEVNIK"
+  ],
+  "qp": "t:drevo",
+  "ap": [
+   "veverica",
+   "krt",
+   "dezevnik"
+  ]
+ },
+ {
+  "id": "g70",
+  "kat": "zivali",
+  "pod": "gozd",
+  "q": "KJE ŽIVI MEDVED?",
+  "a": [
+   "V GOZDU",
+   "V MORJU",
+   "V PUŠČAVI"
+  ],
+  "qp": "medved",
+  "ap": [
+   "t:gozd",
+   "t:morje",
+   "t:puscava"
+  ]
+ },
+ {
+  "id": "g71",
+  "kat": "zivali",
+  "pod": "gozd",
+  "q": "KDO BRNI IN NABIRA CVETNI PRAH?",
+  "a": [
+   "ČEBELA",
+   "MRAVLJA",
+   "KRT"
+  ],
+  "qp": "t:cvet",
+  "ap": [
+   "cebela",
+   "mravlja",
+   "krt"
+  ]
+ },
+ {
+  "id": "g72",
+  "kat": "zivali",
+  "pod": "gozd",
+  "q": "KDO SE ZVIJA PO TLEH IN NIMA NOG?",
+  "a": [
+   "KAČA",
+   "ZAJEC",
+   "LISICA"
+  ],
+  "qp": "t:pesek",
+  "ap": [
+   "kaca",
+   "zajec",
+   "lisica"
+  ]
+ },
+ {
+  "id": "g73",
+  "kat": "zivali",
+  "pod": "gozd",
+  "q": "KDO JE ZELO POČASEN?",
+  "a": [
+   "POLŽ",
+   "ZAJEC",
+   "LISICA"
+  ],
+  "qp": "t:hisica",
+  "ap": [
+   "polz",
+   "zajec",
+   "lisica"
+  ]
+ },
+ {
+  "id": "g74",
+  "kat": "zivali",
+  "pod": "gozd",
+  "q": "KDO LETI PONOČI IN SPI Z GLAVO NAVZDOL?",
+  "a": [
+   "NETOPIR",
+   "GOLOB",
+   "LASTOVKA"
+  ],
+  "qp": "t:noc",
+  "ap": [
+   "netopir",
+   "golob",
+   "lastovka"
+  ]
+ },
+ {
+  "id": "g75",
+  "kat": "zivali",
+  "pod": "gozd",
+  "q": "KDO RAD JE MED?",
+  "a": [
+   "MEDVED",
+   "ŽABA",
+   "SOVA"
+  ],
+  "qp": "t:med",
+  "ap": [
+   "medved",
+   "zaba",
+   "sova"
+  ]
+ },
+ {
+  "id": "d76",
+  "kat": "zivali",
+  "pod": "divje",
+  "q": "KJE ŽIVI KAMELA?",
+  "a": [
+   "V PUŠČAVI",
+   "NA LEDU",
+   "V MORJU"
+  ],
+  "qp": "kamela",
+  "ap": [
+   "t:puscava",
+   "t:led",
+   "t:morje"
+  ]
+ },
+ {
+  "id": "d77",
+  "kat": "zivali",
+  "pod": "divje",
+  "q": "KJE ŽIVI OPICA?",
+  "a": [
+   "V DŽUNGLI",
+   "NA LEDU",
+   "V PUŠČAVI"
+  ],
+  "qp": "opica",
+  "ap": [
+   "t:dzungla",
+   "t:led",
+   "t:puscava"
+  ]
+ },
+ {
+  "id": "d78",
+  "kat": "zivali",
+  "pod": "divje",
+  "q": "KJE ŽIVI TIGER?",
+  "a": [
+   "V DŽUNGLI",
+   "NA LEDU",
+   "V MORJU"
+  ],
+  "qp": "tiger",
+  "ap": [
+   "t:dzungla",
+   "t:led",
+   "t:morje"
+  ]
+ },
+ {
+  "id": "d79",
+  "kat": "zivali",
+  "pod": "divje",
+  "q": "KDO JE ČRNO-BEL MEDVED?",
+  "a": [
+   "PANDA",
+   "BELI MEDVED",
+   "RJAVI MEDVED"
+  ],
+  "qp": "t:bambus",
+  "ap": [
+   "panda",
+   "polar",
+   "medved"
+  ]
+ },
+ {
+  "id": "d80",
+  "kat": "zivali",
+  "pod": "divje",
+  "q": "KDO IMA VELIKA UŠESA?",
+  "a": [
+   "SLON",
+   "ŽELVA",
+   "OPICA"
+  ],
+  "qp": "t:usesa",
+  "ap": [
+   "slon",
+   "zelva",
+   "opica"
+  ]
+ },
+ {
+  "id": "d81",
+  "kat": "zivali",
+  "pod": "divje",
+  "q": "KDO JE POČASNEJŠI?",
+  "a": [
+   "ŽELVA",
+   "GEPARD",
+   "LEV"
+  ],
+  "qp": "t:oklep",
+  "ap": [
+   "zelva",
+   "gepard",
+   "lev"
+  ]
+ },
+ {
+  "id": "d82",
+  "kat": "zivali",
+  "pod": "divje",
+  "q": "KDO JE RUMEN IN IMA ČRNE PEGE?",
+  "a": [
+   "GEPARD",
+   "ZEBRA",
+   "SLON"
+  ],
+  "qp": "t:hitro",
+  "ap": [
+   "gepard",
+   "zebra",
+   "slon"
+  ]
+ },
+ {
+  "id": "m84",
+  "kat": "zivali",
+  "pod": "morje",
+  "q": "KJE ŽIVI PINGVIN?",
+  "a": [
+   "NA LEDU",
+   "V PUŠČAVI",
+   "V DŽUNGLI"
+  ],
+  "qp": "pingvin",
+  "ap": [
+   "t:led",
+   "t:puscava",
+   "t:dzungla"
+  ]
+ },
+ {
+  "id": "m85",
+  "kat": "zivali",
+  "pod": "morje",
+  "q": "KJE ŽIVI TJULENJ?",
+  "a": [
+   "V MORJU",
+   "V PUŠČAVI",
+   "NA DREVESU"
+  ],
+  "qp": "tjulenj",
+  "ap": [
+   "t:morje",
+   "t:puscava",
+   "t:drevo"
+  ]
+ },
+ {
+  "id": "m86",
+  "kat": "zivali",
+  "pod": "morje",
+  "q": "KDO SE SKRIJE V HIŠICO V MORJU?",
+  "a": [
+   "ŠKOLJKA",
+   "KIT",
+   "DELFIN"
+  ],
+  "qp": "t:hisica",
+  "ap": [
+   "skoljka",
+   "kit",
+   "delfin"
+  ]
+ },
+ {
+  "id": "m87",
+  "kat": "zivali",
+  "pod": "morje",
+  "q": "KDO KRIČI NAD MORJEM IN LOVI RIBE?",
+  "a": [
+   "GALEB",
+   "SOVA",
+   "GOLOB"
+  ],
+  "qp": "b:KRIII!",
+  "ap": [
+   "galeb",
+   "sova",
+   "golob"
+  ]
+ },
+ {
+  "id": "m88",
+  "kat": "zivali",
+  "pod": "morje",
+  "q": "KJE ŽIVI KIT?",
+  "a": [
+   "V MORJU",
+   "V PUŠČAVI",
+   "NA DREVESU"
+  ],
+  "qp": "kit",
+  "ap": [
+   "t:morje",
+   "t:puscava",
+   "t:drevo"
+  ]
+ },
+ {
+  "id": "m89",
+  "kat": "zivali",
+  "pod": "morje",
+  "q": "KJE ŽIVI MROŽ?",
+  "a": [
+   "NA LEDU",
+   "V DŽUNGLI",
+   "V PUŠČAVI"
+  ],
+  "qp": "mroz",
+  "ap": [
+   "t:led",
+   "t:dzungla",
+   "t:puscava"
+  ]
+ },
+ {
+  "id": "z90",
+  "kat": "zivali",
+  "pod": "znalci",
+  "q": "KDO SPI ZIMO V BRLOGU?",
+  "a": [
+   "MEDVED",
+   "SRNA",
+   "ZAJEC"
+  ],
+  "qp": "t:zima-spi",
+  "ap": [
+   "medved",
+   "srna",
+   "zajec"
+  ]
+ },
+ {
+  "id": "z91",
+  "kat": "zivali",
+  "pod": "znalci",
+  "q": "KDO IMA TRI SRCA?",
+  "a": [
+   "HOBOTNICA",
+   "DELFIN",
+   "RIBA"
+  ],
+  "qp": "n:3",
+  "ap": [
+   "hobotnica",
+   "delfin",
+   "riba"
+  ]
+ },
+ {
+  "id": "z92",
+  "kat": "zivali",
+  "pod": "znalci",
+  "q": "KDO LETI, A NI PTICA?",
+  "a": [
+   "NETOPIR",
+   "GOLOB",
+   "METULJ"
+  ],
+  "qp": "t:noc",
+  "ap": [
+   "netopir",
+   "golob",
+   "metulj"
+  ]
+ },
+ {
+  "id": "z93",
+  "kat": "zivali",
+  "pod": "znalci",
+  "q": "KDO JE NAJVEČJA ŽIVAL NA KOPNEM?",
+  "a": [
+   "SLON",
+   "ŽIRAFA",
+   "NOSOROG"
+  ],
+  "qp": "t:vecji",
+  "ap": [
+   "slon",
+   "ziraf",
+   "nosorog"
+  ]
+ },
+ {
+  "id": "z94",
+  "kat": "zivali",
+  "pod": "znalci",
+  "q": "KDO IMA MODRO-ČRN JEZIK?",
+  "a": [
+   "ŽIRAFA",
+   "LEV",
+   "ZEBRA"
+  ],
+  "qp": "b:LIZ!",
+  "ap": [
+   "ziraf",
+   "lev",
+   "zebra"
+  ]
+ },
+ {
+  "id": "z95",
+  "kat": "zivali",
+  "pod": "znalci",
+  "q": "KDO ZGUBI ROGOVJE VSAKO LETO?",
+  "a": [
+   "JELEN",
+   "NOSOROG",
+   "KRAVA"
+  ],
+  "qp": "t:rogovje",
+  "ap": [
+   "jelen",
+   "nosorog",
+   "krava"
+  ]
+ },
+ {
+  "id": "z96",
+  "kat": "zivali",
+  "pod": "znalci",
+  "q": "KAJ JE V KAMELINI GRBI?",
+  "a": [
+   "SHRANJENA HRANA",
+   "VODA",
+   "PESEK"
+  ],
+  "qp": "t:grba",
+  "ap": [
+   "t:jed",
+   "t:voda",
+   "t:pesek"
+  ]
+ },
+ {
+  "id": "z97",
+  "kat": "zivali",
+  "pod": "znalci",
+  "q": "KDO S PLESOM POVE, KJE JE CVET?",
+  "a": [
+   "ČEBELA",
+   "METULJ",
+   "MUHA"
+  ],
+  "qp": "t:cvet",
+  "ap": [
+   "cebela",
+   "metulj",
+   "muha"
+  ]
+ },
+ {
+  "id": "z98",
+  "kat": "zivali",
+  "pod": "znalci",
+  "q": "S ČIM METULJ OKUSI HRANO?",
+  "a": [
+   "Z NOGAMI",
+   "Z NOSOM",
+   "Z REPOM"
+  ],
+  "qp": "metulj",
+  "ap": [
+   "t:noga",
+   "t:nos",
+   "t:rep"
+  ]
+ },
+ {
+  "id": "z99",
+  "kat": "zivali",
+  "pod": "znalci",
+  "q": "KAM ODLETI LASTOVKA JESENI?",
+  "a": [
+   "NA TOPLO",
+   "NA LED",
+   "V MORJE"
+  ],
+  "qp": "lastovka",
+  "ap": [
+   "t:sonce",
+   "t:led",
+   "t:morje"
+  ]
+ },
+ {
+  "id": "z100",
+  "kat": "zivali",
+  "pod": "znalci",
+  "q": "KDO LAHKO SPI STOJE?",
+  "a": [
+   "KONJ",
+   "MAČKA",
+   "PES"
+  ],
+  "qp": "t:noc",
+  "ap": [
+   "konj",
+   "macka",
+   "pes"
+  ]
+ },
+ {
+  "id": "z101",
+  "kat": "zivali",
+  "pod": "znalci",
+  "q": "KDO VIDI NAJOSTREJE IN LETI VISOKO?",
+  "a": [
+   "OREL",
+   "KOKOŠ",
+   "RACA"
+  ],
+  "qp": "t:oci",
+  "ap": [
+   "orel",
+   "kokos",
+   "raca"
+  ]
+ },
+ {
+  "id": "z102",
+  "kat": "zivali",
+  "pod": "znalci",
+  "q": "KDO ŽIVI V MORJU IN DOJI MLADIČA?",
+  "a": [
+   "KIT",
+   "RIBA",
+   "RAK"
+  ],
+  "qp": "t:voda",
+  "ap": [
+   "kit",
+   "riba",
+   "rak"
+  ]
+ },
+ {
+  "id": "z103",
+  "kat": "zivali",
+  "pod": "znalci",
+  "q": "KDO SE LAHKO SKRIJE, KER SPREMENI BARVO?",
+  "a": [
+   "HOBOTNICA",
+   "KIT",
+   "RAK"
+  ],
+  "qp": "t:oci",
+  "ap": [
+   "hobotnica",
+   "kit",
+   "rak"
+  ]
+ },
+ {
+  "id": "z104",
+  "kat": "zivali",
+  "pod": "znalci",
+  "q": "KOLIKO NOG IMA ČEBELA?",
+  "a": [
+   "6",
+   "8",
+   "4"
+  ],
+  "qp": "cebela",
+  "ap": [
+   "n:6",
+   "n:8",
+   "n:4"
+  ]
+ },
+ {
+  "id": "z105",
+  "kat": "zivali",
+  "pod": "znalci",
+  "q": "KDO NOSI VELIKO VEČ, KOT SAM TEŽI?",
+  "a": [
+   "MRAVLJA",
+   "SLON",
+   "ŽABA"
+  ],
+  "qp": "mravlja",
+  "ap": [
+   "mravlja",
+   "slon",
+   "zaba"
+  ]
+ },
+ {
+  "id": "z106",
+  "kat": "zivali",
+  "pod": "znalci",
+  "q": "KDO GREJE JAJCE NA NOGAH?",
+  "a": [
+   "PINGVIN",
+   "GALEB",
+   "TJULENJ"
+  ],
+  "qp": "t:noga",
+  "ap": [
+   "pingvin",
+   "galeb",
+   "tjulenj"
+  ]
+ },
+ {
+  "id": "z107",
+  "kat": "zivali",
+  "pod": "znalci",
+  "q": "KATERA MAČKA JE NAJVEČJA?",
+  "a": [
+   "TIGER",
+   "LEV",
+   "PUMA"
+  ],
+  "qp": "t:vecji",
+  "ap": [
+   "tiger",
+   "lev",
+   "puma"
+  ]
+ },
+ {
+  "id": "z108",
+  "kat": "zivali",
+  "pod": "znalci",
+  "q": "KATERA PTICA JE NAJVEČJA?",
+  "a": [
+   "NOJ",
+   "OREL",
+   "PINGVIN"
+  ],
+  "qp": "t:vecji",
+  "ap": [
+   "noj",
+   "orel",
+   "pingvin"
+  ]
+ },
+ {
+  "id": "z109",
+  "kat": "zivali",
+  "pod": "znalci",
+  "q": "KDO ZAMENJA SVOJO KOŽO?",
+  "a": [
+   "KAČA",
+   "PES",
+   "KOKOŠ"
+  ],
+  "qp": "t:pesek",
+  "ap": [
+   "kaca",
+   "pes",
+   "kokos"
+  ]
+ },
+ {
+  "id": "z110",
+  "kat": "zivali",
+  "pod": "znalci",
+  "q": "KDO DELA GNEZDO IZ BLATA POD STREHO?",
+  "a": [
+   "LASTOVKA",
+   "OREL",
+   "NOJ"
+  ],
+  "qp": "t:hisica",
+  "ap": [
+   "lastovka",
+   "orel",
+   "noj"
+  ]
+ },
+ {
+  "id": "z111",
+  "kat": "zivali",
+  "pod": "znalci",
+  "q": "KDO ŽIVI ZELO DOLGO, VEČ KOT 100 LET?",
+  "a": [
+   "ŽELVA",
+   "PES",
+   "MAČKA"
+  ],
+  "qp": "b:100 LET!",
+  "ap": [
+   "zelva",
+   "pes",
+   "macka"
+  ]
+ },
+ {
+  "id": "z112",
+  "kat": "zivali",
+  "pod": "znalci",
+  "q": "KDO IMA OČETA, KI NOSI JAJČKA V TORBI?",
+  "a": [
+   "MORSKI KONJIČEK",
+   "KIT",
+   "RIBA"
+  ],
+  "qp": "t:jajca",
+  "ap": [
+   "morskikonjicek",
+   "kit",
+   "riba"
+  ]
  }
 ]

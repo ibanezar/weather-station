@@ -7,7 +7,12 @@ export const SUBS: Sub[] = [
   { id: 'gozd', name: 'GOZD IN TRAVNIK', color: '#4F9D69', dark: '#35764D', tint: '#E1F2E5' },
   { id: 'divje', name: 'DIVJE ŽIVALI SVETA', color: '#E9B422', dark: '#B98A0C', tint: '#FCF1CB' },
   { id: 'morje', name: 'MORJE IN LED', color: '#5BA8D9', dark: '#3A83B3', tint: '#DDEEF8' },
+  { id: 'znalci', name: 'ZA POZNAVALCE', color: '#9B7EDE', dark: '#7658BC', tint: '#EBE3FA' },
+  { id: 'vse', name: 'VSE ŽIVALI', color: '#E8776F', dark: '#BF524A', tint: '#FBE3E0' },
 ];
+
+/** Podkategorija »vse« meša vprašanja vseh štirih skupin. */
+export const MIX_SUB = 'vse';
 
 export const CATS: Cat[] = [
   { id: 'zivali', name: 'ŽIVALI', color: '#4F9D69', dark: '#35764D', tint: '#E1F2E5', sub: SUBS, ready: true },

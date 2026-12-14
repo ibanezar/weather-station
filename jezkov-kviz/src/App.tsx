@@ -6,11 +6,12 @@ import { HomeButton, PikHero } from './ui/common';
 import { Svg } from './art/parts';
 import { Art } from './art/art';
 import { TileArt } from './art/tiles';
-import { CATS, SUBS, catById, subById, type Cat, type Sub } from './data/categories';
+import { CATS, MIX_SUB, SUBS, catById, subById, type Cat, type Sub } from './data/categories';
 import { QUESTIONS } from './data/questions';
 import { FAMILY } from './data/family';
 import { load, save, today, type Saved } from './logic/store';
 import { BreakScreen, HoldButton, MyForestScreen, ParentScreen, RewardScreen, SleepScreen } from './ui/Screens3';
+import { DrawScreen, GalleryScreen } from './ui/Draw';
 import { makeRound, pickRound, quizReducer, startQuiz } from './logic/round';
 
 type Screen =
@@ -19,6 +20,7 @@ type Screen =
   | { n: 'sub' }
   | { n: 'soon'; cat: string }
   | { n: 'quiz'; cat: string; sub?: string; key: number }
+  | { n: 'draw'; id?: string; key: number } | { n: 'gallery' }
   | { n: 'reward' } | { n: 'break' } | { n: 'sleep' } | { n: 'forest' } | { n: 'parent' };
 
 const PRAISE = ['BRAVO!', 'ODLIČNO!', 'TAKO JE!', 'SUPER!', 'ZELO DOBRO!', `BRAVO, ${FAMILY.child}!`, `SUPER, ${FAMILY.child}!`];
@@ -32,7 +34,7 @@ function Tile({ id, label, color, dark, size, onClick, disabled }: { id: string;
   );
 }
 
-function StartScreen({ onPlay, onForest, onParent }: { onPlay: () => void; onForest: () => void; onParent: () => void }) {
+function StartScreen({ onPlay, onDraw, onForest, onParent }: { onPlay: () => void; onDraw: () => void; onForest: () => void; onParent: () => void }) {
   return (
     <div className="screen start">
       <button className="forest-btn" onClick={onForest} aria-label="MOJ GOZD">
@@ -45,10 +47,16 @@ function StartScreen({ onPlay, onForest, onParent }: { onPlay: () => void; onFor
       <div className="hello">ZDRAVO, {FAMILY.child}!</div>
       <div className="sign" aria-label="JEŽKOV KVIZ"><span>JEŽKOV</span><b>KVIZ</b></div>
       <div className="pik-hero big"><Svg vb="0 0 200 200"><Pik pose="greet" /></Svg></div>
-      <button className="play" onClick={onPlay}>
-        <svg viewBox="0 0 24 24" width={40} height={40} aria-hidden="true"><path d="M7 4 L20 12 L7 20Z" fill="#fff" stroke="#fff" strokeWidth={2.4} strokeLinejoin="round" /></svg>
-        IGRAJ
-      </button>
+      <div className="start-actions">
+        <button className="play" onClick={onPlay}>
+          <svg viewBox="0 0 24 24" width={40} height={40} aria-hidden="true"><path d="M7 4 L20 12 L7 20Z" fill="#fff" stroke="#fff" strokeWidth={2.4} strokeLinejoin="round" /></svg>
+          IGRAJ
+        </button>
+        <button className="play alt draw-btn" onClick={onDraw}>
+          <svg viewBox="0 0 40 40" width={40} height={40} aria-hidden="true"><path d="M8 32 L10 24 L26 8 Q29 5 32 8 Q35 11 32 14 L16 30Z" fill="#fff" /><path d="M8 32 L10 24 L16 30Z" fill="#FFD166" /><path d="M24 10 L30 16" stroke="#F29E4C" strokeWidth={3} /></svg>
+          RISAJ
+        </button>
+      </div>
     </div>
   );
 }
@@ -91,7 +99,7 @@ function SoonScreen({ cat }: { cat: Cat }) {
 
 function Quiz({ cat, sub, onDone, onHome, saved, setSaved }: { cat: Cat; sub?: Sub; onDone: () => void; onHome: () => void; saved: Saved; setSaved: (s: Saved) => void }) {
   const [init] = useState(() => {
-    const pool = QUESTIONS.filter((q) => q.kat === cat.id && (!sub || q.pod === sub.id));
+    const pool = QUESTIONS.filter((q) => q.kat === cat.id && (!sub || sub.id === MIX_SUB || q.pod === sub.id));
     const { picked, seen } = pickRound(pool, new Set(saved.seen));
     return { round: makeRound(picked), seen };
   });
@@ -189,7 +197,9 @@ export default function App() {
     else go({ n: 'pick' });
   };
   let body;
-  if (screen.n === 'start') body = <StartScreen onPlay={() => go(roundsToday() >= saved.settings.rounds ? { n: 'sleep' } : { n: 'pick' })} onForest={() => go({ n: 'forest' })} onParent={() => go({ n: 'parent' })} />;
+  if (screen.n === 'start') body = <StartScreen onPlay={() => go(roundsToday() >= saved.settings.rounds ? { n: 'sleep' } : { n: 'pick' })} onDraw={() => go({ n: 'draw', key: Date.now() })} onForest={() => go({ n: 'forest' })} onParent={() => go({ n: 'parent' })} />;
+  else if (screen.n === 'draw') body = <DrawScreen key={screen.key} editId={screen.id} onHome={home} onGallery={() => go({ n: 'gallery' })} />;
+  else if (screen.n === 'gallery') body = <GalleryScreen onHome={home} onDraw={() => go({ n: 'draw', key: Date.now() })} onEdit={(id) => go({ n: 'draw', id, key: Date.now() })} />;
   else if (screen.n === 'reward') body = <RewardScreen saved={saved} setSaved={setSaved} onNext={afterReward} onHome={home} />;
   else if (screen.n === 'break') body = <BreakScreen onNext={() => go({ n: roundsToday() >= saved.settings.rounds ? 'sleep' : 'pick' } as Screen)} onHome={home} />;
   else if (screen.n === 'sleep') body = <SleepScreen onHome={home} />;

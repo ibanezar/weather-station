@@ -70,6 +70,15 @@ const TILES: Record<string, () => ReactNode> = {
   domace: () => (<g><Disc c="#fff" />{at('krava', -18, 22, 0.9)}{at('kokos', 100, 70, 0.62)}</g>),
   gozd: () => (<g><Disc c="#fff" /><path d="M150 176 L150 100 M150 100 L128 134 H172Z M150 74 L124 116 H176Z M150 46 L118 96 H182Z" fill="#3F8F5A" stroke="#3F8F5A" strokeWidth={2} strokeLinejoin="round" />{at('jez', -6, 40, 0.8)}</g>),
   divje: () => (<g><Disc c="#fff" />{at('slon', -22, 18, 0.9)}{at('kenguru', 88, 70, 0.62)}</g>),
+  znalci: () => (
+    <g>
+      <Disc c="#fff" />
+      {at('sova', -6, 10, 0.95)}
+      <path d="M150 20 l6 14 l15 2 l-11 10 l3 15 l-13 -8 l-13 8 l3 -15 l-11 -10 l15 -2Z" fill="#FFD166" />
+      <g transform="translate(120 112)"><circle cx={22} cy={22} r={20} fill="#CFE6F2" stroke={INK} strokeWidth={7} /><path d="M38 38 L58 58" stroke={INK} strokeWidth={9} strokeLinecap="round" /></g>
+    </g>
+  ),
+  vse: () => (<g><Disc c="#fff" />{at('ziraf', -10, 4, 0.7)}{at('pes', 60, 78, 0.55)}{at('delfin', 100, 20, 0.5)}{at('zajec', 6, 100, 0.5)}</g>),
   morje: () => (<g><Disc c="#fff" />{at('delfin', -4, -4, 0.82)}{at('pingvin', 96, 62, 0.62)}<path d="M0 168 q25 -12 50 0 t50 0 t50 0 t50 0 V200 H0Z" fill="#fff" opacity={0.5} /></g>),
 };
 
