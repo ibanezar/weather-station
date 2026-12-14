@@ -546,3 +546,8 @@ svg { display: block; }
   .lock-go { min-height: 108px; font-size: 48px; }
   .lock-title { font-size: 64px; }
 }
+
+/* ozek ležeči telefon: šest ploščic bi bilo ožjih od 80 px, zato vrsta seže pod gumb DOMOV */
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 760px) {
+  .tiles-small { margin-left: -92px; }
+}
