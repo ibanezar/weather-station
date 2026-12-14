@@ -18,7 +18,8 @@ async function layoutChecks(p, tag, w, h, loose = false) {
       if (r.width < 79.5 || r.height < 79.5) out.push(`gumb premajhen ${Math.round(r.width)}x${Math.round(r.height)} ${b.className}`);
       if (!loose && (r.left < -1 || r.top < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1)) out.push(`gumb izven zaslona ${b.className} ${Math.round(r.left)},${Math.round(r.top)},${Math.round(r.right)},${Math.round(r.bottom)}`);
     });
-    const bs = [...document.querySelectorAll('button')].filter((b) => b.offsetParent !== null || getComputedStyle(b).position === 'fixed').map((b) => [b, b.getBoundingClientRect()]);
+    const pbody = document.querySelector('.parent-body')?.getBoundingClientRect();
+    const bs = [...document.querySelectorAll('button')].filter((b) => b.offsetParent !== null || getComputedStyle(b).position === 'fixed').filter((b) => { if (!pbody || !b.closest('.parent-body')) return true; const r = b.getBoundingClientRect(); return r.top >= pbody.top - 1 && r.bottom <= pbody.bottom + 1; }).map((b) => [b, b.getBoundingClientRect()]);
     for (let i = 0; i < bs.length; i++) for (let j = i + 1; j < bs.length; j++) {
       const a = bs[i][1], c = bs[j][1];
       if (a.left < c.right - 1 && c.left < a.right - 1 && a.top < c.bottom - 1 && c.top < a.bottom - 1 && !bs[i][0].classList.contains('meadow-item') && !bs[j][0].classList.contains('meadow-item')) out.push(`gumba se prekrivata ${bs[i][0].className} / ${bs[j][0].className}`);

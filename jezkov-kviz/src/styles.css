@@ -251,7 +251,7 @@ svg { display: block; }
 .catnum { font-size: 16px; font-weight: 900; min-width: 64px; text-align: right; }
 .prow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; min-height: 80px; }
 .plabel { font-size: 18px; font-weight: 900; line-height: 1.1; flex: 1 1 150px; min-width: 0; }
-.seg { display: flex; gap: 12px; flex: none; }
+.seg { display: flex; flex-wrap: wrap; gap: 12px; flex: none; }
 .seg button { width: 80px; height: 80px; border-radius: 24px; background: #fff; font-size: 34px; font-weight: 900; box-shadow: 0 5px 0 rgba(47, 62, 70, .16); }
 .seg button.on { background: var(--green); color: #fff; box-shadow: 0 5px 0 #35764D; }
 .switch { flex: none; width: 120px; height: 80px; border-radius: 40px; background: #CFC8B6; color: var(--ink); font-size: 30px; font-weight: 900; box-shadow: 0 5px 0 rgba(47, 62, 70, .18); }
@@ -292,7 +292,7 @@ svg { display: block; }
 }
 @media (max-width: 420px) {
   .stats { gap: 8px; } .stat b { font-size: 32px; } .stat span { font-size: 11px; }
-  .seg { gap: 8px; } .seg button { width: 64px; } .switch { width: 104px; }
+  .seg { gap: 8px; } .switch { width: 104px; }
 }
 
 @keyframes enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
