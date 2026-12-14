@@ -3,7 +3,8 @@
  * Potrebuje Playwright (globalno nameščen). */
 const { chromium } = require('playwright');
 const URL = process.argv[2] || 'http://localhost:4174/';
-const SIZES = [[360, 640], [390, 844], [412, 915], [640, 360], [844, 390], [768, 1024], [1024, 768], [1280, 800]];
+const SIZES = (process.env.SIZES || '360x640,390x844,412x915,640x360,844x390,768x1024,1024x768,1280x800').split(',').map((x) => x.split('x').map(Number));
+const ROUNDS = +(process.env.ROUNDS || 3);
 let fails = 0;
 const bad = (m) => { fails++; console.log('NAPAKA', m); };
 
@@ -62,7 +63,7 @@ async function layoutChecks(p, tag, w, h) {
     for (let sub = 1; sub <= 4; sub++) {
       if (sub > 1) { await p.click('.home'); await p.waitForTimeout(300); await p.click('.play'); await p.waitForTimeout(300); await p.click('.tiles-big .tile:first-child'); await p.waitForTimeout(300); }
       await p.click(`.subs-grid .tile:nth-child(${sub})`); await p.waitForTimeout(450);
-      for (let rounds = 0; rounds < 3; rounds++) {
+      for (let rounds = 0; rounds < ROUNDS; rounds++) {
         for (let qn = 0; qn < 5; qn++) {
           await layoutChecks(p, `kviz${sub}.${rounds}.${qn}`, w, h);
           if (qn === 0 && rounds === 0 && sub === 1) {
