@@ -1,0 +1,58 @@
+name: Jezkov kviz publish
+
+# Izvorna koda je v jezkov-kviz/. GitHub Pages streze repozitorij kot navadne datoteke, zato se zgrajena
+# aplikacija zapise v izakov-kviz/ in je na https://meteorec.si/izakov-kviz/ (gradnja uporablja relativne poti).
+# izakov-kviz/ je generiran: ne urejaj ga rocno, ob vsakem teku se zamenja.
+# Tece samo na main, ko se spremeni izvorna koda, ali rocno.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'jezkov-kviz/**'
+      - '.github/workflows/jezkov-kviz-publish.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jezkov-kviz-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: jezkov-kviz/package-lock.json
+      - name: Build
+        working-directory: jezkov-kviz
+        run: |
+          npm ci
+          npm run build
+          test -f dist/druzina.enc
+          test -f dist/sw.js
+      - name: Replace izakov-kviz/ with the build
+        run: |
+          rm -rf izakov-kviz
+          cp -r jezkov-kviz/dist izakov-kviz
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A izakov-kviz
+          if git diff --cached --quiet; then
+            echo "The published build is unchanged."
+          else
+            git commit -m "Jezkov kviz: publish build"
+            for i in 1 2 3; do
+              git pull --rebase origin main && git push origin HEAD:main && exit 0
+              sleep $((i * 5))
+            done
+            exit 1
+          fi
