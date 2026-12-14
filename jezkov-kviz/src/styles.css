@@ -69,7 +69,7 @@ svg { display: block; }
 .tile-label { flex: none; font-weight: 900; text-align: center; line-height: 1.05; text-shadow: 0 2px 0 rgba(0, 0, 0, .14); }
 .tile-big .tile-label { font-size: clamp(22px, 6vw, 40px); }
 .subs-grid .tile-label { font-size: clamp(17px, 5vw, 40px); }
-.tile-small .tile-label { font-size: clamp(14px, 3.6vw, 20px); }
+.tile-small .tile-label { font-size: clamp(12px, 3.3vw, 20px); }
 
 .pick-body, .subs-grid { flex: 1 1 0; min-height: 0; width: 100%; max-width: 900px; margin: 0 auto; padding-bottom: 8px; }
 .pick-body { display: flex; flex-direction: column; gap: var(--gap); }
@@ -160,10 +160,10 @@ svg { display: block; }
   .tile-label { flex: 1; }
   .tile-big .tile-label { font-size: clamp(20px, 3.6vw, 32px); }
   .tiles-big { flex: 1 1 0; }
-  .tiles-small { grid-template-columns: repeat(6, 1fr); margin-top: 0; }
-  .tiles-small .tile { grid-column: auto; flex-direction: column; padding: 6px 4px 8px; gap: 2px; }
+  .tiles-small { grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: 0; }
+  .tiles-small .tile { grid-column: auto; min-width: 0; flex-direction: column; padding: 6px 2px 8px; gap: 2px; }
   .tiles-small .tile-art { flex: 1 1 0; height: auto; aspect-ratio: auto; width: 100%; }
-  .tile-small .tile-label { font-size: 13px; flex: none; }
+  .tile-small .tile-label { font-size: clamp(10px, 1.6vw, 13px); flex: none; }
   .ans { font-size: 22px; padding-right: 12px; gap: 10px; }
   .thumb { width: 64px; height: 64px; }
   :root { --q-size: clamp(30px, 8vh, 38px); }
