@@ -3245,5 +3245,149 @@
    "kit",
    "riba"
   ]
+ },
+ {
+  "id": "f10",
+  "kat": "telo",
+  "q": "KDO JE MAMA?",
+  "a": [
+   "MOJCA",
+   "FILIP",
+   "EMA"
+  ],
+  "qp": "b:MAMA!",
+  "ap": [
+   "p:mojca",
+   "p:filip",
+   "p:ema"
+  ]
+ },
+ {
+  "id": "f11",
+  "kat": "telo",
+  "q": "KDO JE OČE?",
+  "a": [
+   "FILIP",
+   "IZAK",
+   "MOJCA"
+  ],
+  "qp": "b:OČE!",
+  "ap": [
+   "p:filip",
+   "p:izak",
+   "p:mojca"
+  ]
+ },
+ {
+  "id": "f12",
+  "kat": "telo",
+  "q": "KDO JE TVOJA SESTRA?",
+  "a": [
+   "EMA",
+   "MOJCA",
+   "FILIP"
+  ],
+  "qp": "b:SESTRA!",
+  "ap": [
+   "p:ema",
+   "p:mojca",
+   "p:filip"
+  ]
+ },
+ {
+  "id": "f13",
+  "kat": "telo",
+  "q": "KDO NOSI OČALA?",
+  "a": [
+   "MOJCA",
+   "EMA",
+   "FILIP"
+  ],
+  "qp": "t:oci",
+  "ap": [
+   "p:mojca",
+   "p:ema",
+   "p:filip"
+  ]
+ },
+ {
+  "id": "f14",
+  "kat": "telo",
+  "q": "KDO IMA BRADO?",
+  "a": [
+   "FILIP",
+   "MOJCA",
+   "IZAK"
+  ],
+  "qp": "b:BRADA!",
+  "ap": [
+   "p:filip",
+   "p:mojca",
+   "p:izak"
+  ]
+ },
+ {
+  "id": "f15",
+  "kat": "telo",
+  "q": "KDO NOSI MODRO JAKNO?",
+  "a": [
+   "IZAK",
+   "EMA",
+   "MOJCA"
+  ],
+  "qp": "b:MODRA!",
+  "ap": [
+   "p:izak",
+   "p:ema",
+   "p:mojca"
+  ]
+ },
+ {
+  "id": "f16",
+  "kat": "telo",
+  "q": "KDO IMA KODRASTE LASE?",
+  "a": [
+   "MOJCA",
+   "FILIP",
+   "EMA"
+  ],
+  "qp": "t:lasje",
+  "ap": [
+   "p:mojca",
+   "p:filip",
+   "p:ema"
+  ]
+ },
+ {
+  "id": "f17",
+  "kat": "telo",
+  "q": "KDO JE NAJMANJŠI V DRUŽINI?",
+  "a": [
+   "IZAK",
+   "EMA",
+   "FILIP"
+  ],
+  "qp": "b:KDO?",
+  "ap": [
+   "p:izak",
+   "p:ema",
+   "p:filip"
+  ]
+ },
+ {
+  "id": "f18",
+  "kat": "telo",
+  "q": "KDO JE IZAK?",
+  "a": [
+   "JAZ!",
+   "EMA",
+   "FILIP"
+  ],
+  "qp": "b:KDO?",
+  "ap": [
+   "p:izak",
+   "p:ema",
+   "p:filip"
+  ]
  }
 ]

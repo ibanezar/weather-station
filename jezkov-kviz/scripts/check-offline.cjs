@@ -3,6 +3,8 @@
  * Potrebuje Playwright (globalno nameščen). */
 const { chromium } = require('playwright');
 const URL = process.argv[2] || 'http://localhost:4174/';
+const PW = process.env.JK_GESLO;
+if (!PW) { console.log('NAPAKA: nastavi JK_GESLO (aplikacija je zaklenjena z geslom)'); process.exit(1); }
 let fails = 0;
 const bad = (m) => { fails++; console.log('NAPAKA', m); };
 
@@ -15,7 +17,8 @@ const bad = (m) => { fails++; console.log('NAPAKA', m); };
     p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
     p.on('pageerror', (e) => errs.push(String(e)));
     await p.goto(URL);
-    await p.waitForSelector('.start-btn, button');
+    await p.waitForSelector('.lock-screen, .start');
+    if (await p.$('.lock-screen')) { await p.fill('.lock-input', PW); await p.click('.lock-go'); await p.waitForSelector('.start', { timeout: 20000 }); }
     // počakaj, da je service worker aktiven in je predpomnilnik poln
     const ready = await p.evaluate(async () => {
       const reg = await navigator.serviceWorker.ready;
@@ -32,6 +35,9 @@ const bad = (m) => { fails++; console.log('NAPAKA', m); };
     const failed = [];
     p.on('requestfailed', (r) => failed.push(r.url()));
     await p.reload();
+    await p.waitForSelector('.start', { timeout: 15000 }).catch(() => bad(`${w}x${h}: brez povezave se po osvežitvi pokaže zaklep ali nič`));
+    const offImgs = await p.evaluate(() => [...document.querySelectorAll('image')].length);
+    if (!offImgs) bad(`${w}x${h}: brez povezave ni portretov`);
     await p.waitForSelector('button', { timeout: 5000 }).catch(() => bad(`${w}x${h}: brez povezave se stran ne naloži`));
     // pisava mora biti res naložena (Nunito iz predpomnilnika)
     const font = await p.evaluate(async () => { await document.fonts.ready; return [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family); });

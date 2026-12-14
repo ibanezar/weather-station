@@ -44,7 +44,7 @@ function StartScreen({ onPlay, onDraw, onForest, onParent }: { onPlay: () => voi
         <span>MOJ GOZD</span>
       </button>
       <HoldButton onHold={onParent} />
-      <div className="hello">ZDRAVO, {FAMILY.child}!</div>
+      <div className="hello"><span className="hello-face"><Art id="p:izak" /></span>ZDRAVO, {FAMILY.child}!</div>
       <div className="sign" aria-label="JEŽKOV KVIZ"><span>JEŽKOV</span><b>KVIZ</b></div>
       <div className="pik-hero big"><Svg vb="0 0 200 200"><Pik pose="greet" /></Svg></div>
       <div className="start-actions">

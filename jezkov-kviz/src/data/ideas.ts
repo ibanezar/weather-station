@@ -10,5 +10,6 @@ export const IDEAS: Idea[] = [
   { text: 'METULJA', art: 'metulj' }, { text: 'PAJKA', art: 'pajek' }, { text: 'RIBO', art: 'riba' }, { text: 'JEŽA', art: 'jez' },
   { text: 'ZAJCA', art: 'zajec' }, { text: 'VEVERICO', art: 'veverica' }, { text: 'PANDO', art: 'panda' }, { text: 'KAMELO', art: 'kamela' },
   { text: 'HOBOTNICO', art: 'hobotnica' }, { text: 'NOSOROGA', art: 'nosorog' }, { text: 'PETELINA', art: 'petelin' }, { text: 'ORLA', art: 'orel' },
+  { text: 'MAMO', art: 'p:mojca' }, { text: 'OČETA', art: 'p:filip' }, { text: 'SESTRO EMO', art: 'p:ema' }, { text: 'SEBE', art: 'p:izak' },
   { text: 'SVOJO DRUŽINO' }, { text: 'SVOJO NAJLJUBŠO ŽIVAL' }, { text: 'ŽIVALSKI VRT' }, { text: 'IZMIŠLJENO ŽIVAL' },
 ];

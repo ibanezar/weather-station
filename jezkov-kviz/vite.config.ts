@@ -1,7 +1,7 @@
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { createHash } from 'node:crypto';
-import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 /** Po gradnji zapiše dist/sw.js: vse datoteke gradnje gredo v predpomnilnik ob prvem obisku,
@@ -39,9 +39,23 @@ self.addEventListener('fetch', (e) => {
   };
 }
 
+/** Aplikacija je zasebna: brez public/druzina.enc (zaklep z geslom) se gradnja ustavi, da je ne objavimo odklenjene.
+ *  Za namerno odprto gradnjo: JK_ALLOW_OPEN=1. */
+function requireLock(): Plugin {
+  return {
+    name: 'jezkov-require-lock',
+    apply: 'build',
+    buildStart() {
+      if (!existsSync('public/druzina.enc') && !process.env.JK_ALLOW_OPEN) {
+        throw new Error('Manjka public/druzina.enc (zaklep z geslom). Zaženi: JK_GESLO=... node scripts/lock-druzina.mjs (izvirne slike so v private/druzina/). Za odprto gradnjo: JK_ALLOW_OPEN=1.');
+      }
+    },
+  };
+}
+
 export default defineConfig({
   // Relativna pot: gradnja deluje iz katere koli podmape.
   base: './',
-  plugins: [react(), offlineSw()],
+  plugins: [react(), requireLock(), offlineSw()],
   build: { target: 'es2022', sourcemap: false },
 });

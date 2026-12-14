@@ -5,6 +5,14 @@ const { chromium } = require('playwright');
 const URL = process.argv[2] || 'http://localhost:4174/';
 const SIZES = (process.env.SIZES || '360x640,390x844,412x915,640x360,844x390,768x1024,1024x768,1280x800').split(',').map((x) => x.split('x').map(Number));
 const ROUNDS = +(process.env.ROUNDS || 3);
+const PW = process.env.JK_GESLO;
+if (!PW) { console.log('NAPAKA: nastavi JK_GESLO (aplikacija je zaklenjena z geslom)'); process.exit(1); }
+/** Odpre aplikacijo in jo odklene z geslom. */
+async function openApp(p) {
+  await p.goto(URL); await p.waitForSelector('.lock-screen, .start');
+  if (await p.$('.lock-screen')) { await p.fill('.lock-input', PW); await p.click('.lock-go'); await p.waitForSelector('.start', { timeout: 20000 }); }
+  await p.waitForTimeout(500);
+}
 let fails = 0;
 const bad = (m) => { fails++; console.log('NAPAKA', m); };
 
@@ -86,7 +94,7 @@ async function openZivali(p, sub) {
     const p = await ctx.newPage();
     await p.addInitScript(() => { if (!localStorage.getItem('jezkov-kviz-v1') && !sessionStorage.getItem('f3')) localStorage.setItem('jezkov-kviz-v1', JSON.stringify({ settings: { rounds: 99, breaks: false, calm: false } })); });
     const errs = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
-    await p.goto(URL); await p.waitForTimeout(500);
+    await openApp(p);
     await layoutChecks(p, 'start', w, h);
     await p.click('.play'); await p.waitForTimeout(450); await layoutChecks(p, 'izbira', w, h);
     await p.click('.tiles-big .tile:first-child'); await p.waitForTimeout(450); await layoutChecks(p, 'podkategorije', w, h);
@@ -129,7 +137,7 @@ async function openZivali(p, sub) {
     // ---- faza 3: privzete nastavitve (3 krogi, gibalni odmor), gozd, starši ----
     const c3 = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true });
     const q = await c3.newPage(); const e3 = []; q.on('pageerror', (e) => e3.push(e.message)); q.on('console', (m) => m.type() === 'error' && e3.push(m.text()));
-    await q.goto(URL); await q.waitForTimeout(500);
+    await openApp(q);
     await layoutChecks(q, 'start3', w, h);
     await q.click('.forest-btn'); await q.waitForTimeout(450); await layoutChecks(q, 'gozd-prazen', w, h);
     for (let r = 1; r <= 3; r++) {
@@ -176,7 +184,7 @@ async function openZivali(p, sub) {
     // ---- risanje in galerija ----
     const c4 = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true });
     const d = await c4.newPage(); const e4 = []; d.on('pageerror', (e) => e4.push(e.message)); d.on('console', (m) => m.type() === 'error' && e4.push(m.text()));
-    await d.goto(URL); await d.waitForTimeout(500);
+    await openApp(d);
     await d.click('.draw-btn'); await d.waitForTimeout(450); await layoutChecks(d, 'risanje', w, h);
     const ink = () => d.evaluate(() => { const c = document.querySelector('canvas'); const x = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < x.length; i += 4) if (x[i + 2] < 235 || x[i + 1] < 235 || x[i] < 235) n++; return n; });
     const dims = await d.evaluate(() => { const c = document.querySelector('canvas'); return [c.width, c.height]; });

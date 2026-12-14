@@ -502,3 +502,53 @@ svg { display: block; }
   .start .play.draw-btn { min-height: 96px; font-size: clamp(38px, 4vw, 46px); }
   .reward-opts { grid-template-rows: minmax(0, 440px); }
 }
+
+/* ---------- zaklep in družinski portreti ---------- */
+.hello { display: flex; align-items: center; gap: 10px; }
+.hello-face { flex: none; width: 40px; height: 40px; }
+.hello-face svg { width: 100%; height: 100%; }
+.sleep-family { display: flex; gap: 14px; justify-content: center; margin-top: 4px; }
+.sleep-face { flex: none; width: clamp(56px, 16vmin, 96px); aspect-ratio: 1; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .3)); }
+.sleep-face svg { width: 100%; height: 100%; }
+.lockbtn { min-height: 80px; padding: 0 22px; border-radius: 26px; font-size: 20px; }
+.lock-screen { align-items: center; justify-content: center; }
+.lock-card {
+  width: min(92vw, 520px); background: rgba(255, 246, 229, .96); border-radius: 36px; padding: 18px 24px 26px; display: flex; flex-direction: column; align-items: stretch; gap: 12px;
+  box-shadow: 0 8px 0 rgba(47, 62, 70, .14), 0 20px 30px rgba(47, 62, 70, .18); max-height: calc(100dvh - 24px); overflow-y: auto;
+}
+.lock-pik { width: clamp(80px, 18vh, 140px); aspect-ratio: 1; align-self: center; }
+.lock-pik svg { width: 100%; height: 100%; }
+.lock-title { margin: 0; text-align: center; font-size: clamp(34px, 9vw, 54px); font-weight: 900; color: var(--green); line-height: 1; }
+.lock-label { font-size: 18px; font-weight: 900; text-align: center; }
+.lock-input {
+  height: 80px; border-radius: 26px; border: 5px solid #CFC8B6; background: #fff; font: inherit; font-size: 30px; font-weight: 800; text-align: center; letter-spacing: .08em;
+  color: var(--ink); text-transform: none; width: 100%; user-select: text; -webkit-user-select: text;
+}
+.lock-input:focus { outline: none; border-color: var(--green); }
+.lock-input[aria-invalid="true"] { border-color: #E8574A; }
+.lock-input.shake { animation: wobble .45s ease; }
+.lock-msg { min-height: 26px; text-align: center; font-weight: 900; font-size: 18px; color: #C94A3F; }
+.lock-remember { min-height: 80px; border-radius: 26px; background: #fff; display: flex; align-items: center; gap: 14px; padding: 0 18px; font-size: 18px; font-weight: 900; text-align: left; box-shadow: 0 5px 0 rgba(47, 62, 70, .14); }
+.lock-remember .box { flex: none; width: 44px; height: 44px; border-radius: 14px; border: 4px solid #CFC8B6; display: grid; place-items: center; font-size: 30px; color: #fff; }
+.lock-remember.on .box { background: var(--green); border-color: var(--green); }
+.lock-go { min-width: 0; width: 100%; min-height: 88px; font-size: 36px; padding: 0; }
+.lock-go:disabled { opacity: .5; }
+@media (orientation: landscape) and (max-height: 520px) {
+  .lock-screen { padding-left: max(var(--edge), env(safe-area-inset-left)); }
+  .lock-card { display: grid; grid-template-columns: auto 1fr; column-gap: 18px; row-gap: 8px; width: min(94vw, 760px); padding: 12px 20px 16px; align-items: center; }
+  .lock-pik { grid-row: 1 / span 3; width: min(30vh, 110px); }
+  .lock-title, .lock-label { text-align: left; }
+  .lock-title { font-size: 34px; }
+  .lock-remember, .lock-go { grid-column: 1 / -1; }
+  .lock-input { grid-column: 2; }
+  .lock-label { display: none; }
+  .lock-msg { grid-column: 2; min-height: 22px; }
+}
+@media (min-width: 700px) and (min-height: 600px) {
+  .hello-face { width: 56px; height: 56px; }
+  .lock-card { width: min(92vw, 640px); padding: 28px 40px 36px; gap: 16px; border-radius: 48px; }
+  .lock-input { height: 96px; font-size: 38px; }
+  .lock-remember { min-height: 96px; font-size: 22px; }
+  .lock-go { min-height: 108px; font-size: 48px; }
+  .lock-title { font-size: 64px; }
+}

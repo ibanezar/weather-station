@@ -8,6 +8,7 @@ import { QUESTIONS } from '../data/questions';
 import { DEFAULTS, today, type Saved, type Settings } from '../logic/store';
 import { FAMILY } from '../data/family';
 import { HomeButton, PikHero } from './common';
+import { useLock } from './Lock';
 import { clearDrawings, countDrawings } from '../logic/gallery';
 
 /* ---------- gozd z nagradami ---------- */
@@ -145,6 +146,9 @@ export function SleepScreen({ onHome }: { onHome: () => void }) {
         <div className="pik-hero big sleepy"><Svg vb="0 0 200 200"><Pik pose="sleep" /></Svg></div>
         <div className="sleep-title">GOZD GRE SPAT.</div>
         <div className="sleep-sub">SE VIDIMO JUTRI, {FAMILY.child}!</div>
+        <div className="sleep-family" aria-label="LAHKO NOČ VSA DRUŽINA">
+          {(['mojca', 'filip', 'ema', 'izak'] as const).map((w) => <span key={w} className="sleep-face"><Art id={`p:${w}`} /></span>)}
+        </div>
       </div>
       <HomeButton onHome={onHome} />
     </div>
@@ -200,6 +204,7 @@ function Toggle({ label, on, set }: { label: string; on: boolean; set: (v: boole
 export function ParentScreen({ saved, setSaved, onHome }: { saved: Saved; setSaved: (s: Saved) => void; onHome: () => void }) {
   const [confirm, setConfirm] = useState(false);
   const [confirmArt, setConfirmArt] = useState(false);
+  const { canLock, lock } = useLock();
   const [nDraw, setNDraw] = useState<number | null>(null);
   useEffect(() => { countDrawings().then(setNDraw).catch(() => setNDraw(0)); }, []);
   const d = saved.days[today()] ?? 0;
@@ -246,6 +251,13 @@ export function ParentScreen({ saved, setSaved, onHome }: { saved: Saved; setSav
           <Toggle label="GIBALNI ODMOR PO DVEH KROGIH" on={saved.settings.breaks} set={(v) => set({ breaks: v })} />
           <Toggle label="MANJ ANIMACIJ" on={saved.settings.calm} set={(v) => set({ calm: v })} />
         </section>
+        {canLock && (
+          <section className="psec">
+            <h2>ZAKLEP</h2>
+            <button className="plain lockbtn" onClick={lock}>ZAKLENI APLIKACIJO</button>
+            <p className="pnote">PO ZAKLEPU JE TREBA ZNOVA VPISATI GESLO. FOTOGRAFIJE DRUŽINE SO SHRANJENE ŠIFRIRANO.</p>
+          </section>
+        )}
         <section className="psec">
           <h2>RISBE</h2>
           {!confirmArt
