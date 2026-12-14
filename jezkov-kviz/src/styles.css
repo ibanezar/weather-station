@@ -172,10 +172,10 @@ svg { display: block; }
   .ans { font-size: 22px; padding-right: 12px; gap: 10px; }
   .thumb { width: 64px; height: 64px; }
   :root { --q-size: clamp(30px, 8vh, 38px); }
-  .quiz { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: auto 1fr; column-gap: var(--gap); }
+  .quiz { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: var(--gap); }
   .quiz .band { grid-column: 1; grid-row: 1; }
   .quiz-body { display: contents; }
-  .stage { grid-column: 1; grid-row: 2; margin-top: 16px; }
+  .stage { grid-column: 1; grid-row: 2; margin-top: 16px; padding: 12px 8px 10px; }
   .answers { grid-column: 2; grid-row: 1 / span 2; justify-content: center; }
   .pill { top: -16px; }
   .result-card { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 18px; row-gap: 6px; padding: 10px 20px 14px; }
