@@ -6,6 +6,7 @@ import { Reward, KINDS, type RewardKind } from '../art/rewards';
 import { CATS } from '../data/categories';
 import { QUESTIONS } from '../data/questions';
 import { DEFAULTS, today, type Saved, type Settings } from '../logic/store';
+import { FAMILY } from '../data/family';
 import { HomeButton, PikHero } from './common';
 
 /* ---------- gozd z nagradami ---------- */
@@ -100,7 +101,7 @@ export function MyForestScreen({ saved, onHome }: { saved: Saved; onHome: () => 
   const items = useMemo(() => parseItems(saved.forest), [saved.forest]);
   return (
     <div className="screen myforest">
-      <div className="band"><div className="band-title">MOJ GOZD</div></div>
+      <div className="band"><div className="band-title">{FAMILY.child}OV GOZD</div></div>
       <Meadow items={items} />
       {items.length === 0 && <div className="empty"><PikHero pose="think" /><div className="empty-text">GOZD JE ŠE PRAZEN. IGRAJ IN DOBI NAGRADO!</div></div>}
       <HomeButton onHome={onHome} />
@@ -142,7 +143,7 @@ export function SleepScreen({ onHome }: { onHome: () => void }) {
       <div className="sleep-card">
         <div className="pik-hero big sleepy"><Svg vb="0 0 200 200"><Pik pose="sleep" /></Svg></div>
         <div className="sleep-title">GOZD GRE SPAT.</div>
-        <div className="sleep-sub">SE VIDIMO JUTRI!</div>
+        <div className="sleep-sub">SE VIDIMO JUTRI, {FAMILY.child}!</div>
       </div>
       <HomeButton onHome={onHome} />
     </div>

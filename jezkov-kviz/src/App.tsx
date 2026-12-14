@@ -8,6 +8,7 @@ import { Art } from './art/art';
 import { TileArt } from './art/tiles';
 import { CATS, SUBS, catById, subById, type Cat, type Sub } from './data/categories';
 import { QUESTIONS } from './data/questions';
+import { FAMILY } from './data/family';
 import { load, save, today, type Saved } from './logic/store';
 import { BreakScreen, HoldButton, MyForestScreen, ParentScreen, RewardScreen, SleepScreen } from './ui/Screens3';
 import { makeRound, pickRound, quizReducer, startQuiz } from './logic/round';
@@ -20,7 +21,7 @@ type Screen =
   | { n: 'quiz'; cat: string; sub?: string; key: number }
   | { n: 'reward' } | { n: 'break' } | { n: 'sleep' } | { n: 'forest' } | { n: 'parent' };
 
-const PRAISE = ['BRAVO!', 'ODLIČNO!', 'TAKO JE!', 'SUPER!', 'ZELO DOBRO!'];
+const PRAISE = ['BRAVO!', 'ODLIČNO!', 'TAKO JE!', 'SUPER!', 'ZELO DOBRO!', `BRAVO, ${FAMILY.child}!`, `SUPER, ${FAMILY.child}!`];
 
 function Tile({ id, label, color, dark, size, onClick, disabled }: { id: string; label: string; color: string; dark: string; size: 'big' | 'small'; onClick: () => void; disabled?: boolean }) {
   return (
@@ -41,6 +42,7 @@ function StartScreen({ onPlay, onForest, onParent }: { onPlay: () => void; onFor
         <span>MOJ GOZD</span>
       </button>
       <HoldButton onHold={onParent} />
+      <div className="hello">ZDRAVO, {FAMILY.child}!</div>
       <div className="sign" aria-label="JEŽKOV KVIZ"><span>JEŽKOV</span><b>KVIZ</b></div>
       <div className="pik-hero big"><Svg vb="0 0 200 200"><Pik pose="greet" /></Svg></div>
       <button className="play" onClick={onPlay}>

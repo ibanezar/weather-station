@@ -2234,5 +2234,149 @@
    "t:morje",
    "t:pod-zemljo"
   ]
+ },
+ {
+  "id": "f1",
+  "kat": "stevila",
+  "q": "EMA IMA 2 JABOLKI, IZAK 1. KOLIKO JIH JE?",
+  "a": [
+   "3",
+   "2",
+   "4"
+  ],
+  "qp": "e:2+1",
+  "ap": [
+   "n:3",
+   "n:2",
+   "n:4"
+  ]
+ },
+ {
+  "id": "f2",
+  "kat": "stevila",
+  "q": "MOJCA IMA 5 PIŠKOTOV, 2 POJE IZAK. KOLIKO OSTANE?",
+  "a": [
+   "3",
+   "2",
+   "4"
+  ],
+  "qp": "e:5-2",
+  "ap": [
+   "n:3",
+   "n:2",
+   "n:4"
+  ]
+ },
+ {
+  "id": "f3",
+  "kat": "stevila",
+  "q": "FILIP NAJDE 4 GOBE, IZAK ŠE 4. KOLIKO GOB JE?",
+  "a": [
+   "8",
+   "6",
+   "9"
+  ],
+  "qp": "e:4+4",
+  "ap": [
+   "n:8",
+   "n:6",
+   "n:9"
+  ]
+ },
+ {
+  "id": "f4",
+  "kat": "telo",
+  "q": "IZAK JE ŽEJEN. KAJ NAJ PIJE?",
+  "a": [
+   "VODO",
+   "PESEK",
+   "KAMEN"
+  ],
+  "qp": "t:kozarec-prazen",
+  "ap": [
+   "t:kozarec-voda",
+   "t:pesek",
+   "t:kamen"
+  ]
+ },
+ {
+  "id": "f5",
+  "kat": "telo",
+  "q": "MOJCA DA IZAKU KAPO. KAM JO DA?",
+  "a": [
+   "NA GLAVO",
+   "NA NOGO",
+   "NA KOLENO"
+  ],
+  "qp": "t:kapa",
+  "ap": [
+   "t:glava",
+   "t:noga",
+   "t:koleno"
+  ]
+ },
+ {
+  "id": "f6",
+  "kat": "promet",
+  "q": "EMA SE PELJE S KOLESOM. KAJ NOSI?",
+  "a": [
+   "ČELADO",
+   "LONEC",
+   "COPAT"
+  ],
+  "qp": "t:kolo",
+  "ap": [
+   "t:celada",
+   "t:lonec",
+   "t:copat"
+  ]
+ },
+ {
+  "id": "f7",
+  "kat": "promet",
+  "q": "FILIP VOZI AVTO. KAJ ZAPNE IZAK?",
+  "a": [
+   "PAS",
+   "ŠAL",
+   "COPATE"
+  ],
+  "qp": "t:avto",
+  "ap": [
+   "t:pas",
+   "t:sal",
+   "t:copat"
+  ]
+ },
+ {
+  "id": "f8",
+  "kat": "narava",
+  "q": "MOJCA SADI SEME. KAJ ZRASTE?",
+  "a": [
+   "ROŽA",
+   "KAMEN",
+   "ŽLICA"
+  ],
+  "qp": "t:seme",
+  "ap": [
+   "t:roza",
+   "t:kamen",
+   "t:zlica"
+  ]
+ },
+ {
+  "id": "f9",
+  "kat": "narava",
+  "q": "EMA IN IZAK VIDITA SNEG. KDAJ JE TO?",
+  "a": [
+   "POZIMI",
+   "POLETI",
+   "NIKOLI"
+  ],
+  "qp": "t:snezinka",
+  "ap": [
+   "t:zima",
+   "t:poletje",
+   "t:nikoli"
+  ]
  }
 ]

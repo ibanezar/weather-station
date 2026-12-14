@@ -186,6 +186,9 @@ svg { display: block; }
   .pik-hero { width: clamp(80px, 22vh, 120px); }
 }
 
+/* pozdrav na začetku */
+.hello { position: absolute; z-index: 5; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); white-space: nowrap; font-weight: 900; font-size: clamp(20px, 5vw, 30px); color: var(--ink); background: rgba(255, 246, 229, .94); padding: 6px 22px; border-radius: 24px; box-shadow: 0 4px 0 rgba(47, 62, 70, .14); }
+
 /* ---------- faza 3: nagrade, odmor, spanje, starši ---------- */
 .forest-btn, .parent-btn {
   position: absolute; z-index: 30; top: max(var(--edge), env(safe-area-inset-top)); width: 80px; height: 80px; border-radius: 26px; color: #fff;
