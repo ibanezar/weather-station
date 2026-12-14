@@ -1,6 +1,6 @@
 import { Eye, Blush, Shadow, spikePath, INK } from './parts';
 
-export type PikPose = 'greet' | 'think' | 'happy' | 'plain';
+export type PikPose = 'greet' | 'think' | 'happy' | 'plain' | 'sleep';
 
 const SPINE = '#7A5230';
 const SPINE_L = '#9C6B3F';
@@ -17,6 +17,7 @@ export function Pik({ pose = 'greet' }: { pose?: PikPose }) {
   const think = pose === 'think';
   const greet = pose === 'greet';
   const plain = pose === 'plain';
+  const sleep = pose === 'sleep';
   const lift = happy ? -9 : 0;
 
   return (
@@ -61,7 +62,12 @@ export function Pik({ pose = 'greet' }: { pose?: PikPose }) {
         )}
 
         {/* oči */}
-        {happy ? (
+        {sleep ? (
+          <g fill="none" stroke={INK} strokeWidth={4.2} strokeLinecap="round">
+            <path d="M72 134 Q81 144 90 134" />
+            <path d="M110 134 Q119 144 128 134" />
+          </g>
+        ) : happy ? (
           <g fill="none" stroke={INK} strokeWidth={4.2} strokeLinecap="round">
             <path d="M72 136 Q81 125 90 136" />
             <path d="M110 136 Q119 125 128 136" />
@@ -89,7 +95,9 @@ export function Pik({ pose = 'greet' }: { pose?: PikPose }) {
         {/* smrček in usta */}
         <ellipse cx={100} cy={147} rx={7.5} ry={5.8} fill="#3B2A24" />
         <ellipse cx={98} cy={145.2} rx={2.4} ry={1.5} fill="#fff" opacity={0.6} />
-        {happy || greet ? (
+        {sleep ? (
+          <path d="M93 160 Q100 165 107 160" fill="none" stroke="#3B2A24" strokeWidth={3} strokeLinecap="round" />
+        ) : happy || greet ? (
           <path d="M88 157 Q100 175 112 157 Z" fill="#B24A4A" stroke="#B24A4A" strokeWidth={2} strokeLinejoin="round" />
         ) : think ? (
           <path d="M92 160 Q100 156 108 161" fill="none" stroke="#3B2A24" strokeWidth={3} strokeLinecap="round" />
@@ -122,6 +130,17 @@ export function Pik({ pose = 'greet' }: { pose?: PikPose }) {
             <circle cx={164} cy={114} r={10} fill={FACE_D} />
             <path d="M62 156 Q40 146 36 118" fill="none" stroke={FACE_D} strokeWidth={15} strokeLinecap="round" />
             <circle cx={36} cy={114} r={10} fill={FACE_D} />
+          </g>
+        )}
+        {sleep && (
+          <g>
+            <path d="M52 162 Q44 174 52 184" fill="none" stroke={FACE_D} strokeWidth={13} strokeLinecap="round" />
+            <path d="M148 162 Q156 174 148 184" fill="none" stroke={FACE_D} strokeWidth={13} strokeLinecap="round" />
+            <g fill="none" stroke="#5BA8D9" strokeWidth={5} strokeLinecap="round" strokeLinejoin="round">
+              <path d="M142 70 h14 l-14 16 h14" />
+              <path d="M162 44 h10 l-10 12 h10" />
+              <path d="M180 22 h7 l-7 8 h7" />
+            </g>
           </g>
         )}
         {plain && (

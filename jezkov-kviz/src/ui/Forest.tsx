@@ -23,7 +23,7 @@ function pine(x: number, base: number, h: number, c: string, c2: string): ReactN
   );
 }
 
-export function Forest() {
+export function Forest({ night = false }: { night?: boolean }) {
   const far: ReactNode[] = [];
   const mid: ReactNode[] = [];
   const near: ReactNode[] = [];
@@ -56,6 +56,18 @@ export function Forest() {
       <path d="M0 650 C 160 610 320 630 470 660 C 620 690 800 620 1000 650 V700 H0Z" fill="#5FAE75" />
       {near}
       <path d="M0 690 C 200 660 400 680 560 692 C 760 704 900 670 1000 686 V700 H0Z" fill="#4C9A66" />
+      {night && (
+        <g>
+          <rect width="1000" height="700" fill="#3D4F9C" style={{ mixBlendMode: 'multiply' }} />
+          <circle cx="820" cy="120" r="120" fill="#FFF3C4" opacity="0.1" />
+          <circle cx="820" cy="120" r="76" fill="#FFF3C4" opacity="0.2" />
+          <circle cx="820" cy="120" r="50" fill="#FFF6D6" />
+          <circle cx="806" cy="108" r="9" fill="#F2E6B0" /><circle cx="836" cy="134" r="6" fill="#F2E6B0" /><circle cx="822" cy="140" r="4" fill="#F2E6B0" />
+          <g fill="#FFF6D6">
+            {[[90, 70, 4], [210, 150, 3], [330, 60, 4.5], [450, 130, 3], [560, 56, 3.4], [660, 170, 4], [700, 70, 3], [940, 190, 3.6], [140, 250, 3], [400, 240, 3.2], [960, 60, 3]].map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} />)}
+          </g>
+        </g>
+      )}
       <g>
         <ellipse cx="90" cy="684" rx="10" ry="7" fill="#fff" /><rect x="86" y="684" width="8" height="12" rx="3" fill="#F6E1BE" /><path d="M78 684 a12 9 0 0 1 24 0Z" fill="#E8574A" />
         <ellipse cx="930" cy="690" rx="9" ry="6" fill="#fff" /><path d="M922 690 a10 8 0 0 1 20 0Z" fill="#F29E4C" /><rect x="926" y="690" width="8" height="10" rx="3" fill="#F6E1BE" />

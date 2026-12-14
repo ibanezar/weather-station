@@ -8,16 +8,21 @@ const ROUNDS = +(process.env.ROUNDS || 3);
 let fails = 0;
 const bad = (m) => { fails++; console.log('NAPAKA', m); };
 
-async function layoutChecks(p, tag, w, h) {
-  const r = await p.evaluate(() => {
+async function layoutChecks(p, tag, w, h, loose = false) {
+  const r = await p.evaluate((loose) => {
     const out = [];
     const de = document.documentElement;
-    if (de.scrollHeight > innerHeight + 1 || de.scrollWidth > innerWidth + 1 || document.body.scrollHeight > innerHeight + 1) out.push(`drsenje ${de.scrollWidth}x${de.scrollHeight}`);
+    if (!loose && (de.scrollHeight > innerHeight + 1 || de.scrollWidth > innerWidth + 1 || document.body.scrollHeight > innerHeight + 1)) out.push(`drsenje ${de.scrollWidth}x${de.scrollHeight}`);
     document.querySelectorAll('button').forEach((b) => {
       const r = b.getBoundingClientRect();
       if (r.width < 79.5 || r.height < 79.5) out.push(`gumb premajhen ${Math.round(r.width)}x${Math.round(r.height)} ${b.className}`);
-      if (r.left < -1 || r.top < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1) out.push(`gumb izven zaslona ${b.className} ${Math.round(r.left)},${Math.round(r.top)},${Math.round(r.right)},${Math.round(r.bottom)}`);
+      if (!loose && (r.left < -1 || r.top < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1)) out.push(`gumb izven zaslona ${b.className} ${Math.round(r.left)},${Math.round(r.top)},${Math.round(r.right)},${Math.round(r.bottom)}`);
     });
+    const bs = [...document.querySelectorAll('button')].filter((b) => b.offsetParent !== null || getComputedStyle(b).position === 'fixed').map((b) => [b, b.getBoundingClientRect()]);
+    for (let i = 0; i < bs.length; i++) for (let j = i + 1; j < bs.length; j++) {
+      const a = bs[i][1], c = bs[j][1];
+      if (a.left < c.right - 1 && c.left < a.right - 1 && a.top < c.bottom - 1 && c.top < a.bottom - 1 && !bs[i][0].classList.contains('meadow-item') && !bs[j][0].classList.contains('meadow-item')) out.push(`gumba se prekrivata ${bs[i][0].className} / ${bs[j][0].className}`);
+    }
     const ans = [...document.querySelectorAll('.ans')].map((b) => b.getBoundingClientRect());
     for (let i = 1; i < ans.length; i++) {
       const gapV = ans[i].top - ans[i - 1].bottom, gapH = ans[i].left - ans[i - 1].right;
@@ -46,8 +51,25 @@ async function layoutChecks(p, tag, w, h) {
     document.querySelectorAll('svg text').forEach((e) => { if (lower(e.textContent)) out.push('male črke v SVG: ' + e.textContent); });
     const fam = getComputedStyle(document.body).fontFamily; if (!/Nunito/.test(fam)) out.push('pisava ni Nunito');
     return out;
-  });
+  }, loose);
   r.forEach((m) => bad(`${tag} ${w}x${h}: ${m}`));
+}
+
+
+async function rewardFlow(p, tag, w, h) {
+  // konec kroga -> NAPREJ -> izberi nagrado -> postavi -> NAPREJ
+  await p.waitForSelector('.result-card'); await layoutChecks(p, tag + '.konec', w, h);
+  await p.click('.result-card .play'); await p.waitForSelector('.reward-opts'); await p.waitForTimeout(450);
+  await layoutChecks(p, tag + '.nagrada', w, h);
+  await p.click('.opt:nth-child(1)'); await p.waitForSelector('.meadow-item.preview'); await p.waitForTimeout(450);
+  await layoutChecks(p, tag + '.postavi', w, h);
+  await p.evaluate(() => { const b = document.querySelector('.meadow-item.preview'); b?.click(); b?.click(); });
+  await p.waitForSelector('.play.next'); await p.waitForTimeout(300);
+  await layoutChecks(p, tag + '.postavljeno', w, h);
+  await p.click('.play.next'); await p.waitForTimeout(450);
+}
+async function openZivali(p, sub) {
+  await p.click('.tiles-big .tile:first-child'); await p.waitForTimeout(350); await p.click(`.subs-grid .tile:nth-child(${sub})`); await p.waitForTimeout(450);
 }
 
 (async () => {
@@ -55,26 +77,22 @@ async function layoutChecks(p, tag, w, h) {
   for (const [w, h] of SIZES) {
     const ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true });
     const p = await ctx.newPage();
+    await p.addInitScript(() => { if (!localStorage.getItem('jezkov-kviz-v1') && !sessionStorage.getItem('f3')) localStorage.setItem('jezkov-kviz-v1', JSON.stringify({ settings: { rounds: 99, breaks: false, calm: false } })); });
     const errs = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
     await p.goto(URL); await p.waitForTimeout(500);
     await layoutChecks(p, 'start', w, h);
     await p.click('.play'); await p.waitForTimeout(450); await layoutChecks(p, 'izbira', w, h);
     await p.click('.tiles-big .tile:first-child'); await p.waitForTimeout(450); await layoutChecks(p, 'podkategorije', w, h);
+    await p.click('.home'); await p.waitForTimeout(300); await p.click('.play'); await p.waitForTimeout(300);
     for (let sub = 1; sub <= 4; sub++) {
-      if (sub > 1) { await p.click('.home'); await p.waitForTimeout(300); await p.click('.play'); await p.waitForTimeout(300); await p.click('.tiles-big .tile:first-child'); await p.waitForTimeout(300); }
-      await p.click(`.subs-grid .tile:nth-child(${sub})`); await p.waitForTimeout(450);
       for (let rounds = 0; rounds < ROUNDS; rounds++) {
+        await openZivali(p, sub);
         for (let qn = 0; qn < 5; qn++) {
           await layoutChecks(p, `kviz${sub}.${rounds}.${qn}`, w, h);
           if (qn === 0 && rounds === 0 && sub === 1) {
-            // napaka: kartica zbledi, napis, po dveh napakah utripne pravilni
-            const a = await p.$$('.ans'); const texts = await Promise.all(a.map((x) => x.getAttribute('aria-label')));
-            const correctIdx = await p.evaluate(() => [...document.querySelectorAll('.ans')].findIndex((e) => e.classList.contains('hint')));
-            void texts; void correctIdx;
+            const a = await p.$$('.ans');
             await a[0].click(); await a[0].click({ force: true }).catch(() => {}); await p.waitForTimeout(150);
-            const retry = await p.$('.pill.retry'); if (!retry) { /* prvi je morda pravilen */ }
           }
-          // hitro večkratno tapkanje: vsak gumb 4x, pravilnega tudi po izbiri
           const n = await p.$$eval('.ans', (x) => x.length);
           for (let i = 0; i < n; i++) for (let k = 0; k < 4; k++) await p.evaluate((idx) => document.querySelectorAll('.ans')[idx]?.click(), i);
           await p.waitForTimeout(40);
@@ -82,29 +100,72 @@ async function layoutChecks(p, tag, w, h) {
           if (leaves > qn + 1) bad(`listi ${leaves} > ${qn + 1} (${w}x${h})`);
           await p.waitForTimeout(1900);
         }
-        const done = await p.$('.result-card'); if (!done) bad(`konec kroga manjka ${w}x${h}`);
-        else { await layoutChecks(p, 'konec', w, h); await p.click('.play.alt'); await p.waitForTimeout(500); }
+        await rewardFlow(p, `zivali${sub}.${rounds}`, w, h);
       }
     }
     // ostalih šest kategorij (JUNAKI so v veliki ploščici, ostale v majhnih)
     const CATS = [['.tiles-big .tile:nth-child(2)', 'junaki', +(process.env.ROUNDS_JUN || 8)], ['.tiles-small .tile:nth-child(1)', 'narava', 2], ['.tiles-small .tile:nth-child(2)', 'stevila', 2],
       ['.tiles-small .tile:nth-child(3)', 'barve', 2], ['.tiles-small .tile:nth-child(4)', 'telo', 2], ['.tiles-small .tile:nth-child(5)', 'promet', 2]];
     for (const [sel, name, nr] of CATS) {
-      await p.click('.home'); await p.waitForTimeout(300); await p.click('.play'); await p.waitForTimeout(300);
-      await p.click(sel); await p.waitForTimeout(450);
       for (let rounds = 0; rounds < nr; rounds++) {
+        await p.click(sel); await p.waitForTimeout(450);
         for (let qn = 0; qn < 5; qn++) {
           await layoutChecks(p, `${name}.${rounds}.${qn}`, w, h);
           const n = await p.$$eval('.ans', (x) => x.length);
           for (let i = 0; i < n; i++) await p.evaluate((idx) => document.querySelectorAll('.ans')[idx]?.click(), i);
           await p.waitForTimeout(1900);
         }
-        if (!(await p.$('.result-card'))) bad(`konec kroga manjka ${name} ${w}x${h}`);
-        else await p.click('.play.alt'); await p.waitForTimeout(500);
+        await rewardFlow(p, `${name}.${rounds}`, w, h);
       }
     }
-    errs.forEach((e) => bad(`konzola ${w}x${h}: ${e}`));
     await ctx.close();
+    // ---- faza 3: privzete nastavitve (3 krogi, gibalni odmor), gozd, starši ----
+    const c3 = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true });
+    const q = await c3.newPage(); const e3 = []; q.on('pageerror', (e) => e3.push(e.message)); q.on('console', (m) => m.type() === 'error' && e3.push(m.text()));
+    await q.goto(URL); await q.waitForTimeout(500);
+    await layoutChecks(q, 'start3', w, h);
+    await q.click('.forest-btn'); await q.waitForTimeout(450); await layoutChecks(q, 'gozd-prazen', w, h);
+    for (let r = 1; r <= 3; r++) {
+      await q.click('.home'); await q.waitForTimeout(300);
+      if (r === 3) { /* po treh krogih mora IGRAJ voditi v spanje šele po krogu 3 */ }
+      await q.click('.play'); await q.waitForTimeout(350);
+      await q.click('.tiles-big .tile:nth-child(2)'); await q.waitForTimeout(450);
+      for (let qn = 0; qn < 5; qn++) { await q.evaluate(() => document.querySelectorAll('.ans').forEach((a) => a.click())); await q.waitForTimeout(1900); }
+      await rewardFlow(q, `f3.${r}`, w, h);
+      if (r === 2) {
+        if (!(await q.$('.break-card'))) bad(`gibalni odmor manjka ${w}x${h}`);
+        else {
+          await layoutChecks(q, 'odmor', w, h);
+          for (let k = 0; k < 8; k++) await q.evaluate(() => document.querySelector('.play.jump')?.click());
+          await q.waitForTimeout(500); await layoutChecks(q, 'odmor-konec', w, h);
+          await q.click('.play.next'); await q.waitForTimeout(450);
+        }
+      }
+      if (r === 3) {
+        if (!(await q.$('.sleep-card'))) bad(`spanje manjka ${w}x${h}`); else await layoutChecks(q, 'spanje', w, h);
+      }
+    }
+    await q.click('.home'); await q.waitForTimeout(300); await q.click('.play'); await q.waitForTimeout(450);
+    if (!(await q.$('.sleep-card'))) bad(`IGRAJ po treh krogih ne vodi v spanje ${w}x${h}`);
+    await q.click('.home'); await q.waitForTimeout(300);
+    await q.click('.forest-btn'); await q.waitForTimeout(450); await layoutChecks(q, 'gozd', w, h);
+    const nItems = await q.$$eval('.meadow-item', (x) => x.length); if (nItems !== 3) bad(`v gozdu ${nItems} namesto 3 (${w}x${h})`);
+    await q.click('.home'); await q.waitForTimeout(300);
+    // starši: kratek pritisk ne odpre, 3 s odpre
+    const pb = await q.$('.parent-btn'); const bb = await pb.boundingBox();
+    await q.mouse.move(bb.x + 40, bb.y + 40); await q.mouse.down(); await q.waitForTimeout(800); await q.mouse.up(); await q.waitForTimeout(200);
+    if (await q.$('.parent-body')) bad(`starševski del se je odprl prezgodaj ${w}x${h}`);
+    await q.mouse.move(bb.x + 40, bb.y + 40); await q.mouse.down(); await q.waitForTimeout(3300); await q.mouse.up(); await q.waitForSelector('.parent-body'); await q.waitForTimeout(350);
+    await layoutChecks(q, 'starsi', w, h, true);
+    await q.click('.seg button:nth-child(4)'); await q.click('.switch:nth-of-type(1)').catch(() => {});
+    await q.evaluate(() => { document.querySelector('.parent-body').scrollTop = 99999; }); await q.waitForTimeout(200);
+    await layoutChecks(q, 'starsi-dno', w, h, true);
+    await q.click('.danger'); await q.waitForTimeout(200); await layoutChecks(q, 'starsi-potrdi', w, h, true);
+    await q.click('.confirm-row .danger'); await q.waitForTimeout(300);
+    const total = await q.evaluate(() => JSON.parse(localStorage.getItem('jezkov-kviz-v1')).total); if (total !== 0) bad(`izbris napredka ni deloval ${w}x${h}`);
+    e3.forEach((e) => bad(`konzola3 ${w}x${h}: ${e}`));
+    await c3.close();
+    errs.forEach((e) => bad(`konzola ${w}x${h}: ${e}`));
   }
   await b.close();
   console.log(fails ? `KONEC: ${fails} napak` : 'KONEC: vse v redu');

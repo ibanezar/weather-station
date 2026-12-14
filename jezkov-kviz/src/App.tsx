@@ -2,12 +2,14 @@ import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import { Forest } from './ui/Forest';
 import { Leaves } from './ui/Leaves';
 import { Pik } from './art/pik';
+import { HomeButton, PikHero } from './ui/common';
 import { Svg } from './art/parts';
 import { Art } from './art/art';
 import { TileArt } from './art/tiles';
 import { CATS, SUBS, catById, subById, type Cat, type Sub } from './data/categories';
 import { QUESTIONS } from './data/questions';
 import { load, save, today, type Saved } from './logic/store';
+import { BreakScreen, HoldButton, MyForestScreen, ParentScreen, RewardScreen, SleepScreen } from './ui/Screens3';
 import { makeRound, pickRound, quizReducer, startQuiz } from './logic/round';
 
 type Screen =
@@ -15,25 +17,10 @@ type Screen =
   | { n: 'pick' }
   | { n: 'sub' }
   | { n: 'soon'; cat: string }
-  | { n: 'quiz'; cat: string; sub?: string; key: number };
+  | { n: 'quiz'; cat: string; sub?: string; key: number }
+  | { n: 'reward' } | { n: 'break' } | { n: 'sleep' } | { n: 'forest' } | { n: 'parent' };
 
 const PRAISE = ['BRAVO!', 'ODLIČNO!', 'TAKO JE!', 'SUPER!', 'ZELO DOBRO!'];
-
-function HomeButton({ onHome }: { onHome: () => void }) {
-  return (
-    <button className="home" onClick={onHome} aria-label="DOMOV">
-      <svg viewBox="0 0 40 40" width={38} height={38} aria-hidden="true">
-        <path d="M6 20 L20 7 L34 20" fill="none" stroke="#fff" strokeWidth={4.4} strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M10 19 V33 H17 V24 H23 V33 H30 V19" fill="#fff" />
-      </svg>
-      <span>DOMOV</span>
-    </button>
-  );
-}
-
-function PikHero({ pose = 'greet' as 'greet' | 'think' | 'happy' }) {
-  return <div className="pik-hero"><Svg vb="0 0 200 200"><Pik pose={pose} /></Svg></div>;
-}
 
 function Tile({ id, label, color, dark, size, onClick, disabled }: { id: string; label: string; color: string; dark: string; size: 'big' | 'small'; onClick: () => void; disabled?: boolean }) {
   return (
@@ -44,9 +31,16 @@ function Tile({ id, label, color, dark, size, onClick, disabled }: { id: string;
   );
 }
 
-function StartScreen({ onPlay }: { onPlay: () => void }) {
+function StartScreen({ onPlay, onForest, onParent }: { onPlay: () => void; onForest: () => void; onParent: () => void }) {
   return (
     <div className="screen start">
+      <button className="forest-btn" onClick={onForest} aria-label="MOJ GOZD">
+        <svg viewBox="0 0 40 40" width={36} height={36} aria-hidden="true">
+          <path d="M20 4 L31 20 H9Z" fill="#fff" /><path d="M20 12 L33 30 H7Z" fill="#fff" /><rect x="17" y="30" width="6" height="7" rx="2" fill="#fff" />
+        </svg>
+        <span>MOJ GOZD</span>
+      </button>
+      <HoldButton onHold={onParent} />
       <div className="sign" aria-label="JEŽKOV KVIZ"><span>JEŽKOV</span><b>KVIZ</b></div>
       <div className="pik-hero big"><Svg vb="0 0 200 200"><Pik pose="greet" /></Svg></div>
       <button className="play" onClick={onPlay}>
@@ -93,7 +87,7 @@ function SoonScreen({ cat }: { cat: Cat }) {
   );
 }
 
-function Quiz({ cat, sub, onDone, onAgain, onHome, saved, setSaved }: { cat: Cat; sub?: Sub; onDone: () => void; onAgain: () => void; onHome: () => void; saved: Saved; setSaved: (s: Saved) => void }) {
+function Quiz({ cat, sub, onDone, onHome, saved, setSaved }: { cat: Cat; sub?: Sub; onDone: () => void; onHome: () => void; saved: Saved; setSaved: (s: Saved) => void }) {
   const [init] = useState(() => {
     const pool = QUESTIONS.filter((q) => q.kat === cat.id && (!sub || q.pod === sub.id));
     const { picked, seen } = pickRound(pool, new Set(saved.seen));
@@ -131,7 +125,6 @@ function Quiz({ cat, sub, onDone, onAgain, onHome, saved, setSaved }: { cat: Cat
           <Leaves done={5} now={-1} />
           <div className="result-actions">
             <button className="play" onClick={onDone}>NAPREJ</button>
-            <button className="play alt" onClick={onAgain}>ŠE ENKRAT</button>
           </div>
         </div>
         <HomeButton onHome={onHome} />
@@ -186,21 +179,33 @@ export default function App() {
 
   useEffect(() => { document.documentElement.dataset.calm = saved.settings.calm ? '1' : '0'; }, [saved.settings.calm]);
 
+  const roundsToday = () => saved.days[today()] ?? 0;
+  const afterReward = () => {
+    const n = roundsToday(), lim = saved.settings.rounds;
+    if (n >= lim) go({ n: 'sleep' });
+    else if (saved.settings.breaks && n === 2) go({ n: 'break' });
+    else go({ n: 'pick' });
+  };
   let body;
-  if (screen.n === 'start') body = <StartScreen onPlay={() => go({ n: 'pick' })} />;
+  if (screen.n === 'start') body = <StartScreen onPlay={() => go(roundsToday() >= saved.settings.rounds ? { n: 'sleep' } : { n: 'pick' })} onForest={() => go({ n: 'forest' })} onParent={() => go({ n: 'parent' })} />;
+  else if (screen.n === 'reward') body = <RewardScreen saved={saved} setSaved={setSaved} onNext={afterReward} onHome={home} />;
+  else if (screen.n === 'break') body = <BreakScreen onNext={() => go({ n: roundsToday() >= saved.settings.rounds ? 'sleep' : 'pick' } as Screen)} onHome={home} />;
+  else if (screen.n === 'sleep') body = <SleepScreen onHome={home} />;
+  else if (screen.n === 'forest') body = <MyForestScreen saved={saved} onHome={home} />;
+  else if (screen.n === 'parent') body = <ParentScreen saved={saved} setSaved={setSaved} onHome={home} />;
   else if (screen.n === 'pick') body = <PickScreen onPick={(c) => (c.sub ? go({ n: 'sub' }) : c.ready ? go({ n: 'quiz', cat: c.id, key: Date.now() }) : go({ n: 'soon', cat: c.id }))} />;
   else if (screen.n === 'sub') body = <SubScreen onSub={(s) => go({ n: 'quiz', cat: 'zivali', sub: s.id, key: Date.now() })} />;
   else if (screen.n === 'soon') body = <SoonScreen cat={catById(screen.cat)} />;
   else body = (
     <Quiz key={screen.key} cat={catById(screen.cat)} sub={screen.sub ? subById(screen.sub) : undefined} saved={saved} setSaved={setSaved}
-      onDone={() => go({ n: 'pick' })} onAgain={() => setScreen({ n: 'quiz', cat: screen.cat, sub: screen.sub, key: Date.now() })} onHome={home} />
+      onDone={() => go({ n: 'reward' })} onHome={home} />
   );
 
   return (
     <div className="app">
-      <Forest />
+      <Forest night={screen.n === 'sleep'} />
       {body}
-      {screen.n !== 'start' && screen.n !== 'quiz' && <HomeButton onHome={home} />}
+      {(screen.n === 'pick' || screen.n === 'sub' || screen.n === 'soon') && <HomeButton onHome={home} />}
     </div>
   );
 }
