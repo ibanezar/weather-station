@@ -86,6 +86,23 @@ async function layoutChecks(p, tag, w, h) {
         else { await layoutChecks(p, 'konec', w, h); await p.click('.play.alt'); await p.waitForTimeout(500); }
       }
     }
+    // ostalih šest kategorij (JUNAKI so v veliki ploščici, ostale v majhnih)
+    const CATS = [['.tiles-big .tile:nth-child(2)', 'junaki', +(process.env.ROUNDS_JUN || 8)], ['.tiles-small .tile:nth-child(1)', 'narava', 2], ['.tiles-small .tile:nth-child(2)', 'stevila', 2],
+      ['.tiles-small .tile:nth-child(3)', 'barve', 2], ['.tiles-small .tile:nth-child(4)', 'telo', 2], ['.tiles-small .tile:nth-child(5)', 'promet', 2]];
+    for (const [sel, name, nr] of CATS) {
+      await p.click('.home'); await p.waitForTimeout(300); await p.click('.play'); await p.waitForTimeout(300);
+      await p.click(sel); await p.waitForTimeout(450);
+      for (let rounds = 0; rounds < nr; rounds++) {
+        for (let qn = 0; qn < 5; qn++) {
+          await layoutChecks(p, `${name}.${rounds}.${qn}`, w, h);
+          const n = await p.$$eval('.ans', (x) => x.length);
+          for (let i = 0; i < n; i++) await p.evaluate((idx) => document.querySelectorAll('.ans')[idx]?.click(), i);
+          await p.waitForTimeout(1900);
+        }
+        if (!(await p.$('.result-card'))) bad(`konec kroga manjka ${name} ${w}x${h}`);
+        else await p.click('.play.alt'); await p.waitForTimeout(500);
+      }
+    }
     errs.forEach((e) => bad(`konzola ${w}x${h}: ${e}`));
     await ctx.close();
   }

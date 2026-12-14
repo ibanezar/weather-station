@@ -1018,5 +1018,1221 @@
    "delfin",
    "pingvin"
   ]
+ },
+ {
+  "id": "n61",
+  "kat": "narava",
+  "q": "KAJ SVETI PODNEVI?",
+  "a": [
+   "SONCE",
+   "LUNA",
+   "ZVEZDA"
+  ],
+  "qp": "t:dan",
+  "ap": [
+   "t:sonce",
+   "t:luna",
+   "t:zvezda"
+  ]
+ },
+ {
+  "id": "n62",
+  "kat": "narava",
+  "q": "KAJ PADA IZ OBLAKOV?",
+  "a": [
+   "DEŽ",
+   "KAMEN",
+   "LIST"
+  ],
+  "qp": "t:oblak",
+  "ap": [
+   "t:dez",
+   "t:kamen",
+   "t:list"
+  ]
+ },
+ {
+  "id": "n63",
+  "kat": "narava",
+  "q": "KDAJ PADA SNEG?",
+  "a": [
+   "POZIMI",
+   "POLETI",
+   "NIKOLI"
+  ],
+  "qp": "t:snezinka",
+  "ap": [
+   "t:zima",
+   "t:poletje",
+   "t:nikoli"
+  ]
+ },
+ {
+  "id": "n64",
+  "kat": "narava",
+  "q": "KAJ RASTE V GOZDU?",
+  "a": [
+   "DREVO",
+   "AVTO",
+   "STOL"
+  ],
+  "qp": "t:gozd",
+  "ap": [
+   "t:drevo",
+   "t:avto",
+   "t:stol"
+  ]
+ },
+ {
+  "id": "n65",
+  "kat": "narava",
+  "q": "KJE PLAVA LADJA?",
+  "a": [
+   "NA MORJU",
+   "V GOZDU",
+   "NA CESTI"
+  ],
+  "qp": "t:ladja",
+  "ap": [
+   "t:morje",
+   "t:gozd",
+   "t:cesta"
+  ]
+ },
+ {
+  "id": "n66",
+  "kat": "narava",
+  "q": "KDAJ VIDIMO ZVEZDE?",
+  "a": [
+   "PONOČI",
+   "OPOLDNE",
+   "ZJUTRAJ"
+  ],
+  "qp": "t:zvezda",
+  "ap": [
+   "t:noc",
+   "t:opoldne",
+   "t:jutro"
+  ]
+ },
+ {
+  "id": "n67",
+  "kat": "narava",
+  "q": "KAJ ZRASTE IZ SEMENA?",
+  "a": [
+   "ROŽA",
+   "KAMEN",
+   "ŽLICA"
+  ],
+  "qp": "t:seme",
+  "ap": [
+   "t:roza",
+   "t:kamen",
+   "t:zlica"
+  ]
+ },
+ {
+  "id": "n68",
+  "kat": "narava",
+  "q": "KDAJ JE VROČE?",
+  "a": [
+   "POLETI",
+   "POZIMI",
+   "V SNEGU"
+  ],
+  "qp": "t:termometer",
+  "ap": [
+   "t:poletje",
+   "t:zima",
+   "t:sneg"
+  ]
+ },
+ {
+  "id": "s69",
+  "kat": "stevila",
+  "q": "KOLIKO NOG IMA PES?",
+  "a": [
+   "4",
+   "2",
+   "6"
+  ],
+  "qp": "pes",
+  "ap": [
+   "n:4",
+   "n:2",
+   "n:6"
+  ]
+ },
+ {
+  "id": "s70",
+  "kat": "stevila",
+  "q": "KOLIKO JE 2 + 1?",
+  "a": [
+   "3",
+   "2",
+   "4"
+  ],
+  "qp": "e:2+1",
+  "ap": [
+   "n:3",
+   "n:2",
+   "n:4"
+  ]
+ },
+ {
+  "id": "s71",
+  "kat": "stevila",
+  "q": "KOLIKO PRSTOV IMA ROKA?",
+  "a": [
+   "5",
+   "4",
+   "10"
+  ],
+  "qp": "t:roka",
+  "ap": [
+   "n:5",
+   "n:4",
+   "n:10"
+  ]
+ },
+ {
+  "id": "s72",
+  "kat": "stevila",
+  "q": "KATERO JE NAJVEČJE?",
+  "a": [
+   "8",
+   "3",
+   "5"
+  ],
+  "qp": "t:vecji",
+  "ap": [
+   "n:8",
+   "n:3",
+   "n:5"
+  ]
+ },
+ {
+  "id": "s73",
+  "kat": "stevila",
+  "q": "KOLIKO JE 5 − 2?",
+  "a": [
+   "3",
+   "2",
+   "4"
+  ],
+  "qp": "e:5-2",
+  "ap": [
+   "n:3",
+   "n:2",
+   "n:4"
+  ]
+ },
+ {
+  "id": "s74",
+  "kat": "stevila",
+  "q": "KOLIKO KOLES IMA KOLO?",
+  "a": [
+   "2",
+   "3",
+   "4"
+  ],
+  "qp": "t:kolo",
+  "ap": [
+   "n:2",
+   "n:3",
+   "n:4"
+  ]
+ },
+ {
+  "id": "s75",
+  "kat": "stevila",
+  "q": "KAJ PRIDE ZA 6?",
+  "a": [
+   "7",
+   "5",
+   "8"
+  ],
+  "qp": "e:6>",
+  "ap": [
+   "n:7",
+   "n:5",
+   "n:8"
+  ]
+ },
+ {
+  "id": "s76",
+  "kat": "stevila",
+  "q": "KOLIKO JE 4 + 4?",
+  "a": [
+   "8",
+   "6",
+   "9"
+  ],
+  "qp": "e:4+4",
+  "ap": [
+   "n:8",
+   "n:6",
+   "n:9"
+  ]
+ },
+ {
+  "id": "b77",
+  "kat": "barve",
+  "q": "KAKŠNA JE TRAVA?",
+  "a": [
+   "ZELENA",
+   "MODRA",
+   "RDEČA"
+  ],
+  "qp": "t:trava-obris",
+  "ap": [
+   "sw:#3FAE5A",
+   "sw:#3E8EDB",
+   "sw:#E0463F"
+  ]
+ },
+ {
+  "id": "b78",
+  "kat": "barve",
+  "q": "KAKŠNA JE BANANA?",
+  "a": [
+   "RUMENA",
+   "MODRA",
+   "ČRNA"
+  ],
+  "qp": "t:banana-obris",
+  "ap": [
+   "sw:#F6C21E",
+   "sw:#3E8EDB",
+   "sw:#2F3338"
+  ]
+ },
+ {
+  "id": "b79",
+  "kat": "barve",
+  "q": "KAKŠEN JE SNEG?",
+  "a": [
+   "BEL",
+   "ČRN",
+   "RDEČ"
+  ],
+  "qp": "t:sneg-obris",
+  "ap": [
+   "sw:#FFFFFF",
+   "sw:#2F3338",
+   "sw:#E0463F"
+  ]
+ },
+ {
+  "id": "b80",
+  "kat": "barve",
+  "q": "KAKŠNA JE JAGODA?",
+  "a": [
+   "RDEČA",
+   "MODRA",
+   "SIVA"
+  ],
+  "qp": "t:jagoda-obris",
+  "ap": [
+   "sw:#E0463F",
+   "sw:#3E8EDB",
+   "sw:#9AA5AD"
+  ]
+ },
+ {
+  "id": "b81",
+  "kat": "barve",
+  "q": "KAJ NIMA KOTOV?",
+  "a": [
+   "KROG",
+   "KVADRAT",
+   "TRIKOTNIK"
+  ],
+  "qp": "t:kot",
+  "ap": [
+   "t:krog",
+   "t:kvadrat",
+   "t:trikotnik"
+  ]
+ },
+ {
+  "id": "b82",
+  "kat": "barve",
+  "q": "KOLIKO STRANIC IMA TRIKOTNIK?",
+  "a": [
+   "3",
+   "4",
+   "5"
+  ],
+  "qp": "t:trikotnik",
+  "ap": [
+   "n:3",
+   "n:4",
+   "n:5"
+  ]
+ },
+ {
+  "id": "b83",
+  "kat": "barve",
+  "q": "KAKŠNA JE ŽOGA?",
+  "a": [
+   "OKROGLA",
+   "OGLATA",
+   "PLOŠČATA"
+  ],
+  "qp": "t:zoga",
+  "ap": [
+   "t:krog",
+   "t:oglato",
+   "t:plosceato"
+  ]
+ },
+ {
+  "id": "b84",
+  "kat": "barve",
+  "q": "MODRA IN RUMENA DASTA?",
+  "a": [
+   "ZELENO",
+   "RDEČO",
+   "ČRNO"
+  ],
+  "qp": "t:mesanje",
+  "ap": [
+   "sw:#3FAE5A",
+   "sw:#E0463F",
+   "sw:#2F3338"
+  ]
+ },
+ {
+  "id": "t85",
+  "kat": "telo",
+  "q": "S ČIM VIDIŠ?",
+  "a": [
+   "Z OČMI",
+   "Z UŠESI",
+   "Z NOSOM"
+  ],
+  "qp": "t:razgled",
+  "ap": [
+   "t:oci",
+   "t:uho",
+   "t:nos"
+  ]
+ },
+ {
+  "id": "t86",
+  "kat": "telo",
+  "q": "S ČIM SLIŠIŠ?",
+  "a": [
+   "Z UŠESI",
+   "Z OČMI",
+   "Z ZOBMI"
+  ],
+  "qp": "t:glasba",
+  "ap": [
+   "t:uho",
+   "t:oci",
+   "t:zob"
+  ]
+ },
+ {
+  "id": "t87",
+  "kat": "telo",
+  "q": "S ČIM VOHAŠ?",
+  "a": [
+   "Z NOSOM",
+   "Z ROKO",
+   "S KOLENOM"
+  ],
+  "qp": "t:cvet",
+  "ap": [
+   "t:nos",
+   "t:roka",
+   "t:koleno"
+  ]
+ },
+ {
+  "id": "t88",
+  "kat": "telo",
+  "q": "KAJ ČISTI ZOBNA ŠČETKA?",
+  "a": [
+   "ZOBE",
+   "KOLENA",
+   "LASE"
+  ],
+  "qp": "t:scetka",
+  "ap": [
+   "t:zob",
+   "t:koleno",
+   "t:lasje"
+  ]
+ },
+ {
+  "id": "t89",
+  "kat": "telo",
+  "q": "KAM DAŠ ČEVELJ?",
+  "a": [
+   "NA NOGO",
+   "NA GLAVO",
+   "NA ROKO"
+  ],
+  "qp": "t:cevelj",
+  "ap": [
+   "t:noga",
+   "t:glava",
+   "t:roka"
+  ]
+ },
+ {
+  "id": "t90",
+  "kat": "telo",
+  "q": "KAM DAŠ KAPO?",
+  "a": [
+   "NA GLAVO",
+   "NA NOGO",
+   "NA KOLENO"
+  ],
+  "qp": "t:kapa",
+  "ap": [
+   "t:glava",
+   "t:noga",
+   "t:koleno"
+  ]
+ },
+ {
+  "id": "t91",
+  "kat": "telo",
+  "q": "KAJ NAREDIŠ PRED JEDJO?",
+  "a": [
+   "UMIJEM ROKE",
+   "GREM SPAT",
+   "OBUJEM ŠKORNJE"
+  ],
+  "qp": "t:jed",
+  "ap": [
+   "t:umivanje",
+   "t:postelja",
+   "t:skornji"
+  ]
+ },
+ {
+  "id": "t92",
+  "kat": "telo",
+  "q": "KAJ PIJEŠ, KO TE ŽEJA?",
+  "a": [
+   "VODO",
+   "PESEK",
+   "KAMEN"
+  ],
+  "qp": "t:kozarec-prazen",
+  "ap": [
+   "t:kozarec-voda",
+   "t:pesek",
+   "t:kamen"
+  ]
+ },
+ {
+  "id": "p93",
+  "kat": "promet",
+  "q": "SVETI RDEČA. KAJ NAREDIŠ?",
+  "a": [
+   "STOJIM",
+   "TEČEM",
+   "SKAČEM"
+  ],
+  "qp": "t:semafor-rdec",
+  "ap": [
+   "t:stoj",
+   "t:tek",
+   "t:skok"
+  ]
+ },
+ {
+  "id": "p94",
+  "kat": "promet",
+  "q": "KJE GREMO ČEZ CESTO?",
+  "a": [
+   "NA PREHODU",
+   "ZA OVINKOM",
+   "MED AVTI"
+  ],
+  "qp": "t:cesta",
+  "ap": [
+   "t:prehod",
+   "t:ovinek",
+   "t:med-avti"
+  ]
+ },
+ {
+  "id": "p95",
+  "kat": "promet",
+  "q": "KAJ LETI PO ZRAKU?",
+  "a": [
+   "LETALO",
+   "VLAK",
+   "ČOLN"
+  ],
+  "qp": "t:oblak",
+  "ap": [
+   "t:letalo",
+   "t:vlak",
+   "t:colnic"
+  ]
+ },
+ {
+  "id": "p96",
+  "kat": "promet",
+  "q": "KAJ VOZI PO TIRIH?",
+  "a": [
+   "VLAK",
+   "AVTO",
+   "KOLO"
+  ],
+  "qp": "t:tir",
+  "ap": [
+   "t:vlak",
+   "t:avto",
+   "t:kolo"
+  ]
+ },
+ {
+  "id": "p97",
+  "kat": "promet",
+  "q": "KAJ NOSIŠ NA KOLESU?",
+  "a": [
+   "ČELADO",
+   "LONEC",
+   "COPAT"
+  ],
+  "qp": "t:kolo",
+  "ap": [
+   "t:celada",
+   "t:lonec",
+   "t:copat"
+  ]
+ },
+ {
+  "id": "p98",
+  "kat": "promet",
+  "q": "KDO GASI POŽAR?",
+  "a": [
+   "GASILEC",
+   "PEK",
+   "ZDRAVNIK"
+  ],
+  "qp": "t:ogenj",
+  "ap": [
+   "t:gasilec",
+   "t:pek",
+   "t:zdravnik"
+  ]
+ },
+ {
+  "id": "p99",
+  "kat": "promet",
+  "q": "KAJ ZAPNEŠ V AVTU?",
+  "a": [
+   "PAS",
+   "ŠAL",
+   "COPATE"
+  ],
+  "qp": "t:avto",
+  "ap": [
+   "t:pas",
+   "t:sal",
+   "t:copat"
+  ]
+ },
+ {
+  "id": "p100",
+  "kat": "promet",
+  "q": "KDO TE ZDRAVI?",
+  "a": [
+   "ZDRAVNIK",
+   "MIZAR",
+   "PEK"
+  ],
+  "qp": "t:prva-pomoc",
+  "ap": [
+   "t:zdravnik",
+   "t:mizar",
+   "t:pek"
+  ]
+ },
+ {
+  "id": "j101",
+  "kat": "junaki",
+  "q": "KAKŠEN JE HULK?",
+  "a": [
+   "ZELEN",
+   "MODER",
+   "RUMEN"
+  ],
+  "qp": "t:misica-obris",
+  "ap": [
+   "sw:#3FAE5A",
+   "sw:#3E8EDB",
+   "sw:#F6C21E"
+  ]
+ },
+ {
+  "id": "j102",
+  "kat": "junaki",
+  "q": "KDAJ PRIDE HULK?",
+  "a": [
+   "KO SE RAZJEZI",
+   "KO SPI",
+   "KO JE"
+  ],
+  "qp": "t:misica-obris",
+  "ap": [
+   "t:jezen",
+   "t:spi",
+   "t:je"
+  ]
+ },
+ {
+  "id": "j103",
+  "kat": "junaki",
+  "q": "KAJ JE HULK?",
+  "a": [
+   "ZELO MOČAN",
+   "ZELO MAJHEN",
+   "NEVIDEN"
+  ],
+  "qp": "t:misica-obris",
+  "ap": [
+   "t:utezi",
+   "t:majhno",
+   "t:neviden"
+  ]
+ },
+ {
+  "id": "j104",
+  "kat": "junaki",
+  "q": "KDO SE SPREMENI V HULKA?",
+  "a": [
+   "BRUCE BANNER",
+   "TONY STARK",
+   "PETER PARKER"
+  ],
+  "qp": "t:misica-obris",
+  "ap": [
+   "t:znanstvenik",
+   "t:izumitelj",
+   "t:fotograf"
+  ]
+ },
+ {
+  "id": "j105",
+  "kat": "junaki",
+  "q": "KAJ ZNA SUPERMAN?",
+  "a": [
+   "LETETI",
+   "PRESTI MREŽO",
+   "SE SKRČITI"
+  ],
+  "qp": "t:plasc",
+  "ap": [
+   "t:letenje",
+   "t:mreza",
+   "t:skrci"
+  ]
+ },
+ {
+  "id": "j106",
+  "kat": "junaki",
+  "q": "KAKŠEN PLAŠČ IMA SUPERMAN?",
+  "a": [
+   "RDEČ",
+   "ZELEN",
+   "ČRN"
+  ],
+  "qp": "t:plasc-obris",
+  "ap": [
+   "sw:#E0463F",
+   "sw:#3FAE5A",
+   "sw:#2F3338"
+  ]
+ },
+ {
+  "id": "j107",
+  "kat": "junaki",
+  "q": "KATERO ČRKO IMA SUPERMAN?",
+  "a": [
+   "S",
+   "B",
+   "H"
+  ],
+  "qp": "t:scit-prazen",
+  "ap": [
+   "l:S",
+   "l:B",
+   "l:H"
+  ]
+ },
+ {
+  "id": "j108",
+  "kat": "junaki",
+  "q": "KAJ SUPERMANU VZAME MOČ?",
+  "a": [
+   "KRIPTONIT",
+   "VODA",
+   "SNEG"
+  ],
+  "qp": "t:baterija",
+  "ap": [
+   "t:kriptonit",
+   "t:voda",
+   "t:snezinka"
+  ]
+ },
+ {
+  "id": "j109",
+  "kat": "junaki",
+  "q": "KDO JE S PLANETA KRIPTON?",
+  "a": [
+   "SUPERMAN",
+   "BATMAN",
+   "FLASH"
+  ],
+  "qp": "t:planet",
+  "ap": [
+   "t:plasc",
+   "t:maska",
+   "t:strela"
+  ]
+ },
+ {
+  "id": "j110",
+  "kat": "junaki",
+  "q": "KDO IMA ŽELEZEN OKLEP?",
+  "a": [
+   "IRON MAN",
+   "HULK",
+   "FLASH"
+  ],
+  "qp": "t:scit-prazen",
+  "ap": [
+   "t:robot",
+   "t:misica",
+   "t:strela"
+  ]
+ },
+ {
+  "id": "j111",
+  "kat": "junaki",
+  "q": "KDO JE IRON MAN?",
+  "a": [
+   "TONY STARK",
+   "CLARK KENT",
+   "BRUCE WAYNE"
+  ],
+  "qp": "t:robot",
+  "ap": [
+   "t:izumitelj",
+   "t:novinar",
+   "t:gospod"
+  ]
+ },
+ {
+  "id": "j112",
+  "kat": "junaki",
+  "q": "KAKŠEN JE IRON MAN?",
+  "a": [
+   "RDEČ IN ZLAT",
+   "ZELEN IN BEL",
+   "MODER IN ROZA"
+  ],
+  "qp": "t:robot-obris",
+  "ap": [
+   "sw:#D6453F|#E0B03A",
+   "sw:#3FAE5A|#FFFFFF",
+   "sw:#3E8EDB|#F5A5C5"
+  ]
+ },
+ {
+  "id": "j113",
+  "kat": "junaki",
+  "q": "KDO MEČE MREŽO?",
+  "a": [
+   "SPIDERMAN",
+   "BATMAN",
+   "THOR"
+  ],
+  "qp": "t:mreza",
+  "ap": [
+   "t:mreza",
+   "t:maska",
+   "t:kladivo"
+  ]
+ },
+ {
+  "id": "j114",
+  "kat": "junaki",
+  "q": "KDO PLEZA PO STENAH?",
+  "a": [
+   "SPIDERMAN",
+   "HULK",
+   "AQUAMAN"
+  ],
+  "qp": "t:stena",
+  "ap": [
+   "t:mreza",
+   "t:misica",
+   "t:trizob"
+  ]
+ },
+ {
+  "id": "j115",
+  "kat": "junaki",
+  "q": "KAJ JE PIČILO SPIDERMANA?",
+  "a": [
+   "PAJEK",
+   "ČEBELA",
+   "KAČA"
+  ],
+  "qp": "b:AU!",
+  "ap": [
+   "pajek",
+   "cebela",
+   "kaca"
+  ]
+ },
+ {
+  "id": "j116",
+  "kat": "junaki",
+  "q": "KDO JE SPIDERMAN?",
+  "a": [
+   "PETER PARKER",
+   "BRUCE BANNER",
+   "TONY STARK"
+  ],
+  "qp": "t:mreza",
+  "ap": [
+   "t:fotograf",
+   "t:znanstvenik",
+   "t:izumitelj"
+  ]
+ },
+ {
+  "id": "j117",
+  "kat": "junaki",
+  "q": "KDO VOZI BATMOBIL?",
+  "a": [
+   "BATMAN",
+   "SUPERMAN",
+   "THOR"
+  ],
+  "qp": "t:avto",
+  "ap": [
+   "t:maska",
+   "t:plasc",
+   "t:kladivo"
+  ]
+ },
+ {
+  "id": "j118",
+  "kat": "junaki",
+  "q": "KAJ JE BATMANOV ZNAK?",
+  "a": [
+   "NETOPIR",
+   "MAČKA",
+   "OREL"
+  ],
+  "qp": "t:maska",
+  "ap": [
+   "netopir",
+   "macka",
+   "orel"
+  ]
+ },
+ {
+  "id": "j119",
+  "kat": "junaki",
+  "q": "KJE ŽIVI BATMAN?",
+  "a": [
+   "V GOTHAMU",
+   "V VESOLJU",
+   "V MORJU"
+  ],
+  "qp": "t:maska",
+  "ap": [
+   "t:mesto",
+   "t:vesolje",
+   "t:morje"
+  ]
+ },
+ {
+  "id": "j120",
+  "kat": "junaki",
+  "q": "KDO POMAGA BATMANU?",
+  "a": [
+   "ROBIN",
+   "GROOT",
+   "LOKI"
+  ],
+  "qp": "t:pomoc",
+  "ap": [
+   "tascica",
+   "t:drevo",
+   "t:rogata-celada"
+  ]
+ },
+ {
+  "id": "j121",
+  "kat": "junaki",
+  "q": "KAJ NOSI THOR?",
+  "a": [
+   "KLADIVO",
+   "LOK",
+   "ŠČIT"
+  ],
+  "qp": "t:strela",
+  "ap": [
+   "t:kladivo",
+   "t:lok",
+   "t:scit"
+  ]
+ },
+ {
+  "id": "j122",
+  "kat": "junaki",
+  "q": "KAJ PRIKLIČE THOR?",
+  "a": [
+   "STRELO",
+   "SNEG",
+   "PESEK"
+  ],
+  "qp": "t:kladivo",
+  "ap": [
+   "t:strela",
+   "t:snezinka",
+   "t:pesek"
+  ]
+ },
+ {
+  "id": "j123",
+  "kat": "junaki",
+  "q": "KDO JE THOROV BRAT?",
+  "a": [
+   "LOKI",
+   "GROOT",
+   "ROBIN"
+  ],
+  "qp": "t:kladivo",
+  "ap": [
+   "t:rogata-celada",
+   "t:drevo",
+   "tascica"
+  ]
+ },
+ {
+  "id": "j124",
+  "kat": "junaki",
+  "q": "KDO IMA OKROGEL ŠČIT?",
+  "a": [
+   "CAPTAIN AMERICA",
+   "IRON MAN",
+   "HULK"
+  ],
+  "qp": "t:scit",
+  "ap": [
+   "t:scit",
+   "t:robot",
+   "t:misica"
+  ]
+ },
+ {
+  "id": "j125",
+  "kat": "junaki",
+  "q": "KDO JE ZELO HITER?",
+  "a": [
+   "FLASH",
+   "HULK",
+   "GROOT"
+  ],
+  "qp": "t:hitro",
+  "ap": [
+   "t:strela",
+   "t:misica",
+   "t:drevo"
+  ]
+ },
+ {
+  "id": "j126",
+  "kat": "junaki",
+  "q": "KAKŠEN JE FLASH?",
+  "a": [
+   "RDEČ",
+   "ZELEN",
+   "BEL"
+  ],
+  "qp": "t:strela-obris",
+  "ap": [
+   "sw:#E0463F",
+   "sw:#3FAE5A",
+   "sw:#FFFFFF"
+  ]
+ },
+ {
+  "id": "j127",
+  "kat": "junaki",
+  "q": "KDO SE POGOVARJA Z RIBAMI?",
+  "a": [
+   "AQUAMAN",
+   "BATMAN",
+   "FLASH"
+  ],
+  "qp": "riba",
+  "ap": [
+   "t:trizob",
+   "t:maska",
+   "t:strela"
+  ]
+ },
+ {
+  "id": "j128",
+  "kat": "junaki",
+  "q": "KDO IMA ZLATI LASO?",
+  "a": [
+   "WONDER WOMAN",
+   "BLACK WIDOW",
+   "SUPERMAN"
+  ],
+  "qp": "t:laso",
+  "ap": [
+   "t:laso",
+   "pajek",
+   "t:plasc"
+  ]
+ },
+ {
+  "id": "j129",
+  "kat": "junaki",
+  "q": "KDO SE SKRČI KOT MRAVLJA?",
+  "a": [
+   "ANT-MAN",
+   "THOR",
+   "HULK"
+  ],
+  "qp": "mravlja",
+  "ap": [
+   "t:skrci",
+   "t:kladivo",
+   "t:misica"
+  ]
+ },
+ {
+  "id": "j130",
+  "kat": "junaki",
+  "q": "KDO JE PODOBEN DREVESU?",
+  "a": [
+   "GROOT",
+   "ROCKET",
+   "LOKI"
+  ],
+  "qp": "t:drevo",
+  "ap": [
+   "t:drevo",
+   "rakun",
+   "t:rogata-celada"
+  ]
+ },
+ {
+  "id": "j131",
+  "kat": "junaki",
+  "q": "KATERA ŽIVAL JE ROCKET?",
+  "a": [
+   "RAKUN",
+   "PES",
+   "OPICA"
+  ],
+  "qp": "t:vesolje",
+  "ap": [
+   "rakun",
+   "pes",
+   "opica"
+  ]
+ },
+ {
+  "id": "j132",
+  "kat": "junaki",
+  "q": "KDO STRELJA Z LOKOM?",
+  "a": [
+   "HAWKEYE",
+   "HULK",
+   "FLASH"
+  ],
+  "qp": "t:lok",
+  "ap": [
+   "t:lok",
+   "t:misica",
+   "t:strela"
+  ]
+ },
+ {
+  "id": "j133",
+  "kat": "junaki",
+  "q": "KDO JE KRALJ WAKANDE?",
+  "a": [
+   "BLACK PANTHER",
+   "AQUAMAN",
+   "BATMAN"
+  ],
+  "qp": "t:krona",
+  "ap": [
+   "panter",
+   "t:trizob",
+   "t:maska"
+  ]
+ },
+ {
+  "id": "j134",
+  "kat": "junaki",
+  "q": "KAJ JE PANTER?",
+  "a": [
+   "MAČKA",
+   "PTICA",
+   "RIBA"
+  ],
+  "qp": "panter",
+  "ap": [
+   "macka",
+   "golob",
+   "riba"
+  ]
+ },
+ {
+  "id": "j135",
+  "kat": "junaki",
+  "q": "KAJ DELAJO JUNAKI?",
+  "a": [
+   "POMAGAJO",
+   "NAGAJAJO",
+   "SPIJO"
+  ],
+  "qp": "t:plasc",
+  "ap": [
+   "t:pomoc",
+   "t:nagaja",
+   "t:spi"
+  ]
+ },
+ {
+  "id": "j136",
+  "kat": "junaki",
+  "q": "KJE VIDIMO BATMANOV ZNAK?",
+  "a": [
+   "NA NEBU",
+   "V MORJU",
+   "POD ZEMLJO"
+  ],
+  "qp": "t:maska",
+  "ap": [
+   "t:nebo",
+   "t:morje",
+   "t:pod-zemljo"
+  ]
  }
 ]
