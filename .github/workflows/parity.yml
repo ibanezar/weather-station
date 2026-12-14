@@ -112,6 +112,9 @@ jobs:
       - name: Test animacije »Najkrajši dan« (številke proti strani Sonce v dolini)
         run: python3 tools/test_sonce_animacija.py
 
+      - name: Test animacije Ursidov (luna proti IMO, JS ↔ Python pretvorba koordinat)
+        run: python3 tools/test_ursidi_animacija.py
+
       - name: Test strani o velikem vremenu (indeksi, stratosfera, prah, sinoptična karta)
         run: python3 tools/test_atmos.py
 
