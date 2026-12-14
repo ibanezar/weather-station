@@ -1,0 +1,1022 @@
+[
+ {
+  "id": "d01",
+  "kat": "zivali",
+  "pod": "domace",
+  "q": "KDO LAJA?",
+  "a": [
+   "PES",
+   "MAČKA",
+   "KRAVA"
+  ],
+  "qp": "b:AV AV!",
+  "ap": [
+   "pes",
+   "macka",
+   "krava"
+  ]
+ },
+ {
+  "id": "d02",
+  "kat": "zivali",
+  "pod": "domace",
+  "q": "KDO MIJAVKA?",
+  "a": [
+   "MAČKA",
+   "PES",
+   "OVCA"
+  ],
+  "qp": "b:MJAU!",
+  "ap": [
+   "macka",
+   "pes",
+   "ovca"
+  ]
+ },
+ {
+  "id": "d03",
+  "kat": "zivali",
+  "pod": "domace",
+  "q": "KDO DAJE MLEKO?",
+  "a": [
+   "KRAVA",
+   "PES",
+   "KOKOŠ"
+  ],
+  "qp": "t:mleko",
+  "ap": [
+   "krava",
+   "pes",
+   "kokos"
+  ]
+ },
+ {
+  "id": "d04",
+  "kat": "zivali",
+  "pod": "domace",
+  "q": "KDO NESE JAJCA?",
+  "a": [
+   "KOKOŠ",
+   "PES",
+   "KONJ"
+  ],
+  "qp": "t:jajca",
+  "ap": [
+   "kokos",
+   "pes",
+   "konj"
+  ]
+ },
+ {
+  "id": "d05",
+  "kat": "zivali",
+  "pod": "domace",
+  "q": "KDO DAJE VOLNO?",
+  "a": [
+   "OVCA",
+   "PRAŠIČ",
+   "KOKOŠ"
+  ],
+  "qp": "t:volna",
+  "ap": [
+   "ovca",
+   "prasic",
+   "kokos"
+  ]
+ },
+ {
+  "id": "d06",
+  "kat": "zivali",
+  "pod": "domace",
+  "q": "KDO KRULI?",
+  "a": [
+   "PRAŠIČ",
+   "KONJ",
+   "RACA"
+  ],
+  "qp": "b:GRU GRU!",
+  "ap": [
+   "prasic",
+   "konj",
+   "raca"
+  ]
+ },
+ {
+  "id": "d07",
+  "kat": "zivali",
+  "pod": "domace",
+  "q": "KDO REZGETA?",
+  "a": [
+   "KONJ",
+   "KRAVA",
+   "MAČKA"
+  ],
+  "qp": "b:IHAHA!",
+  "ap": [
+   "konj",
+   "krava",
+   "macka"
+  ]
+ },
+ {
+  "id": "d08",
+  "kat": "zivali",
+  "pod": "domace",
+  "q": "KDO KIKIRIKA?",
+  "a": [
+   "PETELIN",
+   "RACA",
+   "ZAJEC"
+  ],
+  "qp": "b:KIKIRIKI!",
+  "ap": [
+   "petelin",
+   "raca",
+   "zajec"
+  ]
+ },
+ {
+  "id": "d09",
+  "kat": "zivali",
+  "pod": "domace",
+  "q": "KDO GAGA?",
+  "a": [
+   "GOS",
+   "PES",
+   "OVCA"
+  ],
+  "qp": "b:GA GA!",
+  "ap": [
+   "gos",
+   "pes",
+   "ovca"
+  ]
+ },
+ {
+  "id": "d10",
+  "kat": "zivali",
+  "pod": "domace",
+  "q": "KDO PRAVI BEE?",
+  "a": [
+   "OVCA",
+   "KRAVA",
+   "PES"
+  ],
+  "qp": "b:BEEE!",
+  "ap": [
+   "ovca",
+   "krava",
+   "pes"
+  ]
+ },
+ {
+  "id": "d11",
+  "kat": "zivali",
+  "pod": "domace",
+  "q": "MLADIČ PSA JE?",
+  "a": [
+   "KUŽEK",
+   "TELIČEK",
+   "ŽREBIČEK"
+  ],
+  "qp": "pes",
+  "ap": [
+   "kuzek",
+   "telicek",
+   "zrebicek"
+  ]
+ },
+ {
+  "id": "d12",
+  "kat": "zivali",
+  "pod": "domace",
+  "q": "MLADIČ KRAVE JE?",
+  "a": [
+   "TELIČEK",
+   "ŽREBIČEK",
+   "MUCEK"
+  ],
+  "qp": "krava",
+  "ap": [
+   "telicek",
+   "zrebicek",
+   "mucek"
+  ]
+ },
+ {
+  "id": "d13",
+  "kat": "zivali",
+  "pod": "domace",
+  "q": "MLADIČ KONJA JE?",
+  "a": [
+   "ŽREBIČEK",
+   "PUJSEK",
+   "JAGENJČEK"
+  ],
+  "qp": "konj",
+  "ap": [
+   "zrebicek",
+   "pujsek",
+   "jagenjcek"
+  ]
+ },
+ {
+  "id": "d14",
+  "kat": "zivali",
+  "pod": "domace",
+  "q": "MLADIČ OVCE JE?",
+  "a": [
+   "JAGENJČEK",
+   "KOZLIČEK",
+   "PIŠČANČEK"
+  ],
+  "qp": "ovca",
+  "ap": [
+   "jagenjcek",
+   "kozlicek",
+   "piscancek"
+  ]
+ },
+ {
+  "id": "d15",
+  "kat": "zivali",
+  "pod": "domace",
+  "q": "MLADIČ KOKOŠI JE?",
+  "a": [
+   "PIŠČANČEK",
+   "RAČKA",
+   "KUŽEK"
+  ],
+  "qp": "kokos",
+  "ap": [
+   "piscancek",
+   "racka",
+   "kuzek"
+  ]
+ },
+ {
+  "id": "g16",
+  "kat": "zivali",
+  "pod": "gozd",
+  "q": "KDO IMA BODICE?",
+  "a": [
+   "JEŽ",
+   "MIŠ",
+   "ŽABA"
+  ],
+  "qp": "t:bodice",
+  "ap": [
+   "jez",
+   "mis",
+   "zaba"
+  ]
+ },
+ {
+  "id": "g17",
+  "kat": "zivali",
+  "pod": "gozd",
+  "q": "KDO REGA?",
+  "a": [
+   "ŽABA",
+   "KAČA",
+   "LISICA"
+  ],
+  "qp": "b:KVA KVA!",
+  "ap": [
+   "zaba",
+   "kaca",
+   "lisica"
+  ]
+ },
+ {
+  "id": "g18",
+  "kat": "zivali",
+  "pod": "gozd",
+  "q": "KDO DELA MED?",
+  "a": [
+   "ČEBELA",
+   "MUHA",
+   "METULJ"
+  ],
+  "qp": "t:med",
+  "ap": [
+   "cebela",
+   "muha",
+   "metulj"
+  ]
+ },
+ {
+  "id": "g19",
+  "kat": "zivali",
+  "pod": "gozd",
+  "q": "KDO SPI VSO ZIMO?",
+  "a": [
+   "JEŽ",
+   "SRNA",
+   "LISICA"
+  ],
+  "qp": "t:zima-spi",
+  "ap": [
+   "jez",
+   "srna",
+   "lisica"
+  ]
+ },
+ {
+  "id": "g20",
+  "kat": "zivali",
+  "pod": "gozd",
+  "q": "KDO ZBIRA LEŠNIKE?",
+  "a": [
+   "VEVERICA",
+   "ŽABA",
+   "SOVA"
+  ],
+  "qp": "t:lesnik",
+  "ap": [
+   "veverica",
+   "zaba",
+   "sova"
+  ]
+ },
+ {
+  "id": "g21",
+  "kat": "zivali",
+  "pod": "gozd",
+  "q": "KDO HUKA PONOČI?",
+  "a": [
+   "SOVA",
+   "KOKOŠ",
+   "LASTOVKA"
+  ],
+  "qp": "t:noc",
+  "ap": [
+   "sova",
+   "kokos",
+   "lastovka"
+  ]
+ },
+ {
+  "id": "g22",
+  "kat": "zivali",
+  "pod": "gozd",
+  "q": "KDO TOLČE PO DREVESU?",
+  "a": [
+   "ŽOLNA",
+   "SOVA",
+   "RACA"
+  ],
+  "qp": "b:TUK TUK!",
+  "ap": [
+   "zolna",
+   "sova",
+   "raca"
+  ]
+ },
+ {
+  "id": "g23",
+  "kat": "zivali",
+  "pod": "gozd",
+  "q": "KDO IMA ROGOVJE?",
+  "a": [
+   "JELEN",
+   "LISICA",
+   "ZAJEC"
+  ],
+  "qp": "t:rogovje",
+  "ap": [
+   "jelen",
+   "lisica",
+   "zajec"
+  ]
+ },
+ {
+  "id": "g24",
+  "kat": "zivali",
+  "pod": "gozd",
+  "q": "KDO IMA DOLGA UŠESA?",
+  "a": [
+   "ZAJEC",
+   "MEDVED",
+   "JAZBEC"
+  ],
+  "qp": "t:usesa",
+  "ap": [
+   "zajec",
+   "medved",
+   "jazbec"
+  ]
+ },
+ {
+  "id": "g25",
+  "kat": "zivali",
+  "pod": "gozd",
+  "q": "KDO IMA KOŠAT REP?",
+  "a": [
+   "LISICA",
+   "ŽABA",
+   "POLŽ"
+  ],
+  "qp": "t:rep",
+  "ap": [
+   "lisica",
+   "zaba",
+   "polz"
+  ]
+ },
+ {
+  "id": "g26",
+  "kat": "zivali",
+  "pod": "gozd",
+  "q": "KDO NOSI HIŠICO?",
+  "a": [
+   "POLŽ",
+   "DEŽEVNIK",
+   "MRAVLJA"
+  ],
+  "qp": "t:hisica",
+  "ap": [
+   "polz",
+   "dezevnik",
+   "mravlja"
+  ]
+ },
+ {
+  "id": "g27",
+  "kat": "zivali",
+  "pod": "gozd",
+  "q": "KDO KOPLJE ROVE?",
+  "a": [
+   "KRT",
+   "SOVA",
+   "SRNA"
+  ],
+  "qp": "t:krtina",
+  "ap": [
+   "krt",
+   "sova",
+   "srna"
+  ]
+ },
+ {
+  "id": "g28",
+  "kat": "zivali",
+  "pod": "gozd",
+  "q": "KDO PLETE MREŽO?",
+  "a": [
+   "PAJEK",
+   "ČEBELA",
+   "POLŽ"
+  ],
+  "qp": "t:mreza",
+  "ap": [
+   "pajek",
+   "cebela",
+   "polz"
+  ]
+ },
+ {
+  "id": "g29",
+  "kat": "zivali",
+  "pod": "gozd",
+  "q": "KOLIKO NOG IMA PAJEK?",
+  "a": [
+   "8",
+   "6",
+   "4"
+  ],
+  "qp": "pajek",
+  "ap": [
+   "n:8",
+   "n:6",
+   "n:4"
+  ]
+ },
+ {
+  "id": "g30",
+  "kat": "zivali",
+  "pod": "gozd",
+  "q": "KAJ POSTANE GOSENICA?",
+  "a": [
+   "METULJ",
+   "ČEBELA",
+   "ŽABA"
+  ],
+  "qp": "gosenica",
+  "ap": [
+   "metulj",
+   "cebela",
+   "zaba"
+  ]
+ },
+ {
+  "id": "g31",
+  "kat": "zivali",
+  "pod": "gozd",
+  "q": "KAJ ZRASTE IZ PAGLAVCA?",
+  "a": [
+   "ŽABA",
+   "RIBA",
+   "KAČA"
+  ],
+  "qp": "paglavec",
+  "ap": [
+   "zaba",
+   "riba",
+   "kaca"
+  ]
+ },
+ {
+  "id": "d32",
+  "kat": "zivali",
+  "pod": "divje",
+  "q": "KDO IMA DOLG VRAT?",
+  "a": [
+   "ŽIRAFA",
+   "SLON",
+   "ZEBRA"
+  ],
+  "qp": "t:dolgo",
+  "ap": [
+   "ziraf",
+   "slon",
+   "zebra"
+  ]
+ },
+ {
+  "id": "d33",
+  "kat": "zivali",
+  "pod": "divje",
+  "q": "KDO IMA RILEC?",
+  "a": [
+   "SLON",
+   "LEV",
+   "OPICA"
+  ],
+  "qp": "t:rilec",
+  "ap": [
+   "slon",
+   "lev",
+   "opica"
+  ]
+ },
+ {
+  "id": "d34",
+  "kat": "zivali",
+  "pod": "divje",
+  "q": "KDO JE ČRTAST KONJ?",
+  "a": [
+   "ZEBRA",
+   "KAMELA",
+   "NOSOROG"
+  ],
+  "qp": "t:crte",
+  "ap": [
+   "zebra",
+   "kamela",
+   "nosorog"
+  ]
+ },
+ {
+  "id": "d35",
+  "kat": "zivali",
+  "pod": "divje",
+  "q": "KDO IMA GRIVO IN RJOVE?",
+  "a": [
+   "LEV",
+   "KROKODIL",
+   "PANDA"
+  ],
+  "qp": "b:RAAAR!",
+  "ap": [
+   "lev",
+   "krokodil",
+   "panda"
+  ]
+ },
+ {
+  "id": "d36",
+  "kat": "zivali",
+  "pod": "divje",
+  "q": "KDO IMA GRBO?",
+  "a": [
+   "KAMELA",
+   "ŽIRAFA",
+   "TIGER"
+  ],
+  "qp": "t:grba",
+  "ap": [
+   "kamela",
+   "ziraf",
+   "tiger"
+  ]
+ },
+ {
+  "id": "d37",
+  "kat": "zivali",
+  "pod": "divje",
+  "q": "KATERA MAČKA IMA ČRTE?",
+  "a": [
+   "TIGER",
+   "LEV",
+   "PUMA"
+  ],
+  "qp": "t:crte",
+  "ap": [
+   "tiger",
+   "lev",
+   "puma"
+  ]
+ },
+ {
+  "id": "d38",
+  "kat": "zivali",
+  "pod": "divje",
+  "q": "KDO IMA VREČO ZA MLADIČA?",
+  "a": [
+   "KENGURU",
+   "SLON",
+   "OPICA"
+  ],
+  "qp": "t:vreca",
+  "ap": [
+   "kenguru",
+   "slon",
+   "opica"
+  ]
+ },
+ {
+  "id": "d39",
+  "kat": "zivali",
+  "pod": "divje",
+  "q": "KDO HRUSTA BAMBUS?",
+  "a": [
+   "PANDA",
+   "LEV",
+   "KROKODIL"
+  ],
+  "qp": "t:bambus",
+  "ap": [
+   "panda",
+   "lev",
+   "krokodil"
+  ]
+ },
+ {
+  "id": "d40",
+  "kat": "zivali",
+  "pod": "divje",
+  "q": "KDO JE VEČJI?",
+  "a": [
+   "SLON",
+   "LEV",
+   "OPICA"
+  ],
+  "qp": "t:vecji",
+  "ap": [
+   "slon",
+   "lev",
+   "opica"
+  ]
+ },
+ {
+  "id": "d41",
+  "kat": "zivali",
+  "pod": "divje",
+  "q": "KDO JE NAJVIŠJI?",
+  "a": [
+   "ŽIRAFA",
+   "LEV",
+   "ZEBRA"
+  ],
+  "qp": "t:visok",
+  "ap": [
+   "ziraf",
+   "lev",
+   "zebra"
+  ]
+ },
+ {
+  "id": "d42",
+  "kat": "zivali",
+  "pod": "divje",
+  "q": "KDO TEČE NAJHITREJE?",
+  "a": [
+   "GEPARD",
+   "SLON",
+   "ŽELVA"
+  ],
+  "qp": "t:hitro",
+  "ap": [
+   "gepard",
+   "slon",
+   "zelva"
+  ]
+ },
+ {
+  "id": "d43",
+  "kat": "zivali",
+  "pod": "divje",
+  "q": "KDO IMA ROG NA NOSU?",
+  "a": [
+   "NOSOROG",
+   "KROKODIL",
+   "OPICA"
+  ],
+  "qp": "t:rog",
+  "ap": [
+   "nosorog",
+   "krokodil",
+   "opica"
+  ]
+ },
+ {
+  "id": "d44",
+  "kat": "zivali",
+  "pod": "divje",
+  "q": "KDO RAD JE BANANE?",
+  "a": [
+   "OPICA",
+   "KROKODIL",
+   "PINGVIN"
+  ],
+  "qp": "t:banana",
+  "ap": [
+   "opica",
+   "krokodil",
+   "pingvin"
+  ]
+ },
+ {
+  "id": "d45",
+  "kat": "zivali",
+  "pod": "divje",
+  "q": "KATERA PTICA NE LETI?",
+  "a": [
+   "NOJ",
+   "OREL",
+   "GOLOB"
+  ],
+  "qp": "t:ne-leti",
+  "ap": [
+   "noj",
+   "orel",
+   "golob"
+  ]
+ },
+ {
+  "id": "d46",
+  "kat": "zivali",
+  "pod": "divje",
+  "q": "KDO IMA TRD OKLEP?",
+  "a": [
+   "ŽELVA",
+   "GEPARD",
+   "OPICA"
+  ],
+  "qp": "t:oklep",
+  "ap": [
+   "zelva",
+   "gepard",
+   "opica"
+  ]
+ },
+ {
+  "id": "m47",
+  "kat": "zivali",
+  "pod": "morje",
+  "q": "KDO ŽIVI V VODI?",
+  "a": [
+   "RIBA",
+   "JEŽ",
+   "KOZA"
+  ],
+  "qp": "t:voda",
+  "ap": [
+   "riba",
+   "jez",
+   "koza"
+  ]
+ },
+ {
+  "id": "m48",
+  "kat": "zivali",
+  "pod": "morje",
+  "q": "KDO JE NAJVEČJA ŽIVAL?",
+  "a": [
+   "SINJI KIT",
+   "SLON",
+   "MORSKI PES"
+  ],
+  "qp": "t:vecji",
+  "ap": [
+   "kit",
+   "slon",
+   "morskipes"
+  ]
+ },
+ {
+  "id": "m49",
+  "kat": "zivali",
+  "pod": "morje",
+  "q": "KDO IMA 8 LOVK?",
+  "a": [
+   "HOBOTNICA",
+   "RIBA",
+   "DELFIN"
+  ],
+  "qp": "n:8",
+  "ap": [
+   "hobotnica",
+   "riba",
+   "delfin"
+  ]
+ },
+ {
+  "id": "m50",
+  "kat": "zivali",
+  "pod": "morje",
+  "q": "KDO HODI POSTRANI?",
+  "a": [
+   "RAKOVICA",
+   "KIT",
+   "RIBA"
+  ],
+  "qp": "t:postrani",
+  "ap": [
+   "rakovica",
+   "kit",
+   "riba"
+  ]
+ },
+ {
+  "id": "m51",
+  "kat": "zivali",
+  "pod": "morje",
+  "q": "KDO IMA VELIKE OSTRE ZOBE?",
+  "a": [
+   "MORSKI PES",
+   "MORSKI KONJIČEK",
+   "MEDUZA"
+  ],
+  "qp": "t:zobje",
+  "ap": [
+   "morskipes",
+   "morskikonjicek",
+   "meduza"
+  ]
+ },
+ {
+  "id": "m52",
+  "kat": "zivali",
+  "pod": "morje",
+  "q": "KDO SKAČE IZ MORJA IN ŽVIŽGA?",
+  "a": [
+   "DELFIN",
+   "RAKOVICA",
+   "ŠKOLJKA"
+  ],
+  "qp": "t:valovi",
+  "ap": [
+   "delfin",
+   "rakovica",
+   "skoljka"
+  ]
+ },
+ {
+  "id": "m53",
+  "kat": "zivali",
+  "pod": "morje",
+  "q": "KJE NASTANE BISER?",
+  "a": [
+   "V ŠKOLJKI",
+   "V RIBI",
+   "V RAKU"
+  ],
+  "qp": "t:biser",
+  "ap": [
+   "skoljka",
+   "riba",
+   "rak"
+  ]
+ },
+ {
+  "id": "m54",
+  "kat": "zivali",
+  "pod": "morje",
+  "q": "KDO JE MEHEK IN PEČE?",
+  "a": [
+   "MEDUZA",
+   "DELFIN",
+   "KIT"
+  ],
+  "qp": "b:AU!",
+  "ap": [
+   "meduza",
+   "delfin",
+   "kit"
+  ]
+ },
+ {
+  "id": "m55",
+  "kat": "zivali",
+  "pod": "morje",
+  "q": "KDO IMA GLAVO KOT KONJ?",
+  "a": [
+   "MORSKI KONJIČEK",
+   "MORSKI PES",
+   "TJULENJ"
+  ],
+  "qp": "konj",
+  "ap": [
+   "morskikonjicek",
+   "morskipes",
+   "tjulenj"
+  ]
+ },
+ {
+  "id": "m56",
+  "kat": "zivali",
+  "pod": "morje",
+  "q": "KDO IMA KLEŠČE?",
+  "a": [
+   "RAK",
+   "DELFIN",
+   "MEDUZA"
+  ],
+  "qp": "t:klesce",
+  "ap": [
+   "rak",
+   "delfin",
+   "meduza"
+  ]
+ },
+ {
+  "id": "m57",
+  "kat": "zivali",
+  "pod": "morje",
+  "q": "KJE ŽIVI BELI MEDVED?",
+  "a": [
+   "NA LEDU",
+   "V PUŠČAVI",
+   "V DŽUNGLI"
+  ],
+  "qp": "polar",
+  "ap": [
+   "t:led",
+   "t:puscava",
+   "t:dzungla"
+  ]
+ },
+ {
+  "id": "m58",
+  "kat": "zivali",
+  "pod": "morje",
+  "q": "KATERA PTICA PLAVA, A NE LETI?",
+  "a": [
+   "PINGVIN",
+   "GALEB",
+   "LASTOVKA"
+  ],
+  "qp": "t:valovi",
+  "ap": [
+   "pingvin",
+   "galeb",
+   "lastovka"
+  ]
+ },
+ {
+  "id": "m59",
+  "kat": "zivali",
+  "pod": "morje",
+  "q": "S ČIM DIHA RIBA?",
+  "a": [
+   "S ŠKRGAMI",
+   "Z NOSOM",
+   "Z REPOM"
+  ],
+  "qp": "riba",
+  "ap": [
+   "t:skrge",
+   "t:nos",
+   "t:rep"
+  ]
+ },
+ {
+  "id": "m60",
+  "kat": "zivali",
+  "pod": "morje",
+  "q": "KDO IMA DVA DOLGA OKLA?",
+  "a": [
+   "MROŽ",
+   "DELFIN",
+   "PINGVIN"
+  ],
+  "qp": "t:okla",
+  "ap": [
+   "mroz",
+   "delfin",
+   "pingvin"
+  ]
+ }
+]
