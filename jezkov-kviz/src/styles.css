@@ -392,6 +392,10 @@ svg { display: block; }
   .subs-grid .tile-art { flex: 1 1 0; height: auto; aspect-ratio: auto; width: 100%; }
   .subs-grid .tile-label { flex: none; font-size: clamp(16px, 2.8vw, 22px); }
   .gal-new { min-height: 80px; }
+  .gal-empty { flex-direction: row; gap: 18px; }
+  .gal-pik { width: min(28vh, 110px); }
+  .gal-empty .soon-text { font-size: 34px; }
+  .gal-body { gap: 10px; padding-top: 0; }
   .start-actions { gap: 14px; order: 2; }
   .start .play.draw-btn { min-height: 80px; font-size: 32px; padding: 0 26px; }
   .palette { grid-template-columns: repeat(3, 80px); padding: 14px; }
