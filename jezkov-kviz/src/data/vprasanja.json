@@ -3389,5 +3389,3141 @@
    "p:ema",
    "p:filip"
   ]
+ },
+ {
+  "id": "e001",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "DOG",
+   "ZEBRA",
+   "PANDA"
+  ],
+  "qp": "pes",
+  "ap": [
+   "l:D",
+   "l:Z",
+   "l:P"
+  ]
+ },
+ {
+  "id": "e002",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "CAT",
+   "ELEPHANT",
+   "PIG"
+  ],
+  "qp": "macka",
+  "ap": [
+   "l:C",
+   "l:E",
+   "l:P"
+  ]
+ },
+ {
+  "id": "e003",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "COW",
+   "PENGUIN",
+   "DOLPHIN"
+  ],
+  "qp": "krava",
+  "ap": [
+   "l:C",
+   "l:P",
+   "l:D"
+  ]
+ },
+ {
+  "id": "e004",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "HORSE",
+   "TIGER",
+   "RABBIT"
+  ],
+  "qp": "konj",
+  "ap": [
+   "l:H",
+   "l:T",
+   "l:R"
+  ]
+ },
+ {
+  "id": "e005",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "SHEEP",
+   "FISH",
+   "PENGUIN"
+  ],
+  "qp": "ovca",
+  "ap": [
+   "l:S",
+   "l:F",
+   "l:P"
+  ]
+ },
+ {
+  "id": "e006",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "PIG",
+   "RABBIT",
+   "OSTRICH"
+  ],
+  "qp": "prasic",
+  "ap": [
+   "l:P",
+   "l:R",
+   "l:O"
+  ]
+ },
+ {
+  "id": "e007",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "DUCK",
+   "COW",
+   "HEN"
+  ],
+  "qp": "raca",
+  "ap": [
+   "l:D",
+   "l:C",
+   "l:H"
+  ]
+ },
+ {
+  "id": "e008",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "HEN",
+   "FLY",
+   "RABBIT"
+  ],
+  "qp": "kokos",
+  "ap": [
+   "l:H",
+   "l:F",
+   "l:R"
+  ]
+ },
+ {
+  "id": "e009",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "FISH",
+   "BEAR",
+   "COW"
+  ],
+  "qp": "riba",
+  "ap": [
+   "l:F",
+   "l:B",
+   "l:C"
+  ]
+ },
+ {
+  "id": "e010",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "FROG",
+   "DEER",
+   "MOUSE"
+  ],
+  "qp": "zaba",
+  "ap": [
+   "l:F",
+   "l:D",
+   "l:M"
+  ]
+ },
+ {
+  "id": "e011",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "BEAR",
+   "KANGAROO",
+   "ELEPHANT"
+  ],
+  "qp": "medved",
+  "ap": [
+   "l:B",
+   "l:K",
+   "l:E"
+  ]
+ },
+ {
+  "id": "e012",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "LION",
+   "CAMEL",
+   "EAGLE"
+  ],
+  "qp": "lev",
+  "ap": [
+   "l:L",
+   "l:C",
+   "l:E"
+  ]
+ },
+ {
+  "id": "e013",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "ELEPHANT",
+   "HORSE",
+   "BEE"
+  ],
+  "qp": "slon",
+  "ap": [
+   "l:E",
+   "l:H",
+   "l:B"
+  ]
+ },
+ {
+  "id": "e014",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "MONKEY",
+   "PANDA",
+   "EAGLE"
+  ],
+  "qp": "opica",
+  "ap": [
+   "l:M",
+   "l:P",
+   "l:E"
+  ]
+ },
+ {
+  "id": "e015",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "SNAKE",
+   "PANDA",
+   "DOG"
+  ],
+  "qp": "kaca",
+  "ap": [
+   "l:S",
+   "l:P",
+   "l:D"
+  ]
+ },
+ {
+  "id": "e016",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "BEE",
+   "EAGLE",
+   "PIG"
+  ],
+  "qp": "cebela",
+  "ap": [
+   "l:B",
+   "l:E",
+   "l:P"
+  ]
+ },
+ {
+  "id": "e017",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "RABBIT",
+   "CROCODILE",
+   "DOLPHIN"
+  ],
+  "qp": "zajec",
+  "ap": [
+   "l:R",
+   "l:C",
+   "l:D"
+  ]
+ },
+ {
+  "id": "e018",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "TURTLE",
+   "RABBIT",
+   "PENGUIN"
+  ],
+  "qp": "zelva",
+  "ap": [
+   "l:T",
+   "l:R",
+   "l:P"
+  ]
+ },
+ {
+  "id": "e019",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "OWL",
+   "DEER",
+   "SHEEP"
+  ],
+  "qp": "sova",
+  "ap": [
+   "l:O",
+   "l:D",
+   "l:S"
+  ]
+ },
+ {
+  "id": "e020",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "BUTTERFLY",
+   "SNAIL",
+   "KANGAROO"
+  ],
+  "qp": "metulj",
+  "ap": [
+   "l:B",
+   "l:S",
+   "l:K"
+  ]
+ },
+ {
+  "id": "e021",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "SPIDER",
+   "BUTTERFLY",
+   "PANDA"
+  ],
+  "qp": "pajek",
+  "ap": [
+   "l:S",
+   "l:B",
+   "l:P"
+  ]
+ },
+ {
+  "id": "e022",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "TIGER",
+   "HEN",
+   "RABBIT"
+  ],
+  "qp": "tiger",
+  "ap": [
+   "l:T",
+   "l:H",
+   "l:R"
+  ]
+ },
+ {
+  "id": "e023",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "GIRAFFE",
+   "PIG",
+   "CAMEL"
+  ],
+  "qp": "ziraf",
+  "ap": [
+   "l:G",
+   "l:P",
+   "l:C"
+  ]
+ },
+ {
+  "id": "e024",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "ZEBRA",
+   "FOX",
+   "DEER"
+  ],
+  "qp": "zebra",
+  "ap": [
+   "l:Z",
+   "l:F",
+   "l:D"
+  ]
+ },
+ {
+  "id": "e025",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "PENGUIN",
+   "BUTTERFLY",
+   "TIGER"
+  ],
+  "qp": "pingvin",
+  "ap": [
+   "l:P",
+   "l:B",
+   "l:T"
+  ]
+ },
+ {
+  "id": "e026",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "DOLPHIN",
+   "MONKEY",
+   "SHEEP"
+  ],
+  "qp": "delfin",
+  "ap": [
+   "l:D",
+   "l:M",
+   "l:S"
+  ]
+ },
+ {
+  "id": "e027",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "WHALE",
+   "DEER",
+   "HORSE"
+  ],
+  "qp": "kit",
+  "ap": [
+   "l:W",
+   "l:D",
+   "l:H"
+  ]
+ },
+ {
+  "id": "e028",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "GOAT",
+   "MOUSE",
+   "LION"
+  ],
+  "qp": "koza",
+  "ap": [
+   "l:G",
+   "l:M",
+   "l:L"
+  ]
+ },
+ {
+  "id": "e029",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "FOX",
+   "EAGLE",
+   "CROCODILE"
+  ],
+  "qp": "lisica",
+  "ap": [
+   "l:F",
+   "l:E",
+   "l:C"
+  ]
+ },
+ {
+  "id": "e030",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "MOUSE",
+   "EAGLE",
+   "SNAIL"
+  ],
+  "qp": "mis",
+  "ap": [
+   "l:M",
+   "l:E",
+   "l:S"
+  ]
+ },
+ {
+  "id": "e031",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "SNAIL",
+   "DEER",
+   "FLY"
+  ],
+  "qp": "polz",
+  "ap": [
+   "l:S",
+   "l:D",
+   "l:F"
+  ]
+ },
+ {
+  "id": "e032",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "PANDA",
+   "CAT",
+   "MOUSE"
+  ],
+  "qp": "panda",
+  "ap": [
+   "l:P",
+   "l:C",
+   "l:M"
+  ]
+ },
+ {
+  "id": "e033",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "CROCODILE",
+   "ZEBRA",
+   "FLY"
+  ],
+  "qp": "krokodil",
+  "ap": [
+   "l:C",
+   "l:Z",
+   "l:F"
+  ]
+ },
+ {
+  "id": "e034",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "CAMEL",
+   "BUTTERFLY",
+   "TIGER"
+  ],
+  "qp": "kamela",
+  "ap": [
+   "l:C",
+   "l:B",
+   "l:T"
+  ]
+ },
+ {
+  "id": "e035",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "EAGLE",
+   "GIRAFFE",
+   "TIGER"
+  ],
+  "qp": "orel",
+  "ap": [
+   "l:E",
+   "l:G",
+   "l:T"
+  ]
+ },
+ {
+  "id": "e036",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "OSTRICH",
+   "BEAR",
+   "HEN"
+  ],
+  "qp": "noj",
+  "ap": [
+   "l:O",
+   "l:B",
+   "l:H"
+  ]
+ },
+ {
+  "id": "e037",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "OCTOPUS",
+   "BEAR",
+   "SNAIL"
+  ],
+  "qp": "hobotnica",
+  "ap": [
+   "l:O",
+   "l:B",
+   "l:S"
+  ]
+ },
+ {
+  "id": "e038",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "ANT",
+   "OWL",
+   "DEER"
+  ],
+  "qp": "mravlja",
+  "ap": [
+   "l:A",
+   "l:O",
+   "l:D"
+  ]
+ },
+ {
+  "id": "e039",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "FLY",
+   "WHALE",
+   "KANGAROO"
+  ],
+  "qp": "muha",
+  "ap": [
+   "l:F",
+   "l:W",
+   "l:K"
+  ]
+ },
+ {
+  "id": "e040",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "DEER",
+   "RABBIT",
+   "PENGUIN"
+  ],
+  "qp": "jelen",
+  "ap": [
+   "l:D",
+   "l:R",
+   "l:P"
+  ]
+ },
+ {
+  "id": "e041",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "KANGAROO",
+   "FROG",
+   "SNAKE"
+  ],
+  "qp": "kenguru",
+  "ap": [
+   "l:K",
+   "l:F",
+   "l:S"
+  ]
+ },
+ {
+  "id": "e042",
+  "kat": "anglescina",
+  "q": "KATERA ŽIVAL JE DOG?",
+  "a": [
+   "PES",
+   "KRAVA",
+   "LISICA"
+  ],
+  "qp": "b:DOG",
+  "ap": [
+   "pes",
+   "krava",
+   "lisica"
+  ]
+ },
+ {
+  "id": "e043",
+  "kat": "anglescina",
+  "q": "KATERA ŽIVAL JE CAT?",
+  "a": [
+   "MAČKA",
+   "POLŽ",
+   "OVCA"
+  ],
+  "qp": "b:CAT",
+  "ap": [
+   "macka",
+   "polz",
+   "ovca"
+  ]
+ },
+ {
+  "id": "e044",
+  "kat": "anglescina",
+  "q": "KATERA ŽIVAL JE COW?",
+  "a": [
+   "KRAVA",
+   "JELEN",
+   "KONJ"
+  ],
+  "qp": "b:COW",
+  "ap": [
+   "krava",
+   "jelen",
+   "konj"
+  ]
+ },
+ {
+  "id": "e045",
+  "kat": "anglescina",
+  "q": "KATERA ŽIVAL JE HORSE?",
+  "a": [
+   "KONJ",
+   "PANDA",
+   "MEDVED"
+  ],
+  "qp": "b:HORSE",
+  "ap": [
+   "konj",
+   "panda",
+   "medved"
+  ]
+ },
+ {
+  "id": "e046",
+  "kat": "anglescina",
+  "q": "KATERA ŽIVAL JE SHEEP?",
+  "a": [
+   "OVCA",
+   "PANDA",
+   "KIT"
+  ],
+  "qp": "b:SHEEP",
+  "ap": [
+   "ovca",
+   "panda",
+   "kit"
+  ]
+ },
+ {
+  "id": "e047",
+  "kat": "anglescina",
+  "q": "KATERA ŽIVAL JE PIG?",
+  "a": [
+   "PRAŠIČ",
+   "RIBA",
+   "ZEBRA"
+  ],
+  "qp": "b:PIG",
+  "ap": [
+   "prasic",
+   "riba",
+   "zebra"
+  ]
+ },
+ {
+  "id": "e048",
+  "kat": "anglescina",
+  "q": "KATERA ŽIVAL JE DUCK?",
+  "a": [
+   "RACA",
+   "RIBA",
+   "ŽELVA"
+  ],
+  "qp": "b:DUCK",
+  "ap": [
+   "raca",
+   "riba",
+   "zelva"
+  ]
+ },
+ {
+  "id": "e049",
+  "kat": "anglescina",
+  "q": "KATERA ŽIVAL JE HEN?",
+  "a": [
+   "KOKOŠ",
+   "RIBA",
+   "ZAJEC"
+  ],
+  "qp": "b:HEN",
+  "ap": [
+   "kokos",
+   "riba",
+   "zajec"
+  ]
+ },
+ {
+  "id": "e050",
+  "kat": "anglescina",
+  "q": "KATERA ŽIVAL JE FISH?",
+  "a": [
+   "RIBA",
+   "LISICA",
+   "ČEBELA"
+  ],
+  "qp": "b:FISH",
+  "ap": [
+   "riba",
+   "lisica",
+   "cebela"
+  ]
+ },
+ {
+  "id": "e051",
+  "kat": "anglescina",
+  "q": "KATERA ŽIVAL JE FROG?",
+  "a": [
+   "ŽABA",
+   "KAČA",
+   "SOVA"
+  ],
+  "qp": "b:FROG",
+  "ap": [
+   "zaba",
+   "kaca",
+   "sova"
+  ]
+ },
+ {
+  "id": "e052",
+  "kat": "anglescina",
+  "q": "KATERA ŽIVAL JE BEAR?",
+  "a": [
+   "MEDVED",
+   "KAČA",
+   "POLŽ"
+  ],
+  "qp": "b:BEAR",
+  "ap": [
+   "medved",
+   "kaca",
+   "polz"
+  ]
+ },
+ {
+  "id": "e053",
+  "kat": "anglescina",
+  "q": "KATERA ŽIVAL JE LION?",
+  "a": [
+   "LEV",
+   "PES",
+   "KOKOŠ"
+  ],
+  "qp": "b:LION",
+  "ap": [
+   "lev",
+   "pes",
+   "kokos"
+  ]
+ },
+ {
+  "id": "e054",
+  "kat": "anglescina",
+  "q": "KATERA ŽIVAL JE MONKEY?",
+  "a": [
+   "OPICA",
+   "KRAVA",
+   "OREL"
+  ],
+  "qp": "b:MONKEY",
+  "ap": [
+   "opica",
+   "krava",
+   "orel"
+  ]
+ },
+ {
+  "id": "e055",
+  "kat": "anglescina",
+  "q": "KATERA ŽIVAL JE SNAKE?",
+  "a": [
+   "KAČA",
+   "PANDA",
+   "ZEBRA"
+  ],
+  "qp": "b:SNAKE",
+  "ap": [
+   "kaca",
+   "panda",
+   "zebra"
+  ]
+ },
+ {
+  "id": "e056",
+  "kat": "anglescina",
+  "q": "KATERA ŽIVAL JE BEE?",
+  "a": [
+   "ČEBELA",
+   "LEV",
+   "KIT"
+  ],
+  "qp": "b:BEE",
+  "ap": [
+   "cebela",
+   "lev",
+   "kit"
+  ]
+ },
+ {
+  "id": "e057",
+  "kat": "anglescina",
+  "q": "KATERA ŽIVAL JE RABBIT?",
+  "a": [
+   "ZAJEC",
+   "RIBA",
+   "SLON"
+  ],
+  "qp": "b:RABBIT",
+  "ap": [
+   "zajec",
+   "riba",
+   "slon"
+  ]
+ },
+ {
+  "id": "e058",
+  "kat": "anglescina",
+  "q": "KATERA ŽIVAL JE TURTLE?",
+  "a": [
+   "ŽELVA",
+   "JELEN",
+   "PAJEK"
+  ],
+  "qp": "b:TURTLE",
+  "ap": [
+   "zelva",
+   "jelen",
+   "pajek"
+  ]
+ },
+ {
+  "id": "e059",
+  "kat": "anglescina",
+  "q": "KATERA ŽIVAL JE OWL?",
+  "a": [
+   "SOVA",
+   "LEV",
+   "PAJEK"
+  ],
+  "qp": "b:OWL",
+  "ap": [
+   "sova",
+   "lev",
+   "pajek"
+  ]
+ },
+ {
+  "id": "e060",
+  "kat": "anglescina",
+  "q": "KATERA ŽIVAL JE SPIDER?",
+  "a": [
+   "PAJEK",
+   "LISICA",
+   "SOVA"
+  ],
+  "qp": "b:SPIDER",
+  "ap": [
+   "pajek",
+   "lisica",
+   "sova"
+  ]
+ },
+ {
+  "id": "e061",
+  "kat": "anglescina",
+  "q": "KATERA ŽIVAL JE TIGER?",
+  "a": [
+   "TIGER",
+   "LISICA",
+   "HOBOTNICA"
+  ],
+  "qp": "b:TIGER",
+  "ap": [
+   "tiger",
+   "lisica",
+   "hobotnica"
+  ]
+ },
+ {
+  "id": "e062",
+  "kat": "anglescina",
+  "q": "KATERA ŽIVAL JE GIRAFFE?",
+  "a": [
+   "ŽIRAFA",
+   "LISICA",
+   "SLON"
+  ],
+  "qp": "b:GIRAFFE",
+  "ap": [
+   "ziraf",
+   "lisica",
+   "slon"
+  ]
+ },
+ {
+  "id": "e063",
+  "kat": "anglescina",
+  "q": "KATERA ŽIVAL JE ZEBRA?",
+  "a": [
+   "ZEBRA",
+   "PRAŠIČ",
+   "KIT"
+  ],
+  "qp": "b:ZEBRA",
+  "ap": [
+   "zebra",
+   "prasic",
+   "kit"
+  ]
+ },
+ {
+  "id": "e064",
+  "kat": "anglescina",
+  "q": "KATERA ŽIVAL JE PENGUIN?",
+  "a": [
+   "PINGVIN",
+   "DELFIN",
+   "ZEBRA"
+  ],
+  "qp": "b:PENGUIN",
+  "ap": [
+   "pingvin",
+   "delfin",
+   "zebra"
+  ]
+ },
+ {
+  "id": "e065",
+  "kat": "anglescina",
+  "q": "KATERA ŽIVAL JE DOLPHIN?",
+  "a": [
+   "DELFIN",
+   "OPICA",
+   "JELEN"
+  ],
+  "qp": "b:DOLPHIN",
+  "ap": [
+   "delfin",
+   "opica",
+   "jelen"
+  ]
+ },
+ {
+  "id": "e066",
+  "kat": "anglescina",
+  "q": "KATERA ŽIVAL JE WHALE?",
+  "a": [
+   "KIT",
+   "NOJ",
+   "JELEN"
+  ],
+  "qp": "b:WHALE",
+  "ap": [
+   "kit",
+   "noj",
+   "jelen"
+  ]
+ },
+ {
+  "id": "e067",
+  "kat": "anglescina",
+  "q": "KATERA ŽIVAL JE GOAT?",
+  "a": [
+   "KOZA",
+   "MRAVLJA",
+   "KROKODIL"
+  ],
+  "qp": "b:GOAT",
+  "ap": [
+   "koza",
+   "mravlja",
+   "krokodil"
+  ]
+ },
+ {
+  "id": "e068",
+  "kat": "anglescina",
+  "q": "KATERA ŽIVAL JE FOX?",
+  "a": [
+   "LISICA",
+   "ZAJEC",
+   "PAJEK"
+  ],
+  "qp": "b:FOX",
+  "ap": [
+   "lisica",
+   "zajec",
+   "pajek"
+  ]
+ },
+ {
+  "id": "e069",
+  "kat": "anglescina",
+  "q": "KATERA ŽIVAL JE MOUSE?",
+  "a": [
+   "MIŠ",
+   "ČEBELA",
+   "TIGER"
+  ],
+  "qp": "b:MOUSE",
+  "ap": [
+   "mis",
+   "cebela",
+   "tiger"
+  ]
+ },
+ {
+  "id": "e070",
+  "kat": "anglescina",
+  "q": "KATERA ŽIVAL JE SNAIL?",
+  "a": [
+   "POLŽ",
+   "HOBOTNICA",
+   "PRAŠIČ"
+  ],
+  "qp": "b:SNAIL",
+  "ap": [
+   "polz",
+   "hobotnica",
+   "prasic"
+  ]
+ },
+ {
+  "id": "e071",
+  "kat": "anglescina",
+  "q": "KATERA ŽIVAL JE PANDA?",
+  "a": [
+   "PANDA",
+   "SLON",
+   "ŽELVA"
+  ],
+  "qp": "b:PANDA",
+  "ap": [
+   "panda",
+   "slon",
+   "zelva"
+  ]
+ },
+ {
+  "id": "e072",
+  "kat": "anglescina",
+  "q": "KATERA ŽIVAL JE CAMEL?",
+  "a": [
+   "KAMELA",
+   "LEV",
+   "PRAŠIČ"
+  ],
+  "qp": "b:CAMEL",
+  "ap": [
+   "kamela",
+   "lev",
+   "prasic"
+  ]
+ },
+ {
+  "id": "e073",
+  "kat": "anglescina",
+  "q": "KATERA ŽIVAL JE EAGLE?",
+  "a": [
+   "OREL",
+   "MIŠ",
+   "LEV"
+  ],
+  "qp": "b:EAGLE",
+  "ap": [
+   "orel",
+   "mis",
+   "lev"
+  ]
+ },
+ {
+  "id": "e074",
+  "kat": "anglescina",
+  "q": "KATERA ŽIVAL JE OSTRICH?",
+  "a": [
+   "NOJ",
+   "KAČA",
+   "METULJ"
+  ],
+  "qp": "b:OSTRICH",
+  "ap": [
+   "noj",
+   "kaca",
+   "metulj"
+  ]
+ },
+ {
+  "id": "e075",
+  "kat": "anglescina",
+  "q": "KATERA ŽIVAL JE OCTOPUS?",
+  "a": [
+   "HOBOTNICA",
+   "KENGURU",
+   "KIT"
+  ],
+  "qp": "b:OCTOPUS",
+  "ap": [
+   "hobotnica",
+   "kenguru",
+   "kit"
+  ]
+ },
+ {
+  "id": "e076",
+  "kat": "anglescina",
+  "q": "KATERA ŽIVAL JE ANT?",
+  "a": [
+   "MRAVLJA",
+   "MIŠ",
+   "KRAVA"
+  ],
+  "qp": "b:ANT",
+  "ap": [
+   "mravlja",
+   "mis",
+   "krava"
+  ]
+ },
+ {
+  "id": "e077",
+  "kat": "anglescina",
+  "q": "KATERA ŽIVAL JE FLY?",
+  "a": [
+   "MUHA",
+   "ŽELVA",
+   "SOVA"
+  ],
+  "qp": "b:FLY",
+  "ap": [
+   "muha",
+   "zelva",
+   "sova"
+  ]
+ },
+ {
+  "id": "e078",
+  "kat": "anglescina",
+  "q": "KATERA ŽIVAL JE DEER?",
+  "a": [
+   "JELEN",
+   "PRAŠIČ",
+   "KRAVA"
+  ],
+  "qp": "b:DEER",
+  "ap": [
+   "jelen",
+   "prasic",
+   "krava"
+  ]
+ },
+ {
+  "id": "e079",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "CAR",
+   "HOUSE",
+   "SHOE"
+  ],
+  "qp": "t:avto",
+  "ap": [
+   "l:C",
+   "l:H",
+   "l:S"
+  ]
+ },
+ {
+  "id": "e080",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "BANANA",
+   "SQUARE",
+   "TRIANGLE"
+  ],
+  "qp": "t:banana",
+  "ap": [
+   "l:B",
+   "l:S",
+   "l:T"
+  ]
+ },
+ {
+  "id": "e081",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "FLOWER",
+   "HAT",
+   "EGGS"
+  ],
+  "qp": "t:cvet",
+  "ap": [
+   "l:F",
+   "l:H",
+   "l:E"
+  ]
+ },
+ {
+  "id": "e082",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "TREE",
+   "MOON",
+   "HAT"
+  ],
+  "qp": "t:drevo",
+  "ap": [
+   "l:T",
+   "l:M",
+   "l:H"
+  ]
+ },
+ {
+  "id": "e083",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "HOUSE",
+   "SUN",
+   "BALL"
+  ],
+  "qp": "t:hisica",
+  "ap": [
+   "l:H",
+   "l:S",
+   "l:B"
+  ]
+ },
+ {
+  "id": "e084",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "BIKE",
+   "MILK",
+   "RAIN"
+  ],
+  "qp": "t:kolo",
+  "ap": [
+   "l:B",
+   "l:M",
+   "l:R"
+  ]
+ },
+ {
+  "id": "e085",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "HAT",
+   "MILK",
+   "PLANE"
+  ],
+  "qp": "t:kapa",
+  "ap": [
+   "l:H",
+   "l:M",
+   "l:P"
+  ]
+ },
+ {
+  "id": "e086",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "SHOE",
+   "HAT",
+   "MILK"
+  ],
+  "qp": "t:cevelj",
+  "ap": [
+   "l:S",
+   "l:H",
+   "l:M"
+  ]
+ },
+ {
+  "id": "e087",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "MOON",
+   "EAR",
+   "HAT"
+  ],
+  "qp": "t:luna",
+  "ap": [
+   "l:M",
+   "l:E",
+   "l:H"
+  ]
+ },
+ {
+  "id": "e088",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "MILK",
+   "CHAIR",
+   "EGGS"
+  ],
+  "qp": "t:mleko",
+  "ap": [
+   "l:M",
+   "l:C",
+   "l:E"
+  ]
+ },
+ {
+  "id": "e089",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "EYES",
+   "TREE",
+   "RAIN"
+  ],
+  "qp": "t:oci",
+  "ap": [
+   "l:E",
+   "l:T",
+   "l:R"
+  ]
+ },
+ {
+  "id": "e090",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "EAR",
+   "BALL",
+   "NOSE"
+  ],
+  "qp": "t:uho",
+  "ap": [
+   "l:E",
+   "l:B",
+   "l:N"
+  ]
+ },
+ {
+  "id": "e091",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "NOSE",
+   "SHIP",
+   "HAND"
+  ],
+  "qp": "t:nos",
+  "ap": [
+   "l:N",
+   "l:S",
+   "l:H"
+  ]
+ },
+ {
+  "id": "e092",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "HAND",
+   "MILK",
+   "SNOW"
+  ],
+  "qp": "t:roka",
+  "ap": [
+   "l:H",
+   "l:M",
+   "l:S"
+  ]
+ },
+ {
+  "id": "e093",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "SUN",
+   "EGGS",
+   "CLOUD"
+  ],
+  "qp": "t:sonce",
+  "ap": [
+   "l:S",
+   "l:E",
+   "l:C"
+  ]
+ },
+ {
+  "id": "e094",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "WATER",
+   "EGGS",
+   "CHAIR"
+  ],
+  "qp": "t:voda",
+  "ap": [
+   "l:W",
+   "l:E",
+   "l:C"
+  ]
+ },
+ {
+  "id": "e095",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "BALL",
+   "EYES",
+   "WATER"
+  ],
+  "qp": "t:zoga",
+  "ap": [
+   "l:B",
+   "l:E",
+   "l:W"
+  ]
+ },
+ {
+  "id": "e096",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "STAR",
+   "TRIANGLE",
+   "EYES"
+  ],
+  "qp": "t:zvezda",
+  "ap": [
+   "l:S",
+   "l:T",
+   "l:E"
+  ]
+ },
+ {
+  "id": "e097",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "CHAIR",
+   "SHIP",
+   "FLOWER"
+  ],
+  "qp": "t:stol",
+  "ap": [
+   "l:C",
+   "l:S",
+   "l:F"
+  ]
+ },
+ {
+  "id": "e098",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "PLANE",
+   "TREE",
+   "HOUSE"
+  ],
+  "qp": "t:letalo",
+  "ap": [
+   "l:P",
+   "l:T",
+   "l:H"
+  ]
+ },
+ {
+  "id": "e099",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "TRAIN",
+   "SNOW",
+   "CHAIR"
+  ],
+  "qp": "t:vlak",
+  "ap": [
+   "l:T",
+   "l:S",
+   "l:C"
+  ]
+ },
+ {
+  "id": "e100",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "SHIP",
+   "FLOWER",
+   "CAR"
+  ],
+  "qp": "t:ladja",
+  "ap": [
+   "l:S",
+   "l:F",
+   "l:C"
+  ]
+ },
+ {
+  "id": "e101",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "CIRCLE",
+   "MILK",
+   "SHOE"
+  ],
+  "qp": "t:krog",
+  "ap": [
+   "l:C",
+   "l:M",
+   "l:S"
+  ]
+ },
+ {
+  "id": "e102",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "SQUARE",
+   "NOSE",
+   "EGGS"
+  ],
+  "qp": "t:kvadrat",
+  "ap": [
+   "l:S",
+   "l:N",
+   "l:E"
+  ]
+ },
+ {
+  "id": "e103",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "TRIANGLE",
+   "EGGS",
+   "STAR"
+  ],
+  "qp": "t:trikotnik",
+  "ap": [
+   "l:T",
+   "l:E",
+   "l:S"
+  ]
+ },
+ {
+  "id": "e104",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "EGGS",
+   "FLOWER",
+   "SHOE"
+  ],
+  "qp": "t:jajca",
+  "ap": [
+   "l:E",
+   "l:F",
+   "l:S"
+  ]
+ },
+ {
+  "id": "e105",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "SNOW",
+   "MOON",
+   "WATER"
+  ],
+  "qp": "t:sneg",
+  "ap": [
+   "l:S",
+   "l:M",
+   "l:W"
+  ]
+ },
+ {
+  "id": "e106",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "RAIN",
+   "CAR",
+   "SHOE"
+  ],
+  "qp": "t:dez",
+  "ap": [
+   "l:R",
+   "l:C",
+   "l:S"
+  ]
+ },
+ {
+  "id": "e107",
+  "kat": "anglescina",
+  "q": "KAKO SE TO REČE PO ANGLEŠKO?",
+  "a": [
+   "CLOUD",
+   "SQUARE",
+   "FLOWER"
+  ],
+  "qp": "t:oblak",
+  "ap": [
+   "l:C",
+   "l:S",
+   "l:F"
+  ]
+ },
+ {
+  "id": "e108",
+  "kat": "anglescina",
+  "q": "KAJ JE CAR?",
+  "a": [
+   "AVTO",
+   "ZVEZDA",
+   "OBLAK"
+  ],
+  "qp": "b:CAR",
+  "ap": [
+   "t:avto",
+   "t:zvezda",
+   "t:oblak"
+  ]
+ },
+ {
+  "id": "e109",
+  "kat": "anglescina",
+  "q": "KAJ JE BANANA?",
+  "a": [
+   "BANANA",
+   "NOS",
+   "SONCE"
+  ],
+  "qp": "b:BANANA",
+  "ap": [
+   "t:banana",
+   "t:nos",
+   "t:sonce"
+  ]
+ },
+ {
+  "id": "e110",
+  "kat": "anglescina",
+  "q": "KAJ JE FLOWER?",
+  "a": [
+   "CVET",
+   "TRIKOTNIK",
+   "SNEG"
+  ],
+  "qp": "b:FLOWER",
+  "ap": [
+   "t:cvet",
+   "t:trikotnik",
+   "t:sneg"
+  ]
+ },
+ {
+  "id": "e111",
+  "kat": "anglescina",
+  "q": "KAJ JE TREE?",
+  "a": [
+   "DREVO",
+   "JAJCA",
+   "KOLO"
+  ],
+  "qp": "b:TREE",
+  "ap": [
+   "t:drevo",
+   "t:jajca",
+   "t:kolo"
+  ]
+ },
+ {
+  "id": "e112",
+  "kat": "anglescina",
+  "q": "KAJ JE HOUSE?",
+  "a": [
+   "HIŠA",
+   "JAJCA",
+   "UHO"
+  ],
+  "qp": "b:HOUSE",
+  "ap": [
+   "t:hisica",
+   "t:jajca",
+   "t:uho"
+  ]
+ },
+ {
+  "id": "e113",
+  "kat": "anglescina",
+  "q": "KAJ JE BIKE?",
+  "a": [
+   "KOLO",
+   "KAPA",
+   "STOL"
+  ],
+  "qp": "b:BIKE",
+  "ap": [
+   "t:kolo",
+   "t:kapa",
+   "t:stol"
+  ]
+ },
+ {
+  "id": "e114",
+  "kat": "anglescina",
+  "q": "KAJ JE HAT?",
+  "a": [
+   "KAPA",
+   "MLEKO",
+   "UHO"
+  ],
+  "qp": "b:HAT",
+  "ap": [
+   "t:kapa",
+   "t:mleko",
+   "t:uho"
+  ]
+ },
+ {
+  "id": "e115",
+  "kat": "anglescina",
+  "q": "KAJ JE SHOE?",
+  "a": [
+   "ČEVELJ",
+   "JAJCA",
+   "SONCE"
+  ],
+  "qp": "b:SHOE",
+  "ap": [
+   "t:cevelj",
+   "t:jajca",
+   "t:sonce"
+  ]
+ },
+ {
+  "id": "e116",
+  "kat": "anglescina",
+  "q": "KAJ JE MOON?",
+  "a": [
+   "LUNA",
+   "CVET",
+   "ZVEZDA"
+  ],
+  "qp": "b:MOON",
+  "ap": [
+   "t:luna",
+   "t:cvet",
+   "t:zvezda"
+  ]
+ },
+ {
+  "id": "e117",
+  "kat": "anglescina",
+  "q": "KAJ JE MILK?",
+  "a": [
+   "MLEKO",
+   "SNEG",
+   "SONCE"
+  ],
+  "qp": "b:MILK",
+  "ap": [
+   "t:mleko",
+   "t:sneg",
+   "t:sonce"
+  ]
+ },
+ {
+  "id": "e118",
+  "kat": "anglescina",
+  "q": "KAJ JE EYES?",
+  "a": [
+   "OČI",
+   "KVADRAT",
+   "KAPA"
+  ],
+  "qp": "b:EYES",
+  "ap": [
+   "t:oci",
+   "t:kvadrat",
+   "t:kapa"
+  ]
+ },
+ {
+  "id": "e119",
+  "kat": "anglescina",
+  "q": "KAJ JE EAR?",
+  "a": [
+   "UHO",
+   "LUNA",
+   "AVTO"
+  ],
+  "qp": "b:EAR",
+  "ap": [
+   "t:uho",
+   "t:luna",
+   "t:avto"
+  ]
+ },
+ {
+  "id": "e120",
+  "kat": "anglescina",
+  "q": "KAJ JE NOSE?",
+  "a": [
+   "NOS",
+   "LADJA",
+   "UHO"
+  ],
+  "qp": "b:NOSE",
+  "ap": [
+   "t:nos",
+   "t:ladja",
+   "t:uho"
+  ]
+ },
+ {
+  "id": "e121",
+  "kat": "anglescina",
+  "q": "KAJ JE HAND?",
+  "a": [
+   "ROKA",
+   "NOS",
+   "CVET"
+  ],
+  "qp": "b:HAND",
+  "ap": [
+   "t:roka",
+   "t:nos",
+   "t:cvet"
+  ]
+ },
+ {
+  "id": "e122",
+  "kat": "anglescina",
+  "q": "KAJ JE SUN?",
+  "a": [
+   "SONCE",
+   "KAPA",
+   "UHO"
+  ],
+  "qp": "b:SUN",
+  "ap": [
+   "t:sonce",
+   "t:kapa",
+   "t:uho"
+  ]
+ },
+ {
+  "id": "e123",
+  "kat": "anglescina",
+  "q": "KAJ JE WATER?",
+  "a": [
+   "VODA",
+   "ŽOGA",
+   "SNEG"
+  ],
+  "qp": "b:WATER",
+  "ap": [
+   "t:voda",
+   "t:zoga",
+   "t:sneg"
+  ]
+ },
+ {
+  "id": "e124",
+  "kat": "anglescina",
+  "q": "KAJ JE BALL?",
+  "a": [
+   "ŽOGA",
+   "UHO",
+   "AVTO"
+  ],
+  "qp": "b:BALL",
+  "ap": [
+   "t:zoga",
+   "t:uho",
+   "t:avto"
+  ]
+ },
+ {
+  "id": "e125",
+  "kat": "anglescina",
+  "q": "KAJ JE STAR?",
+  "a": [
+   "ZVEZDA",
+   "ROKA",
+   "LETALO"
+  ],
+  "qp": "b:STAR",
+  "ap": [
+   "t:zvezda",
+   "t:roka",
+   "t:letalo"
+  ]
+ },
+ {
+  "id": "e126",
+  "kat": "anglescina",
+  "q": "KAJ JE CHAIR?",
+  "a": [
+   "STOL",
+   "KVADRAT",
+   "MLEKO"
+  ],
+  "qp": "b:CHAIR",
+  "ap": [
+   "t:stol",
+   "t:kvadrat",
+   "t:mleko"
+  ]
+ },
+ {
+  "id": "e127",
+  "kat": "anglescina",
+  "q": "KAJ JE PLANE?",
+  "a": [
+   "LETALO",
+   "KOLO",
+   "ROKA"
+  ],
+  "qp": "b:PLANE",
+  "ap": [
+   "t:letalo",
+   "t:kolo",
+   "t:roka"
+  ]
+ },
+ {
+  "id": "e128",
+  "kat": "anglescina",
+  "q": "KAJ JE TRAIN?",
+  "a": [
+   "VLAK",
+   "LADJA",
+   "NOS"
+  ],
+  "qp": "b:TRAIN",
+  "ap": [
+   "t:vlak",
+   "t:ladja",
+   "t:nos"
+  ]
+ },
+ {
+  "id": "e129",
+  "kat": "anglescina",
+  "q": "KAJ JE SHIP?",
+  "a": [
+   "LADJA",
+   "VLAK",
+   "LETALO"
+  ],
+  "qp": "b:SHIP",
+  "ap": [
+   "t:ladja",
+   "t:vlak",
+   "t:letalo"
+  ]
+ },
+ {
+  "id": "e130",
+  "kat": "anglescina",
+  "q": "KAJ JE CIRCLE?",
+  "a": [
+   "KROG",
+   "ZVEZDA",
+   "LADJA"
+  ],
+  "qp": "b:CIRCLE",
+  "ap": [
+   "t:krog",
+   "t:zvezda",
+   "t:ladja"
+  ]
+ },
+ {
+  "id": "e131",
+  "kat": "anglescina",
+  "q": "KAJ JE SQUARE?",
+  "a": [
+   "KVADRAT",
+   "DREVO",
+   "VLAK"
+  ],
+  "qp": "b:SQUARE",
+  "ap": [
+   "t:kvadrat",
+   "t:drevo",
+   "t:vlak"
+  ]
+ },
+ {
+  "id": "e132",
+  "kat": "anglescina",
+  "q": "KAJ JE EGGS?",
+  "a": [
+   "JAJCA",
+   "MLEKO",
+   "LADJA"
+  ],
+  "qp": "b:EGGS",
+  "ap": [
+   "t:jajca",
+   "t:mleko",
+   "t:ladja"
+  ]
+ },
+ {
+  "id": "e133",
+  "kat": "anglescina",
+  "q": "KAJ JE SNOW?",
+  "a": [
+   "SNEG",
+   "KAPA",
+   "ČEVELJ"
+  ],
+  "qp": "b:SNOW",
+  "ap": [
+   "t:sneg",
+   "t:kapa",
+   "t:cevelj"
+  ]
+ },
+ {
+  "id": "e134",
+  "kat": "anglescina",
+  "q": "KAJ JE RAIN?",
+  "a": [
+   "DEŽ",
+   "CVET",
+   "SONCE"
+  ],
+  "qp": "b:RAIN",
+  "ap": [
+   "t:dez",
+   "t:cvet",
+   "t:sonce"
+  ]
+ },
+ {
+  "id": "e135",
+  "kat": "anglescina",
+  "q": "KAJ JE CLOUD?",
+  "a": [
+   "OBLAK",
+   "LETALO",
+   "CVET"
+  ],
+  "qp": "b:CLOUD",
+  "ap": [
+   "t:oblak",
+   "t:letalo",
+   "t:cvet"
+  ]
+ },
+ {
+  "id": "e136",
+  "kat": "anglescina",
+  "q": "KAKO SE TA BARVA REČE PO ANGLEŠKO?",
+  "a": [
+   "RED",
+   "PINK",
+   "BROWN"
+  ],
+  "qp": "sw:#E0463F",
+  "ap": [
+   "l:R",
+   "l:P",
+   "l:B"
+  ]
+ },
+ {
+  "id": "e137",
+  "kat": "anglescina",
+  "q": "KAKO SE TA BARVA REČE PO ANGLEŠKO?",
+  "a": [
+   "BLUE",
+   "RED",
+   "YELLOW"
+  ],
+  "qp": "sw:#3E8EDB",
+  "ap": [
+   "l:B",
+   "l:R",
+   "l:Y"
+  ]
+ },
+ {
+  "id": "e138",
+  "kat": "anglescina",
+  "q": "KAKO SE TA BARVA REČE PO ANGLEŠKO?",
+  "a": [
+   "GREEN",
+   "BLACK",
+   "WHITE"
+  ],
+  "qp": "sw:#3FAE5A",
+  "ap": [
+   "l:G",
+   "l:B",
+   "l:W"
+  ]
+ },
+ {
+  "id": "e139",
+  "kat": "anglescina",
+  "q": "KAKO SE TA BARVA REČE PO ANGLEŠKO?",
+  "a": [
+   "YELLOW",
+   "PURPLE",
+   "WHITE"
+  ],
+  "qp": "sw:#F6C21E",
+  "ap": [
+   "l:Y",
+   "l:P",
+   "l:W"
+  ]
+ },
+ {
+  "id": "e140",
+  "kat": "anglescina",
+  "q": "KAKO SE TA BARVA REČE PO ANGLEŠKO?",
+  "a": [
+   "BLACK",
+   "PURPLE",
+   "WHITE"
+  ],
+  "qp": "sw:#2F3E46",
+  "ap": [
+   "l:B",
+   "l:P",
+   "l:W"
+  ]
+ },
+ {
+  "id": "e141",
+  "kat": "anglescina",
+  "q": "KAKO SE TA BARVA REČE PO ANGLEŠKO?",
+  "a": [
+   "WHITE",
+   "BLACK",
+   "PURPLE"
+  ],
+  "qp": "sw:#FFFFFF",
+  "ap": [
+   "l:W",
+   "l:B",
+   "l:P"
+  ]
+ },
+ {
+  "id": "e142",
+  "kat": "anglescina",
+  "q": "KAKO SE TA BARVA REČE PO ANGLEŠKO?",
+  "a": [
+   "ORANGE",
+   "PINK",
+   "RED"
+  ],
+  "qp": "sw:#F29E4C",
+  "ap": [
+   "l:O",
+   "l:P",
+   "l:R"
+  ]
+ },
+ {
+  "id": "e143",
+  "kat": "anglescina",
+  "q": "KAKO SE TA BARVA REČE PO ANGLEŠKO?",
+  "a": [
+   "PINK",
+   "ORANGE",
+   "WHITE"
+  ],
+  "qp": "sw:#F28BB8",
+  "ap": [
+   "l:P",
+   "l:O",
+   "l:W"
+  ]
+ },
+ {
+  "id": "e144",
+  "kat": "anglescina",
+  "q": "KAKO SE TA BARVA REČE PO ANGLEŠKO?",
+  "a": [
+   "PURPLE",
+   "YELLOW",
+   "BROWN"
+  ],
+  "qp": "sw:#9B7EDE",
+  "ap": [
+   "l:P",
+   "l:Y",
+   "l:B"
+  ]
+ },
+ {
+  "id": "e145",
+  "kat": "anglescina",
+  "q": "KAKO SE TA BARVA REČE PO ANGLEŠKO?",
+  "a": [
+   "BROWN",
+   "WHITE",
+   "GREEN"
+  ],
+  "qp": "sw:#8B5E3C",
+  "ap": [
+   "l:B",
+   "l:W",
+   "l:G"
+  ]
+ },
+ {
+  "id": "e146",
+  "kat": "anglescina",
+  "q": "KATERA BARVA JE RED?",
+  "a": [
+   "RDEČA",
+   "RJAVA",
+   "BELA"
+  ],
+  "qp": "b:RED",
+  "ap": [
+   "sw:#E0463F",
+   "sw:#8B5E3C",
+   "sw:#FFFFFF"
+  ]
+ },
+ {
+  "id": "e147",
+  "kat": "anglescina",
+  "q": "KATERA BARVA JE BLUE?",
+  "a": [
+   "MODRA",
+   "ROZA",
+   "ZELENA"
+  ],
+  "qp": "b:BLUE",
+  "ap": [
+   "sw:#3E8EDB",
+   "sw:#F28BB8",
+   "sw:#3FAE5A"
+  ]
+ },
+ {
+  "id": "e148",
+  "kat": "anglescina",
+  "q": "KATERA BARVA JE GREEN?",
+  "a": [
+   "ZELENA",
+   "VIJOLIČNA",
+   "RJAVA"
+  ],
+  "qp": "b:GREEN",
+  "ap": [
+   "sw:#3FAE5A",
+   "sw:#9B7EDE",
+   "sw:#8B5E3C"
+  ]
+ },
+ {
+  "id": "e149",
+  "kat": "anglescina",
+  "q": "KATERA BARVA JE YELLOW?",
+  "a": [
+   "RUMENA",
+   "RJAVA",
+   "ORANŽNA"
+  ],
+  "qp": "b:YELLOW",
+  "ap": [
+   "sw:#F6C21E",
+   "sw:#8B5E3C",
+   "sw:#F29E4C"
+  ]
+ },
+ {
+  "id": "e150",
+  "kat": "anglescina",
+  "q": "KATERA BARVA JE BLACK?",
+  "a": [
+   "ČRNA",
+   "ORANŽNA",
+   "VIJOLIČNA"
+  ],
+  "qp": "b:BLACK",
+  "ap": [
+   "sw:#2F3E46",
+   "sw:#F29E4C",
+   "sw:#9B7EDE"
+  ]
+ },
+ {
+  "id": "e151",
+  "kat": "anglescina",
+  "q": "KATERA BARVA JE WHITE?",
+  "a": [
+   "BELA",
+   "ORANŽNA",
+   "ROZA"
+  ],
+  "qp": "b:WHITE",
+  "ap": [
+   "sw:#FFFFFF",
+   "sw:#F29E4C",
+   "sw:#F28BB8"
+  ]
+ },
+ {
+  "id": "e152",
+  "kat": "anglescina",
+  "q": "KATERA BARVA JE ORANGE?",
+  "a": [
+   "ORANŽNA",
+   "ROZA",
+   "RDEČA"
+  ],
+  "qp": "b:ORANGE",
+  "ap": [
+   "sw:#F29E4C",
+   "sw:#F28BB8",
+   "sw:#E0463F"
+  ]
+ },
+ {
+  "id": "e153",
+  "kat": "anglescina",
+  "q": "KATERA BARVA JE PINK?",
+  "a": [
+   "ROZA",
+   "BELA",
+   "RJAVA"
+  ],
+  "qp": "b:PINK",
+  "ap": [
+   "sw:#F28BB8",
+   "sw:#FFFFFF",
+   "sw:#8B5E3C"
+  ]
+ },
+ {
+  "id": "e154",
+  "kat": "anglescina",
+  "q": "KATERA BARVA JE PURPLE?",
+  "a": [
+   "VIJOLIČNA",
+   "ČRNA",
+   "RUMENA"
+  ],
+  "qp": "b:PURPLE",
+  "ap": [
+   "sw:#9B7EDE",
+   "sw:#2F3E46",
+   "sw:#F6C21E"
+  ]
+ },
+ {
+  "id": "e155",
+  "kat": "anglescina",
+  "q": "KATERA BARVA JE BROWN?",
+  "a": [
+   "RJAVA",
+   "ORANŽNA",
+   "ROZA"
+  ],
+  "qp": "b:BROWN",
+  "ap": [
+   "sw:#8B5E3C",
+   "sw:#F29E4C",
+   "sw:#F28BB8"
+  ]
+ },
+ {
+  "id": "e156",
+  "kat": "anglescina",
+  "q": "KOLIKO JE TO PO ANGLEŠKO?",
+  "a": [
+   "ONE",
+   "SEVEN",
+   "FIVE"
+  ],
+  "qp": "n:1",
+  "ap": [
+   "l:O",
+   "l:S",
+   "l:F"
+  ]
+ },
+ {
+  "id": "e157",
+  "kat": "anglescina",
+  "q": "KOLIKO JE TO PO ANGLEŠKO?",
+  "a": [
+   "TWO",
+   "EIGHT",
+   "FOUR"
+  ],
+  "qp": "n:2",
+  "ap": [
+   "l:T",
+   "l:E",
+   "l:F"
+  ]
+ },
+ {
+  "id": "e158",
+  "kat": "anglescina",
+  "q": "KOLIKO JE TO PO ANGLEŠKO?",
+  "a": [
+   "THREE",
+   "SIX",
+   "EIGHT"
+  ],
+  "qp": "n:3",
+  "ap": [
+   "l:T",
+   "l:S",
+   "l:E"
+  ]
+ },
+ {
+  "id": "e159",
+  "kat": "anglescina",
+  "q": "KOLIKO JE TO PO ANGLEŠKO?",
+  "a": [
+   "FOUR",
+   "EIGHT",
+   "THREE"
+  ],
+  "qp": "n:4",
+  "ap": [
+   "l:F",
+   "l:E",
+   "l:T"
+  ]
+ },
+ {
+  "id": "e160",
+  "kat": "anglescina",
+  "q": "KOLIKO JE TO PO ANGLEŠKO?",
+  "a": [
+   "FIVE",
+   "TWO",
+   "SIX"
+  ],
+  "qp": "n:5",
+  "ap": [
+   "l:F",
+   "l:T",
+   "l:S"
+  ]
+ },
+ {
+  "id": "e161",
+  "kat": "anglescina",
+  "q": "KOLIKO JE TO PO ANGLEŠKO?",
+  "a": [
+   "SIX",
+   "ONE",
+   "EIGHT"
+  ],
+  "qp": "n:6",
+  "ap": [
+   "l:S",
+   "l:O",
+   "l:E"
+  ]
+ },
+ {
+  "id": "e162",
+  "kat": "anglescina",
+  "q": "KOLIKO JE TO PO ANGLEŠKO?",
+  "a": [
+   "SEVEN",
+   "EIGHT",
+   "THREE"
+  ],
+  "qp": "n:7",
+  "ap": [
+   "l:S",
+   "l:E",
+   "l:T"
+  ]
+ },
+ {
+  "id": "e163",
+  "kat": "anglescina",
+  "q": "KOLIKO JE TO PO ANGLEŠKO?",
+  "a": [
+   "EIGHT",
+   "FIVE",
+   "THREE"
+  ],
+  "qp": "n:8",
+  "ap": [
+   "l:E",
+   "l:F",
+   "l:T"
+  ]
+ },
+ {
+  "id": "e164",
+  "kat": "anglescina",
+  "q": "KOLIKO JE TO PO ANGLEŠKO?",
+  "a": [
+   "NINE",
+   "SIX",
+   "FOUR"
+  ],
+  "qp": "n:9",
+  "ap": [
+   "l:N",
+   "l:S",
+   "l:F"
+  ]
+ },
+ {
+  "id": "e165",
+  "kat": "anglescina",
+  "q": "KOLIKO JE TO PO ANGLEŠKO?",
+  "a": [
+   "TEN",
+   "ONE",
+   "SEVEN"
+  ],
+  "qp": "n:10",
+  "ap": [
+   "l:T",
+   "l:O",
+   "l:S"
+  ]
+ },
+ {
+  "id": "e166",
+  "kat": "anglescina",
+  "q": "KATERO ŠTEVILO JE ONE?",
+  "a": [
+   "1",
+   "9",
+   "3"
+  ],
+  "qp": "b:ONE",
+  "ap": [
+   "n:1",
+   "n:9",
+   "n:3"
+  ]
+ },
+ {
+  "id": "e167",
+  "kat": "anglescina",
+  "q": "KATERO ŠTEVILO JE TWO?",
+  "a": [
+   "2",
+   "6",
+   "9"
+  ],
+  "qp": "b:TWO",
+  "ap": [
+   "n:2",
+   "n:6",
+   "n:9"
+  ]
+ },
+ {
+  "id": "e168",
+  "kat": "anglescina",
+  "q": "KATERO ŠTEVILO JE THREE?",
+  "a": [
+   "3",
+   "5",
+   "4"
+  ],
+  "qp": "b:THREE",
+  "ap": [
+   "n:3",
+   "n:5",
+   "n:4"
+  ]
+ },
+ {
+  "id": "e169",
+  "kat": "anglescina",
+  "q": "KATERO ŠTEVILO JE FOUR?",
+  "a": [
+   "4",
+   "5",
+   "2"
+  ],
+  "qp": "b:FOUR",
+  "ap": [
+   "n:4",
+   "n:5",
+   "n:2"
+  ]
+ },
+ {
+  "id": "e170",
+  "kat": "anglescina",
+  "q": "KATERO ŠTEVILO JE FIVE?",
+  "a": [
+   "5",
+   "3",
+   "6"
+  ],
+  "qp": "b:FIVE",
+  "ap": [
+   "n:5",
+   "n:3",
+   "n:6"
+  ]
+ },
+ {
+  "id": "e171",
+  "kat": "anglescina",
+  "q": "KATERO ŠTEVILO JE SIX?",
+  "a": [
+   "6",
+   "7",
+   "3"
+  ],
+  "qp": "b:SIX",
+  "ap": [
+   "n:6",
+   "n:7",
+   "n:3"
+  ]
+ },
+ {
+  "id": "e172",
+  "kat": "anglescina",
+  "q": "KATERO ŠTEVILO JE SEVEN?",
+  "a": [
+   "7",
+   "10",
+   "9"
+  ],
+  "qp": "b:SEVEN",
+  "ap": [
+   "n:7",
+   "n:10",
+   "n:9"
+  ]
+ },
+ {
+  "id": "e173",
+  "kat": "anglescina",
+  "q": "KATERO ŠTEVILO JE EIGHT?",
+  "a": [
+   "8",
+   "9",
+   "2"
+  ],
+  "qp": "b:EIGHT",
+  "ap": [
+   "n:8",
+   "n:9",
+   "n:2"
+  ]
+ },
+ {
+  "id": "e174",
+  "kat": "anglescina",
+  "q": "KATERO ŠTEVILO JE NINE?",
+  "a": [
+   "9",
+   "4",
+   "3"
+  ],
+  "qp": "b:NINE",
+  "ap": [
+   "n:9",
+   "n:4",
+   "n:3"
+  ]
+ },
+ {
+  "id": "e175",
+  "kat": "anglescina",
+  "q": "KATERO ŠTEVILO JE TEN?",
+  "a": [
+   "10",
+   "8",
+   "5"
+  ],
+  "qp": "b:TEN",
+  "ap": [
+   "n:10",
+   "n:8",
+   "n:5"
+  ]
+ },
+ {
+  "id": "e176",
+  "kat": "anglescina",
+  "q": "KAJ POMENI HELLO?",
+  "a": [
+   "ZDRAVO",
+   "HVALA",
+   "DA"
+  ],
+  "qp": "b:HELLO",
+  "ap": [
+   "l:Z",
+   "l:H",
+   "l:D"
+  ]
+ },
+ {
+  "id": "e177",
+  "kat": "anglescina",
+  "q": "KAJ POMENI GOODBYE?",
+  "a": [
+   "DOVIDENJA",
+   "HVALA",
+   "OPROSTI"
+  ],
+  "qp": "b:GOODBYE",
+  "ap": [
+   "l:D",
+   "l:H",
+   "l:O"
+  ]
+ },
+ {
+  "id": "e178",
+  "kat": "anglescina",
+  "q": "KAJ POMENI THANKS?",
+  "a": [
+   "HVALA",
+   "OPROSTI",
+   "DA"
+  ],
+  "qp": "b:THANKS",
+  "ap": [
+   "l:H",
+   "l:O",
+   "l:D"
+  ]
+ },
+ {
+  "id": "e179",
+  "kat": "anglescina",
+  "q": "KAJ POMENI PLEASE?",
+  "a": [
+   "PROSIM",
+   "OPROSTI",
+   "DA"
+  ],
+  "qp": "b:PLEASE",
+  "ap": [
+   "l:P",
+   "l:O",
+   "l:D"
+  ]
+ },
+ {
+  "id": "e180",
+  "kat": "anglescina",
+  "q": "KAJ POMENI YES?",
+  "a": [
+   "DA",
+   "OPROSTI",
+   "PROSIM"
+  ],
+  "qp": "b:YES",
+  "ap": [
+   "l:D",
+   "l:O",
+   "l:P"
+  ]
+ },
+ {
+  "id": "e181",
+  "kat": "anglescina",
+  "q": "KAJ POMENI NO?",
+  "a": [
+   "NE",
+   "OPROSTI",
+   "DOVIDENJA"
+  ],
+  "qp": "b:NO",
+  "ap": [
+   "l:N",
+   "l:O",
+   "l:D"
+  ]
+ },
+ {
+  "id": "e182",
+  "kat": "anglescina",
+  "q": "KAJ POMENI SORRY?",
+  "a": [
+   "OPROSTI",
+   "HVALA",
+   "DOVIDENJA"
+  ],
+  "qp": "b:SORRY",
+  "ap": [
+   "l:O",
+   "l:H",
+   "l:D"
+  ]
+ },
+ {
+  "id": "e183",
+  "kat": "anglescina",
+  "q": "KAKO SE PO ANGLEŠKO REČE ZDRAVO?",
+  "a": [
+   "HELLO",
+   "NO",
+   "SORRY"
+  ],
+  "qp": "b:ZDRAVO",
+  "ap": [
+   "l:H",
+   "l:N",
+   "l:S"
+  ]
+ },
+ {
+  "id": "e184",
+  "kat": "anglescina",
+  "q": "KAKO SE PO ANGLEŠKO REČE DOVIDENJA?",
+  "a": [
+   "GOODBYE",
+   "SORRY",
+   "NO"
+  ],
+  "qp": "b:DOVIDENJA",
+  "ap": [
+   "l:G",
+   "l:S",
+   "l:N"
+  ]
+ },
+ {
+  "id": "e185",
+  "kat": "anglescina",
+  "q": "KAKO SE PO ANGLEŠKO REČE HVALA?",
+  "a": [
+   "THANKS",
+   "PLEASE",
+   "GOODBYE"
+  ],
+  "qp": "b:HVALA",
+  "ap": [
+   "l:T",
+   "l:P",
+   "l:G"
+  ]
+ },
+ {
+  "id": "e186",
+  "kat": "anglescina",
+  "q": "KAKO SE PO ANGLEŠKO REČE PROSIM?",
+  "a": [
+   "PLEASE",
+   "SORRY",
+   "HELLO"
+  ],
+  "qp": "b:PROSIM",
+  "ap": [
+   "l:P",
+   "l:S",
+   "l:H"
+  ]
+ },
+ {
+  "id": "e187",
+  "kat": "anglescina",
+  "q": "KAKO SE PO ANGLEŠKO REČE DA?",
+  "a": [
+   "YES",
+   "THANKS",
+   "SORRY"
+  ],
+  "qp": "b:DA",
+  "ap": [
+   "l:Y",
+   "l:T",
+   "l:S"
+  ]
+ },
+ {
+  "id": "e188",
+  "kat": "anglescina",
+  "q": "KAKO SE PO ANGLEŠKO REČE NE?",
+  "a": [
+   "NO",
+   "HELLO",
+   "THANKS"
+  ],
+  "qp": "b:NE",
+  "ap": [
+   "l:N",
+   "l:H",
+   "l:T"
+  ]
+ },
+ {
+  "id": "e189",
+  "kat": "anglescina",
+  "q": "KAKO SE PO ANGLEŠKO REČE OPROSTI?",
+  "a": [
+   "SORRY",
+   "NO",
+   "YES"
+  ],
+  "qp": "b:OPROSTI",
+  "ap": [
+   "l:S",
+   "l:N",
+   "l:Y"
+  ]
+ },
+ {
+  "id": "e190",
+  "kat": "anglescina",
+  "q": "KDO JE MUM?",
+  "a": [
+   "MOJCA",
+   "EMA",
+   "FILIP"
+  ],
+  "qp": "b:MUM",
+  "ap": [
+   "p:mojca",
+   "p:ema",
+   "p:filip"
+  ]
+ },
+ {
+  "id": "e191",
+  "kat": "anglescina",
+  "q": "KDO JE DAD?",
+  "a": [
+   "FILIP",
+   "EMA",
+   "IZAK"
+  ],
+  "qp": "b:DAD",
+  "ap": [
+   "p:filip",
+   "p:ema",
+   "p:izak"
+  ]
+ },
+ {
+  "id": "e192",
+  "kat": "anglescina",
+  "q": "KDO JE SISTER?",
+  "a": [
+   "EMA",
+   "FILIP",
+   "MOJCA"
+  ],
+  "qp": "b:SISTER",
+  "ap": [
+   "p:ema",
+   "p:filip",
+   "p:mojca"
+  ]
+ },
+ {
+  "id": "e193",
+  "kat": "anglescina",
+  "q": "KDO JE BROTHER?",
+  "a": [
+   "IZAK",
+   "EMA",
+   "MOJCA"
+  ],
+  "qp": "b:BROTHER",
+  "ap": [
+   "p:izak",
+   "p:ema",
+   "p:mojca"
+  ]
+ },
+ {
+  "id": "e194",
+  "kat": "anglescina",
+  "q": "KAKO SE PO ANGLEŠKO REČE TEJ OSEBI?",
+  "a": [
+   "MUM",
+   "DAD",
+   "SISTER"
+  ],
+  "qp": "p:mojca",
+  "ap": [
+   "l:M",
+   "l:D",
+   "l:S"
+  ]
+ },
+ {
+  "id": "e195",
+  "kat": "anglescina",
+  "q": "KAKO SE PO ANGLEŠKO REČE TEJ OSEBI?",
+  "a": [
+   "DAD",
+   "MUM",
+   "SISTER"
+  ],
+  "qp": "p:filip",
+  "ap": [
+   "l:D",
+   "l:M",
+   "l:S"
+  ]
+ },
+ {
+  "id": "e196",
+  "kat": "anglescina",
+  "q": "KAKO SE PO ANGLEŠKO REČE TEJ OSEBI?",
+  "a": [
+   "SISTER",
+   "MUM",
+   "DAD"
+  ],
+  "qp": "p:ema",
+  "ap": [
+   "l:S",
+   "l:M",
+   "l:D"
+  ]
  }
 ]

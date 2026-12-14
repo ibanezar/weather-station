@@ -21,6 +21,7 @@ export const CATS: Cat[] = [
   { id: 'stevila', name: 'ŠTEVILA', color: '#F29E4C', dark: '#C97A2C', tint: '#FDEBD3', ready: true },
   { id: 'barve', name: 'BARVE IN OBLIKE', color: '#9B7EDE', dark: '#7658BC', tint: '#EBE3FA', ready: true },
   { id: 'telo', name: 'TELO IN ZDRAVJE', color: '#E8776F', dark: '#BF524A', tint: '#FBE3E0', ready: true },
+  { id: 'anglescina', name: 'ANGLEŠČINA', color: '#E0689A', dark: '#B8416F', tint: '#FBE1EC', ready: true },
   { id: 'promet', name: 'PROMET IN VARNOST', color: '#E9B422', dark: '#B98A0C', tint: '#FCF1CB', ready: true },
 ];
 
