@@ -16,7 +16,7 @@ Od 31. 8. ni bilo niti enega `workflow_dispatch`; `/health` kaže `dispatch: man
 5. V korenu repozitorija: `npx wrangler secret put GH_DISPATCH_TOKEN` in prilepi žeton
    (ali Cloudflare → Workers & Pages → `weatherireica1` → Settings → Variables and Secrets → Add,
    tip *Secret*).
-6. Preveri: čez 5–10 minut `https://weatherireica1.filip-eremita.workers.dev/health` → `dispatch`
+6. Preveri: čez 5–10 minut `https://api.meteorec.si/health` → `dispatch`
    ima `ok: true`; v Actions se pojavijo teki z dogodkom `workflow_dispatch`.
 
 ## 2. `SUBSCRIBE_SECRET` (GitHub Actions)

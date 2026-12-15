@@ -79,9 +79,14 @@ for (const u of used) check(list.includes(u), 'tv.js kliče ' + u + ' in je na s
 const toml = fs.readFileSync(path.join(ROOT, 'wrangler.toml'), 'utf8');
 const head = toml.split(/^\[/m)[0];
 check(/pattern\s*=\s*"meteorec\.si\/tv-api\/\*"/.test(head) && /zone_name\s*=\s*"meteorec\.si"/.test(head), 'wrangler.toml: route meteorec.si/tv-api/* (na vrhu, ne v tabeli)');
-// Z `routes` Wrangler privzeto izklopi workers.dev, naslovnica (app.js PROXY) pa bere podatke prav od tam:
-// brez te vrstice stran kaže »Napaka: HTTP 503« (3. 12. 2026, po PR #1724).
-check(/^workers_dev\s*=\s*true\s*$/m.test(head), 'wrangler.toml: workers_dev = true (naslovnica kliče workers.dev)');
+// Faza 2 (15. 12. 2026): workers.dev je izklopljen, vsi odjemalci kličejo api.meteorec.si. Vrstica je izrecna
+// (ne samo izpuščena), da je odločitev vidna; povratek = `workers_dev = true` in ponovna objava.
+check(/^workers_dev\s*=\s*false\s*$/m.test(head), 'wrangler.toml: workers_dev = false (workers.dev izklopljen)');
+check(!/^workers_dev\s*=\s*true\s*$/m.test(head), 'wrangler.toml: workers_dev ni true');
+check(/pattern\s*=\s*"api\.meteorec\.si\/\*"/.test(head), 'wrangler.toml: route api.meteorec.si/* (edini javni naslov workerja)');
+// Nobena skripta strani /tv/ ne sme več imeti vira na workers.dev (televizorji so v zadnjem koraku ostali brez njega).
+check(!/\.workers\.dev/.test(tv.replace(/\/\*[\s\S]*?\*\//g, '')), 'tv/tv.js: v kodi ni naslova workers.dev (komentarji se ne štejejo)');
+check(/https:\/\/api\.meteorec\.si/.test(tv), 'tv/tv.js: vir https://api.meteorec.si');
 
 console.log(fails ? '\n' + fails + ' NAPAK' : '\nvse v redu');
 process.exit(fails ? 1 : 0);

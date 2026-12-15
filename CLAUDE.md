@@ -865,10 +865,14 @@ Naprave ne ustavi nič, kar je v naši coni: strani z meteorec.si ne prenaša (c
 Klici gredo na `workers.dev`, ki je zunaj cone: tam ni WAF-a in omejitve hitrosti, plačljiva pa je vsaka zahteva, tudi zavrnjena.
 
 - **Faza 1 (narejeno 15. 12. 2026):** `wrangler.toml` `routes` ima `api.meteorec.si/*`; v coni je proksiran DNS zapis `api` (AAAA `100::`), brez njega ime ne obstaja. Vsi klicatelji (`app.js` `PROXY`, strani, generatorji, orodja, delovni tokovi, 120 datotek) kličejo `https://api.meteorec.si`.
-  **Nova koda uporabi `api.meteorec.si`, ne `workers.dev`.** `workers_dev = true` ostane (komentar v `wrangler.toml` in `test_tv_api.mjs` to še zaklepata). `app.min.js` in paket `365-0/` zgradita njuna delovna toka.
-- **Faza 2 (NI narejena):** `workers_dev = false`, ob tem popravi komentar v `wrangler.toml` in preverjanje v `tools/test_tv_api.mjs`. Pred tem v Observability (poizvedbe) preveri, kdo še kliče `workers.dev` (pričakovano samo ta naprava in zastareli odjemalci), in reši:
-  povezave v že poslanih e-poštah (potrditev in odjava; worker jih gradi iz `url.origin`, vrstice ~8868, 9019, 9734, 9818, in so na `workers.dev`: odjavna povezava mora ostati živa),
-  vdelave značke Črnivec pri tretjih (`/crnivec/znacka.svg`) in morebitne neznane porabnike. Da zahteve na ukinjen `workers.dev` niso zaračunane, ni potrjeno: preveri po ukinitvi na kartici števila zahtev.
+  **Nova koda uporabi `api.meteorec.si`, ne `workers.dev`.** `workers_dev = true` ostane do združitve faze 2 (glej spodaj). `app.min.js` in paket `365-0/` zgradita njuna delovna toka.
+- **Faza 2 (PRIPRAVLJENA 15. 12. 2026, PR odprt, NI združena):** `wrangler.toml` ima `workers_dev = false` (komentar prepisan), `tools/test_tv_api.mjs` zahteva `false`, route `api.meteorec.si/*` in `meteorec.si/tv-api/*` ter da `tv/tv.js` nima naslova workers.dev v kodi; `docs/premium-setup.md` in `docs/nastavitev-skrivnosti.md` kažeta na `https://api.meteorec.si`. `tv/tv.js` nima vira na workers.dev (viri: `meteorec.si/tv-api`, `api.meteorec.si`). **Ne združi, dokler Filip ne potrdi vseh treh:**
+  (a) v Cloudflare Query Builder so na workers.dev samo še TV in zastareli odjemalci;
+  (b) Paddle webhook je preklopljen na `https://api.meteorec.si/premium/webhook` (sicer plačila ne dosežejo workerja: naročnik plača in ne dobi dostopa);
+  (c) odločitev o starih povezavah v že poslanih e-poštah: potrditev/odjava blog-subscribe, potrditev/odjava `tedenski` in izklop opozoril Premium so na workers.dev (worker jih gradi iz `url.origin`, nove so že na api) in po ukinitvi ne bodo več delovale (odjavna povezava mora delovati: če izpada ni mogoče sprejeti, najprej rešitev, npr. preusmeritev na api.meteorec.si).
+  Vdelave značke Črnivec pri tretjih (`/crnivec/znacka.svg`) in morebitne neznane porabnike pokaže isti Query Builder.
+  **Preverjanje po združitvi** (po objavi `deploy-worker.yml`): workers.dev `/health` vrne 404 ali napako 1042; `https://api.meteorec.si/health` vrne 200; naslovnica in `/tv/` delujeta (podatki, radar, ploščice); število zahtev v 24 h na kartici `weatherireica1` pade z izhodišča 924,1 k (cilj pod ~330 k na dan; da zahteve na ukinjen workers.dev niso zaračunane, ni potrjeno). Če TV še kliče workers.dev, bo njegova napaka vidna v nogi (`tv.js` izpiše vzrok po virih).
+  **Povratek:** `workers_dev = true` v `wrangler.toml` in ponovna objava prek `deploy-worker.yml`. Samo stikalo v nadzorni plošči ne zdrži: naslednja objava ga povozi z vrednostjo iz datoteke.
 - Ker `api.meteorec.si` leži v coni, lahko tja postaviš WAF ali omejitev hitrosti (npr. po User-Agent), preden zahteva pride do workerja.
 
 ## Javni vnosi: omejitve po IP in zgornje meje (29. 10. 2026)

@@ -90,7 +90,7 @@ potečejo ob svojem `expires` in se ne obnavljajo.
 3. Zapiši oba **price ID** (`pri_…`) v `wrangler.toml` →
    `PADDLE_PRICE_MONTHLY` / `PADDLE_PRICE_SEASON`.
 4. **Developer tools → Notifications**: nova destinacija
-   `https://weatherireica1.filip-eremita.workers.dev/premium/webhook`,
+   `https://api.meteorec.si/premium/webhook`,
    naročena samo na dogodek **`transaction.completed`**. Zapiši **webhook secret**.
 5. **Developer tools → Authentication**: ustvari **API key** (za branje
    e-naslova kupca iz `customer_id`) in **client-side token** (za Paddle.js na strani).
@@ -133,7 +133,7 @@ Workflow `gobe-forecast.yml` vsak dan ob 5:00 UTC izračuna model
 ```sh
 # 1) ročni push podatkov
 python3 tools/gobe_model.py --out-premium /tmp/premium.json
-curl -X POST https://weatherireica1.filip-eremita.workers.dev/premium/data \
+curl -X POST https://api.meteorec.si/premium/data \
   -H "Authorization: Bearer $PREMIUM_SYNC_KEY" --data-binary @/tmp/premium.json
 
 # 2) testni nakup prek Paddle sandbox checkouta (kartica 4242 4242 4242 4242)
@@ -141,11 +141,11 @@ curl -X POST https://weatherireica1.filip-eremita.workers.dev/premium/data \
 #    https://meteorec.si/gobarska-napoved/?token=…
 
 # 3) preveri dostop
-curl "https://weatherireica1.filip-eremita.workers.dev/premium/verify?token=TOKEN"
-curl "https://weatherireica1.filip-eremita.workers.dev/premium/forecast?token=TOKEN"
+curl "https://api.meteorec.si/premium/verify?token=TOKEN"
+curl "https://api.meteorec.si/premium/forecast?token=TOKEN"
 
 # 4) ponovni magic link ("pozabljen dostop")
-curl -X POST https://weatherireica1.filip-eremita.workers.dev/premium/login \
+curl -X POST https://api.meteorec.si/premium/login \
   -H "Content-Type: application/json" -d '{"email":"kupec@example.com"}'
 ```
 
@@ -157,12 +157,12 @@ curl -X POST https://weatherireica1.filip-eremita.workers.dev/premium/login \
 in jih vrne kot JSON, razvrščene od zadnjega dogodka nazaj:
 
 ```sh
-curl -s "https://weatherireica1.filip-eremita.workers.dev/premium/subscribers" \
+curl -s "https://api.meteorec.si/premium/subscribers" \
   -H "Authorization: Bearer $DELETE_SECRET" | python3 -m json.tool
 
 # samo aktivni (plan == brezplacno pomeni prijavo med sezonskim zagonom,
 # ne pravo naročnino — glej PREMIUM_FREE_LAUNCH zgoraj)
-curl -s "https://weatherireica1.filip-eremita.workers.dev/premium/subscribers" \
+curl -s "https://api.meteorec.si/premium/subscribers" \
   -H "Authorization: Bearer $DELETE_SECRET" \
   | python3 -c 'import json,sys,datetime as dt; d=json.load(sys.stdin); now=dt.datetime.now(dt.timezone.utc); \
     [print(s["email"], s["plan"], s["expires"]) for s in d["subscribers"] if s.get("expires") and dt.datetime.fromisoformat(s["expires"].replace("Z","+00:00"))>now]'
