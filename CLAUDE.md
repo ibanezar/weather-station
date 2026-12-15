@@ -858,6 +858,19 @@ Kaj velja naprej:
 - Workers AI ostaja pri 10.000 brezplačnih Neuronih/dan, nad tem se obračuna —
   zato `IDENTIFY_DAILY_CAP` ni več trda nujnost, ampak izbira stroška.
 
+## API na api.meteorec.si, workers.dev se ukinja (15. 12. 2026)
+
+15. 12. 2026 je ena tuja naprava (televizor, brskalnik Opera/OMI) vsako 1–2 s naložila staro kopijo naslovnice in naredila ~2000 zahtev na minuto na worker (zadnjih 30 dni 29 M zahtev, 19 M plačljivih).
+Naprave ne ustavi nič, kar je v naši coni: strani z meteorec.si ne prenaša (cona je videla ~5 zahtev na minuto), zato je ne doseže ne preusmeritev televizorjev na `/tv/` v `index.html`, ne varovalka pred zanko v `app.js`, ne WAF pravilo.
+Klici gredo na `workers.dev`, ki je zunaj cone: tam ni WAF-a in omejitve hitrosti, plačljiva pa je vsaka zahteva, tudi zavrnjena.
+
+- **Faza 1 (narejeno 15. 12. 2026):** `wrangler.toml` `routes` ima `api.meteorec.si/*`; v coni je proksiran DNS zapis `api` (AAAA `100::`), brez njega ime ne obstaja. Vsi klicatelji (`app.js` `PROXY`, strani, generatorji, orodja, delovni tokovi, 120 datotek) kličejo `https://api.meteorec.si`.
+  **Nova koda uporabi `api.meteorec.si`, ne `workers.dev`.** `workers_dev = true` ostane (komentar v `wrangler.toml` in `test_tv_api.mjs` to še zaklepata). `app.min.js` in paket `365-0/` zgradita njuna delovna toka.
+- **Faza 2 (NI narejena):** `workers_dev = false`, ob tem popravi komentar v `wrangler.toml` in preverjanje v `tools/test_tv_api.mjs`. Pred tem v Observability (poizvedbe) preveri, kdo še kliče `workers.dev` (pričakovano samo ta naprava in zastareli odjemalci), in reši:
+  povezave v že poslanih e-poštah (potrditev in odjava; worker jih gradi iz `url.origin`, vrstice ~8868, 9019, 9734, 9818, in so na `workers.dev`: odjavna povezava mora ostati živa),
+  vdelave značke Črnivec pri tretjih (`/crnivec/znacka.svg`) in morebitne neznane porabnike. Da zahteve na ukinjen `workers.dev` niso zaračunane, ni potrjeno: preveri po ukinitvi na kartici števila zahtev.
+- Ker `api.meteorec.si` leži v coni, lahko tja postaviš WAF ali omejitev hitrosti (npr. po User-Agent), preden zahteva pride do workerja.
+
 ## Javni vnosi: omejitve po IP in zgornje meje (29. 10. 2026)
 
 Pregled `worker.js` je našel javne POST-e brez zaščite; popravljeno, preizkus `tools/test_worker_abuse.mjs` (v `parity.yml`, 23 mutacij v `mutation_check.py`).
