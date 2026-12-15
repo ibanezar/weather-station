@@ -5,8 +5,22 @@
     <link>https://meteorec.si/blog/</link>
     <description>Vremenski povzetki, rekordi in analize iz Rečice ob Savinji (postaja IREICA1).</description>
     <language>sl</language>
-    <lastBuildDate>Sun, 13 Dec 2026 19:28:16 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 08:30:35 +0000</lastBuildDate>
     <atom:link href="https://meteorec.si/blog/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Najkrajši dan: v Rečici 7 h 16 min sonca, v Solčavi nič</title>
+      <link>https://meteorec.si/blog/sonce-v-dolini-najkrajsi-dan-1221.html</link>
+      <guid isPermaLink="true">https://meteorec.si/blog/sonce-v-dolini-najkrajsi-dan-1221.html</guid>
+      <pubDate>Tue, 15 Dec 2026 08:00:00 +0000</pubDate>
+      <description>Koledar pravi 8 h 36 min sonca, dolina ga dobi manj: v Rečici 7 h 16 min, v Lučah 3 h 44 min, v Solčavi nič. Izračun za jasno nebo in animacija.</description>
+      <category>sonce</category>
+      <category>solsticij</category>
+      <category>december</category>
+      <category>dolina</category>
+      <category>obzorje</category>
+      <category>Solčava</category>
+      <category>Luče</category>
+    </item>
     <item>
       <title>Jug je dolino v eni uri ogrel z –1 na 6 °C</title>
       <link>https://meteorec.si/blog/jug-ogrel-dolino-v-eni-uri-1213.html</link>
