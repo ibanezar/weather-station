@@ -3,13 +3,13 @@
 
 Za animacijo Ursidov (tools/ursidi_animacija.py), brez omrežja:
 - luna: skrajšana Meeusova teorija (Astronomical Algorithms, pogl. 47; 13 členov dolžine, 7 členov širine), napaka ~0,3° (v času ~0,5 h za
-  mlaj/uštap, nekaj minut za vzhod/zahod), dovolj za »luna je nad obzorjem« in osvetljenost na ~1 %;
+  mlaj/ščip, nekaj minut za vzhod/zahod), dovolj za »luna je nad obzorjem« in osvetljenost na ~1 %;
 - sonce: ista formula kot sonce_horizont.sun_position (višina), tu samo zaradi dolžine ekliptike pri osvetljenosti lune;
 - pretvorba (ra, dec) -> (višina, azimut od severa v smeri urnega kazalca): ista konvencija kot sonce_horizont.
 
 Luna je »nad obzorjem«, ko je topocentrična višina središča > −0,83° (zgornji rob diska + refrakcija, kot pri soncu); topocentrični popravek
 je približen (horizontalni paralaksi 0,95° · cos višine). Osvetljenost = (1 − cos elongacije) / 2 (popravek zaradi razdalje je pod 0,2 %).
-To NI efemerida za navigacijo; test (tools/test_ursidi_animacija.py) preveri mlaj/uštap in osvetljenost proti IMO.
+To NI efemerida za navigacijo; test (tools/test_ursidi_animacija.py) preveri mlaj/ščip in osvetljenost proti IMO.
 """
 import math
 

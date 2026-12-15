@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Test animacije Ursidov (tools/ursidi_animacija.py) in efemerid (tools/nebo_efemeride.py).
 
-Varuje: (1) fazo lune proti IMO (mlaj 9. 12., uštap 24. 12. ob 01.28 UT, osvetljenost ob vrhu 96–98 %),
+Varuje: (1) fazo lune proti IMO (mlaj 9. 12., ščip 24. 12. ob 01.28 UT, osvetljenost ob vrhu 96–98 %),
 (2) da JS pretvorba koordinat v animaciji da isto višino/azimut kot Python (noden, ista formula), (3) radiant blizu Kochaba in Severnico na višini
 zemljepisne širine, (4) zgodbo (ob vrhu luna visoko, pred zoro nizko, luna ob 18.00 nad obzorjem in ob 8.00 pod njim), (5) zapis besedil.
 Poženi: python3 tools/test_ursidi_animacija.py
@@ -38,11 +38,11 @@ def main():
     D = ua.build_data()
     lat, lon = D["lat"], 14.921137
 
-    # 1) luna proti IMO (koledar 2026: mlaj 9. 12., uštap 24. 12. ob 01.28 UT po EarthSky/IMO)
+    # 1) luna proti IMO (koledar 2026: mlaj 9. 12., ščip 24. 12. ob 01.28 UT po EarthSky/IMO)
     ts = np.arange(unix(2026, 12, 22), unix(2026, 12, 26), 60.0)
     _, _, _, el = ne.moon_state(ts, lat, lon)
     full = datetime.datetime.fromtimestamp(ts[int(np.argmax(el))], UTC)
-    check(abs((full - datetime.datetime(2026, 12, 24, 1, 28, tzinfo=UTC)).total_seconds()) < 1.5 * 3600, f"uštap {full}")
+    check(abs((full - datetime.datetime(2026, 12, 24, 1, 28, tzinfo=UTC)).total_seconds()) < 1.5 * 3600, f"ščip {full}")
     ts = np.arange(unix(2026, 12, 8), unix(2026, 12, 11), 60.0)
     _, _, _, el = ne.moon_state(ts, lat, lon)
     new = datetime.datetime.fromtimestamp(ts[int(np.argmin(el))], UTC)
@@ -90,6 +90,19 @@ def main():
     check("indoor" not in blob.lower() and "indoor" not in ua.standalone_html(D).lower(), "notranje meritve")
     html = ua.inline_html(D)
     check("ur-play" in html and "UR_DATA" in html and html.count("<svg id=\"ur-svg\"") == 1, "vdelan predvajalnik")
+
+    # 5) članek: meje, skladnost številk z animacijo, brez notranjih meritev
+    import generate_ursidi_post as gp
+    art = gp.build_article()
+    check(len(art["title"]) <= 60, f"naslov {len(art['title'])} znakov")
+    check(len(art["meta_description"]) <= 160, f"opis {len(art['meta_description'])} znakov")
+    txt = gp.plain_text(art)
+    check(f"{ua.nf(wp['ra'], 0)}° visoko, luna pa {ua.nf(wp['moon'], 0)}°" in txt, "številke vrha v članku se ujemajo z animacijo")
+    check(f"s {ua.nf(D['raAlt'][0], 0)}° ob 18.00" in txt, "višina radianta ob 18.00 enaka kot v animaciji")
+    check("Uporaba vsebine" in txt and "negotov" in txt and "ravno obzorje" in txt, "obvezne opombe v članku")
+    check(not re.search(r"\d:\d\d", txt) and "indoor" not in txt.lower() and "uštap" not in txt, "slogovne/zasebnostne napake v članku")
+    X = gp.hills_extra(D)
+    check(X["dark_flat"] == 0 and 0 < X["dark_hills"] < 60, f"temno nebo brez lune {X}")
 
     if FAILS:
         print(f"\n{len(FAILS)} napak")

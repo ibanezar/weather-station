@@ -16,7 +16,7 @@ Pisano po `docs/slog-pisanja.md` (razdelek 7): uvod s številko, kratki stavki, 
 
 ## Objava 1: besedilo za FB (link objava ali video)
 
-🌠 Nocoj imajo Ursidi vrh: po IMO ob 23.00 po našem času, do 10 utrinkov na uro ob idealnem nebu. Letos jih zasenči luna, ki je 98 % osvetljena in je nad obzorjem do 7.20.
+🌠 Nocoj imajo Ursidi vrh: po IMO ob 23.00 po našem času, do 10 utrinkov na uro ob idealnem nebu. Letos jih zasenči luna, ki je 98 % osvetljena in je nad ravnim obzorjem do 7.20.
 
 Radiant je v Malem vozu, blizu zvezde Kochab, in se čez noč dvigne s 34° na 60°. Ob 23.00 je luna 70° visoko, ob 5.00 le še 19°. Ob 5.00 je zato po izračunu ugodneje: radiant je višje (54°), luna pa nizko.
 
@@ -33,6 +33,10 @@ Ali boste izkoristili jutro?
 🌠 Ursidi, noč 22. → 23. 12.: vrh ob 23.00, do 10 utrinkov na uro. Luna 98 %.
 
 Radiant 34° → 60°, luna ob 5.00 že nizko. Oblačnost za nocoj: meteorec.si/nebo-nocoj/
+
+## Objava 3: povezava na članek (po objavi članka)
+
+Članek »Ursidi 22. 12.: vrh ob 23.00, luna pa skoraj do zore« (`blog/ursidi-luna-radiant-1222.html`) ni v blog.json, dokler ga ne objaviš z `python3 tools/generate_ursidi_post.py --wire --force` (22. 12. zjutraj). Potem lahko namesto povezave na /nebo-nocoj/ objaviš link na članek (`utm_campaign=ursidi-1222`); besedilo objave 1 se prilega, samo povezavo zamenjaj. Lektura: `docs/lektura-ursidi.txt`.
 
 ## Opombe
 

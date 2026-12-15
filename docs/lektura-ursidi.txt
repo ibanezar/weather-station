@@ -1,0 +1,80 @@
+Ursidi 22. 12.: vrh ob 23.00, luna pa skoraj do zore
+
+META OPIS: Ursidi 22. decembra: do 10 utrinkov na uro, a luna je 98 % osvetljena. Radiant, luna in nebo v Rečici od 18.00 do 8.00, animacija in izračun.
+
+UVOD
+Ursidi imajo po IMO vrh v torek, 22. decembra, ob 22 h UT, to je ob 23.00 po našem času. Ob idealnem nebu bi bilo do 10 utrinkov na uro, a bo luna 98 % osvetljena. Nad ravnim obzorjem je do 7.20, v Rečici pa jo hrib zakrije okoli 5.38. Po mojem izračunu je zato ugodnejši čas pred zoro, ko je radiant višje, luna pa nizko.
+
+01 — ODGOVOR -- Ugodneje bo pred zoro, ko luna že zahaja
+
+Kratek odgovor: Ursidi so šibek roj, letos pa jih moti luna, ki sveti skoraj vso noč. Ob 23.00 je radiant 35° visoko, luna pa 70°. Ob 5.00 je radiant 54° visoko, luna le 19°.
+
+Spodnja tabela kaže, kaj se dogaja čez noč. Idealna frekvenca je ZHR × sin(višina radianta): poenostavitev brez lune, svetlobe in mejne magnitude. To ni napoved števila utrinkov.
+
+Radiant, luna in nebo v noči 22. → 23. decembra
+Ura | Radiant | Luna | Idealno na uro | Nebo |
+
+20.00 | 32° | 53° V | 5 | astronomska noč |
+
+23.00 | 35° | 70° J | 6 | astronomska noč |
+
+2.00 | 43° | 48° Z | 7 | astronomska noč |
+
+5.00 | 54° | 19° Z | 8 | astronomska noč |
+
+7.00 | 59° | 2° SZ | 9 | nautični mrak |
+
+IMO navaja, da opazovalci običajno vidijo 5–10 Ursidov na uro in da so bili občasni izbruhi nad 25 na uro. Takšnih izbruhov ni mogoče napovedati, mesečina pa razmere poslabša.
+
+02 — ANIMACIJA -- Noč v 44 sekundah: radiant se dviga, luna zahaja
+
+Animacija kaže pogled proti severu iz Rečice. Vodoravno je smer neba, navpično višina nad obzorjem; temna silhueta je obzorje, kot ga vidi dno doline. Najprej se zvezde zavrtijo okoli Severnice, nato primerjam uro ob vrhu in uro pred zoro.
+
+Izračun in ponazoritev, ne meritev: radiant po IMO, višine iz koordinat za Rečico, luna po skrajšani Meeusovi teoriji. Utrinki so naključni, število vidnih ni napoved. Brez zvoka.
+
+Ursidi imajo po IMO vrh 22. decembra ob 22 h UT, to je ob 23.00 po našem času; ZHR je 10. Radiant je v Malem vozu, blizu zvezde Kochab, in se ne spusti pod obzorje.
+
+Radiant se v noči s 22. na 23. december dvigne s 34° ob 18.00 na 60° ob 8.00. Idealno nebo bi ob 23.00 dalo okoli 6 utrinkov na uro, ob 5.00 okoli 8.
+
+Luna je 98 % osvetljena. Ob 23.00 je 70° visoko, ob 5.00 le še 19° in zaide (nad ravnim obzorjem) ob 7.20. Astronomska noč se konča ob 5.52, zato je brez hribov temnega neba brez lune 0 min.
+
+03 — RADIANT -- Radiant je v Malem vozu, blizu Kochaba
+
+Radiant je točka na nebu, iz katere se zdi, da se utrinki razletijo. Pri Ursidih je v Malem vozu, približno 2° od zvezde Kochab (po IMO ima koordinati 217° in +76°). Utrinki se pokažejo po vsem nebu, njihove poti pa se nazaj podaljšane stikajo v radiantu.
+
+Radiant ne zaide: za Rečico se v tej noči dvigne s 34° ob 18.00 na 60° ob 8.00. Ves čas je v smeri severa (azimut med 10° zahodno in 20° vzhodno od severa). Zvečer je zato nizko nad severnim obzorjem, proti zori pa precej više.
+
+04 — LUNA -- Luna je 98 % osvetljena, hrib jo zakrije okoli 5.38
+
+Luna je po mojem izračunu 98 % osvetljena. Ob 23.00 je 70° visoko v smeri juga (azimut 190°), ob 5.00 pa 19° visoko (smer: zahod). Nad ravnim obzorjem je do 7.20. IMO v koledarju navaja 96 % osvetljenost ob vrhu; razloga za razliko ne poznam.
+
+V Rečici luno zakrije hrib prej. V smeri lune je obzorje okoli 13° visoko, zato luna za hribom izgine okoli 5.38. Astronomska noč se konča ob 5.52, zato je temnega neba brez lune po izračunu okoli 14 min. Na ravnem obzorju bi ga bilo 0 min.
+
+IMO opozarja na opazno motnjo, dokler je luna nad obzorjem, a se svetlejši utrinki še vidijo.
+
+05 — OBLAČNOST -- Preverite nebo za nocoj
+
+Napovedi oblačnosti v članku ni, ker se spreminja. Stran Nebo nocoj kaže napoved Open-Meteo za Rečico (povprečna oblačnost med 20. in 5. uro) in naslednji roj utrinkov. Tam lahko vklopite tudi obvestilo na telefon za vrh roja; pride zvečer in samo, kadar nočna oblačnost ni visoka (pod 70 %).
+
+06 — OMEJITVE -- Česa izračun ne pove?
+
+Ura vrha je negotova. IMO navaja vrh 22. decembra ob 22 h UT, EarthSky oceno 20.59 UT, WhatTheStar 22.03 UT. Čas vrha je zato negotov za nekaj ur.
+
+Luna je izračun. Uporabil sem skrajšano Meeusovo teorijo (napaka okoli 0,3°). Osvetljenost in čas zahoda sta zato približna; test primerja ščip in mlaj z IMO.
+
+Hrib in ravno obzorje. Čas zahoda lune ob 7.20 velja za ravno obzorje. V Rečici luno zakrije hrib prej, a ta čas je moja ocena iz modela terena (Copernicus DEM, vključuje gozd).
+
+Utrinki v animaciji so naključni. Število vidnih ni napoved. Sijaj je izbran po porazdelitvi roja (populacijski indeks 2,8), svetlost neba in lune pa je ponazoritev.
+
+Položaji zvezd. Koordinate zvezd Malega in Velikega voza ter Kasiopeje sem vnesel po spominu (okoli 0,1°). Namenjene so ponazoritvi.
+
+Oblačnost ni vključena. Če je nebo oblačno, utrinkov ni videti, ne glede na radiant in luno.
+
+07 — PRAKTIČNO -- Kje najdete napoved?
+
+Napoved oblačnosti za nocoj in obvestilo na telefon najdete na strani Nebo nocoj.
+
+Uporaba vsebine: Besedilo, grafe in podatke lahko povzemate le ob navedbi avtorja (Filip Eremita, Meteorec) in neposredne povezave na ta članek. Za prepis ali vdelavo grafov in izračunov se predhodno dogovorite z avtorjem.
+
+VIRI
+Roj: Mednarodna organizacija za meteore (IMO), Meteor Shower Calendar 2026 (radiant 217°, +76°, ZHR 10, vrh 22. 12. ob 22 h UT, lunine faze). Ura vrha po drugih virih: EarthSky, WhatTheStar. Luna: skrajšana Meeusova teorija (Astronomical Algorithms, pogl. 47); sonce: NOAA/Meeus; obzorje: Copernicus DEM GLO-30 (© DLR e.V. 2010–2014 in © Airbus Defence and Space GmbH 2014–2018, na voljo prek Evropske komisije). Izračun in ponazoritev sta za jasno nebo, nista meritev ali napoved števila utrinkov.

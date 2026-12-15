@@ -169,14 +169,14 @@ def build_data():
     ]
     summary = [
         ["23.00", ["22. 12.: vrh po IMO", "(22 h UT; ura vrha je negotova)."]],
-        [f"{k_pct}{NB}%", [f"Osvetljenost lune. Nad obzorjem", f"je do {moon_set}."]],
+        [f"{k_pct}{NB}%", ["Osvetljenost lune. Nad ravnim", f"obzorjem je do {moon_set}."]],
         [f"{nf(ra_start, 0)}° → {nf(ra_hi, 0)}°", ["Višina radianta od 18.00 do " + END + ";", "gledajte proti severu."]],
-        [dur(dark_nomoon), ["Astronomske noči brez lune:", "temnega neba ni."] if dark_nomoon == 0 else ["Astronomske noči brez lune."]],
+        [dur(dark_nomoon), ["Astronomske noči brez lune", "(ravno obzorje, brez hribov)."]],
     ]
     steps = [
         f"Ursidi imajo po IMO vrh 22. decembra ob 22 h UT, to je ob 23.00 po našem času; ZHR je {ZHR}. Radiant je v Malem vozu, blizu zvezde Kochab, in se ne spusti pod obzorje.",
         f"Radiant se v noči s 22. na 23. december dvigne s {nf(ra_start, 0)}° ob 18.00 na {nf(ra_hi, 0)}° ob {END}. Idealno nebo bi ob 23.00 dalo okoli {nf(wp['rate'], 0)} utrinkov na uro, ob 5.00 okoli {nf(wd['rate'], 0)}.",
-        f"Luna je {k_pct}{NB}% osvetljena. Ob 23.00 je {nf(wp['moon'], 0)}° visoko, ob 5.00 le še {nf(wd['moon'], 0)}° in zaide ob {moon_set}. Astronomska noč se konča ob {dawn}, zato temnega neba brez lune ni.",
+        f"Luna je {k_pct}{NB}% osvetljena. Ob 23.00 je {nf(wp['moon'], 0)}° visoko, ob 5.00 le še {nf(wd['moon'], 0)}° in zaide (nad ravnim obzorjem) ob {moon_set}. Astronomska noč se konča ob {dawn}, zato je brez hribov temnega neba brez lune {dur(dark_nomoon)}.",
     ]
     return {
         "total": TOTAL, "azHalf": AZ_HALF, "altMax": ALT_MAX, "span": SPAN_MIN, "step": STEP_MIN,
@@ -370,7 +370,7 @@ function render(t){
  $('ur-rc').setAttribute('cx',rx.toFixed(1));$('ur-rc').setAttribute('cy',ry.toFixed(1));
  $('ur-rh').setAttribute('x1',rx-34);$('ur-rh').setAttribute('x2',rx+34);$('ur-rh').setAttribute('y1',ry);$('ur-rh').setAttribute('y2',ry);
  $('ur-rv').setAttribute('x1',rx);$('ur-rv').setAttribute('x2',rx);$('ur-rv').setAttribute('y1',ry-34);$('ur-rv').setAttribute('y2',ry+34);
- rt.setAttribute('x',(rx+44).toFixed(1));rt.setAttribute('y',(ry+10).toFixed(1));
+ rt.setAttribute('text-anchor','end');rt.setAttribute('x',(rx-44).toFixed(1));rt.setAttribute('y',(ry+10).toFixed(1));
  $('ur-radiant').setAttribute('opacity',(seg(t,2.2,3.2)*(si<4?1:0)*(1-seg(t,35.0,35.6))).toFixed(3));
  /* luna v pogledu */
  var mazp=norm(mAz),mIn=Math.abs(mazp)<AH+10&&mAlt>-3;
