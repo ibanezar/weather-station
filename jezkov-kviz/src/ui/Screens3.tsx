@@ -5,6 +5,7 @@ import { Art } from '../art/art';
 import { Reward, KINDS, type RewardKind } from '../art/rewards';
 import { CATS } from '../data/categories';
 import { QUESTIONS } from '../data/questions';
+import { LIMITS } from '../logic/timer';
 import { DEFAULTS, LEVEL_NAMES, today, type Saved, type Settings } from '../logic/store';
 import { FAMILY } from '../data/family';
 import { HomeButton, PikHero, Stars } from './common';
@@ -201,7 +202,7 @@ function Toggle({ label, on, set }: { label: string; on: boolean; set: (v: boole
   );
 }
 
-export function ParentScreen({ saved, setSaved, onHome }: { saved: Saved; setSaved: (s: Saved) => void; onHome: () => void }) {
+export function ParentScreen({ saved, setSaved, onHome, used, bonus }: { saved: Saved; setSaved: (s: Saved) => void; onHome: () => void; used: number; bonus: number }) {
   const [confirm, setConfirm] = useState(false);
   const [confirmArt, setConfirmArt] = useState(false);
   const { canLock, lock } = useLock();
@@ -217,6 +218,7 @@ export function ParentScreen({ saved, setSaved, onHome }: { saved: Saved; setSav
         <section className="psec">
           <h2>DANES</h2>
           <div className="stats">
+            <div className="stat"><b>{Math.round(used / 60)}</b><span>MINUT IGRANJA DANES (OD {saved.settings.limit + bonus})</span></div>
             <div className="stat"><b>{d}</b><span>KROGOV DANES (OD {saved.settings.rounds})</span></div>
             <div className="stat"><b>{saved.total}</b><span>KROGOV SKUPAJ</span></div>
             <div className="stat"><b>{saved.forest.length}</b><span>NAGRAD V GOZDU</span></div>
@@ -241,6 +243,14 @@ export function ParentScreen({ saved, setSaved, onHome }: { saved: Saved; setSav
         </section>
         <section className="psec">
           <h2>NASTAVITVE</h2>
+          <div className="prow">
+            <div className="plabel">ČAS IGRANJA NA DAN (MINUT)</div>
+            <div className="seg" role="group" aria-label="ČAS IGRANJA NA DAN">
+              {LIMITS.map((n) => (
+                <button key={n} className={saved.settings.limit === n ? 'on' : ''} aria-pressed={saved.settings.limit === n} onClick={() => set({ limit: n })}>{n}</button>
+              ))}
+            </div>
+          </div>
           <div className="prow">
             <div className="plabel">KROGOV NA DAN</div>
             <div className="seg" role="group" aria-label="KROGOV NA DAN">
