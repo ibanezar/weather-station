@@ -6525,5 +6525,4869 @@
    "l:M",
    "l:D"
   ]
+ },
+ {
+  "id": "r001",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "P",
+   "N",
+   "V"
+  ],
+  "qp": "pes",
+  "ap": [
+   "l:P",
+   "l:N",
+   "l:V"
+  ]
+ },
+ {
+  "id": "r002",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "M",
+   "R",
+   "L"
+  ],
+  "qp": "macka",
+  "ap": [
+   "l:M",
+   "l:R",
+   "l:L"
+  ]
+ },
+ {
+  "id": "r003",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "K",
+   "Č",
+   "J"
+  ],
+  "qp": "krava",
+  "ap": [
+   "l:K",
+   "l:Č",
+   "l:J"
+  ]
+ },
+ {
+  "id": "r004",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "K",
+   "Z",
+   "B"
+  ],
+  "qp": "konj",
+  "ap": [
+   "l:K",
+   "l:Z",
+   "l:B"
+  ]
+ },
+ {
+  "id": "r005",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "O",
+   "S",
+   "L"
+  ],
+  "qp": "ovca",
+  "ap": [
+   "l:O",
+   "l:S",
+   "l:L"
+  ]
+ },
+ {
+  "id": "r006",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "R",
+   "M",
+   "Š"
+  ],
+  "qp": "raca",
+  "ap": [
+   "l:R",
+   "l:M",
+   "l:Š"
+  ]
+ },
+ {
+  "id": "r007",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "R",
+   "S",
+   "J"
+  ],
+  "qp": "riba",
+  "ap": [
+   "l:R",
+   "l:S",
+   "l:J"
+  ]
+ },
+ {
+  "id": "r008",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "Ž",
+   "N",
+   "T"
+  ],
+  "qp": "zaba",
+  "ap": [
+   "l:Ž",
+   "l:N",
+   "l:T"
+  ]
+ },
+ {
+  "id": "r009",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "S",
+   "O",
+   "E"
+  ],
+  "qp": "sova",
+  "ap": [
+   "l:S",
+   "l:O",
+   "l:E"
+  ]
+ },
+ {
+  "id": "r010",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "L",
+   "V",
+   "H"
+  ],
+  "qp": "lev",
+  "ap": [
+   "l:L",
+   "l:V",
+   "l:H"
+  ]
+ },
+ {
+  "id": "r011",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "S",
+   "V",
+   "F"
+  ],
+  "qp": "slon",
+  "ap": [
+   "l:S",
+   "l:V",
+   "l:F"
+  ]
+ },
+ {
+  "id": "r012",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "Z",
+   "L",
+   "A"
+  ],
+  "qp": "zajec",
+  "ap": [
+   "l:Z",
+   "l:L",
+   "l:A"
+  ]
+ },
+ {
+  "id": "r013",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "M",
+   "B",
+   "Ž"
+  ],
+  "qp": "mis",
+  "ap": [
+   "l:M",
+   "l:B",
+   "l:Ž"
+  ]
+ },
+ {
+  "id": "r014",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "P",
+   "F",
+   "R"
+  ],
+  "qp": "polz",
+  "ap": [
+   "l:P",
+   "l:F",
+   "l:R"
+  ]
+ },
+ {
+  "id": "r015",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "M",
+   "H",
+   "D"
+  ],
+  "qp": "medved",
+  "ap": [
+   "l:M",
+   "l:H",
+   "l:D"
+  ]
+ },
+ {
+  "id": "r016",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "L",
+   "M",
+   "O"
+  ],
+  "qp": "lisica",
+  "ap": [
+   "l:L",
+   "l:M",
+   "l:O"
+  ]
+ },
+ {
+  "id": "r017",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "J",
+   "L",
+   "A"
+  ],
+  "qp": "jez",
+  "ap": [
+   "l:J",
+   "l:L",
+   "l:A"
+  ]
+ },
+ {
+  "id": "r018",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "K",
+   "F",
+   "B"
+  ],
+  "qp": "koza",
+  "ap": [
+   "l:K",
+   "l:F",
+   "l:B"
+  ]
+ },
+ {
+  "id": "r019",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "Ž",
+   "K",
+   "D"
+  ],
+  "qp": "zelva",
+  "ap": [
+   "l:Ž",
+   "l:K",
+   "l:D"
+  ]
+ },
+ {
+  "id": "r020",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "P",
+   "R",
+   "E"
+  ],
+  "qp": "panda",
+  "ap": [
+   "l:P",
+   "l:R",
+   "l:E"
+  ]
+ },
+ {
+  "id": "r021",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "Č",
+   "M",
+   "L"
+  ],
+  "qp": "cebela",
+  "ap": [
+   "l:Č",
+   "l:M",
+   "l:L"
+  ]
+ },
+ {
+  "id": "r022",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "P",
+   "I",
+   "R"
+  ],
+  "qp": "pajek",
+  "ap": [
+   "l:P",
+   "l:I",
+   "l:R"
+  ]
+ },
+ {
+  "id": "r023",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "O",
+   "S",
+   "E"
+  ],
+  "qp": "opica",
+  "ap": [
+   "l:O",
+   "l:S",
+   "l:E"
+  ]
+ },
+ {
+  "id": "r024",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "K",
+   "H",
+   "Č"
+  ],
+  "qp": "kaca",
+  "ap": [
+   "l:K",
+   "l:H",
+   "l:Č"
+  ]
+ },
+ {
+  "id": "r025",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "K",
+   "C",
+   "V"
+  ],
+  "qp": "krt",
+  "ap": [
+   "l:K",
+   "l:C",
+   "l:V"
+  ]
+ },
+ {
+  "id": "r026",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "M",
+   "Š",
+   "E"
+  ],
+  "qp": "muha",
+  "ap": [
+   "l:M",
+   "l:Š",
+   "l:E"
+  ]
+ },
+ {
+  "id": "r027",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "K",
+   "G",
+   "F"
+  ],
+  "qp": "kokos",
+  "ap": [
+   "l:K",
+   "l:G",
+   "l:F"
+  ]
+ },
+ {
+  "id": "r028",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "A",
+   "Š",
+   "M"
+  ],
+  "qp": "t:avto",
+  "ap": [
+   "l:A",
+   "l:Š",
+   "l:M"
+  ]
+ },
+ {
+  "id": "r029",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "H",
+   "U",
+   "L"
+  ],
+  "qp": "t:hisica",
+  "ap": [
+   "l:H",
+   "l:U",
+   "l:L"
+  ]
+ },
+ {
+  "id": "r030",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "S",
+   "U",
+   "H"
+  ],
+  "qp": "t:sonce",
+  "ap": [
+   "l:S",
+   "l:U",
+   "l:H"
+  ]
+ },
+ {
+  "id": "r031",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "L",
+   "P",
+   "O"
+  ],
+  "qp": "t:luna",
+  "ap": [
+   "l:L",
+   "l:P",
+   "l:O"
+  ]
+ },
+ {
+  "id": "r032",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "D",
+   "Č",
+   "H"
+  ],
+  "qp": "t:drevo",
+  "ap": [
+   "l:D",
+   "l:Č",
+   "l:H"
+  ]
+ },
+ {
+  "id": "r033",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "C",
+   "D",
+   "K"
+  ],
+  "qp": "t:cvet",
+  "ap": [
+   "l:C",
+   "l:D",
+   "l:K"
+  ]
+ },
+ {
+  "id": "r034",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "Ž",
+   "N",
+   "A"
+  ],
+  "qp": "t:zoga",
+  "ap": [
+   "l:Ž",
+   "l:N",
+   "l:A"
+  ]
+ },
+ {
+  "id": "r035",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "K",
+   "M",
+   "C"
+  ],
+  "qp": "t:kolo",
+  "ap": [
+   "l:K",
+   "l:M",
+   "l:C"
+  ]
+ },
+ {
+  "id": "r036",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "S",
+   "Ž",
+   "E"
+  ],
+  "qp": "t:stol",
+  "ap": [
+   "l:S",
+   "l:Ž",
+   "l:E"
+  ]
+ },
+ {
+  "id": "r037",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "V",
+   "Ž",
+   "J"
+  ],
+  "qp": "t:vlak",
+  "ap": [
+   "l:V",
+   "l:Ž",
+   "l:J"
+  ]
+ },
+ {
+  "id": "r038",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "L",
+   "M",
+   "Č"
+  ],
+  "qp": "t:ladja",
+  "ap": [
+   "l:L",
+   "l:M",
+   "l:Č"
+  ]
+ },
+ {
+  "id": "r039",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "L",
+   "K",
+   "P"
+  ],
+  "qp": "t:letalo",
+  "ap": [
+   "l:L",
+   "l:K",
+   "l:P"
+  ]
+ },
+ {
+  "id": "r040",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "M",
+   "B",
+   "G"
+  ],
+  "qp": "t:mleko",
+  "ap": [
+   "l:M",
+   "l:B",
+   "l:G"
+  ]
+ },
+ {
+  "id": "r041",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "J",
+   "Š",
+   "V"
+  ],
+  "qp": "t:jajca",
+  "ap": [
+   "l:J",
+   "l:Š",
+   "l:V"
+  ]
+ },
+ {
+  "id": "r042",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "R",
+   "J",
+   "O"
+  ],
+  "qp": "t:roka",
+  "ap": [
+   "l:R",
+   "l:J",
+   "l:O"
+  ]
+ },
+ {
+  "id": "r043",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "N",
+   "P",
+   "I"
+  ],
+  "qp": "t:nos",
+  "ap": [
+   "l:N",
+   "l:P",
+   "l:I"
+  ]
+ },
+ {
+  "id": "r044",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "U",
+   "P",
+   "G"
+  ],
+  "qp": "t:uho",
+  "ap": [
+   "l:U",
+   "l:P",
+   "l:G"
+  ]
+ },
+ {
+  "id": "r045",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "O",
+   "E",
+   "V"
+  ],
+  "qp": "t:oci",
+  "ap": [
+   "l:O",
+   "l:E",
+   "l:V"
+  ]
+ },
+ {
+  "id": "r046",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "Z",
+   "E",
+   "A"
+  ],
+  "qp": "t:zob",
+  "ap": [
+   "l:Z",
+   "l:E",
+   "l:A"
+  ]
+ },
+ {
+  "id": "r047",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "Z",
+   "Š",
+   "G"
+  ],
+  "qp": "t:zvezda",
+  "ap": [
+   "l:Z",
+   "l:Š",
+   "l:G"
+  ]
+ },
+ {
+  "id": "r048",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "S",
+   "T",
+   "R"
+  ],
+  "qp": "t:sneg",
+  "ap": [
+   "l:S",
+   "l:T",
+   "l:R"
+  ]
+ },
+ {
+  "id": "r049",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "O",
+   "J",
+   "F"
+  ],
+  "qp": "t:oblak",
+  "ap": [
+   "l:O",
+   "l:J",
+   "l:F"
+  ]
+ },
+ {
+  "id": "r050",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "B",
+   "C",
+   "S"
+  ],
+  "qp": "t:banana",
+  "ap": [
+   "l:B",
+   "l:C",
+   "l:S"
+  ]
+ },
+ {
+  "id": "r051",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "Č",
+   "K",
+   "E"
+  ],
+  "qp": "t:cevelj",
+  "ap": [
+   "l:Č",
+   "l:K",
+   "l:E"
+  ]
+ },
+ {
+  "id": "r052",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "K",
+   "V",
+   "Ž"
+  ],
+  "qp": "t:kapa",
+  "ap": [
+   "l:K",
+   "l:V",
+   "l:Ž"
+  ]
+ },
+ {
+  "id": "r053",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "V",
+   "C",
+   "L"
+  ],
+  "qp": "t:voda",
+  "ap": [
+   "l:V",
+   "l:C",
+   "l:L"
+  ]
+ },
+ {
+  "id": "r054",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE?",
+  "a": [
+   "L",
+   "J",
+   "Z"
+  ],
+  "qp": "t:list",
+  "ap": [
+   "l:L",
+   "l:J",
+   "l:Z"
+  ]
+ },
+ {
+  "id": "r055",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "PES",
+   "ŽOGA",
+   "MEDVED"
+  ],
+  "qp": "pes",
+  "ap": [
+   "l:P",
+   "l:Ž",
+   "l:M"
+  ]
+ },
+ {
+  "id": "r056",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "MAČKA",
+   "SONCE",
+   "NOS"
+  ],
+  "qp": "macka",
+  "ap": [
+   "l:M",
+   "l:S",
+   "l:N"
+  ]
+ },
+ {
+  "id": "r057",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "KRAVA",
+   "LEV",
+   "AVTO"
+  ],
+  "qp": "krava",
+  "ap": [
+   "l:K",
+   "l:L",
+   "l:A"
+  ]
+ },
+ {
+  "id": "r058",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "KONJ",
+   "UHO",
+   "HIŠA"
+  ],
+  "qp": "konj",
+  "ap": [
+   "l:K",
+   "l:U",
+   "l:H"
+  ]
+ },
+ {
+  "id": "r059",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "OVCA",
+   "SONCE",
+   "ŽOGA"
+  ],
+  "qp": "ovca",
+  "ap": [
+   "l:O",
+   "l:S",
+   "l:Ž"
+  ]
+ },
+ {
+  "id": "r060",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "RACA",
+   "OVCA",
+   "PANDA"
+  ],
+  "qp": "raca",
+  "ap": [
+   "l:R",
+   "l:O",
+   "l:P"
+  ]
+ },
+ {
+  "id": "r061",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "RIBA",
+   "JEŽ",
+   "OVCA"
+  ],
+  "qp": "riba",
+  "ap": [
+   "l:R",
+   "l:J",
+   "l:O"
+  ]
+ },
+ {
+  "id": "r062",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "ŽABA",
+   "KAPA",
+   "SOVA"
+  ],
+  "qp": "zaba",
+  "ap": [
+   "l:Ž",
+   "l:K",
+   "l:S"
+  ]
+ },
+ {
+  "id": "r063",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "SOVA",
+   "LEV",
+   "ROKA"
+  ],
+  "qp": "sova",
+  "ap": [
+   "l:S",
+   "l:L",
+   "l:R"
+  ]
+ },
+ {
+  "id": "r064",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "LEV",
+   "BANANA",
+   "DREVO"
+  ],
+  "qp": "lev",
+  "ap": [
+   "l:L",
+   "l:B",
+   "l:D"
+  ]
+ },
+ {
+  "id": "r065",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "SLON",
+   "OPICA",
+   "MIŠ"
+  ],
+  "qp": "slon",
+  "ap": [
+   "l:S",
+   "l:O",
+   "l:M"
+  ]
+ },
+ {
+  "id": "r066",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "ZAJEC",
+   "POLŽ",
+   "OVCA"
+  ],
+  "qp": "zajec",
+  "ap": [
+   "l:Z",
+   "l:P",
+   "l:O"
+  ]
+ },
+ {
+  "id": "r067",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "MIŠ",
+   "VODA",
+   "JEŽ"
+  ],
+  "qp": "mis",
+  "ap": [
+   "l:M",
+   "l:V",
+   "l:J"
+  ]
+ },
+ {
+  "id": "r068",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "POLŽ",
+   "KRAVA",
+   "ŽELVA"
+  ],
+  "qp": "polz",
+  "ap": [
+   "l:P",
+   "l:K",
+   "l:Ž"
+  ]
+ },
+ {
+  "id": "r069",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "MEDVED",
+   "KRT",
+   "ZAJEC"
+  ],
+  "qp": "medved",
+  "ap": [
+   "l:M",
+   "l:K",
+   "l:Z"
+  ]
+ },
+ {
+  "id": "r070",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "LISICA",
+   "SLON",
+   "ZOB"
+  ],
+  "qp": "lisica",
+  "ap": [
+   "l:L",
+   "l:S",
+   "l:Z"
+  ]
+ },
+ {
+  "id": "r071",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "JEŽ",
+   "OBLAK",
+   "VLAK"
+  ],
+  "qp": "jez",
+  "ap": [
+   "l:J",
+   "l:O",
+   "l:V"
+  ]
+ },
+ {
+  "id": "r072",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "KOZA",
+   "OČI",
+   "VLAK"
+  ],
+  "qp": "koza",
+  "ap": [
+   "l:K",
+   "l:O",
+   "l:V"
+  ]
+ },
+ {
+  "id": "r073",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "ŽELVA",
+   "SNEG",
+   "ZOB"
+  ],
+  "qp": "zelva",
+  "ap": [
+   "l:Ž",
+   "l:S",
+   "l:Z"
+  ]
+ },
+ {
+  "id": "r074",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "PANDA",
+   "LISICA",
+   "ROKA"
+  ],
+  "qp": "panda",
+  "ap": [
+   "l:P",
+   "l:L",
+   "l:R"
+  ]
+ },
+ {
+  "id": "r075",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "ČEBELA",
+   "LISICA",
+   "PAJEK"
+  ],
+  "qp": "cebela",
+  "ap": [
+   "l:Č",
+   "l:L",
+   "l:P"
+  ]
+ },
+ {
+  "id": "r076",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "PAJEK",
+   "STOL",
+   "JEŽ"
+  ],
+  "qp": "pajek",
+  "ap": [
+   "l:P",
+   "l:S",
+   "l:J"
+  ]
+ },
+ {
+  "id": "r077",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "OPICA",
+   "RACA",
+   "ZOB"
+  ],
+  "qp": "opica",
+  "ap": [
+   "l:O",
+   "l:R",
+   "l:Z"
+  ]
+ },
+ {
+  "id": "r078",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "KAČA",
+   "PANDA",
+   "ZAJEC"
+  ],
+  "qp": "kaca",
+  "ap": [
+   "l:K",
+   "l:P",
+   "l:Z"
+  ]
+ },
+ {
+  "id": "r079",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "KRT",
+   "ČEBELA",
+   "SOVA"
+  ],
+  "qp": "krt",
+  "ap": [
+   "l:K",
+   "l:Č",
+   "l:S"
+  ]
+ },
+ {
+  "id": "r080",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "MUHA",
+   "BANANA",
+   "RIBA"
+  ],
+  "qp": "muha",
+  "ap": [
+   "l:M",
+   "l:B",
+   "l:R"
+  ]
+ },
+ {
+  "id": "r081",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "KOKOŠ",
+   "STOL",
+   "HIŠA"
+  ],
+  "qp": "kokos",
+  "ap": [
+   "l:K",
+   "l:S",
+   "l:H"
+  ]
+ },
+ {
+  "id": "r082",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "AVTO",
+   "LETALO",
+   "VLAK"
+  ],
+  "qp": "t:avto",
+  "ap": [
+   "l:A",
+   "l:L",
+   "l:V"
+  ]
+ },
+ {
+  "id": "r083",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "HIŠA",
+   "JAJCA",
+   "ČEVELJ"
+  ],
+  "qp": "t:hisica",
+  "ap": [
+   "l:H",
+   "l:J",
+   "l:Č"
+  ]
+ },
+ {
+  "id": "r084",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "SONCE",
+   "UHO",
+   "MAČKA"
+  ],
+  "qp": "t:sonce",
+  "ap": [
+   "l:S",
+   "l:U",
+   "l:M"
+  ]
+ },
+ {
+  "id": "r085",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "LUNA",
+   "CVET",
+   "SLON"
+  ],
+  "qp": "t:luna",
+  "ap": [
+   "l:L",
+   "l:C",
+   "l:S"
+  ]
+ },
+ {
+  "id": "r086",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "DREVO",
+   "LETALO",
+   "ZVEZDA"
+  ],
+  "qp": "t:drevo",
+  "ap": [
+   "l:D",
+   "l:L",
+   "l:Z"
+  ]
+ },
+ {
+  "id": "r087",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "CVET",
+   "KRT",
+   "OBLAK"
+  ],
+  "qp": "t:cvet",
+  "ap": [
+   "l:C",
+   "l:K",
+   "l:O"
+  ]
+ },
+ {
+  "id": "r088",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "ŽOGA",
+   "PANDA",
+   "KRT"
+  ],
+  "qp": "t:zoga",
+  "ap": [
+   "l:Ž",
+   "l:P",
+   "l:K"
+  ]
+ },
+ {
+  "id": "r089",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "KOLO",
+   "ZOB",
+   "POLŽ"
+  ],
+  "qp": "t:kolo",
+  "ap": [
+   "l:K",
+   "l:Z",
+   "l:P"
+  ]
+ },
+ {
+  "id": "r090",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "STOL",
+   "JEŽ",
+   "ŽOGA"
+  ],
+  "qp": "t:stol",
+  "ap": [
+   "l:S",
+   "l:J",
+   "l:Ž"
+  ]
+ },
+ {
+  "id": "r091",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "VLAK",
+   "ZAJEC",
+   "KOLO"
+  ],
+  "qp": "t:vlak",
+  "ap": [
+   "l:V",
+   "l:Z",
+   "l:K"
+  ]
+ },
+ {
+  "id": "r092",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "LADJA",
+   "KOKOŠ",
+   "AVTO"
+  ],
+  "qp": "t:ladja",
+  "ap": [
+   "l:L",
+   "l:K",
+   "l:A"
+  ]
+ },
+ {
+  "id": "r093",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "LETALO",
+   "KAPA",
+   "SLON"
+  ],
+  "qp": "t:letalo",
+  "ap": [
+   "l:L",
+   "l:K",
+   "l:S"
+  ]
+ },
+ {
+  "id": "r094",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "MLEKO",
+   "ČEBELA",
+   "VODA"
+  ],
+  "qp": "t:mleko",
+  "ap": [
+   "l:M",
+   "l:Č",
+   "l:V"
+  ]
+ },
+ {
+  "id": "r095",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "JAJCA",
+   "KRT",
+   "OVCA"
+  ],
+  "qp": "t:jajca",
+  "ap": [
+   "l:J",
+   "l:K",
+   "l:O"
+  ]
+ },
+ {
+  "id": "r096",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "ROKA",
+   "MEDVED",
+   "OPICA"
+  ],
+  "qp": "t:roka",
+  "ap": [
+   "l:R",
+   "l:M",
+   "l:O"
+  ]
+ },
+ {
+  "id": "r097",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "NOS",
+   "ZVEZDA",
+   "MIŠ"
+  ],
+  "qp": "t:nos",
+  "ap": [
+   "l:N",
+   "l:Z",
+   "l:M"
+  ]
+ },
+ {
+  "id": "r098",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "UHO",
+   "LISICA",
+   "JEŽ"
+  ],
+  "qp": "t:uho",
+  "ap": [
+   "l:U",
+   "l:L",
+   "l:J"
+  ]
+ },
+ {
+  "id": "r099",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "OČI",
+   "SONCE",
+   "MUHA"
+  ],
+  "qp": "t:oci",
+  "ap": [
+   "l:O",
+   "l:S",
+   "l:M"
+  ]
+ },
+ {
+  "id": "r100",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "ZOB",
+   "AVTO",
+   "HIŠA"
+  ],
+  "qp": "t:zob",
+  "ap": [
+   "l:Z",
+   "l:A",
+   "l:H"
+  ]
+ },
+ {
+  "id": "r101",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "ZVEZDA",
+   "PANDA",
+   "SNEG"
+  ],
+  "qp": "t:zvezda",
+  "ap": [
+   "l:Z",
+   "l:P",
+   "l:S"
+  ]
+ },
+ {
+  "id": "r102",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "SNEG",
+   "OPICA",
+   "DREVO"
+  ],
+  "qp": "t:sneg",
+  "ap": [
+   "l:S",
+   "l:O",
+   "l:D"
+  ]
+ },
+ {
+  "id": "r103",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "OBLAK",
+   "MIŠ",
+   "KOZA"
+  ],
+  "qp": "t:oblak",
+  "ap": [
+   "l:O",
+   "l:M",
+   "l:K"
+  ]
+ },
+ {
+  "id": "r104",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "BANANA",
+   "UHO",
+   "RACA"
+  ],
+  "qp": "t:banana",
+  "ap": [
+   "l:B",
+   "l:U",
+   "l:R"
+  ]
+ },
+ {
+  "id": "r105",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "ČEVELJ",
+   "KOKOŠ",
+   "ZOB"
+  ],
+  "qp": "t:cevelj",
+  "ap": [
+   "l:Č",
+   "l:K",
+   "l:Z"
+  ]
+ },
+ {
+  "id": "r106",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "KAPA",
+   "DREVO",
+   "LADJA"
+  ],
+  "qp": "t:kapa",
+  "ap": [
+   "l:K",
+   "l:D",
+   "l:L"
+  ]
+ },
+ {
+  "id": "r107",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "VODA",
+   "ZVEZDA",
+   "PANDA"
+  ],
+  "qp": "t:voda",
+  "ap": [
+   "l:V",
+   "l:Z",
+   "l:P"
+  ]
+ },
+ {
+  "id": "r108",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "LIST",
+   "OVCA",
+   "SLON"
+  ],
+  "qp": "t:list",
+  "ap": [
+   "l:L",
+   "l:O",
+   "l:S"
+  ]
+ },
+ {
+  "id": "r109",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "PES",
+   "PAJEK",
+   "POLŽ"
+  ],
+  "qp": "pes",
+  "ap": [
+   "l:P",
+   "l:P",
+   "l:P"
+  ]
+ },
+ {
+  "id": "r110",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "MAČKA",
+   "MLEKO",
+   "MEDVED"
+  ],
+  "qp": "macka",
+  "ap": [
+   "l:M",
+   "l:M",
+   "l:M"
+  ]
+ },
+ {
+  "id": "r111",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "KRAVA",
+   "KAPA",
+   "KRT"
+  ],
+  "qp": "krava",
+  "ap": [
+   "l:K",
+   "l:K",
+   "l:K"
+  ]
+ },
+ {
+  "id": "r112",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "KONJ",
+   "KAČA",
+   "KOZA"
+  ],
+  "qp": "konj",
+  "ap": [
+   "l:K",
+   "l:K",
+   "l:K"
+  ]
+ },
+ {
+  "id": "r113",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "OVCA",
+   "OPICA",
+   "OBLAK"
+  ],
+  "qp": "ovca",
+  "ap": [
+   "l:O",
+   "l:O",
+   "l:O"
+  ]
+ },
+ {
+  "id": "r114",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "RACA",
+   "RIBA",
+   "ROKA"
+  ],
+  "qp": "raca",
+  "ap": [
+   "l:R",
+   "l:R",
+   "l:R"
+  ]
+ },
+ {
+  "id": "r115",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "RIBA",
+   "RACA",
+   "ROKA"
+  ],
+  "qp": "riba",
+  "ap": [
+   "l:R",
+   "l:R",
+   "l:R"
+  ]
+ },
+ {
+  "id": "r116",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "ŽABA",
+   "ŽOGA",
+   "ŽELVA"
+  ],
+  "qp": "zaba",
+  "ap": [
+   "l:Ž",
+   "l:Ž",
+   "l:Ž"
+  ]
+ },
+ {
+  "id": "r117",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "SOVA",
+   "SONCE",
+   "SNEG"
+  ],
+  "qp": "sova",
+  "ap": [
+   "l:S",
+   "l:S",
+   "l:S"
+  ]
+ },
+ {
+  "id": "r118",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "LEV",
+   "LETALO",
+   "LISICA"
+  ],
+  "qp": "lev",
+  "ap": [
+   "l:L",
+   "l:L",
+   "l:L"
+  ]
+ },
+ {
+  "id": "r119",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "SLON",
+   "STOL",
+   "SNEG"
+  ],
+  "qp": "slon",
+  "ap": [
+   "l:S",
+   "l:S",
+   "l:S"
+  ]
+ },
+ {
+  "id": "r120",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "ZAJEC",
+   "ZOB",
+   "ZVEZDA"
+  ],
+  "qp": "zajec",
+  "ap": [
+   "l:Z",
+   "l:Z",
+   "l:Z"
+  ]
+ },
+ {
+  "id": "r121",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "MIŠ",
+   "MEDVED",
+   "MLEKO"
+  ],
+  "qp": "mis",
+  "ap": [
+   "l:M",
+   "l:M",
+   "l:M"
+  ]
+ },
+ {
+  "id": "r122",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "POLŽ",
+   "PES",
+   "PANDA"
+  ],
+  "qp": "polz",
+  "ap": [
+   "l:P",
+   "l:P",
+   "l:P"
+  ]
+ },
+ {
+  "id": "r123",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "MEDVED",
+   "MLEKO",
+   "MUHA"
+  ],
+  "qp": "medved",
+  "ap": [
+   "l:M",
+   "l:M",
+   "l:M"
+  ]
+ },
+ {
+  "id": "r124",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "LISICA",
+   "LEV",
+   "LADJA"
+  ],
+  "qp": "lisica",
+  "ap": [
+   "l:L",
+   "l:L",
+   "l:L"
+  ]
+ },
+ {
+  "id": "r125",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "KOZA",
+   "KAPA",
+   "KOLO"
+  ],
+  "qp": "koza",
+  "ap": [
+   "l:K",
+   "l:K",
+   "l:K"
+  ]
+ },
+ {
+  "id": "r126",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "ŽELVA",
+   "ŽOGA",
+   "ŽABA"
+  ],
+  "qp": "zelva",
+  "ap": [
+   "l:Ž",
+   "l:Ž",
+   "l:Ž"
+  ]
+ },
+ {
+  "id": "r127",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "PANDA",
+   "POLŽ",
+   "PES"
+  ],
+  "qp": "panda",
+  "ap": [
+   "l:P",
+   "l:P",
+   "l:P"
+  ]
+ },
+ {
+  "id": "r128",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "PAJEK",
+   "PANDA",
+   "PES"
+  ],
+  "qp": "pajek",
+  "ap": [
+   "l:P",
+   "l:P",
+   "l:P"
+  ]
+ },
+ {
+  "id": "r129",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "OPICA",
+   "OČI",
+   "OBLAK"
+  ],
+  "qp": "opica",
+  "ap": [
+   "l:O",
+   "l:O",
+   "l:O"
+  ]
+ },
+ {
+  "id": "r130",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "KAČA",
+   "KOKOŠ",
+   "KOZA"
+  ],
+  "qp": "kaca",
+  "ap": [
+   "l:K",
+   "l:K",
+   "l:K"
+  ]
+ },
+ {
+  "id": "r131",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "KRT",
+   "KAČA",
+   "KAPA"
+  ],
+  "qp": "krt",
+  "ap": [
+   "l:K",
+   "l:K",
+   "l:K"
+  ]
+ },
+ {
+  "id": "r132",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "MUHA",
+   "MAČKA",
+   "MIŠ"
+  ],
+  "qp": "muha",
+  "ap": [
+   "l:M",
+   "l:M",
+   "l:M"
+  ]
+ },
+ {
+  "id": "r133",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "KOKOŠ",
+   "KAPA",
+   "KRT"
+  ],
+  "qp": "kokos",
+  "ap": [
+   "l:K",
+   "l:K",
+   "l:K"
+  ]
+ },
+ {
+  "id": "r134",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "SONCE",
+   "STOL",
+   "SOVA"
+  ],
+  "qp": "t:sonce",
+  "ap": [
+   "l:S",
+   "l:S",
+   "l:S"
+  ]
+ },
+ {
+  "id": "r135",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "LUNA",
+   "LEV",
+   "LISICA"
+  ],
+  "qp": "t:luna",
+  "ap": [
+   "l:L",
+   "l:L",
+   "l:L"
+  ]
+ },
+ {
+  "id": "r136",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "ŽOGA",
+   "ŽABA",
+   "ŽELVA"
+  ],
+  "qp": "t:zoga",
+  "ap": [
+   "l:Ž",
+   "l:Ž",
+   "l:Ž"
+  ]
+ },
+ {
+  "id": "r137",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "KOLO",
+   "KONJ",
+   "KAČA"
+  ],
+  "qp": "t:kolo",
+  "ap": [
+   "l:K",
+   "l:K",
+   "l:K"
+  ]
+ },
+ {
+  "id": "r138",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "STOL",
+   "SLON",
+   "SNEG"
+  ],
+  "qp": "t:stol",
+  "ap": [
+   "l:S",
+   "l:S",
+   "l:S"
+  ]
+ },
+ {
+  "id": "r139",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "LADJA",
+   "LUNA",
+   "LEV"
+  ],
+  "qp": "t:ladja",
+  "ap": [
+   "l:L",
+   "l:L",
+   "l:L"
+  ]
+ },
+ {
+  "id": "r140",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "LETALO",
+   "LISICA",
+   "LIST"
+  ],
+  "qp": "t:letalo",
+  "ap": [
+   "l:L",
+   "l:L",
+   "l:L"
+  ]
+ },
+ {
+  "id": "r141",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "MLEKO",
+   "MAČKA",
+   "MUHA"
+  ],
+  "qp": "t:mleko",
+  "ap": [
+   "l:M",
+   "l:M",
+   "l:M"
+  ]
+ },
+ {
+  "id": "r142",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "ROKA",
+   "RIBA",
+   "RACA"
+  ],
+  "qp": "t:roka",
+  "ap": [
+   "l:R",
+   "l:R",
+   "l:R"
+  ]
+ },
+ {
+  "id": "r143",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "OČI",
+   "OBLAK",
+   "OVCA"
+  ],
+  "qp": "t:oci",
+  "ap": [
+   "l:O",
+   "l:O",
+   "l:O"
+  ]
+ },
+ {
+  "id": "r144",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "ZOB",
+   "ZAJEC",
+   "ZVEZDA"
+  ],
+  "qp": "t:zob",
+  "ap": [
+   "l:Z",
+   "l:Z",
+   "l:Z"
+  ]
+ },
+ {
+  "id": "r145",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "ZVEZDA",
+   "ZOB",
+   "ZAJEC"
+  ],
+  "qp": "t:zvezda",
+  "ap": [
+   "l:Z",
+   "l:Z",
+   "l:Z"
+  ]
+ },
+ {
+  "id": "r146",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "SNEG",
+   "STOL",
+   "SLON"
+  ],
+  "qp": "t:sneg",
+  "ap": [
+   "l:S",
+   "l:S",
+   "l:S"
+  ]
+ },
+ {
+  "id": "r147",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "OBLAK",
+   "OPICA",
+   "OVCA"
+  ],
+  "qp": "t:oblak",
+  "ap": [
+   "l:O",
+   "l:O",
+   "l:O"
+  ]
+ },
+ {
+  "id": "r148",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "KAPA",
+   "KRT",
+   "KRAVA"
+  ],
+  "qp": "t:kapa",
+  "ap": [
+   "l:K",
+   "l:K",
+   "l:K"
+  ]
+ },
+ {
+  "id": "r149",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "LIST",
+   "LISICA",
+   "LEV"
+  ],
+  "qp": "t:list",
+  "ap": [
+   "l:L",
+   "l:L",
+   "l:L"
+  ]
+ },
+ {
+  "id": "r150",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO P?",
+  "a": [
+   "PES",
+   "MIŠ",
+   "ZOB"
+  ],
+  "qp": "l:P",
+  "ap": [
+   "pes",
+   "mis",
+   "t:zob"
+  ]
+ },
+ {
+  "id": "r151",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO M?",
+  "a": [
+   "MAČKA",
+   "VLAK",
+   "LUNA"
+  ],
+  "qp": "l:M",
+  "ap": [
+   "macka",
+   "t:vlak",
+   "t:luna"
+  ]
+ },
+ {
+  "id": "r152",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO K?",
+  "a": [
+   "KRAVA",
+   "POLŽ",
+   "MLEKO"
+  ],
+  "qp": "l:K",
+  "ap": [
+   "krava",
+   "polz",
+   "t:mleko"
+  ]
+ },
+ {
+  "id": "r153",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO K?",
+  "a": [
+   "KONJ",
+   "CVET",
+   "STOL"
+  ],
+  "qp": "l:K",
+  "ap": [
+   "konj",
+   "t:cvet",
+   "t:stol"
+  ]
+ },
+ {
+  "id": "r154",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO O?",
+  "a": [
+   "OVCA",
+   "SNEG",
+   "RACA"
+  ],
+  "qp": "l:O",
+  "ap": [
+   "ovca",
+   "t:sneg",
+   "raca"
+  ]
+ },
+ {
+  "id": "r155",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO R?",
+  "a": [
+   "RACA",
+   "VLAK",
+   "ZVEZDA"
+  ],
+  "qp": "l:R",
+  "ap": [
+   "raca",
+   "t:vlak",
+   "t:zvezda"
+  ]
+ },
+ {
+  "id": "r156",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO R?",
+  "a": [
+   "RIBA",
+   "MIŠ",
+   "LADJA"
+  ],
+  "qp": "l:R",
+  "ap": [
+   "riba",
+   "mis",
+   "t:ladja"
+  ]
+ },
+ {
+  "id": "r157",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO Ž?",
+  "a": [
+   "ŽABA",
+   "OPICA",
+   "KRAVA"
+  ],
+  "qp": "l:Ž",
+  "ap": [
+   "zaba",
+   "opica",
+   "krava"
+  ]
+ },
+ {
+  "id": "r158",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO S?",
+  "a": [
+   "SOVA",
+   "MLEKO",
+   "ŽABA"
+  ],
+  "qp": "l:S",
+  "ap": [
+   "sova",
+   "t:mleko",
+   "zaba"
+  ]
+ },
+ {
+  "id": "r159",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO L?",
+  "a": [
+   "LEV",
+   "JAJCA",
+   "ČEVELJ"
+  ],
+  "qp": "l:L",
+  "ap": [
+   "lev",
+   "t:jajca",
+   "t:cevelj"
+  ]
+ },
+ {
+  "id": "r160",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO S?",
+  "a": [
+   "SLON",
+   "OBLAK",
+   "KOZA"
+  ],
+  "qp": "l:S",
+  "ap": [
+   "slon",
+   "t:oblak",
+   "koza"
+  ]
+ },
+ {
+  "id": "r161",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO Z?",
+  "a": [
+   "ZAJEC",
+   "LUNA",
+   "MUHA"
+  ],
+  "qp": "l:Z",
+  "ap": [
+   "zajec",
+   "t:luna",
+   "muha"
+  ]
+ },
+ {
+  "id": "r162",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO M?",
+  "a": [
+   "MIŠ",
+   "ROKA",
+   "VODA"
+  ],
+  "qp": "l:M",
+  "ap": [
+   "mis",
+   "t:roka",
+   "t:voda"
+  ]
+ },
+ {
+  "id": "r163",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO P?",
+  "a": [
+   "POLŽ",
+   "KRAVA",
+   "SONCE"
+  ],
+  "qp": "l:P",
+  "ap": [
+   "polz",
+   "krava",
+   "t:sonce"
+  ]
+ },
+ {
+  "id": "r164",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO M?",
+  "a": [
+   "MEDVED",
+   "RACA",
+   "ŽABA"
+  ],
+  "qp": "l:M",
+  "ap": [
+   "medved",
+   "raca",
+   "zaba"
+  ]
+ },
+ {
+  "id": "r165",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO L?",
+  "a": [
+   "LISICA",
+   "KONJ",
+   "SOVA"
+  ],
+  "qp": "l:L",
+  "ap": [
+   "lisica",
+   "konj",
+   "sova"
+  ]
+ },
+ {
+  "id": "r166",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO J?",
+  "a": [
+   "JEŽ",
+   "NOS",
+   "ČEBELA"
+  ],
+  "qp": "l:J",
+  "ap": [
+   "jez",
+   "t:nos",
+   "cebela"
+  ]
+ },
+ {
+  "id": "r167",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO K?",
+  "a": [
+   "KOZA",
+   "OČI",
+   "ČEVELJ"
+  ],
+  "qp": "l:K",
+  "ap": [
+   "koza",
+   "t:oci",
+   "t:cevelj"
+  ]
+ },
+ {
+  "id": "r168",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO Ž?",
+  "a": [
+   "ŽELVA",
+   "KRAVA",
+   "MEDVED"
+  ],
+  "qp": "l:Ž",
+  "ap": [
+   "zelva",
+   "krava",
+   "medved"
+  ]
+ },
+ {
+  "id": "r169",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO P?",
+  "a": [
+   "PANDA",
+   "ŽOGA",
+   "ČEVELJ"
+  ],
+  "qp": "l:P",
+  "ap": [
+   "panda",
+   "t:zoga",
+   "t:cevelj"
+  ]
+ },
+ {
+  "id": "r170",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO Č?",
+  "a": [
+   "ČEBELA",
+   "BANANA",
+   "ZAJEC"
+  ],
+  "qp": "l:Č",
+  "ap": [
+   "cebela",
+   "t:banana",
+   "zajec"
+  ]
+ },
+ {
+  "id": "r171",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO P?",
+  "a": [
+   "PAJEK",
+   "OVCA",
+   "SLON"
+  ],
+  "qp": "l:P",
+  "ap": [
+   "pajek",
+   "ovca",
+   "slon"
+  ]
+ },
+ {
+  "id": "r172",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO O?",
+  "a": [
+   "OPICA",
+   "ZVEZDA",
+   "LEV"
+  ],
+  "qp": "l:O",
+  "ap": [
+   "opica",
+   "t:zvezda",
+   "lev"
+  ]
+ },
+ {
+  "id": "r173",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO K?",
+  "a": [
+   "KAČA",
+   "OBLAK",
+   "JAJCA"
+  ],
+  "qp": "l:K",
+  "ap": [
+   "kaca",
+   "t:oblak",
+   "t:jajca"
+  ]
+ },
+ {
+  "id": "r174",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO K?",
+  "a": [
+   "KRT",
+   "SLON",
+   "JAJCA"
+  ],
+  "qp": "l:K",
+  "ap": [
+   "krt",
+   "slon",
+   "t:jajca"
+  ]
+ },
+ {
+  "id": "r175",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO M?",
+  "a": [
+   "MUHA",
+   "SNEG",
+   "KOKOŠ"
+  ],
+  "qp": "l:M",
+  "ap": [
+   "muha",
+   "t:sneg",
+   "kokos"
+  ]
+ },
+ {
+  "id": "r176",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO K?",
+  "a": [
+   "KOKOŠ",
+   "VODA",
+   "OČI"
+  ],
+  "qp": "l:K",
+  "ap": [
+   "kokos",
+   "t:voda",
+   "t:oci"
+  ]
+ },
+ {
+  "id": "r177",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO A?",
+  "a": [
+   "AVTO",
+   "ZVEZDA",
+   "OPICA"
+  ],
+  "qp": "l:A",
+  "ap": [
+   "t:avto",
+   "t:zvezda",
+   "opica"
+  ]
+ },
+ {
+  "id": "r178",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO H?",
+  "a": [
+   "HIŠA",
+   "KOLO",
+   "OVCA"
+  ],
+  "qp": "l:H",
+  "ap": [
+   "t:hisica",
+   "t:kolo",
+   "ovca"
+  ]
+ },
+ {
+  "id": "r179",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO S?",
+  "a": [
+   "SONCE",
+   "JAJCA",
+   "RACA"
+  ],
+  "qp": "l:S",
+  "ap": [
+   "t:sonce",
+   "t:jajca",
+   "raca"
+  ]
+ },
+ {
+  "id": "r180",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO L?",
+  "a": [
+   "LUNA",
+   "JAJCA",
+   "HIŠA"
+  ],
+  "qp": "l:L",
+  "ap": [
+   "t:luna",
+   "t:jajca",
+   "t:hisica"
+  ]
+ },
+ {
+  "id": "r181",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO D?",
+  "a": [
+   "DREVO",
+   "MEDVED",
+   "JEŽ"
+  ],
+  "qp": "l:D",
+  "ap": [
+   "t:drevo",
+   "medved",
+   "jez"
+  ]
+ },
+ {
+  "id": "r182",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO C?",
+  "a": [
+   "CVET",
+   "STOL",
+   "JAJCA"
+  ],
+  "qp": "l:C",
+  "ap": [
+   "t:cvet",
+   "t:stol",
+   "t:jajca"
+  ]
+ },
+ {
+  "id": "r183",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO Ž?",
+  "a": [
+   "ŽOGA",
+   "OVCA",
+   "ČEBELA"
+  ],
+  "qp": "l:Ž",
+  "ap": [
+   "t:zoga",
+   "ovca",
+   "cebela"
+  ]
+ },
+ {
+  "id": "r184",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO K?",
+  "a": [
+   "KOLO",
+   "POLŽ",
+   "LIST"
+  ],
+  "qp": "l:K",
+  "ap": [
+   "t:kolo",
+   "polz",
+   "t:list"
+  ]
+ },
+ {
+  "id": "r185",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO S?",
+  "a": [
+   "STOL",
+   "OČI",
+   "KAPA"
+  ],
+  "qp": "l:S",
+  "ap": [
+   "t:stol",
+   "t:oci",
+   "t:kapa"
+  ]
+ },
+ {
+  "id": "r186",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO V?",
+  "a": [
+   "VLAK",
+   "CVET",
+   "SNEG"
+  ],
+  "qp": "l:V",
+  "ap": [
+   "t:vlak",
+   "t:cvet",
+   "t:sneg"
+  ]
+ },
+ {
+  "id": "r187",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO L?",
+  "a": [
+   "LADJA",
+   "ŽELVA",
+   "SONCE"
+  ],
+  "qp": "l:L",
+  "ap": [
+   "t:ladja",
+   "zelva",
+   "t:sonce"
+  ]
+ },
+ {
+  "id": "r188",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO L?",
+  "a": [
+   "LETALO",
+   "ČEVELJ",
+   "HIŠA"
+  ],
+  "qp": "l:L",
+  "ap": [
+   "t:letalo",
+   "t:cevelj",
+   "t:hisica"
+  ]
+ },
+ {
+  "id": "r189",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO M?",
+  "a": [
+   "MLEKO",
+   "PANDA",
+   "ŽELVA"
+  ],
+  "qp": "l:M",
+  "ap": [
+   "t:mleko",
+   "panda",
+   "zelva"
+  ]
+ },
+ {
+  "id": "r190",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO J?",
+  "a": [
+   "JAJCA",
+   "PAJEK",
+   "STOL"
+  ],
+  "qp": "l:J",
+  "ap": [
+   "t:jajca",
+   "pajek",
+   "t:stol"
+  ]
+ },
+ {
+  "id": "r191",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO R?",
+  "a": [
+   "ROKA",
+   "MLEKO",
+   "JEŽ"
+  ],
+  "qp": "l:R",
+  "ap": [
+   "t:roka",
+   "t:mleko",
+   "jez"
+  ]
+ },
+ {
+  "id": "r192",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO N?",
+  "a": [
+   "NOS",
+   "MIŠ",
+   "STOL"
+  ],
+  "qp": "l:N",
+  "ap": [
+   "t:nos",
+   "mis",
+   "t:stol"
+  ]
+ },
+ {
+  "id": "r193",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO U?",
+  "a": [
+   "UHO",
+   "LETALO",
+   "SNEG"
+  ],
+  "qp": "l:U",
+  "ap": [
+   "t:uho",
+   "t:letalo",
+   "t:sneg"
+  ]
+ },
+ {
+  "id": "r194",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO O?",
+  "a": [
+   "OČI",
+   "HIŠA",
+   "VODA"
+  ],
+  "qp": "l:O",
+  "ap": [
+   "t:oci",
+   "t:hisica",
+   "t:voda"
+  ]
+ },
+ {
+  "id": "r195",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO Z?",
+  "a": [
+   "ZOB",
+   "LISICA",
+   "CVET"
+  ],
+  "qp": "l:Z",
+  "ap": [
+   "t:zob",
+   "lisica",
+   "t:cvet"
+  ]
+ },
+ {
+  "id": "r196",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO Z?",
+  "a": [
+   "ZVEZDA",
+   "KAPA",
+   "ŽELVA"
+  ],
+  "qp": "l:Z",
+  "ap": [
+   "t:zvezda",
+   "t:kapa",
+   "zelva"
+  ]
+ },
+ {
+  "id": "r197",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO S?",
+  "a": [
+   "SNEG",
+   "PES",
+   "ZAJEC"
+  ],
+  "qp": "l:S",
+  "ap": [
+   "t:sneg",
+   "pes",
+   "zajec"
+  ]
+ },
+ {
+  "id": "r198",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO O?",
+  "a": [
+   "OBLAK",
+   "JAJCA",
+   "ZOB"
+  ],
+  "qp": "l:O",
+  "ap": [
+   "t:oblak",
+   "t:jajca",
+   "t:zob"
+  ]
+ },
+ {
+  "id": "r199",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO B?",
+  "a": [
+   "BANANA",
+   "KRAVA",
+   "LUNA"
+  ],
+  "qp": "l:B",
+  "ap": [
+   "t:banana",
+   "krava",
+   "t:luna"
+  ]
+ },
+ {
+  "id": "r200",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO Č?",
+  "a": [
+   "ČEVELJ",
+   "VLAK",
+   "LIST"
+  ],
+  "qp": "l:Č",
+  "ap": [
+   "t:cevelj",
+   "t:vlak",
+   "t:list"
+  ]
+ },
+ {
+  "id": "r201",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO K?",
+  "a": [
+   "KAPA",
+   "LADJA",
+   "DREVO"
+  ],
+  "qp": "l:K",
+  "ap": [
+   "t:kapa",
+   "t:ladja",
+   "t:drevo"
+  ]
+ },
+ {
+  "id": "r202",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO V?",
+  "a": [
+   "VODA",
+   "KRT",
+   "SNEG"
+  ],
+  "qp": "l:V",
+  "ap": [
+   "t:voda",
+   "krt",
+   "t:sneg"
+  ]
+ },
+ {
+  "id": "r203",
+  "kat": "branje",
+  "q": "KATERA BESEDA SE ZAČNE Z ČRKO L?",
+  "a": [
+   "LIST",
+   "SOVA",
+   "MEDVED"
+  ],
+  "qp": "l:L",
+  "ap": [
+   "t:list",
+   "sova",
+   "medved"
+  ]
+ },
+ {
+  "id": "r204",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: PE_?",
+  "a": [
+   "S",
+   "O",
+   "K"
+  ],
+  "qp": "pes",
+  "ap": [
+   "l:S",
+   "l:O",
+   "l:K"
+  ]
+ },
+ {
+  "id": "r205",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: MAČK_?",
+  "a": [
+   "A",
+   "Ž",
+   "M"
+  ],
+  "qp": "macka",
+  "ap": [
+   "l:A",
+   "l:Ž",
+   "l:M"
+  ]
+ },
+ {
+  "id": "r206",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: _RAVA?",
+  "a": [
+   "K",
+   "V",
+   "I"
+  ],
+  "qp": "krava",
+  "ap": [
+   "l:K",
+   "l:V",
+   "l:I"
+  ]
+ },
+ {
+  "id": "r207",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: _ONJ?",
+  "a": [
+   "K",
+   "L",
+   "O"
+  ],
+  "qp": "konj",
+  "ap": [
+   "l:K",
+   "l:L",
+   "l:O"
+  ]
+ },
+ {
+  "id": "r208",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: OVC_?",
+  "a": [
+   "A",
+   "K",
+   "V"
+  ],
+  "qp": "ovca",
+  "ap": [
+   "l:A",
+   "l:K",
+   "l:V"
+  ]
+ },
+ {
+  "id": "r209",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: RAC_?",
+  "a": [
+   "A",
+   "O",
+   "G"
+  ],
+  "qp": "raca",
+  "ap": [
+   "l:A",
+   "l:O",
+   "l:G"
+  ]
+ },
+ {
+  "id": "r210",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: RIB_?",
+  "a": [
+   "A",
+   "Š",
+   "I"
+  ],
+  "qp": "riba",
+  "ap": [
+   "l:A",
+   "l:Š",
+   "l:I"
+  ]
+ },
+ {
+  "id": "r211",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: ŽAB_?",
+  "a": [
+   "A",
+   "E",
+   "P"
+  ],
+  "qp": "zaba",
+  "ap": [
+   "l:A",
+   "l:E",
+   "l:P"
+  ]
+ },
+ {
+  "id": "r212",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: SOV_?",
+  "a": [
+   "A",
+   "S",
+   "Ž"
+  ],
+  "qp": "sova",
+  "ap": [
+   "l:A",
+   "l:S",
+   "l:Ž"
+  ]
+ },
+ {
+  "id": "r213",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: LE_?",
+  "a": [
+   "V",
+   "K",
+   "H"
+  ],
+  "qp": "lev",
+  "ap": [
+   "l:V",
+   "l:K",
+   "l:H"
+  ]
+ },
+ {
+  "id": "r214",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: SLO_?",
+  "a": [
+   "N",
+   "P",
+   "I"
+  ],
+  "qp": "slon",
+  "ap": [
+   "l:N",
+   "l:P",
+   "l:I"
+  ]
+ },
+ {
+  "id": "r215",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: ZAJE_?",
+  "a": [
+   "C",
+   "K",
+   "G"
+  ],
+  "qp": "zajec",
+  "ap": [
+   "l:C",
+   "l:K",
+   "l:G"
+  ]
+ },
+ {
+  "id": "r216",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: MI_?",
+  "a": [
+   "Š",
+   "Z",
+   "Ž"
+  ],
+  "qp": "mis",
+  "ap": [
+   "l:Š",
+   "l:Z",
+   "l:Ž"
+  ]
+ },
+ {
+  "id": "r217",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: POL_?",
+  "a": [
+   "Ž",
+   "E",
+   "K"
+  ],
+  "qp": "polz",
+  "ap": [
+   "l:Ž",
+   "l:E",
+   "l:K"
+  ]
+ },
+ {
+  "id": "r218",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: MEDVE_?",
+  "a": [
+   "D",
+   "R",
+   "H"
+  ],
+  "qp": "medved",
+  "ap": [
+   "l:D",
+   "l:R",
+   "l:H"
+  ]
+ },
+ {
+  "id": "r219",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: LISIC_?",
+  "a": [
+   "A",
+   "L",
+   "R"
+  ],
+  "qp": "lisica",
+  "ap": [
+   "l:A",
+   "l:L",
+   "l:R"
+  ]
+ },
+ {
+  "id": "r220",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: JE_?",
+  "a": [
+   "Ž",
+   "G",
+   "A"
+  ],
+  "qp": "jez",
+  "ap": [
+   "l:Ž",
+   "l:G",
+   "l:A"
+  ]
+ },
+ {
+  "id": "r221",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: KOZ_?",
+  "a": [
+   "A",
+   "O",
+   "T"
+  ],
+  "qp": "koza",
+  "ap": [
+   "l:A",
+   "l:O",
+   "l:T"
+  ]
+ },
+ {
+  "id": "r222",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: ŽELV_?",
+  "a": [
+   "A",
+   "S",
+   "F"
+  ],
+  "qp": "zelva",
+  "ap": [
+   "l:A",
+   "l:S",
+   "l:F"
+  ]
+ },
+ {
+  "id": "r223",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: _ANDA?",
+  "a": [
+   "P",
+   "R",
+   "N"
+  ],
+  "qp": "panda",
+  "ap": [
+   "l:P",
+   "l:R",
+   "l:N"
+  ]
+ },
+ {
+  "id": "r224",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: ČEBEL_?",
+  "a": [
+   "A",
+   "U",
+   "Ž"
+  ],
+  "qp": "cebela",
+  "ap": [
+   "l:A",
+   "l:U",
+   "l:Ž"
+  ]
+ },
+ {
+  "id": "r225",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: PAJE_?",
+  "a": [
+   "K",
+   "Š",
+   "R"
+  ],
+  "qp": "pajek",
+  "ap": [
+   "l:K",
+   "l:Š",
+   "l:R"
+  ]
+ },
+ {
+  "id": "r226",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: OPIC_?",
+  "a": [
+   "A",
+   "L",
+   "M"
+  ],
+  "qp": "opica",
+  "ap": [
+   "l:A",
+   "l:L",
+   "l:M"
+  ]
+ },
+ {
+  "id": "r227",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: KAČ_?",
+  "a": [
+   "A",
+   "U",
+   "H"
+  ],
+  "qp": "kaca",
+  "ap": [
+   "l:A",
+   "l:U",
+   "l:H"
+  ]
+ },
+ {
+  "id": "r228",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: KR_?",
+  "a": [
+   "T",
+   "N",
+   "P"
+  ],
+  "qp": "krt",
+  "ap": [
+   "l:T",
+   "l:N",
+   "l:P"
+  ]
+ },
+ {
+  "id": "r229",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: _UHA?",
+  "a": [
+   "M",
+   "P",
+   "A"
+  ],
+  "qp": "muha",
+  "ap": [
+   "l:M",
+   "l:P",
+   "l:A"
+  ]
+ },
+ {
+  "id": "r230",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: KOKO_?",
+  "a": [
+   "Š",
+   "T",
+   "Č"
+  ],
+  "qp": "kokos",
+  "ap": [
+   "l:Š",
+   "l:T",
+   "l:Č"
+  ]
+ },
+ {
+  "id": "r231",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: AVT_?",
+  "a": [
+   "O",
+   "Z",
+   "V"
+  ],
+  "qp": "t:avto",
+  "ap": [
+   "l:O",
+   "l:Z",
+   "l:V"
+  ]
+ },
+ {
+  "id": "r232",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: _IŠA?",
+  "a": [
+   "H",
+   "L",
+   "U"
+  ],
+  "qp": "t:hisica",
+  "ap": [
+   "l:H",
+   "l:L",
+   "l:U"
+  ]
+ },
+ {
+  "id": "r233",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: _ONCE?",
+  "a": [
+   "S",
+   "P",
+   "B"
+  ],
+  "qp": "t:sonce",
+  "ap": [
+   "l:S",
+   "l:P",
+   "l:B"
+  ]
+ },
+ {
+  "id": "r234",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: _UNA?",
+  "a": [
+   "L",
+   "F",
+   "Č"
+  ],
+  "qp": "t:luna",
+  "ap": [
+   "l:L",
+   "l:F",
+   "l:Č"
+  ]
+ },
+ {
+  "id": "r235",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: DREV_?",
+  "a": [
+   "O",
+   "P",
+   "G"
+  ],
+  "qp": "t:drevo",
+  "ap": [
+   "l:O",
+   "l:P",
+   "l:G"
+  ]
+ },
+ {
+  "id": "r236",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: CVE_?",
+  "a": [
+   "T",
+   "V",
+   "P"
+  ],
+  "qp": "t:cvet",
+  "ap": [
+   "l:T",
+   "l:V",
+   "l:P"
+  ]
+ },
+ {
+  "id": "r237",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: ŽOG_?",
+  "a": [
+   "A",
+   "T",
+   "H"
+  ],
+  "qp": "t:zoga",
+  "ap": [
+   "l:A",
+   "l:T",
+   "l:H"
+  ]
+ },
+ {
+  "id": "r238",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: _OLO?",
+  "a": [
+   "K",
+   "L",
+   "A"
+  ],
+  "qp": "t:kolo",
+  "ap": [
+   "l:K",
+   "l:L",
+   "l:A"
+  ]
+ },
+ {
+  "id": "r239",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: STO_?",
+  "a": [
+   "L",
+   "J",
+   "E"
+  ],
+  "qp": "t:stol",
+  "ap": [
+   "l:L",
+   "l:J",
+   "l:E"
+  ]
+ },
+ {
+  "id": "r240",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: VLA_?",
+  "a": [
+   "K",
+   "Č",
+   "P"
+  ],
+  "qp": "t:vlak",
+  "ap": [
+   "l:K",
+   "l:Č",
+   "l:P"
+  ]
+ },
+ {
+  "id": "r241",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: LADJ_?",
+  "a": [
+   "A",
+   "M",
+   "D"
+  ],
+  "qp": "t:ladja",
+  "ap": [
+   "l:A",
+   "l:M",
+   "l:D"
+  ]
+ },
+ {
+  "id": "r242",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: LETAL_?",
+  "a": [
+   "O",
+   "Č",
+   "Ž"
+  ],
+  "qp": "t:letalo",
+  "ap": [
+   "l:O",
+   "l:Č",
+   "l:Ž"
+  ]
+ },
+ {
+  "id": "r243",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: MLEK_?",
+  "a": [
+   "O",
+   "H",
+   "R"
+  ],
+  "qp": "t:mleko",
+  "ap": [
+   "l:O",
+   "l:H",
+   "l:R"
+  ]
+ },
+ {
+  "id": "r244",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: _AJCA?",
+  "a": [
+   "J",
+   "C",
+   "F"
+  ],
+  "qp": "t:jajca",
+  "ap": [
+   "l:J",
+   "l:C",
+   "l:F"
+  ]
+ },
+ {
+  "id": "r245",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: ROK_?",
+  "a": [
+   "A",
+   "Z",
+   "F"
+  ],
+  "qp": "t:roka",
+  "ap": [
+   "l:A",
+   "l:Z",
+   "l:F"
+  ]
+ },
+ {
+  "id": "r246",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: NO_?",
+  "a": [
+   "S",
+   "A",
+   "Š"
+  ],
+  "qp": "t:nos",
+  "ap": [
+   "l:S",
+   "l:A",
+   "l:Š"
+  ]
+ },
+ {
+  "id": "r247",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: UH_?",
+  "a": [
+   "O",
+   "A",
+   "R"
+  ],
+  "qp": "t:uho",
+  "ap": [
+   "l:O",
+   "l:A",
+   "l:R"
+  ]
+ },
+ {
+  "id": "r248",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: OČ_?",
+  "a": [
+   "I",
+   "T",
+   "A"
+  ],
+  "qp": "t:oci",
+  "ap": [
+   "l:I",
+   "l:T",
+   "l:A"
+  ]
+ },
+ {
+  "id": "r249",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: _OB?",
+  "a": [
+   "Z",
+   "F",
+   "L"
+  ],
+  "qp": "t:zob",
+  "ap": [
+   "l:Z",
+   "l:F",
+   "l:L"
+  ]
+ },
+ {
+  "id": "r250",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: _VEZDA?",
+  "a": [
+   "Z",
+   "D",
+   "N"
+  ],
+  "qp": "t:zvezda",
+  "ap": [
+   "l:Z",
+   "l:D",
+   "l:N"
+  ]
+ },
+ {
+  "id": "r251",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: SNE_?",
+  "a": [
+   "G",
+   "C",
+   "Č"
+  ],
+  "qp": "t:sneg",
+  "ap": [
+   "l:G",
+   "l:C",
+   "l:Č"
+  ]
+ },
+ {
+  "id": "r252",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: _BLAK?",
+  "a": [
+   "O",
+   "F",
+   "M"
+  ],
+  "qp": "t:oblak",
+  "ap": [
+   "l:O",
+   "l:F",
+   "l:M"
+  ]
+ },
+ {
+  "id": "r253",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: BANAN_?",
+  "a": [
+   "A",
+   "F",
+   "H"
+  ],
+  "qp": "t:banana",
+  "ap": [
+   "l:A",
+   "l:F",
+   "l:H"
+  ]
+ },
+ {
+  "id": "r254",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: ČEVEL_?",
+  "a": [
+   "J",
+   "N",
+   "Š"
+  ],
+  "qp": "t:cevelj",
+  "ap": [
+   "l:J",
+   "l:N",
+   "l:Š"
+  ]
+ },
+ {
+  "id": "r255",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: KAP_?",
+  "a": [
+   "A",
+   "K",
+   "G"
+  ],
+  "qp": "t:kapa",
+  "ap": [
+   "l:A",
+   "l:K",
+   "l:G"
+  ]
+ },
+ {
+  "id": "r256",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: _ODA?",
+  "a": [
+   "V",
+   "K",
+   "L"
+  ],
+  "qp": "t:voda",
+  "ap": [
+   "l:V",
+   "l:K",
+   "l:L"
+  ]
+ },
+ {
+  "id": "r257",
+  "kat": "branje",
+  "q": "KATERA ČRKA MANJKA: LIS_?",
+  "a": [
+   "T",
+   "K",
+   "A"
+  ],
+  "qp": "t:list",
+  "ap": [
+   "l:T",
+   "l:K",
+   "l:A"
+  ]
+ },
+ {
+  "id": "r258",
+  "kat": "branje",
+  "q": "KATERA ČRKA PRIDE ZA B?",
+  "a": [
+   "C",
+   "E",
+   "J"
+  ],
+  "qp": "l:B",
+  "ap": [
+   "l:C",
+   "l:E",
+   "l:J"
+  ]
+ },
+ {
+  "id": "r259",
+  "kat": "branje",
+  "q": "KATERA ČRKA PRIDE ZA Č?",
+  "a": [
+   "D",
+   "R",
+   "J"
+  ],
+  "qp": "l:Č",
+  "ap": [
+   "l:D",
+   "l:R",
+   "l:J"
+  ]
+ },
+ {
+  "id": "r260",
+  "kat": "branje",
+  "q": "KATERA ČRKA PRIDE ZA E?",
+  "a": [
+   "F",
+   "R",
+   "E"
+  ],
+  "qp": "l:E",
+  "ap": [
+   "l:F",
+   "l:R",
+   "l:E"
+  ]
+ },
+ {
+  "id": "r261",
+  "kat": "branje",
+  "q": "KATERA ČRKA PRIDE ZA G?",
+  "a": [
+   "H",
+   "I",
+   "N"
+  ],
+  "qp": "l:G",
+  "ap": [
+   "l:H",
+   "l:I",
+   "l:N"
+  ]
+ },
+ {
+  "id": "r262",
+  "kat": "branje",
+  "q": "KATERA ČRKA PRIDE ZA I?",
+  "a": [
+   "J",
+   "A",
+   "T"
+  ],
+  "qp": "l:I",
+  "ap": [
+   "l:J",
+   "l:A",
+   "l:T"
+  ]
+ },
+ {
+  "id": "r263",
+  "kat": "branje",
+  "q": "KATERA ČRKA PRIDE ZA K?",
+  "a": [
+   "L",
+   "C",
+   "H"
+  ],
+  "qp": "l:K",
+  "ap": [
+   "l:L",
+   "l:C",
+   "l:H"
+  ]
+ },
+ {
+  "id": "r264",
+  "kat": "branje",
+  "q": "KATERA ČRKA PRIDE ZA M?",
+  "a": [
+   "N",
+   "G",
+   "L"
+  ],
+  "qp": "l:M",
+  "ap": [
+   "l:N",
+   "l:G",
+   "l:L"
+  ]
+ },
+ {
+  "id": "r265",
+  "kat": "branje",
+  "q": "KATERA ČRKA PRIDE ZA O?",
+  "a": [
+   "P",
+   "T",
+   "Č"
+  ],
+  "qp": "l:O",
+  "ap": [
+   "l:P",
+   "l:T",
+   "l:Č"
+  ]
+ },
+ {
+  "id": "r266",
+  "kat": "branje",
+  "q": "KATERA ČRKA PRIDE ZA R?",
+  "a": [
+   "S",
+   "T",
+   "P"
+  ],
+  "qp": "l:R",
+  "ap": [
+   "l:S",
+   "l:T",
+   "l:P"
+  ]
+ },
+ {
+  "id": "r267",
+  "kat": "branje",
+  "q": "KATERA ČRKA PRIDE ZA Š?",
+  "a": [
+   "T",
+   "A",
+   "R"
+  ],
+  "qp": "l:Š",
+  "ap": [
+   "l:T",
+   "l:A",
+   "l:R"
+  ]
+ },
+ {
+  "id": "r268",
+  "kat": "branje",
+  "q": "KATERA ČRKA PRIDE ZA U?",
+  "a": [
+   "V",
+   "I",
+   "B"
+  ],
+  "qp": "l:U",
+  "ap": [
+   "l:V",
+   "l:I",
+   "l:B"
+  ]
+ },
+ {
+  "id": "r269",
+  "kat": "branje",
+  "q": "KATERA ČRKA PRIDE ZA Z?",
+  "a": [
+   "Ž",
+   "D",
+   "T"
+  ],
+  "qp": "l:Z",
+  "ap": [
+   "l:Ž",
+   "l:D",
+   "l:T"
+  ]
+ },
+ {
+  "id": "r270",
+  "kat": "branje",
+  "q": "KATERA ČRKA PRIDE PRED C?",
+  "a": [
+   "B",
+   "R",
+   "E"
+  ],
+  "qp": "l:C",
+  "ap": [
+   "l:B",
+   "l:R",
+   "l:E"
+  ]
+ },
+ {
+  "id": "r271",
+  "kat": "branje",
+  "q": "KATERA ČRKA PRIDE PRED E?",
+  "a": [
+   "D",
+   "O",
+   "P"
+  ],
+  "qp": "l:E",
+  "ap": [
+   "l:D",
+   "l:O",
+   "l:P"
+  ]
+ },
+ {
+  "id": "r272",
+  "kat": "branje",
+  "q": "KATERA ČRKA PRIDE PRED H?",
+  "a": [
+   "G",
+   "H",
+   "S"
+  ],
+  "qp": "l:H",
+  "ap": [
+   "l:G",
+   "l:H",
+   "l:S"
+  ]
+ },
+ {
+  "id": "r273",
+  "kat": "branje",
+  "q": "KATERA ČRKA PRIDE PRED K?",
+  "a": [
+   "J",
+   "Z",
+   "C"
+  ],
+  "qp": "l:K",
+  "ap": [
+   "l:J",
+   "l:Z",
+   "l:C"
+  ]
+ },
+ {
+  "id": "r274",
+  "kat": "branje",
+  "q": "KATERA ČRKA PRIDE PRED N?",
+  "a": [
+   "M",
+   "Š",
+   "Ž"
+  ],
+  "qp": "l:N",
+  "ap": [
+   "l:M",
+   "l:Š",
+   "l:Ž"
+  ]
+ },
+ {
+  "id": "r275",
+  "kat": "branje",
+  "q": "KATERA ČRKA PRIDE PRED R?",
+  "a": [
+   "P",
+   "M",
+   "D"
+  ],
+  "qp": "l:R",
+  "ap": [
+   "l:P",
+   "l:M",
+   "l:D"
+  ]
+ },
+ {
+  "id": "r276",
+  "kat": "branje",
+  "q": "KATERA ČRKA PRIDE PRED T?",
+  "a": [
+   "Š",
+   "S",
+   "O"
+  ],
+  "qp": "l:T",
+  "ap": [
+   "l:Š",
+   "l:S",
+   "l:O"
+  ]
+ },
+ {
+  "id": "r277",
+  "kat": "branje",
+  "q": "KATERA ČRKA PRIDE PRED Z?",
+  "a": [
+   "V",
+   "F",
+   "Ž"
+  ],
+  "qp": "l:Z",
+  "ap": [
+   "l:V",
+   "l:F",
+   "l:Ž"
+  ]
+ },
+ {
+  "id": "r278",
+  "kat": "branje",
+  "q": "KAKO JE IME TEJ OSEBI?",
+  "a": [
+   "IZAK",
+   "FILIP",
+   "MOJCA"
+  ],
+  "qp": "p:izak",
+  "ap": [
+   "l:I",
+   "l:F",
+   "l:M"
+  ]
+ },
+ {
+  "id": "r279",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE IME?",
+  "a": [
+   "I",
+   "P",
+   "U"
+  ],
+  "qp": "p:izak",
+  "ap": [
+   "l:I",
+   "l:P",
+   "l:U"
+  ]
+ },
+ {
+  "id": "r280",
+  "kat": "branje",
+  "q": "KAKO JE IME TEJ OSEBI?",
+  "a": [
+   "EMA",
+   "FILIP",
+   "IZAK"
+  ],
+  "qp": "p:ema",
+  "ap": [
+   "l:E",
+   "l:F",
+   "l:I"
+  ]
+ },
+ {
+  "id": "r281",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE IME?",
+  "a": [
+   "E",
+   "T",
+   "O"
+  ],
+  "qp": "p:ema",
+  "ap": [
+   "l:E",
+   "l:T",
+   "l:O"
+  ]
+ },
+ {
+  "id": "r282",
+  "kat": "branje",
+  "q": "KAKO JE IME TEJ OSEBI?",
+  "a": [
+   "FILIP",
+   "EMA",
+   "MOJCA"
+  ],
+  "qp": "p:filip",
+  "ap": [
+   "l:F",
+   "l:E",
+   "l:M"
+  ]
+ },
+ {
+  "id": "r283",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE IME?",
+  "a": [
+   "F",
+   "I",
+   "Č"
+  ],
+  "qp": "p:filip",
+  "ap": [
+   "l:F",
+   "l:I",
+   "l:Č"
+  ]
+ },
+ {
+  "id": "r284",
+  "kat": "branje",
+  "q": "KAKO JE IME TEJ OSEBI?",
+  "a": [
+   "MOJCA",
+   "EMA",
+   "IZAK"
+  ],
+  "qp": "p:mojca",
+  "ap": [
+   "l:M",
+   "l:E",
+   "l:I"
+  ]
+ },
+ {
+  "id": "r285",
+  "kat": "branje",
+  "q": "S KATERO ČRKO SE ZAČNE IME?",
+  "a": [
+   "M",
+   "J",
+   "P"
+  ],
+  "qp": "p:mojca",
+  "ap": [
+   "l:M",
+   "l:J",
+   "l:P"
+  ]
+ },
+ {
+  "id": "r286",
+  "kat": "branje",
+  "q": "KATERO ŠTEVILO JE TO?",
+  "a": [
+   "1",
+   "4",
+   "8"
+  ],
+  "qp": "b:ENA",
+  "ap": [
+   "n:1",
+   "n:4",
+   "n:8"
+  ]
+ },
+ {
+  "id": "r287",
+  "kat": "branje",
+  "q": "KATERO ŠTEVILO JE TO?",
+  "a": [
+   "2",
+   "10",
+   "1"
+  ],
+  "qp": "b:DVA",
+  "ap": [
+   "n:2",
+   "n:10",
+   "n:1"
+  ]
+ },
+ {
+  "id": "r288",
+  "kat": "branje",
+  "q": "KATERO ŠTEVILO JE TO?",
+  "a": [
+   "3",
+   "9",
+   "5"
+  ],
+  "qp": "b:TRI",
+  "ap": [
+   "n:3",
+   "n:9",
+   "n:5"
+  ]
+ },
+ {
+  "id": "r289",
+  "kat": "branje",
+  "q": "KATERO ŠTEVILO JE TO?",
+  "a": [
+   "4",
+   "6",
+   "10"
+  ],
+  "qp": "b:ŠTIRI",
+  "ap": [
+   "n:4",
+   "n:6",
+   "n:10"
+  ]
+ },
+ {
+  "id": "r290",
+  "kat": "branje",
+  "q": "KATERO ŠTEVILO JE TO?",
+  "a": [
+   "5",
+   "6",
+   "10"
+  ],
+  "qp": "b:PET",
+  "ap": [
+   "n:5",
+   "n:6",
+   "n:10"
+  ]
+ },
+ {
+  "id": "r291",
+  "kat": "branje",
+  "q": "KATERO ŠTEVILO JE TO?",
+  "a": [
+   "6",
+   "2",
+   "7"
+  ],
+  "qp": "b:ŠEST",
+  "ap": [
+   "n:6",
+   "n:2",
+   "n:7"
+  ]
+ },
+ {
+  "id": "r292",
+  "kat": "branje",
+  "q": "KATERO ŠTEVILO JE TO?",
+  "a": [
+   "7",
+   "6",
+   "9"
+  ],
+  "qp": "b:SEDEM",
+  "ap": [
+   "n:7",
+   "n:6",
+   "n:9"
+  ]
+ },
+ {
+  "id": "r293",
+  "kat": "branje",
+  "q": "KATERO ŠTEVILO JE TO?",
+  "a": [
+   "8",
+   "7",
+   "1"
+  ],
+  "qp": "b:OSEM",
+  "ap": [
+   "n:8",
+   "n:7",
+   "n:1"
+  ]
+ },
+ {
+  "id": "r294",
+  "kat": "branje",
+  "q": "KATERO ŠTEVILO JE TO?",
+  "a": [
+   "9",
+   "8",
+   "7"
+  ],
+  "qp": "b:DEVET",
+  "ap": [
+   "n:9",
+   "n:8",
+   "n:7"
+  ]
+ },
+ {
+  "id": "r295",
+  "kat": "branje",
+  "q": "KATERO ŠTEVILO JE TO?",
+  "a": [
+   "10",
+   "5",
+   "9"
+  ],
+  "qp": "b:DESET",
+  "ap": [
+   "n:10",
+   "n:5",
+   "n:9"
+  ]
+ },
+ {
+  "id": "r296",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "RDEČA",
+   "RUMENA",
+   "ORANŽNA"
+  ],
+  "qp": "sw:#E0463F",
+  "ap": [
+   "l:R",
+   "l:R",
+   "l:O"
+  ]
+ },
+ {
+  "id": "r297",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "MODRA",
+   "RDEČA",
+   "RJAVA"
+  ],
+  "qp": "sw:#3E8EDB",
+  "ap": [
+   "l:M",
+   "l:R",
+   "l:R"
+  ]
+ },
+ {
+  "id": "r298",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "ZELENA",
+   "RDEČA",
+   "MODRA"
+  ],
+  "qp": "sw:#3FAE5A",
+  "ap": [
+   "l:Z",
+   "l:R",
+   "l:M"
+  ]
+ },
+ {
+  "id": "r299",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "RUMENA",
+   "MODRA",
+   "RDEČA"
+  ],
+  "qp": "sw:#F6C21E",
+  "ap": [
+   "l:R",
+   "l:M",
+   "l:R"
+  ]
+ },
+ {
+  "id": "r300",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "ČRNA",
+   "ROZA",
+   "MODRA"
+  ],
+  "qp": "sw:#2F3E46",
+  "ap": [
+   "l:Č",
+   "l:R",
+   "l:M"
+  ]
+ },
+ {
+  "id": "r301",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "BELA",
+   "ČRNA",
+   "RDEČA"
+  ],
+  "qp": "sw:#FFFFFF",
+  "ap": [
+   "l:B",
+   "l:Č",
+   "l:R"
+  ]
+ },
+ {
+  "id": "r302",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "ORANŽNA",
+   "RUMENA",
+   "ROZA"
+  ],
+  "qp": "sw:#F29E4C",
+  "ap": [
+   "l:O",
+   "l:R",
+   "l:R"
+  ]
+ },
+ {
+  "id": "r303",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "ROZA",
+   "ČRNA",
+   "RDEČA"
+  ],
+  "qp": "sw:#F28BB8",
+  "ap": [
+   "l:R",
+   "l:Č",
+   "l:R"
+  ]
+ },
+ {
+  "id": "r304",
+  "kat": "branje",
+  "q": "KATERA BESEDA JE TO?",
+  "a": [
+   "RJAVA",
+   "BELA",
+   "MODRA"
+  ],
+  "qp": "sw:#8B5E3C",
+  "ap": [
+   "l:R",
+   "l:B",
+   "l:M"
+  ]
  }
 ]

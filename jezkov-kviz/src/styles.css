@@ -73,7 +73,7 @@ svg { display: block; }
 
 .pick-body, .subs-grid { flex: 1 1 0; min-height: 0; width: 100%; max-width: 900px; margin: 0 auto; padding-bottom: 8px; }
 .pick-body { display: flex; flex-direction: column; gap: var(--gap); }
-.tiles-big { flex: .8 1 0; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+.tiles-big { flex: .8 1 0; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
 .tiles-small { flex: 1 1 0; margin-top: 4px; min-height: 0; display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 1fr; gap: var(--gap); }
 .tiles-small .tile { grid-column: span 2; }
 .subs-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr); gap: var(--gap); }
@@ -550,4 +550,11 @@ svg { display: block; }
 /* ozek ležeči telefon: šest ploščic bi bilo ožjih od 80 px, zato vrsta seže pod gumb DOMOV */
 @media (orientation: landscape) and (max-height: 520px) and (max-width: 760px) {
   .tiles-small { margin-left: -92px; }
+}
+
+/* ležeči telefon: tri velike ploščice stojijo v stolpcih (sličica nad napisom), sicer je napis odrezan */
+@media (orientation: landscape) and (max-height: 520px) {
+  .tiles-big .tile { flex-direction: column; padding: 6px 4px 8px; gap: 2px; }
+  .tiles-big .tile-art { flex: 1 1 0; height: auto; aspect-ratio: auto; width: 100%; }
+  .tile-big .tile-label { flex: none; font-size: clamp(15px, 2.4vw, 26px); }
 }

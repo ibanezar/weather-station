@@ -17,6 +17,7 @@ export const MIX_SUB = 'vse';
 export const CATS: Cat[] = [
   { id: 'zivali', name: 'ŽIVALI', color: '#4F9D69', dark: '#35764D', tint: '#E1F2E5', sub: SUBS, ready: true },
   { id: 'junaki', name: 'JUNAKI', color: '#5BA8D9', dark: '#3A83B3', tint: '#DDEEF8', ready: true },
+  { id: 'branje', name: 'BRANJE', color: '#8DB63C', dark: '#668C1F', tint: '#EBF3D2', ready: true },
   { id: 'narava', name: 'NARAVA', color: '#3FA7A0', dark: '#2B807A', tint: '#D8F0EE', ready: true },
   { id: 'stevila', name: 'ŠTEVILA', color: '#F29E4C', dark: '#C97A2C', tint: '#FDEBD3', ready: true },
   { id: 'barve', name: 'BARVE IN OBLIKE', color: '#9B7EDE', dark: '#7658BC', tint: '#EBE3FA', ready: true },

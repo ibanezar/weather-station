@@ -67,6 +67,15 @@ const TILES: Record<string, () => ReactNode> = {
       <path d="M20 184 L180 184" stroke="#3C4A52" strokeWidth={8} strokeLinecap="round" />
     </g>
   ),
+  branje: () => (
+    <g>
+      <Disc c="#fff" />
+      <Digit x={28} y={38} ch="A" bg="#E0689A" />
+      <Digit x={74} y={70} ch="B" bg="#5BA8D9" />
+      <Digit x={120} y={102} ch="C" bg="#F29E4C" />
+      <path d="M30 160 H170" stroke={INK} strokeWidth={6} strokeLinecap="round" opacity={0.25} />
+    </g>
+  ),
   anglescina: () => (
     <g>
       <Disc c="#fff" />
