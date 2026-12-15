@@ -109,6 +109,15 @@ jobs:
       - name: Test »Sonce v dolini« in »Jutro v dolini« (obzorje, sončna pot, zamik, zapis 5-minutnih meritev)
         run: python3 tools/test_sonce.py
 
+      - name: Test animacije »Najkrajši dan« (številke proti strani Sonce v dolini)
+        run: python3 tools/test_sonce_animacija.py
+
+      - name: Test animacije Ursidov (luna proti IMO, JS ↔ Python pretvorba koordinat)
+        run: python3 tools/test_ursidi_animacija.py
+
+      - name: Test kartic za FB/IG (Sonce v dolini, Ursidi)
+        run: python3 tools/test_sonce_ursidi_cards.py
+
       - name: Test strani o velikem vremenu (indeksi, stratosfera, prah, sinoptična karta)
         run: python3 tools/test_atmos.py
 
