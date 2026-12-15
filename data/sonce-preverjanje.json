@@ -1,15 +1,15 @@
 {
- "generated": "2026-12-14",
+ "generated": "2026-12-15",
  "dni_v_zapisu": 119,
  "jutro": {
-  "n": 76,
-  "mediana_min": 136.5,
-  "mad_min": 33.5,
+  "n": 75,
+  "mediana_min": 137.5,
+  "mad_min": 33.0,
   "min_min": 29.5,
   "max_min": 278.5
  },
  "vecer": {
-  "n": 77,
+  "n": 76,
   "mediana_min": -66.5,
   "mad_min": 35.0,
   "min_min": -172.5,
