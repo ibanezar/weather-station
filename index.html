@@ -14,6 +14,10 @@ if(m==='simple')document.documentElement.dataset.mode='simple';
 /* Ponudba izbire pogleda (#mode-intro) mora biti vidna že ob prvem izrisu — prej jo je
    pokazal app.js po nalaganju in je vso stran potisnila ~380 px navzdol (CLS 0,28). */
 if(!m&&!localStorage.getItem('wx-mode-intro'))document.documentElement.dataset.modeIntro='1';}catch(e){}})();</script>
+<!-- Televizorji (Opera TV/OMI, Tizen, webOS, VIDAA, HbbTV, Chromecast): naslovnica je zanje pretežka (karte, platna,
+     ~60 klicev na nalaganje) in se v starih TV-brskalnikih ponavlja na ~4 s: 15. 12. 2026 je en televizor naredil skoraj vse
+     zahteve na worker (~1.850/min). Stran /tv/ je napisana za televizorje (ES5, ~5 klicev na 5–30 min). Izhod: ?tv=0. -->
+<script>(function(){try{if(/OMI\/|SmartTV|SMART-TV|HbbTV|Tizen|Web0S|webOS|NetCast|VIDAA|CrKey/i.test(navigator.userAgent)&&!/[?&]tv=0(&|$)/.test(location.search))location.replace('/tv/');}catch(e){}})();</script>
 <!-- Google Tag Manager + gtag.js: skripti (~290 KiB, večinoma neuporabljen JS) se naložita
      šele ob prvi interakciji ali 5 s po nalaganju strani, ne med prvim izrisom — sicer se
      borita z app.js za glavno nit (PageSpeed: TBT, INP). dataLayer in gtag() obstajata takoj,

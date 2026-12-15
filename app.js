@@ -18794,7 +18794,31 @@ function initMoreToggle(){
   let saved=null;try{saved=localStorage.getItem('wx-more-open');}catch(_){}
   if(saved==='1')set(true,false);
 }
+// Zaščita pred zanko ponovnih zagonov (15. 12. 2026): en televizor je stran znova zagnal vsake ~4 s (~1.850 zahtev na minuto
+// na worker, ki se plačuje po zahtevah). Če se stran v eni minuti zažene 8-krat ali več, ustavimo vse omrežne klice za
+// 10 min. Zahteva localStorage; brez njega zaščita ne deluje (stran se obnaša kot prej).
+function _wxLoopGuard(){
+  try{
+    const now=Date.now();
+    const a=JSON.parse(localStorage.getItem('wx-starts')||'[]').filter(t=>now-t<60000);
+    a.push(now);localStorage.setItem('wx-starts',JSON.stringify(a.slice(-20)));
+    let until=+localStorage.getItem('wx-loop-until')||0;
+    if(a.length>=8&&now>=until){until=now+10*60000;localStorage.setItem('wx-loop-until',String(until));}
+    if(now<until){
+      window._wxLoop=true;
+      const d=document.createElement('div');
+      d.setAttribute('role','status');
+      d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#7c2d12;color:#fff;padding:.7rem 1rem;font:14px/1.4 sans-serif;text-align:center';
+      d.innerHTML='Stran se je prehitro znova nalagala, zato je osveževanje podatkov začasno ustavljeno. <a href="#" style="color:#fff;text-decoration:underline">Poskusi znova</a>';
+      d.querySelector('a').addEventListener('click',e=>{e.preventDefault();try{localStorage.removeItem('wx-loop-until');localStorage.removeItem('wx-starts');}catch(_){}location.reload();});
+      (document.body||document.documentElement).appendChild(d);
+      return true;
+    }
+  }catch(_){}
+  return false;
+}
 async function init(){
+  if(_wxLoopGuard())return;
   // ── Synchronous setup (no network) — each call guarded so a crash in one
   // widget (e.g. canvas unavailable in Facebook IAB) never blocks fetchCurrent.
   try{initModeUI();}catch(_){}
@@ -18890,7 +18914,7 @@ async function init(){
 function _bgPollWanted(){try{return localStorage.getItem('wx-notif')==='on';}catch(_){return false;}}
 function _pollVisible(fn,ms){
   let last=Date.now();
-  const run=()=>{last=Date.now();return fn();};
+  const run=()=>{if(window._wxLoop)return;last=Date.now();return fn();};
   setInterval(()=>{if(!document.hidden||_bgPollWanted())run();},ms);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last>=ms)run();});
 }
