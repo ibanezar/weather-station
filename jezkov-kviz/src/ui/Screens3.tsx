@@ -5,9 +5,9 @@ import { Art } from '../art/art';
 import { Reward, KINDS, type RewardKind } from '../art/rewards';
 import { CATS } from '../data/categories';
 import { QUESTIONS } from '../data/questions';
-import { DEFAULTS, today, type Saved, type Settings } from '../logic/store';
+import { DEFAULTS, LEVEL_NAMES, today, type Saved, type Settings } from '../logic/store';
 import { FAMILY } from '../data/family';
-import { HomeButton, PikHero } from './common';
+import { HomeButton, PikHero, Stars } from './common';
 import { useLock } from './Lock';
 import { clearDrawings, countDrawings } from '../logic/gallery';
 
@@ -221,6 +221,7 @@ export function ParentScreen({ saved, setSaved, onHome }: { saved: Saved; setSav
             <div className="stat"><b>{saved.total}</b><span>KROGOV SKUPAJ</span></div>
             <div className="stat"><b>{saved.forest.length}</b><span>NAGRAD V GOZDU</span></div>
             <div className="stat"><b>{nDraw ?? 0}</b><span>RISB V GALERIJI</span></div>
+            <div className="stat"><b>{saved.written.length}</b><span>NAPISANIH ČRK, ŠTEVIL IN IMEN</span></div>
           </div>
         </section>
         <section className="psec">
@@ -245,6 +246,14 @@ export function ParentScreen({ saved, setSaved, onHome }: { saved: Saved; setSav
             <div className="seg" role="group" aria-label="KROGOV NA DAN">
               {[2, 3, 4, 5].map((n) => (
                 <button key={n} className={saved.settings.rounds === n ? 'on' : ''} aria-pressed={saved.settings.rounds === n} onClick={() => set({ rounds: n })}>{n}</button>
+              ))}
+            </div>
+          </div>
+          <div className="prow">
+            <div className="plabel">TEŽAVNOST (KVIZ IN PISANJE)</div>
+            <div className="seg" role="group" aria-label="TEŽAVNOST">
+              {([1, 2, 3] as const).map((n) => (
+                <button key={n} className={`lvl-opt ${saved.level === n ? 'on' : ''}`} aria-pressed={saved.level === n} onClick={() => setSaved({ ...saved, level: n })}><Stars n={n} h={16} /><span>{LEVEL_NAMES[n]}</span></button>
               ))}
             </div>
           </div>
