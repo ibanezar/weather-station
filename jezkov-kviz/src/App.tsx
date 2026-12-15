@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import { Forest } from './ui/Forest';
+import { TimeBar, TimeUp, usePlayTimer } from './ui/TimeBar';
 import { Leaves } from './ui/Leaves';
 import { Pik } from './art/pik';
 import { HomeButton, LevelButton, PikHero } from './ui/common';
@@ -198,6 +199,7 @@ export default function App() {
   const setSaved = useCallback((s: Saved) => { setSavedState(s); save(s); }, []);
   const go = useCallback((s: Screen) => setScreen((cur) => (JSON.stringify(cur) === JSON.stringify(s) ? cur : s)), []);
   const home = useCallback(() => setScreen({ n: 'start' }), []);
+  const timer = usePlayTimer(saved.settings.limit);
 
   useEffect(() => { document.documentElement.dataset.calm = saved.settings.calm ? '1' : '0'; }, [saved.settings.calm]);
 
@@ -218,7 +220,7 @@ export default function App() {
   else if (screen.n === 'break') body = <BreakScreen onNext={() => go({ n: roundsToday() >= saved.settings.rounds ? 'sleep' : 'pick' } as Screen)} onHome={home} />;
   else if (screen.n === 'sleep') body = <SleepScreen onHome={home} />;
   else if (screen.n === 'forest') body = <MyForestScreen saved={saved} onHome={home} />;
-  else if (screen.n === 'parent') body = <ParentScreen saved={saved} setSaved={setSaved} onHome={home} />;
+  else if (screen.n === 'parent') body = <ParentScreen saved={saved} setSaved={setSaved} onHome={home} used={timer.used} bonus={timer.bonus} />;
   else if (screen.n === 'pick') body = <PickScreen saved={saved} setSaved={setSaved} onPick={(c) => (c.sub ? go({ n: 'sub' }) : c.ready ? go({ n: 'quiz', cat: c.id, key: Date.now() }) : go({ n: 'soon', cat: c.id }))} />;
   else if (screen.n === 'sub') body = <SubScreen saved={saved} setSaved={setSaved} onSub={(s) => go({ n: 'quiz', cat: 'zivali', sub: s.id, key: Date.now() })} />;
   else if (screen.n === 'soon') body = <SoonScreen cat={catById(screen.cat)} />;
@@ -229,9 +231,13 @@ export default function App() {
 
   return (
     <div className="app">
-      <Forest night={screen.n === 'sleep'} />
-      {body}
-      {(screen.n === 'pick' || screen.n === 'sub' || screen.n === 'soon') && <HomeButton onHome={home} />}
+      <TimeBar rem={timer.rem} total={(saved.settings.limit + timer.bonus) * 60} />
+      <div className="playfield">
+        <Forest night={screen.n === 'sleep'} />
+        {body}
+        {(screen.n === 'pick' || screen.n === 'sub' || screen.n === 'soon') && <HomeButton onHome={home} />}
+      </div>
+      {timer.rem <= 0 && <TimeUp onExtend={timer.extend} />}
     </div>
   );
 }

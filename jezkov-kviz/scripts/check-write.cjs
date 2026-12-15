@@ -11,6 +11,8 @@ const LVL = Object.fromEntries(QS.map((q) => [q.id, q.lvl]));
 let fails = 0; const bad = (m) => { fails++; console.log('NAPAKA', m); };
 
 async function openApp(p) {
+  // dolgi pregledi ne smejo naleteti na dnevno omejitev igranja
+  await p.addInitScript(() => { try { localStorage.setItem('jezkov-kviz-cas', JSON.stringify({ day: new Date().toLocaleDateString('sv-SE'), used: 0, bonus: 100000 })); } catch (e) {} });
   await p.goto(URL); await p.waitForSelector('.lock-screen, .start');
   if (await p.$('.lock-screen')) { await p.fill('.lock-input', PW); await p.click('.lock-go'); await p.waitForSelector('.start', { timeout: 20000 }); }
   await p.waitForTimeout(500);

@@ -6,7 +6,7 @@ import { decryptPortraits, deriveKey, forgetKey, loadPack, rememberKey, restoreK
 
 const PortraitCtx = createContext<Record<string, string>>({});
 export const usePortraits = () => useContext(PortraitCtx);
-const LockCtx = createContext<{ canLock: boolean; lock: () => void }>({ canLock: false, lock: () => {} });
+const LockCtx = createContext<{ canLock: boolean; lock: () => void; hasPassword: boolean; verify: (pw: string) => Promise<boolean> }>({ canLock: false, lock: () => {}, hasPassword: false, verify: async () => false });
 export const useLock = () => useContext(LockCtx);
 
 const MAX_FAILS = 5, PENALTY_S = 30;
@@ -94,10 +94,16 @@ export function LockGate({ children }: { children: ReactNode }) {
   }, [show]);
 
   const lock = useCallback(() => { forgetKey(); show({}); setState('locked'); }, [show]);
+  /** Preveri geslo (npr. za podaljšanje časa igranja), ne da bi karkoli odklenilo ali shranilo. */
+  const verify = useCallback(async (pw: string) => {
+    const p = pack.current;
+    if (!p) return false;
+    try { return await verifyKey(await deriveKey(pw, p), p); } catch { return false; }
+  }, []);
 
   return (
     <PortraitCtx.Provider value={urls}>
-      <LockCtx.Provider value={{ canLock: !!pack.current, lock }}>
+      <LockCtx.Provider value={{ canLock: !!pack.current, lock, hasPassword: !!pack.current, verify }}>
         {state === 'open' ? children : (
           <div className="app">
             <Forest night={false} />
