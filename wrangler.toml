@@ -113,5 +113,17 @@ IDENTIFY_DAILY_CAP = "50"
 # padavinsko karto — rr24h je zapolnjen samo v jutranji meritvi (8:00 CEST), zato
 # karta ne more več čakati na GitHubov cron, ki zamuja 5-7 ur. Glej
 # _cronSnapshotArsoRr24h() v worker.js.
+# Workers Logs (vklopljeno 15. 12. 2026 za razčlenitev zahtev po poti, zaradi znižanja stroškov Workers).
+# Brez tega bi vsak `wrangler deploy` prepisal nastavitev iz nadzorne plošče. Vzorčenje 10 %: pri ~1 M zahtev
+# na dan bi 100 % pomenilo ~30 M dogodkov na mesec in preseglo vključenih 20 M (doplačilo). Za razvrstitev poti
+# zadošča vzorec; števila pomnoži z 10.
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
+invocation_logs = true
+head_sampling_rate = 0.1
+
 [triggers]
 crons = ["*/5 * * * *", "2-59/5 * * * *", "10,40 4-5 * * *", "5 2 * * *", "30 6-7 * * *"]
