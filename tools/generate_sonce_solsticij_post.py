@@ -126,68 +126,68 @@ def build_article():
     pv_dates = f'{pv["generated"][8:10].lstrip("0")}. {pv["generated"][5:7].lstrip("0")}. {pv["generated"][:4]}'
 
     lead = (f"Po koledarju ima 21. december {cal} sonca. V Rečici ga je po mojem izračunu ob jasnem nebu {sa.dur(rec['min'])}, v Lučah {sa.dur(luc['min'])}, "
-            "v Solčavi pa nič: greben na jugu je višji od sonca. Koledar namreč predpostavlja ravno obzorje, dolina pa ga nima.")
+            "v Solčavi pa nič – tam je južni greben višji od sonca. Koledar namreč predpostavlja ravno obzorje, dolina pa ga nima.")
 
     p1 = [
-        "Kratek odgovor: koledarski vzhod in zahod veljata za ravno obzorje, v Zgornji Savinjski dolini pa sonce na vzhodu in zahodu zakrivajo hribi. "
-        f"Na najkrajši dan v letu je to še posebej opazno, ker je sonce opoldne v Rečici le {sa.nf(el_dec, 0)}° nad obzorjem (21. junija {sa.nf(el_jun, 0)}°).",
-        f"Tabela kaže izračun za sedem krajev: prvi in zadnji žarek, skupno trajanje in razpon, če je obzorje {sa.nf(sa.OFFSET_DEG)}° nižje ali višje od izračunanega.",
+        "Kratek odgovor: koledarski vzhod in zahod veljata za ravno obzorje, v Zgornji Savinjski dolini pa sonce ob vzhodu in zahodu zakrivajo hribi. "
+        f"Na najkrajši dan v letu je to še posebej opazno, saj je sonce opoldne v Rečici le {sa.nf(el_dec, 0)}° nad obzorjem (21. junija pa {sa.nf(el_jun, 0)}°).",
+        f"Tabela prikazuje izračun za sedem krajev: čas prvega in zadnjega žarka, skupno trajanje sončnega obsevanja ter razpon, če bi bilo obzorje {sa.nf(sa.OFFSET_DEG)}° nižje ali višje od izračunanega.",
         table(D),
-        f"Najbolje jo odnese dno doline: Rečica ima {sa.dur(rec['min'])}, kar je {sa.dur(diff)} manj od koledarja. "
-        f"V Gornjem Gradu sonce po izračunu posije v dveh odsekih, razpon pa je zelo velik ({sa.dur(gg['lo'])}–{sa.dur(gg['hi'])}), zato je tam številka najmanj zanesljiva.",
+        f"Najbolje jo odnese dno doline: v Rečici je sonca {sa.dur(rec['min'])}, kar je {sa.dur(diff)} manj kot po koledarju. "
+        f"V Gornjem Gradu po izračunu posije v dveh ločenih obdobjih. Razpon je tam zelo velik (od {sa.dur(gg['lo'])} do {sa.dur(gg['hi'])}), zato je ta ocena najmanj zanesljiva.",
     ]
 
     p2 = [
-        "Animacija prikazuje pogled proti jugu. Vodoravno je smer neba (vzhod levo, zahod desno), navpično višina nad obzorjem. "
-        "Temna silhueta je obzorje, kot ga vidi dno doline, sonce pa se giblje po izračunani poti. Rumeni trak spodaj kaže, kdaj sije.",
+        "Animacija prikazuje pogled proti jugu. Vodoravno je prikazana smer neba (vzhod je levo, zahod desno), navpično pa višina nad obzorjem. "
+        "Temna silhueta prikazuje obzorje, kot ga vidi opazovalec z dna doline, sonce pa se giblje po izračunani poti. Rumeni trak na dnu kaže, kdaj sonce sije.",
         sa.inline_html(D),
     ]
 
     p3 = [
-        f"Sonce je pozimi nizko, zato ga zakrije že razmeroma nizek hrib. Obzorje v Rečici je v smereh od vzhoda do zahoda visoko od {sa.nf(hmin, 0)}° do {sa.nf(hmax, 0)}°, "
-        f"sonce pa 21. decembra opoldne doseže le {sa.nf(el_dec, 0)}°.",
-        "Obzorje sem izračunal iz digitalnega modela površja Copernicus DEM (ločljivost 30 m). Model vključuje teren in gozd, najbližjih 150 m žarka pa sem izpustil, "
-        "da hiše in sosednja drevesa ne zakrijejo vsega. Zato je pri vsaki številki razpon, ki je moja ocena občutljivosti, ne statistični interval.",
+        f"Pozimi je sonce nizko, zato ga lahko zakrije že razmeroma nizek hrib. Obzorje v Rečici je v različnih smereh med vzhodom in zahodom visoko od {sa.nf(hmin, 0)}° do {sa.nf(hmax, 0)}°, "
+        f"sonce pa 21. decembra opoldne doseže le {sa.nf(el_dec, 0)}° višine.",
+        "Obzorje sem izračunal iz digitalnega modela površja Copernicus DEM (ločljivost 30 m). Model vključuje teren in gozd. Najbližjih 150 m žarka sem izpustil, "
+        "da hiše in bližnja drevesa ne bi zakrila celotnega pogleda. Zato je pri vsaki številki naveden razpon. Gre za mojo oceno občutljivosti, ne za statistični interval.",
     ]
 
     p4 = [
-        f"Po izračunu sonce v Solčavi ne posije od {dm(run[0])} do {dm(run[1])}: {sa.dni(run[2])}. "
-        f"Opoldne je sonce {sa.nf(D['noon']['el'], 0)}° nad obzorjem, greben v isti smeri pa {sa.nf(D['noon']['ridge'], 0)}° visok. "
-        f"Pri obzorju {sa.nf(sa.OFFSET_DEG)}° nižje bi to obdobje trajalo {sa.dni(run_lo[2])}, pri obzorju {sa.nf(sa.OFFSET_DEG)}° višje {sa.dni(run_hi[2])}.",
-        f"Prvi dan s soncem je po izračunu {dm(back)}: od {hh(first_day['first'])} do {hh(first_day['last'])}, skupaj {sa.dur(first_day['sun_min'])}. "
-        f"Izračun velja za točko, ki sem jo izbral za Solčavo ({by['solcava']['elev']}{NBSP}m). Posamezne domačije više na pobočju imajo drugačno obzorje, zato jih ta številka ne opisuje.",
+        f"Po izračunu sonce v Solčavi ne posije od {dm(run[0])} do {dm(run[1])}, skupaj {sa.dni(run[2])}. "
+        f"Opoldne je sonce {sa.nf(D['noon']['el'], 0)}° nad obzorjem, greben v isti smeri pa sega do višine {sa.nf(D['noon']['ridge'], 0)}°. "
+        f"Če bi bilo obzorje {sa.nf(sa.OFFSET_DEG)}° nižje, bi to obdobje trajalo {sa.dni(run_lo[2])}, če bi bilo {sa.nf(sa.OFFSET_DEG)}° višje, pa {sa.dni(run_hi[2])}.",
+        f"Prvi dan, ko sonce znova posije, je po izračunu {dm(back)}. Takrat je nad grebenom od {hh(first_day['first'])} do {hh(first_day['last'])}, skupaj {sa.dur(first_day['sun_min'])}. "
+        f"Izračun velja za izbrano točko v Solčavi ({by['solcava']['elev']}{NBSP}m). Posamezne domačije višje na pobočju imajo drugačno obzorje, zato se ta številka ne nanaša nanje.",
     ]
 
     vp_text = (
-        f"Sosednja postaja Varpolje (IREICA7) naj bi pokazala, ali je senca lokalna. Imam {vp['jutro']['n']} jutr z zapisom obeh postaj, za razsodbo jih potrebujem {vp['min_dni']}."
+        f"Sosednja postaja Varpolje (IREICA7) naj bi pomagala ugotoviti, ali je senca lokalna. Za zdaj imam {vp['jutro']['n']} juter z zapisi obeh postaj, za zanesljivejšo primerjavo pa jih potrebujem {vp['min_dni']}."
         if vp.get("razsodba") is None else
         f"Primerjava s sosednjo postajo Varpolje (IREICA7), ki kaže, ali je senca lokalna, je končana. Rezultat je na strani {a('/sonce-v-dolini/', 'Sonce v dolini')}.")
     omej = [
         "<ul>"
-        "<li><strong>Jasno nebo.</strong> Izračun predpostavlja, da oblakov ni. Oblačnost in jutranja megla lahko sončne ure zmanjšajo; meglo obravnavata strani "
+        "<li><strong>Jasno nebo.</strong> Izračun predpostavlja, da ni oblakov. Oblačnost in jutranja megla lahko število sončnih ur zmanjšata. Meglo obravnavata strani "
         f"{a('/jutro-v-dolini/', 'Jutro v dolini')} in {a('/zima/', 'Zima')}.</li>"
-        f"<li><strong>Razpon ni interval zaupanja.</strong> Površinski model vključuje gozd, zato obzorje ni natančno. Razpon ±{sa.nf(sa.OFFSET_DEG)}° je moja ocena občutljivosti.</li>"
-        f"<li><strong>Meritve s postajo se z izračunom ne ujemajo.</strong> Na IREICA1 zaznani skok sončnega sevanja (to je moja heuristika, ne uradna meritev) pride zjutraj v mediani {r0(mj['mediana_min'])} minut "
-        f"po izračunanem prvem žarku ({mj['n']} jutr), zvečer pa {r0(-mv['mediana_min'])} minut pred izračunanim zadnjim ({mv['n']} večerov; stanje {pv_dates}). "
-        "Vzroka ne poznam. Domnevam senco bližnjega objekta ali drevesa ob senzorju, vendar tega nisem dokazal, zato obzorja po tej razliki ne popravljam.</li>"
+        f"<li><strong>Razpon ni interval zaupanja.</strong> Model površja vključuje tudi gozd, zato obzorje ni določeno povsem natančno. Razpon ±{sa.nf(sa.OFFSET_DEG)}° je moja ocena občutljivosti.</li>"
+        f"<li><strong>Meritve s postaje se ne ujemajo z izračunom.</strong> Na postaji IREICA1 se zaznani skok sončnega sevanja (to je moja hevristika, ne uradna meritev) zjutraj pojavi z mediano {r0(mj['mediana_min'])} minut "
+        f"po izračunanem prvem žarku ({mj['n']} juter), zvečer pa z mediano {r0(-mv['mediana_min'])} minut pred izračunanim zadnjim žarkom ({mv['n']} večerov; stanje {pv_dates}). "
+        "Vzroka ne poznam. Domnevam, da gre za senco bližnjega objekta ali drevesa ob senzorju, vendar tega nisem dokazal. Zato obzorja na podlagi te razlike ne popravljam.</li>"
         f"<li><strong>Neodvisna primerjava še ni končana.</strong> {vp_text}</li>"
-        "<li><strong>Ena točka na kraj.</strong> Izračun velja za središče kraja. Obzorje na pobočju ali ob grebenu je drugačno.</li>"
-        f"<li><strong>Obzorje je posnetek.</strong> Podatke o terenu sem izračunal {hz['generated'][8:10].lstrip('0')}. {hz['generated'][5:7].lstrip('0')}. {hz['generated'][:4]}; "
-        "gozd, ki se spremeni ali poseka, model površja ne zajame.</li>"
+        "<li><strong>Ena točka na kraj.</strong> Izračun velja za izbrano točko v kraju. Obzorje na pobočju ali ob grebenu je lahko drugačno.</li>"
+        f"<li><strong>Obzorje je posnetek.</strong> Podatke o terenu sem izračunal {hz['generated'][8:10].lstrip('0')}. {hz['generated'][5:7].lstrip('0')}. {hz['generated'][:4]}. "
+        "Sprememb gozda, na primer zaradi poseka ali rasti dreves, model površja ne zajame sproti.</li>"
         "</ul>",
     ]
 
     p6 = [
-        "Za svoj kraj in dan izberite izračun v orodju " + a("/sonce-v-dolini/", "Sonce v dolini") + ": kaže prvi in zadnji žarek, ure sonca in dneve brez sonca za vseh sedem krajev. "
+        "V orodju " + a("/sonce-v-dolini/", "Sonce v dolini") + " izberite svoj kraj in dan. Orodje prikazuje prvi in zadnji žarek, število sončnih ur ter dneve brez sonca za vseh sedem krajev. "
         "Koliko sonca je v dolini dejansko posijalo glede na dolžino dneva in oblačnost, sem poleti analiziral v članku " + a("/blog/koliko-sonca-smo-dejansko-ujeli-v-zgornji-savinjski-dolini-t-0722.html", "Koliko sonca smo dejansko ujeli v Zgornji Savinjski dolini ta teden") + ".",
-        '<p class="vs-note" style="margin-top:1.5rem"><strong>Uporaba vsebine:</strong> Besedilo, grafe in podatke lahko povzemate le ob navedbi avtorja (Filip Eremita, Meteorec) in neposredne povezave na ta članek. '
+        '<p class="vs-note" style="margin-top:1.5rem"><strong>Uporaba vsebine:</strong> Besedilo, grafe in podatke lahko povzemate le ob navedbi avtorja (Filip Eremita, Meteorec) in neposredne povezave do tega članka. '
         'Za prepis ali vdelavo grafov in izračunov se predhodno dogovorite z avtorjem.</p>',
     ]
 
-    title = f"Najkrajši dan: Rečica {sa.dur(rec['min'])} sonca, Solčava nič".replace(NBSP, " ")
+    title = f"Najkrajši dan: v Rečici {sa.dur(rec['min'])} sonca, v Solčavi nič".replace(NBSP, " ")
     assert len(title) <= 60, (len(title), title)
-    desc = (f"Koledar pravi {cal} sonca, dolina ga dobi manj: Rečica {sa.dur(rec['min'])}, Luče {sa.dur(luc['min'])}, Solčava nič. "
-            "Izračun za jasno nebo, animacija in sedem krajev.").replace(NBSP, " ")
+    desc = (f"Koledar pravi {cal} sonca, dolina ga dobi manj: v Rečici {sa.dur(rec['min'])}, v Lučah {sa.dur(luc['min'])}, v Solčavi nič. "
+            "Izračun za jasno nebo in animacija.").replace(NBSP, " ")
     assert len(desc) <= 160, (len(desc), desc)
 
     sections = [
@@ -208,7 +208,7 @@ def build_article():
         "lead": lead, "sections": sections, "callout": None,
         "sources_note": ("Položaj sonca: algoritem NOAA/Meeus. Obzorje: Copernicus DEM GLO-30 (© DLR e.V. 2010–2014 in © Airbus Defence and Space GmbH 2014–2018, "
                          "na voljo prek Evropske komisije), izračun v data/horizons.json. Preverjanje s postajo: IREICA1 (data/sonce-preverjanje.json) in IREICA7, Varpolje (data/sonce-varpolje.json). "
-                         "Izračun velja za jasno nebo in ni meritev ali napoved vremena."),
+                         "Izračun velja za jasno nebo in ni meritev ali vremenska napoved."),
     }
 
 

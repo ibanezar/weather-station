@@ -1,15 +1,15 @@
-Najkrajši dan: Rečica 7 h 16 min sonca, Solčava nič
+Najkrajši dan: v Rečici 7 h 16 min sonca, v Solčavi nič
 
-META OPIS: Koledar pravi 8 h 36 min sonca, dolina ga dobi manj: Rečica 7 h 16 min, Luče 3 h 44 min, Solčava nič. Izračun za jasno nebo, animacija in sedem krajev.
+META OPIS: Koledar pravi 8 h 36 min sonca, dolina ga dobi manj: v Rečici 7 h 16 min, v Lučah 3 h 44 min, v Solčavi nič. Izračun za jasno nebo in animacija.
 
 UVOD
-Po koledarju ima 21. december 8 h 36 min sonca. V Rečici ga je po mojem izračunu ob jasnem nebu 7 h 16 min, v Lučah 3 h 44 min, v Solčavi pa nič: greben na jugu je višji od sonca. Koledar namreč predpostavlja ravno obzorje, dolina pa ga nima.
+Po koledarju ima 21. december 8 h 36 min sonca. V Rečici ga je po mojem izračunu ob jasnem nebu 7 h 16 min, v Lučah 3 h 44 min, v Solčavi pa nič – tam je južni greben višji od sonca. Koledar namreč predpostavlja ravno obzorje, dolina pa ga nima.
 
 01 — ODGOVOR -- V Rečici 7 h 16 min sonca, v Solčavi nič
 
-Kratek odgovor: koledarski vzhod in zahod veljata za ravno obzorje, v Zgornji Savinjski dolini pa sonce na vzhodu in zahodu zakrivajo hribi. Na najkrajši dan v letu je to še posebej opazno, ker je sonce opoldne v Rečici le 20° nad obzorjem (21. junija 67°).
+Kratek odgovor: koledarski vzhod in zahod veljata za ravno obzorje, v Zgornji Savinjski dolini pa sonce ob vzhodu in zahodu zakrivajo hribi. Na najkrajši dan v letu je to še posebej opazno, saj je sonce opoldne v Rečici le 20° nad obzorjem (21. junija pa 67°).
 
-Tabela kaže izračun za sedem krajev: prvi in zadnji žarek, skupno trajanje in razpon, če je obzorje 1,5° nižje ali višje od izračunanega.
+Tabela prikazuje izračun za sedem krajev: čas prvega in zadnjega žarka, skupno trajanje sončnega obsevanja ter razpon, če bi bilo obzorje 1,5° nižje ali višje od izračunanega.
 
 Sonce 21. decembra po krajih: izračun za jasno nebo
 Kraj | Prvi žarek | Zadnji žarek | Ure sonca | Razpon ±1,5° |
@@ -30,53 +30,53 @@ Solčava 644 m | sonce ne preseže grebena | 0 min | 0 min |
 
 Koledar ravno obzorje | 7.41 | 16.17 | 8 h 36 min | — |
 
-Najbolje jo odnese dno doline: Rečica ima 7 h 16 min, kar je 1 h 20 min manj od koledarja. V Gornjem Gradu sonce po izračunu posije v dveh odsekih, razpon pa je zelo velik (1 h 13 min–4 h 44 min), zato je tam številka najmanj zanesljiva.
+Najbolje jo odnese dno doline: v Rečici je sonca 7 h 16 min, kar je 1 h 20 min manj kot po koledarju. V Gornjem Gradu po izračunu posije v dveh ločenih obdobjih. Razpon je tam zelo velik (od 1 h 13 min do 4 h 44 min), zato je ta ocena najmanj zanesljiva.
 
 02 — ANIMACIJA -- Kako hribi zakrijejo sonce: 44 sekund
 
-Animacija prikazuje pogled proti jugu. Vodoravno je smer neba (vzhod levo, zahod desno), navpično višina nad obzorjem. Temna silhueta je obzorje, kot ga vidi dno doline, sonce pa se giblje po izračunani poti. Rumeni trak spodaj kaže, kdaj sije.
+Animacija prikazuje pogled proti jugu. Vodoravno je prikazana smer neba (vzhod je levo, zahod desno), navpično pa višina nad obzorjem. Temna silhueta prikazuje obzorje, kot ga vidi opazovalec z dna doline, sonce pa se giblje po izračunani poti. Rumeni trak na dnu kaže, kdaj sonce sije.
 
 Izračun, ne meritev: položaj sonca (NOAA) in obzorje iz modela terena (Copernicus DEM) za jasno nebo. Oblačnost in megla nista vključeni. Brez zvoka.
 
-Po koledarju sonce 21. decembra vzide ob 7.41 in zaide ob 16.17: 8 h 36 min.
+Po koledarju sonce 21. decembra vzide ob 7.41 in zaide ob 16.17: dan ima 8 h 36 min sonca.
 
-V Rečici ga zakrivajo hribi. Prvi žarek pride ob 8.13, zadnji ob 15.29: skupaj 7 h 16 min.
+V Rečici ga zakrivajo hribi. Prvi žarek posije ob 8.13, zadnji pa ob 15.29: skupaj 7 h 16 min.
 
-V Lučah sonce posije od 9.50 do 13.34: 3 h 44 min.
+V Lučah sonce posije od 9.50 do 13.34: skupaj 3 h 44 min.
 
-V Solčavi je greben proti jugu višji od sonca. Brez sonca je 60 dni, od 22. 11. do 20. 1.
+V Solčavi je greben proti jugu višji od sonca. Po izračunu je kraj brez sonca 60 dni, od 22. 11. do 20. 1.
 
 03 — VZROK -- Zakaj ga zakrije že nizek hrib
 
-Sonce je pozimi nizko, zato ga zakrije že razmeroma nizek hrib. Obzorje v Rečici je v smereh od vzhoda do zahoda visoko od 3° do 14°, sonce pa 21. decembra opoldne doseže le 20°.
+Pozimi je sonce nizko, zato ga lahko zakrije že razmeroma nizek hrib. Obzorje v Rečici je v različnih smereh med vzhodom in zahodom visoko od 3° do 14°, sonce pa 21. decembra opoldne doseže le 20° višine.
 
-Obzorje sem izračunal iz digitalnega modela površja Copernicus DEM (ločljivost 30 m). Model vključuje teren in gozd, najbližjih 150 m žarka pa sem izpustil, da hiše in sosednja drevesa ne zakrijejo vsega. Zato je pri vsaki številki razpon, ki je moja ocena občutljivosti, ne statistični interval.
+Obzorje sem izračunal iz digitalnega modela površja Copernicus DEM (ločljivost 30 m). Model vključuje teren in gozd. Najbližjih 150 m žarka sem izpustil, da hiše in bližnja drevesa ne bi zakrila celotnega pogleda. Zato je pri vsaki številki naveden razpon. Gre za mojo oceno občutljivosti, ne za statistični interval.
 
 04 — SOLČAVA -- V Solčavi sonca ni 60 dni
 
-Po izračunu sonce v Solčavi ne posije od 22. 11. do 20. 1.: 60 dni. Opoldne je sonce 20° nad obzorjem, greben v isti smeri pa 27° visok. Pri obzorju 1,5° nižje bi to obdobje trajalo 46 dni, pri obzorju 1,5° višje 72 dni.
+Po izračunu sonce v Solčavi ne posije od 22. 11. do 20. 1., skupaj 60 dni. Opoldne je sonce 20° nad obzorjem, greben v isti smeri pa sega do višine 27°. Če bi bilo obzorje 1,5° nižje, bi to obdobje trajalo 46 dni, če bi bilo 1,5° višje, pa 72 dni.
 
-Prvi dan s soncem je po izračunu 21. 1.: od 10.47 do 11.04, skupaj 17 min. Izračun velja za točko, ki sem jo izbral za Solčavo (644 m). Posamezne domačije više na pobočju imajo drugačno obzorje, zato jih ta številka ne opisuje.
+Prvi dan, ko sonce znova posije, je po izračunu 21. 1.. Takrat je nad grebenom od 10.47 do 11.04, skupaj 17 min. Izračun velja za izbrano točko v Solčavi (644 m). Posamezne domačije višje na pobočju imajo drugačno obzorje, zato se ta številka ne nanaša nanje.
 
 05 — OMEJITVE -- Česa izračun ne pove?
 
-Jasno nebo. Izračun predpostavlja, da oblakov ni. Oblačnost in jutranja megla lahko sončne ure zmanjšajo; meglo obravnavata strani Jutro v dolini in Zima.
+Jasno nebo. Izračun predpostavlja, da ni oblakov. Oblačnost in jutranja megla lahko število sončnih ur zmanjšata. Meglo obravnavata strani Jutro v dolini in Zima.
 
-Razpon ni interval zaupanja. Površinski model vključuje gozd, zato obzorje ni natančno. Razpon ±1,5° je moja ocena občutljivosti.
+Razpon ni interval zaupanja. Model površja vključuje tudi gozd, zato obzorje ni določeno povsem natančno. Razpon ±1,5° je moja ocena občutljivosti.
 
-Meritve s postajo se z izračunom ne ujemajo. Na IREICA1 zaznani skok sončnega sevanja (to je moja heuristika, ne uradna meritev) pride zjutraj v mediani 137 minut po izračunanem prvem žarku (76 jutr), zvečer pa 67 minut pred izračunanim zadnjim (77 večerov; stanje 14. 12. 2026). Vzroka ne poznam. Domnevam senco bližnjega objekta ali drevesa ob senzorju, vendar tega nisem dokazal, zato obzorja po tej razliki ne popravljam.
+Meritve s postaje se ne ujemajo z izračunom. Na postaji IREICA1 se zaznani skok sončnega sevanja (to je moja hevristika, ne uradna meritev) zjutraj pojavi z mediano 137 minut po izračunanem prvem žarku (76 juter), zvečer pa z mediano 67 minut pred izračunanim zadnjim žarkom (77 večerov; stanje 14. 12. 2026). Vzroka ne poznam. Domnevam, da gre za senco bližnjega objekta ali drevesa ob senzorju, vendar tega nisem dokazal. Zato obzorja na podlagi te razlike ne popravljam.
 
-Neodvisna primerjava še ni končana. Sosednja postaja Varpolje (IREICA7) naj bi pokazala, ali je senca lokalna. Imam 13 jutr z zapisom obeh postaj, za razsodbo jih potrebujem 15.
+Neodvisna primerjava še ni končana. Sosednja postaja Varpolje (IREICA7) naj bi pomagala ugotoviti, ali je senca lokalna. Za zdaj imam 13 juter z zapisi obeh postaj, za zanesljivejšo primerjavo pa jih potrebujem 15.
 
-Ena točka na kraj. Izračun velja za središče kraja. Obzorje na pobočju ali ob grebenu je drugačno.
+Ena točka na kraj. Izračun velja za izbrano točko v kraju. Obzorje na pobočju ali ob grebenu je lahko drugačno.
 
-Obzorje je posnetek. Podatke o terenu sem izračunal 3. 11. 2026; gozd, ki se spremeni ali poseka, model površja ne zajame.
+Obzorje je posnetek. Podatke o terenu sem izračunal 3. 11. 2026. Sprememb gozda, na primer zaradi poseka ali rasti dreves, model površja ne zajame sproti.
 
 06 — PRAKTIČNO -- Kdaj sonce pride do vas?
 
-Za svoj kraj in dan izberite izračun v orodju Sonce v dolini: kaže prvi in zadnji žarek, ure sonca in dneve brez sonca za vseh sedem krajev. Koliko sonca je v dolini dejansko posijalo glede na dolžino dneva in oblačnost, sem poleti analiziral v članku Koliko sonca smo dejansko ujeli v Zgornji Savinjski dolini ta teden.
+V orodju Sonce v dolini izberite svoj kraj in dan. Orodje prikazuje prvi in zadnji žarek, število sončnih ur ter dneve brez sonca za vseh sedem krajev. Koliko sonca je v dolini dejansko posijalo glede na dolžino dneva in oblačnost, sem poleti analiziral v članku Koliko sonca smo dejansko ujeli v Zgornji Savinjski dolini ta teden.
 
-Uporaba vsebine: Besedilo, grafe in podatke lahko povzemate le ob navedbi avtorja (Filip Eremita, Meteorec) in neposredne povezave na ta članek. Za prepis ali vdelavo grafov in izračunov se predhodno dogovorite z avtorjem.
+Uporaba vsebine: Besedilo, grafe in podatke lahko povzemate le ob navedbi avtorja (Filip Eremita, Meteorec) in neposredne povezave do tega članka. Za prepis ali vdelavo grafov in izračunov se predhodno dogovorite z avtorjem.
 
 VIRI
-Položaj sonca: algoritem NOAA/Meeus. Obzorje: Copernicus DEM GLO-30 (© DLR e.V. 2010–2014 in © Airbus Defence and Space GmbH 2014–2018, na voljo prek Evropske komisije), izračun v data/horizons.json. Preverjanje s postajo: IREICA1 (data/sonce-preverjanje.json) in IREICA7, Varpolje (data/sonce-varpolje.json). Izračun velja za jasno nebo in ni meritev ali napoved vremena.
+Položaj sonca: algoritem NOAA/Meeus. Obzorje: Copernicus DEM GLO-30 (© DLR e.V. 2010–2014 in © Airbus Defence and Space GmbH 2014–2018, na voljo prek Evropske komisije), izračun v data/horizons.json. Preverjanje s postajo: IREICA1 (data/sonce-preverjanje.json) in IREICA7, Varpolje (data/sonce-varpolje.json). Izračun velja za jasno nebo in ni meritev ali vremenska napoved.

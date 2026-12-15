@@ -174,10 +174,10 @@ def build_data():
     lab_place = [f"Po koledarju · ravno obzorje", f"Rečica ob Savinji · {pr['e']}{NB}m",
                  f"Luče · {pl['e']}{NB}m", f"Solčava · {ps['e']}{NB}m"]
     steps = [
-        f"Po koledarju sonce 21. decembra vzide ob {hh(flat[0])} in zaide ob {hh(flat[1])}: {d(cal_min)}.",
-        f"V Rečici ga zakrivajo hribi. Prvi žarek pride ob {hh(pr['first'])}, zadnji ob {hh(pr['last'])}: skupaj {d(pr['min'])}.",
-        f"V Lučah sonce posije od {hh(pl['first'])} do {hh(pl['last'])}: {d(pl['min'])}.",
-        f"V Solčavi je greben proti jugu višji od sonca. Brez sonca je {dni(run[2])}, od {run[0].day}. {run[0].month}. do {run[1].day}. {run[1].month}.",
+        f"Po koledarju sonce 21. decembra vzide ob {hh(flat[0])} in zaide ob {hh(flat[1])}: dan ima {d(cal_min)} sonca.",
+        f"V Rečici ga zakrivajo hribi. Prvi žarek posije ob {hh(pr['first'])}, zadnji pa ob {hh(pr['last'])}: skupaj {d(pr['min'])}.",
+        f"V Lučah sonce posije od {hh(pl['first'])} do {hh(pl['last'])}: skupaj {d(pl['min'])}.",
+        f"V Solčavi je greben proti jugu višji od sonca. Po izračunu je kraj brez sonca {dni(run[2])}, od {run[0].day}. {run[0].month}. do {run[1].day}. {run[1].month}.",
     ]
     return {
         "total": TOTAL, "az0": AZ0, "az1": AZ1, "emax": EMAX, "m0": M0, "step": STEP,

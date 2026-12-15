@@ -174,9 +174,9 @@ def build_data():
         [dur(dark_nomoon), ["Astronomske noči brez lune", "(ravno obzorje, brez hribov)."]],
     ]
     steps = [
-        f"Ursidi imajo po IMO vrh 22. decembra ob 22 h UT, to je ob 23.00 po našem času; ZHR je {ZHR}. Radiant je v Malem vozu, blizu zvezde Kochab, in se ne spusti pod obzorje.",
-        f"Radiant se v noči s 22. na 23. december dvigne s {nf(ra_start, 0)}° ob 18.00 na {nf(ra_hi, 0)}° ob {END}. Idealno nebo bi ob 23.00 dalo okoli {nf(wp['rate'], 0)} utrinkov na uro, ob 5.00 okoli {nf(wd['rate'], 0)}.",
-        f"Luna je {k_pct}{NB}% osvetljena. Ob 23.00 je {nf(wp['moon'], 0)}° visoko, ob 5.00 le še {nf(wd['moon'], 0)}° in zaide (nad ravnim obzorjem) ob {moon_set}. Astronomska noč se konča ob {dawn}, zato je brez hribov temnega neba brez lune {dur(dark_nomoon)}.",
+        f"Po podatkih IMO bodo Ursidi dosegli vrhunec 22. decembra ob 22.00 UT, to je ob 23.00 po našem času. ZHR je {ZHR}. Radiant je v ozvezdju Malega voza, blizu zvezde Kochab, in se ne spusti pod obzorje.",
+        f"Radiant se v noči z 22. na 23. december dvigne s {nf(ra_start, 0)}° ob 18.00 na {nf(ra_hi, 0)}° ob {END}. Ob idealnem nebu bi lahko ob 23.00 videli okoli {nf(wp['rate'], 0)} utrinkov na uro, ob 5.00 pa okoli {nf(wd['rate'], 0)}.",
+        f"Luna bo {k_pct}-odstotno osvetljena. Ob 23.00 bo {nf(wp['moon'], 0)}° visoko, ob 5.00 pa le še {nf(wd['moon'], 0)}°. Nad ravnim obzorjem bo zašla ob {moon_set}. Astronomska noč se konča ob {dawn}, zato na območjih z ravnim obzorjem temnega neba brez lune ne bo ({dur(dark_nomoon)}).",
     ]
     return {
         "total": TOTAL, "azHalf": AZ_HALF, "altMax": ALT_MAX, "span": SPAN_MIN, "step": STEP_MIN,
@@ -459,8 +459,8 @@ def inline_html(d):
         f'<div class="ur-ctl"><button type="button" class="ur-b" id="ur-play" aria-label="Predvajaj">{icons}</button>'
         f'<input type="range" id="ur-scrub" min="0" max="{int(d["total"] * 10)}" value="0" step="1" aria-label="Premik po animaciji">'
         '<span class="ur-time" id="ur-time" aria-hidden="true"></span></div>'
-        '<figcaption class="ur-cap">Izračun in ponazoritev, ne meritev: radiant po IMO, višine iz koordinat za Rečico, luna po skrajšani Meeusovi teoriji. '
-        'Utrinki so naključni, število vidnih ni napoved. Brez zvoka.</figcaption></figure>'
+        '<figcaption class="ur-cap">Izračun in ponazoritev, ne meritev: položaj radianta po podatkih IMO, njegove višine na podlagi koordinat za Rečico ter položaj lune po skrajšani Meeusovi teoriji. '
+        'Utrinki so prikazani naključno, njihovo število ni napoved. Brez zvoka.</figcaption></figure>'
         f'<ol class="ur-steps">{steps}</ol>'
         f"<script>window.UR_DATA={json.dumps(d, ensure_ascii=False, separators=(',', ':'))};{JS}</script>"
     )

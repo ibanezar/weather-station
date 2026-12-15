@@ -26,7 +26,7 @@ Ali boste izkoristili jutro?
 
 👉 https://meteorec.si/nebo-nocoj/?utm_source=facebook&utm_medium=social&utm_campaign=ursidi-1222
 
-(Izračun in ponazoritev, ne meritev. Podatki o roju: IMO, koledar 2026; ura vrha je negotova za več ur. Luna po skrajšani Meeusovi teoriji, osvetljenost je približna: IMO navaja 96 %. Utrinki v animaciji so naključni, število vidnih ni napoved.)
+(Izračun in ponazoritev, ne meritev. Podatki o roju: IMO, koledar 2026; ura vrha je negotova (viri se razlikujejo za približno eno uro). Luna po skrajšani Meeusovi teoriji, osvetljenost je približna: IMO navaja 96 %. Utrinki v animaciji so naključni, število vidnih ni napoved.)
 
 ## Objava 2: podpis za video v zgodbi ali na IG
 
