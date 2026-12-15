@@ -2,7 +2,7 @@ import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import { Forest } from './ui/Forest';
 import { Leaves } from './ui/Leaves';
 import { Pik } from './art/pik';
-import { HomeButton, PikHero } from './ui/common';
+import { HomeButton, LevelButton, PikHero } from './ui/common';
 import { Svg } from './art/parts';
 import { Art } from './art/art';
 import { TileArt } from './art/tiles';
@@ -12,7 +12,9 @@ import { FAMILY } from './data/family';
 import { load, save, today, type Saved } from './logic/store';
 import { BreakScreen, HoldButton, MyForestScreen, ParentScreen, RewardScreen, SleepScreen } from './ui/Screens3';
 import { DrawScreen, GalleryScreen } from './ui/Draw';
-import { makeRound, pickRound, quizReducer, startQuiz } from './logic/round';
+import { TraceScreen, WritePick } from './ui/Write';
+import type { WTab } from './data/writeItems';
+import { makeRound, pickRoundLevel, quizReducer, startQuiz } from './logic/round';
 
 type Screen =
   | { n: 'start' }
@@ -21,6 +23,7 @@ type Screen =
   | { n: 'soon'; cat: string }
   | { n: 'quiz'; cat: string; sub?: string; key: number }
   | { n: 'draw'; id?: string; key: number } | { n: 'gallery' }
+  | { n: 'write' } | { n: 'trace'; tab: WTab; idx: number; key: number }
   | { n: 'reward' } | { n: 'break' } | { n: 'sleep' } | { n: 'forest' } | { n: 'parent' };
 
 const PRAISE = ['BRAVO!', 'ODLIČNO!', 'TAKO JE!', 'SUPER!', 'ZELO DOBRO!', `BRAVO, ${FAMILY.child}!`, `SUPER, ${FAMILY.child}!`];
@@ -34,7 +37,7 @@ function Tile({ id, label, color, dark, size, onClick, disabled }: { id: string;
   );
 }
 
-function StartScreen({ onPlay, onDraw, onForest, onParent }: { onPlay: () => void; onDraw: () => void; onForest: () => void; onParent: () => void }) {
+function StartScreen({ onPlay, onDraw, onWrite, onForest, onParent }: { onPlay: () => void; onDraw: () => void; onWrite: () => void; onForest: () => void; onParent: () => void }) {
   return (
     <div className="screen start">
       <button className="forest-btn" onClick={onForest} aria-label="MOJ GOZD">
@@ -52,16 +55,22 @@ function StartScreen({ onPlay, onDraw, onForest, onParent }: { onPlay: () => voi
           <svg viewBox="0 0 24 24" width={40} height={40} aria-hidden="true"><path d="M7 4 L20 12 L7 20Z" fill="#fff" stroke="#fff" strokeWidth={2.4} strokeLinejoin="round" /></svg>
           IGRAJ
         </button>
-        <button className="play alt draw-btn" onClick={onDraw}>
-          <svg viewBox="0 0 40 40" width={40} height={40} aria-hidden="true"><path d="M8 32 L10 24 L26 8 Q29 5 32 8 Q35 11 32 14 L16 30Z" fill="#fff" /><path d="M8 32 L10 24 L16 30Z" fill="#FFD166" /><path d="M24 10 L30 16" stroke="#F29E4C" strokeWidth={3} /></svg>
-          RISAJ
-        </button>
+        <div className="start-row">
+          <button className="play alt draw-btn" onClick={onDraw}>
+            <svg viewBox="0 0 40 40" width={40} height={40} aria-hidden="true"><path d="M8 32 L10 24 L26 8 Q29 5 32 8 Q35 11 32 14 L16 30Z" fill="#fff" /><path d="M8 32 L10 24 L16 30Z" fill="#FFD166" /><path d="M24 10 L30 16" stroke="#F29E4C" strokeWidth={3} /></svg>
+            RISAJ
+          </button>
+          <button className="play write-btn" onClick={onWrite}>
+            <svg viewBox="0 0 40 40" width={40} height={40} aria-hidden="true"><path d="M7 34 L20 5 L33 34 M12 25 H28" fill="none" stroke="#fff" strokeWidth={5.4} strokeLinecap="round" strokeLinejoin="round" /></svg>
+            PIŠI
+          </button>
+        </div>
       </div>
     </div>
   );
 }
 
-function PickScreen({ onPick }: { onPick: (c: Cat) => void }) {
+function PickScreen({ onPick, saved, setSaved }: { onPick: (c: Cat) => void; saved: Saved; setSaved: (s: Saved) => void }) {
   const big = CATS.slice(0, 3), small = CATS.slice(3);
   return (
     <div className="screen pick">
@@ -70,17 +79,19 @@ function PickScreen({ onPick }: { onPick: (c: Cat) => void }) {
         <div className="tiles-big">{big.map((c) => <Tile key={c.id} id={c.id} label={c.name} color={c.color} dark={c.dark} size="big" onClick={() => onPick(c)} />)}</div>
         <div className="tiles-small">{small.map((c) => <Tile key={c.id} id={c.id} label={c.name} color={c.color} dark={c.dark} size="small" onClick={() => onPick(c)} />)}</div>
       </div>
+      <LevelButton level={saved.level} onChange={(level) => setSaved({ ...saved, level })} />
     </div>
   );
 }
 
-function SubScreen({ onSub }: { onSub: (s: Sub) => void }) {
+function SubScreen({ onSub, saved, setSaved }: { onSub: (s: Sub) => void; saved: Saved; setSaved: (s: Saved) => void }) {
   return (
     <div className="screen subs">
       <div className="band"><div className="band-title">ŽIVALI</div></div>
       <div className="subs-grid">
         {SUBS.map((s) => <Tile key={s.id} id={s.id} label={s.name} color={s.color} dark={s.dark} size="big" onClick={() => onSub(s)} />)}
       </div>
+      <LevelButton level={saved.level} onChange={(level) => setSaved({ ...saved, level })} />
     </div>
   );
 }
@@ -100,7 +111,7 @@ function SoonScreen({ cat }: { cat: Cat }) {
 function Quiz({ cat, sub, onDone, onHome, saved, setSaved }: { cat: Cat; sub?: Sub; onDone: () => void; onHome: () => void; saved: Saved; setSaved: (s: Saved) => void }) {
   const [init] = useState(() => {
     const pool = QUESTIONS.filter((q) => q.kat === cat.id && (!sub || sub.id === MIX_SUB || q.pod === sub.id));
-    const { picked, seen } = pickRound(pool, new Set(saved.seen));
+    const { picked, seen } = pickRoundLevel(pool, new Set(saved.seen), saved.level);
     return { round: makeRound(picked), seen };
   });
   const [state, dispatch] = useReducer(quizReducer, init.round, startQuiz);
@@ -183,6 +194,7 @@ function Quiz({ cat, sub, onDone, onHome, saved, setSaved }: { cat: Cat; sub?: S
 export default function App() {
   const [screen, setScreen] = useState<Screen>({ n: 'start' });
   const [saved, setSavedState] = useState<Saved>(() => load());
+  const [wtab, setWtab] = useState<WTab>('c');
   const setSaved = useCallback((s: Saved) => { setSavedState(s); save(s); }, []);
   const go = useCallback((s: Screen) => setScreen((cur) => (JSON.stringify(cur) === JSON.stringify(s) ? cur : s)), []);
   const home = useCallback(() => setScreen({ n: 'start' }), []);
@@ -197,16 +209,18 @@ export default function App() {
     else go({ n: 'pick' });
   };
   let body;
-  if (screen.n === 'start') body = <StartScreen onPlay={() => go(roundsToday() >= saved.settings.rounds ? { n: 'sleep' } : { n: 'pick' })} onDraw={() => go({ n: 'draw', key: Date.now() })} onForest={() => go({ n: 'forest' })} onParent={() => go({ n: 'parent' })} />;
+  if (screen.n === 'start') body = <StartScreen onPlay={() => go(roundsToday() >= saved.settings.rounds ? { n: 'sleep' } : { n: 'pick' })} onDraw={() => go({ n: 'draw', key: Date.now() })} onWrite={() => go({ n: 'write' })} onForest={() => go({ n: 'forest' })} onParent={() => go({ n: 'parent' })} />;
   else if (screen.n === 'draw') body = <DrawScreen key={screen.key} editId={screen.id} onHome={home} onGallery={() => go({ n: 'gallery' })} />;
   else if (screen.n === 'gallery') body = <GalleryScreen onHome={home} onDraw={() => go({ n: 'draw', key: Date.now() })} onEdit={(id) => go({ n: 'draw', id, key: Date.now() })} />;
+  else if (screen.n === 'write') body = <WritePick tab={wtab} setTab={setWtab} saved={saved} setSaved={setSaved} onPick={(t, i) => go({ n: 'trace', tab: t, idx: i, key: Date.now() })} onHome={home} />;
+  else if (screen.n === 'trace') body = <TraceScreen key={screen.key} tab={screen.tab} start={screen.idx} saved={saved} setSaved={setSaved} onAll={() => go({ n: 'write' })} onHome={home} />;
   else if (screen.n === 'reward') body = <RewardScreen saved={saved} setSaved={setSaved} onNext={afterReward} onHome={home} />;
   else if (screen.n === 'break') body = <BreakScreen onNext={() => go({ n: roundsToday() >= saved.settings.rounds ? 'sleep' : 'pick' } as Screen)} onHome={home} />;
   else if (screen.n === 'sleep') body = <SleepScreen onHome={home} />;
   else if (screen.n === 'forest') body = <MyForestScreen saved={saved} onHome={home} />;
   else if (screen.n === 'parent') body = <ParentScreen saved={saved} setSaved={setSaved} onHome={home} />;
-  else if (screen.n === 'pick') body = <PickScreen onPick={(c) => (c.sub ? go({ n: 'sub' }) : c.ready ? go({ n: 'quiz', cat: c.id, key: Date.now() }) : go({ n: 'soon', cat: c.id }))} />;
-  else if (screen.n === 'sub') body = <SubScreen onSub={(s) => go({ n: 'quiz', cat: 'zivali', sub: s.id, key: Date.now() })} />;
+  else if (screen.n === 'pick') body = <PickScreen saved={saved} setSaved={setSaved} onPick={(c) => (c.sub ? go({ n: 'sub' }) : c.ready ? go({ n: 'quiz', cat: c.id, key: Date.now() }) : go({ n: 'soon', cat: c.id }))} />;
+  else if (screen.n === 'sub') body = <SubScreen saved={saved} setSaved={setSaved} onSub={(s) => go({ n: 'quiz', cat: 'zivali', sub: s.id, key: Date.now() })} />;
   else if (screen.n === 'soon') body = <SoonScreen cat={catById(screen.cat)} />;
   else body = (
     <Quiz key={screen.key} cat={catById(screen.cat)} sub={screen.sub ? subById(screen.sub) : undefined} saved={saved} setSaved={setSaved}
