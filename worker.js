@@ -4620,7 +4620,9 @@ export default {
   },
   async fetch(request, env, ctx) {
     if (request.method === "OPTIONS") {
-      return new Response(null, { status: 204, headers: CORS_ALLOWED });
+      // Max-Age: brskalnik sicer preflight ponovi pred vsakim POST-om (privzeto samo 5 s), vsak preflight pa je
+      // ločena, plačljiva invokacija workerja. Chrome omeji vrednost na 2 uri, Firefox na 24 ur.
+      return new Response(null, { status: 204, headers: { ...CORS_ALLOWED, "Access-Control-Max-Age": "7200" } });
     }
 
     // ── /tv-api/* na meteorec.si (route v wrangler.toml) ────────────────────

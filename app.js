@@ -7131,7 +7131,7 @@ async function renderLightningMap(strikes){
 // ARSO (premik celic), ne modelska napoved — zato "nowcast" in ne "napoved".
 // Vas hranimo samo lokalno; na strežnik gre šele, ko uporabnik vklopi obvestila.
 const NOWCAST_VAS_KEY='wx-nowcast-vas';
-let _nowcastTimer=null;
+let _nowcastTimer=null,_ncLast=Date.now();
 function getNowcastVas(){
   try{return localStorage.getItem(NOWCAST_VAS_KEY)||'recica';}catch(_){return 'recica';}
 }
@@ -7248,7 +7248,10 @@ async function initNowcast(){
   }
   loadNowcast();                                     // vidnost določi loadNowcast
   if(_nowcastTimer)clearInterval(_nowcastTimer);
-  _nowcastTimer=setInterval(loadNowcast,5*60*1000);   // radar se osveži vsakih 5 min
+  // Radar se osveži vsakih 5 min, a samo ko je zavihek viden (ali ima obiskovalec vklopljena obvestila):
+  // zavihek v ozadju je sicer ves dan klical worker, ki ga plačujemo po zahtevah. Ob vrnitvi na zavihek
+  // nadoknadi poslušalec na dnu datoteke (_pollVisible).
+  _nowcastTimer=setInterval(()=>{if(!document.hidden||_bgPollWanted()){_ncLast=Date.now();loadNowcast();}},5*60*1000);
 }
 // Stopnja lestvice (1–15) -> eno od petih polj zaporedne modre lestvice.
 function _ncBand(l){
@@ -18879,19 +18882,36 @@ async function init(){
   if(document.visibilityState==='hidden'){init();return;} // rAF v skritem zavihku ne teče
   requestAnimationFrame(()=>setTimeout(init,0));
 })();
-setInterval(fetchCurrent,5*60*1000);
-setInterval(()=>{if(!isSimpleMode())fetchHeroValley();},5*60*1000);
-setInterval(()=>{if(!isSimpleMode())fetchHeroPm();},5*60*1000);
+// Osveževanje podatkov SAMO, ko je zavihek viden (15. 12. 2026, znižanje stroška Cloudflare): worker se
+// plačuje po zahtevah (~1 M na dan), zavihek v ozadju pa je prej vsakih 5 min klical ~10 končnih točk, tudi
+// ko ga nihče ni gledal. Ob vrnitvi na zavihek se vsak klic, ki mu je potekel rok, izvede takoj, zato
+// obiskovalec vidi sveže podatke. Izjema: kdor je vklopil obvestila (wx-notif), ker njegove osebne
+// pragove in obvestila (checkAlerts → maybePushAlert) sproži prav ta osveževanje v ozadju.
+function _bgPollWanted(){try{return localStorage.getItem('wx-notif')==='on';}catch(_){return false;}}
+function _pollVisible(fn,ms){
+  let last=Date.now();
+  const run=()=>{last=Date.now();return fn();};
+  setInterval(()=>{if(!document.hidden||_bgPollWanted())run();},ms);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last>=ms)run();});
+}
+_pollVisible(fetchCurrent,5*60*1000);
+_pollVisible(()=>{if(!isSimpleMode())fetchHeroValley();},5*60*1000);
+_pollVisible(()=>{if(!isSimpleMode())fetchHeroPm();},5*60*1000);
 // V preprostem pogledu je kartica skrita; osvežujemo šele, ko je res na
 // zaslonu (drugače bi se klici kopičili v vrsti runAdvancedOnly).
-setInterval(()=>{if(!isSimpleMode()&&_visDone.has('duel'))fetchValleyDuel();},5*60*1000);
-setInterval(()=>{if(_visDone.has('pollen'))fetchPollen();},30*60*1000);
-setInterval(fetchSevereWeather,30*60*1000);
-setInterval(fetchMeteoalarm,30*60*1000);
-setInterval(fetchPrecipNowcast,10*60*1000);
-setInterval(fetchComingUp,30*60*1000);
-setInterval(fetchGoogleAlerts,30*60*1000);
-setInterval(()=>{if(_radarMap&&document.getElementById('tab-surroundings')?.classList.contains('active'))loadRadarFrames();},5*60*1000);setInterval(fetchHourly,30*60*1000);setInterval(fetchForecastExtras,30*60*1000);setInterval(updateSunArc.bind(null,LAT,LON),60*1000);
+_pollVisible(()=>{if(!isSimpleMode()&&_visDone.has('duel'))fetchValleyDuel();},5*60*1000);
+_pollVisible(()=>{if(_visDone.has('pollen'))fetchPollen();},30*60*1000);
+_pollVisible(fetchSevereWeather,30*60*1000);
+_pollVisible(fetchMeteoalarm,30*60*1000);
+_pollVisible(fetchPrecipNowcast,10*60*1000);
+_pollVisible(fetchComingUp,30*60*1000);
+_pollVisible(fetchGoogleAlerts,30*60*1000);
+_pollVisible(()=>{if(_radarMap&&document.getElementById('tab-surroundings')?.classList.contains('active'))loadRadarFrames();},5*60*1000);
+_pollVisible(fetchHourly,30*60*1000);
+_pollVisible(fetchForecastExtras,30*60*1000);
+// Nowcast (_nowcastTimer) ima svoj časovnik; ob vrnitvi na zavihek ga nadoknadimo tu.
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&_nowcastTimer&&Date.now()-_ncLast>=5*60*1000){_ncLast=Date.now();loadNowcast();}});
+setInterval(updateSunArc.bind(null,LAT,LON),60*1000);
 
 
 // ══════════════════════════════════════════════════════════
