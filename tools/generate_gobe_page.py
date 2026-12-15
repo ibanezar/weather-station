@@ -46,7 +46,7 @@ ROOT = seo.ROOT
 TODAY = seo.TODAY
 
 # Cloudflare Worker base (paywall API). Same host as the rest of the site proxy.
-WORKER_BASE = "https://weatherireica1.filip-eremita.workers.dev"
+WORKER_BASE = "https://api.meteorec.si"
 
 # Paddle.js overlay checkout — fill in after creating the products (docs/premium-setup.md).
 # The client-side token is safe to expose publicly. Price IDs must match wrangler.toml.

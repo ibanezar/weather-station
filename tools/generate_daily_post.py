@@ -38,7 +38,7 @@ from generate_monthly_post import (ROOT, SITE, wire_all, fmtdate, TODAY, seo_tit
                                     RECICA_SAMEAS_JSON, VALLEY_SAMEAS_JSON)
 from asset_version import asset_href
 
-PROXY = "https://weatherireica1.filip-eremita.workers.dev"
+PROXY = "https://api.meteorec.si"
 LAT, LON = 46.325779, 14.921137
 STATE_FILE = os.path.join(ROOT, "tools", ".daily_post_state.json")
 ANTHROPIC_MODEL = "claude-sonnet-5"

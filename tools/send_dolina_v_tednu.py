@@ -22,7 +22,7 @@ import urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import generate_dolina_v_tednu as G  # noqa: E402
 
-WORKER = "https://weatherireica1.filip-eremita.workers.dev"
+WORKER = "https://api.meteorec.si"
 # Cloudflare zavrne privzeti »Python-urllib« User-Agent s 403 (glej tools/test_worker_ua.py).
 WORKER_UA = "Mozilla/5.0 (compatible; meteorec-bot/1.0; +https://meteorec.si/o-postaji.html)"
 MAX_AGE_DAYS = 9

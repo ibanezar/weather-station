@@ -157,7 +157,7 @@
     });
     // vgrajen obrazec za prijavo (isti Cloudflare Worker kot .subscribe-box)
     (function () {
-      var PROXY = "https://weatherireica1.filip-eremita.workers.dev";
+      var PROXY = "https://api.meteorec.si";
       var form  = aside.querySelector("#side-sub-form");
       var email = aside.querySelector("#side-sub-email");
       var btn   = aside.querySelector("#side-sub-btn");
@@ -187,7 +187,7 @@
 
     // trenutne meritve postaje IREICA1 (isti proxy kot ostale žive kartice)
     (function () {
-      var PROXY = "https://weatherireica1.filip-eremita.workers.dev";
+      var PROXY = "https://api.meteorec.si";
       var block = aside.querySelector(".side-live");
       var body  = aside.querySelector(".side-live-body");
       function num(x, d) { return x == null ? "—" : x.toFixed(d == null ? 1 : d).replace(".", ","); }

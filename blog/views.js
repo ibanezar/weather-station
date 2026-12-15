@@ -13,7 +13,7 @@
 (function () {
   "use strict";
 
-  var PROXY = "https://weatherireica1.filip-eremita.workers.dev";
+  var PROXY = "https://api.meteorec.si";
   var WINDOW_MS = 12 * 60 * 60 * 1000; // isti bralec šteje enkrat na 12 h
 
   var article = document.querySelector("article");

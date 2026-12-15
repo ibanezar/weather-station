@@ -260,7 +260,7 @@
   //  PRIKAZ
   // ═══════════════════════════════════════════════════════════════════════
 
-  var API = 'https://weatherireica1.filip-eremita.workers.dev';
+  var API = 'https://api.meteorec.si';
   var LS_IGRALEC = 'crn-igra-igralec', LS_IME = 'crn-igra-ime', LS_BEST = 'crn-igra-best';
   var DT = 1 / 120;
   var PX = 7;                  // pikslov na meter igre (pri širini 360 px)

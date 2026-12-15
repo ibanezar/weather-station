@@ -231,7 +231,7 @@ def failure_note(path, last_ok):
     return f"zadnji poskus {t.astimezone(TZ).strftime('%-d. %-m. %H:%M')}: {err}"
 
 
-WORKER = "https://weatherireica1.filip-eremita.workers.dev"
+WORKER = "https://api.meteorec.si"
 # Cloudflare zavrne privzeti »Python-urllib« User-Agent s 403 (glej tools/test_worker_ua.py).
 WORKER_UA = "Mozilla/5.0 (compatible; meteorec-bot/1.0; +https://meteorec.si/o-postaji.html)"
 

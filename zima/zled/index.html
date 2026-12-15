@@ -238,7 +238,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 <script>
 (function(){
-  var SLUG="zima-zled",API="https://weatherireica1.filip-eremita.workers.dev",MAX=5,RK='wx-ocene-pravila',box=document.getElementById('ov-alert');if(!box)return;
+  var SLUG="zima-zled",API="https://api.meteorec.si",MAX=5,RK='wx-ocene-pravila',box=document.getElementById('ov-alert');if(!box)return;
   var op=document.getElementById('ov-op'),when=document.getElementById('ov-when'),onB=document.getElementById('ov-on'),offB=document.getElementById('ov-off'),msg=document.getElementById('ov-msg'),ios=document.getElementById('ov-ios');
   function say(t){msg.textContent=t||'';}
   function load(){try{var r=JSON.parse(localStorage.getItem(RK));return Array.isArray(r)?r:[];}catch(e){return [];}}

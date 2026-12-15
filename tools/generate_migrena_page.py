@@ -23,7 +23,7 @@ import generate_seo_pages as seo  # noqa: E402
 DROP_TH = (3, 5, 8)     # hPa v 24 h: pod 3 = 0, 3-5 = 1, 5-8 = 2, 8+ = 3
 DROP_MARK = 5           # na grafu poudarjen padec od te vrednosti
 LOW_P_TH = (1008, 1002, 995)
-WORKER_BASE = "https://weatherireica1.filip-eremita.workers.dev"
+WORKER_BASE = "https://api.meteorec.si"
 # Meje praga alarma: podvojitev MIG_THR_ALLOWED v worker.js (test_migrena.py primerja).
 ALARM_THR = ((3, "občutljivo: padec za 3 hPa ali več"), (5, "običajno: padec za 5 hPa ali več"), (8, "samo izrazit padec: 8 hPa ali več"))
 TRIGGERS = {

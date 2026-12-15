@@ -21,7 +21,7 @@ jobs:
 
           # Route through the Cloudflare Worker — ARSO blocks cloud IPs directly
           req = urllib.request.Request(
-              "https://weatherireica1.filip-eremita.workers.dev/arso-warning?region=SLOVENIA_NORTH-EAST",
+              "https://api.meteorec.si/arso-warning?region=SLOVENIA_NORTH-EAST",
               headers={"User-Agent": "Mozilla/5.0 (compatible; Meteorec-Monitor/1.0)"},
           )
 

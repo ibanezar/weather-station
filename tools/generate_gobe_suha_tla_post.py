@@ -37,7 +37,7 @@ SLUG = "padlo-10-mm-na-suha-tla-zakaj-jurckov-se-ni-1009"
 RAIN_DAY = "2026-10-08"
 PHOTO_DATE = "2026-09-28"   # datum posnetka (iz fotografije); EXIF je pri obdelavi odstranjen
 PHOTO_DIR = os.path.join("img", "blog", "padlo-10-mm-na-suha-tla-zakaj-jurckov-se-ni-1009")
-PROXY = "https://weatherireica1.filip-eremita.workers.dev"
+PROXY = "https://api.meteorec.si"
 WORKER_UA = "Mozilla/5.0 (compatible; meteorec-bot/1.0; +https://meteorec.si/o-postaji.html)"
 SPECIES_SHOW = [("boletus_edulis", "Jurček"), ("cantharellus_cibarius", "Lisička"),
                 ("macrolepiota_procera", "Orjaški dežnik (marela)"),

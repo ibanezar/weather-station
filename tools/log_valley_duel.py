@@ -36,7 +36,7 @@ from zoneinfo import ZoneInfo
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOG_PATH = os.path.join(ROOT, "data", "valley-duel-log.csv")
 FIELDS = ["date", "time_local", "ireica1_c", "varpolje_c", "diff_c", "varpolje_age_min"]
-WORKER = "https://weatherireica1.filip-eremita.workers.dev"
+WORKER = "https://api.meteorec.si"
 TZ = ZoneInfo("Europe/Ljubljana")
 
 

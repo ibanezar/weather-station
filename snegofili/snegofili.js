@@ -155,7 +155,7 @@
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   var pts, hours, nowLocal, cur = NOW, timer = null, mapMode = 'past';
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var API = 'https://weatherireica1.filip-eremita.workers.dev';
+  var API = 'https://api.meteorec.si';
 
   document.documentElement.classList.add('sg-js');
   try { pts = JSON.parse($('#sg-pts').textContent); } catch (e) { return; }

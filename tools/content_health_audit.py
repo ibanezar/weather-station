@@ -51,7 +51,7 @@ from compute_related_posts import cosine, extract_text, tfidf_vectors, tokenize
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://meteorec.si"
 TODAY = datetime.date.today()
-WORKER = os.environ.get("WORKER_BASE") or "https://weatherireica1.filip-eremita.workers.dev"
+WORKER = os.environ.get("WORKER_BASE") or "https://api.meteorec.si"
 # Cloudflare zavrne privzeti »Python-urllib« User-Agent s 403 (glej tools/test_worker_ua.py).
 WORKER_UA = "Mozilla/5.0 (compatible; meteorec-bot/1.0; +https://meteorec.si/o-postaji.html)"
 

@@ -254,7 +254,7 @@
   // Worker, ki oceni oddane napovedi in servira javno lestvico — glej
   // POST /napovej/vnos in GET /napovej/lestvica v worker.js. Ista domena kot
   // ARSO_WORKER v meteogasilec/gasilec.js (en sam Cloudflare Worker za vse).
-  var LESTVICA_WORKER = 'https://weatherireica1.filip-eremita.workers.dev';
+  var LESTVICA_WORKER = 'https://api.meteorec.si';
   var $ = function (id) { return document.getElementById(id); };
 
   function st(v, d) {

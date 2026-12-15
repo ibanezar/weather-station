@@ -56,7 +56,7 @@ PAGE_LIMIT = 200  # poti na stran pri GoatCounterju
 
 # Naslovi so nastavljivi prek okolja samo zato, da je skripto mogoče pognati
 # proti preizkusnim strežnikom; v normalni rabi se ne nastavljajo.
-WORKER = os.environ.get("WORKER_BASE") or "https://weatherireica1.filip-eremita.workers.dev"
+WORKER = os.environ.get("WORKER_BASE") or "https://api.meteorec.si"
 CF_API = os.environ.get("CF_API_BASE") or "https://api.cloudflare.com/client/v4"
 
 

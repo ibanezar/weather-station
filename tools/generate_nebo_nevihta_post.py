@@ -30,7 +30,7 @@ from generate_slane_se_ni_post import num, fig, tiles, legend  # noqa: E402
 from generate_juzni_veter_post import STYLE, a, nbsp, temp, hm, NBSP  # noqa: E402  (skupni pomočniki in slog, ne podvojeni)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-WORKER = "https://weatherireica1.filip-eremita.workers.dev"
+WORKER = "https://api.meteorec.si"
 UA = "meteorec.si article generator (+https://meteorec.si)"
 DATA = os.path.join(ROOT, "data", "nebo-nevihta-1118.json")
 MORNING = os.path.join(ROOT, "data", "juzni-veter-1118.json")

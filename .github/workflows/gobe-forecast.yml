@@ -54,7 +54,7 @@ jobs:
             return 1
           }
 
-          BASE="https://weatherireica1.filip-eremita.workers.dev/premium/data"
+          BASE="https://api.meteorec.si/premium/data"
           # Napaka tu se NE sme požreti: prav tiha odpoved (curl -sf brez
           # preverjanja kode) je dvakrat pustila mesec dni staro napoved v KV.
           push "$BASE" /tmp/premium.json.gz \
@@ -73,7 +73,7 @@ jobs:
             exit 0
           fi
           # Worker sam odloči (prag + cooldown), ali dejansko pošlje.
-          curl -sf -X POST "https://weatherireica1.filip-eremita.workers.dev/premium/notify" \
+          curl -sf -X POST "https://api.meteorec.si/premium/notify" \
             -H "Authorization: Bearer $PREMIUM_SYNC_KEY" || \
             echo "::warning::Klic /premium/notify ni uspel."
 
@@ -86,7 +86,7 @@ jobs:
             exit 0
           fi
           # Worker sam preveri pravila vsake naročnine (prag, histereza, hladilna doba).
-          curl -sf -X POST "https://weatherireica1.filip-eremita.workers.dev/gobe/alarm-notify" \
+          curl -sf -X POST "https://api.meteorec.si/gobe/alarm-notify" \
             -H "Authorization: Bearer $PREMIUM_SYNC_KEY" || \
             echo "::warning::Klic /gobe/alarm-notify ni uspel."
 

@@ -26,7 +26,7 @@ import csv, datetime, json, os, sys, urllib.error, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LAT, LON = 46.325779, 14.921137
-WORKER = "https://weatherireica1.filip-eremita.workers.dev"
+WORKER = "https://api.meteorec.si"
 UA_ARSO = {"User-Agent": "Mozilla/5.0 (compatible; Meteorec-ForecastTest/1.0; +https://meteorec.si)"}
 UA_YR = {"User-Agent": "Meteorec-ForecastTest/1.0 https://meteorec.si filip.eremita@gmail.com"}
 FORWARD_LOG_PATH = os.path.join(ROOT, "data", "forecast-forward-log.csv")

@@ -22,7 +22,7 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "sneg-porocila-dnevno.csv")
-WORKER = "https://weatherireica1.filip-eremita.workers.dev"
+WORKER = "https://api.meteorec.si"
 WORKER_UA = "Mozilla/5.0 (compatible; meteorec-bot/1.0; +https://meteorec.si/o-postaji.html)"
 HEADER = ["izdano_utc", "ur", "regija", "pas", "n", "lezi", "pada", "dez_sneg", "brez", "sodba", "zadnje_utc"]
 MIN_GAP_H = 20

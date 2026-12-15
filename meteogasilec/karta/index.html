@@ -281,7 +281,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     });
 
     var firmsLayer=L.layerGroup();
-    fetch('https://weatherireica1.filip-eremita.workers.dev/pozari').then(function(r){return r.json();}).then(function(d){
+    fetch('https://api.meteorec.si/pozari').then(function(r){return r.json();}).then(function(d){
       if(!d||!d.fires)return;
       d.fires.forEach(function(it){
         if(it.lat==null||it.lon==null)return;

@@ -1,4 +1,4 @@
-const PROXY   = "https://weatherireica1.filip-eremita.workers.dev";
+const PROXY   = "https://api.meteorec.si";
 const LAT = 46.325779, LON = 14.921137;
 
 // ── Dogodki v analitiki (GA4) ────────────────────────────────────────────────────────────────

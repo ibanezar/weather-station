@@ -36,7 +36,7 @@ ZONES = [
 # meri na 10 minut; starejša meritev od DRSI_MAX_AGE_MIN ni več "zdaj".
 # Klientski kopiji: DRSI_MAX_AGE_MIN v generate_crnivec_page.py (JS) in
 # _drsiCrnivec() v worker.js -- če spremeniš prag, ga spremeni povsod.
-DRSI_URL = "https://weatherireica1.filip-eremita.workers.dev/crnivec-drsi"
+DRSI_URL = "https://api.meteorec.si/crnivec-drsi"
 DRSI_MAX_AGE_MIN = 40
 
 # Vlaga na prelazu, pri kateri je megla »verjetna« (vrstica Megla v

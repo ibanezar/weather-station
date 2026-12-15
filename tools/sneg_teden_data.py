@@ -228,7 +228,7 @@ def fetch():
 
 # ───────────── rezerva, kadar Open-Meteo zavrne dostop (dnevna kvota, HTTP 429) ─────────────
 
-WORKER = "https://weatherireica1.filip-eremita.workers.dev"
+WORKER = "https://api.meteorec.si"
 
 
 def best_match_from_worker():

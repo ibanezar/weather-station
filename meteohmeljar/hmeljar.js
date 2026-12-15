@@ -23,7 +23,7 @@
     return;
   }
 
-  var WORKER = 'https://weatherireica1.filip-eremita.workers.dev';
+  var WORKER = 'https://api.meteorec.si';
   var DEFAULT_LAT = 46.325779, DEFAULT_LON = 14.921137; // IREICA1, Rečica ob Savinji
 
   // ── operation_profile — privzete meje (namerna kopija DEFAULT_OPERATION_PROFILE) ──

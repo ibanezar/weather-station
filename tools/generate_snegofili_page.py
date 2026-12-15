@@ -36,7 +36,7 @@ URL = "/snegofili/"
 TITLE = "Snegofili: sneg v Sloveniji, kamere in napoved"
 DESC = ("Sneg v Sloveniji in Alpah: kje zdaj sneži, koliko novega snega bo zapadlo, izmerjena višina odeje ARSO in "
         "kamere. Modelska ocena, meritve ločeno.")
-PROXY = "https://weatherireica1.filip-eremita.workers.dev"
+PROXY = "https://api.meteorec.si"
 DRSI_CAM = "https://www.drsc.si/kamere/Crnivec/Crn1_0001.jpg"
 COUNTRIES = {"SI": "Slovenija", "AT": "Avstrija", "IT": "Italija", "CH": "Švica", "FR": "Francija",
              "DE": "Nemčija", "HR": "Hrvaška"}

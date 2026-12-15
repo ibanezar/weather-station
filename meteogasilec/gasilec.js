@@ -315,7 +315,7 @@
   // in /nevihte/ (WX-ARSO) — klican neposredno iz brskalnika, da je stanje
   // vedno sveže, ne glede na dnevni cikel generatorja strani (opozorilo je
   // stanje, ne novica, glej CLAUDE.md "Opozorila ARSO gredo na /nevihte/").
-  var ARSO_WORKER = 'https://weatherireica1.filip-eremita.workers.dev';
+  var ARSO_WORKER = 'https://api.meteorec.si';
   var ARSO_LEVEL = {
     red: { emoji: '🔴', label: 'rdeče' },
     orange: { emoji: '🟠', label: 'oranžno' },

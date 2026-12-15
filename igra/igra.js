@@ -1383,7 +1383,7 @@
   // odkrito (glej FAQ), namesto da bi se delala varna.
   var LS_IGRALEC = 'wx-igra-igralec';
   var LS_IME = 'wx-igra-ime';
-  var LESTVICA_WORKER = 'https://weatherireica1.filip-eremita.workers.dev';
+  var LESTVICA_WORKER = 'https://api.meteorec.si';
 
   function igralecId() {
     var re = /^[a-zA-Z0-9_-]{8,40}$/;

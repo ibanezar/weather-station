@@ -29,7 +29,7 @@ ROOT = seo.ROOT
 TODAY = seo.TODAY
 LAT, LON = 46.325779, 14.921137  # IREICA1 (isto kot inject_forecast.py)
 TEST_JSON = os.path.join(ROOT, "data", "test-napovedi.json")
-PROXY = "https://weatherireica1.filip-eremita.workers.dev"  # isti worker kot povsod drugje
+PROXY = "https://api.meteorec.si"  # isti worker kot povsod drugje
 
 
 def slo_poly_js():

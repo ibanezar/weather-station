@@ -26,7 +26,7 @@ var BASES=[],BERR=[];
 function addBase(b){if(BASES.indexOf(b)<0)BASES.push(b);}
 if(/(^|\.)meteorec\.si$/.test(location.hostname))addBase(location.origin+'/tv-api');
 addBase('https://meteorec.si/tv-api');          // tudi ko je stran odprta z drugega naslova (npr. ibanezar.github.io)
-addBase('https://weatherireica1.filip-eremita.workers.dev');
+addBase('https://api.meteorec.si');
 var bi=0;
 function base(){return BASES[bi];}
 function baseName(b){return b.indexOf('/tv-api')>0?'tv-api':'workers';}

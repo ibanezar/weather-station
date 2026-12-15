@@ -91,7 +91,7 @@ PROMET_URL = "https://www.promet.si/sl/dogodki"
 
 # Isti worker, ki streže /crnivec/porocilo, /crnivec/glas ipd. — tudi
 # /crnivec/znacka.svg (vstavljiva značka, glej opombo pri crn-embed spodaj).
-WORKER_BASE = "https://weatherireica1.filip-eremita.workers.dev"
+WORKER_BASE = "https://api.meteorec.si"
 
 # Od 25. 9. 2026 stran živi na svoji domeni crnivec.si (ločen Cloudflare
 # Worker s statičnimi datotekami, glej wrangler-crnivec.toml). Na meteorec.si
@@ -1724,7 +1724,7 @@ SHARE_JS_TEMPLATE = '''
   var quotes = __QUOTES_JSON__;
   var rareQuote = __RARE_QUOTE_JSON__;
   var share = __SHARE_JSON__;
-  var API = "https://weatherireica1.filip-eremita.workers.dev";
+  var API = "https://api.meteorec.si";
   var CAM_URL = __CAM_URL_JSON__;
 
   // Relativni čas ("pred 8 min") -- rabita ga "Posodobljeno" v statusni

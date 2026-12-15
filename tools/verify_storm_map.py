@@ -53,7 +53,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FORECAST_DIR = os.path.join(ROOT, "data", "storm-map-forecasts")
 RESULTS = os.path.join(ROOT, "data", "storm-map-verification.json")
 PAGE = os.path.join(ROOT, "nevihte", "index.html")
-WORKER = "https://weatherireica1.filip-eremita.workers.dev"
+WORKER = "https://api.meteorec.si"
 # Cloudflare zavrne privzeti »Python-urllib« User-Agent s 403 (glej tools/test_worker_ua.py).
 WORKER_UA = "Mozilla/5.0 (compatible; meteorec-bot/1.0; +https://meteorec.si/o-postaji.html)"
 TZ = ZoneInfo("Europe/Ljubljana")

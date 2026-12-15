@@ -815,7 +815,7 @@
   var app = document.getElementById('gd-app');
   if (!app) { return; }
 
-  var VREME_WORKER = 'https://weatherireica1.filip-eremita.workers.dev';
+  var VREME_WORKER = 'https://api.meteorec.si';
   var vreme = null;          // povzetek zadnjih dni IREICA1; null = ni podatka, kartice ni
 
   function dec(x) { return x.toFixed(1).replace('.', ','); }   // meritve vedno z decimalko

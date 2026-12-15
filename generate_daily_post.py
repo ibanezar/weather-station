@@ -31,7 +31,7 @@ import json, os, sys, re, datetime, urllib.request, urllib.error
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from generate_monthly_post import ROOT, SITE, wire_all, fmtdate, TODAY
 
-PROXY = "https://weatherireica1.filip-eremita.workers.dev"
+PROXY = "https://api.meteorec.si"
 LAT, LON = 46.325779, 14.921137
 STATE_FILE = os.path.join(ROOT, "tools", ".daily_post_state.json")
 ANTHROPIC_MODEL = "claude-sonnet-5"

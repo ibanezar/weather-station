@@ -57,7 +57,7 @@ import generate_seo_pages as seo  # noqa: E402
 
 ROOT = seo.ROOT
 LAT, LON = seo.LAT, seo.LON
-WORKER = "https://weatherireica1.filip-eremita.workers.dev"
+WORKER = "https://api.meteorec.si"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; Meteorec-ForecastVerify/1.0; +https://meteorec.si)"}
 
 PENDING_PATH = os.path.join(ROOT, "tools", ".forecast_pending.json")

@@ -35,7 +35,7 @@ MOS = os.path.join(ROOT, "napoved-modela.json")
 DATA = os.path.join(ROOT, "data", "dolina-v-tednu.json")
 SITE = "https://meteorec.si"
 URL = "/dolina-v-tednu/"
-WORKER_BASE = "https://weatherireica1.filip-eremita.workers.dev"
+WORKER_BASE = "https://api.meteorec.si"
 NBSP = " "
 MES = ["", "januarja", "februarja", "marca", "aprila", "maja", "junija", "julija", "avgusta", "septembra", "oktobra",
        "novembra", "decembra"]
