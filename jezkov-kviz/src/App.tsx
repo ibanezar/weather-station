@@ -62,7 +62,7 @@ function StartScreen({ onPlay, onDraw, onForest, onParent }: { onPlay: () => voi
 }
 
 function PickScreen({ onPick }: { onPick: (c: Cat) => void }) {
-  const big = CATS.slice(0, 2), small = CATS.slice(2);
+  const big = CATS.slice(0, 3), small = CATS.slice(3);
   return (
     <div className="screen pick">
       <div className="band"><div className="band-title">IZBERI</div></div>

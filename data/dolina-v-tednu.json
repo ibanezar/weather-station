@@ -1,5 +1,57 @@
 [
  {
+  "week_start": "2026-12-07",
+  "week_end": "2026-12-13",
+  "n_days": 7,
+  "headline": "Skoraj suh teden: 0,5 mm padavin, običajno jih je v tem tednu okoli 28,9 mm.",
+  "lines": [
+   "Najvišja temperatura 10,3 °C (12. decembra), najnižja –7,2 °C (8. decembra).",
+   "Povprečna temperatura 0,5 °C (običajno za ta teden 0,8 °C).",
+   "Padavine 0,5 mm v 2 dneh z dežjem ali snegom (vsaj 0,2 mm), najbolj moker dan 8. decembra (0,3 mm); običajno 28,9 mm.",
+   "6 noči z najnižjo temperaturo ≤ 0 °C.",
+   "Najmočnejši sunek vetra 40 km/h (11. decembra)."
+  ],
+  "novosti": [
+   {
+    "title": "Rekord za ta koledarski dan — vročina",
+    "url": "/novosti/rekord-dneva-vrocina-2026-12-12/",
+    "date": "2026-12-12"
+   },
+   {
+    "title": "Rekord za ta koledarski dan — mraz",
+    "url": "/novosti/rekord-dneva-mraz-2026-12-09/",
+    "date": "2026-12-09"
+   }
+  ],
+  "blog": [
+   {
+    "title": "Jug je dolino v eni uri ogrel z –1 na 6 °C",
+    "url": "/blog/jug-ogrel-dolino-v-eni-uri-1213.html",
+    "date": "2026-12-13"
+   },
+   {
+    "title": "Zakaj gobe najdemo pod snegom, čeprav je že zmrzal",
+    "url": "/blog/gobe-pod-snegom-zakaj-rastejo-1207.html",
+    "date": "2026-12-07"
+   }
+  ],
+  "napoved": [
+   "15. decembra: najvišja okoli 8 °C, najnižja okoli –0 °C, zmrzal 50 %",
+   "16. decembra: najvišja okoli 11 °C, najnižja okoli –2 °C, zmrzal 90 %",
+   "17. decembra: najvišja okoli 9 °C, najnižja okoli –0 °C, zmrzal 60 %"
+  ],
+  "subject": "Dolina v tednu 7.–13. 12. 2026: skoraj suh teden",
+  "stat": {
+   "tmax": 10.3,
+   "tmin": -7.2,
+   "rain_mm": 0.5,
+   "frost_nights": 6,
+   "t_avg": 0.51,
+   "t_norm": 0.76,
+   "rain_norm_mm": 28.9
+  }
+ },
+ {
   "week_start": "2026-11-30",
   "week_end": "2026-12-06",
   "n_days": 7,

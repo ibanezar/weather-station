@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T10:15:26Z",
+  "generated_at": "2026-12-15T07:59:24Z",
   "model_version": "0.5",
   "trained_at": "2026-11-25T09:18:01Z",
   "in_season": true,
@@ -26,83 +26,83 @@
   },
   "days": [
     {
-      "date": "2026-12-15",
-      "lead": 1,
-      "p_snow": 0.003,
-      "p_proxy": 0.1,
-      "basis": "observed",
-      "stations": {
-        "Gornji Grad": 0.003,
-        "Luče": 0.01,
-        "Radegunda": 0.021,
-        "Solčava": 0.01
-      },
-      "tavg": 4.3,
-      "prec_mm": 0.0,
-      "n_models": 4
-    },
-    {
       "date": "2026-12-16",
-      "lead": 2,
-      "p_snow": 0.001,
-      "p_proxy": 0.08,
-      "basis": "observed",
-      "stations": {
-        "Gornji Grad": 0.001,
-        "Luče": 0.005,
-        "Radegunda": 0.013,
-        "Solčava": 0.006
-      },
-      "tavg": 6.1,
-      "prec_mm": 0.0,
-      "n_models": 4
-    },
-    {
-      "date": "2026-12-17",
-      "lead": 3,
+      "lead": 1,
       "p_snow": 0.002,
       "p_proxy": 0.08,
       "basis": "observed",
       "stations": {
         "Gornji Grad": 0.002,
         "Luče": 0.007,
-        "Radegunda": 0.015,
+        "Radegunda": 0.016,
         "Solčava": 0.007
       },
-      "tavg": 5.1,
-      "prec_mm": 0.1,
+      "tavg": 5.5,
+      "prec_mm": 0.0,
+      "n_models": 4
+    },
+    {
+      "date": "2026-12-17",
+      "lead": 2,
+      "p_snow": 0.002,
+      "p_proxy": 0.08,
+      "basis": "observed",
+      "stations": {
+        "Gornji Grad": 0.002,
+        "Luče": 0.006,
+        "Radegunda": 0.014,
+        "Solčava": 0.006
+      },
+      "tavg": 5.8,
+      "prec_mm": 0.0,
       "n_models": 4
     },
     {
       "date": "2026-12-18",
+      "lead": 3,
+      "p_snow": 0.002,
+      "p_proxy": 0.01,
+      "basis": "observed",
+      "stations": {
+        "Gornji Grad": 0.002,
+        "Luče": 0.006,
+        "Radegunda": 0.012,
+        "Solčava": 0.007
+      },
+      "tavg": 8.2,
+      "prec_mm": 6.0,
+      "n_models": 4
+    },
+    {
+      "date": "2026-12-19",
       "lead": 4,
       "p_snow": 0.006,
       "p_proxy": 0.04,
       "basis": "observed",
       "stations": {
         "Gornji Grad": 0.006,
-        "Luče": 0.013,
-        "Radegunda": 0.025,
+        "Luče": 0.014,
+        "Radegunda": 0.026,
         "Solčava": 0.015
       },
-      "tavg": 7.7,
-      "prec_mm": 9.6,
+      "tavg": 7.5,
+      "prec_mm": 9.1,
       "n_models": 4
     },
     {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "lead": 5,
-      "p_snow": 0.005,
+      "p_snow": 0.011,
       "p_proxy": 0.04,
       "basis": "observed",
       "stations": {
-        "Gornji Grad": 0.005,
-        "Luče": 0.012,
-        "Radegunda": 0.022,
-        "Solčava": 0.012
+        "Gornji Grad": 0.011,
+        "Luče": 0.023,
+        "Radegunda": 0.039,
+        "Solčava": 0.025
       },
-      "tavg": 8.4,
-      "prec_mm": 3.1,
+      "tavg": 7.3,
+      "prec_mm": 10.9,
       "n_models": 4
     }
   ]
