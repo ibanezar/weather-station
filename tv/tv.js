@@ -3,6 +3,22 @@
 (function(){
 'use strict';
 window.__tv=1;
+/* Zaščita pred zanko ponovnih zagonov (15. 12. 2026): če se stran v eni minuti zažene 8-krat ali več (televizor, ki se sam znova
+   nalaga), ne kličemo vira in čez 10 min poskusimo znova. Zahteva localStorage; brez njega zaščita ne deluje. */
+try{
+  var _n=new Date().getTime(),_a=JSON.parse(localStorage.getItem('wx-tv-starts')||'[]').filter(function(t){return _n-t<60000;});
+  _a.push(_n);localStorage.setItem('wx-tv-starts',JSON.stringify(_a.slice(-20)));
+  var _u=+localStorage.getItem('wx-tv-loop-until')||0;
+  if(_a.length>=8&&_n>=_u){_u=_n+10*60000;localStorage.setItem('wx-tv-loop-until',String(_u));}
+  if(_n<_u){
+    var _m=document.createElement('div');
+    _m.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:99999;background:#0b1424;color:#fff;font:2rem/1.4 sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;padding:2rem';
+    _m.appendChild(document.createTextNode('Stran se je prehitro znova nalagala. Osveževanje je začasno ustavljeno; ponoven poskus čez nekaj minut.'));
+    document.body.appendChild(_m);
+    setTimeout(function(){location.reload();},Math.max(60000,_u-_n));
+    return;
+  }
+}catch(_e){}
 /* Viri podatkov po vrsti: najprej lastna domena (meteorec.si/tv-api/, worker route), nato workers.dev. Nekateri televizorji ali omrežja
    workers.dev ne dosežejo; ko prvi vir ne deluje (npr. pot še ni objavljena), skripta preklopi na drugega in si zapomni, kateri dela. */
 var VER='v4';
