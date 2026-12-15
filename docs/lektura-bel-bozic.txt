@@ -1,0 +1,95 @@
+Božič bo letos bel? 😅
+
+META OPIS: Ansambel ECMWF pokaže sneg na božični dan v Rečici pri 4 % članov, okoli 1000 m pri 24 %. Zakaj je napoved na deset dni negotova.
+
+UVOD
+V Rečici je bel božič po današnjem teku ECMWF malo verjeten: vsaj 1 cm novega snega 25. decembra pokaže 2 od 50 članov ansambla (4 %), deterministični tek pa je tisti dan skoraj suh. Na višinah je drugače: okoli 1000 m sneg med 24. in 26. decembrom pokaže več kot polovica članov (56 %).
+
+01 — ODGOVOR -- V dolini malo verjetno, na višinah možno
+
+Kratek odgovor: bel božič je mogoč, a v dolini ni najverjetnejši scenarij. Pogledal sem zadnji tek ECMWF, ki je danes na voljo (15. 12. ob 00 UTC): 50 članov ansambla in deterministični tek (HRES). Za vsak član sem izračunal, koliko snega bi padlo na treh višinah: v Rečici na višini postaje (366 m), na višini, ki jo model sam vidi pod postajo (okoli 620 m), in na 1000 m.
+
+4 %
+članov ansambla ima na božični dan v Rečici vsaj 1 cm snega (2 od 50 članov)
+
+18 %
+isto v kateri koli od dni 24.–26. 12. v Rečici
+
+46 %
+isto okoli 620 m (višina, na kateri model vidi površje)
+
+56 %
+isto okoli 1000 m
+
+Štejem samo sneg, ki pade. Da bi bil božič v dolini res bel, bi moral sneg tudi obležati, zato je to zgornja ocena, ne napoved snežne odeje.
+
+Arhivska fotografija (20. 1. 2019), ilustracija: ne prikazuje letošnjega snega. Foto: Filip Eremita.
+
+02 — ZEMLJEVID -- Zakaj je na zemljevidu videti več snega kot v dolini
+
+Odprti podatki ECMWF so na mreži 0,25° (celica meri približno 28 × 20 km). Za Rečico je to mešanica doline in grebenov Kamniško-Savinjskih Alp: iz tlaka sem izračunal, da model tam vidi površje na okoli 620 m, postaja pa stoji na 366 m. Zrak je zato v modelu približno 1,7 °C hladnejši, kot je v dolini, in se prej približa meji za sneg.
+
+Na zemljevidih, ki kažejo neposreden izhod modela, je zato sneg videti verjetnejši, kot bo v dolini: okoli 620 m ga na božični dan pokaže 20 % članov, v dolini 4 %.
+
+Delež članov ansambla z vsaj 1 cm snega
+
+dolina (366 m) okoli 620 m (višina celice) okoli 1000 m
+
+Vsak stolpec je delež od 50 članov ansambla ECMWF (tek 15. 12. ob 00 UTC), pri katerih sneg v tem dnevu (po UTC) preseže 1 cm. Zadnja skupina šteje člane, ki imajo 1 cm snega v katerem koli od treh dni.
+
+Deterministični tek (HRES) je 24., 25. in 26. decembra v Rečici skoraj brez padavin (do 0,1 mm na dan), zato snega za božič tam ne boste videli. Možnost sneženja pokaže šele ansambel: del članov ima padavine in dovolj hladen zrak. Če ste sneg videli na kakšnem zemljevidu, preverite, za kateri tek gre in ali je to deterministični tek ali ansambel.
+
+03 — STABILNOST -- Posamezen tek skače, ansambel ostaja enak
+
+Deterministični tek je v petih zaporednih tekih pokazal sneg v dolini samo enkrat: tek 13. 12. ob 00 UTC je za božič in štefanovo napovedal 1,6 in 3,2 cm. Naslednji teki so suhi ali skoraj suhi (največ 0,2 cm). Ansambel je ves ta čas pokazal podobno: v dolini 14–22 % članov s snegom med 24. in 26. decembrom.
+
+Delež članov z vsaj 1 cm snega med 24. in 26. 12., po tekih
+
+Teki ob 00 in 12 UTC (lokalni čas je UTC + 1 h). Tek ob 12 UTC danes izide šele zvečer in številke se lahko spremenijo.
+
+Deterministični tek ECMWF (HRES): napovedan sneg v Rečici (366 m)
+
+Tek | 24. 12. | 25. 12. | 26. 12. |
+
+13. 12. ob 00 UTC | 0,0 cm | 1,6 cm | 3,2 cm |
+
+13. 12. ob 12 UTC | 0,0 cm | 0,0 cm | 0,0 cm |
+
+14. 12. ob 00 UTC | 0,0 cm | 0,0 cm | 0,0 cm |
+
+14. 12. ob 12 UTC | 0,2 cm | 0,0 cm | 0,0 cm |
+
+15. 12. ob 00 UTC | 0,0 cm | 0,0 cm | 0,0 cm |
+
+Za napoved na deset dni je to pričakovano: posamezen tek preskakuje, ansambel pa pove, kako negotovo je. Za presojo je zanesljivejši ansambel, in njegova ocena za dolino se je v petih tekih le malo spremenila.
+
+04 — OBIČAJNO -- Kako redek je bel božič?
+
+Za primerjavo: na postaji IREICA1 je bil od 2019 do 2025 hladen padavinski dan (vsaj 0,2 mm padavin in povprečna temperatura do 1 °C) med 24. in 26. decembrom v 2 od 7 let (2021 in 2025). Na Črnivcu (848 m) je ARSO na božični dan izmeril vsaj 1 cm snežne odeje v 2 od 5 let (2024 in 2025). (Vir: Agencija Republike Slovenije za okolje.)
+
+Ansambel ima tak hladen padavinski dan v Rečici v kateri koli od treh dni pri 10 od 50 članov (20 %). To je isti red velikosti kot običajno tveganje (2 od 7 let, torej 29 %; vzorec je majhen), ne nad njim. Podrobnosti po letih so v članku Bel božič v Savinjski dolini: kako pogost je?.
+
+05 — OMEJITVE -- Česa izračun ne pove?
+
+Deset dni vnaprej je negotovo. Ansambel pokaže razpon možnosti, ni pa verjetnost v strogem smislu: 50 članov je majhen vzorec, model pa se lahko sistematično moti.
+
+Sneg, ki pade, ni sneg, ki obleži. Izračun ne pozna temperature tal, dežja po snegu in taljenja. Postaja IREICA1 snega ne meri.
+
+Višina je popravljena z gradientom. Temperaturo modela sem premaknil za 0,65 °C na 100 m (v dolini 1,7 °C toplejše). Ob temperaturni inverziji je v dolini hladneje, kot to ocenjuje izračun.
+
+Meja dež/sneg je moja poenostavitev: pri 0,5 °C ali manj je vsa padavina sneg, pri 2,5 °C ali več dež, vmes delež pada. 1 mm padavin štejem kot 1 cm snega. Izračun uporablja 6-urna okna: okno z manj kot 0,6 mm padavin štejem za suho, sicer pa za temperaturo vzamem sredino med najnižjo in najvišjo vrednostjo v oknu.
+
+Samo en vir. Pogledal sem samo ECMWF (odprti podatki IFS), drugih ansamblov (GEFS, ICON-EPS) nisem primerjal.
+
+To ni uradno opozorilo ali napoved. Za ukrepanje veljata ARSO in URSZR.
+
+06 — PRAKTIČNO -- Kdaj bo napoved bolj zanesljiva
+
+Za božič še ni smiselno načrtovati po snegu. Bolj uporabna bo napoved od približno 23. decembra naprej, ko božič pride v doseg kratkoročnih modelov: snežna karta (ICON-D2, do 48 ur vnaprej) pokaže, kje sneži po urah, meja sneženja pa do katere višine sneži v dolini. Višje lege spremljajte na strani Vreme v gorah.
+
+Članek je posnetek z dne 15. 12. 2026: ob novem teku se številke spremenijo.
+
+Uporaba vsebine: Besedilo, grafe in podatke lahko povzemate samo z navedbo avtorja (Filip Eremita, Meteorec) in neposredno povezavo na ta članek. Za prepis ali vdelavo grafov in izračunov se predhodno dogovorite z avtorjem.
+
+VIRI
+Viri: ECMWF IFS ENS in HRES, odprti podatki 0,25° (CC BY 4.0), teki od 13. 12. ob 00 UTC do 15. 12. ob 00 UTC 2026; meritve postaje IREICA1 (zunanji senzor) in opazovanja ARSO na Črnivcu (Vir: Agencija Republike Slovenije za okolje). Izračun snega in popravek na višino: Meteorec. Podatki posnetka: data/bel-bozic-1215.json.
