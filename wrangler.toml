@@ -10,8 +10,14 @@ workers_dev = true
 # Stran /tv/ (televizor) bere podatke prek lastne domene, ker workers.dev na nekaterih televizorjih
 # ali omrežjih ni dosegljiv. Pot streže worker (seznam končnih točk v worker.js, TV_API_PATHS);
 # ostale poti meteorec.si ostanejo pri GitHub Pages. Rabi dovoljenje Zone > Workers Routes: Edit.
+#
+# API na lastni domeni (15. 12. 2026): api.meteorec.si streže isti worker kot workers.dev. Razlog: workers.dev je
+# zunaj cone, tam ni WAF-a in omejitve hitrosti, zato ni bilo mogoče ustaviti naprave, ki je klicala staro kopijo
+# strani (stotine tisoč zahtev na dan). Rabi PROKSIRAN DNS zapis `api` (AAAA, 100::) v coni meteorec.si; brez
+# njega ime ne obstaja in pot ne naredi nič. Faza 2 (workers_dev = false) je šele, ko nihče več ne kliče workers.dev.
 routes = [
   { pattern = "meteorec.si/tv-api/*", zone_name = "meteorec.si" },
+  { pattern = "api.meteorec.si/*", zone_name = "meteorec.si" },
 ]
 
 [[r2_buckets]]
