@@ -2,19 +2,22 @@ name = "weatherireica1"
 main = "worker.js"
 compatibility_date = "2024-09-23"
 
-# POMEMBNO: brez te vrstice Wrangler ob nastavljenem `routes` privzeto IZKLOPI workers.dev, naslovnica
-# (app.js, PROXY) pa vse žive podatke bere z weatherireica1.filip-eremita.workers.dev. 3. 12. 2026 je
-# po PR #1724 stran kazala »Napaka: HTTP 503« (workers.dev vračal 404, napaka 1042). Ne odstranjuj.
-workers_dev = true
+# workers.dev je IZKLOPLJEN (faza 2, 15. 12. 2026). Vsi odjemalci kličejo https://api.meteorec.si (route spodaj),
+# kjer veljata WAF in omejitev hitrosti cone; zahteve na workers.dev so bile zunaj cone in vsaka je bila plačljiva,
+# tudi zavrnjena (ena tuja naprava je naredila ~2000 zahtev na minuto). Naslov workers.dev po tem vrne 404 / napako 1042.
+# POMEMBNO: z nastavljenim `routes` Wrangler ob izpuščeni vrstici workers.dev tako ali tako izklopi; vrstica je izrecna,
+# da je odločitev vidna. Povratek: `workers_dev = true` + ponovna objava prek deploy-worker.yml (samo stikalo
+# v nadzorni plošči ne zdrži: naslednja objava ga povozi z vrednostjo iz te datoteke).
+workers_dev = false
 
 # Stran /tv/ (televizor) bere podatke prek lastne domene, ker workers.dev na nekaterih televizorjih
 # ali omrežjih ni dosegljiv. Pot streže worker (seznam končnih točk v worker.js, TV_API_PATHS);
 # ostale poti meteorec.si ostanejo pri GitHub Pages. Rabi dovoljenje Zone > Workers Routes: Edit.
 #
-# API na lastni domeni (15. 12. 2026): api.meteorec.si streže isti worker kot workers.dev. Razlog: workers.dev je
+# API na lastni domeni (15. 12. 2026): api.meteorec.si je edini javni naslov workerja. Razlog: workers.dev je
 # zunaj cone, tam ni WAF-a in omejitve hitrosti, zato ni bilo mogoče ustaviti naprave, ki je klicala staro kopijo
 # strani (stotine tisoč zahtev na dan). Rabi PROKSIRAN DNS zapis `api` (AAAA, 100::) v coni meteorec.si; brez
-# njega ime ne obstaja in pot ne naredi nič. Faza 2 (workers_dev = false) je šele, ko nihče več ne kliče workers.dev.
+# njega ime ne obstaja in pot ne naredi nič (to ostane res tudi zdaj, ko workers.dev ne obstaja več).
 routes = [
   { pattern = "meteorec.si/tv-api/*", zone_name = "meteorec.si" },
   { pattern = "api.meteorec.si/*", zone_name = "meteorec.si" },

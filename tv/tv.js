@@ -19,8 +19,8 @@ try{
     return;
   }
 }catch(_e){}
-/* Viri podatkov po vrsti: najprej lastna domena (meteorec.si/tv-api/, worker route), nato workers.dev. Nekateri televizorji ali omrežja
-   workers.dev ne dosežejo; ko prvi vir ne deluje (npr. pot še ni objavljena), skripta preklopi na drugega in si zapomni, kateri dela. */
+/* Viri podatkov po vrsti: najprej meteorec.si/tv-api/ (worker route), nato api.meteorec.si (worker route, od 15. 12. 2026 edini
+   javni naslov workerja; workers.dev je izklopljen). Ko prvi vir ne deluje, skripta preklopi na drugega in si zapomni, kateri dela. */
 var VER='v4';
 var BASES=[],BERR=[];
 function addBase(b){if(BASES.indexOf(b)<0)BASES.push(b);}
