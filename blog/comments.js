@@ -7,7 +7,7 @@
 (function () {
   "use strict";
 
-  var PROXY = "https://weatherireica1.filip-eremita.workers.dev";
+  var PROXY = "https://api.meteorec.si";
 
   // Slug iz /blog/<slug>.html
   var m = location.pathname.match(/\/blog\/([a-z0-9][a-z0-9-]*)\.html$/i);

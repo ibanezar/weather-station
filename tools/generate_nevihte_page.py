@@ -54,7 +54,7 @@ TOCA_LIVE_HTML = """  <div class="card" id="toca-live" style="margin-bottom:1rem
   </div>
 <script>
 (function(){
-  var API="https://weatherireica1.filip-eremita.workers.dev/arso-toca";
+  var API="https://api.meteorec.si/arso-toca";
   var el=document.getElementById("toca-live-body");
   if(!el)return;
   var MY="SI_SAVINJSKA";

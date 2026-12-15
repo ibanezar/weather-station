@@ -3,7 +3,7 @@
    Preizkus stanj: ?nowcast=suho|priblizuje|nad|nevihta simulira nowcast (označeno na strani). */
 (function () {
   'use strict';
-  var PROXY = 'https://weatherireica1.filip-eremita.workers.dev';
+  var PROXY = 'https://api.meteorec.si';
   var OM = 'https://api.open-meteo.com/v1/forecast?latitude=46.325779&longitude=14.921137';
   // Središčna konfiguracija pragov svežine (minute) po viru (specifikacija 10.2/10.4).
   var FRESH = { station: { fresh: 20, stale: 90 }, drsi: 40, varpolje: 30, radar: 20 };

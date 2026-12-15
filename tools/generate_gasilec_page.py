@@ -48,7 +48,7 @@ from generate_arso_newsjack_post import fetch_alerts as fetch_arso_alerts  # noq
 
 ROOT = seo.ROOT
 TODAY = seo.TODAY
-WORKER_BASE = "https://weatherireica1.filip-eremita.workers.dev"
+WORKER_BASE = "https://api.meteorec.si"
 STORM_MAP_JSON = os.path.join(ROOT, "og", "storm-map", "latest.json")
 
 

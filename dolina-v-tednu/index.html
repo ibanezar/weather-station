@@ -86,7 +86,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <p class="vs-note" style="color:var(--muted);font-size:.82rem">Vir: postaja IREICA1, Rečica ob Savinji (366 m), zunanji senzor. Napoved MTR je poskusni statistični model, ne uradna napoved.</p>
   <a class="back-link" href="/">← Vreme v Rečici</a>
 <script>
-(function(){var API="https://weatherireica1.filip-eremita.workers.dev",f=document.getElementById("dt-form");if(!f)return;var m=document.getElementById("dt-msg"),b=document.getElementById("dt-btn");
+(function(){var API="https://api.meteorec.si",f=document.getElementById("dt-form");if(!f)return;var m=document.getElementById("dt-msg"),b=document.getElementById("dt-btn");
 f.addEventListener("submit",function(e){e.preventDefault();if(document.getElementById("dt-hp").value)return;var v=document.getElementById("dt-email").value.trim();
 if(!v){m.textContent="Vpišite e-naslov.";return;}b.disabled=true;m.textContent="Pošiljam …";
 fetch(API+"/tedenski/prijava",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:v,website:""})})

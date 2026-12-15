@@ -37,7 +37,7 @@ STYLE = BASE_STYLE.replace("</style>", ".jv-m{fill:var(--muted)}.jv-g{stroke:var
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://meteorec.si"
-WORKER = "https://weatherireica1.filip-eremita.workers.dev"
+WORKER = "https://api.meteorec.si"
 UA = "meteorec.si article generator (+https://meteorec.si)"
 DATA = os.path.join(ROOT, "data", "juzni-veter-1118.json")
 HISTORY = os.path.join(ROOT, "history.json")

@@ -39,7 +39,7 @@ import urllib.parse
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PROXY = "https://weatherireica1.filip-eremita.workers.dev"
+PROXY = "https://api.meteorec.si"
 LAT, LON = 46.325779, 14.921137
 
 try:

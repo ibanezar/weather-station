@@ -626,7 +626,7 @@ def build_page(cfg, c, today=None):
 # ── Opozorila po ocenah ──────────────────────────────────────────────────────
 ALERT_MAX_RULES = 5        # ↔ OCENE_MAX_RULES v worker.js (test_day_pages.py primerja)
 OCENE_FILE = os.path.join(seo.ROOT, "data", "vsakdan-ocene.json")
-WORKER_BASE = "https://weatherireica1.filip-eremita.workers.dev"
+WORKER_BASE = "https://api.meteorec.si"
 
 
 def write_summary(slug, short, url, levels, days, path=None):

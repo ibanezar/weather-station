@@ -28,7 +28,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import generate_seo_pages as seo  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-WORKER_BASE = "https://weatherireica1.filip-eremita.workers.dev"
+WORKER_BASE = "https://api.meteorec.si"
 URL = "/zima/sneg-ugibalnik/"
 SEZONA = 2026
 ARCHIVE = os.path.join(ROOT, "data", "arso-sneg-postaje", "daily-1748.json")

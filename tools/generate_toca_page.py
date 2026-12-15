@@ -37,7 +37,7 @@ import generate_seo_pages as seo  # noqa: E402 — shared template helpers
 ROOT = seo.ROOT
 SITE = seo.SITE
 TODAY = seo.TODAY
-WORKER = "https://weatherireica1.filip-eremita.workers.dev"
+WORKER = "https://api.meteorec.si"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; Meteorec-Toca/1.0; +https://meteorec.si)"}
 
 # Vidno besedilo v build_body() (FAQ razdelek) in FAQPage shema v main()
@@ -77,7 +77,7 @@ TOCA_LIVE_HTML = """  <div class="card" id="toca-live" style="margin-bottom:1rem
   </div>
 <script>
 (function(){
-  var API="https://weatherireica1.filip-eremita.workers.dev/arso-toca";
+  var API="https://api.meteorec.si/arso-toca";
   var el=document.getElementById("toca-live-body");
   if(!el)return;
   var MY="SI_SAVINJSKA";

@@ -16,7 +16,7 @@ import sys
 import urllib.error
 import urllib.request
 
-WORKER = "https://weatherireica1.filip-eremita.workers.dev"
+WORKER = "https://api.meteorec.si"
 # Cloudflare privzeti Python-urllib zavrne s 403 (glej CLAUDE.md).
 WORKER_UA = "Mozilla/5.0 (compatible; meteorec-bot/1.0; +https://meteorec.si/o-postaji.html)"
 

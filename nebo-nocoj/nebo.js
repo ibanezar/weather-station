@@ -108,7 +108,7 @@
   // Opozorilo na telefon (Web Push): strežnik shrani samo naslovnico naročnine, kljukici (roji, sij) in stanje po večerih.
   (function () {
     var box = document.getElementById('nb-alarm'); if (!box) return;
-    var API = 'https://weatherireica1.filip-eremita.workers.dev', AK = 'wx-nebo-alarm';
+    var API = 'https://api.meteorec.si', AK = 'wx-nebo-alarm';
     var cRoji = document.getElementById('nb-al-roji'), cSij = document.getElementById('nb-al-sij'), onB = document.getElementById('nb-al-on'),
         offB = document.getElementById('nb-al-off'), msg = document.getElementById('nb-al-msg'), ios = document.getElementById('nb-al-ios');
     var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;

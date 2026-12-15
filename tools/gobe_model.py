@@ -333,7 +333,7 @@ def in_season(date, season):
 # Opažanja so javen, nepreverjen vnos, zato je signal strog: najmanj OBS_MIN_COUNT opažanj iste vrste
 # na istem območju, na najmanj OBS_MIN_DAYS različnih dneh, v zadnjih OBS_ACTIVE_DAYS dneh; velja samo
 # za OBS_APPLIES_TO in zamik se nikoli ne podaljša. Vrednosti niso umerjene na terenu.
-WORKER = "https://weatherireica1.filip-eremita.workers.dev"
+WORKER = "https://api.meteorec.si"
 WORKER_UA = "Mozilla/5.0 (compatible; meteorec-bot/1.0; +https://meteorec.si/o-postaji.html)"
 OBS_ACTIVE_DAYS = 21
 OBS_MIN_COUNT = 3

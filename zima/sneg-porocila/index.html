@@ -119,7 +119,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a class="back-link" href="/zima/">← Zima v dolini</a>
 <script>
 (function(){
-  var API="https://weatherireica1.filip-eremita.workers.dev", STANJA={"lezi": "Sneg leži", "pada": "Sneži", "dez-sneg": "Dež s snegom", "brez": "Brez snega"}, PASOVI={"p0": "do 400 m", "p1": "400–700 m", "p2": "700–1000 m", "p3": "nad 1000 m"}, MINN=3;
+  var API="https://api.meteorec.si", STANJA={"lezi": "Sneg leži", "pada": "Sneži", "dez-sneg": "Dež s snegom", "brez": "Brez snega"}, PASOVI={"p0": "do 400 m", "p1": "400–700 m", "p2": "700–1000 m", "p3": "nad 1000 m"}, MINN=3;
   var reg=document.getElementById("sn-regija"), msg=document.getElementById("sn-msg"), list=document.getElementById("sn-list");
   var btns=document.querySelectorAll("#sn-btns .sn-btn"), pasEls=document.querySelectorAll("input[name=sn-pas]");
   if(!reg||!list)return;

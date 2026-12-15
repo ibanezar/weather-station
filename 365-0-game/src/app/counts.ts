@@ -5,7 +5,7 @@
 import type { ChaseId } from '../engine/chase.ts';
 import type { GradeId } from '../engine/grades.ts';
 
-export const COUNTS_URL = 'https://weatherireica1.filip-eremita.workers.dev/365-0/stat';
+export const COUNTS_URL = 'https://api.meteorec.si/365-0/stat';
 
 export type CountEvent =
   | {

@@ -35,7 +35,7 @@ try:
 except Exception:  # brez baze časovnih pasov ostane UTC — raje zamik kot padec
     LOCAL_TZ = datetime.timezone.utc
 
-WORKER = "https://weatherireica1.filip-eremita.workers.dev"
+WORKER = "https://api.meteorec.si"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; Meteorec-ArsoNewsjack/1.0; +https://meteorec.si)"}
 STATE_FILE = os.path.join(ROOT, "tools", ".arso_newsjack_state.json")
 HIST_FILE = os.path.join(ROOT, "history.json")

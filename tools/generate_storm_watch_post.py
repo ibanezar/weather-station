@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from generate_monthly_post import ROOT, SITE, wire_all, fmtdate, seo_title, CSS_LINKS, RECICA_SAMEAS_JSON
 from asset_version import asset_href
 
-PROXY = "https://weatherireica1.filip-eremita.workers.dev"
+PROXY = "https://api.meteorec.si"
 STATE_FILE = os.path.join(ROOT, "tools", ".storm_watch_state.json")
 COOLDOWN_HOURS = 6
 GUST_THRESHOLD_KMH = 40

@@ -107,7 +107,7 @@ jobs:
           }).encode()
 
           req = urllib.request.Request(
-              "https://weatherireica1.filip-eremita.workers.dev/blog-subscribe/notify",
+              "https://api.meteorec.si/blog-subscribe/notify",
               data=payload,
               headers={"Content-Type": "application/json"},
               method="POST",

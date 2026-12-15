@@ -10,7 +10,7 @@
    ═══════════════════════════════════════════════════════════ */
 (function () {
   "use strict";
-  var PROXY = "https://weatherireica1.filip-eremita.workers.dev";
+  var PROXY = "https://api.meteorec.si";
   var NEW_DAYS = 14;
   var TAGS_VISIBLE = 8;
 

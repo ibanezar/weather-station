@@ -21,7 +21,7 @@ import generate_seo_pages as seo  # noqa: E402
 ROOT = seo.ROOT
 TODAY = seo.TODAY
 URL = "/zima/snezna-karta/"
-PROXY = "https://weatherireica1.filip-eremita.workers.dev"  # isti worker kot povsod drugje
+PROXY = "https://api.meteorec.si"  # isti worker kot povsod drugje
 
 
 def slo_poly_js():

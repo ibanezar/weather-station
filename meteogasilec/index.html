@@ -273,7 +273,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
   <script>(function(){
     var el=document.getElementById('gf-firms-body');
-    fetch('https://weatherireica1.filip-eremita.workers.dev/pozari').then(function(r){return r.json();}).then(function(d){
+    fetch('https://api.meteorec.si/pozari').then(function(r){return r.json();}).then(function(d){
       if(!d||d.configured===false){el.innerHTML='<p class="gf-note">Vir trenutno ni na voljo.</p>';return;}
       if(!d.total){el.innerHTML='<p style="margin:0">✅ V zadnjih '+d.days+' dneh nad Slovenijo ni zaznanih toplotnih anomalij.</p>';return;}
       var rows=(d.fires||[]).slice(0,8).map(function(it){

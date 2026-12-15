@@ -23,7 +23,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from generate_monthly_post import seo_title  # noqa: E402
 
 SITE = "https://meteorec.si"
-WORKER = "https://weatherireica1.filip-eremita.workers.dev"   # isti PROXY kot v app.js
+WORKER = "https://api.meteorec.si"   # isti PROXY kot v app.js
 URL = "/podjetja/"
 
 SHOW_PRICES = True          # eno stikalo: skrije vse cene in pribitek za mobilni internet

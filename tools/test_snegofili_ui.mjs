@@ -14,7 +14,7 @@ let n = 0; const ok = (c, m) => { assert(c, m); n++; };
 for (const vp of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]) {
   const ctx = await b.newContext({ viewport: vp }); const page = await ctx.newPage();
   const isMobile = vp.width < 641; const errs = []; page.on('pageerror', e => errs.push(e.message));
-  await page.route('**/weatherireica1.filip-eremita.workers.dev/**', r => {
+  await page.route('**/api.meteorec.si/**', r => {
     const u = r.request().url();
     if (u.includes('/arso-cam?format=json')) return r.fulfill({ json: { kamera: 'Test', slika: '/arso-cam?slika=1', posnet: new Date().toISOString() }, headers: { 'access-control-allow-origin': '*' } });
     if (u.includes('slika=1')) return r.fulfill({ body: svg, contentType: 'image/svg+xml' });
@@ -25,7 +25,7 @@ for (const vp of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]) {
   await page.route(/googletagmanager|google-analytics|fonts\.g|drsc\.si|embed\.windy\.com|webcams\.windy\.com/, r => r.abort());
   /* sličice Windy kamer: worker /windy-thumb vrne naslov na images-webcams.windy.com (lažen odgovor, slika je SVG) */
   await page.route('https://images-webcams.windy.com/**', r => r.fulfill({ body: svg, contentType: 'image/svg+xml' }));
-  await page.route('**/weatherireica1.filip-eremita.workers.dev/windy-thumb*', r => r.fulfill({ json: { id: '1', preview: 'https://images-webcams.windy.com/00/1/current/preview/1.jpg?token=t' }, headers: { 'access-control-allow-origin': '*' } }));
+  await page.route('**/api.meteorec.si/windy-thumb*', r => r.fulfill({ json: { id: '1', preview: 'https://images-webcams.windy.com/00/1/current/preview/1.jpg?token=t' }, headers: { 'access-control-allow-origin': '*' } }));
   await page.goto(BASE + '/snegofili/index.html'); await page.waitForSelector('.sg-nowc', { timeout: 8000 });
   const tag = vp.width + ' px: ';
   ok(await page.locator('.sg-spark svg').count() === await page.locator('.sg-card').count(), tag + 'sparkline na vsaki kartici');

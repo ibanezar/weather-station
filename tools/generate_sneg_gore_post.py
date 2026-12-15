@@ -39,7 +39,7 @@ STYLE = BASE_STYLE.replace("</style>", ".sg-m{fill:var(--muted)}.sg-i{fill:var(-
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://meteorec.si"
-WORKER = "https://weatherireica1.filip-eremita.workers.dev"
+WORKER = "https://api.meteorec.si"
 DATA = os.path.join(ROOT, "data", "sneg-gore-1112.json")
 SLUG = "sneg-dolina-in-gore-petek-sobota-1112"
 TEXT_OUT = os.path.join(ROOT, "docs", "lektura-sneg-gore.txt")

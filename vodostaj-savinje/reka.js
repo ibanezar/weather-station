@@ -65,7 +65,7 @@ function cardColor(p) {
 // ── Vse spodaj je v IIFE (ne onesnažuje globalnega imenskega prostora) ─────
 (function () {
 // ── Pomožne funkcije ────────────────────────────────────────────────────────
-const VOD_PROXY = 'https://weatherireica1.filip-eremita.workers.dev';
+const VOD_PROXY = 'https://api.meteorec.si';
 const STALE_MIN = 120;          // starejša meritev: voda stoji
 const REFRESH_MS = 5 * 60 * 1000;
 const FPS = 30;

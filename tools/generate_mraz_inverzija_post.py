@@ -35,7 +35,7 @@ SLUG = "mraz-in-inverzija-ta-teden-1201"
 IMG_DIR = os.path.join(ROOT, "img", "blog", SLUG)
 TEXT_OUT = os.path.join(ROOT, "docs", "lektura-mraz-inverzija.txt")
 ARTICLE_DATE = datetime.date(2026, 12, 1)
-WORKER = "https://weatherireica1.filip-eremita.workers.dev"
+WORKER = "https://api.meteorec.si"
 WORKER_UA = "Mozilla/5.0 (compatible; meteorec-bot/1.0; +https://meteorec.si/o-postaji.html)"
 NBSP = " "
 # barve virov so preverjene za temno podlago (CLAUDE.md, »Izgled /tocnost-napovedi/«): ne menjaj na oko

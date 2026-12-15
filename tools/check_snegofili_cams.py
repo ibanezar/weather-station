@@ -13,7 +13,7 @@ import urllib.parse
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PROXY = "https://weatherireica1.filip-eremita.workers.dev"
+PROXY = "https://api.meteorec.si"
 WORKER_UA = "Mozilla/5.0 (compatible; Meteorec-Snegofili/1.0)"
 
 

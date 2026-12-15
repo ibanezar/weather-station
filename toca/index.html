@@ -82,7 +82,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 <script>
 (function(){
-  var API="https://weatherireica1.filip-eremita.workers.dev/arso-toca";
+  var API="https://api.meteorec.si/arso-toca";
   var el=document.getElementById("toca-live-body");
   if(!el)return;
   var MY="SI_SAVINJSKA";
@@ -167,7 +167,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a class="back-link" href="/">← Nazaj na trenutno vreme</a>
   <script>
   (function(){
-    var WORKER = "https://weatherireica1.filip-eremita.workers.dev";
+    var WORKER = "https://api.meteorec.si";
     function esc(s){ var d=document.createElement('div'); d.textContent=s||''; return d.innerHTML; }
     function fmtDate(iso){
       if(!iso || iso.length<10) return '';

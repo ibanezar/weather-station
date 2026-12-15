@@ -7,7 +7,7 @@
    - brez samodejnega predvajanja ob prefers-reduced-motion (12.2); na telefonu en prst premika stran, ne karte. */
 (function () {
   'use strict';
-  var PROXY = 'https://weatherireica1.filip-eremita.workers.dev', LAT = 46.325779, LON = 14.921137, TZ = 'Europe/Ljubljana';
+  var PROXY = 'https://api.meteorec.si', LAT = 46.325779, LON = 14.921137, TZ = 'Europe/Ljubljana';
   var OPACITY = 0.82, RETRIES = 3, STALE_MIN = 20;
   var LEAF = 'https://unpkg.com/leaflet@1.9.4/dist/';
   var SRI_CSS = 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=', SRI_JS = 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';
