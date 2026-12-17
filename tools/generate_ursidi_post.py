@@ -151,7 +151,8 @@ def build_article():
 
     p2 = [
         "Animacija prikazuje pogled proti severu iz Rečice. Vodoravno je prikazana smer neba, navpično pa višina nad obzorjem. Temna silhueta prikazuje obzorje, kot ga vidi opazovalec z dna doline. "
-        "Najprej se zvezde zavrtijo okoli Severnice, nato pa primerjam razmere ob vrhuncu roja in uro pred zoro.",
+        "Najprej pokažem, kako se poti utrinkov nazaj stekajo v radiantu, nato se nebo zavrti okoli Severnice. Grafikon pod pogledom prikazuje višino radianta in lune čez noč, črtkana črta v njem pa višino hriba v smeri lune. "
+        "Nazadnje primerjam razmere ob vrhuncu roja in uro pred zoro ter pokažem, kdaj luno zakrije hrib.",
         ua.inline_html(D),
     ]
 
@@ -181,7 +182,7 @@ def build_article():
         "<li><strong>Luna je izračun.</strong> Uporabil sem skrajšano Meeusovo teorijo (napaka okoli 0,3°). Osvetljenost in čas zahoda sta zato približna. Preverjanje primerja izračunane vrednosti ob ščipu in mlaju s podatki IMO.</li>"
         f"<li><strong>Hrib in ravno obzorje.</strong> Čas zahoda lune ob {moon_set} velja za ravno obzorje. V Rečici bo luno hrib zakril prej, vendar je ta čas moja ocena na podlagi modela terena (Copernicus DEM, ki vključuje tudi gozd).</li>"
         "<li><strong>Utrinki v animaciji so naključni.</strong> Število prikazanih utrinkov ni napoved. Njihova svetlost je izbrana glede na porazdelitev roja (populacijski indeks 2,8), svetlost neba in lune pa je ponazorjena.</li>"
-        "<li><strong>Položaji zvezd.</strong> Koordinate zvezd Malega in Velikega voza ter Kasiopeje sem vnesel po spominu (odstopanje okoli 0,1°). Namenjene so ponazoritvi.</li>"
+        "<li><strong>Položaji zvezd.</strong> Koordinate zvezd Malega in Velikega voza ter Kasiopeje sem vnesel po spominu (odstopanje okoli 0,1°). Namenjene so ponazoritvi. Šibkejše zvezde v ozadju so naključne, Rimska cesta je narisana vzdolž galaktične ravnine brez podrobnosti, drevesa na obzorju pa so okras. Črta obzorja je iz modela terena.</li>"
         "<li><strong>Oblačnost ni vključena.</strong> Če je nebo oblačno, utrinkov ni mogoče videti, ne glede na položaj radianta in lune.</li>"
         "</ul>",
     ]
