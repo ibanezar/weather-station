@@ -5,8 +5,21 @@
     <link>https://meteorec.si/blog/</link>
     <description>Vremenski povzetki, rekordi in analize iz Rečice ob Savinji (postaja IREICA1).</description>
     <language>sl</language>
-    <lastBuildDate>Tue, 15 Dec 2026 08:30:35 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 20:26:45 +0000</lastBuildDate>
     <atom:link href="https://meteorec.si/blog/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Ursidi 22. 12.: vrh ob 23.00, luna pa skoraj do zore</title>
+      <link>https://meteorec.si/blog/ursidi-luna-radiant-1222.html</link>
+      <guid isPermaLink="true">https://meteorec.si/blog/ursidi-luna-radiant-1222.html</guid>
+      <pubDate>Thu, 17 Dec 2026 08:00:00 +0000</pubDate>
+      <description>Ursidi 22. decembra: do 10 utrinkov na uro, a luna je 98-odstotno osvetljena. Radiant, luna in nebo v Rečici od 18.00 do 8.00, animacija in izračun.</description>
+      <category>Ursidi</category>
+      <category>utrinki</category>
+      <category>luna</category>
+      <category>radiant</category>
+      <category>december</category>
+      <category>nebo</category>
+    </item>
     <item>
       <title>Najkrajši dan: v Rečici 7 h 16 min sonca, v Solčavi nič</title>
       <link>https://meteorec.si/blog/sonce-v-dolini-najkrajsi-dan-1221.html</link>

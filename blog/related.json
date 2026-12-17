@@ -1,8 +1,13 @@
 {
+  "ursidi-luna-radiant-1222": [
+    "vpliv-lune-na-rast-gob-0921",
+    "sonce-v-dolini-najkrajsi-dan-1221",
+    "nebo-po-nevihti-1118"
+  ],
   "sonce-v-dolini-najkrajsi-dan-1221": [
     "krajsanje-dneva-recica-ob-savinji-1005",
     "koliko-sonca-smo-dejansko-ujeli-v-zgornji-savinjski-dolini-t-0722",
-    "nebo-po-nevihti-1118"
+    "ursidi-luna-radiant-1222"
   ],
   "jug-ogrel-dolino-v-eni-uri-1213": [
     "juzni-veter-ze-drugi-dan-1118",
@@ -180,9 +185,9 @@
     "goba-zraste-cez-noc-odlocilo-se-je-pred-tedni"
   ],
   "vpliv-lune-na-rast-gob-0921": [
+    "ursidi-luna-radiant-1222",
     "trije-vali-gob-po-dezju-0911",
-    "zakaj-sosed-vedno-najde-gobe",
-    "zakaj-po-dezju-gobe-ne-zrastejo-takoj"
+    "zakaj-sosed-vedno-najde-gobe"
   ],
   "zakaj-po-120-mm-dezja-ni-jurckov-0918": [
     "jurcki-preverba-napovedi-1015",
@@ -482,7 +487,7 @@
   "podnebno-povprecje-kako-vroc-je-res-ta-avgust-0806": [
     "danes-vrh-vrocine-32-4-c-v-zgornji-savinjski-dolini-nato-ohl-0717",
     "kdaj-popusti-vrocina-po-vrhuncu-35-6-c-0816",
-    "31-5-c-danes-v-recici-ob-savinji-nato-obrat-dez-in-ohladitev-0713"
+    "31-1-c-danes-na-recici-vrocina-se-vraca-a-le-za-kratek-cas-0714"
   ],
   "je-letosnja-susa-rekordna-kaj-pravi-spi": [
     "podnebna-zgodovina-recica-savinji-1950-2025",
@@ -591,8 +596,8 @@
   ],
   "koliko-sonca-smo-dejansko-ujeli-v-zgornji-savinjski-dolini-t-0722": [
     "napoved-za-ta-teden-v-savinjski-dolini-vroca-sobota-dez-se-v-0720",
-    "temperaturni-trend-v-savinjski-dolini-od-28-9-c-danes-do-hla-0719",
-    "ohladitev-v-petek-konec-vrocinskega-vala-dez-do-sobote-0804"
+    "sonce-v-dolini-najkrajsi-dan-1221",
+    "temperaturni-trend-v-savinjski-dolini-od-28-9-c-danes-do-hla-0719"
   ],
   "medtem-ko-istro-pustosi-5-centimetrska-toca-pri-nas-velja-or-0721": [
     "nevihtni-pas-14-julij-2026",
@@ -686,8 +691,8 @@
   ],
   "koliko-je-zalilo-nevihta-11-julij-2026": [
     "vodna-bilanca-tal-koliko-od-zadnjega-dezja-je-res-prislo-do-0716",
-    "nocni-naliv-v-recici-60-mm-dezja-0808",
-    "vodna-bilanca-koliko-od-dezja-zadnjih-dni-je-dejansko-ostalo-0712"
+    "vodna-bilanca-koliko-od-dezja-zadnjih-dni-je-dejansko-ostalo-0712",
+    "nocni-naliv-v-recici-60-mm-dezja-0808"
   ],
   "nevihtni-obeti-11-julij-2026": [
     "kako-brati-nevihtno-napoved-cape-striz-vetra",
