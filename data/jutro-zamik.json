@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-16",
- "dni_v_zapisu": 154,
+ "generated": "2026-12-17",
+ "dni_v_zapisu": 155,
  "obdobje": [
   "2026-07-13",
-  "2026-12-14"
+  "2026-12-15"
  ],
- "jasna_mirna_jutra": 95,
+ "jasna_mirna_jutra": 96,
  "dvig_c": 3.0,
  "min_n": 8,
  "meseci": {
@@ -40,10 +40,10 @@
    "mean_h": 1.91
   },
   "12": {
-   "n": 4,
-   "sum": 7.1977941176470575,
-   "sumsq": 14.290764669838513,
-   "mean_h": 1.8
+   "n": 5,
+   "sum": 9.047794117647058,
+   "sumsq": 17.713264669838512,
+   "mean_h": 1.81
   }
  },
  "preverjanje": {
