@@ -7348,6 +7348,15 @@ function _heroRefreshCond(){
   set('cond-label',_condLabelShown(cond.label));
   setFavicon(cond.icon);
 }
+// Postaja v Rečici ne meri padavin (0 mm/h v sveži meritvi), radar pa kaže šibak odmev (< 6 = pod »že dežuje«) ali je zrak suh (vlaga < 85 %).
+// Samo za Rečico: drugje nimamo dežemera. Neznana meritev ali vlaga = radar ostane glavni (ne skrivamo dežja).
+function _ncStationDry(vas,v){
+  if(vas!=='recica')return false;
+  const o=_lastBriefObs,pr=o&&o.metric?o.metric.precipRate:null;
+  if(pr==null||pr>0)return false;
+  const vl=o.humidity;
+  return v.zdaj<6||(vl!=null&&vl<85);
+}
 function _ncRender(){
   if(!_ncData)return;
   const d=_ncData.d,vas=_ncData.vas;
@@ -7415,6 +7424,12 @@ function _ncRender(){
   }else if(v.dez!=null&&!zeDez){
     _ncSetBadge('rain','cloud-rain','Dež'); eta(v.dez,'do prvih padavin');
     sub.textContent='Padavine se približujejo z radarske slike.'+peakTxt;
+  }else if(_ncStationDry(vas,v)){
+    // Radar kaže odmeve, dežemer pa nič (in je zrak sorazmerno suh): padavine se verjetno izparijo, preden dosežejo tla (virga), ali pa gre za šibek odmev.
+    // Ne trdimo »dežuje«; hero (jasna noč) in plošča si ne smeta nasprotovati. Dežemer je prekucni, zato ob začetku dežja malo zaostaja: besedilo to pove.
+    _ncSetBadge('rain','cloud-rain','Radar kaže padavine v zraku'); zdajMm();
+    sub.textContent='Radar ARSO kaže padavine nad vasjo (~'+fm(v.zdajMmh)+' mm/h), a dežemer postaje ne meri nič: v suhem zraku se lahko izparijo, preden dosežejo tla. Če začne dežiti, postaja zaostaja nekaj minut.'+
+      (endI>=0?' Po radarju odmev poneha čez ~'+potek[endI].t+' min.':'');
   }else{
     _ncSetBadge('rain','cloud-rain','Dež nad vasjo'); zdajMm();
     sub.textContent='Nad vasjo dežuje (~'+fm(v.zdajMmh)+' mm/h).'+
