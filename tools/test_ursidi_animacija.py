@@ -12,6 +12,7 @@ import math
 import os
 import re
 import subprocess
+import tempfile
 import sys
 
 import numpy as np
@@ -103,6 +104,29 @@ def main():
     check(not re.search(r"\d:\d\d", txt) and "indoor" not in txt.lower() and "uštap" not in txt, "slogovne/zasebnostne napake v članku")
     X = gp.hills_extra(D)
     check(X["dark_flat"] == 0 and 0 < X["dark_hills"] < 60, f"temno nebo brez lune {X}")
+
+    # 6) zadnji prizor (luna za hribom), Rimska cesta, prizori in sintaksa JS
+    check(D["hillMin"] == X["hidden_from"] and D["gap"] == X["dark_hills"], f"zakritje lune in temno okno enaka kot v članku: {D['hillMin']} {D['gap']} {X}")
+    check(D["hillMin"] < D["darkEnd"] <= D["win"]["hill"]["b"] and D["win"]["hill"]["a"] == wd["b"], "okno zadnjega prizora")
+    check(f"{ua.clock(D['hillMin'])}" in txt and f"{ua.dur(D['gap'])}" in txt, "zakritje in trajanje temnega neba tudi v članku")
+    check(len(D["steps"]) == 4 and ua.dur(D["gap"]) in D["steps"][-1], "četrti korak (hrib) v besedilu pod animacijo")
+    sc = D["scenes"]
+    check(all(sc[i]["b"] == sc[i + 1]["a"] for i in range(len(sc) - 1)) and sc[-1]["b"] == D["total"], "prizori si sledijo brez vrzeli")
+    for s_ in sc[1:5]:
+        check(s_["a"] < s_["sw0"] < s_["sw1"] <= s_["b"] - 0.5, f"pometanje znotraj prizora {s_['head']}")
+    check(all(x < D["total"] - 1.0 for x in D["sumT"]["items"]) and D["sumT"]["n2"] + 1 < D["total"], "povzetek se konča pred koncem")
+    for n_, ra_, de_ in (("Deneb", 310.36, 45.28), ("Schedar", 10.13, 56.54), ("Caph", 2.29, 59.15)):
+        check(abs(ua.eq_to_galactic_b(ra_, de_)) < 8, f"{n_} ne leži v ravnini Rimske ceste")
+    check(abs(ua.eq_to_galactic_b(*ua.galactic_to_eq(77.0, 5.0)) - 5.0) < 1e-6, "galaktične koordinate: obrat l,b -> RA,Dec -> b")
+    check(all(abs(ua.eq_to_galactic_b(r_, d_)) < 15.5 for r_, d_, _, _ in D["mw"]), "točke Rimske ceste so blizu galaktične ravnine")
+    check(len(D["Hw"]) == ua.HW1 - ua.HW0 + 1 and len(D["hillAlt"]) == len(D["moonAlt"]), "dolžine obzorja za premik pogleda")
+    check(D["moonAlt"][D["hillMin"] // D["step"] - 1] > D["hillAlt"][D["hillMin"] // D["step"] - 1] - 0.5, "luna je pred zakritjem nad hribom")
+    with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as f:
+        f.write("window={};" + "var document;" + ua.JS)
+        jsf = f.name
+    chk = subprocess.run(["node", "--check", jsf], capture_output=True, text=True)
+    check(chk.returncode == 0, f"JS sintaksa: {chk.stderr[:200]}")
+    os.unlink(jsf)
 
     if FAILS:
         print(f"\n{len(FAILS)} napak")
