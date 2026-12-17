@@ -211,27 +211,27 @@ def build_data():
 
     sc = {"intro": (0.0, 6.0), "idea": (6.0, 15.0), "peak": (15.0, 23.2), "dawn": (23.2, 31.2), "hill": (31.2, 37.4), "sum": (37.4, TOTAL)}
     scenes = [
-        {"a": sc["intro"][0], "b": sc["intro"][1], "head": "Ursidi: roj pred božičem",
-         "sub": ["Vrh 22. 12. ob 23.00 (IMO),", f"do {ZHR} utrinkov na uro ob idealnem nebu."], "result": ""},
+        {"a": sc["intro"][0], "b": sc["intro"][1], "head": "Ursidi: meteorski roj pred božičem",
+         "sub": ["Vrh roja bo 22. 12. ob 23.00 (IMO).", f"Ob idealnem nebu do {ZHR} utrinkov na uro."], "result": []},
         {"a": sc["idea"][0], "b": sc["idea"][1], "sw0": 7.7, "sw1": 14.3, "head": "Radiant je blizu Kochaba",
-         "sub": ["Utrinki se na videz razletijo iz Malega voza.", f"Radiant se dvigne s {nf(ra_start, 0)}° na {nf(ra_hi, 0)}°."],
-         "result": f"Luna zaide ob {moon_set}, astronomska noč traja od {dusk} do {dawn}."},
-        {"a": sc["peak"][0], "b": sc["peak"][1], "sw0": 15.6, "sw1": 22.4, "head": f"Ob {clock((WIN_PEAK[0] + WIN_PEAK[1]) // 2)}: luna visoko",
-         "sub": [f"Radiant je {nf(wp['ra'], 0)}° visoko, luna {nf(wp['moon'], 0)}°.", "Luna zasenči šibke utrinke."],
-         "result": f"Idealno nebo bi dalo okoli {nf(wp['rate'], 0)} na uro, luna jih večino skrije."},
-        {"a": sc["dawn"][0], "b": sc["dawn"][1], "sw0": 23.8, "sw1": 30.4, "head": f"Ob {clock((WIN_DAWN[0] + WIN_DAWN[1]) // 2)}: luna nizko",
-         "sub": [f"Radiant je {nf(wd['ra'], 0)}° visoko, luna le {nf(wd['moon'], 0)}°.", f"Astronomska zora je ob {dawn}."],
-         "result": f"Idealno nebo bi dalo okoli {nf(wd['rate'], 0)} na uro; luna je že pri tleh."},
+         "sub": ["Zdi se, da utrinki izhajajo iz Malega voza.", f"Od {clock(0)} do {END} se radiant dvigne s {nf(ra_start, 0)}° na {nf(ra_hi, 0)}°."],
+         "result": [f"Luna nad ravnim obzorjem zaide ob {moon_set},", f"astronomska noč pa traja od {dusk} do {dawn}."]},
+        {"a": sc["peak"][0], "b": sc["peak"][1], "sw0": 15.6, "sw1": 22.4, "head": f"Ob {clock((WIN_PEAK[0] + WIN_PEAK[1]) // 2)}: luna je visoko",
+         "sub": [f"Radiant je {nf(wp['ra'], 0)}° visoko, luna pa {nf(wp['moon'], 0)}°.", "Mesečina zasenči šibkejše utrinke."],
+         "result": [f"Ob idealnem nebu brez lune bi jih bilo okoli {nf(wp['rate'], 0)} na uro,", "luna pa jih večino zasenči."]},
+        {"a": sc["dawn"][0], "b": sc["dawn"][1], "sw0": 23.8, "sw1": 30.4, "head": f"Ob {clock((WIN_DAWN[0] + WIN_DAWN[1]) // 2)}: luna je nizko",
+         "sub": [f"Radiant je {nf(wd['ra'], 0)}° visoko, luna pa le {nf(wd['moon'], 0)}°.", f"Astronomska zora se začne ob {dawn}."],
+         "result": [f"Ob idealnem nebu brez lune bi jih bilo okoli {nf(wd['rate'], 0)} na uro,", "luna pa je že nizko nad obzorjem."]},
         {"a": sc["hill"][0], "b": sc["hill"][1], "sw0": 31.8, "sw1": 36.4, "head": f"Ob {clock(hill_min)}: luna za hribom",
-         "sub": [f"V Rečici luno okoli {clock(hill_min)} zakrije hrib.", f"Do astronomske zore ({dawn}) je {dur(gap)} temnega neba."],
-         "result": ""},
-        {"a": sc["sum"][0], "b": sc["sum"][1], "sw0": None, "sw1": None, "head": "Na kratko", "sub": [], "result": ""},
+         "sub": [f"V Rečici hrib zakrije luno okoli {clock(hill_min)}.", f"Do astronomske zore ob {dawn} ostane", f"{dur(gap)} temnega neba brez lune."],
+         "result": []},
+        {"a": sc["sum"][0], "b": sc["sum"][1], "sw0": None, "sw1": None, "head": "Na kratko", "sub": [], "result": []},
     ]
     summary = [
-        ["23.00", ["22. 12.: vrh po IMO", "(22 h UT; ura vrha je negotova)."]],
-        [f"{k_pct}{NB}%", ["Osvetljenost lune. Nad ravnim", f"obzorjem je do {moon_set}."]],
-        [f"{nf(ra_start, 0)}° → {nf(ra_hi, 0)}°", ["Višina radianta od 18.00 do " + END + ";", "gledajte proti severu."]],
-        [dur(gap), ["Temnega neba brez lune v Rečici.", "Na ravnem obzorju: " + dur(dark_nomoon) + "."]],
+        ["23.00", ["22. 12.: vrh po IMO", "(22 h UT; čas vrha je negotov)."]],
+        [f"{k_pct}{NB}%", ["Osvetljenost lune. Nad ravnim", f"obzorjem zaide ob {moon_set}."]],
+        [f"{nf(ra_start, 0)}° → {nf(ra_hi, 0)}°", [f"Višina radianta od {clock(0)} do {END}.", "Opazujte proti severu."]],
+        [dur(gap), ["Temno nebo brez lune v Rečici.", "Na ravnem obzorju: " + dur(dark_nomoon) + "."]],
     ]
     steps = [
         f"Po podatkih IMO bodo Ursidi dosegli vrhunec 22. decembra ob 22.00 UT, to je ob 23.00 po našem času. ZHR je {ZHR}. Radiant je v ozvezdju Malega voza, blizu zvezde Kochab, in se ne spusti pod obzorje.",
@@ -246,19 +246,19 @@ def build_data():
         "moonUp": moon_segs, "dark": dark_segs, "peakMin": peak_min, "ill": round(ill, 3), "zhr": ZHR,
         "stars": [[n, r, d, m] for n, r, d, m in STARS], "lines": [list(x) for x in LINES], "bg": bg, "H": H,
         "win": {"peak": wp, "dawn": wd, "hill": {"a": WIN_HILL[0], "b": WIN_HILL[1]}}, "meteors": meteors,
-        "hillMin": hill_min, "darkEnd": dark_end, "hillAlt": arr(hor_m), "zoomA": hill_min - 38, "zoomB": dark_end + 18, "gap": gap, "pan": PAN_DEG, "Hw": Hw, "hw0": HW0, "mw": mw,
+        "moonSet": moon_set, "hillMin": hill_min, "darkEnd": dark_end, "hillAlt": arr(hor_m), "zoomA": hill_min - 38, "zoomB": dark_end + 18, "gap": gap, "pan": PAN_DEG, "Hw": Hw, "hw0": HW0, "mw": mw,
         "sumT": {"dark": [37.0, 37.7], "items": [38.2, 38.75, 39.3, 39.85], "n1": 41.0, "n2": 42.0},
         "scenes": scenes, "summary": summary, "steps": steps, "poster": 34.6,
-        "labels": {"clock": "ura", "rate": "idealno nebo, brez lune", "per": "na uro",
+        "labels": {"clock": "ura", "rate": "idealno nebo brez lune", "per": "na uro",
                    "radiant": "radiant", "polaris": "Severnica", "kochab": "Kochab", "malivoz": "MALI VOZ", "velikivoz": "VELIKI VOZ", "kasiopeja": "KASIOPEJA",
                    "moonrow": "luna nad obzorjem", "darkrow": "astronomska noč", "peak": "vrh",
                    "place": ["Pogled proti severu · Rečica", "Pogled proti severu · Rečica", "Okoli vrha roja", "Pred zoro", "Luna zaide za hrib", ""],
                    "dark14": dur(gap), "leg": ["radiant", "luna", "hrib v smeri lune", "astronomska noč"],
                    "chipr": "radiant", "chipm": "luna", "illum": f"luna {k_pct}{NB}%",
                    "dirs": [[-60, "SZ"], [0, "S"], [60, "SV"]],
-                   "note1": "Ponazoritev: utrinki so naključni, število vidnih ni napoved.",
+                   "note1": "Ponazoritev: utrinki so prikazani naključno; njihovo število ni napoved.",
                    "note2": "Oblačnost: meteorec.si/nebo-nocoj/",
-                   "foot": "Shematski izračun, ne meritev · IMO, Copernicus DEM · meteorec.si"},
+                   "foot": "Shematski prikaz izračuna, ne meritev · IMO, Copernicus DEM · meteorec.si"},
     }
 
 
@@ -301,7 +301,8 @@ STATIC_SVG = """<svg id="ur-svg" viewBox="0 0 1080 1350" xmlns="http://www.w3.or
 <path id="ur-trees" d="" fill="#03060d"/>
 <g id="ur-dirs" class="ur-t" font-size="24" font-weight="700" fill="#8da2c9" text-anchor="middle"></g>
 <g id="ur-resg" class="ur-t" opacity="0"><rect id="ur-resb" x="40" y="302" rx="16" height="46" width="10" fill="#0b1220" fill-opacity=".74" stroke="#fb923c" stroke-opacity=".5" stroke-width="1.5"/>
-<text id="ur-res" x="62" y="334" font-size="25" font-weight="700" fill="#fdba74"></text></g>
+<text id="ur-res" x="62" y="334" font-size="25" font-weight="700" fill="#fdba74"></text>
+<text id="ur-res2" x="62" y="372" font-size="25" font-weight="700" fill="#fdba74"></text></g>
 <g id="ur-hud" class="ur-t" opacity="0">
 <rect x="40" y="942" width="1000" height="360" rx="26" fill="#0f1a31" stroke="#25365a" stroke-width="2"/>
 <text id="ur-place" x="76" y="988" font-size="29" font-weight="700" fill="#cbd7ee"></text>
@@ -474,12 +475,19 @@ var n1=el('text',{x:540,y:1230,'font-size':26,fill:'#a9bbdc','text-anchor':'midd
 var n2=el('text',{x:540,y:1272,'font-size':28,'font-weight':700,fill:'#cbd7ee','text-anchor':'middle',opacity:0},sumG);n2.textContent=D.labels.note2;
 
 /* ---------- naslovi prizorov ---------- */
+var titEls=[],subEls=[];
 var headG=$('ur-head'),scn=[];
 SC.forEach(function(s){var g=el('g',{opacity:0},headG);
- var h=el('text',{x:40,y:170,'font-size':60,'font-weight':800,fill:'#f1f5ff'},g);h.textContent=s.head;
- s.sub.forEach(function(l,i){var t=el('text',{x:40,y:228+i*46,'font-size':34,fill:'#cbd7ee'},g);t.textContent=l});
+ var h=el('text',{x:40,y:170,'font-size':60,'font-weight':800,fill:'#f1f5ff'},g);h.textContent=s.head;titEls.push(h);
+ s.sub.forEach(function(l,i){var t=el('text',{x:40,y:228+i*46,'font-size':34,fill:'#cbd7ee'},g);t.textContent=l;subEls.push(t)});
  scn.push({a:s.a,b:s.b,g:g})});
 
+/* naslovi in podnaslovi morajo v širino pogleda: ena skupna velikost za vse prizore */
+function fitTexts(){
+ var wt=0,ws=0;titEls.forEach(function(e){e.setAttribute('font-size',60);wt=Math.max(wt,e.getComputedTextLength())});
+ subEls.forEach(function(e){e.setAttribute('font-size',34);ws=Math.max(ws,e.getComputedTextLength())});
+ if(wt>0){var f=Math.min(1,1000/wt);titEls.forEach(function(e){e.setAttribute('font-size',(60*f).toFixed(1))})}
+ if(ws>0){var g=Math.min(1,1000/ws);subEls.forEach(function(e){e.setAttribute('font-size',(34*g).toFixed(1))})}}
 function sceneIdx(t){for(var i=SC.length-1;i>=0;i--){if(t>=SC[i].a)return i}return 0}
 function limMag(sunAlt,moonB){var tw=cl((sunAlt+18)/18,0,1);return 6.0-2.2*moonB-4.2*tw}
 function moonBright(mAlt){return mAlt>0?D.ill*Math.pow(Math.sin(dg(mAlt)),0.6):0}
@@ -592,10 +600,14 @@ function render(t){
  $('ur-dr').setAttribute('cx',fx(cx));$('ur-dr').setAttribute('cy',fx(CY(raAlt)));
  $('ur-dm').setAttribute('cx',fx(cx));$('ur-dm').setAttribute('cy',fx(CY(Math.max(mAlt,0))));$('ur-dm').setAttribute('opacity',mAlt>0?1:0);
  var bx0=BX(D.hillMin),bx1=BX(D.darkEnd),bw=cl(cx,bx0,bx1)-bx0;
- $('ur-hband').setAttribute('x',fx(bx0));$('ur-hband').setAttribute('width',fx(bw));$('ur-hband').setAttribute('opacity',(bw>0?1:0));
- $('ur-hlab').setAttribute('x',fx((bx0+bx1)/2));$('ur-hlab').setAttribute('opacity',seg(minute,D.darkEnd-1,D.darkEnd+1).toFixed(3));
- var rs=$('ur-res'),rg=$('ur-resg');rs.textContent=S.result||'';
- if(S.result){var wch=S.result.length*13.6+44;$('ur-resb').setAttribute('width',fx(wch));rg.setAttribute('opacity',(S.sw1!=null?seg(t,S.sw1+0.1,S.sw1+0.7):0).toFixed(3))}else rg.setAttribute('opacity',0);
+ var bandOn=(si===4)?1:0;     /* pas temnega neba samo v zadnjem prizoru (pri pospešenem prizoru minute presežejo 5.38 že na koncu) */
+ $('ur-hband').setAttribute('x',fx(bx0));$('ur-hband').setAttribute('width',fx(bw));$('ur-hband').setAttribute('opacity',(bw>0?bandOn:0));
+ $('ur-hlab').setAttribute('x',fx((bx0+bx1)/2));$('ur-hlab').setAttribute('opacity',(bandOn*seg(minute,D.darkEnd-1,D.darkEnd+1)).toFixed(3));
+ var rg=$('ur-resg'),RL=S.result||[];
+ $('ur-res').textContent=RL[0]||'';$('ur-res2').textContent=RL[1]||'';
+ if(RL.length){var mx_=0;RL.forEach(function(l){mx_=Math.max(mx_,l.length)});
+  $('ur-resb').setAttribute('width',fx(mx_*13.6+44));$('ur-resb').setAttribute('height',46+38*(RL.length-1));
+  rg.setAttribute('opacity',(S.sw1!=null?seg(t,S.sw1+0.1,S.sw1+0.7):0).toFixed(3))}else rg.setAttribute('opacity',0);
  /* naslovi */
  scn.forEach(function(s,i){var o=seg(t,s.a,s.a+0.5);if(i<scn.length-1)o*=1-seg(t,s.b-0.5,s.b);s.g.setAttribute('opacity',(i===0?(t<s.a+0.5?cl(t/0.5,0,1):o):o).toFixed(3))});
  /* povzetek */
@@ -605,6 +617,7 @@ function render(t){
  n1.setAttribute('opacity',seg(t,T.n1,T.n1+0.6).toFixed(3));n2.setAttribute('opacity',seg(t,T.n2,T.n2+0.6).toFixed(3));
  $('ur-prog').setAttribute('width',fx(1080*t/TOT));
 }
+fitTexts();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitTexts);
 window.urSeek=render;window.jaSeek=render;
 
 if(!window.UR_STANDALONE){
@@ -619,7 +632,7 @@ if(!window.UR_STANDALONE){
  btn.addEventListener('click',function(){if(playing){userPaused=true;pause()}else{userPaused=false;play()}});
  scr.addEventListener('input',function(){playing=false;started=true;userPaused=true;cur=scr.value/10;render(cur);ui()});
  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- cur=D.poster;render(cur);ui();fig.hidden=false;
+ cur=D.poster;render(cur);ui();fig.hidden=false;fitTexts();
  if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(en){
    if(en.isIntersecting){if(!started&&!reduce){cur=0;play()}else if(started&&!userPaused&&!playing&&cur<TOT&&!reduce){play()}}else if(playing){pause()}});},{threshold:0.6}).observe(fig);}
 }

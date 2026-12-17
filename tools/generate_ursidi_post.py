@@ -120,7 +120,7 @@ def build_article():
     X = hills_extra(D)
     k = int(round(D["ill"] * 100))
     wp, wd = D["win"]["peak"], D["win"]["dawn"]
-    moon_set = D["scenes"][1]["result"].split("ob ")[1].split(",")[0]
+    moon_set = D["moonSet"]
     dawn = ua.clock(D["dark"][-1][1])
     dusk = ua.clock(D["dark"][0][0])
     ra_lo, ra_hi = min(D["raAlt"]), D["raAlt"][-1]
