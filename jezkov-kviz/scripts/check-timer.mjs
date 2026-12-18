@@ -16,7 +16,7 @@ eq(remainingSec(grantBonus({ ...c0, used: 1800 }, 15), 30), 900, 'bonus 15 minut
 eq(remainingSec(grantBonus({ ...c0, used: 1800 }, BONUS_DAY_MIN), 30) > 3600 * 20, true, 'DO JUTRI je ves dan');
 eq(zoneOf(1800), 'ok', 'cona ok'); eq(zoneOf(300), 'warn', 'cona warn pri 5:00'); eq(zoneOf(61), 'warn', 'cona warn pri 1:01'); eq(zoneOf(60), 'last', 'cona last pri 1:00'); eq(zoneOf(0), 'up', 'cona up');
 eq(fmt(1800), '30:00', 'fmt 30:00'); eq(fmt(65), '1:05', 'fmt 1:05'); eq(fmt(0), '0:00', 'fmt 0:00');
-eq(LIMITS.includes(DEFAULT_LIMIT) && Math.max(...LIMITS) === 30, true, 'omejitev je največ 30 minut');
+eq(LIMITS.includes(DEFAULT_LIMIT) && Math.max(...LIMITS) === 60, true, 'omejitev je največ 60 minut');
 // simulacija: 30 minut zaporednega igranja iztrosi čas natanko
 let c = { ...c0 }, n = 0; while (remainingSec(c, 30) > 0) { c = tick(c, 1, true); n++; if (n > 5000) break; }
 eq(n, 1800, '1800 korakov po 1 s do izteka');

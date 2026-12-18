@@ -1,3 +1,4 @@
+import { LIMITS } from './timer';
 /** Napredek je shranjen samo na napravi (localStorage). Brez strežnika, brez sledenja. */
 export interface Settings { rounds: number; breaks: boolean; calm: boolean; limit: number }
 export interface Saved { seen: string[]; days: Record<string, number>; total: number; settings: Settings; forest: string[]; level: 1 | 2 | 3; written: string[] }
@@ -11,7 +12,7 @@ export function load(): Saved {
     if (r && typeof r === 'object') {
       const out = { ...DEFAULTS, ...r, settings: { ...DEFAULTS.settings, ...(r.settings ?? {}) } } as Saved;
       if (![1, 2, 3].includes(out.level)) out.level = 2;
-      if (![10, 15, 20, 30].includes(out.settings.limit)) out.settings.limit = 30;
+      if (!(LIMITS as readonly number[]).includes(out.settings.limit)) out.settings.limit = 30;
       if (!Array.isArray(out.written)) out.written = [];
       return out;
     }
