@@ -199,6 +199,7 @@ def build_body(run_dt, generated_utc):
   1020. <strong>H</strong> in <strong>L</strong> sta središči visokega in nizkega tlaka z vrednostjo.
   <strong>Barve</strong> na prvi karti so temperatura na 850 hPa (okoli 1500 m), na drugi geopotencialna višina
   ploskve 500 hPa v dekametrih. Na višinski karti hladne doline (modro) pogosto spremljajo dež, sneg in veter.</p>
+  <p class="archive-intro"><strong>L</strong> označuje središče nizkega tlaka, torej ciklon; <a href="/slovar/ciklon/">kaj je ciklon in kako nastane</a>, je razloženo v slovarju. V območju visokega tlaka se pozimi pogosto zadrži megla (<a href="/slovar/megla/">kako nastane megla</a>), v kotlinah pa hladen zrak, ki ga nekateri občutijo kot težave (<a href="/slovar/biovreme/">kako vreme vpliva na počutje</a>). Kaj pomeni T850 pod −5 °C za mejo sneženja in poledico v dolini, kažejo <a href="/zima/">trenutne zimske razmere v MeteoZimi</a>.</p>
   <h2>Kar karte niso</h2>
   <p class="archive-intro">Fronte niso narisane: model jih ne računa, sinoptiki jih vrišejo po analizi. Ločljivost
   0,25° (okoli 20 km) ne razloči doline, zato za Rečico uporabi napoved za točko. Zadnja osvežitev: tek {run_local} (naša ura).
