@@ -1,0 +1,103 @@
+Ali bo Savinja poplavila? Napoved za 18.–21. decembra
+
+META OPIS: V zgornjem delu Savinjske doline lahko do nedelje pade 84–126 mm dežja. Pretoki so zdaj nizki, večja poplava je malo verjetna; ocena po virih ARSO in modelih.
+
+UVOD
+Do nedelje zvečer lahko v zgornjem delu Savinjske doline pade od 84 do 126 mm dežja po treh modelih, po četrtem pa le 33 mm. Savinja je zdaj pri Nazarjah na 8,1 m³/s, kar je 2,6 % prvega praga ARSO za visoke vode. Večje poplave v dolini zato ne pričakujem, hitro naraščanje potokov in zgornje Savinje pa je zelo verjetno.
+
+01 — ODGOVOR -- Hitro naraščanje da, večja poplava malo verjetna
+
+Kratek odgovor: po moji presoji je večja poplava Savinje pri Nazarjah in Letušu v naslednjih treh dneh malo verjetna, razlitje potokov in hudournikov v zgornjem delu doline pa možno. To je ocena iz padavinskih napovedi in meritev ARSO, ne uradna napoved in ne izračun odtoka.
+
+84–126 mm
+dežja do nedelje zvečer v zgornjem delu doline po treh modelih; ECMWF IFS jih napoveduje 33
+
+2,6 %
+praga: pretok Savinje pri Nazarjah zdaj, glede na 1. prag ARSO za visoke vode
+
+1,0 mm
+dežja v Rečici od 1. do 17. decembra (IREICA1): reke imajo malo vode
+
+ned. 20. 12.
+dan najmočnejših padavin; do ponedeljka zjutraj dež ponehuje
+
+Zelo verjetno: hitro naraščanje Savinje, Lučnice, Drete in potokov v nedeljo čez dan in zvečer, motna voda in plavje.
+
+Možno: razlitje potokov, poplavljanje kmetijskih površin in cest ob zgornji Savinji ter zemeljski plazovi, zlasti če se uresničijo bolj namočeni modeli (ICON, C-LAEF).
+
+Ni videti: razmer iz avgusta 2023. Takrat je v Rečici v dveh dneh padlo 253 mm dežja (izračunano iz števcev postaje), v nedeljo pa zdaj napovedujejo okoli 25–30 mm.
+
+02 — DEŽ -- Najmočneje v nedeljo, modeli se razhajajo
+
+ARSO pravi, da bodo padavine danes na zahodu Slovenije obilne, v soboto popoldne oslabele in se v nedeljo znova okrepile. Ob močnem južnem do jugozahodnem toku dotekata zelo vlažen in vse toplejši zrak.
+
+Napovedan dež do nedelje zvečer, po območjih in modelih
+
+Kumulativa padavin od petka ob 22. uri do nedelje (ICON-D2 do 16. ure, ostali do 19. ure), povprečje celic mreže 0,1° (približno 8 × 11 km) v območju; vir: modeli ICON-D2, ICON-EU, C-LAEF in ECMWF IFS prek našega workerja. Mreža ne razloči dolin in pobočij, zato so vrednosti v gorah ocena.
+
+Razlike med modeli so velike. V zgornjem delu doline ICON-D2 napoveduje več kot 100 mm dežja v 15 urah nedelje (od 1. do 16. ure), ECMWF IFS pa v tem času okoli 22 mm. Kateri ima prav, ne vem; zato v naslovu govorim o možnosti, ne o napovedi poplave. Proti vzhodu, v Šaleško dolino, količine hitro upadejo (20–24 mm).
+
+Dež v dolini je lažje primerjati po točkovnih napovedih. Za nedeljo se vsi trije viri strinjajo v velikostnem redu, za soboto pa ARSO napoveduje več kot modela:
+
+Vir | sob. 19. 12. | ned. 20. 12. | pon. 21. 12. |
+
+Open-Meteo (Rečica) | 5 | 31 | 4 |
+
+Model MTR (Rečica) | 5 | 24 | 12 |
+
+ARSO (Ljubno ob Savinji) | 13 | 27 | manj kot 1 |
+
+Količine so dnevne vsote v mm. Za ponedeljek se viri razhajajo (od manj kot 1 do 12 mm); ARSO v besedilni napovedi pravi, da bodo padavine občasne, v torek pa povečini suho. V sredo ARSO za Ljubno napoveduje dež s snegom (2 mm), nato do 28. decembra praktično suho.
+
+Vršne pretoke na zgornjih pritokih pričakujem v nedeljo popoldne in zvečer, na Savinji pri Nazarjah in Letušu nekaj ur pozneje, v noči na ponedeljek. Časovni zamik je moja ocena; arhiva pretokov, iz katerega bi ga izmeril, nimam.
+
+03 — REKE -- Reke so zdaj pri 2–6 % praga
+
+Pretok sam po sebi ni nevaren, nevarno je, kako blizu je pragu. ARSO za vsako postajo objavlja svoje pragove visokih vod. Prvi prag je pri Solčavi 56 m³/s, pri Letušu pa 360 m³/s, ker se prispevni območji zelo razlikujeta.
+
+Postaja | Pretok zdaj (m³/s) | 1. prag ARSO (m³/s) | Delež praga |
+
+Savinja – Solčava I | 1,67 | 56 | 3,0 % |
+
+Lučnica – Luče | 3,58 | 60 | 6,0 % |
+
+Dreta – Kraše | 2,21 | 110 | 2,0 % |
+
+Savinja – Nazarje | 8,08 | 310 | 2,6 % |
+
+Savinja – Letuš I | 8,87 | 360 | 2,5 % |
+
+Meritve ARSO, 18. 12. ob 20.30 (Vir: Agencija Republike Slovenije za okolje). Vse postaje imajo po oznaki ARSO običajen ali mali pretok, najbližje pragu je Lučnica v Lučah (6 %).
+
+Pred dežjem so razmere suhe: v Rečici je od 1. do 17. decembra padel 1,0 mm dežja, reke imajo malo vode. November pa je bil moker (153 mm), zato tla niso presuha. Meritve na ARSO postajah kažejo malo snega: 6 cm na Rogli (1495 m), po 2 cm na Uršlji gori in na Jezerskem, v Gornjem Gradu nič. Taljenje snega zato v dolini ne bo pomembno prispevalo, v visokogorju Kamniško-Savinjskih Alp pa meritev nimam. ARSO opozarja, da se bo meja sneženja v nedeljo prehodno dvignila nad 2000 m, torej bo deževalo tudi na morebitni sneg.
+
+Ob petkovem jutranjem hidrološkem poročilu je ARSO zapisal, da lahko v nedeljo in v noči na ponedeljek posamezne reke v Posočju, na Gorenjskem in v osrednji Sloveniji tudi poplavijo, vodnatost rek v preostali državi pa naj bi se povečala. Savinja v poročilu ni posebej omenjena.
+
+04 — PRIMERJAVA -- September: 85 mm dežja, pretok pod tretjino praga
+
+Najboljše merilo, ki ga imam, je september. Takrat je v Rečici 10. 9. padlo 85,1 mm dežja v enem dnevu in 120,7 mm v dveh dneh, torej približno trikrat več kot zdaj napovedana nedelja. Po poročanju Neurje.si (povzema ARSO) je imela Savinja naslednje jutro v Celju 169 m³/s, v Laškem 154 m³/s in je v spodnjem toku še naraščala. Prva praga na teh postajah sta 480 in 470 m³/s: pretok je bil torej okoli tretjine praga.
+
+Primerjava ima omejitve. Pretokov Zgornje Savinjske doline za tisti dan v arhivu nimam, glavnina septembrskega dežja je padla na zahodu in v osrednji Sloveniji, kolikšen je bil vršni pretok v Celju, pa v viru ni napisano. Služi kot opozorilo, da se ob 85 mm v dnevu Savinja ni približala poplavnim pragom, ne kot dokaz za zgornji del doline.
+
+05 — OMEJITVE -- Česa ocena ne pove?
+
+Odtoka ne računam. Nimam hidrološkega modela, ki bi dež pretvoril v pretok, zato ne morem povedati, ali bo Solčava dosegla prvi prag (56 m³/s). To je najbolj izpostavljeno mesto zaradi majhnega prispevnega območja in največ dežja.
+
+Modeli se razhajajo skoraj štirikrat. Od 33 do 126 mm v zgornjem delu doline. Verjetnostnih napovedi (ansamblov) in modela GloFAS ta večer nisem mogel pridobiti, zato razpon ni izmerjen z ansamblom.
+
+Mreža 0,1° ne vidi gora. Zgornji del doline predstavljajo samo tri celice, orografsko ojačanje padavin (hribi, ki dvignejo zrak) je v njih le približno upoštevano.
+
+Opozorilo ARSO. Oranžno opozorilo za nedeljo (100–125 mm v 24 urah) uradno velja za severozahodno Slovenijo, za osrednjo je rumeno (25–50 mm). Naš sistem za Rečico oranžno opozorilo kaže; v katero regijo ARSO uvršča Zgornjo Savinjsko dolino, v virih nisem mogel potrditi. Poglejte na ARSO.
+
+To ni uradno opozorilo. Za ukrepanje veljajo ARSO in URSZR.
+
+06 — PRAKTIČNO -- Kaj lahko naredite?
+
+Spremljajte merjene pretoke na straneh ARSO in na naši strani Vodostaj Savinje, ki pragove vsake postaje kaže na merilu. Opozorila ARSO za dež so zbrana na strani o neurjih, napoved meje sneženja pa na strani Meja sneženja.
+
+ARSO ob obilnem dežju svetuje: iz nižjih prostorov in kleti umaknite premičnine in dragocenosti, ne poskušajte prečkati vodnega toka in spremljajte trend vodostaja. Vozila parkirajte stran od struge. V nujnem primeru pokličite 112.
+
+Uporaba vsebine: Besedilo, grafe in podatke lahko povzemate samo z navedbo avtorja (Filip Eremita, Meteorec) in neposredno povezavo na ta članek. Za prepis ali vdelavo grafov in izračunov se predhodno dogovorite z avtorjem.
+
+VIRI
+Viri: ARSO (meritve pretokov in pragovi visokih vod 18. 12. ob 20.30, hidrološka napoved 18. 12. ob 9. uri, besedilna napoved 18. 12. ob 17h, opozorila, višina snežne odeje; Vir: Agencija Republike Slovenije za okolje), modeli ICON-D2, ICON-EU, C-LAEF in ECMWF IFS (mreža 0,1°, Meteorec worker), Open-Meteo (točkovna napoved za Rečico, CC BY 4.0), model MTR (Meteorec), postaja IREICA1, Neurje.si (11. 9. 2026). Podatki posnetka: data/poplave-savinja-1218.json.

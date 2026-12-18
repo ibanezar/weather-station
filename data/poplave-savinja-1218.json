@@ -1,0 +1,40 @@
+{
+  "opis": "Posnetek na petek, 18. 12. 2026 zvečer (okoli 22. ure po naši uri). Ročno zbrani podatki za članek o poplavni nevarnosti v Zgornji Savinjski dolini.",
+  "fetched": "2026-12-18",
+  "reke": {
+    "cas": "2026-12-18 20:30",
+    "vir": "ARSO hidro XML prek workerja /arso-water?pritoki=1",
+    "postaje": [
+      {"ime": "Savinja – Solčava I", "q": 1.67, "vv1": 56, "vv2": 66, "vv3": 100},
+      {"ime": "Lučnica – Luče", "q": 3.58, "vv1": 60, "vv2": 72, "vv3": 90},
+      {"ime": "Dreta – Kraše", "q": 2.21, "vv1": 110, "vv2": 150, "vv3": 225},
+      {"ime": "Savinja – Nazarje", "q": 8.08, "vv1": 310, "vv2": 420, "vv3": 530},
+      {"ime": "Savinja – Letuš I", "q": 8.87, "vv1": 360, "vv2": 450, "vv3": 580}
+    ]
+  },
+  "mreza": {
+    "vir": "worker /modeli-karta.json, mreža 0,1°, kumulativa od petka 22.00; ICON-D2 do +42 h (ned. 16.00), ostali do +45 h (ned. 19.00)",
+    "obmocja": {
+      "vse":     {"opis": "celotno območje (46,25–46,45 N, 14,55–15,15 E, 12 celic)", "icon_d2": 61, "icon_eu": 61, "ifs": 30, "claef": 54},
+      "zgornji": {"opis": "Solčava, Logarska dolina, Luče (3 celice)", "icon_d2": 126, "icon_eu": 113, "ifs": 33, "claef": 84},
+      "srednji": {"opis": "Gornji Grad, Mozirje, Nazarje (4 celice)", "icon_d2": 54, "icon_eu": 53, "ifs": 33, "claef": 61},
+      "vzhod":   {"opis": "Šaleška dolina, Paka (4 celice)", "icon_d2": 20, "icon_eu": 24, "ifs": 22, "claef": 23}
+    }
+  },
+  "recica": {
+    "open_meteo": {"2026-12-19": 4.9, "2026-12-20": 30.9, "2026-12-21": 3.5},
+    "mtr_live": {"2026-12-19": 4.8, "2026-12-20": 24.1, "2026-12-21": 11.6},
+    "arso_ljubno": {"2026-12-19": 13.2, "2026-12-20": 27.4, "2026-12-21": 0.5}
+  },
+  "sneg_arso": [
+    {"ime": "Rogla", "alt": 1495, "cm": 6},
+    {"ime": "Uršlja gora", "alt": 1696, "cm": 2},
+    {"ime": "Jezersko", "alt": 894, "cm": 2},
+    {"ime": "Gornji Grad", "alt": 428, "cm": 0}
+  ],
+  "sept_2026": {
+    "recica_dan_mm": 85.1, "recica_2dni_mm": 120.7,
+    "savinja_celje_m3s": 169, "savinja_lasko_m3s": 154, "celje_vv1": 480, "lasko_vv1": 470,
+    "vir": "Neurje.si, 11. 9. 2026 (povzema ARSO); pretok v spodnjem toku je ob objavi še naraščal"
+  }
+}
