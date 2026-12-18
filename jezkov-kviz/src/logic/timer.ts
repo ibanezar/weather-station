@@ -6,7 +6,8 @@ export const TIME_KEY = 'jezkov-kviz-cas';
 export const IDLE_S = 90;       // brez dotika toliko časa ne šteje
 export const WARN_S = 300;      // zadnjih 5 minut: oranžno
 export const LAST_S = 60;       // zadnja minuta: rdeče
-export const LIMITS = [10, 15, 20, 30] as const;
+export const LIMITS = [10, 15, 20, 30, 45, 60] as const;
+export const ROUND_OPTIONS = [2, 3, 4, 5, 6, 8, 10] as const;
 export const DEFAULT_LIMIT = 30;
 export const BONUS_DAY_MIN = 24 * 60; // »DO JUTRI«
 

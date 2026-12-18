@@ -5,7 +5,7 @@ import { Art } from '../art/art';
 import { Reward, KINDS, type RewardKind } from '../art/rewards';
 import { CATS } from '../data/categories';
 import { QUESTIONS } from '../data/questions';
-import { LIMITS } from '../logic/timer';
+import { LIMITS, ROUND_OPTIONS } from '../logic/timer';
 import { DEFAULTS, LEVEL_NAMES, today, type Saved, type Settings } from '../logic/store';
 import { FAMILY } from '../data/family';
 import { HomeButton, PikHero, Stars } from './common';
@@ -254,7 +254,7 @@ export function ParentScreen({ saved, setSaved, onHome, used, bonus }: { saved: 
           <div className="prow">
             <div className="plabel">KROGOV NA DAN</div>
             <div className="seg" role="group" aria-label="KROGOV NA DAN">
-              {[2, 3, 4, 5].map((n) => (
+              {ROUND_OPTIONS.map((n) => (
                 <button key={n} className={saved.settings.rounds === n ? 'on' : ''} aria-pressed={saved.settings.rounds === n} onClick={() => set({ rounds: n })}>{n}</button>
               ))}
             </div>
