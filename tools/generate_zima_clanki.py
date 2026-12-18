@@ -500,14 +500,14 @@ def art_bozic(c):
         "Splošni sezonski signal za zimo 2026/27 sem opisal v članku " + a("/blog/zima-2026-2027-el-nino-napoved.html", "o El Niñu") +
         ": kaže na nadpovprečno toplo zimo, kar snegu v dolini ne daje prednosti. Najbližji lokalni analog je zima 2023/24, ki je bila topla in mokra.",
         "Smiselno je spremljati napoved približno teden dni pred božičem. Takrat bodo uporabni " + a("/zima/meja-snezenja/", "meja sneženja") + ", " + a("/zima/snezna-odeja/", "ocena snežne odeje") +
-        " in " + a("/zima/snezna-karta/", "snežna karta") + ".",
+        " in " + a("/zima/snezna-karta/", "snežna karta") + ". Vse zimske ocene, od meje sneženja do poledice, so zbrane v " + a("/zima/", "zimskem nadzornem centru MeteoZima") + ".",
         "Za primerjavo z daljšimi nizi: v Ljubljani so se ledeni dnevi in snežna odeja v zadnjih desetletjih močno zmanjšali, kot sem pokazal v članku "
         + a("/blog/zime-nekoc-in-zdaj-1012.html", "So zime še takšne, kot so bile nekoč") + ".",
     ]
     s4 = [
         ul([
             "<strong>Sedem božičev je malo</strong> za oceno verjetnosti. Podatki kažejo, kaj se je dogajalo, ne kaj se bo.",
-            "<strong>Hladen padavinski dan ni sneg.</strong> Če je bila temperatura okoli 1 °C, je lahko padal tudi dež s snegom.",
+            "<strong>Hladen padavinski dan ni sneg.</strong> Če je bila temperatura okoli 1 °C, je lahko padal tudi dež s snegom. Dež, ki na mrzlih tleh zmrzuje, je nekaj drugega: " + a("/blog/zled-ali-poledica-razlika-1027.html", "razlika med žledom in poledico") + " je razložena v ločenem članku.",
             "<strong>Črnivec ni dolina.</strong> Arhiv ARSO imam od aprila 2021, zato je v primerjavi samo pet božičev: dva s snegom in trije brez.",
             "<strong>Bel božič nima enotne definicije.</strong> Tu štejem snežno odejo (Črnivec) ali hladne padavine (Rečica), ne snega, ki je padel in se stopil.",
         ]),

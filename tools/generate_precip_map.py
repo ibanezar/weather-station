@@ -507,6 +507,7 @@ def build_page(stations, summary, meta, now, home_mm=None):
 {legend_html}
   <h2>Postaje po padavinah, od največ do najmanj</h2>
 {table}
+  <p class="archive-intro">Dež pogosto prinese ciklon: <a href="/slovar/ciklon/">kaj je ciklon in zakaj prinaša padavine</a>. Pozimi del padavin pade kot sneg, <a href="/zima/">zimske razmere in mejo sneženja za dolino</a> spremljate v MeteoZimi. Po obilnejšem dežju gobarji pogledajo, kaj raste: <a href="/gobarska-napoved/baza-vrst/">vrste gob v Sloveniji z užitnostjo in dvojnicami</a>.</p>
   <p class="muted-note">Vir podatkov: <a href="https://meteo.arso.gov.si/" target="_blank" rel="noopener">ARSO</a>,
   samodejne vremenske postaje. Karta ni uradno opozorilo ARSO — za opozorila glej
   <a href="/nevihte/">/nevihte/</a>.</p>

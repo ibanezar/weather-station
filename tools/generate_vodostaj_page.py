@@ -776,6 +776,7 @@ def build_body(flood, main, tribs):
 {quick}
   <h2>Merilne postaje ARSO: {where}</h2>
   <p class="archive-intro">{intro_st}</p>
+  <p class="archive-intro">Savinja izvira v Logarski dolini in teče skozi Luče, Ljubno, Mozirje in Nazarje; napoved po urah in za 7 dni je na straneh <a href="/vreme-logarska-dolina/">vreme v Logarski dolini</a>, <a href="/vreme-luce/">vreme v Lučah</a>, <a href="/vreme-ljubno-ob-savinji/">vreme v Ljubnem ob Savinji</a>, <a href="/vreme-mozirje/">vreme v Mozirju</a> in <a href="/vreme-nazarje/">vreme v Nazarjah</a>.</p>
 {schema}
 {cards}
   {legend}

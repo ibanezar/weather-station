@@ -283,14 +283,15 @@ def pages(hist):
     <li><strong>Ob fronti:</strong> plohe ali nevihte, sunki vetra, hiter obrat smeri.</li>
     <li><strong>Za fronto:</strong> hladneje, tlak spet naraste, veter se obrne in pogosto je jasneje.</li>
   </ul>
+  <p>Ob hitrih spremembah tlaka in temperature nekateri občutijo težave; <a href="/slovar/biovreme/">kaj je biovreme in kako vpliva na počutje</a>, je razloženo v slovarju.</p>
   <h2>Zakaj so plohe</h2>
   <p>Hladen zrak se vrine pod toplejšega in ga potisne navzgor. Če je topel zrak vlažen in
   nestabilen, se v njem razvijejo kopičasti oblaki; v poletni polovici leta so to lahko
-  <a href="/pojmi/kumulonimbus/">kumulonimbusi</a>.</p>
+  <a href="/pojmi/kumulonimbus/">kumulonimbusi</a>. Pri dvigu se vlažen zrak ohladi in vodna para se spremeni v oblačne kapljice; <a href="/slovar/kondenzacija/">kako poteka kondenzacija</a>, je razloženo v slovarju.</p>
   <h2>Kaj kaže postaja</h2>
   {fact}
   <p>Prihod fronte se pogosto najavi s padanjem tlaka (glej <a href="/pojmi/barometer/">barometer</a>).
-  Napoved za naslednje dni je na <a href="/vreme-recica-ob-savinji/">Vreme Rečica ob Savinji</a>.</p>''',
+  Napoved za naslednje dni je na <a href="/vreme-recica-ob-savinji/">Vreme Rečica ob Savinji</a>. Poglejte tudi <a href="/biovreme/">današnjo oceno biovremena za Zgornjo Savinjsko dolino</a>.</p>''',
         faq=[
             ("Kako se hladna fronta razlikuje od tople?",
              "Pri hladni fronti hladen zrak izpodriva toplejšega, padavine so običajno krajše in močnejše. "

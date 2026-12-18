@@ -593,12 +593,13 @@ def build_article(S):
         "<li><strong>Meja med dežjem in snegom je poenostavljena.</strong> Upoštevam temperaturo zraka na 2 m, ne temperature mokrega termometra. "
         "Pri temperaturah med 1 in 3 °C je lahko razmerje med dežjem in snegom odvisno tudi od vlažnosti zraka in intenzitete padavin.</li>"
         f"<li><strong>Gre za posnetek napovedi z dne {S.fetched.day}. {S.fetched.month}. ob {S.fetched.hour + 1}. uri.</strong> Modeli se osvežujejo večkrat na dan, zato se lahko napoved do srede še spremeni, zlasti glede časa začetka sneženja.</li>"
-        "<li><strong>Postaja IREICA1 snežne odeje ne meri.</strong> Za izmerjeno višino snežne odeje so merodajne postaje ARSO v dolini in okolici (Gornji Grad, Luče, Radegunda).</li>"
+        "<li><strong>Postaja IREICA1 snežne odeje ne meri.</strong> Za izmerjeno višino snežne odeje so merodajne postaje ARSO v dolini in okolici (Gornji Grad, Luče, Radegunda). Napoved za ta kraja je na straneh " + a("/vreme-gornji-grad/", "vreme v Gornjem Gradu po urah in za 7 dni") + " in " + a("/vreme-luce/", "vreme v Lučah po urah in za 7 dni") + ".</li>"
         "<li><strong>To ni uradno opozorilo.</strong> Za ukrepanje spremljajte uradne informacije ARSO in URSZR.</li>"
         "</ul>",
     ]
     p7 = [
-        "Če se napoved uresniči, računajte v sredo in četrtek na sneg, v četrtek zjutraj pa tudi na poledico. Če se boste vozili po dolini, poskrbite za ustrezno zimsko opremo. "
+        "Če se napoved uresniči, računajte v sredo in četrtek na sneg, v četrtek zjutraj pa tudi na poledico. Če bi dež na ohlajenih tleh zmrzoval, gre za žled: " + a("/zima/zled/", "kdaj dež zmrzuje in ali ga bo v dolini") + ", kaže modelska ocena, " + a("/blog/zled-ali-poledica-razlika-1027.html", "razliko med žledom in poledico") + " pa sem razložil v ločenem članku. "
+        "Če se boste vozili po dolini, poskrbite za ustrezno zimsko opremo. "
         "Pravila preverite pri AMZS; o času menjave pnevmatik sem pisal v članku " + a("/blog/kdaj-menjati-zimske-gume-recica-1027.html", "»Kdaj menjati zimske gume v Rečici«") + ".",
         "Za prelaz Črnivec spremljajte meritve postaje DRSI na " + a("https://crnivec.si/", "crnivec.si") + ", ocene poledice na strani " + a("/zima/poledica/", "Poledica") +
         ", za mejo sneženja pa strani " + a("/zima/meja-snezenja/", "Meja sneženja") + " in " + a("/zima/snezna-karta/", "Snežna karta") + ".",

@@ -454,6 +454,7 @@ def build_body():
   <p class="archive-intro">Podrobna meja sneženja za našo dolino je na strani <a href="/zima/meja-snezenja/" style="color:var(--blue)">Meja sneženja</a>,
   ocena na vrhovih na strani <a href="/vreme-v-gorah/" style="color:var(--blue)">Vreme v gorah</a>, za vožnjo čez prelaze pa
   <a href="/zima/prevoznost-prelazov/" style="color:var(--blue)">Prevoznost prelazov</a>.
+  Za dež, ki zmrzuje, je na voljo <a href="/zima/zled/" style="color:var(--blue)">ocena žleda za dolino</a>.
   Vir: ICON-D2 (DWD) prek Open-Meteo (open-meteo.com).</p>
 {faq}
   <a class="back-link" href="/zima/">← Nazaj na MeteoZima</a>'''

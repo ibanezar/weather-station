@@ -3748,7 +3748,8 @@ def gen_landing_page(hist, sitemap_urls):
   pomenita pogosto <strong>radiacijsko meglo</strong> ter <strong>temperaturne inverzije</strong>,
   predvsem pozno jeseni in pozimi. V takih razmerah je na dnu doline mrzlo in megleno, nekaj sto metrov
   višje pa sončno in toplo — klasičen savinjski inverzijski vzorec
-  (<a href="/slovar/temperaturna-inverzija/">kaj je temperaturna inverzija</a>).</p>
+  (<a href="/slovar/temperaturna-inverzija/">kaj je temperaturna inverzija</a>).
+  Radiacijska megla nastane, ko se ob jasni noči zrak ob tleh ohladi do rosišča (<a href="/slovar/megla/">kaj je megla in kako nastane</a>); ko se zrak ohlaja, se vodna para začne zgoščati (<a href="/slovar/kondenzacija/">kaj je kondenzacija</a>). Zračni tlak in vlaga vplivata tudi na počutje: <a href="/biovreme/">današnja ocena biovremena za Savinjsko dolino</a> je na posebni strani.</p>
 
   <h2>Padavine in veter</h2>
   <p>Območje je razmeroma namočeno: povprečno okrog <strong>{num(annual_precip, 0)} mm padavin na leto</strong>,

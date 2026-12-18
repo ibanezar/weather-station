@@ -1072,7 +1072,7 @@ def slovenija_html(rows):
   <h2 id="slo-h">Slovenija po regijah <span class="sg-bdg m">Model</span> <span class="sg-bdg r">Meritev</span></h2>
   <p class="archive-intro">Pregled slovenskih točk iz seznama, združenih po regijah. Pri vsaki regiji je <b>največ novega snega med njenimi točkami</b> (ne povprečje in ne površina regije)
   in ime točke, kjer je to največ. Sneženje, količine in meja sneženja so modelska ocena; zadnji stolpec je izmerjena odeja postaj ARSO, kjer jo imamo. Za Karavanke in Pohorje
-  zaenkrat ni ločenih skupin: točke so v regijah iz tabele, drugih ne dodajamo, dokler njihovih koordinat in višin ne potrdimo.</p>
+  zaenkrat ni ločenih skupin: točke so v regijah iz tabele, drugih ne dodajamo, dokler njihovih koordinat in višin ne potrdimo. Za posamezna kraja sta ločeni strani <a href="/vreme-logarska-dolina/">vreme v Logarski dolini za 7 dni</a> in <a href="/vreme-gornji-grad/">vreme v Gornjem Gradu danes in za 7 dni</a>.</p>
   <div class="sg-tblwrap" tabindex="0" role="region" aria-label="Slovenija po regijah: sneg po modelu in izmerjena odeja (drsno vodoravno)">
   <table class="sg-tbl"><thead><tr><th scope="col">Regija</th><th scope="col">Sneži zdaj</th><th scope="col">Nazaj 24 ur</th><th scope="col">Naprej 24 ur</th><th scope="col">Naprej 48 ur</th><th scope="col">Meja sneženja</th><th scope="col">Izmerjena odeja</th></tr></thead>
   <tbody>{body}</tbody></table></div>
