@@ -1,0 +1,104 @@
+---
+name: zima-sneg
+description: Zimske strani in sneg: /zima/*, meja sneženja, žled, poledica, snežna karta, vreme v gorah, zimska opozorila na telefon, dežemer in taljenje snega (precipMelt), winter_engine.py, zima-forecast.yml. Uporabi pri delu na zimskih straneh in snegu.
+---
+
+# zima-sneg
+
+Pravila in stanje za to področje, prepisano iz CLAUDE.md (prej en dokument). Splošna pravila (zasebnost, lektura, wire_all, git add) ostanejo v CLAUDE.md.
+
+## Zimska opozorila na telefon (29. 10. 2026)
+
+Štiri ocene (**poledica**, **sneg v dolini**, **žled**, **nad meglo**) imajo isti gradnik »Opozorilo na telefon« kot strani »vreme za …« (razdelek »Strani »vreme za …« in migrena«, opozorila po ocenah).
+Obiskovalec si sam izbere raven in dan (danes/jutri), worker pa obvestilo pošlje enkrat na pravilo in ciljni dan. Gradnik je na `/zima/poledica/`, `/zima/meja-snezenja/`, `/zima/zled/` in `/zima/nad-meglo/`; hub `/zima/` ima povezave nanje.
+
+- **Ocene piše Python, worker jih samo bere.** `zima_ocene()` v `tools/generate_zima_page.py` iz `data/winter-data.json` (`black_ice_outlook`, `freezing_rain`, `snow_line.daily`, `fog.daily`) zapiše `data/zima-ocene.json`
+  (`write_zima_ocene()`, v koraku `zima-forecast.yml`, isti `git add`). **Ločena datoteka od `data/vsakdan-ocene.json`**, ker ju pišeta različna workflowa (`astma-forecast.yml` je bil ukinjen prav zaradi dvojnega pisanja).
+  Worker (`_oceneData()`) obe datoteki združi in **svežino presoja po strani** (36 h od `generated` datoteke strani): zimska stran, ki je poleti ni, ne zavre ostalih, stara stran ne sproži ničesar.
+- **Ravni** (`ZIMA_ALERTS`): poledica in žled nizko/srednje/visoko (kot na straneh); sneg po dnevni količini novega snega v dolini (`SNEG_CM_BANDS`: od 0,2 / 1 / 5 cm; model, ne meritev, postaja snega ne meri);
+  nad meglo po zgornji meji jutranje inverzije (`MEGLA_TOP_BANDS`: do 500 m, 500–900 m, nad 900 m). Razlog v obvestilu so meja megle in vrhovi nad njo (Golte, Menina planina, Smrekovec, Raduha, `elevation_m ≥ 1000`).
+  Ponoči (22–7) se ne pošilja; ocena za »jutri« je dnevna, ne samo jutranja (poledica je najslabša čez dan in kraje).
+- Sprožitev je po **dnevni oceni**, ne po uri: obvestilo »jutri raven visoko« lahko pride že popoldne ali zvečer prej, ko ga model prvič napove. Če se napoved obrne, drugega obvestila ni (stanje je po ciljnem dnevu).
+- Naročnine in pravila so v `push/ocene-subs.json` (skupaj z ostalimi stranmi, največ 5 pravil na napravo). `zasebnost.html` zimske strani omenja.
+- **Nova zimska ocena** = vnos v `ZIMA_ALERTS` + izračun v `zima_ocene()` + `with_alert()` v `main()`. Test: `tools/test_zima_alarm.py` (pragovi, razlogi, možnosti obrazca ↔ ravni, veljaven JS), `tools/test_ocene.mjs` (združitev datotek in svežina po strani); mutacije v `mutation_check.py`; vrstica v `REGISTER` (`check_freshness.py`).
+- **Ni narejeno:** zgodba/FB kartica za »nad meglo« (jutranje teme zgodbe imajo stroga časovna okna, glej dnevno zgodbo), napoved po urah za poledico (ocena je dnevna).
+
+## Zimske strani po SEO raziskavi (25. 11. 2026)
+
+Povzetek in stanje po prioritetah: `docs/seo-zima-sneg-2026-27.md` (obsegi iskanj so OpenRush ocene, ne GSC). Test: `tools/test_zima_seo.py` (v `parity.yml`, 3 mutacije).
+
+- **»Meja sneženja« je ničta izoterma − 250 m** (`winter_engine.snow_line_from_freezing_level()`, ne pod 0 m). Do 25. 11. 2026 je `current_line_m`/`forecast_24h_m`/`daily.line_m` nosil surovo izotermo, čeprav so stran, FAQ in snežna karta trdili 250 m nižje (Snegofili so odmik že imeli). Zanesljivost (`confidence`) se še računa iz premika surove izoterme (`CONF_SWING_*`). Konstante `SNOW_OFFSET_M`, `SNOW_MIX_HALF_M`, `CONF_SWING_*` v `generate_zima_page.py` so namerna podvojitev (test). Po deployu poženi `zima-forecast.yml`; pred tem so strani še na starih številkah.
+- **Razmejitev namenov (kanibalizacija 14. 11.):** `/zima/meja-snezenja/` = do katere višine sneži v dolini; `/zima/snezna-karta/` = kje po Sloveniji in koliko novega snega (opis ne vsebuje »meja sneženja«); `/snegofili/` = sneg v Alpah, kamere, izmerjena odeja; `/vreme-v-gorah/` = vreme Golte in vrhovi; hub `/zima/` ima usmerjevalnik »kaj iščete?«. Nova zimska stran z istim namenom = najprej razmejitev.
+- **Snegofili FAQ** se izriše brez ubeganja (odgovori smejo vsebovati `<a>`); v njih ne uporabljaj `<` in `&`.
+- **`/vreme-v-gorah/` blok »Sneg na Golteh«** je iz `data/snegofili.json` samo, če je posnetek mlajši od 36 h; korak v `zima-forecast.yml` je zato PO Snegofilih. Golte nimajo kamere v naših podatkih: strani »Golte kamera« ne delaj brez vira.
+- **Ni narejeno:** strani smučišč (ni podatkov o podlagi in odprtosti), stran z kamerami, samostojna stran »višina snega« (odločitev v docs).
+- **GEO/SEO pregled 28. 11. 2026 (zima):** (1) **`dateModified`**: `seo.webpage_schema(..., date_modified=)` ga piše za hub `/zima/` in 7 podstrani (`_dm(data)` = lokalni datum `generated_at` iz `winter-data.json`), `/vreme-v-gorah/`, `/snegofili/`, `/jutro-v-dolini/` (isti vir) in `/zima/poraba-drv/` (zadnji dan z meritvijo). **Datum je čas nastanka podatkov, ne zagona generatorja; brez podatka ga ni** (ne ugibaj). `/sonce-v-dolini/` in ročno generirane strani ga nimajo (vsebina je statična; `date_published=TODAY` pri `/zima/snezna-karta/` je znana nedoslednost). (2) **`geo_audit.py` `FRESHNESS_PAGES`** zdaj vsebuje zimske strani (prag 2 dni, `poraba-drv` 3): 26. 11. sta bili strani 2 dni stari brez opozorila. (3) **`lastmod` v `sitemap.xml`**: `tools/sitemap_lastmod.py` (korak v `zima-forecast.yml` pred commitom, samo naprej, samo strani z `dateModified`) in `core_sitemap_entries()` (prednost `dateModified` strani); prej ga je pisal samo `wire_all()` ob objavi članka, zato je bil pri dnevnih straneh več dni star. (4) **Meja sneženja `0 m` je spodnja omejitev** (izoterma − 250 m, ne pod 0 m): `line_phrase()` v `generate_zima_page.py` piše »v nižinah (0 m n. m. ali nižje)« in opis strani »sneži lahko do dna doline«, ne »pri 0 m«. (5) **`llms.txt` je ročno vzdrževan** in `geo_audit.py` ne preverja, da so v njem vse strani iz `CORE` (samo da povezave obstajajo): ob novi zimski strani dopiši vnos. Test: `tools/test_zima_seo.py`, `test_sitemap_lastmod.py`, 4 mutacije (`[28.11.]`). Po deployu poženi `zima-forecast.yml`, da strani dobijo `dateModified`.
+
+## Žled (`/zima/zled/`, 7. 10. 2026)
+
+Ideja po neurje.si (njihova stran o žledenju in sondaži). Naša je ločena od `/zima/poledica/`:
+poledica je sevalno ohlajanje cestišča, **žled je dež, ki zmrzuje**.
+
+- `freezing_rain_hour()` v `winter_engine.py`: pojav je samo, če so HKRATI izpolnjeni mraz pri
+  tleh (≤ 0 °C), topla plast (≥ 0,5 °C na 925 ali 850 hPa) in ≥ 0,1 mm/h; ≥ 0,5 mm/h = visoko.
+  Brez tople plasti pada sneg, brez mraza dež ne zmrzuje. Rezultat: `winter-data.json` →
+  `freezing_rain` (raven 48 h, ure, 7-dnevni pregled, lasten `generated_at_local`).
+- **Modelski pokazatelj, ne napoved žleda**: ne pove debeline ledu, ne zajame lokalnih razlik
+  v dolini; stran to pove in napoti na ARSO. Pragovi so podvojeni v `generate_zima_page.py`
+  (`FR_*`), besedilo na strani jih navaja — `tools/test_freezing_rain.py` preverja usklajenost.
+- Sondaža Ljubljana je **slika ARSO, vdelana z navedbo vira** (15. člen ZDMHS); če ARSO naslov
+  spremeni, slika odpade (`ARSO_SOUNDING_IMG`). Sondaža je za Ljubljano, ne za Rečico.
+- Neurje.si iz tega ni prevzet: besedilo je naše, slike njihove nismo uporabili.
+
+## Vreme v gorah (`/vreme-v-gorah/`, 7. 10. 2026)
+
+Ideja po neurje.si (»Napoved za gore«). Podatke računa `compute_mountains()` v `winter_engine.py`
+za `HIGH_POINTS` (Golte, Menina planina, Smrekovec, Raduha) → `winter-data.json` → `mountains`
+(`generated_at_local` + `peaks`); stran piše `tools/generate_gore_page.py` v koraku `zima-forecast.yml`
+(brez lastnega API-ja, kot `generate_zima_page.py`).
+
+- **Ocena na višini, ne meritev, ne uradna gorska napoved.** Temperatura: gradient iz Rečice (kot povsod);
+  veter: linearna interpolacija med 10 m in nivoji 925/850/700 hPa po geopotencialni višini
+  (`ridge_wind_kmh`; `wind_speed_<hpa>hPa` je zato v `fetch_open_meteo`); občutena temperatura:
+  vetrno hlajenje (Environment Canada, samo ≤ 10 °C in > 4,8 km/h). Model ne vidi terena: grebeni so
+  vetrovnejši, padavine so dolinske brez orografskega ojačanja — stran to pove. **Ne dodajaj ocen
+  nevarnosti ali priporočil za ture** brez meritev na vrhu.
+- Višine vrhov so preverjene (glej opombo pri `HIGH_POINTS`); Open-Meteo Elevation jih zravna, zato jih
+  ne jemlji iz DEM.
+- Test: `tools/test_gore.py`. Stran je v `CORE`, `llms.txt` in na hubu `/zima/`.
+
+## Dežemer in taljenje snega (`precipMelt`, 27. 11. 2026)
+
+Dežemer IREICA1 je prekucni in **neogrevan** (Filip): sneg ob ≤ 0 °C obleži v lijaku (0,0 mm), nato ga čez uro ali več stali toplejši zrak ali sonce in zapiše kot »dež«, ko nič ne pada
+(26. 11. 2026: ob 6–13 h 0,0 mm kljub rasti odeje z 9 na 17 cm, ob 14–17 h 1,7 mm pri 0,6–0,7 °C in soncu; Filip potrdil, da je bilo suho). Isto velja za ivje/slano v lijaku ob prvem jutranjem soncu (0,3–0,5 mm).
+
+- **`tools/melt_precip.py`** razvrsti ure s padavinami v `precip` / `melt` / `uncertain` (serija zaporednih ur, vrzel do 1 ure ne prekine). `melt`: nobena ura serije ni ≥ 1,5 °C (`LIQUID_T`), v prejšnjih 12 h je temperatura padla na ≤ 0,5 °C (`COLD_T`, hladen lijak) IN je v seriji sonce ≥ 10 W/m² (`SUN_MIN`).
+  `uncertain` (osamljen drobec ≤ 0,5 mm ponoči pri ledišču) se NE šteje za taljenje. Nočne padavine ob 0…1,5 °C (moker sneg se tali sproti) so `precip`. **Pragovi so presoja iz nekaj dogodkov, ne umerjeni**; edino preverjanje je 26. 11.
+- **`precipMelt` v `history.json`** (mm, del `precipTotal`, ne dodatek) piše `update_history.py` iz 5-min podatkov (`hours_from_ecowitt()`: prirastki kumulative `rainfall.daily`, ne max−min po uri; en dan pred mesecem je samo kontekst). `precipTotal` se ne spreminja (rekordi, arhiv, članki).
+  **Polje manjka = ni izračunano** (dnevi pred uvedbo, ERA5, dnevi z < 20 urami meritev, ročno postavljen seštevek); 0 = izračunano, brez taljenja. Zapis dneva se pri vsakem teku povozi, zato polja ne piši ločeno od `update_history.py`.
+  Ecowitt ima 5-min ločljivost samo ~90 dni nazaj: za backfill poženi `update-history.yml` z mesecem (`month=2026-10`, `2026-11`).
+- **Prikaz:** dnevna stran arhiva (`gen_daily_pages()`) ima vrstico »od tega taljenje snega v dežemeru« (samo ≥ 0,1 mm). **Stran starega meseca se ne prepiše brez `force`** (`gen_daily_pages` preskoči obstoječe), zato strani iz oktobra (27. in 28. 10.) vrstice ne dobijo sama; `generate-seo-pages.yml` nima vhoda `force`, skripta `--force` pa prepiše vse dnevne strani (velik commit), zato ga ne poganjaj zaradi dveh dni. Dnevi v tekočem mesecu se prepišejo vedno.
+- **Ni narejeno:** ploščica »Padlo danes« in mesečna tabela, FB/IG, `export_dataset.py`/Zenodo CSV (nimajo stolpca), zgrešene padavine (sneg, ki nikoli ni prišel v dežemer: odeja 9 → 17 cm, dežemer 1,7 mm), obravnava ob ledišču v MTR/`/tocnost-napovedi/` (padavine postaje so tam še vedno surove).
+  Test: `tools/test_melt_precip.py` (v `parity.yml`), `validate_history.py` preveri `precipMelt ≤ precipTotal`.
+
+## Snežna karta (`/zima/snezna-karta/`, 20. 10. 2026)
+
+**Generalka na sintetični zimi (29. 10. 2026):** `tools/test_winter_scenario.py` (v `parity.yml`) podtakne `winter_engine.fetch_open_meteo()` sintetično
+napoved (topel začetek → snežna fronta → žled → mraz), požene pravi `main()` in generatorje strani v kopiji repozitorija ter preveri smer izračunov
+(meja sneženja, sneg po pasovih, žled, poledica, gore) in da v strani ne pride `None`/`NaN`. `tools/test_snezna_karta.mjs` (ročno, Playwright) požene
+`karta.js` v brskalniku na sintetičnem `/sneg-karta.json`. Našel je napako: ura, za katero ICON-D2 nima podatka (sega 48 h od svojega teka), je
+pisala »model nikjer ne napoveduje sneženja« -- zdaj »za izbrano uro model nima podatkov«. Živega Open-Meteo odgovora to še vedno ne nadomešča.
+
+Ideja po Neurje.si »Snow Map« (sneženje po urah, meja sneženja, skupni novi sneg na eni karti). Izvedba je naša, po vzorcu `/primerjava-modelov/`:
+
+- `worker.js` `/sneg-karta.json` (`_snegKarta()`): mreža 0,1° (ista geometrija kot `MK_*`), **ICON-D2** prek Open-Meteo, urno do +48 h: `sn` (sneženje, enota 0,1 cm), `ln` (meja sneženja, enota 10 m), `z` (višina modelske celice). KV `sneg_karta_v1`, 30 min; endpoint ob klicu ne dela zapisa.
+- Meja sneženja = `freezing_level_height` − `SK_SNOW_LINE_OFFSET_M` (250 m) — namerna podvojitev `SNOW_LEVEL_OFFSET_M` iz `winter_engine.py`, preverja `test_parity.konstante_workerja`.
+- `tools/generate_snezna_karta_page.py` piše samo besedilo/FAQ in JS; vse številke se računajo v brskalniku (skupno = vsota ur od zdaj do izbrane ure). Ni v nobenem workflowu: po spremembi ga poženi ročno in commitaj.
+- **Ni uradna napoved in ni višina snežne odeje**; mreža 0,1° ne razloči dolin in pobočij — stran to pove. Brez podlage z imeni krajev in brez zooma (Neurje.si ima C-LAEF 1 km + MapTiler); nadgradnja bi bila Leaflet kot na `/meteogasilec/karta/`.
+- **Živega Open-Meteo odgovora ob pisanju ni bilo mogoče preizkusiti** (peskovnik brez dostopa): JS je preizkušen na sintetičnih podatkih. Po deployu workerja preveri `/sneg-karta.json` (oblika `hourly.snowfall`/`freezing_level_height` ob `models=icon_d2` z eno samo vrsto modela).
+- Koda je v skupnih datotekah `zima/snezna-karta/karta.js` in `karta.css` (piše jih generator, `?v=` datum); isti JS poganja stran in **vdelano karto na vrhu `/zima/`** (`#sk-app` z `data-compact`/`data-view`/`data-hours`; hub jo vdela prek `snow_map_assets()` v `generate_zima_page.py`). Ne podvajaj JS-ja v hub.
+- **Animacija in podlaga (24. 11. 2026, po Neurje.si-jevi »Animaciji sneženja«; Filipova izbira: interaktivno na strani, ne video):** gumb ▶ vrti napoved z `requestAnimationFrame` (`play()` v JS, hitrost ×1/×2/×4 ur na sekundo), med urami se polje **linearno prehaja** (`fieldAt()`; kjer ena od ur nima podatka, tudi vmesna nima), prekrivni sloj se riše iz **bikubično interpoliranega** polja (`sample(…, soft)`, Catmull-Rom, vrednosti v središčih celic ostanejo) na 6-kratni gostoti mreže, barvna lestvica je zvezna (`ramp()`; mejniki in enote kot prej, barve so svetlejše zaradi temne podlage). Na sliki so ura (po 5 min), datum, oznaka vira (»ICON-D2, modelska napoved, ne meritev«), kraji (14, `CITIES`; Murska Sobota samo od 600 px širine zaradi ure) in časovnica z dnevi (dotik časovnice = preskok); v celozaslonskem načinu (`⛶`, ni na iPhonu, kjer element ne podpira fullscreen) dotik predvaja/ustavi. **Gradivo za FB/IG je posnetek zaslona ali zaslonski posnetek predvajanja**: ura in vir sta zato na sliki. Izris je še vedno 0,1° (okoli 8 × 11 km): gladko gibanje ni večja natančnost in stran to pove.
+- **Relief (`zima/snezna-karta/relief.webp`, 1360 × 600, ~50 kB)** je temno senčena podlaga v ISTEM okvirju kot mreža workerja (lon 13,3–16,7, lat 45,4–46,9): enkraten, ROČEN `python3 tools/build_snow_relief.py` (`pip install tifffile imagecodecs`, Copernicus GLO-30 z AWS, 8 ploščic ~150 MB, 28 s); izhod je commitan. **Če se okvir mreže (`MK_*` v workerju) spremeni, relief ne ustreza več in ga je treba zgraditi znova.** Podlaga je samo prikaz; licenčna navedba (Copernicus DEM, © DLR / Airbus) je v opombi pod karto. Brez slike (nalaganje ne uspe) karta deluje na ravni temni podlagi. **Koda je v `JS_SRC`/`CSS_SRC` v `generate_snezna_karta_page.py`, ne v `karta.js`**: ta datoteka se vsakič prepiše (`write_assets()`).
+- **Test:** `tools/test_snezna_karta.mjs` šteje pobarvane točke PREKRIVNEGA sloja prek `data-px` na platnu (podlaga je pobarvana povsod, kanal alfa ne pove nič), preveri relief (`data-rel`), predvajanje, premor in da ročna izbira ure ustavi predvajanje. Ob spremembi izrisa poženi tudi pregled z živim odgovorom (`curl …/sneg-karta.json`, Playwright, posnetek `.sk-map` pri 390 in 1200 px). **Ni narejeno:** izvoz v MP4/WebM iz brskalnika (MediaRecorder), animacija ločljivosti 2,5 km (GeoSphere AROME iz razvojnega okolja ni dosegljiv), 15-minutni koraki (model je urni).
+- Stran je v `CORE`, `llms.txt` in na hubu `/zima/`.
+
