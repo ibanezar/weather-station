@@ -84,6 +84,72 @@ const TILES: Record<string, () => ReactNode> = {
       <path d="M128 140 C 160 140 182 154 182 172 C 182 186 170 196 150 198 L168 214 L144 202 C 134 202 126 200 120 197 C 108 192 104 184 104 172 C 104 154 112 140 128 140Z" fill="#FFD166" transform="translate(0 -22) scale(.96 .96) translate(4 8)" />
     </g>
   ),
+  'b-crke': () => (<g><Disc c="#fff" /><Digit x={34} y={46} ch="Č" bg="#E0689A" /><Digit x={110} y={46} ch="A" bg="#5BA8D9" /><Digit x={72} y={112} ch="B" bg="#F29E4C" /></g>),
+  'b-besede': () => (
+    <g>
+      <Disc c="#fff" />
+      <rect x={52} y={26} width={96} height={86} rx={16} fill="#DDEEF8" stroke={INK} strokeWidth={5} />
+      {at('pes', 46, 26, 0.52)}
+      <rect x={34} y={126} width={132} height={44} rx={14} fill="#5BA8D9" />
+      <text x={100} y={158} textAnchor="middle" fontFamily="Nunito, sans-serif" fontWeight={900} fontSize={34} fill="#fff">PES</text>
+    </g>
+  ),
+  'b-rime': () => (
+    <g>
+      <Disc c="#fff" />
+      <rect x={20} y={46} width={76} height={50} rx={14} fill="#9B7EDE" />
+      <rect x={104} y={104} width={76} height={50} rx={14} fill="#E0689A" />
+      <text x={58} y={82} textAnchor="middle" fontFamily="Nunito, sans-serif" fontWeight={900} fontSize={23} fill="#fff">ŽOGA</text>
+      <text x={142} y={140} textAnchor="middle" fontFamily="Nunito, sans-serif" fontWeight={900} fontSize={23} fill="#fff">NOGA</text>
+      <path d="M96 74 C 130 70 136 92 142 100" fill="none" stroke={INK} strokeWidth={6} strokeLinecap="round" strokeDasharray="2 12" />
+    </g>
+  ),
+  'b-zlogi': () => (
+    <g>
+      <Disc c="#fff" />
+      <rect x={20} y={54} width={74} height={62} rx={14} fill="#F29E4C" />
+      <rect x={106} y={54} width={74} height={62} rx={14} fill="#5BA8D9" />
+      <text x={57} y={100} textAnchor="middle" fontFamily="Nunito, sans-serif" fontWeight={900} fontSize={38} fill="#fff">RI</text>
+      <text x={143} y={100} textAnchor="middle" fontFamily="Nunito, sans-serif" fontWeight={900} fontSize={38} fill="#fff">BA</text>
+      <circle cx={80} cy={146} r={9} fill={INK} /><circle cx={120} cy={146} r={9} fill={INK} />
+    </g>
+  ),
+  'b-stavki': () => (
+    <g>
+      <Disc c="#fff" />
+      <rect x={24} y={46} width={60} height={26} rx={9} fill="#3FA7A0" /><rect x={92} y={46} width={84} height={26} rx={9} fill="#F29E4C" />
+      <rect x={24} y={86} width={92} height={26} rx={9} fill="#9B7EDE" /><rect x={124} y={86} width={52} height={26} rx={9} fill="#3FA7A0" />
+      <rect x={24} y={126} width={70} height={26} rx={9} fill="#E0689A" /><circle cx={112} cy={147} r={7} fill={INK} />
+    </g>
+  ),
+  'b-nesodi': () => (
+    <g>
+      <Disc c="#fff" />
+      <circle cx={58} cy={80} r={30} fill="#E9B422" /><circle cx={142} cy={80} r={30} fill="#E9B422" />
+      <rect x={68} y={116} width={64} height={52} rx={12} fill="#E0689A" />
+      <text x={100} y={156} textAnchor="middle" fontFamily="Nunito, sans-serif" fontWeight={900} fontSize={42} fill="#fff">?</text>
+    </g>
+  ),
+  sestavi: () => (
+    <g>
+      <Disc c="#fff" />
+      <Digit x={18} y={42} ch="P" bg="#4F9D69" /><Digit x={74} y={42} ch="E" bg="#4F9D69" />
+      <rect x={134} y={42} width={52} height={60} rx={12} fill="none" stroke={INK} strokeWidth={5} strokeDasharray="8 8" opacity={0.5} />
+      <Digit x={74} y={122} ch="S" bg="#F29E4C" />
+      <path d="M118 130 C 134 122 146 112 156 106" fill="none" stroke={INK} strokeWidth={6} strokeLinecap="round" />
+      <path d="M144 104 L158 104 L156 118" fill="none" stroke={INK} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />
+    </g>
+  ),
+  spomin: () => (
+    <g>
+      <Disc c="#fff" />
+      <rect x={20} y={46} width={72} height={100} rx={14} fill="#4F9D69" transform="rotate(-8 56 96)" />
+      <path d="M56 70 C 74 82 78 104 56 118 C 34 104 38 82 56 70Z" fill="#fff" opacity={0.85} transform="rotate(-8 56 96)" />
+      <rect x={108} y={46} width={72} height={100} rx={14} fill="#FDEBD3" stroke="#E8776F" strokeWidth={6} transform="rotate(8 144 96)" />
+      <g transform="rotate(8 144 96)">{at('mis', 112, 66, 0.34)}</g>
+    </g>
+  ),
+  'b-vse': () => (<g><Disc c="#fff" />{at('sova', -10, 14, 0.8)}<Digit x={116} y={104} ch="A" bg="#8DB63C" /><Digit x={140} y={52} ch="B" bg="#E0689A" /></g>),
   domace: () => (<g><Disc c="#fff" />{at('krava', -18, 22, 0.9)}{at('kokos', 100, 70, 0.62)}</g>),
   gozd: () => (<g><Disc c="#fff" /><path d="M150 176 L150 100 M150 100 L128 134 H172Z M150 74 L124 116 H176Z M150 46 L118 96 H182Z" fill="#3F8F5A" stroke="#3F8F5A" strokeWidth={2} strokeLinejoin="round" />{at('jez', -6, 40, 0.8)}</g>),
   divje: () => (<g><Disc c="#fff" />{at('slon', -22, 18, 0.9)}{at('kenguru', 88, 70, 0.62)}</g>),

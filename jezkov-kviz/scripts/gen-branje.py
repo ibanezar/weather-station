@@ -3,7 +3,7 @@ rnd = random.Random(1215)
 import os
 P = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'data', 'vprasanja.json')
 d = json.load(open(P, encoding='utf-8'))
-d = [q for q in d if q['kat'] != 'branje']
+d = [q for q in d if not (q['kat'] == 'branje' and q['id'].startswith('r'))]
 out = []
 def add(q, a, qp, ap):
     assert len(a) == 3 and len(set(a)) == 3 and len(ap) == 3, (q, a)
