@@ -7,7 +7,7 @@ import { HomeButton, LevelButton, PikHero } from './ui/common';
 import { Svg } from './art/parts';
 import { Art } from './art/art';
 import { TileArt } from './art/tiles';
-import { CATS, catById, subById, type Cat, type Sub } from './data/categories';
+import { CATS, GAME_TILES, catById, subById, type Cat, type GameTile, type Sub } from './data/categories';
 import { QUESTIONS } from './data/questions';
 import { FAMILY } from './data/family';
 import { load, save, today, type Saved } from './logic/store';
@@ -17,12 +17,13 @@ import { TraceScreen, WritePick } from './ui/Write';
 import type { WTab } from './data/writeItems';
 import { makeRound, pickRoundLevel, quizReducer, startQuiz } from './logic/round';
 import { SestaviGame, SpominGame } from './ui/ReadGames';
+import { PosastiGame } from './ui/Posasti';
 
 type Screen =
   | { n: 'start' }
   | { n: 'pick' }
   | { n: 'sub'; cat: string }
-  | { n: 'game'; kind: 'sestavi' | 'spomin'; key: number }
+  | { n: 'game'; kind: 'sestavi' | 'spomin' | 'posasti'; key: number }
   | { n: 'soon'; cat: string }
   | { n: 'quiz'; cat: string; sub?: string; key: number }
   | { n: 'draw'; id?: string; key: number } | { n: 'gallery' }
@@ -73,7 +74,7 @@ function StartScreen({ onPlay, onDraw, onWrite, onForest, onParent }: { onPlay: 
   );
 }
 
-function PickScreen({ onPick, saved, setSaved }: { onPick: (c: Cat) => void; saved: Saved; setSaved: (s: Saved) => void }) {
+function PickScreen({ onPick, onGame, saved, setSaved }: { onPick: (c: Cat) => void; onGame: (g: GameTile) => void; saved: Saved; setSaved: (s: Saved) => void }) {
   const big = CATS.slice(0, 3), small = CATS.slice(3);
   return (
     <div className="screen pick">
@@ -81,6 +82,14 @@ function PickScreen({ onPick, saved, setSaved }: { onPick: (c: Cat) => void; sav
       <div className="pick-body">
         <div className="tiles-big">{big.map((c) => <Tile key={c.id} id={c.id} label={c.name} color={c.color} dark={c.dark} size="big" onClick={() => onPick(c)} />)}</div>
         <div className="tiles-small">{small.map((c) => <Tile key={c.id} id={c.id} label={c.name} color={c.color} dark={c.dark} size="small" onClick={() => onPick(c)} />)}</div>
+        <div className="tiles-game">
+          {GAME_TILES.map((g) => (
+            <button key={g.id} className="tile tile-wide" style={{ ['--c' as string]: g.color, ['--d' as string]: g.dark }} onClick={() => onGame(g)} aria-label={`${g.name} ${g.sub}`}>
+              <span className="tile-art"><TileArt id={g.id} /></span>
+              <span className="tile-label"><b>{g.name}</b><i>{g.sub}</i></span>
+            </button>
+          ))}
+        </div>
       </div>
       <LevelButton level={saved.level} onChange={(level) => setSaved({ ...saved, level })} />
     </div>
@@ -224,11 +233,12 @@ export default function App() {
   else if (screen.n === 'sleep') body = <SleepScreen onHome={home} />;
   else if (screen.n === 'forest') body = <MyForestScreen saved={saved} onHome={home} />;
   else if (screen.n === 'parent') body = <ParentScreen saved={saved} setSaved={setSaved} onHome={home} used={timer.used} bonus={timer.bonus} />;
-  else if (screen.n === 'pick') body = <PickScreen saved={saved} setSaved={setSaved} onPick={(c) => (c.sub ? go({ n: 'sub', cat: c.id }) : c.ready ? go({ n: 'quiz', cat: c.id, key: Date.now() }) : go({ n: 'soon', cat: c.id }))} />;
+  else if (screen.n === 'pick') body = <PickScreen saved={saved} setSaved={setSaved} onGame={(g) => go({ n: 'game', kind: g.game, key: Date.now() })} onPick={(c) => (c.sub ? go({ n: 'sub', cat: c.id }) : c.ready ? go({ n: 'quiz', cat: c.id, key: Date.now() }) : go({ n: 'soon', cat: c.id }))} />;
   else if (screen.n === 'sub') body = <SubScreen cat={catById(screen.cat)} saved={saved} setSaved={setSaved} onSub={(s) => go(s.game ? { n: 'game', kind: s.game, key: Date.now() } : { n: 'quiz', cat: screen.cat, sub: s.id, key: Date.now() })} />;
-  else if (screen.n === 'game') body = screen.kind === 'sestavi'
-    ? <SestaviGame key={screen.key} saved={saved} setSaved={setSaved} onDone={() => go({ n: 'reward' })} onHome={home} />
-    : <SpominGame key={screen.key} saved={saved} setSaved={setSaved} onDone={() => go({ n: 'reward' })} onHome={home} />;
+  else if (screen.n === 'game') {
+    const G = screen.kind === 'sestavi' ? SestaviGame : screen.kind === 'posasti' ? PosastiGame : SpominGame;
+    body = <G key={screen.key} saved={saved} setSaved={setSaved} onDone={() => go({ n: 'reward' })} onHome={home} />;
+  }
   else if (screen.n === 'soon') body = <SoonScreen cat={catById(screen.cat)} />;
   else body = (
     <Quiz key={screen.key} cat={catById(screen.cat)} sub={screen.sub ? subById(screen.sub) : undefined} saved={saved} setSaved={setSaved}

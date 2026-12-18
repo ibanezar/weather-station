@@ -3,6 +3,7 @@ import { ANIMALS } from './index';
 import { THINGS, Bubble, Dots } from './things';
 import { THINGS2, F } from './things2';
 import { HEROES } from './things3';
+import { MONSTERS } from './posasti';
 import { Svg, INK } from './parts';
 import bbox from './bbox.json';
 import { Portrait } from './portrait';
@@ -78,7 +79,7 @@ function Swatch({ c }: { c: string }) {
 }
 
 /** Ena sličica po kodi: `pes` (žival), `t:med` (predmet), `b:AV AV!` (zvok), `n:4` (pike),
- *  `e:2+1` (račun s pikami), `l:S` (črka), `sw:#3FAE5A` (barva), `p:izak` (portret družinskega člana). */
+ *  `e:2+1` (račun s pikami), `l:S` (črka), `sw:#3FAE5A` (barva), `p:izak` (portret družinskega člana), `m:zelena` (pošast za igro SPOMIN). */
 export function Art({ id, size, title }: { id: string; size?: number | string; title?: string }) {
   let body: ReactNode = null;
   let vb = '0 0 200 200';
@@ -88,6 +89,7 @@ export function Art({ id, size, title }: { id: string; size?: number | string; t
   else if (id.startsWith('l:')) body = <Letter ch={id.slice(2)} />;
   else if (id.startsWith('sw:')) body = <Swatch c={id.slice(3)} />;
   else if (id.startsWith('p:')) { const w = id.slice(2); body = isWho(w) ? <Portrait who={w} /> : null; }
+  else if (id.startsWith('m:')) body = MONSTERS[id.slice(2)]?.() ?? null;
   else if (id.startsWith('t:')) {
     const key = id.slice(2);
     const draw = ALL[key];
@@ -112,6 +114,7 @@ export const THING_IDS = Object.keys(ALL);
 
 export function artExists(id: string): boolean {
   if (id.startsWith('p:')) return isWho(id.slice(2));
+  if (id.startsWith('m:')) return id.slice(2) in MONSTERS;
   if (/^(b|n|e|l|sw):/.test(id)) return true;
   if (id.startsWith('t:')) return id.slice(2) in ALL;
   return id in ANIMALS;

@@ -856,3 +856,27 @@ html[data-calm="1"] .timebar.z-last .tb-time { animation: none; }
   .rg-grid { gap: 10px 16px; }
 }
 html[data-calm="1"] .rg-tile.hint { box-shadow: 0 0 0 8px rgba(255, 209, 102, .85); }
+
+/* ===== SPOMIN S POŠASTMI: široka ploščica na izbirnem zaslonu in igra ===== */
+.tiles-game { flex: .5 1 0; min-height: 84px; display: flex; }
+.tile-wide { flex: 1 1 0; flex-direction: row; align-items: center; gap: 14px; padding: 6px 18px 12px 10px; }
+.tile-wide .tile-art { flex: 0 0 auto; height: 100%; aspect-ratio: 1; }
+.tile-wide .tile-label { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; }
+.tile-wide .tile-label b { font-size: clamp(26px, 8vw, 44px); line-height: 1; }
+.tile-wide .tile-label i { font-style: normal; font-size: clamp(15px, 4.4vw, 24px); line-height: 1; opacity: .95; }
+@media (orientation: landscape) and (max-height: 520px) {
+  .tiles-game { flex: 1 1 0; }
+  .tile-wide { padding: 6px 16px 10px 8px; }
+  .tile-wide .tile-label b { font-size: clamp(22px, 4vw, 34px); }
+  .tile-wide .tile-label i { font-size: clamp(13px, 2.2vw, 18px); }
+}
+@media (min-width: 700px) and (min-height: 600px) {
+  .tile-wide { gap: 24px; padding: 10px 32px 16px 14px; }
+  .tile-wide .tile-label b { font-size: clamp(40px, 5vw, 68px); }
+  .tile-wide .tile-label i { font-size: clamp(22px, 2.8vw, 36px); }
+}
+
+.rg-posasti .rg-card.back { background: #DDD6F7; }
+.rg-posasti .rg-card.matched { background: #ECE8FB; box-shadow: 0 0 0 5px #6F63D8; }
+.rg-posasti .rg-card.matched .rg-card-art svg { animation: hop .7s ease both; }
+@keyframes hop { 0%, 100% { transform: none; } 30% { transform: translateY(-9%) scale(1.07) rotate(-3deg); } 60% { transform: translateY(0) scale(.97) rotate(2deg); } }

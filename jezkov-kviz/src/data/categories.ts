@@ -25,6 +25,12 @@ export const BRANJE_SUBS: Sub[] = [
   { id: 'b-vse', name: 'VSE BRANJE', color: '#8DB63C', dark: '#668C1F', tint: '#EBF3D2', mix: true },
 ];
 
+/** Samostojne igre na izbirnem zaslonu (široka ploščica pod kategorijami). Niso kategorija vprašanj, zato jih ni v `CATS`. */
+export interface GameTile { id: string; name: string; sub: string; color: string; dark: string; tint: string; game: 'posasti' }
+export const GAME_TILES: GameTile[] = [
+  { id: 'posasti', name: 'SPOMIN', sub: 'S POŠASTMI', color: '#6F63D8', dark: '#4F44B0', tint: '#E4E1F8', game: 'posasti' },
+];
+
 export const CATS: Cat[] = [
   { id: 'zivali', name: 'ŽIVALI', color: '#4F9D69', dark: '#35764D', tint: '#E1F2E5', sub: SUBS, ready: true },
   { id: 'junaki', name: 'JUNAKI', color: '#5BA8D9', dark: '#3A83B3', tint: '#DDEEF8', ready: true },

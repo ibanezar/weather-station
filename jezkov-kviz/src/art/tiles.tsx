@@ -1,9 +1,13 @@
 import type { ReactNode } from 'react';
 import { ANIMALS } from './index';
 import { Svg, INK, spikePath } from './parts';
+import { MONSTERS } from './posasti';
 
 const at = (id: string, x: number, y: number, s: number) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>{ANIMALS[id]?.()}</g>
+);
+const mon = (id: string, x: number, y: number, s: number) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>{MONSTERS[id]?.()}</g>
 );
 const Disc = ({ c, r = 78, o = 0.35 }: { c: string; r?: number; o?: number }) => <circle cx={100} cy={104} r={r} fill={c} opacity={o} />;
 const Digit = ({ x, y, ch, bg }: { x: number; y: number; ch: string; bg: string }) => (
@@ -15,6 +19,7 @@ const Digit = ({ x, y, ch, bg }: { x: number; y: number; ch: string; bg: string 
 );
 
 const TILES: Record<string, () => ReactNode> = {
+  posasti: () => (<g><Disc c="#fff" />{mon('dlaka', 66, 40, 0.66)}{mon('zelena', -12, 50, 0.8)}</g>),
   zivali: () => (<g><Disc c="#fff" />{at('zajec', -6, 38, 0.52)}{at('piscancek', 118, 48, 0.46)}{at('lisica', 10, 6, 1.0)}</g>),
   junaki: () => (
     <g>
