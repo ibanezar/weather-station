@@ -131,7 +131,8 @@ for q_, r, o, qp, ar, l in (
     ('KAJ NAREDIŠ V POSTELJI ZVEČER?','SPIM',('TEČEM','SKAČEM'),'t:noc',('t:postelja','t:tek','t:skok'),1)):
     add('telo', l, q_, [r] + list(o), qp, list(ar))
 
-for q in d: q['lvl'] = LV.get(q['id'], 2)
+for q in d:
+    if not q['id'].startswith('x'): q['lvl'] = LV.get(q['id'], 2)   # x### (BRANJE 2) imajo stopnjo že zapisano
 assert all('lvl' in q for q in d)
 d += new
 json.dump(d, open(P, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
