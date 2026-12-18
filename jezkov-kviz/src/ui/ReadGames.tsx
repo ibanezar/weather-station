@@ -21,9 +21,9 @@ const WORDS: [string, string][] = [
   ['ZVEZDA', 't:zvezda'], ['LADJA', 't:ladja'], ['ČEBELA', 'cebela'], ['OPICA', 'opica'], ['MEDVED', 'medved'], ['LISICA', 'lisica'], ['BANANA', 't:banana'],
 ];
 const LETTERS = Array.from('ABCČDEFGHIJKLMNOPRSŠTUVZŽ');
-const PRAISE = ['BRAVO!', 'ODLIČNO!', 'TAKO JE!', 'SUPER!', 'ZELO DOBRO!', `BRAVO, ${FAMILY.child}!`, `SUPER, ${FAMILY.child}!`];
+export const PRAISE = ['BRAVO!', 'ODLIČNO!', 'TAKO JE!', 'SUPER!', 'ZELO DOBRO!', `BRAVO, ${FAMILY.child}!`, `SUPER, ${FAMILY.child}!`];
 
-function shuffle<T>(a: T[]): T[] {
+export function shuffle<T>(a: T[]): T[] {
   const r = a.slice();
   for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; }
   return r;
@@ -65,7 +65,7 @@ export function Done({ onDone, onHome, praise }: { onDone: () => void; onHome: (
 }
 
 /** Ob koncu igre se krog šteje enkrat (kot pri kvizu). */
-function useCountRound(done: boolean, saved: Saved, setSaved: (s: Saved) => void) {
+export function useCountRound(done: boolean, saved: Saved, setSaved: (s: Saved) => void) {
   const counted = useRef(false);
   useEffect(() => {
     if (!done || counted.current) return;
@@ -76,7 +76,7 @@ function useCountRound(done: boolean, saved: Saved, setSaved: (s: Saved) => void
   }, [done]);
 }
 
-interface Props { saved: Saved; setSaved: (s: Saved) => void; onDone: () => void; onHome: () => void }
+export interface Props { saved: Saved; setSaved: (s: Saved) => void; onDone: () => void; onHome: () => void }
 
 /* ------------------------------------------------------------------ SESTAVI BESEDO */
 
