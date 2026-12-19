@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-18",
-  "issued": "18.12.2026 7:00 CET",
-  "issued_at": "2026-12-18T07:30:42.819098+01:00",
+  "date": "2026-12-19",
+  "issued": "19.12.2026 7:00 CET",
+  "issued_at": "2026-12-19T07:30:41.335967+01:00",
   "top_station": "Vogel",
-  "top_mm": 18,
+  "top_mm": 168,
   "n_stations": 20,
-  "station_mm": 0.0,
-  "should_post": false,
-  "image": "https://meteorec.si/og/precip-map/2026-12-18.jpg",
-  "image_story": "https://meteorec.si/og/precip-map/2026-12-18-story.jpg"
+  "station_mm": 2.5,
+  "should_post": true,
+  "image": "https://meteorec.si/og/precip-map/2026-12-19.jpg",
+  "image_story": "https://meteorec.si/og/precip-map/2026-12-19-story.jpg"
 }
