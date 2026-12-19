@@ -22897,10 +22897,10 @@ const MM_VARS=[
   {k:'sn',grp:'Padavine',lbl:'Sneg',title:'Novi sneg od začetka karte',unit:'cm',d:1,f:'sn',only:['icon_d2'],step:true,floor:0.1,diff:10,
    st:[[0.1,'#deebf7'],[1,'#bdd7e7'],[3,'#9ecae1'],[5,'#6baed6'],[10,'#3182bd'],[20,'#08519c'],[40,'#6a51a3'],[70,'#3f007d']],
    note:'Modelsko sneženje (cm svežega snega), samo ICON-D2, brez tajanja in sesedanja — ni višina snežne odeje. Podrobneje: Snežna karta.'},
-  {k:'t',grp:'Temperatura',lbl:'2 m',title:'Temperatura zraka na 2 m',unit:'°C',d:1,f:'t',diff:5,
+  {k:'t',grp:'Temperatura',lbl:'2 m',title:'Temperatura zraka na 2 m',unit:'°C',d:1,f:'t',diff:5,iso:{s:4,l:4,soft:1},
    st:[[-20,'#313695'],[-10,'#4575b4'],[-5,'#74add1'],[0,'#e0f3f8'],[5,'#ffffbf'],[10,'#fee090'],[15,'#fdae61'],[20,'#f46d43'],[27,'#d73027'],[35,'#a50026']],
    note:'Temperatura ob izbrani uri, povprečje modelske celice. V kotlinah je ponoči pogosto precej hladneje, podnevi pa topleje od karte.'},
-  {k:'z',grp:'Temperatura',lbl:'Ničta izoterma',title:'Višina ničte izoterme',unit:'m',d:0,f:'z',diff:600,
+  {k:'z',grp:'Temperatura',lbl:'Ničta izoterma',title:'Višina ničte izoterme',unit:'m',d:0,f:'z',diff:600,iso:{s:500,l:1000,soft:1},
    st:[[0,'#08306b'],[1000,'#2171b5'],[2000,'#9ecae1'],[3000,'#fee391'],[4000,'#fe9929'],[5000,'#cc4c02']],
    note:'Višina nad morjem, kjer je zrak 0 °C. Meja sneženja je običajno okoli 200–300 m pod njo. IFS te spremenljivke prek našega vira ne ponuja, C-LAEF tudi ne.'},
   {k:'w',grp:'Veter',lbl:'Veter 10 m',title:'Veter na 10 m (puščice: kam piha)',unit:'km/h',d:0,f:'w',arrows:true,diff:20,
@@ -22915,7 +22915,7 @@ const MM_VARS=[
   {k:'c',grp:'Nevihte in oblaki',lbl:'Oblačnost',title:'Skupna oblačnost',unit:'%',d:0,f:'c',diff:50,
    st:[[0,'#0b2a4a'],[25,'#3b5f86'],[50,'#7f98b3'],[75,'#c1ceda'],[100,'#f3f4f6']],
    note:'Delež neba, pokritega z oblaki: temno = jasno, svetlo = oblačno.'},
-  {k:'m',grp:'Tlak',lbl:'Tlak',title:'Tlak na morski gladini',unit:'hPa',d:0,f:'m',iso:true,diff:5,
+  {k:'m',grp:'Tlak',lbl:'Tlak',title:'Tlak na morski gladini',unit:'hPa',d:0,f:'m',iso:{s:2,l:4},diff:5,
    st:[[985,'#542788'],[995,'#8073ac'],[1005,'#b2abd2'],[1013,'#f7f7f7'],[1020,'#fdb863'],[1030,'#e08214'],[1040,'#b35806']],
    note:'Tlak, preračunan na morsko gladino; črte (izobare) so na vsakih 2 hPa, številke na vsakih 4.'},
 ];
@@ -23037,14 +23037,14 @@ function _mmMask(PW,PH,G){
   for(let i=0;i<d.length;i++) d[i]=im[i*4+3]>127?1:0;
   _mm.mask={key,d}; return d;
 }
-function _mmIsoLines(ctx,fld,G){
-  const M=_mm.M, nx=M.nx, ny=M.ny;
+function _mmIsoLines(ctx,fld,G,iso){
+  const M=_mm.M, nx=M.nx, ny=M.ny, ST=(iso&&iso.s)||2, LB=(iso&&iso.l)||4;
   const px=(gx,gy)=>[gx/(nx-1)*G.w,G.h-gy/(ny-1)*G.h];
   let lo=Infinity,hi=-Infinity; fld.forEach(v=>{ if(v!=null){ if(v<lo) lo=v; if(v>hi) hi=v; } });
   if(!isFinite(lo)) return;
   ctx.font='600 11px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
-  for(let lv=Math.ceil(lo/2)*2; lv<=hi; lv+=2){
-    const labeled=lv%4===0; let placed=false;
+  for(let lv=Math.ceil(lo/ST)*ST; lv<=hi; lv+=ST){
+    const labeled=lv%LB===0; let placed=false;
     ctx.beginPath();
     const segs=[];
     for(let j=0;j<ny-1;j++) for(let i=0;i<nx-1;i++){
@@ -23057,7 +23057,7 @@ function _mmIsoLines(ctx,fld,G){
       T[cs].forEach(p=>{ const s=E[p[0]](), e=E[p[1]](); segs.push([px(s[0],s[1]),px(e[0],e[1])]); });
     }
     segs.forEach(s=>{ ctx.moveTo(s[0][0],s[0][1]); ctx.lineTo(s[1][0],s[1][1]); });
-    ctx.strokeStyle='rgba(15,23,42,.8)'; ctx.lineWidth=labeled?1.5:0.8; ctx.stroke();
+    ctx.strokeStyle=(iso&&iso.soft)?'rgba(15,23,42,.38)':'rgba(15,23,42,.8)'; ctx.lineWidth=(iso&&iso.soft)?0.8:(labeled?1.5:0.8); ctx.stroke();
     if(labeled&&segs.length){
       const s=segs[Math.floor(segs.length/2)], x=(s[0][0]+s[1][0])/2, y=(s[0][1]+s[1][1])/2;
       if(!placed){ ctx.lineWidth=3; ctx.strokeStyle='rgba(255,255,255,.85)'; ctx.strokeText(String(lv),x,y); ctx.fillStyle='#0f172a'; ctx.fillText(String(lv),x,y); placed=true; }
@@ -23079,7 +23079,7 @@ function _mmArrows(ctx,wf,df,G){
 }
 // fld: polje (ali null); diff: razlika A − B; mk: model za puščice/izobare
 function _mmDraw(cv,fld,V,diff,mk,msg){
-  const G=_mmGeom(), dpr=Math.min(1.5,window.devicePixelRatio||1), PW=Math.round(G.w*dpr), PH=Math.round(G.h*dpr), M=_mm.M;
+  const G=_mmGeom(), dpr=Math.min(2,window.devicePixelRatio||1), PW=Math.round(G.w*dpr), PH=Math.round(G.h*dpr), M=_mm.M;
   cv.width=PW; cv.height=PH;
   const ctx=cv.getContext('2d'); ctx.setTransform(1,0,0,1,0,0);
   if(!fld){
@@ -23090,25 +23090,32 @@ function _mmDraw(cv,fld,V,diff,mk,msg){
     return;
   }
   const mask=_mmMask(PW,PH,G), img=ctx.createImageData(PW,PH), xs=new Int16Array(PW), us=new Float32Array(PW);
-  for(let x=0;x<PW;x++){ const fx=x/(PW-1)*(M.nx-1), x0=Math.min(M.nx-2,Math.floor(fx)); xs[x]=x0; us[x]=fx-x0; }
+  // gladka (kubična) interpolacija med točkami mreže: brez rombastih robov, ki jih da čista bilinearna
+  const sm=t=>t*t*(3-2*t);
+  for(let x=0;x<PW;x++){ const fx=x/(PW-1)*(M.nx-1), x0=Math.min(M.nx-2,Math.floor(fx)); xs[x]=x0; us[x]=sm(fx-x0); }
   let painted=0;
   for(let y=0;y<PH;y++){
-    const fy=(PH-1-y)/(PH-1)*(M.ny-1), y0=Math.min(M.ny-2,Math.floor(fy)), w=fy-y0, r0=y0*M.nx, r1=r0+M.nx;
+    const fy=(PH-1-y)/(PH-1)*(M.ny-1), y0=Math.min(M.ny-2,Math.floor(fy)), w=sm(fy-y0), r0=y0*M.nx, r1=r0+M.nx;
     for(let x=0;x<PW;x++){
       const x0=xs[x], u=us[x], a=fld[r0+x0], b=fld[r0+x0+1], c=fld[r1+x0], d=fld[r1+x0+1];
       if(a==null||b==null||c==null||d==null) continue;
       const val=(a*(1-u)+b*u)*(1-w)+(c*(1-u)+d*u)*w, col=_mmColor(V,val,diff);
       if(!col) continue;
-      const i=(y*PW+x)*4; img.data[i]=col[0]; img.data[i+1]=col[1]; img.data[i+2]=col[2]; img.data[i+3]=mask[y*PW+x]?235:120; painted++;
+      const i=(y*PW+x)*4; img.data[i]=col[0]; img.data[i+1]=col[1]; img.data[i+2]=col[2]; img.data[i+3]=mask[y*PW+x]?218:105; painted++;
     }
   }
-  ctx.putImageData(img,0,0);
+  // podlaga: temna osnova + senčen relief (isti okvir kot snežna karta), polje čez njo; brez reliefa karta deluje na ravni podlagi
+  ctx.fillStyle='#0a1424'; ctx.fillRect(0,0,PW,PH);
+  if(_mm.relOk){ ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high'; ctx.drawImage(_mm.rel,0,0,PW,PH); }
+  if(!_mm.oc) _mm.oc=document.createElement('canvas');
+  _mm.oc.width=PW; _mm.oc.height=PH; _mm.oc.getContext('2d').putImageData(img,0,0);
+  ctx.imageSmoothingEnabled=true; ctx.drawImage(_mm.oc,0,0);
   ctx.setTransform(dpr,0,0,dpr,0,0);
   if(!painted&&!diff&&V.floor!=null){
     ctx.font='600 13px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.shadowColor='#000'; ctx.shadowBlur=4; ctx.fillStyle='#fff';
     ctx.fillText('Model nikjer ne napoveduje vrednosti nad '+_mmF(V.floor,V.floor<1?1:0)+' '+V.unit+'.',G.w/2,G.h-14); ctx.shadowBlur=0;
   }
-  if(V.iso&&!diff) _mmIsoLines(ctx,fld,G);
+  if(V.iso&&!diff) _mmIsoLines(ctx,fld,G,V.iso);
   if(V.arrows&&!diff&&mk){ const df=_mmField(mk,{k:'d',f:'d'},_mm.k); if(df) _mmArrows(ctx,fld,df,G); }
   const px=(lon,lat)=>[(lon-G.lon0)/(G.lon1-G.lon0)*G.w,(G.lat1-lat)/(G.lat1-G.lat0)*G.h];
   ctx.beginPath(); SLO_POLY.forEach((p,i)=>{ const q=px(p[0],p[1]); i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]); }); ctx.closePath();
@@ -23119,12 +23126,29 @@ function _mmDraw(cv,fld,V,diff,mk,msg){
     ctx.fillStyle='#fff'; ctx.fill(); ctx.strokeStyle='#0f172a'; ctx.lineWidth=1; ctx.stroke();
     ctx.shadowColor='#000'; ctx.shadowBlur=3; ctx.fillStyle='#fff'; ctx.fillText(c[0],q[0]+6,q[1]); ctx.shadowBlur=0;
   });
+  // oznaka na karti: spremenljivka in veljavni čas (viden tudi na posnetku zaslona)
+  {
+    const t1=diff?'Razlika A − B':V.title, t2=_mmFmtT(_mmTime(_mm.k),true);
+    ctx.font='600 11.5px sans-serif'; ctx.textAlign='left'; ctx.textBaseline='middle';
+    const w1=Math.min(G.w-20,Math.max(ctx.measureText(t1).width,ctx.measureText(t2).width)+18);
+    ctx.fillStyle='rgba(8,14,28,.72)'; ctx.beginPath();
+    if(ctx.roundRect) ctx.roundRect(10,10,w1,38,8); else ctx.rect(10,10,w1,38);
+    ctx.fill(); ctx.strokeStyle='rgba(255,255,255,.14)'; ctx.lineWidth=1; ctx.stroke();
+    ctx.fillStyle='#fff'; ctx.fillText(t1,19,23); ctx.font='11px sans-serif'; ctx.fillStyle='rgba(255,255,255,.72)'; ctx.fillText(t2,19,38);
+  }
   cv.setAttribute('aria-label',(diff?'Razlika '+_mmName(_mm.A)+' − '+_mmName(_mm.B):_mmName(mk))+', '+V.title+', '+_mmFmtT(_mmTime(_mm.k),true));
+}
+function _mmLoadRelief(){
+  if(_mm.rel) return;
+  const im=new Image(); _mm.rel=im;
+  im.onload=()=>{ _mm.relOk=true; _mmRedraw(); };
+  im.onerror=()=>{ _mm.rel=null; };
+  im.src='/zima/snezna-karta/relief.webp';
 }
 function _mmOverlay(){
   const G=_mmGeom();
   document.querySelectorAll('#mm-app .mm-ov').forEach(ov=>{
-    const dpr=Math.min(1.5,window.devicePixelRatio||1);
+    const dpr=Math.min(2,window.devicePixelRatio||1);
     if(ov.width!==Math.round(G.w*dpr)){ ov.width=Math.round(G.w*dpr); ov.height=Math.round(G.h*dpr); }
     const ctx=ov.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,G.w,G.h);
     if(!_mm.cur) return;
@@ -23233,8 +23257,16 @@ async function _mmEnsureSnow(){
   }catch(e){ console.warn('modelske karte: sneg',e); }
   _mm.sBusy=false; _mmRedraw();
 }
+// Če izbrana spremenljivka za trenutni korak nima podatka (viri imajo različen t0), skoči na najbližji korak z njim,
+// da zavihek ob odprtju ali menjavi spremenljivke ne kaže praznega »Za ta čas ni podatka«.
+function _mmSnapK(){
+  const V=_mmSpec(_mm.v), mk=_mm.A; if(!_mmHas(mk,V)&&V.f!=='sn') return;
+  if(_mmField(mk,V,_mm.k)) return;
+  for(let d=1;d<_mm.M.steps;d++) for(const k of [_mm.k+d,_mm.k-d]){ if(k>=0&&k<_mm.M.steps&&_mmField(mk,V,k)){ _mm.k=k; return; } }
+}
 function _mmSet(patch){
   Object.assign(_mm,patch);
+  if(('v' in patch)||('A' in patch)) _mmSnapK();
   const rebuild=('mode' in patch)||('A' in patch)||('B' in patch)||('v' in patch);
   _mmSyncControls();
   if(rebuild) _mmBuildMaps();
@@ -23281,7 +23313,8 @@ function _mmShell(root){
 async function initModelMaps(){
   const root=document.getElementById('mm-app'); if(!root) return;
   if(_mm){ if(_mm.built) setTimeout(_mmRedraw,30); return; }
-  _mm={a:null,b:null,s:null,M:null,v:'p',mode:'one',A:'icon_d2',B:'ecmwf_ifs025',k:0,cur:null,play:null,has:{},mask:null,built:false,sBusy:false};
+  _mm={a:null,b:null,s:null,M:null,v:'p',mode:'one',A:'icon_d2',B:'ecmwf_ifs025',k:0,cur:null,play:null,has:{},mask:null,built:false,sBusy:false,rel:null,relOk:false,oc:null};
+  _mmLoadRelief();
   const wait=document.createElement('p'); wait.className='mm-wait';
   wait.textContent='Nalagam modelske karte … prva izdelava lahko traja do minute.';
   root.appendChild(wait);
@@ -23301,7 +23334,7 @@ async function initModelMaps(){
       const M=_mm.M; if(d.nx!==M.nx||d.ny!==M.ny||d.lat0!==M.lat0||d.lon0!==M.lon0) return;
       _mm[kind]=d; _mm.has={};
     }
-    _mmSyncControls(); _mmBuildMaps(); _mmRedraw();
+    _mmSyncControls(); _mmSnapK(); _mmBuildMaps(); _mmRedraw();
   };
   await Promise.all([get('/modeli-karta.json').then(d=>take('a',d)),get('/modeli-karta2.json').then(d=>take('b',d))]);
   if(!_mm.M){

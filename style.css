@@ -3829,6 +3829,27 @@ html[data-mode="simple"] .hero .hm-pm,html[data-mode="simple"] .hero .hm-moon{di
 #mm-app .mm-sub{font-size:.78rem}
 #mm-app [hidden]{display:none!important}
 #mm-app .mm-wait{font-size:.88rem;color:var(--muted);margin:.4rem 0}
+/* nadgradnja videza (19. 12. 2026): ploščica za izbiro, okvir karte, drsnik, berljive povezave */
+#mm-app .mm-vars{padding:.7rem .85rem;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid var(--bh,rgba(255,255,255,.1));gap:.7rem 1.6rem}
+#mm-app .mm-grp{flex-direction:column;align-items:flex-start;gap:.3rem}
+#mm-app .mm-lab{min-width:0;font-weight:600;letter-spacing:.07em;font-size:.68rem}
+#mm-app .mm-row .mm-lab{min-width:5.5rem}
+#mm-app .mm-chips button,#mm-app .mm-ctrl button{transition:background .15s,border-color .15s,color .15s,transform .12s}
+#mm-app .mm-chips button:hover:not(:disabled),#mm-app .mm-ctrl button:hover:not(:disabled){border-color:var(--cyan,#38bdf8);color:var(--text)}
+#mm-app .mm-chips button:active:not(:disabled){transform:scale(.96)}
+#mm-app button[aria-pressed="true"]{background:linear-gradient(135deg,rgba(56,189,248,.26),rgba(99,102,241,.2));box-shadow:0 0 0 1px rgba(56,189,248,.35) inset;font-weight:600}
+#mm-app #mm-play{width:42px;height:42px;padding:0;display:inline-flex;align-items:center;justify-content:center;background:var(--cyan,#38bdf8);color:#04101e;border-color:transparent;font-size:1rem}
+#mm-app .mm-ctrl input[type=range]{accent-color:var(--cyan,#38bdf8)}
+#mm-app .mm-ctrl strong{font-variant-numeric:tabular-nums;white-space:nowrap}
+#mm-app .mm-map{border:1px solid var(--bh,rgba(255,255,255,.12));box-shadow:0 10px 30px -12px rgba(0,0,0,.6);background:#0a1424}
+#mm-app .mm-fig figcaption{font-size:.95rem;letter-spacing:.01em}
+#mm-app .mm-leg-grad,#mm-app .mm-leg-step span{height:12px}
+#mm-app .mm-leg-grad{border-radius:6px;box-shadow:0 0 0 1px rgba(255,255,255,.12) inset}
+#mm-app .mm-read{padding:.65rem .85rem;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid var(--bh,rgba(255,255,255,.1))}
+#mm-app .mm-note a{color:var(--cyan,#38bdf8);text-decoration:underline;text-underline-offset:2px}
+#mm-app .mm-wait{padding:.8rem 1rem;border-radius:12px;background:rgba(255,255,255,.04);animation:mmPulse 1.6s ease-in-out infinite}
+@keyframes mmPulse{50%{opacity:.55}}
+@media(max-width:560px){#mm-app .mm-vars{padding:.55rem .6rem}#mm-app .mm-ctrl strong{flex-basis:100%;min-width:0}}
 
 /* MTR — nova podoba (mtr-brand/): zeleni pas negotovosti. Žetoni so v mtr-brand/README.md. */
 .mtr-frost{border:1px solid rgba(52,211,153,.35);background:linear-gradient(135deg,#06241b,#0b3a2b);color:#e8edf8;border-radius:16px;padding:1.1rem 1.25rem;margin-bottom:1.25rem}

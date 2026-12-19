@@ -4376,7 +4376,7 @@ async function _mkBuild() {
   return out;
 }
 
-async function _modeliKarta(env) {
+async function _modeliKarta(env, ctx) {
   let cached = null;
   try { cached = await env.COUNTER_KV.get(MK_KEY, "json"); } catch (_) {}
   if (_mkFresh(cached, MK_TTL_MS)) return cached;
@@ -4385,6 +4385,13 @@ async function _modeliKarta(env) {
       try { await env.COUNTER_KV.put(MK_KEY, JSON.stringify(d), { expirationTtl: 6 * 3600 }); } catch (_) {}
       return d;
     }).finally(() => { _mkInflight = null; });
+  }
+  // Popolna, a potekla karta se postreže takoj, osvežitev teče v ozadju (prej je obiskovalec ob vsakem
+  // preteku čakal celo izdelavo 560 točk in zavihek je obstal na »Nalagam«). Blokira samo prvi obisk
+  // ali nepopolna karta.
+  if (cached && !(cached.failed && cached.failed.length) && ctx && ctx.waitUntil) {
+    ctx.waitUntil(_mkInflight.catch(() => {}));
+    return Object.assign({}, cached, { refreshing: true });
   }
   try { return await _mkInflight; }
   catch (e) { if (cached) return Object.assign({}, cached, { stale: true }); throw e; }
@@ -4435,7 +4442,7 @@ async function _skBuild() {
            model: "ICON-D2", units: { sn: 0.1, ln: 10 }, z, sn, ln };
 }
 
-async function _snegKarta(env) {
+async function _snegKarta(env, ctx) {
   let cached = null;
   try { cached = await env.COUNTER_KV.get(SK_KEY, "json"); } catch (_) {}
   if (cached && Date.now() - cached.generated < SK_TTL_MS) return cached;
@@ -4444,6 +4451,10 @@ async function _snegKarta(env) {
       try { await env.COUNTER_KV.put(SK_KEY, JSON.stringify(d), { expirationTtl: 6 * 3600 }); } catch (_) {}
       return d;
     }).finally(() => { _skInflight = null; });
+  }
+  if (cached && ctx && ctx.waitUntil) {
+    ctx.waitUntil(_skInflight.catch(() => {}));
+    return Object.assign({}, cached, { refreshing: true });
   }
   try { return await _skInflight; }
   catch (e) { if (cached) return Object.assign({}, cached, { stale: true }); throw e; }
@@ -5790,7 +5801,7 @@ export default {
       // Mreža modelov za karte na /primerjava-modelov/, glej _modeliKarta().
       if (path === "/modeli-karta.json") {
         try {
-          const d = await _modeliKarta(env);
+          const d = await _modeliKarta(env, ctx);
           return new Response(JSON.stringify(d), {
             headers: { ...CORS_ALLOWED, "Content-Type": "application/json", "Cache-Control": "max-age=600" }
           });
@@ -5818,7 +5829,7 @@ export default {
       // Urno sneženje in meja sneženja nad Slovenijo za /zima/snezna-karta/, glej _snegKarta().
       if (path === "/sneg-karta.json") {
         try {
-          const d = await _snegKarta(env);
+          const d = await _snegKarta(env, ctx);
           return new Response(JSON.stringify(d), {
             headers: { ...CORS_ALLOWED, "Content-Type": "application/json", "Cache-Control": "max-age=600" }
           });
