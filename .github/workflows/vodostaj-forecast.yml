@@ -2,7 +2,8 @@ name: Vodostaj Savinje
 
 on:
   schedule:
-    - cron: '15 5 * * *'   # 5:15 UTC daily, po gobe-forecast.yml
+    - cron: '15 5 * * *'   # 5:15 UTC (po gobe-forecast.yml; GloFAS se osveži dnevno)
+    - cron: '20 * * * *'   # vsako uro: ARSO objavi meritve na uro, statična stran je sicer ure stara
   workflow_dispatch:        # allow manual trigger
 
 jobs:

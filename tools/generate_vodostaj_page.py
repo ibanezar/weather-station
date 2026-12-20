@@ -268,7 +268,7 @@ def station_card_html(s):
     if t is not None:
         facts.append(f'<span>voda <b>{seo.num(t, 1)} °C</b></span>')
     facts_html = "".join(facts) or '<span>brez dodatnih meritev</span>'
-    return (f'<article class="vod-card" style="--c:{c}">'
+    return (f'<article class="vod-card" data-sid="{_svg_esc(str(s.get("sifra") or s["name"]))}" style="--c:{c}">'
             f'<header><span class="vod-river">{_svg_esc(s["reka"])}</span>'
             f'<h3>{_svg_esc(short_name(s))}</h3></header>'
             f'{big}'
@@ -619,16 +619,16 @@ def build_body(flood, main, tribs):
             f'{t["reka"]} ({short_name(t)}) {seo.num(t["pretok"], 1)} m³/s' for t in tq) + "."
     if meritev is not None:
         answer = (f'  <p class="archive-intro"><strong>Na kratko:</strong> Savinja pri Rečici ob Savinji ima danes izmerjen pretok '
-                  f'<strong>{seo.num(meritev, 1)} m³/s</strong>'
-                  + (f' in vodostaj {seo.num(nearest["vodostaj"], 0)} cm' if nearest.get("vodostaj") is not None else '')
+                  f'<strong data-sid="{_svg_esc(str(nearest.get("sifra") or nearest["name"]))}" data-f="q">{seo.num(meritev, 1)} m³/s</strong>'
+                  + (f' in vodostaj <span data-sid="{_svg_esc(str(nearest.get("sifra") or nearest["name"]))}" data-f="h">{seo.num(nearest["vodostaj"], 0)} cm</span>' if nearest.get("vodostaj") is not None else '')
                   + f' — najbližja merilna postaja ARSO je {nearest["name"]} '
                   f'({station_status(meritev, nearest).lower()}).{trib_txt} {model_txt} '
-                  f'Podatki se osvežujejo dnevno — nazadnje {TODAY.isoformat()}. '
+                  f'Meritve ARSO se osvežujejo vsako uro (čas meritve je naveden pri postaji), model GloFAS enkrat na dan. '
                   f'Vir: meritve ARSO (Agencija Republike Slovenije za okolje) in modelska napoved GloFAS (Open-Meteo); '
                   f'to ni uradno opozorilo, za ukrepanje veljata ARSO in URSZR.</p>')
     else:
         answer = (f'  <p class="archive-intro"><strong>Na kratko:</strong> meritev ARSO trenutno ni na voljo. {model_txt} '
-                  f'Podatki se osvežujejo dnevno — nazadnje {TODAY.isoformat()}. '
+                  f'Meritve ARSO se osvežujejo vsako uro (čas meritve je naveden pri postaji), model GloFAS enkrat na dan. '
                   f'Vir: meritve ARSO (Agencija Republike Slovenije za okolje) in modelska napoved GloFAS (Open-Meteo); '
                   f'to ni uradno opozorilo, za ukrepanje veljata ARSO in URSZR.</p>')
 
@@ -648,7 +648,7 @@ def build_body(flood, main, tribs):
         if nearest.get("temp") is not None:
             meta.append(f'voda {seo.num(nearest["temp"], 1)} °C')
         meta.append(f'meritev {fmt_meas(nearest.get("datum"))}')
-        hero_main = (f'<div class="vod-hero-main" style="--c:{hc}">'
+        hero_main = (f'<div class="vod-hero-main" data-sid="{_svg_esc(str(nearest.get("sifra") or nearest["name"]))}" style="--c:{hc}">'
                      f'<div class="vod-eyebrow">Izmerjeno · {_svg_esc(nearest["name"])} · ARSO</div>'
                      f'<div class="vod-big">{hv}</div>'
                      f'<span class="vod-pill vod-h-pill">{_svg_esc(card_label(nearest))}</span>'
@@ -684,7 +684,7 @@ def build_body(flood, main, tribs):
         note = ('  <p class="vod-note">Besede ob številki (npr. »veliki pretok«) so ARSO-jeva razvrstitev pretoka glede na '
                 'značilne pretoke in ne pomenijo poplave. Opozorilni pragovi visokih voda so označeni na merilu pod številko.</p>')
         st_rows = "\n".join(
-            f'      <tr><th>{s["name"]}</th><td>{_svg_esc(s["reka"])}</td>'
+            f'      <tr data-sid="{_svg_esc(str(s.get("sifra") or s["name"]))}"><th>{s["name"]}</th><td>{_svg_esc(s["reka"])}</td>'
             f'<td>{seo.num(s["vodostaj"], 0) if s["vodostaj"] is not None else "—"} cm</td>'
             f'<td>{seo.num(s["pretok"], 1) if s["pretok"] is not None else "—"} m³/s</td>'
             f'<td>{seo.num(s["temp"], 1) if s["temp"] is not None else "—"} °C</td>'
@@ -771,7 +771,7 @@ def build_body(flood, main, tribs):
     body = f'''{seo.crumbs_html([("Meteorec", "/"), ("Vodostaj Savinje", None)])}
 {seo.stn_badge()}
   <h1 class="page-title">{h1}</h1>
-  <p class="post-meta">GloFAS napoved (Open-Meteo) + meritve ARSO · osvežuje se dnevno · {TODAY.isoformat()}</p>
+  <p class="post-meta">GloFAS napoved (Open-Meteo) + meritve ARSO · ARSO vsako uro, GloFAS dnevno · {TODAY.isoformat()}</p>
 {answer}
 {quick}
   <h2>Merilne postaje ARSO: {where}</h2>
