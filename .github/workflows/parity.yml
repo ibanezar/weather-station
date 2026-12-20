@@ -118,6 +118,9 @@ jobs:
       - name: Test kartic za FB/IG (Sonce v dolini, Ursidi)
         run: python3 tools/test_sonce_ursidi_cards.py
 
+      - name: Test animacije »Božič v dolini« (številke proti history.json in ARSO Gornji Grad)
+        run: python3 tools/test_bozic_animacija.py
+
       - name: Test strani o velikem vremenu (indeksi, stratosfera, prah, sinoptična karta)
         run: python3 tools/test_atmos.py
 
