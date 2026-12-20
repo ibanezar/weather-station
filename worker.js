@@ -3780,7 +3780,7 @@ async function _cronDispatchGithubWorkflow(env, workflowFile, inputs) {
 // 15 min (ne ob vsakem tiku): ~900 zapisov/dan.
 const CRON_JOBS = {           // ime → največja dovoljena starost zadnjega teka (min)
   thresholds: 20, nowcast: 20, rain_start_stop: 20, fc_thresholds: 20, aurora: 20, crnivec: 20, migrena: 20, nebo: 20, snegofili: 20, ocene: 20,
-  lightning: 20, radar_composite: 20, icon_cells: 20, varpolje_solar: 20,
+  lightning: 20, radar_composite: 20, icon_cells: 20, varpolje_solar: 20, customers: 20,
   score_napovej: 30 * 60, dispatch: 30 * 60, rr24h_snapshot: 30 * 60, dispatch_precip: 30 * 60,
 };
 const CRON_BEAT_WRITE_MS = 15 * 60000;
@@ -4578,6 +4578,204 @@ async function _modeliKarta2(env, ctx) {
 // s TRIB_RIVERS v tools/generate_vodostaj_page.py (preverja test_parity.vodostaj_pritoki).
 const ARSO_PRITOKI = ["dreta", "lucnica", "bolska", "paka", "loznica", "hudinja", "voglajna", "mozirnica", "ljubnica", "rinka"];
 
+// ── Stranke: podatki postaj in opozorila ──────────────────────────────────
+// Načrt: ibanezar/personal-os docs/NACRT-podatki-in-opozorila-strank.md. Vse postaje strank so v ENEM Ecowitt računu
+// (isti EW_APP/EW_API kot IREICA1); vsaka ima svoj MAC. KV (COUNTER_KV), brez novih virov:
+//   cust:index            → ["c_ab12cd34", …]
+//   cust:<id>             → { id, firma, paket, active, stations:[{id,name,mac}], rules:[{id,type,threshold,cooldownMin,station?,enabled}],
+//                              contacts:{ emails:[], push:[] }, created }
+//   cust:obs:<id>:<st>    → { last:{ts,temp,hum,wind,gust,rainRate,rainDay,pressure,lightningCount,lightningDist,soil1,soil2}, hist:[[ts,temp,gust,rainRate],…≤288] }
+//   cust:state:<id>       → { "<ruleId|offline>": { active, since, lastNotify } }
+// Admin (Bearer DELETE_SECRET, isti zaklep po IP kot galerija): GET/POST /customers, GET/DELETE /customers/<id>, POST /customers/<id>/test.
+// Notranjih meritev ne zahtevamo in ne hranimo (CLAUDE.md): call_back brez `indoor`, hranimo samo zapisana polja.
+// Meja: 1 zapis KV na postajo na 5 min ≈ 8,6 k/mesec/postajo; ~1 M zapisov/mesec vključenih → ~110 postaj, nato D1.
+const CUST_RULES = {                 // privzete vrednosti in mejne vrednosti pravil
+  frost: { def: 0, min: -30, max: 15, clear: 1, label: "Pozeba", unit: "°C", cmp: "le", field: "temp" },
+  wind:  { def: 60, min: 10, max: 200, clearPct: 0.8, label: "Veter (sunki)", unit: "km/h", cmp: "ge", field: "gust" },
+  rain:  { def: 20, min: 1, max: 200, clearPct: 0.5, label: "Dež (intenziteta)", unit: "mm/h", cmp: "ge", field: "rainRate" },
+};
+const CUST_PAKETI = ["osnovni", "pro", "premium", "po-meri"];
+const CUST_STALE_MIN = 20, CUST_OFFLINE_CUSTOMER_MIN = 60, CUST_HIST_MAX = 288, CUST_DEFAULT_COOLDOWN = 180;
+const CUST_MAC = /^[0-9A-F]{2}(:[0-9A-F]{2}){5}$/;
+const CUST_ID = /^[a-z0-9_-]{3,40}$/;
+const _custNum = (x) => { const n = typeof x === "string" ? parseFloat(x) : x; return typeof n === "number" && Number.isFinite(n) ? n : null; };
+
+function _custClean(b, existing) {
+  const str = (v, n) => (typeof v === "string" ? v : "").replace(/[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, n);
+  if (!b || typeof b !== "object" || Array.isArray(b)) return { error: "Napačni podatki" };
+  const id = existing?.id || (b.id && CUST_ID.test(String(b.id)) ? String(b.id) : "c_" + crypto.randomUUID().split("-")[0]);
+  const firma = str(b.firma, 120); if (!firma) return { error: "Vpišite ime stranke" };
+  const paket = CUST_PAKETI.includes(b.paket) ? b.paket : null; if (!paket) return { error: "Neveljaven paket" };
+  const st = Array.isArray(b.stations) ? b.stations.slice(0, 10) : [];
+  const stations = [];
+  for (const s of st) {
+    const mac = str(s?.mac, 17).toUpperCase(); const sid = str(s?.id, 20).toLowerCase() || "p" + (stations.length + 1);
+    if (!CUST_MAC.test(mac)) return { error: "Neveljaven MAC postaje (oblika AA:BB:CC:DD:EE:FF)" };
+    if (!/^[a-z0-9_-]{1,20}$/.test(sid) || stations.some(x => x.id === sid || x.mac === mac)) return { error: "Podvojen ali neveljaven id/MAC postaje" };
+    stations.push({ id: sid, name: str(s?.name, 80), mac });
+  }
+  const rawRules = Array.isArray(b.rules) ? b.rules.slice(0, 20) : Object.keys(CUST_RULES).map(type => ({ type }));
+  const rules = [];
+  for (const r of rawRules) {
+    const def = CUST_RULES[r?.type]; if (!def) return { error: "Neznan tip pravila" };
+    const th = r.threshold == null ? def.def : _custNum(r.threshold);
+    if (th == null || th < def.min || th > def.max) return { error: `Prag za ${def.label} mora biti med ${def.min} in ${def.max} ${def.unit}` };
+    const cd = r.cooldownMin == null ? CUST_DEFAULT_COOLDOWN : _custNum(r.cooldownMin);
+    if (cd == null || cd < 30 || cd > 1440) return { error: "Premor med ponovitvami: 30 do 1440 min" };
+    const station = r.station ? str(r.station, 20).toLowerCase() : null;
+    if (station && !stations.some(x => x.id === station)) return { error: "Pravilo se nanaša na neznano postajo" };
+    rules.push({ id: str(r.id, 30) || `${r.type}${rules.length + 1}`, type: r.type, threshold: th, cooldownMin: cd, ...(station ? { station } : {}), enabled: r.enabled !== false });
+  }
+  const emails = (Array.isArray(b.contacts?.emails) ? b.contacts.emails : []).map(e => str(e, 120)).filter(e => /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(e)).slice(0, 5);
+  return { rec: { id, firma, paket, active: b.active !== false, stations, rules, contacts: { emails, push: existing?.contacts?.push || [] }, created: existing?.created || new Date().toISOString() } };
+}
+
+async function _custIds(env) { try { const j = await env.COUNTER_KV.get("cust:index", "json"); return Array.isArray(j) ? j : []; } catch (_) { return []; } }
+async function _custGet(env, id) { try { return await env.COUNTER_KV.get("cust:" + id, "json"); } catch (_) { return null; } }
+
+// Ecowitt real_time za eno postajo → samo zapisana polja (brez indoor).
+function _custParse(json, now) {
+  if (!json || json.code !== 0 || !json.data) return null;
+  const d = json.data; delete d.indoor;
+  const v = (x) => _custNum(x?.value);
+  const temp = v(d.outdoor?.temperature); if (temp == null) return null;
+  const tsSec = _custNum(d.outdoor?.temperature?.time);
+  return { ts: tsSec ? tsSec * 1000 : now, temp, hum: v(d.outdoor?.humidity), wind: v(d.wind?.wind_speed), gust: v(d.wind?.wind_gust), rainRate: v(d.rainfall?.rain_rate), rainDay: v(d.rainfall?.daily),
+    pressure: v(d.pressure?.relative), lightningCount: v(d.lightning?.count), lightningDist: v(d.lightning?.distance), soil1: v(d.soil_ch1?.soil_moisture), soil2: v(d.soil_ch2?.soil_moisture) };
+}
+async function _custFetchStation(env, mac) {
+  const app = env?.EW_APP || EW_APP_FALLBACK, api = env?.EW_API || EW_API_FALLBACK;
+  if (!app || !api) return null;
+  const qs = new URLSearchParams({ application_key: app, api_key: api, mac, call_back: "outdoor,wind,pressure,rainfall,lightning,soil_ch1,soil_ch2",
+    temp_unitid: "1", pressure_unitid: "3", wind_speed_unitid: "7", rainfall_unitid: "12" });
+  try { const r = await fetch("https://api.ecowitt.net/api/v3/device/real_time?" + qs.toString(), { headers: { Accept: "application/json" } }); return _custParse(await r.json(), Date.now()); }
+  catch (_) { return null; }
+}
+
+// Ocena enega pravila: vrne novo stanje {active, since, lastNotify} in ali je treba obvestiti.
+function _custEval(rule, obs, st, now) {
+  const def = CUST_RULES[rule.type]; const val = obs[def.field];
+  const prev = st && st.active ? st : { active: false };
+  if (val == null) return { state: prev, notify: false };
+  const breach = def.cmp === "le" ? val <= rule.threshold : val >= rule.threshold;
+  const cleared = def.cmp === "le" ? val >= rule.threshold + def.clear : val < rule.threshold * def.clearPct;
+  if (!prev.active) return breach ? { state: { active: true, since: now, lastNotify: now }, notify: "start", val } : { state: { active: false }, notify: false };
+  if (cleared) return { state: { active: false }, notify: false };
+  const again = now - (prev.lastNotify || 0) >= rule.cooldownMin * 60000;
+  return { state: again ? { ...prev, lastNotify: now } : prev, notify: again ? "again" : false, val };
+}
+
+async function _custMail(env, to, subject, lines) {
+  if (!env?.RESEND_API_KEY || !to.length) return false;
+  const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  try {
+    const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ from: env.NOTIFY_FROM || "Meteorec opozorila <onboarding@resend.dev>", to, subject: subject.slice(0, 120), html: lines.map(l => `<p style="margin:.3rem 0">${esc(l)}</p>`).join("") }) });
+    return r.ok;
+  } catch (_) { return false; }
+}
+const _CUST_DISCLAIMER = "Opozorilo je pomoč pri odločanju, ne uradno opozorilo. Meritve so s postaje na vaši lokaciji.";
+async function _custNotify(env, cust, subject, lines, { admin = false, customer = true } = {}) {
+  const sent = { email: false, push: 0 };
+  const to = []; if (customer) to.push(...(cust.contacts?.emails || [])); if (admin && env?.NOTIFY_EMAIL) to.push(env.NOTIFY_EMAIL);
+  if (to.length) sent.email = await _custMail(env, to, subject, [...lines, _CUST_DISCLAIMER]);
+  if (customer) for (const sub of (cust.contacts?.push || []).slice(0, 5)) { try { if (env?.VAPID_PRIVATE && (await _sendPush(env, sub, { title: subject, body: lines[0], url: "/" })) < 300) sent.push++; } catch (_) {} }
+  return sent;
+}
+
+async function _custCron(env) {
+  const kv = env?.COUNTER_KV; if (!kv) return { ok: false, reason: "ni KV" };
+  const ids = await _custIds(env); if (!ids.length) return true;
+  const now = Date.now(); let errors = 0;
+  for (const id of ids) {
+    const cust = await _custGet(env, id); if (!cust || cust.active === false) continue;
+    const state = (await kv.get("cust:state:" + id, "json").catch(() => null)) || {}; let stateChanged = false;
+    for (const s of cust.stations || []) {
+      const key = `cust:obs:${id}:${s.id}`; const old = (await kv.get(key, "json").catch(() => null)) || { last: null, hist: [] };
+      const fresh = await _custFetchStation(env, s.mac);
+      if (!fresh) errors++;
+      let obs = old.last; let suspect = false;
+      if (fresh && (!old.last || fresh.ts > old.last.ts)) {
+        suspect = !!(old.last && Math.abs(fresh.temp - old.last.temp) > 15 && fresh.ts - old.last.ts < 20 * 60000);   // neverjeten skok: senzorska napaka
+        obs = fresh; old.hist.push([fresh.ts, fresh.temp, fresh.gust, fresh.rainRate]); if (old.hist.length > CUST_HIST_MAX) old.hist.splice(0, old.hist.length - CUST_HIST_MAX);
+        old.last = fresh; await kv.put(key, JSON.stringify(old), { expirationTtl: 30 * 86400 });
+      }
+      const ageMin = obs ? Math.round((now - obs.ts) / 60000) : null;
+      // izpad postaje
+      const offKey = "offline:" + s.id; const off = state[offKey] || { active: false };
+      if (ageMin == null || ageMin > CUST_STALE_MIN) {
+        if (!off.active) { state[offKey] = { active: true, since: now, customerNotified: false }; stateChanged = true; await _custNotify(env, cust, `Izpad postaje: ${cust.firma}${s.name ? " · " + s.name : ""}`, [`Podatkov ni ${ageMin == null ? "še" : "že " + ageMin + " min"}. Preverite napajanje, WiFi/SIM in senzor.`], { admin: true, customer: false }); }
+        else if (!off.customerNotified && ageMin != null && ageMin > CUST_OFFLINE_CUSTOMER_MIN) { state[offKey] = { ...off, customerNotified: true }; stateChanged = true; await _custNotify(env, cust, `Postaja ne pošilja podatkov: ${cust.firma}`, [`Podatkov s postaje ni že ${ageMin} min. Opozorila v tem času niso zanesljiva. Odpravljamo težavo.`], { admin: true }); }
+        continue;   // pravil ne ocenjujemo na starih podatkih
+      }
+      if (off.active) { delete state[offKey]; stateChanged = true; }
+      if (suspect) continue;
+      for (const rule of cust.rules || []) {
+        if (rule.enabled === false || (rule.station && rule.station !== s.id)) continue;
+        const rk = `${rule.id}:${s.id}`; const r = _custEval(rule, obs, state[rk], now);
+        if (JSON.stringify(r.state) !== JSON.stringify(state[rk] || { active: false })) { state[rk] = r.state; stateChanged = true; }
+        if (r.notify) {
+          const def = CUST_RULES[rule.type];
+          await _custNotify(env, cust, `${def.label}: ${cust.firma}${s.name ? " · " + s.name : ""}`, [`${def.label}: ${r.val} ${def.unit} (prag ${rule.threshold} ${def.unit}).${r.notify === "again" ? " Stanje še traja." : ""}`, `Čas meritve: ${new Date(obs.ts).toLocaleString("sl-SI", { timeZone: "Europe/Ljubljana" })}.`]);
+        }
+      }
+    }
+    if (stateChanged) await kv.put("cust:state:" + id, JSON.stringify(state), { expirationTtl: 90 * 86400 });
+  }
+  return errors ? { ok: false, reason: `${errors} postaj ni odgovorilo` } : true;
+}
+
+async function _custAdminOk(request, env) {
+  const secret = env.DELETE_SECRET; if (!secret) return false;
+  const auth = request.headers.get("Authorization") || ""; const kv = env.COUNTER_KV;
+  if (!kv) return _safeEq(auth, "Bearer " + secret);
+  const lockKey = "gal_admin_fail:" + (request.headers.get("CF-Connecting-IP") || "unknown");
+  const fails = parseInt((await kv.get(lockKey)) || "0") || 0; if (fails >= 8) return false;
+  if (_safeEq(auth, "Bearer " + secret)) { if (fails) await kv.delete(lockKey); return true; }
+  await kv.put(lockKey, String(fails + 1), { expirationTtl: 900 }); return false;
+}
+async function _custRoute(path, request, env) {
+  const j = (o, s) => new Response(JSON.stringify(o), { status: s || 200, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });   // brez CORS: samo strežnik-strežnik
+  if (!(await _custAdminOk(request, env))) return j({ error: "Nepooblaščen dostop" }, 401);
+  if (!env.COUNTER_KV) return j({ error: "Shramba ni dosegljiva" }, 503);
+  const m = path.match(/^\/customers(?:\/([a-z0-9_-]{3,40}))?(\/test)?$/); if (!m) return j({ error: "Ni najdeno" }, 404);
+  const id = m[1]; const kv = env.COUNTER_KV;
+  if (!id && request.method === "GET") {
+    const out = [];
+    for (const cid of await _custIds(env)) {
+      const c = await _custGet(env, cid); if (!c) continue;
+      const state = (await kv.get("cust:state:" + cid, "json").catch(() => null)) || {};
+      const sts = [];
+      for (const s of c.stations || []) { const o = await kv.get(`cust:obs:${cid}:${s.id}`, "json").catch(() => null); sts.push({ id: s.id, name: s.name, lastTs: o?.last?.ts ?? null, temp: o?.last?.temp ?? null }); }
+      out.push({ id: c.id, firma: c.firma, paket: c.paket, active: c.active, stations: sts, activeAlerts: Object.entries(state).filter(([, v]) => v.active).map(([k]) => k), emails: c.contacts?.emails?.length || 0 });
+    }
+    return j({ customers: out });
+  }
+  if (!id && request.method === "POST") {
+    let b; try { b = await request.json(); } catch (_) { return j({ error: "Napačni podatki" }, 400); }
+    const ex = b?.id && CUST_ID.test(String(b.id)) ? await _custGet(env, String(b.id)) : null;
+    const r = _custClean(b, ex); if (r.error) return j({ error: r.error }, 400);
+    await kv.put("cust:" + r.rec.id, JSON.stringify(r.rec));
+    const ids = await _custIds(env); if (!ids.includes(r.rec.id)) { ids.push(r.rec.id); await kv.put("cust:index", JSON.stringify(ids)); }
+    return j({ ok: true, customer: r.rec });
+  }
+  if (id) {
+    const c = await _custGet(env, id); if (!c) return j({ error: "Ni najdeno" }, 404);
+    if (m[2] && request.method === "POST") { const s = await _custNotify(env, c, `Preizkus opozoril: ${c.firma}`, ["To je preizkusno sporočilo. Kanal deluje."], { admin: true }); return j({ ok: true, sent: s }); }
+    if (request.method === "GET") {
+      const state = (await kv.get("cust:state:" + id, "json").catch(() => null)) || {}; const obs = {};
+      for (const s of c.stations || []) obs[s.id] = await kv.get(`cust:obs:${id}:${s.id}`, "json").catch(() => null);
+      return j({ customer: c, state, obs });
+    }
+    if (request.method === "DELETE") {
+      for (const s of c.stations || []) await kv.delete(`cust:obs:${id}:${s.id}`);
+      await kv.delete("cust:state:" + id); await kv.delete("cust:" + id);
+      await kv.put("cust:index", JSON.stringify((await _custIds(env)).filter(x => x !== id))); return j({ ok: true });
+    }
+  }
+  return j({ error: "Nedovoljena metoda" }, 405);
+}
+
 export default {
   async scheduled(event, env, ctx) {
     if (event.cron === "30 6-7 * * *") {
@@ -4619,6 +4817,7 @@ export default {
     ctx.waitUntil(_cronBeat(env, "nebo", () => _cronCheckNebo(env)));          // sam se omeji na večer in enkrat na uro
     ctx.waitUntil(_cronBeat(env, "snegofili", () => _cronCheckSnegofili(env)));   // sam se omeji na dan in enkrat na uro
     ctx.waitUntil(_cronBeat(env, "varpolje_solar", () => _cronVarpoljeSolar(env)));
+    ctx.waitUntil(_cronBeat(env, "customers", () => _custCron(env)));
     ctx.waitUntil(_cronBeat(env, "ocene", () => _cronCheckOcene(env)));        // sam se omeji na enkrat na uro   // sam se omeji na enkrat na uro
     // Prebujanje LightningLoggerja gre PRED kompozit radarja: je najcenejše od
     // teh opravil (en klic v Durable Object) in edino, katerega izpad pomeni
@@ -5903,6 +6102,9 @@ export default {
           );
         }
       }
+
+      // ── /customers (admin; stranke in postaje) ─────────────
+      if (path === "/customers" || path.startsWith("/customers/")) return _custRoute(path, request, env);
 
       // ── /health ───────────────────────────────────────────
       // Zdravje cron opravil (glej _cronBeat). Javno, brez občutljivih podatkov.

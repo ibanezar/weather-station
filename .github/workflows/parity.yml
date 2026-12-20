@@ -177,6 +177,9 @@ jobs:
       - name: Test končne točke /anketa (pravi worker.js, lažen R2/KV)
         run: node tools/test_anketa.mjs
 
+      - name: Test strank in opozoril (pravi worker.js, lažen KV, Ecowitt in Resend)
+        run: node tools/test_customers.mjs
+
       - name: Test zasebnega Zamudometra zbora (/zbor/*, geslo, zaklep, pravi worker.js)
         run: node tools/test_zbor.mjs
 
