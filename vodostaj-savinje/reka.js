@@ -108,6 +108,68 @@ function fromWorker(f) {
 // Rekord iz zgodovine poplav velja samo za Letuš (vršni pretok avgusta 2023).
 function recordFor(p) { return /Letu/i.test(p.name) ? { q: 1100, label: 'Avgust 2023' } : null; }
 
+// ── Živ osvežitev statičnih kartic, tabele in glavne številke ──────────────
+// Stran je generirana enkrat na uro; kar je ARSO objavil po tem, mora bralec videti brez ponovnega generiranja
+// (vodostaj z izmerjeno uro 16.00 je bil še ob 19.40 »današnja« številka). Isto oblikovanje kot Python
+// (station_card_html / gauge_html / st_rows) — spremeni eno, spremeni drugo.
+function esc(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+function gaugeHtml(p) {
+  const q = p.pretok, vv1 = p.vv1, vv2 = p.vv2, vv3 = p.vv3;
+  if (q == null || vv1 == null || vv3 == null || !vv2) return '<div class="vod-nogauge">ARSO za to postajo ne objavlja pragov visokih voda</div>';
+  const top = vv3 * 1.15, pct = v => Math.max(0, Math.min(100, 100 * v / top));
+  const zones = [[0, vv1, 0], [vv1, vv2, 1], [vv2, vv3, 2], [vv3, top, 3]];
+  const z = zones.map(a => '<i style="left:' + pct(a[0]).toFixed(1) + '%;width:' + (pct(a[1]) - pct(a[0])).toFixed(1) + '%;background:' + LV_COLORS[a[2]] + '"></i>').join('');
+  const lbl = vFmt(vv1, 0) + ' · ' + vFmt(vv2, 0) + ' · ' + vFmt(vv3, 0) + ' m³/s';
+  return '<div class="vod-gauge" role="img" aria-label="Pretok ' + vFmt(q, 1) + ' m³/s; pragovi ARSO ' + lbl + '">' + z +
+    '<b style="left:' + pct(q).toFixed(1) + '%" aria-hidden="true"></b></div><div class="vod-gauge-t">pragovi ARSO: ' + lbl + '</div>';
+}
+
+function bigHtml(p) {
+  return p.pretok != null ? vFmt(p.pretok, 1) + '<small> m³/s</small>' : (p.vodostaj != null ? vFmt(p.vodostaj, 0) + '<small> cm</small>' : '—');
+}
+
+function refreshStatic(list) {
+  const byId = {}; list.forEach(s => { byId[String(s.id)] = s; });
+  document.querySelectorAll('.vod-card[data-sid]').forEach(el => {
+    const p = byId[el.dataset.sid]; if (!p) return;
+    const facts = [];
+    if (p.pretok != null && p.vodostaj != null) facts.push('<span>vodostaj <b>' + vFmt(p.vodostaj, 0) + ' cm</b></span>');
+    if (p.temp != null) facts.push('<span>voda <b>' + vFmt(p.temp, 1) + ' °C</b></span>');
+    el.style.setProperty('--c', cardColor(p));
+    el.innerHTML = '<header><span class="vod-river">' + esc(p.reka) + '</span><h3>' + esc(shortName(p)) + '</h3></header>' +
+      '<div class="vod-q">' + bigHtml(p) + '</div><span class="vod-pill">' + esc(cardLabel(p)) + '</span>' +
+      '<div class="vod-facts">' + (facts.join('') || '<span>brez dodatnih meritev</span>') + '</div>' + gaugeHtml(p) +
+      '<footer>meritev ' + fmtMeas(p.datum) + '</footer>';
+  });
+  document.querySelectorAll('tr[data-sid]').forEach(tr => {
+    const p = byId[tr.dataset.sid]; if (!p) return;
+    const td = tr.querySelectorAll('td'); if (td.length < 5) return;
+    td[1].textContent = (p.vodostaj != null ? vFmt(p.vodostaj, 0) : '—') + ' cm';
+    td[2].textContent = (p.pretok != null ? vFmt(p.pretok, 1) : '—') + ' m³/s';
+    td[3].textContent = (p.temp != null ? vFmt(p.temp, 1) : '—') + ' °C';
+    td[4].textContent = cardLabel(p);
+  });
+  document.querySelectorAll('[data-sid][data-f]').forEach(el => {
+    const p = byId[el.dataset.sid]; if (!p) return;
+    if (el.dataset.f === 'q' && p.pretok != null) el.textContent = vFmt(p.pretok, 1) + ' m³/s';
+    if (el.dataset.f === 'h' && p.vodostaj != null) el.textContent = vFmt(p.vodostaj, 0) + ' cm';
+  });
+  const h = document.querySelector('.vod-hero-main[data-sid]');
+  const hp = h && byId[h.dataset.sid];
+  if (hp) {
+    const meta = [];
+    if (hp.pretok != null && hp.vodostaj != null) meta.push('vodostaj ' + vFmt(hp.vodostaj, 0) + ' cm');
+    if (hp.temp != null) meta.push('voda ' + vFmt(hp.temp, 1) + ' °C');
+    meta.push('meritev ' + fmtMeas(hp.datum));
+    h.style.setProperty('--c', cardColor(hp));
+    const big = h.querySelector('.vod-big'), pl = h.querySelector('.vod-h-pill'), mt = h.querySelector('.vod-hero-meta');
+    if (big) big.innerHTML = bigHtml(hp);
+    if (pl) pl.textContent = cardLabel(hp);
+    if (mt) mt.textContent = meta.join(' · ');
+  }
+}
+
 // ── Stanje ──────────────────────────────────────────────────────────────────
 const VS = { stations: [], sel: null, live: false, liveAt: null, fetchFailed: false, hero: null, lata: null, colors: null, colorsAt: 0 };
 
@@ -547,6 +609,7 @@ async function refresh() {
     const list = (d.stations || []).map(fromWorker).filter(s => s.id && s.lon != null);
     if (!list.length) throw new Error('prazno');
     setStations(list, true);
+    refreshStatic(list);
   } catch (_) { VS.fetchFailed = true; pill(); }
 }
 
