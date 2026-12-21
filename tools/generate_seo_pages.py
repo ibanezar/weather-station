@@ -2217,9 +2217,6 @@ def climate_facts(hist):
 NEARBY_TOWNS = [
     {"slug": "vreme-mozirje", "town": "Mozirje", "loc": "Mozirju", "gen": "Mozirja",
      "lat": 46.338050, "lon": 14.957203, "elev": 340,
-     # Postaja je 3 km stran in skoraj na isti višini, zato sta tu tudi izmerjenih
-     # zadnjih 24 ur in primerjava krajev (tools/town_blocks.py).
-     "blocks": True,
      "short": "spodnji del doline",
      "note": ("največji kraj in upravno središče spodnjega dela Zgornje Savinjske doline, "
               "na najširšem in najbolj odprtem delu dolinskega dna (Mozirsko polje), znan tudi "
@@ -2610,7 +2607,7 @@ def gen_nearby_town_pages(hist, sitemap_urls):
         if est_mean_t is not None:
             comparison = f'''  <h2>Primerjava z Rečico ob Savinji</h2>
   <p>{town} leži {abs(elev_diff):.0f} m {"više" if elev_diff > 0 else "niže"} in {num(km,0)} km
-  {dirn} od postaje IREICA1. Ob taki višinski razliki ocena kaže povprečno letno
+  {dirn} od postaje IREICA1. Ob taki višinski razliki lapse-rate ocena kaže povprečno letno
   temperaturo okrog {num(est_mean_t)} °C, torej približno {num(abs(lapse_corr),1)} °C
   {"hladneje" if lapse_corr < 0 else "topleje"} kot na sami postaji v Rečici ob Savinji.
   Razlika je največja ob jasnih, mirnih nočeh, ko se po dnu doline nabira hladen zrak — takrat
@@ -2652,10 +2649,6 @@ def gen_nearby_town_pages(hist, sitemap_urls):
             f"{num(km,0)} km {dirn_st} od {t['gen']}, {abs(elev_diff):.0f} m "
             f"{'niže' if elev_diff > 0 else 'više'}"))
 
-        import town_blocks as TB
-        h24 = f'{TB.fallback_24h(t["loc"])}\n' if t.get("blocks") else ""
-        cmp_block = f"{TB.fallback_cmp()}\n" if t.get("blocks") else ""
-
         others = [o for o in NEARBY_TOWNS if o["slug"] != t["slug"]]
         nearby_links = ('  <h2>Vreme po krajih v dolini</h2>\n'
                          '  <p>Pregled vseh krajev na enem mestu: '
@@ -2680,22 +2673,22 @@ def gen_nearby_town_pages(hist, sitemap_urls):
             (f"Ima {town} svojo vremensko postajo?",
              f"{town} nima lastne uradne postaje ARSO. Najbližje neprekinjene meritve vremena "
              f"prihajajo s postaje IREICA1 v Rečici ob Savinji, približno {num(km,0)} km {dirn_st}."),
-            (f"Kako daleč od postaje IREICA1 je {town} in na kateri višini leži?",
+            (f"Kako daleč in koliko više je {t['gen']} od postaje IREICA1?",
              f"Postaja IREICA1 v Rečici ob Savinji je približno {num(km,0)} km {dirn_st} od {t['gen']}, "
-             f"{town} pa leži na {t['elev']} m n. m. — {abs(elev_diff):.0f} m "
+             f"{t['gen']} pa leži na {t['elev']} m n. m. — {abs(elev_diff):.0f} m "
              f"{'više' if elev_diff > 0 else 'niže'} od postaje ({ELEV} m)."),
             (f"So meritve IREICA1 reprezentativne za {town}?",
              f"{t['microclimate']} Temperaturna ocena zgoraj upošteva višinsko razliko, a ostaja ocena, "
              f"ne meritev na kraju samem — dejanske lokalne razlike (osončenost, veter, megla) so mogoče."),
             (f"Kje najdem trenutno vreme za {town}?",
-             f"Na vrhu te strani je zadnja meritev postaje IREICA1, osvežena vsako uro; vrednosti iz "
-             f"minute v minuto so na naslovni strani Meteorec (meteorec.si). Meritev je z najbližje "
-             f"postaje, {num(km,0)} km {dirn_st} od {t['gen']}, ne iz kraja samega."),
+             f"{town} nima lastne postaje, zato najbolj sveže podatke dobiš na živi kartici postaje "
+             f"IREICA1 na naslovni strani Meteorec (meteorec.si) — z zavedanjem, da gre za meritev "
+             f"{num(km,0)} km {dirn_st} od {t['gen']}, ne s kraja samega."),
         ]
         if est_mean_t is not None:
             qa.append((
-                f"Kako se po temperaturi razlikujeta {town} in Rečica ob Savinji?",
-                f"Po oceni iz višinske razlike je v {t['loc']} povprečno okrog {num(abs(lapse_corr),1)} °C "
+                f"Kakšna je razlika v temperaturi med {town} in Rečico ob Savinji?",
+                f"Po lapse-rate oceni je v {t['loc']} povprečno okrog {num(abs(lapse_corr),1)} °C "
                 f"{'hladneje' if lapse_corr < 0 else 'topleje'} kot na postaji IREICA1 v Rečici ob "
                 f"Savinji, zaradi {abs(elev_diff):.0f} m višinske razlike. Razlika je največja ob "
                 f"jasnih, mirnih nočeh."
@@ -2725,12 +2718,12 @@ def gen_nearby_town_pages(hist, sitemap_urls):
   <p class="post-meta">Najbližja postaja IREICA1 · {num(km,1)} km {dirn_st} · {t["elev"]} m n. m. · Zgornja Savinjska dolina</p>
 {wx_now}
 {disclaimer}
-{h24}{kratko}
+{kratko}
 {intro}
 {cta}
 {fch}
 {fc7}
-{cmp_block}{facts}
+{facts}
 {month_charts}
 {comparison}
 {nearby_links}
@@ -3829,8 +3822,8 @@ def gen_landing_page(hist, sitemap_urls):
          f"Da. Iz arhiva postaje IREICA1 je razviden trend naraščanja povprečne letne temperature za "
          f"približno {num(trend, 2)} °C na leto v obdobju {full_years[0]}–{full_years[-1]}."),
         ("Je na voljo napoved po urah za Rečico ob Savinji?",
-         "Da, na tej strani je napoved za naslednjih 24 ur po tri ure (temperatura, padavine, veter), "
-         "podrobnejša urna napoved za naslednje dni pa je na naslovni strani Meteorec (meteorec.si)."),
+         "Da, urna napoved (temperatura, padavine, veter po urah za naslednje dni) je na naslovni "
+         "strani Meteorec (meteorec.si), skupaj s trenutnimi meritvami v živo."),
         ("Kako daleč vnaprej sega napoved za Rečico ob Savinji?",
          "Meteorec na naslovni strani prikazuje srednjeročno napoved do 16 dni vnaprej, poleg "
          "podrobnejše 7-dnevne napovedi in urne napovedi za bližnje dni."),
@@ -3886,7 +3879,6 @@ def gen_landing_page(hist, sitemap_urls):
     # Rezerva obstaja zato, da stran med generiranjem in prvim urnim zagonom ni
     # prazna; MTR je edini napovedni vir, ki je v repozitoriju.
     import inject_forecast as IF
-    import town_blocks as TB
     fc_rows = []
     try:
         _mos = json.load(open(os.path.join(ROOT, "napoved-modela.json"), encoding="utf-8"))
@@ -3921,11 +3913,9 @@ def gen_landing_page(hist, sitemap_urls):
   <p class="post-meta">Meritve v živo · postaja IREICA1 · Zgornja Savinjska dolina · {ELEV} m n. m.</p>
   <h2 id="zdaj">Trenutno vreme v Rečici ob Savinji</h2>
 {wx_now}
-{TB.fallback_24h()}
 {kratko}
 {recent_html}{fch}
 {fc7}
-{TB.fallback_cmp()}
 {cta}
 {intro}
 {micro}

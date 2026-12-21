@@ -31,9 +31,6 @@ import math, os, re, sys, urllib.request
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import town_blocks  # noqa: E402
-
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INDEX = os.path.join(ROOT, "index.html")
 RECICA = os.path.join(ROOT, "vreme-recica-ob-savinji", "index.html")
@@ -696,8 +693,8 @@ def main():
     live = "--live" in sys.argv[1:]
     obs = fetch_live_wu() if live else None
 
-    # Urne podatke poberemo enkrat: za naslovno stran (tabela zadnjih 7 dni in dnevni
-    # povzetek) in za blok zadnjih 24 ur na straneh, ki imajo markerja WX-24H.
+    # Urne podatke poberemo enkrat in jih uporabimo samo na naslovni strani
+    # (tabela zadnjih 7 dni in dnevni povzetek obstajata le tam).
     hourly = fetch_hourly_wu() if live else None
 
     rc = 0
@@ -722,9 +719,6 @@ def main():
             rc = 1
             continue
         new = re.sub(re.escape(START) + r".*?" + re.escape(END), block, html, flags=re.S)
-
-        if live:
-            new = town_blocks.patch_24h(new, hourly, place)
 
         if path == INDEX:
             new = patch_hero_snow(new)
