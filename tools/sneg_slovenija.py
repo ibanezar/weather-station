@@ -201,13 +201,22 @@ def depth_table_html(rows):
         t = _utc(r["valid_utc"]).astimezone(TZ)
         return f"{t.day}. {t.month}. ob {t.hour}.{t.minute:02d}"
 
-    body = "".join(
-        f'<tr><th scope="row">{_html.escape(r["name"])}<br><small>{_n(r["alt_m"], 0)} m</small></th>'
-        f'<td><b>{_n(r["snow_cm"], 0)} cm</b></td><td>{when(r)}</td></tr>' for r in rows)
+    def table(rs, label):
+        body = "".join(
+            f'<tr><th scope="row">{_html.escape(r["name"])}<br><small>{_n(r["alt_m"], 0)} m</small></th>'
+            f'<td><b>{_n(r["snow_cm"], 0)} cm</b></td><td>{when(r)}</td></tr>' for r in rs)
+        return (f'<div class="sg-tblwrap" tabindex="0" role="region" aria-label="{label} (drsno vodoravno)">'
+                '<table class="sg-tbl"><thead><tr><th scope="col">Postaja</th><th scope="col">Snežna odeja</th>'
+                f'<th scope="col">Izmerjeno</th></tr></thead><tbody>{body}</tbody></table></div>')
+
+    # Postaj brez snega je v mili zimi ~60: zložene, sicer je seznam na telefonu predolg.
+    bare = [r for r in rows if r["snow_cm"] < 1]
+    main = table(snowy, "Izmerjena višina snežne odeje po postajah ARSO") if snowy else ""
+    fold = (f'<details class="sg-fold"><summary>Postaje brez snega ({len(bare)})</summary>'
+            f'{table(bare, "Postaje ARSO brez snežne odeje")}</details>') if bare else ""
     return f'''  <h3>Višina snega po postajah ARSO</h3>
   <p class="archive-intro">{lead}</p>
-  <div class="sg-tblwrap" tabindex="0" role="region" aria-label="Izmerjena višina snežne odeje po postajah ARSO (drsno vodoravno)">
-  <table class="sg-tbl"><thead><tr><th scope="col">Postaja</th><th scope="col">Snežna odeja</th><th scope="col">Izmerjeno</th></tr></thead>
-  <tbody>{body}</tbody></table></div>
+  {main}
+  {fold}
   <p class="muted-note">Vir: ARSO, samodejne postaje, ki merijo višino snega. Postaje brez meritve v zadnjih {MAX_AGE_H} urah niso navedene.</p>
 '''
