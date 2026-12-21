@@ -46,6 +46,10 @@ Usage:
 """
 import json, os, re, sys, time, urllib.parse, urllib.request
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import town_blocks  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATION_PAGE = os.path.join(ROOT, "vreme-recica-ob-savinji", "index.html")
@@ -79,6 +83,13 @@ TOWNS = [
     # koordinate doline (modelska), stran sama pove, da postaje tam ni.
     ("vreme-logarska-dolina", "Logarska dolina", 46.419924, 14.645536),
 ]
+
+# Kraji v primerjavi (WX-CMP) z nadmorsko višino. Podvojitev NEARBY_TOWNS/ELEV iz
+# generate_seo_pages.py (ta uvaža ta modul); usklajenost preverja test_town_pages.py.
+STATION_SLUG = "vreme-recica-ob-savinji"
+STATION_ELEV = 366
+CMP_ELEV = {"vreme-mozirje": 340, "vreme-nazarje": 387, "vreme-ljubno-ob-savinji": 434,
+            "vreme-gornji-grad": 431, "vreme-luce": 522, "vreme-solcava": 644}
 
 FC7_START = "<!-- WX-FC7:START (auto: tools/inject_forecast.py) -->"
 FC7_END = "<!-- WX-FC7:END -->"
@@ -389,12 +400,33 @@ def inject_page(page_path, fc7_html, fch_html):
     return "updated"
 
 
+def inject_comparison(station_om, town_oms, now=None):
+    """Primerjava krajev iz že prenesenih napovedi, na straneh z markerjema WX-CMP.
+    Brez napovedi za Rečico ali z manj kot tremi kraji ostane prejšnja tabela."""
+    now = now or datetime.now(ZoneInfo("Europe/Ljubljana"))
+    places = [(STATION_SLUG, "Rečica ob Savinji", STATION_ELEV, station_om)]
+    places += [(slug, town, CMP_ELEV[slug], town_oms.get(slug))
+               for slug, town, _lat, _lon in TOWNS if slug in CMP_ELEV]
+    for slug, *_ in places:
+        path = os.path.join(ROOT, slug, "index.html")
+        if not os.path.exists(path):
+            continue
+        html = open(path, encoding="utf-8").read()
+        block = town_blocks.build_cmp(places, slug, now) if town_blocks.CMP_START in html else None
+        if not block:
+            continue
+        new = town_blocks.replace_block(html, town_blocks.CMP_START, town_blocks.CMP_END, block)
+        if new != html:
+            open(path, "w", encoding="utf-8").write(new)
+            print(f"{path}: posodobljena primerjava krajev.")
+
+
 def main():
     dry = "--dry-run" in sys.argv[1:]
     exit_code = 0
 
     # ── Postaja: nespremenjeno vedenje (MTR stolpec, lastne koordinate) ──
-    om = fetch_open_meteo(LAT, LON)
+    station_om = om = fetch_open_meteo(LAT, LON)
     if om is not None:
         # Pregled doline dobi isto Open-Meteo napoved za dno doline (postajne koordinate).
         hub_fc7 = build_fc7_town(om, HUB_NAME, "dno doline pri Rečici ob Savinji")
@@ -417,6 +449,7 @@ def main():
     # Nedosegljiv Open-Meteo za postajo ni napaka — pusti staro napoved (glej docstring).
 
     # ── Vaške strani: Open-Meteo za svoje koordinate, brez MTR stolpca ──
+    town_oms = {}
     for i, (slug, town, lat, lon) in enumerate(TOWNS):
         page_path = os.path.join(ROOT, slug, "index.html")
         if i:
@@ -424,6 +457,7 @@ def main():
         om = fetch_open_meteo(lat, lon)
         if om is None:
             continue
+        town_oms[slug] = om
         fc7 = build_fc7_town(om, town)
         fch = build_fch(om, f"Vreme po urah, {town}",
                          f'Za koordinate kraja {town}, ne za postajo IREICA1.')
@@ -433,6 +467,8 @@ def main():
         if inject_page(page_path, fc7, fch) == "no-markers":
             exit_code = 1
 
+    if not dry:
+        inject_comparison(station_om, town_oms)
     return exit_code
 
 

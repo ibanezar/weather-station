@@ -44,5 +44,7 @@ e = g.entry_from_html("<html><title>Naslov</title><meta name=\"description\" con
 check(e and e["desc"] == "Opis" and len(e["paras"]) == 1 and e["url"] == "https://meteorec.si/a/", "stran z opisom in odstavkom je vnos")
 e = g.entry_from_html("<html><title>T</title><body><h1>A</h1><!-- WX-STATIC:START x --><p>" + "Meritev 12 °C. " * 8 + "</p><!-- WX-STATIC:END --></body></html>", "/a/")
 check(e is None, "blok živih meritev (WX-STATIC) je izpuščen")
+check("Meritev" not in g.clean("<!-- WX-24H:START x --><p>Meritev</p><!-- WX-24H:END --><!-- WX-CMP:START x --><p>Meritev</p><!-- WX-CMP:END -->"),
+      "bloka WX-24H in WX-CMP sta izpuščena")
 print(f"\n{fails} razhajanj")
 sys.exit(1 if fails else 0)
