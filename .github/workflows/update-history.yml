@@ -83,6 +83,12 @@ jobs:
         if: steps.gate.outputs.proceed == 'true'
         run: python3 tools/export_dataset.py
 
+      # Stran je izračunana iz history.json; brez tega koraka je kazala stare vsote in test_wrapped.py je padal (dec. 2026).
+      - name: Osveži /vreme-2026/
+        if: steps.gate.outputs.proceed == 'true'
+        continue-on-error: true   # napaka na tej strani ne sme ustaviti zapisa meritev
+        run: python3 tools/generate_wrapped_page.py
+
       - name: Pre-renderiraj zadnjo meritev v index.html
         if: steps.gate.outputs.proceed == 'true'
         run: python3 tools/inject_current_weather.py
@@ -100,11 +106,11 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet history.json index.html podatki/ireica1-dnevni-podatki.csv; then
+          if git diff --quiet history.json index.html podatki/ireica1-dnevni-podatki.csv vreme-2026/index.html; then
             echo "Ni novih podatkov."
           else
             MONTH="${{ steps.month.outputs.month }}"
-            git add history.json index.html podatki/ireica1-dnevni-podatki.csv
+            git add history.json index.html podatki/ireica1-dnevni-podatki.csv vreme-2026/index.html
             git commit -m "chore: posodobi history.json + statično meritev za $MONTH [skip ci]"
             # index.html pišejo tudi drugi pogosti delovni tokovi (prerender-current.yml
             # na 15-20 min, ARSO opozorila, storm-map …) — navaden "git push" je zato tu
