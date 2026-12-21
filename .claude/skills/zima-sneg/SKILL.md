@@ -34,6 +34,15 @@ Povzetek in stanje po prioritetah: `docs/seo-zima-sneg-2026-27.md` (obsegi iskan
 - **Ni narejeno:** strani smučišč (ni podatkov o podlagi in odprtosti), stran z kamerami, samostojna stran »višina snega« (odločitev v docs).
 - **GEO/SEO pregled 28. 11. 2026 (zima):** (1) **`dateModified`**: `seo.webpage_schema(..., date_modified=)` ga piše za hub `/zima/` in 7 podstrani (`_dm(data)` = lokalni datum `generated_at` iz `winter-data.json`), `/vreme-v-gorah/`, `/snegofili/`, `/jutro-v-dolini/` (isti vir) in `/zima/poraba-drv/` (zadnji dan z meritvijo). **Datum je čas nastanka podatkov, ne zagona generatorja; brez podatka ga ni** (ne ugibaj). `/sonce-v-dolini/` in ročno generirane strani ga nimajo (vsebina je statična; `date_published=TODAY` pri `/zima/snezna-karta/` je znana nedoslednost). (2) **`geo_audit.py` `FRESHNESS_PAGES`** zdaj vsebuje zimske strani (prag 2 dni, `poraba-drv` 3): 26. 11. sta bili strani 2 dni stari brez opozorila. (3) **`lastmod` v `sitemap.xml`**: `tools/sitemap_lastmod.py` (korak v `zima-forecast.yml` pred commitom, samo naprej, samo strani z `dateModified`) in `core_sitemap_entries()` (prednost `dateModified` strani); prej ga je pisal samo `wire_all()` ob objavi članka, zato je bil pri dnevnih straneh več dni star. (4) **Meja sneženja `0 m` je spodnja omejitev** (izoterma − 250 m, ne pod 0 m): `line_phrase()` v `generate_zima_page.py` piše »v nižinah (0 m n. m. ali nižje)« in opis strani »sneži lahko do dna doline«, ne »pri 0 m«. (5) **`llms.txt` je ročno vzdrževan** in `geo_audit.py` ne preverja, da so v njem vse strani iz `CORE` (samo da povezave obstajajo): ob novi zimski strani dopiši vnos. Test: `tools/test_zima_seo.py`, `test_sitemap_lastmod.py`, 4 mutacije (`[28.11.]`). Po deployu poženi `zima-forecast.yml`, da strani dobijo `dateModified`.
 
+## Sneg po Sloveniji v HTML (`tools/sneg_slovenija.py`, 21. 12. 2026)
+
+GSC: »meja sneženja« (1.293 prikazov, 5 klikov) išče Slovenijo, stran pa je imela samo dolino. En modul piše besedilo in tabele za tri strani, namen strani ostane ločen:
+`/zima/meja-snezenja/#slovenija` (meja po slovenskih točkah), `/zima/snezna-karta/` (»Na kratko« nad karto), `/snegofili/` (izmerjena odeja po postajah ARSO).
+
+- Prva dva sta **model** iz `data/snegofili.json`; `snegofili_data.py` zato v `zima-forecast.yml` teče PRED stranmi `/zima/`. Posnetek, starejši od 36 h, se ne prikaže.
+- Tretji je **meritev**: `data/arso-snow-slo.json` piše `log_arso_snow_live.py` (`arso-snow-live.yml`), vse slovenske postaje; prazno polje ne izbriše prejšnje meritve, starejša od 36 h izpade. Brez datoteke velja `arso-snow-live.csv` (okolica Rečice).
+- Snegofili se zgradijo enkrat na dan, zato ima vsaka vrstica uro meritve. Test: `tools/test_zima_seo.py`, razdelek 8c.
+
 ## Žled (`/zima/zled/`, 7. 10. 2026)
 
 Ideja po neurje.si (njihova stran o žledenju in sondaži). Naša je ločena od `/zima/poledica/`:
@@ -93,7 +102,7 @@ Ideja po Neurje.si »Snow Map« (sneženje po urah, meja sneženja, skupni novi 
 
 - `worker.js` `/sneg-karta.json` (`_snegKarta()`): mreža 0,1° (ista geometrija kot `MK_*`), **ICON-D2** prek Open-Meteo, urno do +48 h: `sn` (sneženje, enota 0,1 cm), `ln` (meja sneženja, enota 10 m), `z` (višina modelske celice). KV `sneg_karta_v1`, 30 min; endpoint ob klicu ne dela zapisa.
 - Meja sneženja = `freezing_level_height` − `SK_SNOW_LINE_OFFSET_M` (250 m) — namerna podvojitev `SNOW_LEVEL_OFFSET_M` iz `winter_engine.py`, preverja `test_parity.konstante_workerja`.
-- `tools/generate_snezna_karta_page.py` piše samo besedilo/FAQ in JS; vse številke se računajo v brskalniku (skupno = vsota ur od zdaj do izbrane ure). Ni v nobenem workflowu: po spremembi ga poženi ročno in commitaj.
+- `tools/generate_snezna_karta_page.py` piše samo besedilo/FAQ in JS; vse številke se računajo v brskalniku (skupno = vsota ur od zdaj do izbrane ure). Od 21. 12. 2026 ga poganja `zima-forecast.yml` (prej ni bil v nobenem workflowu in prenova z 25. 11. ni bila nikoli objavljena).
 - **Ni uradna napoved in ni višina snežne odeje**; mreža 0,1° ne razloči dolin in pobočij — stran to pove. Brez podlage z imeni krajev in brez zooma (Neurje.si ima C-LAEF 1 km + MapTiler); nadgradnja bi bila Leaflet kot na `/meteogasilec/karta/`.
 - **Živega Open-Meteo odgovora ob pisanju ni bilo mogoče preizkusiti** (peskovnik brez dostopa): JS je preizkušen na sintetičnih podatkih. Po deployu workerja preveri `/sneg-karta.json` (oblika `hourly.snowfall`/`freezing_level_height` ob `models=icon_d2` z eno samo vrsto modela).
 - Koda je v skupnih datotekah `zima/snezna-karta/karta.js` in `karta.css` (piše jih generator, `?v=` datum); isti JS poganja stran in **vdelano karto na vrhu `/zima/`** (`#sk-app` z `data-compact`/`data-view`/`data-hours`; hub jo vdela prek `snow_map_assets()` v `generate_zima_page.py`). Ne podvajaj JS-ja v hub.

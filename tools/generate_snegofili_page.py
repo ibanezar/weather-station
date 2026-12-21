@@ -28,12 +28,13 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import generate_seo_pages as seo  # noqa: E402
+import sneg_slovenija as sneg  # noqa: E402
 
 DATA_PATH = os.path.join(seo.ROOT, "data", "snegofili.json")
 POINTS_PATH = os.path.join(seo.ROOT, "data", "snegofili-tocke.json")
 OUTLINE_PATH = os.path.join(seo.ROOT, "data", "europe-outline.json")
 URL = "/snegofili/"
-TITLE = "Snegofili: sneg v Sloveniji, kamere in napoved"
+TITLE = "Sneg v Sloveniji danes: snežna odeja in kamere | Snegofili"
 DESC = ("Sneg v Sloveniji in Alpah: kje zdaj sneži, koliko novega snega bo zapadlo, izmerjena višina odeje ARSO in "
         "kamere. Modelska ocena, meritve ločeno.")
 PROXY = "https://api.meteorec.si"
@@ -842,7 +843,7 @@ def measured_html(rows):
     return ('  <section id="izmerjeno" class="sg-sec" aria-labelledby="izm-h">\n  <h2 id="izm-h">Izmerjena snežna odeja <span class="sg-bdg r">Meritev</span></h2>\n'
             '  <p class="archive-intro">To je <b>meritev</b> višine snežne odeje na postajah ARSO, ločena od modelske ocene novega snega: '
             'odeja je ostanek preteklih dni, novi sneg pa tisto, kar je zapadlo v zadnjih urah. Vir: Agencija Republike Slovenije za okolje (ARSO).</p>\n'
-            f'  <ul class="sg-ms">{li}</ul>\n  </section>\n')
+            f'  <ul class="sg-ms">{li}</ul>\n{sneg.depth_table_html(sneg.load_depths())}  </section>\n')
 
 
 # Karta Windy (embed.windy.com, brez ključa API). Osnovni URL je vzorec, ki ga generira https://embed.windy.com/config/map;

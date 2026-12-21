@@ -39,6 +39,7 @@ jobs:
           git config user.name  "meteorec-bot"
           git config user.email "bot@meteorec.si"
           git add data/arso-snow-live.csv
+          if [ -e data/arso-snow-slo.json ]; then git add data/arso-snow-slo.json; fi
           git diff --cached --quiet && echo "Ni sprememb." && exit 0
           git commit -m "data: ARSO sneg v živo $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
           for i in 1 2 3; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push && exit 0; sleep 5; done

@@ -41,6 +41,7 @@ import datetime, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import generate_seo_pages as seo  # noqa: E402 — shared template helpers
 import day_score_common as D  # noqa: E402 — gradnik »Opozorilo na telefon« in zapis ocen (isti kot strani »vreme za …«)
+import sneg_slovenija as sneg  # noqa: E402 — meja sneženja po slovenskih točkah (besedilo in tabela v HTML)
 
 ROOT = seo.ROOT
 SITE = seo.SITE
@@ -1055,14 +1056,14 @@ def hub_alerts_html():
 # ── /zima/meja-snezenja/ ─────────────────────────────────────────────────
 
 def snow_line_kratko(data):
-    """»Na kratko« za /zima/meja-snezenja/: številke so iz data/winter-data.json (isti vir kot stran),
+    """»Na kratko« (Zgornja Savinjska dolina) za /zima/meja-snezenja/: številke so iz data/winter-data.json (isti vir kot stran),
     nič ni vtipkano. Brez meje sneženja bloka ni."""
     snow = data["snow_line"]
     line_m, fc_m = snow.get("current_line_m"), snow.get("forecast_24h_m")
     if line_m is None:
         return ""
     st_elev = seo.ELEV
-    parts = [f'meja sneženja je zdaj {line_phrase(line_m, html=True)}']
+    parts = [f'meja sneženja v Zgornji Savinjski dolini je zdaj {line_phrase(line_m, html=True)}']
     if fc_m is not None and abs(fc_m - line_m) >= 100:
         parts[0] += f', v naslednjih 24 h {"naraste" if fc_m > line_m else "se spusti"} na {fc_m} m'
     if st_elev <= line_m - SNOW_MIX_HALF_M:
@@ -1091,7 +1092,7 @@ def snow_line_days_html(snow):
     rows = "\n".join(
         f'      <tr><th>{fmt_day(d["date"])}</th><td>najnižja meja {d["line_m"]} m · nov sneg v Rečici '
         f'({seo.ELEV} m) {num(d["cm_at_station"], 1)} cm</td></tr>' for d in days)
-    return f'''  <h2>Napoved meje sneženja za naslednje dni</h2>
+    return f'''  <h2>Napoved meje sneženja za naslednje dni, Zgornja Savinjska dolina</h2>
   <table class="stats">
 {rows}
   </table>
@@ -1157,7 +1158,8 @@ def build_snow_line_body(data):
                    'sneg je verjetnejši na nižjih legah tisti dan.</p></div>' if chart else "")
 
     st_elev = seo.ELEV
-    faq = [
+    slo_pts, slo_stamp = sneg.load_points()
+    faq = sneg.snow_line_faq(slo_pts, slo_stamp) + [
         ("Do katere višine bo snežilo?",
          "Meja sneženja za Zgornjo Savinjsko dolino je na vrhu te strani, napoved za naslednje dni pa v tabeli. "
          f"Nad mejo padavine padajo kot sneg, pod njo kot dež, v pasu približno {SNOW_MIX_HALF_M} m okoli "
@@ -1206,18 +1208,19 @@ def build_snow_line_body(data):
     return f'''{BRAND_SWAP}{ZIMA_CSS}
 {seo.crumbs_html([("Meteorec", "/"), ("MeteoZima", "/zima/"), ("Meja sneženja", None)])}
 {seo.stn_badge()}
-  <h1 class="page-title">Meja sneženja danes in jutri — Zgornja Savinjska dolina</h1>
+  <h1 class="page-title">Meja sneženja danes in jutri</h1>
   <p class="post-meta">Posodobljeno {data.get("generated_at_local", "—")}</p>
   <div class="card zima-card" style="{card_style("snow_line")}">
     <div class="clabel">{icon_html("snow_line")}Trenutna meja sneženja</div>
     <p class="fh-sub">{hero_sub}</p>
   </div>
 {kratko}
-  <p class="archive-intro">Do katere višine bo snežilo in kdaj sneži tudi v dolini: meja sneženja za Zgornjo Savinjsko
-  dolino, napoved za naslednje dni in pričakovan sneg po višinskih pasovih. Za sneženje po vsej Sloveniji po urah je
+  <p class="archive-intro">Do katere višine bo snežilo in kdaj sneži tudi v dolini: meja sneženja po Sloveniji,
+  za Zgornjo Savinjsko dolino pa tudi napoved za naslednje dni in pričakovan sneg po višinskih pasovih. Za sneženje po vsej Sloveniji po urah je
   <a href="/zima/snezna-karta/">snežna karta</a>, za sneg po Alpah, kamere in izmerjeno odejo
   <a href="/snegofili/">Snegofili</a>, za vrhove nad dolino pa <a href="/vreme-v-gorah/">Vreme v gorah</a>
   (Golte, Menina planina, Smrekovec, Raduha).</p>
+{sneg.snow_line_html(slo_pts, slo_stamp)}
 {days_html}
 {places_html}
   <h2>Pričakovan sneg po višinskih pasovih (naslednjih 24 h)</h2>
@@ -1690,8 +1693,8 @@ def main():
             _desc = ("Meja sneženja je zdaj v nižinah (do dna doline). Napoved po dneh in krajih, sneg po višinskih "
                      "pasovih: do katere višine bo snežilo. Modelska ocena.")
         else:
-            _desc = (f"Meja sneženja je zdaj pri {_lm} m. Do katere višine bo snežilo: napoved za "
-                     f"naslednje dni, sneg po višinskih pasovih in kje v dolini sneži. Modelska ocena.")
+            _desc = (f"Meja sneženja je v Zgornji Savinjski dolini pri {_lm} m. Do katere višine bo snežilo po "
+                     f"Sloveniji, napoved za naslednje dni in sneg po višinah. Modelska ocena.")
     assert len(_desc) <= 160, (len(_desc), _desc)
     schema = "\n".join([
         seo.webpage_schema("/zima/meja-snezenja/", SNOW_LINE_TITLE, _desc, date_published="2026-09-20", date_modified=_dm(data)),

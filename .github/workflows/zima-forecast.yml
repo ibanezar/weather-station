@@ -68,8 +68,17 @@ jobs:
       - name: Izračunaj zimske indekse
         run: python3 tools/winter_engine.py
 
+      - name: Sneg po točkah (Open-Meteo + ARSO) za /snegofili/, /zima/meja-snezenja/ in /zima/snezna-karta/
+        # Pred stranmi /zima/, sicer bi tabela po Sloveniji kazala včerajšnji posnetek. Ob izpadu ostane stari.
+        continue-on-error: true
+        run: |
+          python3 tools/snegofili_data.py
+          python3 tools/log_snegofili_sezona.py
+
       - name: Sestavi strani /zima/
-        run: python3 tools/generate_zima_page.py
+        run: |
+          python3 tools/generate_zima_page.py
+          python3 tools/generate_snezna_karta_page.py
 
       - name: Namesti Pillow
         # Za dnevno OG kartico /crnivec/ (generate_crnivec_og.py, glej opombo
@@ -80,8 +89,6 @@ jobs:
         # Ne sme podreti ostalih strani; ob izpadu Open-Meteo ostane stari posnetek.
         continue-on-error: true
         run: |
-          python3 tools/snegofili_data.py
-          python3 tools/log_snegofili_sezona.py
           python3 tools/generate_snegofili_page.py
           { echo '## Kamere ARSO za /snegofili/'; python3 tools/check_snegofili_cams.py; } >> "$GITHUB_STEP_SUMMARY" || true
 

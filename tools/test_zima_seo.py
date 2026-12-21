@@ -187,6 +187,61 @@ src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "generate_zi
 check(src.count("seo.webpage_schema(") == src.count("date_modified=_dm(data)"),
       "vsaka zimska stran iz generate_zima_page.py nosi dateModified")
 
+# ── 8c. sneg po Sloveniji v HTML: model (meja, sneženje) in meritev ARSO ločeno (21. 12. 2026) ──
+import datetime as _dt  # noqa: E402
+import tempfile  # noqa: E402
+
+import sneg_slovenija as sl  # noqa: E402
+
+NOW = _dt.datetime(2026, 12, 21, 12, 0, tzinfo=_dt.timezone.utc)
+
+
+def pt(ime, elev, line, mm, snows, n24, drzava="SI"):
+    return {"ime": ime, "drzava": drzava, "regija": "Savinjska in Štajerska", "elevation_m": elev, "snow_line_m": line,
+            "precip_now_mm": mm, "snow_now_possible": snows, "next24_cm": n24}
+
+
+def load(age_h):
+    at = (NOW - _dt.timedelta(hours=age_h)).isoformat()
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
+        json.dump({"generated_at": at, "generated_at_local": "21. 12. 2026 ob 6.00", "tocke": [
+            pt("Rogla", 1500, 700, 0.6, True, 12.4), pt("Celje", 240, 900, 0.6, False, 0),
+            pt("Golte", 1400, 800, 0, True, 0.4), pt("Sölden", 2600, 100, 1, True, 90, "AT")]}, f)
+    try:
+        return sl.load_points(f.name, NOW)
+    finally:
+        os.unlink(f.name)
+
+
+pts, stamp = load(5)
+check([p["ime"] for p in pts] == ["Rogla", "Golte", "Celje"], "Slovenija: samo slovenske točke, najvišja prva")
+check(load(35)[0] and load(37) == ([], None), "Slovenija: posnetek, starejši od 36 h, se ne prikaže")
+check([sl.now_state(p) for p in pts] == ["sneži", "brez padavin", "dežuje"], "Slovenija: sneži samo ob padavinah in pod ničlo")
+check(sl.range_phrase(700, 900) == "med 700 in 900 m" and sl.range_phrase(700, 700) == "pri 700 m"
+      and sl.range_phrase(0, 300) == "od nižin do 300 m" and sl.range_phrase(0, 0) == "v nižinah", "Slovenija: razpon meje, 0 m = nižine")
+tbl = sl.snow_line_html(pts, stamp)
+check('id="slovenija"' in tbl and "med 700 in 900 m" in tbl and "Sölden" not in tbl, "Slovenija: tabela meje sneženja")
+check("cm" in sl.snow_map_kratko(pts, stamp) and "Rogla" in sl.snow_map_kratko(pts, stamp), "snežna karta: »Na kratko« v HTML")
+check(sl.snow_line_html([], None) == "" and sl.snow_map_kratko([], None) == "" and sl.snow_line_faq([], None) == [],
+      "Slovenija: brez podatkov ni razdelka")
+
+
+def row(sid, cm, age_h):
+    return {"id": sid, "name": sid, "alt_m": 1000.0, "snow_cm": cm,
+            "valid_utc": (NOW - _dt.timedelta(hours=age_h)).strftime("%Y-%m-%dT%H:%M:%SZ")}
+
+
+snap = sl.merge_snapshot([row("A", None, 0), row("B", 0.0, 1), row("C", 9.0, 40)], [row("A", 25.0, 3), row("B", 4.0, 9)], NOW)
+check([(r["id"], r["snow_cm"]) for r in snap] == [("A", 25.0), ("B", 0.0)],
+      "ARSO: prazno polje ne izbriše meritve, izmerjena ničla jo zamenja, stara izpade")
+dep = sl.depth_table_html(snap)
+check("25 cm" in dep and "na 1 od 2 postaj" in dep and "ARSO" in dep, "ARSO: tabela izmerjene odeje z virom")
+check(sl.depth_table_html([]) == "", "ARSO: brez meritev ni tabele")
+
+wf = open(os.path.join(seo.ROOT, ".github", "workflows", "zima-forecast.yml"), encoding="utf-8").read()
+check(0 < wf.find("tools/snegofili_data.py") < wf.find("tools/generate_zima_page.py") < wf.find("tools/generate_snezna_karta_page.py"),
+      "zima-forecast.yml: podatki pred stranmi, snežna karta se zgradi vsak dan")
+
 # ── 9. notranjih meritev ni nikjer ────────────────────────────────────────
 for name, html in (("meja sneženja", body), ("snežna karta", kbody)):
     check("indoor" not in html.lower() and "tempinf" not in html.lower(), f"{name}: brez notranjih meritev")
