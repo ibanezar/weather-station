@@ -7,8 +7,8 @@ obdobju na eni karti. Zamisel je Neurje.si-jev »Snow Map«; izvedba je naša: m
 ICON-D2 (Open-Meteo), ki jo sestavi worker (`/sneg-karta.json`, `_snegKarta()`).
 
 Vse številke se nalagajo **v brskalniku** (modelski teki se menjajo čez dan, GitHubov cron
-zamuja ure — glej CLAUDE.md); generator piše samo besedilo, metodologijo in FAQ, zato ga ni
-treba poganjati po urniku. Stran ne bere postaje, notranjih meritev torej ni.
+zamuja ure — glej CLAUDE.md); generator piše besedilo, metodologijo, FAQ in odstavek »Na kratko«
+(sneg_slovenija.py iz data/snegofili.json), zato ga od 21. 12. 2026 poganja zima-forecast.yml. Stran ne bere postaje, notranjih meritev torej ni.
 
 Usage:
   python3 tools/generate_snezna_karta_page.py
@@ -17,6 +17,7 @@ import os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import generate_seo_pages as seo  # noqa: E402
+import sneg_slovenija as sneg  # noqa: E402
 
 ROOT = seo.ROOT
 TODAY = seo.TODAY
@@ -48,7 +49,7 @@ FAQ = [
      "alpskih točkah in kamere najdeš na <a href=\"/snegofili/\">Snegofilih</a>."),
     ("Kakšna je razlika med snežno karto in mejo sneženja?",
      "Snežna karta kaže, kje po Sloveniji in kdaj sneži. Stran <a href=\"/zima/meja-snezenja/\">Meja sneženja</a> pove, do "
-     "katere višine bo snežilo v Zgornji Savinjski dolini, s tabelo po dnevih in po višinskih pasovih."),
+     "katere višine bo snežilo: s tabelo po slovenskih krajih, za Zgornjo Savinjsko dolino pa tudi po dnevih in višinskih pasovih."),
     ("Od kod so podatki na snežni karti?",
      "Iz modela ICON-D2 (DWD, ločljivost ~2 km), ki ga prek Open-Meteo prebere naš strežnik na mreži 0,1° "
      "(okoli 8 × 11 km) nad Slovenijo. Karta kaže zadnji razpoložljivi tek, osvežuje se vsake pol ure."),
@@ -438,12 +439,12 @@ def build_body():
   <p class="archive-intro">Izberi prikaz, pritisni ▶ in poglej, kako sneženje potuje po državi (ali povleci drsnik po urah), nato se dotakni karte: pokaže, kje in kdaj bo snežilo,
   na kateri višini dež preide v sneg in koliko novega snega se nabere do izbrane ure. Gre za neposredni izhod modela
   ICON-D2, ne za uradno napoved.</p>
-  <div id="sk-app" aria-live="polite">Nalagam snežno karto …</div>
+{sneg.snow_map_kratko(*sneg.load_points())}  <div id="sk-app" aria-live="polite">Nalagam snežno karto …</div>
   <h2>Kje bo snežilo in koliko snega bo zapadlo?</h2>
   <p class="archive-intro">Kje sneži, pokaže prikaz »Sneženje po urah«: ura za uro do 48 ur naprej. Koliko novega snega bo
   zapadlo do izbranega roka, pokaže »Skupaj novega snega«. Višina snežne odeje ni na tej karti: za izmerjene vrednosti ARSO in
-  kamere glej <a href="/snegofili/">Snegofile</a>, za mejo sneženja po višinah v naši dolini pa stran
-  <a href="/zima/meja-snezenja/">Meja sneženja</a>.</p>
+  kamere glej <a href="/snegofili/">Snegofile</a>, za višino, nad katero sneži, pa
+  <a href="/zima/meja-snezenja/">mejo sneženja danes in jutri</a>.</p>
   <h2>Kako brati karto</h2>
   <ul>
     <li><b>Sneženje po urah</b> — modelsko sneženje v izbrani uri (cm svežega snega). Brez barve pomeni brez sneženja.</li>
@@ -451,7 +452,7 @@ def build_body():
     <li><b>Predvajanje</b> — gumb ▶ vrti napoved ura za uro z gladkim prehodom med urami; hitrost izbereš z gumbom »Hitrost«, celozaslonski način pa je primeren za posnetek zaslona. Na sliki sta ura in oznaka vira (ICON-D2, modelska napoved).</li>
     <li><b>Skupaj novega snega</b> — seštevek vseh ur od zdaj do izbrane ure. Hitri gumbi nastavijo 6, 12, 24 ali 48 ur.</li>
   </ul>
-  <p class="archive-intro">Podrobna meja sneženja za našo dolino je na strani <a href="/zima/meja-snezenja/" style="color:var(--blue)">Meja sneženja</a>,
+  <p class="archive-intro">Meja sneženja po slovenskih krajih in za našo dolino je na strani <a href="/zima/meja-snezenja/" style="color:var(--blue)">Meja sneženja</a>,
   ocena na vrhovih na strani <a href="/vreme-v-gorah/" style="color:var(--blue)">Vreme v gorah</a>, za vožnjo čez prelaze pa
   <a href="/zima/prevoznost-prelazov/" style="color:var(--blue)">Prevoznost prelazov</a>.
   Za dež, ki zmrzuje, je na voljo <a href="/zima/zled/" style="color:var(--blue)">ocena žleda za dolino</a>.
@@ -464,7 +465,7 @@ def main():
     title = TITLE
     desc = DESC
     schema = "\n".join([
-        seo.webpage_schema(URL, title, desc, date_published=TODAY.isoformat()),
+        seo.webpage_schema(URL, title, desc, date_published="2026-10-20", date_modified=TODAY.isoformat()),
         seo.crumbs_schema([("Meteorec", "/"), ("Zima", "/zima/"), ("Snežna karta", None)]),
         seo.faq_schema(FAQ),
     ])

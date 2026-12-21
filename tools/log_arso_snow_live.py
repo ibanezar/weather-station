@@ -22,6 +22,9 @@ import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sneg_slovenija as sneg  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 URL = "https://meteo.arso.gov.si/uploads/probase/www/observ/surface/text/sl/observationAms_si_latest.xml"
 UA = {"User-Agent": "meteorec.si snow-log (+https://meteorec.si)"}
@@ -113,6 +116,8 @@ def main():
     if a.list:
         return 0
     print(f"→ {os.path.relpath(a.log, ROOT)}: {append_log(rows, a.log)} vrstic")
+    # Vse slovenske postaje iz istega odgovora: zadnja izmerjena višina odeje za tabelo na /snegofili/.
+    print(f"→ data/arso-snow-slo.json: {sneg.write_snapshot(parse_stations(text, radius=1000))} postaj z višino snega")
     return 0
 
 
