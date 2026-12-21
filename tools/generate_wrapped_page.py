@@ -6,7 +6,7 @@ Letni pregled iz meritev IREICA1 (history.json, samo zunanja polja, dnevi z src 
 najmočnejši sunek, število zmrzalnih noči in vročih dni, dnevi z dežjem, skupne padavine. Leto je »do zadnjega dne meritev«; stran to izpiše (do konca leta
 je pregled delen). Dnevi brez meritve se ne štejejo (manjkajoč dan ni »0«); delež pokritosti je na strani. Primerjava z lanskim letom samo za isti
 razpon dni (1. 1.–zadnji dan).
-Ni v workflowu; ob koncu leta (ali občasno) poženi ročno in commitaj.
+Osvežuje jo update-history.yml, vsak dan po novem zapisu v history.json.
 """
 import datetime
 import html as _html
