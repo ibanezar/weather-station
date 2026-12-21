@@ -17,12 +17,11 @@ Predlagani vrstni red: najprej glavna objava (kartica 1, vse novo na eni sliki),
 
 🆕 Dvanajst novosti v enem mesecu: od AI napovedi do kamere v dolini.
 
-Na Meteorecu smo dodali napoved Googlovega modela WeatherNext 3 za Rečico, vremensko kamero z dnevnim časovnim zdrsom,
-stran za televizor in snežno karto z animacijo. Zdaj pa še dve novi strani: verjetnost belega božiča in najboljšo uro
-dneva za sprehod.
+Od 24. novembra smo dodali snežno karto z animacijo, Meteorec TV, napoved Googlovega modela WeatherNext 3 in stratosfero,
+vremensko kamero z dnevnim časovnim zdrsom, model MTR s pasom P10–P90, modelske karte z reliefom in dva članka z animacijo.
 
-Pa še igra: napovejte jutrišnjo najvišjo in najnižjo temperaturo ter se pomerite z ARSO in našimi modeli. Po treh dneh
-dobite kartico svoje sezone.
+Danes pa še tri novosti: verjetnost belega božiča, najboljšo uro dneva za sprehod in kartico vaše sezone v igri Prehiti model.
+Napovejte jutrišnjo najvišjo in najnižjo temperaturo ter se pomerite z ARSO in našimi modeli.
 
 Katera novost vam je najbolj všeč, katero bi še dodali?
 
