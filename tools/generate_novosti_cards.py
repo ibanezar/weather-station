@@ -2,11 +2,10 @@
 """
 tools/generate_novosti_cards.py -- kartice za FB/IG »Kaj je novega na Meteorecu« (21. 12. 2026).
 
-  novosti-1  naslovnica: šest novosti zadnjega meseca
+  novosti-1  vse novosti zadnjega meseca na eni kartici (12 vnosov z datumi objave)
   novosti-2  Bel božič v Rečici (ansambel ECMWF + GFS, /bela-recica/)
   novosti-3  Vreme za sprehod (najboljše okno, /vreme-za-sprehod/)
   novosti-4  WeatherNext 3 proti meritvi (data/test-napovedi.json)
-  novosti-5  mesec v pregledu: časovnica novosti z datumi (iz zgodovine gita)
 
 Številke kartic 2 in 3 so prebrane iz ISTIH generiranih strani (`bela-recica/index.html`, `vreme-za-sprehod/index.html`),
 številke kartice 4 iz `data/test-napovedi.json`; nič ni vtipkano, razen opisov novosti. Če stran ne vsebuje pričakovanega
@@ -136,6 +135,15 @@ h1 em{font-style:normal;color:#ff9a5c}
 .tile b{display:block;font-size:31px;font-weight:800;line-height:1.1}
 .tile span{display:block;font-size:23px;color:#a9b6cc;margin-top:8px;line-height:1.3}
 .tile .nw{position:absolute;top:18px;right:18px;font-size:17px;font-weight:900;letter-spacing:.12em;background:#ffd75e;color:#2a1a00;padding:5px 12px;border-radius:999px}
+.all{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin-top:22px}
+.it{position:relative;background:rgba(17,31,55,.78);border:2px solid rgba(160,185,225,.16);border-radius:22px;padding:42px 16px 16px 16px;
+  display:grid;grid-template-columns:50px 1fr;gap:12px;align-items:center;min-height:128px}
+.it.nw{border-color:rgba(127,224,166,.5);background:rgba(63,185,120,.10)}
+.it .dt{position:absolute;top:12px;left:18px;font-size:19px;font-weight:800;letter-spacing:.04em}
+.it .ic2{width:50px;height:50px;border-radius:14px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;margin-top:8px}
+.it .ic2 svg{width:30px;height:30px}
+.it b{display:block;font-size:26px;font-weight:800;line-height:1.1}
+.it span{display:block;font-size:20px;color:#a9b6cc;margin-top:4px;line-height:1.22}
 /* božič */
 .ringwrap{display:flex;gap:34px;align-items:center;margin-top:24px}
 .ring{position:relative;width:300px;height:300px;flex:none}
@@ -204,6 +212,8 @@ ICONS = {
     "cam": ic('<rect x="3" y="7" width="18" height="12" rx="3"/><circle cx="12" cy="13" r="3.2"/><path d="M8 7l1.4-2.4h5.2L16 7"/>', "#ff9a5c"),
     "tv": ic('<rect x="2.5" y="4.5" width="19" height="13" rx="2.5"/><path d="M8 21h8M12 17.5V21"/>', "#c4b5fd"),
     "trophy": ic('<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4.5a3 3 0 0 0 3.5 4M16 6h3.5A3 3 0 0 1 16 10M12 13v4M8.5 20h7M10 17h4"/>', "#ffd75e"),
+    "doc": ic('<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>', "#9fc6ff"),
+    "sun": ic('<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>', "#ffd75e"),
     "strato": ic('<path d="M3 17h18M5 13h14M8 9h8M12 3v3M6.5 5.5l1.5 1.5M17.5 5.5L16 7"/>', "#7fe0f0"),
 }
 
@@ -224,21 +234,29 @@ def foot(url, note="Zunanje meritve postaje IREICA1 in modelske napovedi. Ni ura
 # ── kartice ──────────────────────────────────────────────────────────────────────────────────────────────
 
 def card1(d):
-    def tile(icon, bg, title, sub, new=False):
-        return (f'<div class="tile">{"<span class=nw>NOVO</span>" if new else ""}'
-                f'<div class="ic" style="background:{bg}">{ICONS[icon]}</div><b>{title}</b><span>{sub}</span></div>')
-    tiles = "".join([
-        tile("snow", "rgba(159,198,255,.16)", "Bel božič?", "Verjetnost snežne odeje za 24., 25. in 26. 12.", True),
-        tile("walk", "rgba(127,224,166,.16)", "Vreme za sprehod", "Najboljša ura dneva za pot na prosto", True),
-        tile("ai", "rgba(255,215,94,.16)", "WeatherNext 3", "Googlov AI model za Rečico, 15 dni po urah"),
-        tile("map", "rgba(159,198,255,.16)", "Karte v gibanju", "Snežna karta z animacijo, relief in izolinije"),
-        tile("cam", "rgba(255,154,92,.16)", "Vremenska kamera", "Slika iz doline in dnevni časovni zdrs"),
-        tile("trophy", "rgba(255,215,94,.16)", "Prehiti model", "Napovej jutri in se pomeri z modeli", True),
-    ])
+    """Vse novo v zadnjem mesecu na eni kartici. Datumi so datumi objave (zgodovina gita: združeni PR-ji)."""
+    items = [
+        ("24. 11.", "snow", "#9fc6ff", "Snežna karta", "animacija sneženja do +48 h"),
+        ("3. 12.", "tv", "#c4b5fd", "Meteorec TV", "stran za televizor"),
+        ("8. 12.", "ai", "#ffd75e", "WeatherNext 3", "Googlov AI model, 15 dni po urah"),
+        ("8. 12.", "strato", "#7fe0f0", "Stratosfera", "ansambel AIFS ENS, 51 članov"),
+        ("12. 12.", "cam", "#ff9a5c", "Vremenska kamera", "slika doline in časovni zdrs"),
+        ("13. 12.", "ai", "#ffd75e", "Model MTR", "pas P10–P90, umerjen po sezoni"),
+        ("13. 12.", "doc", "#9fc6ff", "Jug ogrel dolino", "članek z animacijo, 40 sekund"),
+        ("15. 12.", "sun", "#ffd75e", "Najkrajši dan", "sonce v dolini, članek z animacijo"),
+        ("19. 12.", "map", "#9fc6ff", "Modelske karte", "relief, gladkejši izris, izolinije"),
+        ("21. 12.", "snow", "#7fe0a6", "Bel božič", "verjetnost snežne odeje v Rečici"),
+        ("21. 12.", "walk", "#7fe0a6", "Vreme za sprehod", "najboljša ura dneva za pot"),
+        ("21. 12.", "trophy", "#7fe0a6", "Prehiti model", "kartica vaše sezone za deljenje"),
+    ]
+    cells = "".join(
+        f'<div class="it{" nw" if dt == "21. 12." else ""}"><span class="dt" style="color:{col}">{dt}</span>'
+        f'<div class="ic2">{ICONS[ic_]}</div><div><b>{t}</b><span>{sub}</span></div></div>'
+        for dt, ic_, col, t, sub in items)
     body = ('<p class="kick">Zadnji mesec na strani</p>'
-            '<h1>Kaj je <em>novega</em> na Meteorecu</h1>'
-            '<p class="lead">Šest novosti za Zgornjo Savinjsko dolino: od AI napovedi do kamere in igre.</p>'
-            f'<div class="tiles">{tiles}</div>' + foot("meteorec.si"))
+            '<h1>Vse <em>novo</em> na Meteorecu</h1>'
+            f'<p class="lead" style="font-size:27px;margin-top:14px">Dvanajst novosti od 24. novembra do danes.</p>'
+            f'<div class="all">{cells}</div>' + foot("meteorec.si"))
     return page(body, "DECEMBER 2026")
 
 
@@ -315,25 +333,6 @@ def card4(d):
     return page(body, "NOVO")
 
 
-def card5(d):
-    ev = [
-        ("24. 11.", "#9fc6ff", "Snežna karta z animacijo", "Sneženje po urah do +48 h; predvajate, kako se premika čez državo"),
-        ("3. 12.", "#c4b5fd", "Meteorec TV", "Stran za televizor: meritve, radar padavin in napoved za 24 ur"),
-        ("8. 12.", "#ffd75e", "WeatherNext 3 in stratosfera", "Googlov AI model za Rečico; ansambel AIFS ENS s 51 člani za stratosfero"),
-        ("12. 12.", "#ff9a5c", "Vremenska kamera", "Slika iz doline na naslovnici in dnevni časovni zdrs"),
-        ("19. 12.", "#7fe0f0", "Modelske karte z reliefom", "Podlaga s terenom, gladkejši izris, izolinije"),
-        ("21. 12.", "#7fe0a6", "Bel božič, sprehod, kartica sezone", "Bel božič v Rečici, Vreme za sprehod in kartica vaše sezone v igri Prehiti model"),
-    ]
-    rows = "".join(f'<div class="ev{" now" if i == len(ev) - 1 else ""}"><span class="dt">{dt}</span>'
-                   f'<i class="dot" style="color:{col}"></i><div class="bx"><b>{t}</b><span>{sub}</span></div></div>'
-                   for i, (dt, col, t, sub) in enumerate(ev))
-    body = ('<p class="kick">Mesec v pregledu</p>'
-            '<h1>Od snežne karte do <em>božiča</em></h1>'
-            f'<div class="tl">{rows}</div>'
-            + foot("meteorec.si", "Datumi: objava na strani. Zunanje meritve postaje IREICA1 in modelske napovedi; za opozorila velja ARSO."))
-    return page(body, "NOVO", "bl")
-
-
 RENDER_JS = r"""
 const { chromium } = require('playwright');
 (async () => {
@@ -364,7 +363,7 @@ def main():
     src = tempfile.mkdtemp(prefix="novosti-cards-")
     os.makedirs(a.out_dir, exist_ok=True)
     jobs = []
-    for i, fn in enumerate((card1, card2, card3, card4, card5), 1):
+    for i, fn in enumerate((card1, card2, card3, card4), 1):
         p = os.path.join(src, f"novosti-{i}.html")
         open(p, "w", encoding="utf-8").write(fn(d))
         jobs.append([p, os.path.join(os.path.abspath(a.out_dir), f"novosti-{i}.png"), W, H])

@@ -1,6 +1,6 @@
 # FB/IG: »Kaj je novega na Meteorecu« (21. 12. 2026)
 
-Pet kartic 1080 × 1350 (`novosti-1.png` … `novosti-5.png`), izdela jih `python3 tools/generate_novosti_cards.py`.
+Štiri kartice 1080 × 1350 (`novosti-1.png` … `novosti-4.png`), izdela jih `python3 tools/generate_novosti_cards.py`.
 Številke kartic 2 (Bel božič), 3 (Vreme za sprehod) in 4 (WeatherNext 3 proti meritvi) generator prebere iz že izdelanih
 strani in `data/test-napovedi.json`; nič ni vtipkano. **Kartici 2 in 3 veljata na dan izdelave** (verjetnost za božič se
 spreminja z vsakim tekom modela, okno za sprehod z vsakim dnem): za objavo na drug dan poženi generator znova in v besedilu
@@ -8,14 +8,14 @@ popravi številke. Kartica 4 nosi Googlovo opozorilo in navedbo © Google LLC; v
 vsebuje notranjih meritev. Pisano po `docs/slog-pisanja.md` (razdelek 7): link objava, uvod s številko, kratki stavki,
 vprašanje na koncu, vikanje, UTM povezava. **Nič ni objavljeno.**
 
-Predlagani vrstni red: najprej glavna objava (kartica 1), nato po ena kartica na dan (2 že pred božičem, 3 in 4 v naslednjih
-dneh, 5 kot povzetek). Koledarski datumi na kartici 5 so objave na strani.
+Predlagani vrstni red: najprej glavna objava (kartica 1, vse novo na eni sliki), nato po ena kartica na dan (2 že pred božičem,
+3 in 4 v naslednjih dneh). Datumi na kartici 1 so datumi objave na strani (združeni PR-ji).
 
 ---
 
-## Glavna objava: kartica 1 (+ 5 kot druga slika)
+## Glavna objava: kartica 1 (vse novo na eni sliki)
 
-🆕 Šest novosti v enem mesecu: od AI napovedi do kamere v dolini.
+🆕 Dvanajst novosti v enem mesecu: od AI napovedi do kamere v dolini.
 
 Na Meteorecu smo dodali napoved Googlovega modela WeatherNext 3 za Rečico, vremensko kamero z dnevnim časovnim zdrsom,
 stran za televizor in snežno karto z animacijo. Zdaj pa še dve novi strani: verjetnost belega božiča in najboljšo uro
@@ -71,12 +71,3 @@ Bi radi, da primerjamo še naš model MTR?
 👉 https://meteorec.si/weathernext/?utm_source=facebook&utm_medium=social&utm_campaign=weathernext-novosti
 
 ---
-
-## Kartica 5: mesec v pregledu (samostojna ali druga slika glavne objave)
-
-📅 Od snežne karte do božiča: kaj smo dodali od 24. novembra. Snežna karta (24. 11.), TV prikaz (3. 12.), WeatherNext 3 in
-stratosfera (8. 12.), vremenska kamera (12. 12.), modelske karte z reliefom (19. 12.) in tri novosti za božični teden.
-
-Kaj bi radi videli naslednje?
-
-👉 https://meteorec.si/?utm_source=facebook&utm_medium=social&utm_campaign=novosti-dec-pregled
