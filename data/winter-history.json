@@ -718,5 +718,13 @@
     "heating_level": "srednje",
     "black_ice_level": "nizko",
     "fog_top_m": 691
+  },
+  {
+    "date": "2026-12-21",
+    "snow_line_m": 1690,
+    "snow_cm_at_station": 0.0,
+    "heating_level": "srednje",
+    "black_ice_level": "nizko",
+    "fog_top_m": 687
   }
 ]
