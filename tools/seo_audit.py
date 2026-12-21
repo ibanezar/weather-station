@@ -104,6 +104,8 @@ CORE = {
     "prah/":                     ("daily",   "0.6"),
     "zima/kurilni-semafor/":     ("daily",   "0.7"),
     "zima/nad-meglo/":           ("daily",   "0.7"),
+    # Bel božič: verjetnost snežne odeje 24.–26. 12. (tools/generate_bela_recica_page.py, zima-forecast.yml); napoved 14.–26. 12., sicer arhiv.
+    "bela-recica/":              ("daily",   "0.6"),
     "zima/snezna-odeja/":        ("daily",   "0.7"),
     "zima/prevoznost-prelazov/": ("daily",   "0.7"),
     # crnivec/ tu NI namenoma: od 25. 9. 2026 stran živi na crnivec.si (svoj
@@ -117,6 +119,7 @@ CORE = {
     "vreme-za-kolesarje/":       ("daily",   "0.6"),
     "vreme-za-cebelarje/":       ("daily",   "0.6"),
     "vreme-za-ribolov/":         ("daily",   "0.6"),
+    "vreme-za-sprehod/":         ("daily",   "0.6"),
     "vreme-za-pse/":             ("daily",   "0.6"),
     # Vreme in migrena: napoved sprožilcev + dnevnik napadov v brskalniku (tools/generate_migrena_page.py).
     "migrena/":                  ("daily",   "0.7"),

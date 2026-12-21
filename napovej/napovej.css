@@ -109,6 +109,18 @@
 
 .np-share-row { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
 
+/* ── Kartica za deljenje (canvas 1080 × 1350, prikazan pomanjšan) ─────────── */
+.np-kartica { margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid var(--line, rgba(255, 255, 255, .12)); }
+.np-kartica-canvas {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  margin: .9rem 0 .4rem;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+}
+
 /* ── Tabele ───────────────────────────────────────────────────────────────── */
 .np-table {
   width: 100%;

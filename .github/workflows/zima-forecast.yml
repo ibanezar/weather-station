@@ -89,6 +89,11 @@ jobs:
         # Po Snegofilih: stran kaže nov sneg na Golteh iz data/snegofili.json (starejši od 36 h se ne prikaže).
         run: python3 tools/generate_gore_page.py
 
+      - name: Sestavi /bela-recica/ (verjetnost snega na božič iz ansamblov, 14.–26. 12.; sicer arhiv)
+        # Ne sme podreti ostalih strani: ob izpadu Open-Meteo ostane stara stran (generator ne prepiše brez ansambla za Rečico).
+        continue-on-error: true
+        run: python3 tools/generate_bela_recica_page.py
+
       - name: Sestavi /jutro-v-dolini/ (zamik od prvega žarka do ogrevanja doline, statistika iz urnih meritev)
         # Ne sme podreti ostalih strani: brez te strani zima/ in crnivec.si delujeta naprej.
         continue-on-error: true
@@ -117,7 +122,7 @@ jobs:
           git config user.name  "meteorec-bot"
           git config user.email "bot@meteorec.si"
           git add sitemap.xml
-          git add data/winter-data.json data/zima-ocene.json data/winter-snowpack.json data/winter-history.json data/crnivec-history.json data/crnivec-arso.json zima/ vreme-v-gorah/ snegofili/ data/snegofili.json jutro-v-dolini/ data/jutro-zamik.json data/jutro-napovedi.csv crnivec/ crnivec-site/ og/crnivec/
+          git add data/winter-data.json data/zima-ocene.json data/winter-snowpack.json data/winter-history.json data/crnivec-history.json data/crnivec-arso.json zima/ vreme-v-gorah/ bela-recica/ snegofili/ data/snegofili.json jutro-v-dolini/ data/jutro-zamik.json data/jutro-napovedi.csv crnivec/ crnivec-site/ og/crnivec/
           # rubrika »Po svetu«: datoteka nastane šele ob prvem uspelem klicu; manjkajoča pot ne sme podreti celotnega git add
           if [ -e data/snegofili-svet.json ]; then git add data/snegofili-svet.json; fi
           if [ -e data/snegofili-sezona.csv ]; then git add data/snegofili-sezona.csv; fi
