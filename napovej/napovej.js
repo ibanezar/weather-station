@@ -232,10 +232,67 @@
     return krog.tarca > danesISO(zdaj);
   }
 
+  /* Osebna kartica za deljenje (»Moja napoved«). Ista sezonska statistika kot
+     tabela »Tvoja sezona«, le zloženo za sliko: mesto med viri, dvoboji z vsakim
+     modelom (po dnevih, ki si jih igral), najboljši in najslabši dan.
+     Pod MIN_KARTICA razrešenimi dnevi kartice ni: tri dni še ni vzorec in kartica
+     bi trdila več, kot podatki dopuščajo. Samo zunanje vrednosti, ki jih je igralec
+     sam vpisal; notranjih meritev tu ni. */
+  var MIN_KARTICA = 3;
+
+  function kartica(razreseni, vnosi) {
+    var s = sezona(razreseni, vnosi);
+    if (s.n < MIN_KARTICA) return null;
+    var jaz = null;
+    s.vrstice.forEach(function (z) { if (z.id === 'ti') jaz = z; });
+    if (!jaz || jaz.tocke === null) return null;
+
+    var proti = {};
+    VIRI.forEach(function (v) { proti[v.id] = { id: v.id, ime: v.ime, zmage: 0, remiji: 0, porazi: 0, n: 0 }; });
+    var najb = null, najs = null;
+    s.dnevi.forEach(function (d) {
+      var vr = lestvica(razreseni[d], vnosi[d]);
+      var j = vr.filter(function (r) { return r.jaz; })[0];
+      if (!j) return;
+      vr.forEach(function (r) {
+        if (r.jaz || !proti[r.id]) return;
+        var p = proti[r.id];
+        p.n++;
+        if (j.o.skupaj > r.o.skupaj) p.zmage++;
+        else if (j.o.skupaj < r.o.skupaj) p.porazi++;
+        else p.remiji++;
+      });
+      var rec = { datum: d, skupaj: j.o.skupaj, nap: j.nap, dej: razreseni[d].dejansko };
+      if (!najb || rec.skupaj > najb.skupaj) najb = rec;   // ob izenačenju ostane starejši dan
+      if (!najs || rec.skupaj < najs.skupaj) najs = rec;
+    });
+    return {
+      n: s.n, od: s.dnevi[0], do: s.dnevi[s.dnevi.length - 1],
+      tocke: jaz.tocke, mae_tmax: jaz.mae_tmax, mae_tmin: jaz.mae_tmin,
+      mesto: s.vrstice.indexOf(jaz) + 1, skupaj: s.vrstice.length, vrstice: s.vrstice,
+      proti: VIRI.map(function (v) { return proti[v.id]; }).filter(function (p) { return p.n > 0; }),
+      najboljsi: najb, najslabsi: najs, zmage: s.zmage, niz: s.niz
+    };
+  }
+
+  /* Dvoboj, s katerim se igralec najraje pohvali: model, ki ga je premagal v
+     največjem deležu dni (ob izenačenju tisti z več dnevi). null, če ni nobenega
+     dne z zmago: kartica potem ne trdi »premagal sem …«. */
+  function najboljsiDvoboj(k) {
+    var best = null;
+    (k && k.proti || []).forEach(function (p) {
+      if (p.zmage < 1) return;
+      var d = p.zmage / p.n;
+      if (!best || d > best.d || (d === best.d && p.n > best.p.n)) best = { p: p, d: d };
+    });
+    return best ? best.p : null;
+  }
+
   var Model = {
-    MOKER_MM: MOKER_MM, TOL_T: TOL_T, TOL_DEZ: TOL_DEZ, VIRI: VIRI,
+    MOKER_MM: MOKER_MM, TOL_T: TOL_T, TOL_DEZ: TOL_DEZ, VIRI: VIRI, MIN_KARTICA: MIN_KARTICA,
     napaka: napaka, tocke: tocke, mokro: mokro, oceni: oceni,
     lestvica: lestvica, premagani: premagani, sezona: sezona, niz: niz,
+    kartica: kartica, najboljsiDvoboj: najboljsiDvoboj,
     plusDni: plusDni, danesISO: danesISO, odprt: odprt
   };
 
@@ -503,7 +560,230 @@
       '<th>Mokro/suho</th><th>Dni</th></tr>' + vrstice + '</table>' +
       '<p class="np-note">Točke: 100 pomeni popolno napoved, 0 pomeni zgrešeno za 5 °C ali več; ' +
       'stolpca s temperaturama sta povprečni absolutni napaki v °C. »Mokro/suho« je delež dni, ' +
-      'ko je vir pravilno napovedal, ali bo dneva vsaj ' + st(MOKER_MM) + ' mm dežja.</p>';
+      'ko je vir pravilno napovedal, ali bo dneva vsaj ' + st(MOKER_MM) + ' mm dežja.</p>' + blokKartice(s.n);
+    poveziKartico();
+  }
+
+  /* ── Kartica za deljenje ────────────────────────────────────────────────────
+     Slika 1080 × 1350 (4:5, za FB/IG), narisana v brskalniku iz tvojih podatkov
+     (localStorage + krog). Na strežnik ne gre nič; ime je na kartici samo, če je
+     vpisano v polje za javno lestvico. */
+  var KARTICA_W = 1080, KARTICA_H = 1350;
+  var KFONT = '"Inter", "Segoe UI", system-ui, -apple-system, sans-serif';
+
+  function blokKartice(n) {
+    var h = '<div class="np-kartica" id="np-kartica"><h3 class="np-h2">Kartica za deljenje</h3>';
+    if (n < MIN_KARTICA) {
+      var manjka = MIN_KARTICA - n;
+      return h + '<p class="np-note">Kartica je na voljo po ' + MIN_KARTICA + ' razrešenih napovedih; še ' +
+        manjka + ' ' + mnozina(manjka, 'dan', 'dneva', 'dnevi', 'dni') + '.</p></div>';
+    }
+    return h + '<p class="np-note">Slika s tvojim rezultatom proti modelom, pripravljena za Facebook in Instagram. ' +
+      'Nastane v tvojem brskalniku; na kartici je ime samo, če je vpisano v polje za javno lestvico.</p>' +
+      '<p class="np-share-row"><button type="button" class="np-btn" id="np-kartica-btn">Ustvari kartico</button></p>' +
+      '<div id="np-kartica-out" hidden><canvas id="np-kartica-canvas" class="np-kartica-canvas" width="' + KARTICA_W +
+      '" height="' + KARTICA_H + '" role="img" aria-label="Kartica Moja napoved"></canvas>' +
+      '<p class="np-share-row"><button type="button" class="np-btn np-ghost" id="np-kartica-dl">Prenesi sliko</button>' +
+      '<button type="button" class="np-btn np-ghost" id="np-kartica-share">Deli</button>' +
+      '<span id="np-kartica-msg" class="np-note"></span></p></div></div>';
+  }
+
+  /* Negativne temperature s pomišljajem (Pravopis), decimalna vejica. */
+  function kt(v) {
+    if (v === null || v === undefined) return '—';
+    return st(v).replace('-', '–');
+  }
+
+  function datumKratko(iso) {
+    var p = iso.split('-');
+    return Number(p[2]) + '. ' + Number(p[1]) + '.';
+  }
+
+  function zaobljen(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  /* Besedilo v največ `sirina` slikovnih točk: pisavo zmanjšamo, dokler ne gre. */
+  function prilagodi(ctx, txt, teza, velikost, sirina, min) {
+    var v = velikost;
+    ctx.font = teza + ' ' + v + 'px ' + KFONT;
+    while (ctx.measureText(txt).width > sirina && v > (min || 14)) {
+      v -= 1;
+      ctx.font = teza + ' ' + v + 'px ' + KFONT;
+    }
+    return v;
+  }
+
+  function narisiKartico(canvas, k, ime) {
+    var W = KARTICA_W, H = KARTICA_H, P = 72;
+    var ctx = canvas.getContext('2d');
+    var g = ctx.createLinearGradient(0, 0, W * 0.4, H);
+    g.addColorStop(0, '#0a1424'); g.addColorStop(0.55, '#0f2740'); g.addColorStop(1, '#123a5a');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    // mehka sijaja in izolinije kot ozadje
+    var r1 = ctx.createRadialGradient(W * 0.88, 80, 0, W * 0.88, 80, 520);
+    r1.addColorStop(0, 'rgba(92,200,255,.28)'); r1.addColorStop(1, 'rgba(92,200,255,0)');
+    ctx.fillStyle = r1; ctx.fillRect(0, 0, W, H);
+    var r2 = ctx.createRadialGradient(80, H - 60, 0, 80, H - 60, 560);
+    r2.addColorStop(0, 'rgba(255,207,92,.16)'); r2.addColorStop(1, 'rgba(255,207,92,0)');
+    ctx.fillStyle = r2; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = 'rgba(160,200,235,.07)'; ctx.lineWidth = 2;
+    for (var i = 1; i <= 7; i++) { ctx.beginPath(); ctx.arc(W + 40, -40, 150 * i, 0, Math.PI * 2); ctx.stroke(); }
+
+    ctx.textBaseline = 'alphabetic';
+    // glava
+    ctx.fillStyle = '#8fc7ee'; ctx.font = '700 26px ' + KFONT;
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '4px';
+    ctx.fillText('METEOREC · PREHITI MODEL', P, 108);
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+    ctx.fillStyle = '#ffffff'; ctx.font = '800 92px ' + KFONT;
+    ctx.fillText('Moja napoved', P, 214);
+    ctx.fillStyle = '#9fb8d2'; ctx.font = '500 30px ' + KFONT;
+    var obdobje = k.od === k.do ? datumKratko(k.od) : datumKratko(k.od) + ' – ' + datumKratko(k.do) + ' ' + k.do.slice(0, 4);
+    ctx.fillText(obdobje + ' · ' + k.n + ' ' + mnozina(k.n, 'razrešen dan', 'razrešena dneva', 'razrešeni dnevi', 'razrešenih dni'), P, 262);
+    if (ime) {
+      var iz = String(ime).slice(0, 22);
+      ctx.textAlign = 'right'; ctx.fillStyle = '#d6e6f5'; ctx.font = '600 30px ' + KFONT;
+      ctx.fillText(iz, W - P, 108);
+      ctx.textAlign = 'left';
+    }
+
+    // obroč s točkami
+    var cx = P + 190, cy = 470, R = 150;
+    ctx.lineWidth = 34; ctx.lineCap = 'round';
+    ctx.strokeStyle = 'rgba(255,255,255,.12)';
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+    var delez = Math.max(0, Math.min(1, k.tocke / 100));
+    var og = ctx.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
+    og.addColorStop(0, '#5cc8ff'); og.addColorStop(1, '#7af0c8');
+    ctx.strokeStyle = og;
+    if (delez > 0) { ctx.beginPath(); ctx.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + delez * Math.PI * 2); ctx.stroke(); }
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#ffffff'; ctx.font = '800 118px ' + KFONT;
+    ctx.fillText(String(Math.round(k.tocke)), cx, cy + 34);
+    ctx.fillStyle = '#9fb8d2'; ctx.font = '500 26px ' + KFONT;
+    ctx.fillText('točk od 100', cx, cy + 82);
+    ctx.textAlign = 'left';
+
+    // mesto in podatki desno
+    var tx = cx + R + 70, tw = W - P - tx;
+    ctx.fillStyle = '#ffcf5c'; prilagodi(ctx, k.mesto + '. mesto od ' + k.skupaj, '800', 60, tw);
+    ctx.fillText(k.mesto + '. mesto od ' + k.skupaj, tx, cy - 40);
+    ctx.fillStyle = '#d6e6f5'; ctx.font = '500 28px ' + KFONT;
+    ctx.fillText('primerjava z modeli', tx, cy + 4);
+    var stat = k.zmage + '× prvo mesto';
+    ctx.fillStyle = '#ffffff'; prilagodi(ctx, stat, '700', 36, tw);
+    ctx.fillText(stat, tx, cy + 64);
+    var niz = 'niz ' + k.niz + ' ' + mnozina(k.niz, 'dan', 'dneva', 'dnevi', 'dni');
+    ctx.fillStyle = '#9fb8d2'; prilagodi(ctx, niz, '500', 30, tw);
+    ctx.fillText(niz, tx, cy + 108);
+
+    // dvoboj
+    var dv = najboljsiDvoboj(k);
+    var y0 = 668;
+    zaobljen(ctx, P, y0, W - 2 * P, 104, 28);
+    ctx.fillStyle = 'rgba(92,200,255,.14)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(92,200,255,.45)'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#ffffff';
+    var dtxt = dv ? 'Dvoboj z ' + dv.ime + ': zmaga v ' + dv.zmage + ' od ' + dv.n + ' ' + mnozina(dv.n, 'dneva', 'dni', 'dni', 'dni')
+      : 'Povprečna napaka najvišje temperature: ±' + st(k.mae_tmax) + ' °C';
+    prilagodi(ctx, dtxt, '700', 38, W - 2 * P - 56);
+    ctx.fillText(dtxt, P + 28, y0 + 66);
+
+    // stolpci: ti in modeli (največ 5 vrstic: jaz + 4 viri)
+    var by = 818;
+    ctx.fillStyle = '#8fc7ee'; ctx.font = '700 24px ' + KFONT;
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '3px';
+    ctx.fillText('POVPREČNE TOČKE', P, by);
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+    var x0 = P + 250, bw = W - P - x0 - 90, vrh = 100;
+    k.vrstice.forEach(function (z, i) {
+      var yy = by + 24 + i * 56;
+      var jazz = z.id === 'ti';
+      ctx.fillStyle = jazz ? '#ffcf5c' : '#d6e6f5';
+      ctx.font = (jazz ? '800 ' : '600 ') + '30px ' + KFONT;
+      ctx.fillText(jazz ? 'Jaz' : z.ime, P, yy + 36);
+      zaobljen(ctx, x0, yy + 8, bw, 36, 18); ctx.fillStyle = 'rgba(255,255,255,.1)'; ctx.fill();
+      var tc = z.tocke === null ? 0 : Math.max(0, Math.min(vrh, z.tocke));
+      if (tc > 0) {
+        zaobljen(ctx, x0, yy + 8, Math.max(36, bw * tc / vrh), 36, 18);
+        ctx.fillStyle = jazz ? '#ffcf5c' : '#5b8fc9'; ctx.fill();
+      }
+      ctx.fillStyle = jazz ? '#ffcf5c' : '#d6e6f5'; ctx.font = '700 30px ' + KFONT;
+      ctx.textAlign = 'right';
+      ctx.fillText(z.tocke === null ? '—' : String(Math.round(z.tocke)), W - P, yy + 36);
+      ctx.textAlign = 'left';
+    });
+
+    // najboljši dan
+    var ny = by + 24 + k.vrstice.length * 56 + 34;
+    var nb = k.najboljsi;
+    if (nb && ny + 92 < H - 80) {
+      ctx.fillStyle = '#9fb8d2'; ctx.font = '600 26px ' + KFONT;
+      ctx.fillText('Najboljši dan', P, ny);
+      ctx.fillStyle = '#ffffff';
+      var l1 = datumKratko(nb.datum) + ' · ' + nb.skupaj + ' ' + mnozina(nb.skupaj, 'točka', 'točki', 'točke', 'točk');
+      prilagodi(ctx, l1, '800', 40, W - 2 * P);
+      ctx.fillText(l1, P, ny + 48);
+      ctx.fillStyle = '#d6e6f5';
+      var l2 = 'napoved ' + kt(nb.nap.tmax) + ' / ' + kt(nb.nap.tmin) + ' °C, izmerjeno ' +
+        kt(nb.dej && nb.dej.tmax) + ' / ' + kt(nb.dej && nb.dej.tmin) + ' °C';
+      prilagodi(ctx, l2, '500', 28, W - 2 * P);
+      ctx.fillText(l2, P, ny + 90);
+    }
+
+    // noga
+    ctx.fillStyle = '#ffffff'; ctx.font = '800 34px ' + KFONT;
+    ctx.fillText('meteorec.si/napovej', P, H - 40);
+    ctx.fillStyle = '#7f9bb7'; ctx.font = '500 22px ' + KFONT;
+    ctx.textAlign = 'right';
+    ctx.fillText('Merjeno po postaji IREICA1 v Rečici ob Savinji', W - P, H - 40);
+    ctx.textAlign = 'left';
+  }
+
+  function poveziKartico() {
+    var btn = $('np-kartica-btn');
+    if (!btn || !krog) return;
+    btn.addEventListener('click', function () {
+      var k = kartica(krog.razreseni || {}, beri());
+      var out = $('np-kartica-out'), cv = $('np-kartica-canvas');
+      if (!k || !out || !cv) return;
+      var narisi = function () { narisiKartico(cv, k, beriIme()); out.hidden = false; };
+      // pisave naj bodo naložene, sicer se ob prvem risanju zamenja nadomestna
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(narisi, narisi); else narisi();
+    });
+    var dl = $('np-kartica-dl'), sh = $('np-kartica-share');
+    var kot = function (cb) {
+      var cv = $('np-kartica-canvas');
+      if (cv && cv.toBlob) cv.toBlob(cb, 'image/png');
+    };
+    if (dl) dl.addEventListener('click', function () {
+      kot(function (blob) {
+        if (!blob) return;
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob); a.download = 'moja-napoved-meteorec.png';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      });
+    });
+    if (sh) sh.addEventListener('click', function () {
+      kot(function (blob) {
+        if (!blob) return;
+        var datoteka = new File([blob], 'moja-napoved-meteorec.png', { type: 'image/png' });
+        var m = $('np-kartica-msg');
+        if (navigator.canShare && navigator.canShare({ files: [datoteka] })) {
+          navigator.share({ files: [datoteka], text: 'Prehiti model · https://meteorec.si/napovej/' }).catch(function () { });
+        } else if (m) {
+          m.textContent = 'Deljenje slike tu ni mogoče; prenesi jo in jo naloži sam.';
+        }
+      });
+    });
   }
 
   function izrisi() {

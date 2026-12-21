@@ -122,6 +122,40 @@ ok('niz čez mesec drži', M.niz({ '2026-08-31': {}, '2026-09-01': {} }) === 2);
 ok('brez vnosov ni niza', M.niz({}) === 0);
 ok('plusDni čez mesec', M.plusDni('2026-08-31', 1) === '2026-09-01');
 
+// ── Kartica za deljenje ───────────────────────────────────────────────────
+console.log('\nKartica »Moja napoved«');
+{
+  const raz = {};
+  const vn = {};
+  // 4 dnevi: model open_meteo je vedno 3 °C zraven, ARSO 1 °C; igralec je popoln v dnevih 1–2, dan 3 zgreši za 4 °C, dan 4 za 2 °C
+  [['2026-10-01', 20, 10, 0], ['2026-10-02', 22, 11, 0], ['2026-10-03', 18, 8, 3], ['2026-10-04', 15, 5, 0]].forEach(([d, tx, tn, dz], i) => {
+    raz[d] = { dejansko: { tmax: tx, tmin: tn, dez: dz }, modeli: {
+      open_meteo: { tmax: tx + 3, tmin: tn + 3, dez: dz }, arso: { tmax: tx - 1, tmin: tn - 1 } } };
+    const odmik = [0, 0, 4, 2][i];
+    vn[d] = { tmax: tx + odmik, tmin: tn + odmik, dez: dz };
+  });
+  const k = M.kartica(raz, vn);
+  ok('kartica obstaja po 3 razrešenih dneh', k !== null && k.n === 4);
+  ok('pod MIN_KARTICA ni kartice (2 dneva)', M.kartica(raz, { '2026-10-01': vn['2026-10-01'], '2026-10-02': vn['2026-10-02'] }) === null && M.MIN_KARTICA === 3);
+  ok('brez vnosov ni kartice', M.kartica(raz, {}) === null);
+  ok('obdobje od prvega do zadnjega igranega dne', k.od === '2026-10-01' && k.do === '2026-10-04');
+  const op = k.proti.find((p) => p.id === 'open_meteo');
+  const ar = k.proti.find((p) => p.id === 'arso');
+  // open_meteo: napaka 3 → 40 točk vsak dan; igralec: 100, 100, 20, 60 → zmage 3 (dan 1, 2, 4), poraz 1 (dan 3: 20 < 40)
+  ok('dvoboj z Open-Meteo: 3 zmage, 1 poraz, 0 remijev', op.zmage === 3 && op.porazi === 1 && op.remiji === 0 && op.n === 4, JSON.stringify(op));
+  // arso: napaka 1 → 80 točk; igralec 100, 100, 20, 60 → 2 zmagi, 2 poraza
+  ok('dvoboj z ARSO: 2 zmagi, 2 poraza', ar.zmage === 2 && ar.porazi === 2 && ar.n === 4, JSON.stringify(ar));
+  ok('viri brez napovedi ne pridejo na kartico (MTR, AIFS)', !k.proti.some((p) => p.id === 'meteorec' || p.id === 'aifs'));
+  ok('najboljši dan: prvi med izenačenimi (1. 10.), 100 točk', k.najboljsi.datum === '2026-10-01' && k.najboljsi.skupaj === 100);
+  ok('najslabši dan: 3. 10., 20 točk', k.najslabsi.datum === '2026-10-03' && k.najslabsi.skupaj === 20);
+  ok('mesto med viri: prvi je ARSO (80), jaz drugi (70), Open-Meteo tretji (40)',
+    k.mesto === 2 && k.skupaj === 3 && k.vrstice[0].id === 'arso' && Math.round(k.tocke) === 70, `${k.mesto}/${k.skupaj} ${k.tocke}`);
+  ok('najboljši dvoboj: Open-Meteo (3 od 4), ne ARSO (2 od 4)', M.najboljsiDvoboj(k).id === 'open_meteo');
+  const brez = M.kartica(raz, { '2026-10-01': { tmax: 30, tmin: 20, dez: 0 }, '2026-10-02': { tmax: 30, tmin: 20, dez: 0 }, '2026-10-03': { tmax: 30, tmin: 20, dez: 0 } });
+  ok('brez zmage nad modelom kartica ne trdi dvoboja', M.najboljsiDvoboj(brez) === null);
+  ok('kartica ima samo igrane dni: neigrani dan 4 ni vštet', brez.n === 3);
+}
+
 // ── Odprtost kroga ────────────────────────────────────────────────────────
 // Za dan, ki že teče, napoved ni napoved — igra jo mora zavrniti.
 const zdaj = new Date(2026, 8, 3, 12, 0, 0);   // 3. 9. 2026 lokalno

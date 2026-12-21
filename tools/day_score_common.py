@@ -528,7 +528,7 @@ def strip_html(cfg, scores, label):
 
 
 def strips_block(cfg, c, today):
-    if not cfg.get("hour_fn"):
+    if not cfg.get("hour_fn") or cfg.get("no_strips"):
         return ""
     now = datetime.datetime.now(ZoneInfo("Europe/Ljubljana"))
     out = [f'  <h2>{esc(cfg["strip_title"])}</h2>',

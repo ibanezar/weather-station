@@ -12,6 +12,7 @@ import generate_vreme_za_pse_page as P5  # noqa: E402
 import generate_adhd_page as P6  # noqa: E402
 import generate_vreme_za_vrtnarje_page as P7  # noqa: E402
 import generate_sklepi_page as P8  # noqa: E402
+import generate_vreme_za_sprehod_page as P9  # noqa: E402
 
 P7._MTR = {}   # hermetično: brez prave napoved-modela.json
 
@@ -25,7 +26,7 @@ def check(name, cond):
 
 
 TODAY = datetime.date(2026, 6, 10)
-CFGS = [P1.CFG, P2.CFG, P3.CFG, P4.CFG, P5.CFG, P6.CFG, P7.CFG, P8.CFG]
+CFGS = [P1.CFG, P2.CFG, P3.CFG, P4.CFG, P5.CFG, P6.CFG, P7.CFG, P8.CFG, P9.CFG]
 
 
 def synth(**o):
@@ -188,6 +189,37 @@ check("vrtnarji: zahteva 7 dni zgodovine za sušo", P7.CFG.get("past_days") == 7
 _pg7, _ = D.build_page(P7.CFG, synth(), TODAY)
 check("vrtnarji: stran pove vir zmrzali, ni agronomski nasvet, FITO-INFO", "MTR" in _pg7 and "Ocena je pripomoček, ne agronomski nasvet." in _pg7 and "FITO-INFO" in _pg7)
 
+# ── sprehod: pešec, tla, megla, tema, okno samo na svetlem ──
+W = lambda **o: D.build_days(P9.CFG, synth(**o), TODAY)[0]
+check("sprehod: suh topel dan odlično/dobro", W(temperature_2m=14, apparent_temperature=14)["lvl"] <= 1)
+check("sprehod: občutena temperatura po pasovih",
+      [P9.temp_pts(t) for t in (10, 2.9, 25, -3.1, 29, -8.1, 33)] == [0, 1, 1, 2, 2, 3, 3])
+check("sprehod: padavine pri ledišču = 3 točke in vsaj raven »zahtevno« (veto)",
+      W(temperature_2m=0, precipitation=0.2)["pts"]["tla"] == 3 and W(temperature_2m=0, precipitation=0.2)["lvl"] >= 2)
+check("sprehod: suha slana = 1 točka, toplo 0", W(temperature_2m=-1)["pts"]["tla"] == 1 and W(temperature_2m=4)["pts"]["tla"] == 0)
+check("sprehod: megla (vlaga 98 %, veter 2 km/h) 5 ur = 2 točki, brez vetra pa ne",
+      W(relative_humidity_2m=98, wind_speed_10m=2)["pts"]["megla"] == 2 and W(relative_humidity_2m=98, wind_speed_10m=12)["pts"]["megla"] == 0)
+check("sprehod: ura v temi je najmanj »zahtevna«, ura na svetlem brez ovir",
+      P9.hour_fn(synth(shortwave_radiation=0), "2026-06-10T07:00") >= 2 and P9.hour_fn(synth(), "2026-06-10T12:00") == 0)
+check("sprehod: dež ob uri = 3, nevihta = 3",
+      P9.hour_fn(synth(precipitation=1), "2026-06-10T12:00") == 3 and P9.hour_fn(synth(weather_code=95), "2026-06-10T12:00") == 3)
+# okno nikoli ne sega v temo: sevanje samo od 8. do 16. ure
+_cs = synth()
+_cs.h["shortwave_radiation"] = [200 if 8 <= int(t[11:13]) <= 16 else 0 for t in _cs.times]
+_sc = D.hour_scores(P9.CFG, _cs, "2026-06-10", P9.H0, P9.H1)
+_win = D.best_window(_sc)
+check("sprehod: najboljše okno leži v svetlem delu dneva (8.–16. ura)", _win == (8, 16))
+_cs2 = synth(shortwave_radiation=0)
+check("sprehod: cel dan v temi = ni okna", D.best_window(D.hour_scores(P9.CFG, _cs2, "2026-06-10", P9.H0, P9.H1)) is None)
+_svg = P9.chart_svg(P9.CFG, _cs, "2026-06-10", "Danes", _sc, _win)
+check("sprehod: grafikon ima okno, 16 stolpcev in opis za bralnik",
+      D.fmt_hours(8, 16) in _svg and _svg.count('rx="5"') >= 16 and 'role="img"' in _svg and "<svg" in _svg and _svg.rstrip().endswith("</svg>"))
+_pg9, _ = D.build_page(P9.CFG, _cs, TODAY)
+_b9 = _pg9.split("</head>")[1]
+check("sprehod: stran ima grafikon za danes in jutri, brez podvojenega urnega traku",
+      "Najboljše okno za sprehod" in _b9 and _b9.count('class="wk-card"') == 2 and "dv-strip" not in _b9.replace(".dv-strip", ""))
+check("sprehod: naslov ≤ 60 in opis ≤ 160 znakov", len(P9.CFG["title"]) <= 60 and all(len(P9.CFG["desc"](l)) <= 160 for l in P9.CFG["levels"]))
+
 # ── izris ──
 for c in CFGS:
     page, days = D.build_page(c, synth(**storm), TODAY)
@@ -198,7 +230,8 @@ for c in CFGS:
     check(f"{c['slug']}: naslov ≤ 60 znakov", len(c["title"]) <= 60)
     body = page.split("</head>")[1]
     check(f"{c['slug']}: ni NaN/None v besedilu", not re.search(r"\bNone\b|\bnan\b|\bNaN\b", body))
-    check(f"{c['slug']}: trak po urah le tam, kjer je hour_fn", ("dv-strip" in body) == bool(c.get("hour_fn")))
+    check(f"{c['slug']}: trak po urah le tam, kjer je hour_fn (brez no_strips)",
+          ('class="dv-strip"' in body) == (bool(c.get("hour_fn")) and not c.get("no_strips")))
     check(f"{c['slug']}: konfiguracija usklajena",
           {k for _, _, ks in c["groups"] for k in ks} == {k for k, _, _ in c["factors"]}
           and set(c["day_fn"](synth(), "2026-06-10")[0]) == {k for k, _, _ in c["factors"]}
