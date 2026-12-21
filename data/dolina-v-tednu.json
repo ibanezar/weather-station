@@ -1,5 +1,57 @@
 [
  {
+  "week_start": "2026-12-14",
+  "week_end": "2026-12-20",
+  "n_days": 7,
+  "headline": "Moker teden: 47,5 mm padavin, to je 5,3-krat več kot običajno.",
+  "lines": [
+   "Najvišja temperatura 14,8 °C (20. decembra), najnižja –4,3 °C (16. decembra).",
+   "Povprečna temperatura 5,7 °C (običajno za ta teden 1,7 °C).",
+   "Padavine 47,5 mm v 4 dneh z dežjem ali snegom (vsaj 0,2 mm), najbolj moker dan 20. decembra (38,3 mm); običajno 9,0 mm.",
+   "4 noči z najnižjo temperaturo ≤ 0 °C.",
+   "Najmočnejši sunek vetra 37 km/h (18. decembra)."
+  ],
+  "novosti": [
+   {
+    "title": "Rekord za ta koledarski dan — vročina",
+    "url": "/novosti/rekord-dneva-vrocina-2026-12-20/",
+    "date": "2026-12-20"
+   },
+   {
+    "title": "Rekord za ta koledarski dan — mraz",
+    "url": "/novosti/rekord-dneva-mraz-2026-12-16/",
+    "date": "2026-12-16"
+   }
+  ],
+  "blog": [
+   {
+    "title": "Ursidi 22. 12.: vrh ob 23.00, luna pa skoraj do zore",
+    "url": "/blog/ursidi-luna-radiant-1222.html",
+    "date": "2026-12-17"
+   },
+   {
+    "title": "Najkrajši dan: v Rečici 7 h 16 min sonca, v Solčavi nič",
+    "url": "/blog/sonce-v-dolini-najkrajsi-dan-1221.html",
+    "date": "2026-12-15"
+   }
+  ],
+  "napoved": [
+   "22. decembra: najvišja okoli 8 °C, najnižja okoli 2 °C",
+   "23. decembra: najvišja okoli 8 °C, najnižja okoli –2 °C, zmrzal 85 %",
+   "24. decembra: najvišja okoli 5 °C, najnižja okoli –1 °C, zmrzal 75 %"
+  ],
+  "subject": "Dolina v tednu 14.–20. 12. 2026: moker teden",
+  "stat": {
+   "tmax": 14.8,
+   "tmin": -4.3,
+   "rain_mm": 47.5,
+   "frost_nights": 4,
+   "t_avg": 5.73,
+   "t_norm": 1.68,
+   "rain_norm_mm": 9.0
+  }
+ },
+ {
   "week_start": "2026-12-07",
   "week_end": "2026-12-13",
   "n_days": 7,
