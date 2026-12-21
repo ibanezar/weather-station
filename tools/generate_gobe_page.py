@@ -260,7 +260,7 @@ def species_section_html(subset, all_species, current=""):
         <div class="gp-sp-row">{edib_badge(s.get("edibility"))}<span class="gp-sp-season">📅 {season_txt}</span></div>
         {unver_html}
         {dbl_html}
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/?vrsta={s['id']}#premium">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-{s['id']}">🔔 Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>''')
 
@@ -1339,14 +1339,21 @@ PAGE_JS = """<script>
       return localStorage.getItem(LS);
     }catch(e){return null;}
   }
-  // Deep link from a species card on /baza-vrst/ ("Obvesti me ob ugodnih
-  // pogojih") — same URLSearchParams pattern as focusName on the zemljevid
-  // page, but this is a separate parser since PAGE_JS and map_js don't
-  // share code. Left in the URL (not stripped like token — nothing
-  // sensitive about it).
+  // Povezava s kartice vrste na /baza-vrst/ ("Obvesti me ob ugodnih pogojih")
+  // je #vrsta-<id>. Prej je bila ?vrsta=<id>: Google je vsako vrsto prebral kot
+  // svoj URL (282 neindeksiranih v GSC, 21. 12. 2026). Del za # ni nov URL.
+  // Stare povezave ?vrsta= še delujejo.
   function wantedSpecies(){
-    try{return new URLSearchParams(location.search).get("vrsta");}catch(e){return null;}
+    try{
+      var m=/^#vrsta-([a-z0-9_-]+)$/i.exec(location.hash);
+      return m?m[1]:new URLSearchParams(location.search).get("vrsta");
+    }catch(e){return null;}
   }
+  function scrollToWanted(){
+    var el=document.getElementById("premium");
+    if(el&&/^#vrsta-/.test(location.hash))el.scrollIntoView();
+  }
+  scrollToWanted();
   var lock=document.getElementById("gp-lock");
   var content=document.getElementById("gp-content");
   var statusEl=document.getElementById("gp-premium-status");
@@ -1750,7 +1757,7 @@ PAGE_JS = """<script>
         })
         .catch(function(){msgEl.textContent="Napaka pri povezavi. Poskusi znova.";});
     });
-    // ?vrsta=<id> deep link (glej wantedSpecies zgoraj) — če vrsta obstaja
+    // #vrsta-<id> (glej wantedSpecies zgoraj) — če vrsta obstaja
     // in še nima svojega alarma, dodamo prazno vrstico z že izbrano vrsto.
     function withWanted(rules){
       var wanted=wantedSpecies();

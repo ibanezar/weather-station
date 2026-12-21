@@ -476,8 +476,8 @@ def build_page(stations, summary, meta, now, home_mm=None):
                  if home_mm is not None else '') + '</p>')
 
     img_html = (f'  <img src="{esc(meta["image"])}" alt="Padavine v zadnjih 24 urah po postajah ARSO, '
-                f'{esc(meta["date"])}" loading="lazy" '
-                f'style="width:100%;max-width:720px;border-radius:16px;display:block;margin:0 auto">')
+                f'{esc(meta["date"])}" width="1080" height="1350" fetchpriority="high" '
+                f'style="width:100%;height:auto;max-width:720px;border-radius:16px;display:block;margin:0 auto">')
 
     faq = [
         ("Od kod so podatki na karti?",
@@ -505,9 +505,9 @@ def build_page(stations, summary, meta, now, home_mm=None):
 {answer}
 {img_html}
 {legend_html}
-  <h2>Postaje po padavinah, od največ do najmanj</h2>
+  <h2>Količina padavin zadnjih 24 ur po postajah</h2>
 {table}
-  <p class="archive-intro">Dež pogosto prinese ciklon: <a href="/slovar/ciklon/">kaj je ciklon in zakaj prinaša padavine</a>. Pozimi del padavin pade kot sneg, <a href="/zima/">zimske razmere in mejo sneženja za dolino</a> spremljate v MeteoZimi. Po obilnejšem dežju gobarji pogledajo, kaj raste: <a href="/gobarska-napoved/baza-vrst/">vrste gob v Sloveniji z užitnostjo in dvojnicami</a>.</p>
+  <p class="archive-intro">Dež pogosto prinese ciklon: <a href="/slovar/ciklon/">kaj je ciklon in zakaj prinaša padavine</a>. Kako se na dež odzove reka, pokaže <a href="/vodostaj-savinje/">vodostaj in pretok Savinje</a>. Pozimi del padavin pade kot sneg: <a href="/zima/snezna-karta/">snežna karta Slovenije</a> kaže, kje bo snežilo, <a href="/zima/">zimske razmere in mejo sneženja za dolino</a> pa spremljate v MeteoZimi. Po obilnejšem dežju gobarji pogledajo, kaj raste: <a href="/gobarska-napoved/baza-vrst/">vrste gob v Sloveniji z užitnostjo in dvojnicami</a>.</p>
   <p class="muted-note">Vir podatkov: <a href="https://meteo.arso.gov.si/" target="_blank" rel="noopener">ARSO</a>,
   samodejne vremenske postaje. Karta ni uradno opozorilo ARSO — za opozorila glej
   <a href="/nevihte/">/nevihte/</a>.</p>
