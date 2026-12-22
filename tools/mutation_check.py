@@ -23,6 +23,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # (opis, datoteka, staro, novo[, test])  — `staro` se mora v datoteki pojaviti natanko enkrat;
 # `test` je skripta v tools/ (privzeto test_parity.py)
 MUTACIJE = [
+    ("radar: izpad OPERE ni javljen [22.12.]", "worker.js", 'if (!stamp) return { ok: false, reason: "OPERA: v arhivu', 'if (false) return { ok: false, reason: "OPERA: v arhivu', "test_opera_vir.mjs"),
+    ("radar: star posnetek OPERE ni javljen [22.12.]", "worker.js", "const OPERA_IZPAD_MIN = 90;", "const OPERA_IZPAD_MIN = 9000;", "test_opera_vir.mjs"),
     ("mtr pas: napovedovalnik ne uporabi sezonskega K", "tools/predict_recica_mos.py", 'band_k = mos.band_k_at((entry.get("band_k") or {}).get(target), feats["sin_doy"], feats["cos_doy"], SD_OOS_K)', 'band_k = SD_OOS_K', "test_mtr_extras.py"),
     ("mtr pas: pozimi se pas lahko zoži", "tools/train_recica_mos.py", "    if not cold or cold <= base:\n        return base", "    if not cold:\n        return base", "test_mtr_extras.py"),
     ("mtr pas: premajhen vzorec se objavi", "tools/train_recica_mos.py", 'cold["n"] < BAND_MIN_COLD or cold["k"] <= BAND_BASE_K', 'cold["k"] <= BAND_BASE_K', "test_mtr_extras.py"),

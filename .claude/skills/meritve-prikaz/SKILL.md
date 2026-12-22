@@ -166,6 +166,9 @@ skok v času (»slika preskoči iz 6:15 na 6:40«). Tri zareze, ki to preprečuj
 - **Seznam ključev OPERA sega tri ure nazaj**, ne dve: OPERA zaostaja ~10 minut,
   animacija sega uro nazaj od zadnjega posnetka, torej je najstarejši potrebni
   žig lahko star 75 minut in je tik po prehodu polne ure padel iz seznama.
+- **Naslov arhiva OPERA (`OPERA_S3`) se lahko preseli** (22. 12. 2026): stari bucket CloudFerro je ostal dosegljiv, a prazen, zato so obroč in
+  nevihtne celice (`/radar-cells.json`) tiho odpadli, `/health` pa je pisal »v redu«. Zdaj je na `s3.r1.cloud.eumetsat.int`; `radar_composite` javi
+  napako, če posnetkov ni ali je zadnji starejši od `OPERA_IZPAD_MIN` = 90 min (`tools/test_opera_vir.mjs`). Trenutni naslov: dokumentacija EUMETNET Open Radar Data.
 
 ## Vrsta padavin ob ledišču: sneg ni dež (26. 11. 2026)
 
