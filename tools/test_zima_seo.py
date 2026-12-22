@@ -236,6 +236,8 @@ check([(r["id"], r["snow_cm"]) for r in snap] == [("A", 25.0), ("B", 0.0)],
       "ARSO: prazno polje ne izbriše meritve, izmerjena ničla jo zamenja, stara izpade")
 dep = sl.depth_table_html(snap)
 check("25 cm" in dep and "na 1 od 2 postaj" in dep and "ARSO" in dep, "ARSO: tabela izmerjene odeje z virom")
+check("Postaje brez snega (1)" in dep and dep.index("25 cm") < dep.index("<details") < dep.index("0 cm</b>"),
+      "ARSO: postaje brez snega so zložene pod tabelo")
 check(sl.depth_table_html([]) == "", "ARSO: brez meritev ni tabele")
 
 wf = open(os.path.join(seo.ROOT, ".github", "workflows", "zima-forecast.yml"), encoding="utf-8").read()
