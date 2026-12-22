@@ -12,6 +12,8 @@ Za ostale kraje (Nazarje, Ljubno, Gornji Grad, Luče, Solčava, Kamp Menina, Log
   WX-SUM — napoved za ta kraj v stavkih (danes, nocoj, jutri, naslednji dnevi), iz istih
            odgovorov Open-Meteo. Številke so za vsako stran svoje, zato besedilo ni podvojeno.
 
+  WX-OKR — samo na strani Logarska dolina: napoved po dnevih za Okrešelj (višina koče).
+
 Meritev in napoved sta namenoma ločena bloka in tako označena. generate_seo_pages.py
 zapiše samo markerja z rezervnim besedilom. Stran brez markerjev se tiho izpusti,
 zato prva bloka nista na vseh krajevnih straneh: meritev iz Rečice je za Solčavo ali Luče
@@ -27,6 +29,9 @@ CMP_START = "<!-- WX-CMP:START (auto: tools/inject_forecast.py) -->"
 CMP_END = "<!-- WX-CMP:END -->"
 SUM_START = "<!-- WX-SUM:START (auto: tools/inject_forecast.py) -->"
 SUM_END = "<!-- WX-SUM:END -->"
+OKR_START = "<!-- WX-OKR:START (auto: tools/inject_forecast.py) -->"
+OKR_END = "<!-- WX-OKR:END -->"
+OKR_ELEV = 1378       # m, Frischaufov dom na Okrešlju
 
 MIN_HOURS = 20        # manj izmerjenih ur od 24 = povzetka ne objavimo
 MAX_AGE_H = 3         # zadnja meritev starejša = postaja ne oddaja
@@ -414,3 +419,43 @@ def build_sum(om, kraj, base, now):
     return (f'{SUM_START}\n{_sum_head(kraj)}\n{"".join(f"  <p>{x}</p>{chr(10)}" for x in p)}{week}'
             f'  <p class="muted-note">Napoved Open-Meteo za ta kraj, ne meritev. Osveženo {_when(now)}. '
             f'Podrobno: <a href="#po-urah">po urah</a> · <a href="#napoved">za 7 dni</a>.</p>\n  {SUM_END}')
+
+
+DAN_IME = ["Ponedeljek", "Torek", "Sreda", "Četrtek", "Petek", "Sobota", "Nedelja"]
+OKR_HEAD = '  <h2 id="okreselj">Vreme na Okrešlju: napoved po dnevih</h2>'
+
+
+def fallback_okr():
+    return (f'{OKR_START}\n{OKR_HEAD}\n  <p class="archive-intro">Napoved za Okrešelj se osveži vsako uro.</p>\n  {OKR_END}')
+
+
+def build_okr(om, now):
+    """Pet dni za Okrešelj iz urnih vrednosti na višini koče. None, če ni vsaj treh polnih dni."""
+    now = now.replace(tzinfo=None)
+    first = datetime(now.year, now.month, now.day)
+    days = []
+    for i in range(5):
+        lo = first + timedelta(days=i)
+        rows = _hours(om, max(lo, now) if i == 0 else lo, lo + timedelta(days=1))
+        if len(rows) >= (3 if i == 0 else 24):
+            days.append((lo, rows))
+    if len(days) < 3:
+        return None
+
+    def name(d):
+        k = (d - first).days
+        return ("Danes" if k == 0 else "Jutri" if k == 1 else DAN_IME[d.weekday()]) + f", {d.day}. {d.month}."
+    c = ' style="padding:.5rem .4rem;font-size:.85rem;width:auto"'   # brez drsnika pri 360 px
+    trs = "".join(
+        f"<tr><th{c}>{name(d)}</th><td{c}>{_num(min(r['t'] for r in h), 0)} do {_num(max(r['t'] for r in h), 0)} °C</td>"
+        f"<td{c}>{_num(sum(r['p'] for r in h))} mm</td><td{c}>{_num(sum(r['snow'] for r in h), 0)} cm</td></tr>" for d, h in days)
+    d, h = next(x for x in days if x[0] > first)
+    snow = sum(r["snow"] for r in h)
+    lead = (f"<strong>Na Okrešlju ({OKR_ELEV} m) bo {'jutri' if (d - first).days == 1 else name(d).lower()} od {_num(min(r['t'] for r in h), 0)} do "
+            f"{_num(max(r['t'] for r in h), 0)} °C</strong>, {_rain_text(h)}"
+            + (f", po modelu približno {_num(snow, 0)} cm novega snega." if snow >= 1 and "snega" not in _rain_text(h) else "."))
+    return (f'{OKR_START}\n{OKR_HEAD}\n  <p class="archive-intro">{lead}</p>\n'
+            f'  <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Napoved za Okrešelj"><table class="stats">'
+            f"<thead><tr><th{c}>Dan</th><th{c}>Temperatura</th><th{c}>Padavine</th><th{c}>Nov sneg</th></tr></thead><tbody>{trs}</tbody></table></div>\n"
+            f'  <p class="muted-note">Napoved Open-Meteo, preračunana na višino Frischaufovega doma, ne meritev. Pri današnjem dnevu so upoštevane samo ure do polnoči. V krnici so veter, sneg in nevihte lahko '
+            f"precej drugačni, plazovne nevarnosti pa ta napoved ne zajema. Pred turo preverite gorsko napoved in plazovni bilten ARSO. Osveženo {_when(now)}.</p>\n  {OKR_END}")

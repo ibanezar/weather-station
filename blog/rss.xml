@@ -5,8 +5,20 @@
     <link>https://meteorec.si/blog/</link>
     <description>Vremenski povzetki, rekordi in analize iz Rečice ob Savinji (postaja IREICA1).</description>
     <language>sl</language>
-    <lastBuildDate>Tue, 22 Dec 2026 14:52:50 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 15:21:43 +0000</lastBuildDate>
     <atom:link href="https://meteorec.si/blog/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Zima 2026/27: kakšna bo? Napoved in potek doslej</title>
+      <link>https://meteorec.si/blog/zima-2026-2027-el-nino-napoved.html</link>
+      <guid isPermaLink="true">https://meteorec.si/blog/zima-2026-2027-el-nino-napoved.html</guid>
+      <pubDate>Tue, 22 Dec 2026 08:00:00 +0000</pubDate>
+      <description>Kakšna bo zima 2026/27? Sezonske napovedi kažejo na toplejšo od povprečja. Dnevno osvežene meritve v Rečici, zadnji podatki o El Niñu in primerjava zim.</description>
+      <category>analiza</category>
+      <category>podnebje</category>
+      <category>ireica1</category>
+      <category>napoved</category>
+      <category>2026</category>
+    </item>
     <item>
       <title>Bel božič: bo letos sneg? Napoved in prejšnja leta</title>
       <link>https://meteorec.si/blog/bela-bozic-zgornja-savinjska-dolina-1027.html</link>
@@ -387,18 +399,6 @@
       <category>podnebje</category>
       <category>IREICA1</category>
       <category>analiza</category>
-      <category>2026</category>
-    </item>
-    <item>
-      <title>Zima 2026/2027 na Rečici ob Savinji: kaj pravi najmočnejši El Niño doslej</title>
-      <link>https://meteorec.si/blog/zima-2026-2027-el-nino-napoved.html</link>
-      <guid isPermaLink="true">https://meteorec.si/blog/zima-2026-2027-el-nino-napoved.html</guid>
-      <pubDate>Tue, 27 Oct 2026 08:00:00 +0000</pubDate>
-      <description>Niño 3.4 je avgusta 2026 dosegel +2,7 °C, NOAA daje 75 % verjetnost zgodovinsko najmočnejšega El Niña. Kaj to pomeni za zimo v Zgornji Savinjski dolini in kaj pove postaja IREICA1.</description>
-      <category>analiza</category>
-      <category>podnebje</category>
-      <category>ireica1</category>
-      <category>napoved</category>
       <category>2026</category>
     </item>
     <item>
