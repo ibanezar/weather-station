@@ -1,75 +1,75 @@
 {
- "datum": "2026-12-21",
+ "datum": "2026-12-22",
  "svetloba": "noc",
  "padavine_mm": 0,
- "termin": "zdaj",
- "termin_txt": "naslednje ure",
- "ura": "00:00",
+ "termin": "jutro",
+ "termin_txt": "6:00–8:00",
+ "ura": "06:00",
  "t_vrh": 3.7,
  "vozisce": "suho vozišče",
- "odeja_cm": 37,
- "megla_do_m": null,
+ "odeja_cm": 34,
+ "megla_do_m": 803,
  "sunki_kmh": null,
  "odseki": [
   {
    "od_km": 0,
    "z_od": 532,
    "z_do": 636,
-   "t": 5.8,
+   "t": 3.7,
    "pada": null,
    "odeja": true,
    "povrsina": "suho",
    "led_delez": 0.0,
    "mokro": false,
-   "megla": false
+   "megla": true
   },
   {
    "od_km": 1,
    "z_od": 636,
    "z_do": 654,
-   "t": 5.4,
+   "t": 3.7,
    "pada": null,
    "odeja": true,
    "povrsina": "suho",
    "led_delez": 0.0,
    "mokro": false,
-   "megla": false
+   "megla": true
   },
   {
    "od_km": 2,
    "z_od": 654,
    "z_do": 662,
-   "t": 5.3,
+   "t": 3.7,
    "pada": null,
    "odeja": true,
    "povrsina": "suho",
    "led_delez": 0.0,
    "mokro": false,
-   "megla": false
+   "megla": true
   },
   {
    "od_km": 3,
    "z_od": 662,
    "z_do": 706,
-   "t": 5.1,
+   "t": 3.7,
    "pada": null,
    "odeja": true,
    "povrsina": "suho",
    "led_delez": 0.0,
    "mokro": false,
-   "megla": false
+   "megla": true
   },
   {
    "od_km": 4,
    "z_od": 706,
    "z_do": 787,
-   "t": 4.7,
+   "t": 3.7,
    "pada": null,
    "odeja": true,
    "povrsina": "suho",
    "led_delez": 0.0,
    "mokro": false,
-   "megla": false
+   "megla": true
   },
   {
    "od_km": 5,
@@ -123,123 +123,123 @@
    "od_km": 9,
    "z_od": 783,
    "z_do": 762,
-   "t": 4.5,
+   "t": 3.7,
    "pada": null,
    "odeja": true,
    "povrsina": "suho",
    "led_delez": 0.0,
    "mokro": false,
-   "megla": false
+   "megla": true
   },
   {
    "od_km": 10,
    "z_od": 762,
    "z_do": 688,
-   "t": 4.9,
+   "t": 3.7,
    "pada": null,
    "odeja": true,
    "povrsina": "suho",
    "led_delez": 0.0,
    "mokro": false,
-   "megla": false
+   "megla": true
   },
   {
    "od_km": 11,
    "z_od": 688,
    "z_do": 627,
-   "t": 5.3,
+   "t": 3.7,
    "pada": null,
    "odeja": true,
    "povrsina": "suho",
    "led_delez": 0.0,
    "mokro": false,
-   "megla": false
+   "megla": true
   },
   {
    "od_km": 12,
    "z_od": 627,
    "z_do": 556,
-   "t": 5.7,
+   "t": 3.7,
    "pada": null,
    "odeja": true,
    "povrsina": "suho",
    "led_delez": 0.0,
    "mokro": false,
-   "megla": false
+   "megla": true
   },
   {
    "od_km": 13,
    "z_od": 556,
    "z_do": 503,
-   "t": 6.1,
+   "t": 3.7,
    "pada": null,
    "odeja": true,
    "povrsina": "suho",
    "led_delez": 0.0,
    "mokro": false,
-   "megla": false
+   "megla": true
   },
   {
    "od_km": 14,
    "z_od": 503,
    "z_do": 474,
-   "t": 6.4,
+   "t": 3.7,
    "pada": null,
    "odeja": true,
    "povrsina": "suho",
    "led_delez": 0.0,
    "mokro": false,
-   "megla": false
+   "megla": true
   },
   {
    "od_km": 15,
    "z_od": 474,
    "z_do": 463,
-   "t": 6.5,
+   "t": 3.7,
    "pada": null,
    "odeja": true,
    "povrsina": "suho",
    "led_delez": 0.0,
    "mokro": false,
-   "megla": false
+   "megla": true
   },
   {
    "od_km": 16,
    "z_od": 463,
    "z_do": 446,
-   "t": 6.6,
+   "t": 3.7,
    "pada": null,
    "odeja": true,
    "povrsina": "suho",
    "led_delez": 0.0,
    "mokro": false,
-   "megla": false
+   "megla": true
   },
   {
    "od_km": 17,
    "z_od": 446,
    "z_do": 438,
-   "t": 6.7,
+   "t": 3.7,
    "pada": null,
    "odeja": true,
    "povrsina": "suho",
    "led_delez": 0.0,
    "mokro": false,
-   "megla": false
+   "megla": true
   },
   {
    "od_km": 18,
    "z_od": 438,
    "z_do": 432,
-   "t": 6.7,
+   "t": 3.7,
    "pada": null,
    "odeja": true,
    "povrsina": "suho",
    "led_delez": 0.0,
    "mokro": false,
-   "megla": false
+   "megla": true
   }
  ],
- "opis": "Današnje razmere: na vrhu 4 °C, suho vozišče.",
- "generated_at": "2026-12-21T22:56:52.967902+00:00"
+ "opis": "Današnje jutro (6:00–8:00): na vrhu 4 °C, suho vozišče, v dolini megla do 803 m.",
+ "generated_at": "2026-12-22T04:11:19.956718+00:00"
 }
