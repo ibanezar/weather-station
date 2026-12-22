@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-tools/build_radar3d.py — ROČNO: podatki za prototip »Radar v 3D« (lab/radar-3d/).
+tools/build_radar3d.py — ROČNO: podatki za »Radar v 3D« (radar-3d/).
 
-  teren    → lab/radar-3d/teren.json     Slovenija kot črte stalne zemljepisne širine (Copernicus GLO-90)
-  posnetek → lab/radar-3d/posnetek.json  zaporedje radarskih slik: jakost iz kompozita OPERA (največja odbojnost
+  teren    → radar-3d/teren.json     Slovenija kot črte stalne zemljepisne širine (Copernicus GLO-90)
+  posnetek → radar-3d/posnetek.json  zaporedje radarskih slik: jakost iz kompozita OPERA (največja odbojnost
              v stolpcu), VRH ODBOJA iz prostorskih posnetkov hrvaških radarjev in madžarskega Pogányvára
 
 Vrh odboja je najvišja točka, kjer radar še vidi padavine (≥ TOP_DBZ). NI vrh oblaka. Slovenskih radarjev v odprtem
@@ -32,7 +32,7 @@ import urllib.request
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "lab", "radar-3d")
+OUT = os.path.join(ROOT, "radar-3d")
 # Mreža prizora: vrstice od severa proti jugu, stolpci od zahoda proti vzhodu.
 LON0, LON1, NX = 13.3, 16.7, 240
 LAT0, LAT1, NY = 45.35, 46.95, 90

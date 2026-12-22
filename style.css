@@ -5200,3 +5200,14 @@ main .subscribe-box .sub-desc{font-size:var(--fs-sm);line-height:1.5}
   .relief-foot{grid-template-columns:minmax(0,1fr) 15rem auto;align-items:center;gap:1.6rem}
   .relief-verdict{min-height:2.8em}
 }
+
+/* Kartica »Radar v 3D« (22. 12. 2026): podnožje si deli s kartico Živi relief; višina odra je rezervirana tu, ostalo je v radar-3d/stage.css. */
+#tab-current.active>.card.relief-card.r3-card:not(.chart-card){margin-bottom:1rem;contain-intrinsic-size:auto 600px}   /* ocena višine pred izrisom (content-visibility), da kartica ob prihodu ne premakne strani */
+.r3-card .r3-oder{position:relative;overflow:hidden;height:clamp(250px,36vw,430px);border-radius:var(--r-md);background:#071123}
+.r3-ctl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.9rem;align-items:start}
+.r3-ctl b{font-size:var(--fs-sm);font-variant-numeric:tabular-nums}
+.r3-ctl .r3-play{width:44px;height:44px;border-radius:50%;border:0;display:grid;place-items:center;background:#1b2a22;color:#fff;cursor:pointer}
+[data-theme="dark"] .r3-ctl .r3-play{background:#e8eee9;color:#0a0f1c}
+.r3-ctl .r3-play:disabled{opacity:.45;cursor:default}
+.r3-ctl .r3-play svg{fill:currentColor}
+.r3-ctl .r3-play:not([data-igra="1"]) .s,.r3-ctl .r3-play[data-igra="1"] .p{display:none}

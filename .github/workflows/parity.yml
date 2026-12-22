@@ -30,6 +30,7 @@ on:
       - 'vodostaj-savinje/reka.js'
       - 'tools/**'
       - 'zivi-relief/**'
+      - 'radar-3d/**'
       - '404.html'
       - '.github/workflows/parity.yml'
   push:
@@ -51,6 +52,7 @@ on:
       - 'vodostaj-savinje/reka.js'
       - 'tools/**'
       - 'zivi-relief/**'
+      - 'radar-3d/**'
       - '.github/workflows/parity.yml'
   workflow_dispatch: {}
 

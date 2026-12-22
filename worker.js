@@ -3751,7 +3751,7 @@ async function _cronRenderIconAndCells(env) {
 // Isti izračun je v tools/build_radar3d.py (posnetek za prototip); usklajenost
 // preverja tools/test_radar_vrh.py. Če spremeniš eno, spremeni drugo.
 const VRH_RADARJI = [["HR", "hrpun"], ["HR", "hrbil"], ["HR", "hrgol"], ["HU", "hupog"]];
-const VRH_MREZA = { lon0: 13.3, lon1: 16.7, nx: 240, lat0: 46.95, lat1: 45.35, ny: 90 };   // = lab/radar-3d/teren.json
+const VRH_MREZA = { lon0: 13.3, lon1: 16.7, nx: 240, lat0: 46.95, lat1: 45.35, ny: 90 };   // = radar-3d/teren.json
 const VRH_Q_KM = 0.25;          // korak zapisa; 0 = višina ni znana
 const VRH_DBZ = 7, VRH_RHO = 0.8, VRH_MAX_KM = 200, VRH_AE = 8495;
 const VRH_R2 = "radar/vrh.json";

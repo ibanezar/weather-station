@@ -51,5 +51,15 @@ for o in D["okvirji"]:
     if not (len(o["i"]) == len(o["j"]) == len(o["v"]) and idx.max() < T["nx"] * T["ny"] and max(o["v"]) * D["qv"] < 16):
         ok(False, "okvir " + o["t"])
 ok(len(D["okvirji"]) >= 12, "posnetek ima uro okvirjev")
+# Stran in kartica na naslovnici: ista lestvica in sveži pečati (Cloudflare hrani JS/CSS leto dni).
+import generate_radar3d_page as stran  # noqa: E402
+js = open(os.path.join(r3.OUT, "radar3d.js"), encoding="utf-8").read()
+ok("[null, " + ", ".join(f"'{b}'" for b in stran.BARVE) + "]" in js, "lestvica na strani = lestvica v risbi")
+html = open(os.path.join(r3.OUT, "index.html"), encoding="utf-8").read()
+ok(all(stran.ver(p) in html for p in ("/radar-3d/radar3d.js", "/radar-3d/stage.css", "/radar-3d/radar3d.css")), "pečati na strani so sveži")
+dom = open(stran.HOME, encoding="utf-8").read()
+ok(stran.stamp_home(dom) == dom, "pečati v kartici na naslovnici so sveži")
+ok("linear-gradient(90deg," + ",".join(stran.BARVE) + ")" in dom, "lestvica v kartici = lestvica na strani")
+
 print("\nVse v redu" if not napake else f"\n{len(napake)} napak")
 sys.exit(1 if napake else 0)

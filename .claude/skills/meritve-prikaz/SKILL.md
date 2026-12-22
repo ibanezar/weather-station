@@ -170,9 +170,11 @@ skok v času (»slika preskoči iz 6:15 na 6:40«). Tri zareze, ki to preprečuj
   nevihtne celice (`/radar-cells.json`) tiho odpadli, `/health` pa je pisal »v redu«. Zdaj je na `s3.r1.cloud.eumetsat.int`; `radar_composite` javi
   napako, če posnetkov ni ali je zadnji starejši od `OPERA_IZPAD_MIN` = 90 min (`tools/test_opera_vir.mjs`). Trenutni naslov: dokumentacija EUMETNET Open Radar Data.
 
-### Radar v 3D, prototip (`/lab/radar-3d/`, 22. 12. 2026)
+### Radar v 3D (`/radar-3d/` in kartica na naslovnici, 22. 12. 2026)
 
 Slovenija iz črt, padavine kot zavese do **vrha radarskega odboja** (ne vrha oblaka). `tools/build_radar3d.py` (ročno) zgradi `teren.json` in `posnetek.json`; arhiv hrani samo ~24 ur.
+- Stran in kartica `#radar3d-card` (takoj pod navadnim radarjem, samo napredni pogled) imata isto kodo `radar-3d/radar3d.js` in `stage.css`; kartica je `data-compact` (brez drsnika, enkratno predvajanje, vedno živi način). **Po spremembi JS/CSS poženi `tools/generate_radar3d_page.py`** (pečati `?v=` na strani in v kartici; preverja `test_radar3d.py`). Naloži se šele blizu zaslona (`loadRadar3d()` v `app.js`).
+- Živa slika se osveži na 5 minut samo, če je oder viden. `/lab/radar-3d/` je preusmeritev.
 - Slovenskih, avstrijskih in italijanskih prostorskih posnetkov v odprtem arhivu ni. Višina je iz `hrpun`, `hrbil`, `hrgol`, `hupog`; najnižji snop je nad Rečico ~2,4 km, snopi so 1–3 km narazen. Kjer višine ni, je obarvana samo črta terena: ne izmišljaj je.
 - Kompozit OPERA ima lahko ozke proge v smeri radarja (Goli čez Snežnik, do 120 mm/h); `brez_prog()` jih izloči. Test: `tools/test_radar3d.py`.
 - **Višine v živo:** `_cronRadarVrh()` v workerju (lasten cron `1-59/5`, `/health` ime `radar_vrh`) prebere posnetke HDF5 z lastnim malim bralnikom in zapiše zadnjih 70 min v R2 `radar/vrh.json`; javno `GET /radar-vrh.json` (~9 kB stisnjeno). En termin je ~5 MB prenosa in ~0,5 s procesorja. Izračun je namerna podvojitev `build_radar3d.py` (`tools/test_radar_vrh.py` na istih datotekah, tudi na pravih: podaj poti). Mreža mora biti ista kot `teren.json`.
