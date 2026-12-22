@@ -1369,7 +1369,7 @@ def build_zled_body(data):
 {outlook_html}
   <h2>Vertikalna sondaža nad Ljubljano</h2>
   <p class="archive-intro">Balon se spusti iz Ljubljane (Bežigrad) in izmeri temperaturo, vlago ter veter po
-  višini. Na sliki spodaj poglej, ali je pri tleh pod ničlo, nad tem pa topla plast — to je tipična
+  višini (<a href="/slovar/vertikalna-sondaza/">kako beremo vertikalno sondažo</a>). Na sliki spodaj poglej, ali je pri tleh pod ničlo, nad tem pa topla plast — to je tipična
   »recepta« za žled. Sondaža je za Ljubljano, ne za Rečico, zato je lahko v naši dolini ob jasni noči pri tleh
   hladneje.</p>
   <p><img src="{ARSO_SOUNDING_IMG}" alt="Vertikalna sondaža atmosfere nad Ljubljano (ARSO)" loading="lazy"
