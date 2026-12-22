@@ -31,6 +31,7 @@ if "generate_seo_pages" not in sys.modules and "__main__" in sys.modules and \
         getattr(sys.modules["__main__"], "gen_slovar_pages", None):
     sys.modules["generate_seo_pages"] = sys.modules["__main__"]
 from generate_seo_pages import ROOT, MES_GEN, num, load_history  # noqa: E402
+import slovar_razlage  # noqa: E402
 
 HUB_URL = "/pojmi/"
 SLOVAR_URL = "/slovar/"
@@ -411,7 +412,7 @@ def remap_links(text):
 def slovar_extras(hist):
     """{slovar_slug: {title, desc, answer, body_html, faq, links}} za gen_slovar_pages()."""
     out = {}
-    for p in pages(hist):
+    for p in pages(hist) + slovar_razlage.terms(real_days(hist), num, fmt_date, MES_GEN):
         out[slovar_slug(p["slug"])] = dict(
             title=p["title"], desc=p["desc"], answer=p["answer"],
             body_html=remap_links(p["body_html"]),

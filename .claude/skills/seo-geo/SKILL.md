@@ -65,6 +65,8 @@ barometer, kumulonimbus. Zato so vsebina in številke s postaje preseljene na sl
 - `/pojmi/*` so `redirect_stub()` (noindex + canonical + takojšnja preusmeritev, kot stare ARSO objave); zapiše jih
   `python3 tools/generate_pojmi_pages.py`, v nobenem workflowu ni več. Niso v `CORE` in ne v sitemapu. Pravi 301 bi dala
   Redirect Rule v coni meteorec.si (ročno).
+- **Daljše razlage (22. 12. 2026): `tools/slovar_razlage.py`** (ciklon, anticiklon, kondenzacija, konvekcija, megla; po prikazih v GSC najmočnejše tanke strani). Pojem brez stare `/pojmi/` strani gre **sem**, ne v `pages()`,
+  ker `pages()` zapiše tudi preusmeritev `/pojmi/<slug>/`. Naslednji kandidati po GSC: intenziteta padavin, Beaufortova lestvica, sunek vetra, burja. Zračni tlak namerno ni razširjen (pokriva ga barometer).
 - **Novi pojem = vnos v `pages()`** in obstoječa slovarska stran (slug mora obstajati v `GLOSSARY_TERMS`). Ne ustvarjaj
   samostojne strani za pojem, ki ga slovar že ima.
 - Številke so kazalniki, ne dokazi (razpon temperature ob visokem tlaku, delež dni z dežjem po padcu tlaka ≥ 5 hPa, največji
