@@ -10,6 +10,7 @@ sunek vetra (376), burja (330) in žled (265). Dejstva so preverjena po virih:
   Beaufort, meje in učinki: en.wikipedia.org/wiki/Beaufort_scale; slovenskih imen stopenj ni, ker vira nismo našli.
   Sunek 3 s, povprečje 10 min, višina 10 m: WMO, CIMO Guide, 1. del, 5. poglavje.
   Jakost dežja (2,5 in 7,6 mm/h): glossary.ametsoc.org, »Rain«. Naliv in sunek: ARSO, »Slovenski vremenski rekordi«.
+  Sondaža: gov.si/novice/2025-11-28-vremenski-baloni…, noaa.gov/jetstream/upperair/radiosondes.
   Burja 2012: ARSO, »burja-mraz_feb12.pdf«. Žled: URSZR, »Ocena ogroženosti zaradi žleda«.
 
 Ista oblika kot pages() v generate_pojmi_pages.py; slovar_extras() oboje združi. Ločen modul zato, ker
@@ -23,6 +24,8 @@ MIN_DAYS = 30
 LOW_HPA, HIGH_HPA = 1005, 1025
 HUMID_PCT = 95
 WET_MM, HEAVY_MM = 1.0, 20.0
+# Podvojitev ARSO_SOUNDING_IMG iz generate_zima_page.py (ta uvaža generate_seo_pages); preverja test_pojmi.py.
+SOUNDING_IMG = "https://meteo.arso.gov.si/uploads/probase/www/aviation/observ/upper/graphic/sigps_ljubljana-bezigrad.png"
 AUTUMN, SPRING = ("10", "11", "12"), ("04", "05", "06")
 
 
@@ -588,5 +591,55 @@ def terms(days, num, fmt_date, months):
             ("Kaj je žledolom?", "Lomljenje vej in dreves pod težo ledu. Najhujši v zadnjih desetletjih je Slovenijo prizadel februarja 2014."),
         ],
         links=[("/zima/zled/", "Ali bo žled: modelska ocena za dolino"), ("/zima/poledica/", "Poledica"), ("/slovar/sneg/", "Sneg")],
+    ))
+    out.append(dict(
+        slug="vertikalna-sondaza", h1="Vertikalna sondaža",
+        title="Vertikalna sondaža: kaj je in kako jo beremo",
+        desc=("Vertikalna sondaža je meritev temperature, vlage in vetra po višini z balonom. Zadnja sondaža za Ljubljano "
+              "in kako na njej prepoznamo inverzijo in nevihte."),
+        answer=("Vertikalna sondaža (radiosondaža) je meritev temperature, vlage in vetra od tal do višine 25 km in več. "
+                "Opravi jo radiosonda, majhen merilnik, ki ga dvigne vremenski balon."),
+        body_html=f'''
+  <h2>Zadnja vertikalna sondaža za Ljubljano</h2>
+  <p><a href="{SOUNDING_IMG}" target="_blank" rel="noopener"><img src="{SOUNDING_IMG}" alt="Diagram zadnje vertikalne sondaže ozračja nad Ljubljano (ARSO)" loading="lazy"
+    style="max-width:100%;height:auto;border-radius:8px;background:#fff"></a></p>
+  <p class="muted-note">Vir: ARSO, radiosondaža Ljubljana. Čas meritve je izpisan na sliki. Klik odpre večjo sliko.</p>
+  <h2>Kako poteka meritev</h2>
+  <p>Balon, napolnjen s helijem ali vodikom, se dviga in ob tem širi, dokler ne poči. Radiosonda med letom po radijski zvezi
+  sproti pošilja podatke, nato se spusti s padalom. Hitrost in smer vetra se izračunata iz njenega premikanja. V Sloveniji
+  sondažo opravlja ARSO v Ljubljani, od novembra 2025 s samodejno postajo.</p>
+  <h2>Kako beremo diagram</h2>
+  <p>Diagrami se med viri nekoliko razlikujejo, običajno pa velja:</p>
+  <ul>
+    <li><strong>Navpična os</strong> je zračni tlak v hPa. Višje na sliki pomeni višje v ozračju: 850 hPa je približno 1500 m,
+    700 hPa približno 3000 m in 500 hPa približno 5500 m.</li>
+    <li><strong>Desna od obeh glavnih krivulj</strong> je temperatura zraka, <strong>leva</strong> pa <a href="/slovar/rosisce/">rosišče</a>.</li>
+    <li><strong>Krivulji blizu skupaj</strong> pomenita vlažen zrak in verjetno oblake, daleč narazen pa suh zrak.</li>
+    <li><strong>Črte enake temperature so pogosto nagnjene</strong>. Takrat stopinje beremo ob poševnih črtah, ne navpično navzdol.</li>
+    <li><strong>Zastavice ob robu</strong> kažejo smer in hitrost vetra na posamezni višini.</li>
+  </ul>
+  <h2>Kaj na sondaži prepoznamo</h2>
+  <ul>
+    <li><strong><a href="/slovar/temperaturna-inverzija/">Temperaturna inverzija</a></strong>: temperatura z višino narašča. Pod
+    njo se pozimi v kotlinah zadržujeta megla in onesnažen zrak.</li>
+    <li><strong>Pogoji za nevihte</strong>: spodaj je topel in vlažen zrak, temperatura pa z višino hitro pada. Energijo, ki je na
+    voljo za dviganje, opisuje <a href="/blog/kako-brati-nevihtno-napoved-cape-striz-vetra.html">CAPE</a>.</li>
+    <li><strong>Striženje vetra</strong>: veter z višino spreminja smer ali hitrost. Bolj pregledno ga pokaže
+    <a href="/slovar/hodograf/">hodograf</a>.</li>
+    <li><strong><a href="/slovar/zled/">Žled</a></strong>: pri tleh je pod 0 °C, nad tem pa plast zraka nad 0 °C.</li>
+    <li><strong>Višina ledišča</strong>: kjer temperatura pade na 0 °C. <a href="/zima/meja-snezenja/">Meja sneženja</a> je običajno
+    nekaj sto metrov nižje.</li>
+  </ul>
+  <h2>Meritev ali napoved</h2>
+  <p>Sondaža pokaže ozračje ob spustu balona in nad krajem, kjer se dviga. Podobne diagrame za prihodnje ure izračunajo tudi
+  vremenski modeli, vendar so to napovedi in ne meritve. Sondaža za Ljubljano ne velja povsem za Zgornjo Savinjsko dolino, kjer je
+  zrak pri tleh lahko precej hladnejši. Postaja v Rečici ob Savinji meri samo pri tleh.</p>''',
+        faq=[
+            ("Kaj je radiosonda?", "Majhen merilnik pod vremenskim balonom. Med dviganjem meri temperaturo in vlago, iz njenega premikanja pa se izračuna veter."),
+            ("Kako visoko seže vertikalna sondaža?", "Po podatkih ARSO do približno 25 km. Po podatkih ameriške NOAA se baloni lahko dvignejo tudi nad 35 km."),
+            ("Kje v Sloveniji merijo vertikalno sondažo?", "V Ljubljani jo opravlja ARSO. Zadnji diagram je na vrhu te strani."),
+            ("Zakaj je sondaža pomembna za napoved?", "Pokaže dejansko stanje ozračja po višini, ki ga postaje pri tleh ne vidijo. Podatke uporabljajo vremenski modeli in napovedovalci, na primer pri oceni neviht, inverzije in žleda."),
+        ],
+        links=[("/slovar/temperaturna-inverzija/", "Temperaturna inverzija"), ("/slovar/hodograf/", "Hodograf"), ("/zima/zled/", "Žled v dolini")],
     ))
     return out

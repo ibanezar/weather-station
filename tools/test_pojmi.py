@@ -20,7 +20,7 @@ def check(name, cond, detail=""):
 
 hist = g.load_history()
 extras = g.slovar_extras(hist)
-check("sedemnajst pojmov (6 + 11 iz slovar_razlage)", len(extras) == 17, str(len(extras)))
+check("osemnajst pojmov (6 + 12 iz slovar_razlage)", len(extras) == 18, str(len(extras)))
 for slug, p in extras.items():
     check(f"{slug} odgovor", len(p["answer"]) > 40)
     check(f"{slug} FAQ >= 3", len(p["faq"]) >= 3)
@@ -52,6 +52,7 @@ check("inverzija: razpon pozitiven", f is None or (f["hi"] > 0 and f["lo"] > 0))
 # Daljše razlage (22. 12. 2026): številke s postaje, brez preusmeritev /pojmi/ za te pojme.
 import slovar_razlage as sr  # noqa: E402
 days = g.real_days(hist)
+check("sondaža: isti naslov slike ARSO kot na strani Žled", f'"{sr.SOUNDING_IMG}"' in open(os.path.join(g.ROOT, "tools", "generate_zima_page.py"), encoding="utf-8").read())
 check("rosišče 20 °C / 60 % ≈ 12 °C", abs(sr.dew_point(20, 60) - 12.0) < 0.1)
 check("rosišče pri 100 % = temperatura", abs(sr.dew_point(7, 100) - 7) < 1e-9)
 pr = sr.fact_pressure(days)
