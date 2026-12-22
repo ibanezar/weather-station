@@ -549,6 +549,7 @@ def build_forecast_body(places_res, series, rows, year, today):
   <div class="card" style="margin-bottom:1rem">
     <div class="clabel">Povezave</div>
     <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.65rem">
+      <a href="/bozicni-casovni-stroj/" class="mtn-avk-link">Božični časovni stroj (od 1961) →</a>
       <a href="/zima/meja-snezenja/" class="mtn-avk-link">Meja sneženja →</a>
       <a href="/zima/snezna-karta/" class="mtn-avk-link">Snežna karta →</a>
       <a href="/vreme-v-gorah/" class="mtn-avk-link">Vreme v gorah →</a>
@@ -580,7 +581,7 @@ def build_archive_body(rows, today):
   <p class="muted-note">Vir snežne odeje: Agencija Republike Slovenije za okolje (ARSO), arhiv meritev. Postaja IREICA1: samo zunanje meritve; sneg v Rečici ne merimo.</p>
   <div class="card" style="margin-bottom:1rem"><div class="clabel">Povezave</div>
     <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.65rem">
-      <a href="/zima/" class="mtn-avk-link">Zima →</a><a href="/zima/snezna-karta/" class="mtn-avk-link">Snežna karta →</a>
+      <a href="/bozicni-casovni-stroj/" class="mtn-avk-link">Božični časovni stroj (od 1961) →</a><a href="/zima/" class="mtn-avk-link">Zima →</a><a href="/zima/snezna-karta/" class="mtn-avk-link">Snežna karta →</a>
       <a href="/vreme-v-gorah/" class="mtn-avk-link">Vreme v gorah →</a>
     </div></div>
   <a class="back-link" href="/">← Nazaj na trenutno vreme</a>
