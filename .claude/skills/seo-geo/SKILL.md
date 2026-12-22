@@ -198,7 +198,7 @@ Izvozi (Search Console 6 mesecev, Looker Studio strani × poizvedbe, GA4) so v `
 
 Pregled vseh 70 naslovov iz GSC; **števila ne poskušaj spraviti na nič**, večina je neškodljiva:
 
-- ~24 naslovov člankov, odrezanih pri vezaju (`/blog/gobe-pod-`): v repozitoriju jih ni, nastanejo zunaj strani. `404.html` prek `blog.json` odpre edini ustrezni članek ali ponudi več zadetkov (za obiskovalce; Google naslov še vedno vidi kot 404).
-- ~29 naslovov API-ja in delov kode (`/premium/…`, `/push/…`, `/100</div>`): Google jih izlušči iz JavaScripta. Ne preusmerjaj in ne blokiraj.
+- 24 naslovov člankov, odrezanih pri vezaju (`/blog/gobe-pod-`): v repozitoriju jih ni, nastanejo zunaj strani. `404.html` prek `blog.json` odpre edini ustrezni članek ali ponudi več zadetkov (za obiskovalce; Google naslov še vedno vidi kot 404).
+- 34 naslovov API-ja in delov kode (`/premium/…`, `/push/…`, `/100</div>`): Google jih izlušči iz JavaScripta. Ne preusmerjaj in ne blokiraj.
 - `/trend/`, `/koledar/`, `/baza-vrst/` so preusmeritve na `/gobarska-napoved/…` (ročne datoteke). Strani tem (`/blog/tema/…`) večinoma že obstajajo.
 - Test: `tools/test_404.py` (v `parity.yml`).
