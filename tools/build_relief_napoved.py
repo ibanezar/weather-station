@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-tools/build_relief_napoved.py — modelska temperatura po višini za »Živi relief« (lab/zivi-relief/).
+tools/build_relief_napoved.py — modelska temperatura po višini za »Živi relief« (/zivi-relief/ in kartica na naslovnici).
 
 Zapiše urne vozle profila (višina, temperatura) in sklepe, ki jih stran samo nariše. Inverzija in meja sneženja
 prideta iz tools/winter_engine.py (isti izračun kot /zima/meja-snezenja/ in /zima/nad-meglo/); JS ničesar od tega ne
@@ -9,6 +9,8 @@ označena kot `izm` (data/hourly-observations.csv, samo zunanja temperatura).
 
 Megla je SKLEP, ne meritev: `megla_do()` jo pokaže samo, če je zrak pri tleh po modelu skoraj nasičen, skoraj brez
 vetra in je hkrati inverzija. Pragovi so presoja, niso umerjeni.
+
+Teče dnevno v zima-forecast.yml, za njim tools/generate_zivi_relief_page.py.
 
 Usage:
   python3 tools/build_relief_napoved.py                         # napoved.json (Open-Meteo, naslednjih ~54 ur)
@@ -25,7 +27,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import winter_engine as we  # noqa: E402
 
-DIR = os.path.join(we.ROOT, "lab", "zivi-relief")
+DIR = os.path.join(we.ROOT, "zivi-relief")
 OBS = os.path.join(we.ROOT, "data", "hourly-observations.csv")
 
 FOG_SPREAD_C = 1.0      # razlika med temperaturo in rosiščem pri tleh, pod katero je zrak skoraj nasičen

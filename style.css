@@ -5182,3 +5182,21 @@ main .subscribe-box .sub-desc{font-size:var(--fs-sm);line-height:1.5}
 .ab-l{font-size:var(--fs-xs);color:var(--muted)}
 .ab-v{font-size:var(--fs-sm);font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
 #tab-current #ai-brief-text{margin-top:.5rem;padding:.8rem .9rem;background:var(--tile-bg);border:1px solid var(--tile-bd);border-radius:var(--tile-r);font-size:var(--fs-sm);line-height:1.65}
+
+/* Kartica »Živi relief« (22. 12. 2026): višina odra je rezervirana tu (brez CLS), ostala pravila odra so v zivi-relief/stage.css, ki se naloži s kartico. */
+#tab-current.active>.relief-card{grid-column:1/-1}
+.relief-card .zr-stage{position:relative;overflow:hidden;height:clamp(230px,34vw,400px);border-radius:var(--r-md);background:linear-gradient(180deg,#081428,#101c3d 45%,#050c18)}
+.relief-card .zr-stage [hidden]{display:none}
+.relief-foot{display:grid;gap:.8rem;margin-top:.8rem}
+.relief-verdict{margin:0;font-size:var(--fs-md);line-height:1.4;color:var(--text);min-height:4.2em}
+.relief-lg-bar{height:8px;border-radius:4px}
+.relief-lg-num{position:relative;height:1.5em;margin-top:.25rem;font-size:var(--fs-xs);color:var(--text);font-variant-numeric:tabular-nums}
+.relief-lg-num span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.relief-lg-num span:first-child{transform:none}.relief-lg-num span:last-child{transform:translateX(-100%)}
+.relief-link{justify-self:start;display:inline-flex;align-items:center;min-height:44px;padding:0 1.1rem;border-radius:var(--r-pill);background:#1b2a22;color:#fff;font-size:var(--fs-sm);font-weight:700;text-decoration:none}
+[data-theme="dark"] .relief-link{background:#e8eee9;color:#0a0f1c}
+.relief-src{margin:.7rem 0 0;font-size:var(--fs-xs);line-height:1.45;color:var(--muted)}
+@media (min-width:760px){
+  .relief-foot{grid-template-columns:minmax(0,1fr) 15rem auto;align-items:center;gap:1.6rem}
+  .relief-verdict{min-height:2.8em}
+}

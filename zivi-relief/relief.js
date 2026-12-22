@@ -1,11 +1,13 @@
 // »Živi relief«: črte reliefa (relief.json) obarva po temperaturi na višini.
 // Vse sklepe (inverzija, meja sneženja, megla) izračuna tools/build_relief_napoved.py; tu je samo izris.
+// Poganja stran /zivi-relief/ in kartico na naslovnici (#zr-stage z data-compact: samo trenutna ura, brez lastnih klicev API-ja).
 (() => {
 'use strict';
 const API = 'https://api.meteorec.si';
-const $ = id => document.getElementById(id);
+const $ = id => document.getElementById('zr-' + id) || document.createElement('i');   // del, ki ga kartica nima, je prazen element
+const DIR = '/zivi-relief/';
 const cv = $('cv'), ctx = cv.getContext('2d'), stage = $('stage'), hr = $('hr');
-const calm = matchMedia('(prefers-reduced-motion:reduce)');
+const calm = matchMedia('(prefers-reduced-motion:reduce)'), compact = 'compact' in stage.dataset;
 const Y0 = 96, Y1 = 640;              // izrez prizora po višini (enote naslovne slike)
 const BINS = 96, MIN_SPAN = 12;       // barvnih stopenj; najmanjši razpon lestvice v °C
 const MEAS_MAX_MIN = 40;              // starejša meritev ni »zdaj« (enako kot dolinski profil)
@@ -13,7 +15,7 @@ const MEAS_MAX_MIN = 40;              // starejša meritev ni »zdaj« (enako ko
 const RAMP = [[0,[42,100,238]],[.26,[104,98,248]],[.48,[172,104,240]],[.68,[238,124,190]],[.86,[255,176,130]],[1,[255,233,176]]];
 
 let R, F, P, view, tab, dom = [0, 12], mode = 'zivo', rows = [], pos = 0, live = null, drsi = null;
-let raf = 0, playing = false, lowRes = false, cost = 0;
+let raf = 0, playing = false, lowRes = false, cost = 0, mono = false;
 
 const mix = (a, b, t) => a + (b - a) * t;
 const ramp = t => {
@@ -56,8 +58,8 @@ function layout() {
   view = {w, h, s, x0, dpr: Math.min(2, devicePixelRatio || 1)};
   place($('st'), R.sx, projY(R.sd, R.elev));
   R.peaks.forEach((p, i) => {
-    const e = $('pk' + i); if (!e) return;
-    e.innerHTML = `<b>${p.name}</b> ${p.h} m`; 
+    const e = $('pk' + i);
+    e.innerHTML = `<b>${p.name}</b> ${p.h} m`;
     const x = (p.x - x0) * s; e.hidden = x < 4 || x > w - 4;
     const half = e.offsetWidth / 2, cx = Math.max(half + 8, Math.min(w - half - 8, x));
     e.style.left = cx + 'px'; e.style.top = (p.y - Y0) * s - 3 + 'px';
@@ -108,7 +110,7 @@ function draw(r) {
       const b = bin[Math.max(0, Math.round((z[c] + z[c + hop]) / 2 / R.q))];
       if (!open || b !== cur) {
         if (open) ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(X(c), y[c]); ctx.strokeStyle = COL[b]; cur = b; open = true;
+        ctx.beginPath(); ctx.moveTo(X(c), y[c]); ctx.strokeStyle = mono ? '#7c8aa6' : COL[b]; cur = b; open = true;
       }
       ctx.lineTo(X(c + hop), y[c + hop]);
     }
@@ -191,6 +193,14 @@ function verdict(r) {
   if (r.c[0] - up < 2) return `Dolina in pobočja so skoraj enako topli. Po modelu je na dnu ${whole(r.c[0])}, na višini 1500 m pa ${whole(up)}.`;
   return `Z višino se hladi, kot je običajno. Po modelu je na dnu ${whole(r.c[0])}, na višini 1500 m pa ${whole(up)}.`;
 }
+function point(p) {
+  $('st').hidden = !p; if (!p) return;
+  $('st').classList.toggle('model', p.t == null);
+  $('st-t').textContent = p.t != null ? dec(p.t) : whole(p.model);
+  $('st-s').textContent = p.t != null ? p.sub : 'model, Rečica';
+  const st = $('st'), chip = st.querySelector('.zr-chip');
+  st.classList.toggle('left', parseFloat(st.style.left) + 17 + chip.offsetWidth > view.w - 6);   // ozek zaslon: oznaka na levi strani točke
+}
 function texts() {
   const i = Math.round(pos), r = rows[i], zivo = mode === 'zivo';
   $('verdict').textContent = verdict(r);
@@ -200,9 +210,7 @@ function texts() {
   let m = null, sub;
   if (!zivo && r.izm != null) { m = r.izm; sub = 'izmerjeno, Rečica'; }
   if (zivo && !i && live) { m = live.t; sub = `izmerjeno ob ${clock(live.at)}`; }
-  $('st').hidden = false; $('st').classList.toggle('model', m == null);
-  $('st-t').textContent = m != null ? dec(m) : whole(r.c[0]);
-  $('st-s').textContent = m != null ? sub : 'model, Rečica';
+  point(m != null ? {t: m, sub} : {model: r.c[0]});
   const dl = a => a.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
   const meas = m != null ? [['Rečica, 366 m', dec(m)]] : [];
   if (zivo && !i && drsi) for (const [k, n] of [['gornji_grad', 'Gornji Grad, 428 m'], ['crnivec', 'Črnivec, 903 m']]) {
@@ -264,23 +272,25 @@ function ticks() {
   const n = rows.length - 1;
   $('ticks').innerHTML = rows.map((r, i) => +r.t.slice(11, 13) % 6 ? '' : `<span style="left:${i / n * 100}%">${+r.t.slice(11, 13)} h</span>`).join('');
 }
+const FLAT = {z: [0, 3000], c: [0, 0], izoterma: null, sneg: null, megla: null, fogA: 0};
 function fail(msg) {
   rows = []; hr.disabled = $('play').disabled = true; $('verdict').textContent = msg; $('when').textContent = 'Ni podatkov';
   $('edge').hidden = true; $('st').hidden = true; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+  if (tab) { mono = true; draw(FLAT); point(live && {t: live.t, sub: `izmerjeno ob ${clock(live.at)}`}); }   // relief ostane, a brez barv temperature
   for (const id of ['f-meas', 'f-mod', 'f-meas-n', 'f-mod-n', 'f-fog', 'ticks', 'lg-num']) $(id).textContent = '';
 }
 async function choose(m) {
   if (playing) setPlay(false);
-  cancelAnimationFrame(raf); mode = m; lowRes = false;
+  cancelAnimationFrame(raf); mode = m; lowRes = mono = false;
   document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m));
   let start = 0;
   if (m === 'zivo') {
     const i = F ? F.ure.findIndex(u => u.t === nowKey()) : -1;
     $('note').textContent = F ? `Napoved modela je bila prenesena ${when0(F.izdano)}.` : '';
-    if (i < 0 || F.ure.length - i < 2) return fail(F ? 'Napoved je zastarela, zato je ne prikazujem. Primera spodaj delujeta.' : 'Napovedi ni mogoče naložiti. Poskusite znova pozneje.');
+    if (i < 0 || F.ure.length - i < 2) return fail(F ? 'Napoved je zastarela, zato je ne prikazujem.' + (compact ? '' : ' Primera spodaj delujeta.') : 'Napovedi ni mogoče naložiti. Poskusite znova pozneje.');
     rows = F.ure.slice(i, i + 25);
   } else {
-    try { P = P || await get('primeri.json'); } catch (e) { return fail('Primera ni mogoče naložiti. Poskusite znova pozneje.'); }
+    try { P = P || await get(DIR + 'primeri.json'); } catch (e) { return fail('Primera ni mogoče naložiti. Poskusite znova pozneje.'); }
     if (mode !== m) return;
     rows = P.primeri[m].ure; start = P.primeri[m].zacetek;
     $('note').textContent = 'To ni trenutno vreme. Barve so arhivski izračun modela za ta dan, točka na dnu je takratna meritev postaje.';
@@ -292,31 +302,39 @@ const when0 = iso => { const p = {timeZone: 'Europe/Ljubljana', day: 'numeric', 
 async function get(u) { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }
 
 async function measure() {
+  if (compact) {                                    // naslovnica meritev že ima (dogodek wx:obs v app.js)
+    const o = window.__wxObs; live = o && fresh(o.t) ? {t: o.temp, at: o.t} : null;
+    return remeasured();
+  }
   const [a, b] = await Promise.allSettled([get(API + '/current'), get(API + '/crnivec-drsi')]);
   const o = a.value && a.value.observations && a.value.observations[0], t = o && o.metric && o.metric.temp;
   live = typeof t === 'number' && fresh(o.obsTimeUtc) ? {t, at: o.obsTimeUtc} : null;
   drsi = b.value && b.value.ok ? b.value.postaje : null;
-  if (mode === 'zivo' && rows.length) {
-    if (rows[0].t !== nowKey() && !playing && Math.round(pos) === 0) return choose('zivo');
-    texts();
-  }
+  remeasured();
+}
+function remeasured() {
+  if (mode !== 'zivo' || !R) return;
+  if (!rows.length || (rows[0].t !== nowKey() && !playing && Math.round(pos) === 0)) return choose('zivo');
+  texts();
 }
 
 hr.addEventListener('input', () => { if (playing) { playing = false; setPlay.t && clearTimeout(setPlay.t); $('play').setAttribute('aria-label', 'Predvajaj 24 ur'); $('play-ic').setAttribute('d', 'M7 4.5v15l12-7.5z'); } glide(+hr.value); });
 $('play').addEventListener('click', () => setPlay(!playing));
 document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => choose(b.dataset.mode)));
 document.addEventListener('visibilitychange', () => { if (document.hidden) { if (playing) setPlay(false); } else measure(); });
-setInterval(() => { if (!document.hidden) measure(); }, 5 * 60e3);
+if (compact) document.addEventListener('wx:obs', measure);
+else setInterval(() => { if (!document.hidden) measure(); }, 5 * 60e3);
 
 (async () => {
-  const [r, f] = await Promise.allSettled([get('relief.json'), get('napoved.json')]);
+  const [r, f] = await Promise.allSettled([get(DIR + 'relief.json'), get(DIR + 'napoved.json')]);
   if (!r.value) return fail('Reliefa ni mogoče naložiti. Poskusite znova pozneje.');
   R = r.value; F = f.value; prepare(); layout();
   const g = F && F.pravila;
   if (g) $('rules').textContent = `Megla je sklep iz modela, ne meritev. Narišem jo, kadar je razlika do rosišča pri tleh največ ${g.rosisce_c}\u00a0°C, veter do ${g.veter_kmh}\u00a0km/h in inverzija vsaj ${String(g.inverzija_c).replace('.', ',')}\u00a0°C. Sega do prve modelske plasti, ki je toplejša od dna, zato je narisana meja zgornja ocena. Pragovi še niso preverjeni z opazovanji.`;
   let w = view.w;
-  new ResizeObserver(() => { if (stage.clientWidth !== w) { w = stage.clientWidth; layout(); if (rows.length) paint(true); } }).observe(stage);
+  new ResizeObserver(() => { if (stage.clientWidth && stage.clientWidth !== w) { w = stage.clientWidth; layout(); if (rows.length) paint(true); else choose(mode); } }).observe(stage);
   const q = new URLSearchParams(location.search).get('dan');
+  if (compact) return measure();
   await choose(q === 'inverzija' || q === 'obicajen' ? q : 'zivo');
   measure();
 })();

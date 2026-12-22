@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-tools/test_relief.py — test prototipa »Živi relief« (lab/zivi-relief/): sklepi ostanejo isti kot v winter_engine.py,
+tools/test_relief.py — test strani »Živi relief« (/zivi-relief/) in kartice na naslovnici: sklepi ostanejo isti kot v winter_engine.py,
 megla ne sega v toplejši zrak, datoteka reliefa ostane majhna, stran ne zlije meritve in modela.
 
 Usage:  python3 tools/test_relief.py
@@ -77,8 +77,28 @@ assert not any("izm" in x for x in N["ure"]), "napoved ne sme nositi »meritve«
 # 6) stran: vir, poudarjene višine, oznake, samo api.meteorec.si
 html, js = read("index.html"), read("relief.js")
 for s in ("Copernicus GLO-30 DEM", "© DLR e.V. 2010–2014", "© Airbus Defence and Space GmbH 2014–2018",
-          "višine so poudarjene 1,5-krat", "noindex", "Megla je sklep"):
+          "višine so poudarjene 1,5-krat", "Megla je sklep"):
     assert s in html, s
+assert "noindex" not in html and "@" + "KRATKO" not in html
 assert "ne meritev" in js and "prefers-reduced-motion" in js
 assert "https://api.meteorec.si" in js and "workers.dev" not in js + html and "open-meteo.com" not in js
+
+# 7) naslovnica: pečata sta sveža (Cloudflare hrani .js/.css leto dni), kartica loči meritev in model, koda je lena
+import generate_zivi_relief_page as gp  # noqa: E402
+with open(gp.HOME, encoding="utf-8") as f:
+    home = f.read()
+assert gp.stamp_home(home) == home, "poženi python3 tools/generate_zivi_relief_page.py"
+for n in ("relief.js", "stage.css", "relief.css"):
+    assert gp.ver(n) in html, n
+assert "Izmerjena je samo točka v Rečici" in home and "megla je sklep" in home
+assert '<script src="/zivi-relief/' not in home
+
+# 8) povzetek: predznak, ednina razpona, brez inverzije
+def nap(c0, c1, inv):
+    return {"izdano": "2026-12-22T16:38+00:00", "ure": [{"t": "2026-12-23T06:00", "z": [366, 1500], "c": [c0, c1], "izoterma": 1234, "inv": inv}]}
+
+
+k = gp.kratko(nap(-6.2, 3.8, 10.0))
+assert "17.38" in k and "–6" in k and "23. 12. ob 6. uri" in k and "približno 1230" in k, k
+assert "Izrazite inverzije model ne napoveduje" in gp.kratko(nap(6, -1, 0))
 print("✓ test_relief")

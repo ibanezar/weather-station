@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-tools/build_relief_lines.py — ROČNO, enkratno: črte reliefa za »Živi relief« (lab/zivi-relief/relief.json).
+tools/build_relief_lines.py — ROČNO, enkratno: črte reliefa za »Živi relief« (zivi-relief/relief.json).
 
 Geometrija (kamera, črte, vrhovi) je UVOŽENA iz tools/build_meteorec_cover.py, da sta slika za Facebook in stran
 isti relief. Brskalnik DEM-a ne prenaša: dobi višine 105 črt, zaokrožene na 2 m in zapisane kot razlike med
@@ -21,7 +21,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_meteorec_cover as cover  # noqa: E402
 
-OUT = os.path.join(cover.ROOT, "lab", "zivi-relief", "relief.json")
+OUT = os.path.join(cover.ROOT, "zivi-relief", "relief.json")
 KEEP = 2       # vsaka druga točka (4 px pri širini 1640)
 Q = 2          # korak višine v metrih
 MAX_GZ = 150_000

@@ -11498,6 +11498,13 @@ async function fetchHeroPm(){
     val.classList.remove('skel-shimmer');
   }catch(e){if(sub)sub.textContent='meritev ni dosegljiva';console.warn('PM2,5 Varpolje:',e);}
 }
+// Kartica »Živi relief«: koda in podatki (~40 kB stisnjeno) se naložijo šele, ko je kartica blizu zaslona. Meritev dobi iz window.__wxObs.
+function loadRelief(){
+  const c=document.getElementById('relief-card');if(!c)return;
+  const l=document.createElement('link');l.rel='stylesheet';l.href=c.dataset.css;
+  l.onload=()=>{const s=document.createElement('script');s.src=c.dataset.js;document.head.appendChild(s);};
+  document.head.appendChild(l);
+}
 let _hvTries=0;
 async function fetchHeroValley(){
   const el=document.getElementById('hero-valley-body');if(!el)return;
@@ -18880,6 +18887,7 @@ async function init(){
     runAdvancedOnly(()=>fetchSnowMtr());
     runAdvancedOnly(()=>fetchHeroValley());
     runAdvancedOnly(()=>fetchHeroPm());
+    runAdvancedOnly(()=>_whenVisible('relief','relief-card',loadRelief));
   },800);
 
   // ── Wave 3: secondary widgets (2.5 s) ──

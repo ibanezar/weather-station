@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N2B38HHG');</script>
+<!-- End Google Tag Manager -->
+<meta charset="UTF-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LE8PJ1HR8B"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-LE8PJ1HR8B');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Živi relief doline: inverzija in temperatura po višini</title>
+<link rel="canonical" href="https://meteorec.si/zivi-relief/">
+<link rel="alternate" hreflang="sl" href="https://meteorec.si/zivi-relief/">
+<link rel="alternate" hreflang="x-default" href="https://meteorec.si/zivi-relief/">
+<meta name="description" content="Relief Zgornje Savinjske doline, obarvan po temperaturi na višini: inverzija, ničta izoterma, meja sneženja in megla za 24 ur naprej, z živo meritvijo postaje v Rečici.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Filip Eremita">
+<meta name="theme-color" content="#081428">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://meteorec.si/zivi-relief/">
+<meta property="og:site_name" content="Meteorec">
+<meta property="og:title" content="Živi relief doline: inverzija in temperatura po višini">
+<meta property="og:description" content="Relief Zgornje Savinjske doline, obarvan po temperaturi na višini: inverzija, ničta izoterma, meja sneženja in megla za 24 ur naprej, z živo meritvijo postaje v Rečici.">
+<meta property="og:image" content="https://meteorec.si/og/zivi-relief.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="sl_SI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Živi relief doline: inverzija in temperatura po višini">
+<meta name="twitter:description" content="Relief Zgornje Savinjske doline, obarvan po temperaturi na višini: inverzija, ničta izoterma, meja sneženja in megla za 24 ur naprej, z živo meritvijo postaje v Rečici.">
+<meta name="twitter:image" content="https://meteorec.si/og/zivi-relief.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","@id":"https://meteorec.si/zivi-relief/","name":"\u017divi relief doline: inverzija in temperatura po vi\u0161ini","description":"Relief Zgornje Savinjske doline, obarvan po temperaturi na vi\u0161ini: inverzija, ni\u010dta izoterma, meja sne\u017eenja in megla za 24 ur naprej, z \u017eivo meritvijo postaje v Re\u010dici.","url":"https://meteorec.si/zivi-relief/","image":"https://meteorec.si/og/zivi-relief.jpg","inLanguage":"sl","isPartOf":{"@id":"https://meteorec.si/#website"},"about":{"@type":"Place","name":"Rečica ob Savinji","sameAs":["https://www.wikidata.org/wiki/Q969326", "https://en.wikipedia.org/wiki/Re%C4%8Dica_ob_Savinji"],"geo":{"@type":"GeoCoordinates","latitude":46.325779,"longitude":14.921137,"elevation":366}},"datePublished":"2026-12-22","dateModified":"2026-12-22"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Meteorec","item":"https://meteorec.si/"},{"@type":"ListItem","position":2,"name":"\u017divi relief"}]}
+</script>
+<link rel="stylesheet" href="/fonts/fonts.css?v=c490d62a">
+<link rel="stylesheet" href="/zivi-relief/stage.css?v=d3e2b033">
+<link rel="stylesheet" href="/zivi-relief/relief.css?v=d1e9db4d">
+<link rel="preload" href="/zivi-relief/relief.json" as="fetch" crossorigin>
+<script src="/zivi-relief/relief.js?v=4a35cfde" defer></script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N2B38HHG"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<header class="top">
+  <a class="logo" href="/"><img src="/logo.svg" width="30" height="30" alt=""><span>Meteo<b>rec</b></span></a>
+  <nav aria-label="Glavna navigacija"><a href="/">Vreme v živo</a><a href="/zima/">Zima</a></nav>
+</header>
+<main>
+  <div class="head">
+    <nav class="crumbs" aria-label="Drobtine"><a href="/">Meteorec</a> › <span aria-current="page">Živi relief</span></nav>
+    <h1>Tu spodaj je drugače.</h1>
+    <p class="verdict" id="zr-verdict" aria-live="polite">Nalagam podatke …</p>
+  </div>
+
+  <div class="zr-stage" id="zr-stage">
+    <canvas id="zr-cv" role="img" aria-label="Relief Zgornje Savinjske doline proti severozahodu, obarvan po temperaturi na višini."></canvas>
+    <div class="zr-peak" id="zr-pk0" hidden></div>
+    <div class="zr-peak" id="zr-pk1" hidden></div>
+    <div class="zr-edge" id="zr-edge" hidden></div>
+    <div class="zr-st" id="zr-st" hidden><i class="zr-dot"></i><span class="zr-chip"><b id="zr-st-t"></b><small id="zr-st-s"></small></span></div>
+  </div>
+
+  <div class="panel">
+    <div class="time">
+      <button type="button" class="play" id="zr-play" aria-label="Predvajaj 24 ur" disabled>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path id="zr-play-ic" d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>
+      </button>
+      <div class="track">
+        <label for="zr-hr" id="zr-when">&nbsp;</label>
+        <input type="range" id="zr-hr" min="0" max="24" step="1" value="0" disabled>
+        <div class="ticks" id="zr-ticks" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="legend">
+      <span class="lg-name">Barva črt: temperatura na tej višini (model)</span>
+      <div class="lg-bar" id="zr-lg-bar"></div>
+      <div class="lg-num" id="zr-lg-num"></div>
+    </div>
+
+    <div class="modes" role="group" aria-label="Prikazani podatki">
+      <button type="button" data-mode="zivo" aria-pressed="true">Zdaj in 24 ur</button>
+      <button type="button" data-mode="inverzija" aria-pressed="false">Inverzija, 3. 12. 2026</button>
+      <button type="button" data-mode="obicajen" aria-pressed="false">Običajen dan, 23. 11. 2026</button>
+    </div>
+    <p class="note" id="zr-note"></p>
+  </div>
+
+  <div class="facts">
+    <section><h2>Izmerjeno</h2><dl id="zr-f-meas"></dl><p id="zr-f-meas-n"></p></section>
+    <section><h2>Po modelu</h2><dl id="zr-f-mod"></dl><p id="zr-f-mod-n"></p></section>
+    <section><h2>Megla je sklep</h2><p id="zr-f-fog"></p></section>
+  </div>
+
+  <section class="about">
+    <h2>Naslednjih 24 ur na kratko</h2>
+    <p>Po napovedi modela, preneseni 22. 12. ob 17.38, bo v 24 urah na dnu doline od 1 do 7 °C, na višini 1500 m pa od 0 do 1 °C. Inverzija bo najizrazitejša 23. 12. ob 4. uri, ko bo zrak nad dolino do 1 °C toplejši kot na dnu. Ničta izoterma bo od 1460 do 1580 m.</p>
+    <h2>Kaj gledate</h2>
+    <p>Pogled čez Rečico ob Savinji proti severozahodu. Oblika hribov je resnična, <strong>višine so poudarjene 1,5-krat</strong>. Na sliki je izmerjena samo svetla točka na dnu: temperatura zunanjega zraka na postaji IREICA1. Barve pobočij so <strong>model</strong> (Open-Meteo): temperatura pri tleh in na treh višinah v prostem zraku, vmes je prehod enakomeren. Tik ob pobočju je lahko drugače.</p>
+    <p id="zr-rules"></p>
+    <p>Ničta izoterma je višina, nad katero je po modelu pod lediščem. Ko so napovedane padavine, je namesto nje narisana <a href="/zima/meja-snezenja/">meja sneženja</a>.</p>
+    <p class="src">Relief: Copernicus GLO-30 DEM, © DLR e.V. 2010–2014 in © Airbus Defence and Space GmbH 2014–2018. Napoved: Open-Meteo. Meritvi v Gornjem Gradu in na Črnivcu: DRSI. To ni uradna napoved.</p>
+    <noscript><p>Za prikaz reliefa je potreben JavaScript. Trenutno vreme je na <a href="/">naslovnici</a>.</p></noscript>
+    <p>Sorodno: <a href="/zima/nad-meglo/">nad meglo</a>, <a href="/jutro-v-dolini/">jutro v dolini</a>, <a href="/vreme-v-gorah/">vreme v gorah</a>.</p>
+  </section>
+</main>
+  <footer class="site-foot">
+    <span>© 2026 Meteorec · Rečica ob Savinji</span>
+    <span><a href="/">Vreme v živo</a> · <a href="/blog/">Blog</a> · <a href="/vreme/">Arhiv</a> · <a href="/vreme/mesec/">Po mesecih</a> · <a href="/podatki/">Podatki</a> · <a href="/vreme-recica-ob-savinji/">Vreme Rečica ob Savinji</a> · <a href="/vreme-zgornja-savinjska-dolina/">Vreme Zgornja Savinjska dolina</a> · <a href="/tocnost-napovedi/">Točnost napovedi</a></span>
+  </footer>
+</body>
+</html>
