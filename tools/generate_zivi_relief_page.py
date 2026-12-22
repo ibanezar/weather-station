@@ -20,13 +20,14 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_relief_napoved as rn  # noqa: E402
 import generate_seo_pages as seo  # noqa: E402
+import relief_kraji as rk  # noqa: E402
 from winter_engine import LOCAL_TZ  # noqa: E402
 
 URL = "/zivi-relief/"
 PUBLISHED = "2026-12-22"
 TITLE = "Živi relief doline: inverzija in temperatura po višini"
 DESC = ("Relief Zgornje Savinjske doline, obarvan po temperaturi na višini: inverzija, ničta izoterma, meja sneženja "
-        "in megla za 24 ur naprej, z živo meritvijo postaje v Rečici.")
+        "in megla za 24 ur, tudi za Mozirje, Ljubno, Luče in Solčavo.")
 OG = f"{seo.SITE}/og/zivi-relief.jpg"
 HOME = os.path.join(seo.ROOT, "index.html")
 
@@ -83,10 +84,16 @@ MAIN = """<main>
     <p class="verdict" id="zr-verdict" aria-live="polite">Nalagam podatke …</p>
   </div>
 
+  <div class="places" role="group" aria-label="Kraj">
+@KRAJI@
+  </div>
+
   <div class="zr-stage" id="zr-stage">
     <canvas id="zr-cv" role="img" aria-label="Relief Zgornje Savinjske doline proti severozahodu, obarvan po temperaturi na višini."></canvas>
     <div class="zr-peak" id="zr-pk0" hidden></div>
     <div class="zr-peak" id="zr-pk1" hidden></div>
+    <div class="zr-peak" id="zr-pk2" hidden></div>
+    <div class="zr-peak" id="zr-pk3" hidden></div>
     <div class="zr-edge" id="zr-edge" hidden></div>
     <div class="zr-st" id="zr-st" hidden><i class="zr-dot"></i><span class="zr-chip"><b id="zr-st-t"></b><small id="zr-st-s"></small></span></div>
   </div>
@@ -109,7 +116,7 @@ MAIN = """<main>
       <div class="lg-num" id="zr-lg-num"></div>
     </div>
 
-    <div class="modes" role="group" aria-label="Prikazani podatki">
+    <div class="modes" id="zr-modes" role="group" aria-label="Prikazani podatki">
       <button type="button" data-mode="zivo" aria-pressed="true">Zdaj in 24 ur</button>
       <button type="button" data-mode="inverzija" aria-pressed="false">Inverzija, 3. 12. 2026</button>
       <button type="button" data-mode="obicajen" aria-pressed="false">Običajen dan, 23. 11. 2026</button>
@@ -124,10 +131,10 @@ MAIN = """<main>
   </div>
 
   <section class="about">
-    <h2>Naslednjih 24 ur na kratko</h2>
+    <h2>Naslednjih 24 ur na kratko: Rečica ob Savinji</h2>
     <p>@KRATKO@</p>
     <h2>Kaj gledate</h2>
-    <p>Pogled čez Rečico ob Savinji proti severozahodu. Oblika hribov je resnična, <strong>višine so poudarjene 1,5-krat</strong>. Na sliki je izmerjena samo svetla točka na dnu: temperatura zunanjega zraka na postaji IREICA1. Barve pobočij so <strong>model</strong> (Open-Meteo): temperatura pri tleh in na treh višinah v prostem zraku, vmes je prehod enakomeren. Tik ob pobočju je lahko drugače.</p>
+    <p><span id="zr-view">Pogled čez Rečico ob Savinji proti severozahodu.</span> Oblika hribov je resnična, <strong>višine so poudarjene 1,5-krat</strong>. Izmerjena je samo polna svetla točka na dnu, in to v dveh krajih: temperatura zunanjega zraka v Rečici (postaja IREICA1) in v Gornjem Gradu (cestna postaja DRSI). Drugod je točka votla in kaže model. Barve pobočij so <strong>model</strong> (Open-Meteo): temperatura pri tleh in na treh višinah v prostem zraku, vmes je prehod enakomeren. Tik ob pobočju je lahko drugače.</p>
     <p id="zr-rules"></p>
     <p>Ničta izoterma je višina, nad katero je po modelu pod lediščem. Ko so napovedane padavine, je namesto nje narisana <a href="/zima/meja-snezenja/">meja sneženja</a>.</p>
     <p class="src">Relief: Copernicus GLO-30 DEM, © DLR e.V. 2010–2014 in © Airbus Defence and Space GmbH 2014–2018. Napoved: Open-Meteo. Meritvi v Gornjem Gradu in na Črnivcu: DRSI. To ni uradna napoved.</p>
@@ -135,6 +142,11 @@ MAIN = """<main>
     <p>Sorodno: <a href="/zima/nad-meglo/">nad meglo</a>, <a href="/jutro-v-dolini/">jutro v dolini</a>, <a href="/vreme-v-gorah/">vreme v gorah</a>.</p>
   </section>
 </main>"""
+
+
+def gumbi():
+    return "\n".join(f'    <button type="button" data-kraj="{i}" aria-pressed="{"true" if i == "recica" else "false"}">{n}</button>'
+                     for i, n in [("recica", "Rečica")] + [(k["id"], k["ime"].replace(" ob Savinji", "")) for k in rk.kraji()])
 
 
 def page(nap):
@@ -185,7 +197,7 @@ def page(nap):
   <a class="logo" href="/"><img src="/logo.svg" width="30" height="30" alt=""><span>Meteo<b>rec</b></span></a>
   <nav aria-label="Glavna navigacija"><a href="/">Vreme v živo</a><a href="/zima/">Zima</a></nav>
 </header>
-{MAIN.replace('@' + 'KRATKO@', kratko(nap))}
+{MAIN.replace('@' + 'KRATKO@', kratko(nap)).replace('@' + 'KRAJI@', gumbi())}
 {seo.footer_html()}
 </body>
 </html>

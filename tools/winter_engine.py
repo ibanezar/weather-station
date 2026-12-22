@@ -534,7 +534,7 @@ def om_wait_seconds(headers, default, now=None):
     return min(60, max(1, sec + 1))
 
 
-def fetch_open_meteo_retry(sleep=None):
+def fetch_open_meteo_retry(sleep=None, kraji=None):
     """fetch_open_meteo() s ponovnimi poskusi (isti vzorec kot gobe_model.fetch_forecast). 25. 11. 2026 je en sam
     »handshake operation timed out« pustil crnivec.si in /zima/ en dan na podatkih z 24. 11. Po zadnjem poskusu
     vrže zadnjo napako naprej (main() jo ujame in obdrži stari winter-data.json)."""
@@ -543,7 +543,7 @@ def fetch_open_meteo_retry(sleep=None):
     last = None
     for i in range(len(OM_RETRY_DELAYS_S) + 1):
         try:
-            return fetch_open_meteo()
+            return fetch_open_meteo(kraji) if kraji else fetch_open_meteo()
         except Exception as e:  # URLError, TimeoutError, JSONDecodeError, …
             last = e
             if i < len(OM_RETRY_DELAYS_S):
@@ -555,14 +555,16 @@ def fetch_open_meteo_retry(sleep=None):
     raise last
 
 
-def fetch_open_meteo():
+def fetch_open_meteo(kraji=None):
+    """Postaja (slovar) ali, če so podani `kraji` (lat, lon, elev), seznam odgovorov v istem vrstnem redu."""
     hourly_vars = ["temperature_2m", "dew_point_2m", "cloud_cover", "wind_speed_10m",
                    "precipitation", "freezing_level_height", "precipitation_probability"]
     for hpa in INVERSION_LEVELS_HPA:
         hourly_vars += [f"temperature_{hpa}hPa", f"geopotential_height_{hpa}hPa",
                         f"wind_speed_{hpa}hPa"]  # veter po višini: /vreme-v-gorah/ (compute_mountains)
     params = urllib.parse.urlencode({
-        "latitude": LAT, "longitude": LON,
+        **({k: ",".join(str(t[s]) for t in kraji) for k, s in (("latitude", "lat"), ("longitude", "lon"), ("elevation", "elev"))}
+           if kraji else {"latitude": LAT, "longitude": LON}),
         "hourly": ",".join(hourly_vars),
         "timezone": "Europe/Ljubljana",
         "forecast_days": DAILY_FORECAST_DAYS + 1,  # +1 rezerve, da idx_now sredi dneva ne odreže zadnjega dne
@@ -1038,7 +1040,7 @@ def compute_mountains(hourly, times, idx_now):
 
 # ── Skupna ocena inverzije (heating_index + fog) ─────────────────────────
 
-def compute_inversion_profile(hourly, i):
+def compute_inversion_profile(hourly, i, elev=ELEV):
     """Vrne (inversion_top_m, inversion_strength_c) za eno uro. Sestavi profil
     postaja (2 m) -> 925 -> 850 -> 700 hPa in poišče najvišjo točko, do katere
     temperatura z višino NE pada (inverzija/izotermija) — to je ocenjena
@@ -1047,7 +1049,7 @@ def compute_inversion_profile(hourly, i):
     t2m = hval(hourly, "temperature_2m", i)
     if t2m is None:
         return None, None
-    profile = [(ELEV, t2m)]
+    profile = [(elev, t2m)]
     for hpa in INVERSION_LEVELS_HPA:
         h = hval(hourly, f"geopotential_height_{hpa}hPa", i)
         t = hval(hourly, f"temperature_{hpa}hPa", i)
@@ -1063,7 +1065,7 @@ def compute_inversion_profile(hourly, i):
             strength = max(strength, t - base_t)
         else:
             break
-    return (round(top_h) if strength > 0 else ELEV), round(strength, 1)
+    return (round(top_h) if strength > 0 else elev), round(strength, 1)
 
 
 def hour_heating_category(hourly, i):

@@ -15,7 +15,9 @@ const MEAS_MAX_MIN = 40;              // starejša meritev ni »zdaj« (enako ko
 // Hladno → toplo. Znamčni cian (#22d3ee) ni barva podatka, zato ga tu ni.
 const RAMP = [[0,[42,100,238]],[.26,[104,98,248]],[.48,[172,104,240]],[.68,[238,124,190]],[.86,[255,176,130]],[1,[255,233,176]]];
 
-let R, F, P, view, tab, dom = [0, 12], mode = 'zivo', rows = [], pos = 0, live = null, drsi = null;
+let R, F, P, K, kraj = 'recica', izbran = 'recica', view, tab, dom = [0, 12], mode = 'zivo', rows = [], pos = 0, live = null, drsi = null;
+const RECICA = {ime: 'Rečica', loc: 'Rečici', pogled: $('view').textContent, fx: 750};   // relief.json teh polj nima
+const shramba = {};                   // že naloženi reliefi krajev
 let raf = 0, playing = false, lowRes = false, cost = 0, mono = false;
 
 const mix = (a, b, t) => a + (b - a) * t;
@@ -44,10 +46,11 @@ const projY = (d, z) => R.horizon + R.focal * (R.cam - (z - R.elev) * R.ve) / d;
 // Senca pobočij se izračuna enkrat: svetloba z leve, nekaj je pride tudi od gledalca, da osojna pobočja niso črna.
 function prepare() {
   const n = R.z[0].length, K = R.z.length;
+  R.top = 0;
   tab = R.z.map((dz, k) => {
     const z = new Float32Array(n), y = new Float32Array(n);
     let a = 0;
-    for (let i = 0; i < n; i++) { a += dz[i]; z[i] = a * R.q; y[i] = projY(R.d[k], z[i]); }
+    for (let i = 0; i < n; i++) { a += dz[i]; z[i] = a * R.q; R.top = Math.max(R.top, z[i]); y[i] = projY(R.d[k], z[i]); }
     return {d: R.d[k], z, y, sh: new Float32Array(n)};
   });
   for (let k = 0; k < K; k++) {
@@ -65,7 +68,7 @@ function prepare() {
 // Za vsako točko platna: višina, razdalja, senca in greben (spredaj proti ozadju). Odvisno samo od velikosti odra, ne od ure.
 function raster(q) {
   const W = Math.round(view.w * q), H = Math.round(view.h * q), k = view.s * q, N = W * H;
-  const g = {q, W, H, z: new Float32Array(N), d: new Float32Array(N), sh: new Float32Array(N), gr: new Float32Array(N), a: new Uint8Array(N), img: ctx.createImageData(W, H)};
+  const g = {q, W, H, z: new Float32Array(N), d: new Float32Array(N), sh: new Float32Array(N), gr: new Float32Array(N), a: new Uint8Array(N), cut: new Uint8Array(N), img: ctx.createImageData(W, H)};
   const last = tab[0].z.length - 2;
   for (let x = 0; x < W; x++) {
     const cx = Math.max(0, Math.min(last + .999, (view.x0 + (x + .5) / k - R.x0) / R.dx)), c = cx | 0, u = cx - c;
@@ -78,6 +81,8 @@ function raster(q) {
         for (let y = base - 1; y >= from; y--) {
           const t = y0 > y1 ? Math.max(0, Math.min(1, (y0 - y - .5) / (y0 - y1))) : 1, i = y * W + x;
           g.z[i] = z0 + (z1 - z0) * t; g.d[i] = d0 + (L.d - d0) * t; g.sh[i] = s0 + (s1 - s0) * t; g.a[i] = 255;
+          // pod prvim prerezom ni terena: temen rob, ki se izgubi v ozadje (brez izoterme in megle)
+          if (!j) { g.cut[i] = 1; g.sh[i] = .2; g.a[i] = 255 * Math.max(0, 1 - (y - y1) / (70 * k)); }
         }
         // rob proti nebu: delna pokritost namesto stopnic
         top = Math.min(top, from);
@@ -89,6 +94,7 @@ function raster(q) {
   // strmina višine na točko (za enako debelo mejo) in svetel rob grebena, za katerim je ozadje precej dlje
   for (let y = 1; y < H; y++) for (let x = 1; x < W; x++) {
     const i = y * W + x; if (!g.a[i]) continue;
+    if (g.cut[i]) { g.gr[i] = 1e-6; continue; }
     let e = 1; const same = j => g.a[j] && Math.abs(g.d[j] - g.d[i]) < g.d[i] * .03;
     for (const j of [i - 1, i + 1, i - W, i + W]) if (same(j)) e = Math.max(e, Math.abs(g.z[i] - g.z[j]));
     g.gr[i] = e;
@@ -104,23 +110,28 @@ const buf = () => {
 function layout() {
   // višino odra določa CSS (brez skoka ob nalaganju); ozek zaslon pokaže ožji izrez okoli postaje
   const w = stage.clientWidth, h = stage.clientHeight, s = h / (Y1 - Y0), vw = w / s;
-  const x0 = mix(750, R.w / 2, Math.max(0, Math.min(1, (vw - 620) / 1000))) - vw / 2;
+  const x0 = mix(R.fx, R.w / 2, Math.max(0, Math.min(1, (vw - 620) / 1000))) - vw / 2;
   view = {w, h, s, x0, bufs: {}, dpr: Math.min(2, devicePixelRatio || 1)};
   place($('st'), R.sx, projY(R.sd, R.elev));
-  R.peaks.forEach((p, i) => {
-    const e = $('pk' + i);
+  const boxes = [];
+  for (let i = 0; i < 4; i++) {
+    const e = $('pk' + i), p = R.peaks[i];
+    if (!p) { e.hidden = true; continue; }
     e.innerHTML = `<b>${p.name}</b> ${p.h} m`;
     const x = (p.x - x0) * s; e.hidden = x < 4 || x > w - 4;
     const half = e.offsetWidth / 2, cx = Math.max(half + 8, Math.min(w - half - 8, x));
     e.style.left = cx + 'px'; e.style.top = (p.y - Y0) * s - 3 + 'px';
     e.style.setProperty('--tick', x - cx + half + 'px');
-  });
+    if (e.hidden) continue;
+    if (boxes.some(([l, r]) => cx - half < r + 8 && cx + half > l - 8)) e.hidden = true;   // napisa bi se prekrila
+    else boxes.push([cx - half, cx + half]);
+  }
 }
 function place(e, X, Y) { e.style.left = (X - view.x0) * view.s + 'px'; e.style.top = (Y - Y0) * view.s + 'px'; }
 
 const HAZE = [46, 44, 92], FOG = [158, 178, 224], EDGE = [244, 248, 255];
 function draw(r) {
-  const t0 = performance.now(), g = buf(), {W, H, z, d, sh, gr, a, img} = g, out = img.data;
+  const t0 = performance.now(), g = buf(), {W, H, z, d, sh, gr, a, cut, img} = g, out = img.data;
   if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
   const lut = new Uint8Array(3000 * 3);             // barva po višini (1 m)
   for (let i = 0; i < 3000; i++) { const c = mono ? [124, 138, 166] : ramp((tempAt(r, i) - dom[0]) / (dom[1] - dom[0])); lut[i * 3] = c[0]; lut[i * 3 + 1] = c[1]; lut[i * 3 + 2] = c[2]; }
@@ -131,7 +142,7 @@ function draw(r) {
     const Z = z[i], D = d[i], s = sh[i], l = (Z | 0) * 3, h = Math.min(.5, Math.max(0, (D - 9000) / 50000));
     let R1 = lut[l] * s, G1 = lut[l + 1] * s, B1 = lut[l + 2] * s;
     R1 += (HAZE[0] - R1) * h; G1 += (HAZE[1] - G1) * h; B1 += (HAZE[2] - B1) * h;
-    if (Z < fogZ) {                                 // pot pogleda skozi plast megle
+    if (Z < fogZ && !cut[i]) {                                 // pot pogleda skozi plast megle
       const f = fogA * .92 * (1 - Math.exp(-D * (fogZ - Z) / (eye - Z) / 900)), v = .84 + .16 * s;
       R1 += (FOG[0] * v - R1) * f; G1 += (FOG[1] * v - G1) * f; B1 += (FOG[2] * v - B1) * f;
     }
@@ -184,7 +195,7 @@ const fresh = iso => { const a = (Date.now() - new Date(iso)) / 6e4; return a > 
 
 function setDomain() {
   let lo = 99, hi = -99;
-  for (const r of rows) for (const z of [366, 800, 1200, 1600, 2000, 2400]) { const t = tempAt(r, z); lo = Math.min(lo, t); hi = Math.max(hi, t); }
+  for (const r of rows) for (const z of [R.elev, 800, 1200, 1600, 2000, 2400]) { const t = tempAt(r, z); lo = Math.min(lo, t); hi = Math.max(hi, t); }
   lo = Math.floor(lo); hi = Math.ceil(hi);
   if (hi - lo < MIN_SPAN) { const m = Math.round((lo + hi) / 2); lo = m - MIN_SPAN / 2; hi = m + MIN_SPAN / 2; }
   dom = [lo, hi];
@@ -194,6 +205,7 @@ function setDomain() {
 }
 function verdict(r) {
   const j = r.c.indexOf(Math.max(...r.c)), up = tempAt(r, 1500);
+  if (r.inv >= 1 && r.z[j] - r.z[0] < 200) return `Hladen zrak je samo pri tleh. Po modelu je na dnu ${whole(r.c[0])}, na višini ${metres(r.z[j])} ${whole(r.c[j])}, na 1500 m pa ${whole(up)}.`;   // Solčava
   if (r.inv >= 1) return `Zgoraj je topleje kot v dolini. Po modelu je na dnu ${whole(r.c[0])}, na višini ${metres(r.z[j])} pa ${whole(r.c[j])}.`;
   if (r.c[0] - up < 2) return `Dolina in pobočja so skoraj enako topli. Po modelu je na dnu ${whole(r.c[0])}, na višini 1500 m pa ${whole(up)}.`;
   return `Z višino se hladi, kot je običajno. Po modelu je na dnu ${whole(r.c[0])}, na višini 1500 m pa ${whole(up)}.`;
@@ -202,9 +214,15 @@ function point(p) {
   $('st').hidden = !p; if (!p) return;
   $('st').classList.toggle('model', p.t == null);
   $('st-t').textContent = p.t != null ? dec(p.t) : whole(p.model);
-  $('st-s').textContent = p.t != null ? p.sub : 'model, Rečica';
+  $('st-s').textContent = p.t != null ? p.sub : 'model, ' + R.ime;
   const st = $('st'), chip = st.querySelector('.zr-chip');
   st.classList.toggle('left', parseFloat(st.style.left) + 17 + chip.offsetWidth > view.w - 6);   // ozek zaslon: oznaka na levi strani točke
+}
+// Lastna meritev kraja: Rečica (IREICA1) in Gornji Grad (cestna postaja DRSI); drugi kraji je nimajo.
+function own() {
+  if (kraj === 'recica') return live && {t: live.t, sub: `izmerjeno ob ${clock(live.at)}`};
+  const s = kraj === 'gornji-grad' && drsi && drsi.gornji_grad;
+  return s && s.temp_c != null && fresh(s.ts) ? {t: s.temp_c, sub: `izmerjeno ob ${clock(s.ts)}, DRSI`} : null;
 }
 function texts() {
   const i = Math.round(pos), r = rows[i], zivo = mode === 'zivo';
@@ -212,26 +230,25 @@ function texts() {
   $('when').textContent = zivo ? (i ? `Čez ${i} h: ${when(r.t)}` : `Zdaj: ${when(r.t)}`) : when(r.t);
   hr.setAttribute('aria-valuetext', $('when').textContent);
   // točka postaje: polna = izmerjeno, votla = model
-  let m = null, sub;
-  if (!zivo && r.izm != null) { m = r.izm; sub = 'izmerjeno, Rečica'; }
-  if (zivo && !i && live) { m = live.t; sub = `izmerjeno ob ${clock(live.at)}`; }
-  point(m != null ? {t: m, sub} : {model: r.c[0]});
+  const m = zivo ? (i ? null : own()) : r.izm != null ? {t: r.izm, sub: 'izmerjeno, Rečica'} : null;
+  point(m || {model: r.c[0]});
   const dl = a => a.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
-  const meas = m != null ? [['Rečica, 366 m', dec(m)]] : [];
+  const rec = zivo ? (i || !live ? null : live.t) : r.izm, meas = rec != null ? [['Rečica, 366 m', dec(rec)]] : [];
   if (zivo && !i && drsi) for (const [k, n] of [['gornji_grad', 'Gornji Grad, 428 m'], ['crnivec', 'Črnivec, 903 m']]) {
     const s = drsi[k]; if (s && s.temp_c != null && fresh(s.ts)) meas.push([n, dec(s.temp_c)]);
   }
   $('f-meas').innerHTML = dl(meas);
   $('f-meas-n').textContent = zivo && i ? 'Za prihodnje ure meritve ni. Točka na dnu je zato votla in kaže model.'
     : !meas.length ? 'Sveže meritve ta hip ni. Točka na dnu je zato votla in kaže model.'
+    : !m ? `V ${R.loc} sveže meritve nimamo, zato je točka na dnu votla in kaže model. Zgoraj so postaje v okolici.`
     : zivo ? 'Rečica je naša postaja IREICA1, drugi dve sta cestni postaji DRSI.' : 'Urni zapis postaje IREICA1.';
-  $('f-mod').innerHTML = dl([1500, 800, 366].map(z => [z === 366 ? 'Dno doline, 366 m' : z + ' m', whole(tempAt(r, z))]));
-  const e = edgeOf(r), top = Math.max(...R.peaks.map(p => p.h));
+  $('f-mod').innerHTML = dl([1500, 800, R.elev].map(z => [z === R.elev ? `Dno doline, ${z} m` : z + ' m', whole(tempAt(r, z))]));
+  const e = edgeOf(r), top = R.top;
   $('f-mod-n').textContent = e == null ? '' : r.sneg != null ? `Padavine so napovedane, meja sneženja je približno ${metres(e)}.`
     : e > top ? `Ničta izoterma je približno ${metres(e)}, nad vrhovi, zato roba na pobočju ni.` : `Ničta izoterma je približno ${metres(e)}.`;
   $('f-fog').textContent = r.megla ? `Narisana je do približno ${metres(r.megla)}, ker je zrak pri tleh po modelu skoraj nasičen, vetra je malo in nad dnom je inverzija. Izmerjena ni; dejanska meja je lahko precej nižja.`
     : 'Za to uro ni narisana, ker je podatki modela ne podpirajo. To ni zagotovilo, da je ne bo.';
-  cv.setAttribute('aria-label', `Relief Zgornje Savinjske doline, ${when(r.t)}. ${verdict(r)}`);
+  cv.setAttribute('aria-label', `Relief Zgornje Savinjske doline, ${R.ime}, ${when(r.t)}. ${verdict(r)}`);
 }
 function paint(settled) { draw(rowAt(pos)); if (settled) { texts(); edgeLabel(rows[Math.round(pos)]); } else $('edge').hidden = true; }
 
@@ -281,8 +298,29 @@ const FLAT = {z: [0, 3000], c: [0, 0], izoterma: null, sneg: null, megla: null, 
 function fail(msg) {
   rows = []; hr.disabled = $('play').disabled = true; $('verdict').textContent = msg; $('when').textContent = 'Ni podatkov';
   $('edge').hidden = true; $('st').hidden = true; ctx.clearRect(0, 0, cv.width, cv.height);
-  if (tab) { mono = true; draw(FLAT); point(live && {t: live.t, sub: `izmerjeno ob ${clock(live.at)}`}); }   // relief ostane, a brez barv temperature
+  if (tab) { mono = true; draw(FLAT); point(own()); }   // relief ostane, a brez barv temperature
   for (const id of ['f-meas', 'f-mod', 'f-meas-n', 'f-mod-n', 'f-fog', 'ticks', 'lg-num']) $(id).textContent = '';
+}
+// Drug kraj: svoj relief in svoja napoved (napoved-kraji.json); arhivska primera sta samo za Rečico.
+async function krajNa(id) {
+  if (playing) setPlay(false);
+  const mark = () => document.querySelectorAll('[data-kraj]').forEach(b => b.setAttribute('aria-pressed', b.dataset.kraj === izbran));
+  izbran = id; mark();
+  const b = document.querySelector(`[data-kraj="${id}"]`), row = b.parentElement; row.scrollLeft = b.offsetLeft - row.offsetLeft - (row.clientWidth - b.offsetWidth) / 2;
+  const u = id === 'recica' ? '' : '-' + id;
+  const [r, f] = await Promise.allSettled([shramba[id] || get(DIR + `relief${u}.json`), u ? K || get(DIR + 'napoved-kraji.json') : shramba.F]);
+  if (izbran !== id) return;                        // medtem izbran drug kraj
+  if (!r.value) {
+    izbran = kraj; mark();
+    $('note').textContent = 'Reliefa za ta kraj ni mogoče naložiti. Poskusite znova pozneje.'; return;
+  }
+  cancelAnimationFrame(raf);
+  kraj = id; shramba[id] = R = r.value; if (u) K = f.value;
+  F = u ? K && K.kraji[id] && {izdano: K.izdano, ure: K.kraji[id]} : f.value;
+  $('modes').hidden = !!u; $('view').textContent = R.pogled;
+  history.replaceState(null, '', u ? '?kraj=' + id : location.pathname);
+  prepare(); rows = []; layout();
+  return choose('zivo');
 }
 async function choose(m) {
   if (playing) setPlay(false);
@@ -292,7 +330,7 @@ async function choose(m) {
   if (m === 'zivo') {
     const i = F ? F.ure.findIndex(u => u.t === nowKey()) : -1;
     $('note').textContent = F ? `Napoved modela je bila prenesena ${when0(F.izdano)}.` : '';
-    if (i < 0 || F.ure.length - i < 2) return fail(F ? 'Napoved je zastarela, zato je ne prikazujem.' + (compact ? '' : ' Primera spodaj delujeta.') : 'Napovedi ni mogoče naložiti. Poskusite znova pozneje.');
+    if (i < 0 || F.ure.length - i < 2) return fail(F ? 'Napoved je zastarela, zato je ne prikazujem.' + (compact || kraj !== 'recica' ? '' : ' Primera spodaj delujeta.') : 'Napovedi ni mogoče naložiti. Poskusite znova pozneje.');
     rows = F.ure.slice(i, i + 25);
   } else {
     try { P = P || await get(DIR + 'primeri.json'); } catch (e) { return fail('Primera ni mogoče naložiti. Poskusite znova pozneje.'); }
@@ -326,6 +364,7 @@ function remeasured() {
 hr.addEventListener('input', () => { if (playing) { playing = false; setPlay.t && clearTimeout(setPlay.t); $('play').setAttribute('aria-label', 'Predvajaj 24 ur'); $('play-ic').setAttribute('d', 'M7 4.5v15l12-7.5z'); } glide(+hr.value); });
 $('play').addEventListener('click', () => setPlay(!playing));
 document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => choose(b.dataset.mode)));
+document.querySelectorAll('[data-kraj]').forEach(b => b.addEventListener('click', () => krajNa(b.dataset.kraj)));
 document.addEventListener('visibilitychange', () => { if (document.hidden) { if (playing) setPlay(false); } else measure(); });
 if (compact) document.addEventListener('wx:obs', measure);
 else setInterval(() => { if (!document.hidden) measure(); }, 5 * 60e3);
@@ -333,14 +372,15 @@ else setInterval(() => { if (!document.hidden) measure(); }, 5 * 60e3);
 (async () => {
   const [r, f] = await Promise.allSettled([get(DIR + 'relief.json'), get(DIR + 'napoved.json')]);
   if (!r.value) return fail('Reliefa ni mogoče naložiti. Poskusite znova pozneje.');
-  R = r.value; F = f.value; prepare(); layout();
+  shramba.recica = R = Object.assign(r.value, RECICA); shramba.F = F = f.value; prepare(); layout();
   const g = F && F.pravila;
   if (g) $('rules').textContent = `Megla je sklep iz modela, ne meritev. Narišem jo, kadar je razlika do rosišča pri tleh največ ${g.rosisce_c}\u00a0°C, veter do ${g.veter_kmh}\u00a0km/h in inverzija vsaj ${String(g.inverzija_c).replace('.', ',')}\u00a0°C. Sega do prve modelske plasti, ki je toplejša od dna, zato je narisana meja zgornja ocena. Pragovi še niso preverjeni z opazovanji.`;
   let w = view.w;
   new ResizeObserver(() => { if (stage.clientWidth && stage.clientWidth !== w) { w = stage.clientWidth; layout(); if (rows.length) paint(true); else choose(mode); } }).observe(stage);
-  const q = new URLSearchParams(location.search).get('dan');
+  const par = new URLSearchParams(location.search), q = par.get('dan'), k = par.get('kraj');
   if (compact) return measure();
-  await choose(q === 'inverzija' || q === 'obicajen' ? q : 'zivo');
+  if (k && k !== 'recica' && document.querySelector(`[data-kraj="${CSS.escape(k)}"]`)) await krajNa(k);
+  else await choose(q === 'inverzija' || q === 'obicajen' ? q : 'zivo');
   measure();
 })();
 })();

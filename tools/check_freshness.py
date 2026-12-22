@@ -95,6 +95,8 @@ REGISTER = [
      "zima-forecast.yml (korak je continue-on-error)"),
     ("Živi relief (napoved po višini)", "zivi-relief/napoved.json", "ts", "izdano", 36,
      "zima-forecast.yml → tools/build_relief_napoved.py (korak je continue-on-error; datoteka zadošča za ~30 h)"),
+    ("Živi relief (napoved za druge kraje)", "zivi-relief/napoved-kraji.json", "ts", "izdano", 36,
+     "zima-forecast.yml → tools/build_relief_napoved.py (ločen klic Open-Meteo, ob izpadu ostane stara datoteka)"),
     # 19. 11. 2026: squash PR-ja je povozil botov commit in kartica »Včeraj rekord za …« je ostala dan za zgodovino; izdelek je v index.html, ne v JSON.
     ("Dnevno dejstvo na naslovnici", "index.html", "regexdate", r'daily-fact-card" data-date="(\d{4}-\d{2}-\d{2})"', 60,
      "update-history.yml (generate_daily_fact.py); če zaostaja za history.json, glej commit bota"),

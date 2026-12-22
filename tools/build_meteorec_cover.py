@@ -25,56 +25,70 @@ import tifffile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LAT, LON, ELEV = 46.325779, 14.921137, 366
 W, HGT, CX = 1640, 624, 820
-AZ, BACK, CAM_H, FOCAL, VE, HORIZON = math.radians(300), 9000, 2100, 1500, 1.5, 222
-FWD, RIGHT = (math.sin(AZ), math.cos(AZ)), (math.cos(AZ), -math.sin(AZ))
-MX, MY = 111320 * math.cos(math.radians(LAT)), 111200
+BACK, CAM_H, FOCAL, VE, HORIZON = 9000, 2100, 1500, 1.5, 222
+MY = 111200
 PEAKS = [("Ojstrica", 46.3617, 14.6353, 2350), ("Raduha", 46.4097, 14.7378, 2062)]
+
+
+class Pogled:
+    """Kamera: točka, čez katero gledamo, in azimut pogleda. Privzeto Rečica (slika za Facebook in /zivi-relief/)."""
+
+    def __init__(self, lat=LAT, lon=LON, elev=ELEV, az_deg=300):
+        self.lat, self.lon, self.elev, self.az = lat, lon, elev, az_deg
+        a = math.radians(az_deg)
+        self.fwd, self.right = (math.sin(a), math.cos(a)), (math.cos(a), -math.sin(a))
+        self.mx = 111320 * math.cos(math.radians(lat))
+
+
+RECICA = Pogled()
 
 
 def load(d):
     return np.hstack([tifffile.imread(os.path.join(d, f"N46_E{e}.tif")) for e in ("014", "015")]).astype("f4")
 
 
-def sample(A, e, n):
-    y, x = (47 - (LAT + n / MY)) * 3600, (LON + e / MX - 14) * 3600
+def sample(A, e, n, v=RECICA):
+    y, x = (47 - (v.lat + n / MY)) * 3600, (v.lon + e / v.mx - 14) * 3600
     ok = (x >= 0) & (x < 7198) & (y >= 0) & (y < 3598)
     x, y = np.clip(x, 0, 7198), np.clip(y, 0, 3598)
     i, j = y.astype(int), x.astype(int)
     a, b = y - i, x - j
     z = (A[i, j] * (1 - b) + A[i, j + 1] * b) * (1 - a) + (A[i + 1, j] * (1 - b) + A[i + 1, j + 1] * b) * a
-    return np.where(ok, z, ELEV)
+    return np.where(ok, z, v.elev)
 
 
-def proj_y(d, z):
-    return HORIZON + FOCAL * (CAM_H - (z - ELEV) * VE) / d
+def proj_y(d, z, elev=ELEV):
+    return HORIZON + FOCAL * (CAM_H - (z - elev) * VE) / d
 
 
-def build_lines(A, step=1.0175):
+def build_lines(A, step=1.0175, v=RECICA):
     xs = np.arange(-20, W + 21, 2.0)
     out, d = [], 7000.0
     while d < 42000:
         s, g = (xs - CX) * d / FOCAL, d - BACK
-        z = sample(A, g * FWD[0] + s * RIGHT[0], g * FWD[1] + s * RIGHT[1])
+        z = sample(A, g * v.fwd[0] + s * v.right[0], g * v.fwd[1] + s * v.right[1], v)
         z = np.convolve(np.pad(z, 2, "edge"), np.ones(5) / 5, "valid")
-        out.append({"d": round(d), "y": [round(float(v), 1) for v in proj_y(d, z)], "z": [int(v) for v in z]})
+        out.append({"d": round(d), "y": [round(float(q), 1) for q in proj_y(d, z, v.elev)], "z": [int(q) for q in z]})
         d *= step
     return out
 
 
-def find_peaks(A, lines):
+def find_peaks(A, lines, v=RECICA, peaks=PEAKS, tol=60):
     res = []
-    for name, la, lo, h in PEAKS:
+    for name, la, lo, h in peaks:
         i, j, r = int((47 - la) * 3600), int((lo - 14) * 3600), 14
         win = A[i - r:i + r + 1, j - r:j + r + 1]
         k = np.unravel_index(win.argmax(), win.shape)
         top = float(win.max())
-        n, e = (47 - (i - r + k[0]) / 3600 - LAT) * MY, ((j - r + k[1]) / 3600 + 14 - LON) * MX
-        d, s = BACK + e * FWD[0] + n * FWD[1], e * RIGHT[0] + n * RIGHT[1]
-        x, y = CX + s * FOCAL / d, proj_y(d, top)
+        n, e = (47 - (i - r + k[0]) / 3600 - v.lat) * MY, ((j - r + k[1]) / 3600 + 14 - v.lon) * v.mx
+        d, s = BACK + e * v.fwd[0] + n * v.fwd[1], e * v.right[0] + n * v.right[1]
+        if d < 7000:
+            continue
+        x, y = CX + s * FOCAL / d, proj_y(d, top, v.elev)
         c = round((x + 20) / 2)
         front = min((l["y"][c] for l in lines if l["d"] < d * .97), default=999) if 0 <= c < 840 else -1
         ridge = min((min(l["y"][max(0, c - 5):c + 6]) for l in lines), default=0) if 0 <= c < 840 else 0
-        ok = abs(top - h) <= 60 and front > y - 2
+        ok = abs(top - h) <= tol and front > y - 2
         print(f"{name}: DEM {top:.0f} m (uradno {h}), x={x:.0f} y={y:.0f}, ospredje y={front:.0f}, {'viden' if ok else 'IZPUŠČEN'}")
         if ok:
             res.append({"name": name, "h": h, "x": round(x), "y": round(ridge)})
