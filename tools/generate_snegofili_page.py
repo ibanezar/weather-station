@@ -1402,7 +1402,7 @@ def build_body(data, cams):
         f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{tab_ic[i]}</svg><span>{t}</span></a></li>' for i, t in tabs) +
         '</ul></nav>\n')
     return f"""  <div class="sg-app">
-  <section class="sg-hero{" has-photo" if hp else ""}" aria-labelledby="sg-h1"{f' style="--sg-hero-img:url(/snegofili/img/{hp[0]}.jpg)"' if hp else ""}>
+  <section class="sg-hero{" has-photo" if hp else ""}" aria-labelledby="sg-h1"{f' style="--sg-hero-img:url(/snegofili/img/{hp[0]}.webp);--sg-hero-img-s:url(/snegofili/img/{hp[0]}-800.webp)"' if hp else ""}>
     <canvas id="sg-snow" aria-hidden="true"></canvas>
     <div class="sg-brand"><img src="/snegofili/brand/logo-hero.svg" width="332" height="87" alt="Snegofili" decoding="async">
     <div class="sg-brand-r"><button type="button" class="sg-install" id="sg-install" hidden aria-label="Namesti aplikacijo Snegofili" title="Namesti na zaslon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11 12 15.5 16.5 11M5 20h14"/></svg><span class="sg-install-t">Namesti</span></button><a class="sg-back" href="/zima/">← MeteoZima</a><p class="sg-kicker">Alpski lok · {len(rows)} točk</p></div></div>
@@ -1486,7 +1486,9 @@ def build_body(data, cams):
 
 def head_extras(schema):
     hp = hero_photo()
-    pre = f'<link rel="preload" as="image" href="/snegofili/img/{hp[0]}.jpg" fetchpriority="high">\n' if hp else ""
+    # Telefon dobi 800 px (59 KB namesto 243 KB); meja 700 px je ista kot pri --sg-hero-img-s v snegofili.css.
+    pre = (f'<link rel="preload" as="image" href="/snegofili/img/{hp[0]}-800.webp" media="(max-width:700px)" fetchpriority="high">\n'
+           f'<link rel="preload" as="image" href="/snegofili/img/{hp[0]}.webp" media="(min-width:700.02px)" fetchpriority="high">\n') if hp else ""
     return (pre +'<meta name="theme-color" content="#1b6ef3">\n'
             '<link rel="manifest" href="/snegofili/manifest.json">\n'
             '<meta name="apple-mobile-web-app-capable" content="yes">\n'
