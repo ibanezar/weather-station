@@ -31,11 +31,18 @@ jobs:
           )
           changed = result.stdout.splitlines()
 
+          def skrita(p):
+              """Izbrisana stran ali stran z noindex (npr. /trgovina/) se iskalnikom ne prijavi."""
+              try:
+                  return "noindex" in open(p, encoding="utf-8").read(6000)
+              except OSError:
+                  return True
+
           urls = []
           for path in changed:
               if path == "sitemap.xml":
                   urls.append(f"{SITE}/sitemap.xml")
-              elif path.endswith(".html"):
+              elif path.endswith(".html") and not skrita(path):
                   if path == "index.html":
                       urls.append(f"{SITE}/")
                   elif path.startswith("blog/") and path != "blog/index.html":

@@ -13,6 +13,8 @@ on:
       - 'worker.js'
       - '365-0-game/src/engine/**'
       - 'podjetja/**'
+      - 'trgovina/**'
+      - 'sitemap*.xml'
       - 'reciskipobi/**'
       - 'tools/generate_podjetja_page.py'
       - 'tools/generate_podjetja_demo.py'
@@ -278,6 +280,8 @@ jobs:
 
       - name: Test vrat pozebe, igre, povzetka in zgodovine
         run: python3 tools/test_gates_daily.py
+      - name: Trgovina ostane skrita pred iskalniki
+        run: python3 tools/test_trgovina.py
       - name: Navedba vira ARSO
         run: python3 tools/test_arso_vir.py
 

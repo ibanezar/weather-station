@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- SKRITA STRAN (Filip, 22. 12. 2026): noindex, brez povezav nanjo, ni v sitemapu. Varuje tools/test_trgovina.py. -->
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<title>Trgovina v pripravi | Meteorec</title>
+<meta name="description" content="Plakati, skodelice in majice z reliefom Zgornje Savinjske doline.">
+<meta name="theme-color" content="#071633">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/InterDisplay-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/InterDisplay-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="trgovina.css">
+</head>
+<body>
+<a class="skip" href="#izdelki">Na izdelke</a>
+<header class="top">
+  <a class="brand" href="/"><img src="/logo.svg" alt="" width="34" height="34"><span>Meteo<b>rec</b></span></a>
+  <button class="bag" type="button" id="bag" aria-haspopup="dialog">Moj izbor <span id="bag-n">0</span></button>
+</header>
+<main>
+<section class="hero" aria-labelledby="h1">
+  <div class="say">
+    <h1 id="h1">Tvoj dan, narisan v&nbsp;dolini.</h1>
+    <p class="lead">Rojstvo, poroka, prvi sneg. Izberi datum in relief Zgornje Savinjske doline dobi barve tistega dne.</p>
+    <form id="f" autocomplete="off">
+      <div class="row">
+        <label for="d">Datum<input type="date" id="d" min="1920-01-01" required></label>
+        <label for="n">Napis (neobvezno)<input type="text" id="n" maxlength="18" placeholder="Zala"></label>
+      </div>
+      <fieldset class="quick"><legend>Ali izberi dan s postaje</legend>
+        <button type="button" data-d="2026-01-08">Najhladnejši</button>
+        <button type="button" data-d="2026-08-05">Najbolj vroč</button>
+        <button type="button" data-d="2024-09-12">Najbolj moker</button>
+      </fieldset>
+      <fieldset class="opt"><legend>Velikost</legend>
+        <label><input type="radio" name="v" value="A3" checked><span>A3</span></label>
+        <label><input type="radio" name="v" value="50 × 70 cm"><span>50 × 70 cm</span></label>
+      </fieldset>
+      <fieldset class="opt"><legend>Okvir</legend>
+        <label><input type="radio" name="o" value="brez okvirja" checked><span>Brez</span></label>
+        <label><input type="radio" name="o" value="črn okvir"><span>Črn</span></label>
+      </fieldset>
+      <button class="cta" type="submit">Dodaj plakat v izbor</button>
+      <p class="info" id="info" role="status"></p>
+    </form>
+  </div>
+  <figure class="show"><div class="frame" id="frame"><canvas id="p" width="1000" height="1400" role="img" aria-label="Predogled plakata"></canvas></div></figure>
+</section>
+
+<section class="mug" aria-labelledby="h-mug">
+  <div class="turn"><canvas id="m" width="1240" height="1120" role="img" aria-label="Skodelica s panoramo doline"></canvas>
+    <label class="sl"><span>Zavrti skodelico. Gledaš proti: <b id="dir">severu</b></span><input type="range" id="r" min="0" max="359" value="240"></label></div>
+  <div class="txt">
+    <h2 id="h-mug">Obrneš skodelico, obrneš se po dolini.</h2>
+    <p>Okoli nje teče panorama v vseh 360 stopinjah, izračunana s točke nad postajo v Rečici ob Savinji. Zgoraj so označene strani neba.</p>
+    <button class="cta" type="button" data-add="Skodelica s panoramo">Dodaj skodelico v izbor</button>
+  </div>
+</section>
+
+<section class="goods" id="izdelki" aria-labelledby="h-iz">
+  <h2 id="h-iz">Še za steno, mizo in pot</h2>
+  <article class="g wide"><img src="img/plakati.webp" width="1600" height="1067" loading="lazy" alt="Trije uokvirjeni plakati z reliefom doline nad leseno omaro">
+    <div><h3>Par: najhladnejši in najbolj vroč dan</h3><p>−16,5 °C 8. januarja 2026 in 37,8 °C 5. avgusta 2026. Med njima je manj kot sedem mesecev, dolina pa je ista.</p>
+    <button type="button" data-add="Par plakatov: najhladnejši in najbolj vroč dan">Dodaj par</button></div></article>
+  <article class="g"><img src="img/majici.webp" width="1600" height="1067" loading="lazy" alt="Črna in svetla majica z okroglim motivom doline">
+    <div><h3>Majica</h3><p>Dolina v krogu, svetla točka je Rečica.</p>
+    <form class="tee"><label>Barva<select name="b"><option>črna</option><option>svetla</option></select></label><label>Velikost<select name="s"><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option></select></label><button>Dodaj majico</button></form></div></article>
+  <article class="g"><img src="img/miza.webp" width="1600" height="1067" loading="lazy" alt="Skodelici, termovka, podstavka in zvezek na leseni mizi">
+    <div><h3>Za mizo in nahrbtnik</h3><ul>
+      <li>Termovka s panoramo <button type="button" data-add="Termovka s panoramo" aria-label="Dodaj termovko">Dodaj</button></li>
+      <li>Podstavka, par <button type="button" data-add="Podstavka, par" aria-label="Dodaj podstavka">Dodaj</button></li>
+      <li>Zvezek <button type="button" data-add="Zvezek" aria-label="Dodaj zvezek">Dodaj</button></li></ul></div></article>
+  <article class="g wide flip"><img src="img/torba.webp" width="1600" height="1067" loading="lazy" alt="Platnena torba, dve razglednici in dve nalepki z motivom doline">
+    <div><h3>Torba, razglednice, nalepke</h3><ul>
+      <li>Platnena torba <button type="button" data-add="Platnena torba" aria-label="Dodaj torbo">Dodaj</button></li>
+      <li>Razglednici, par <button type="button" data-add="Razglednici, par" aria-label="Dodaj razglednici">Dodaj</button></li>
+      <li>Nalepki, par <button type="button" data-add="Nalepki, par" aria-label="Dodaj nalepki">Dodaj</button></li></ul></div></article>
+</section>
+
+<section class="how" aria-labelledby="h-how">
+  <h2 id="h-how">Kaj je na sliki res</h2>
+  <dl>
+    <div><dt>Relief</dt><dd>Vsaka črta je prerez pravega terena. Višine so zaradi videza poudarjene 1,7-krat.</dd></div>
+    <div><dt>Barve</dt><dd>Določi jih povprečna temperatura dneva, izmerjena na postaji.</dd></div>
+    <div><dt>Sonce</dt><dd>Poleti stoji višje, pozimi nižje.</dd></div>
+    <div><dt>Črtice na nebu</dt><dd>Padavine. Več jih je, bolj moker je bil dan.</dd></div>
+    <div><dt>Starejši datumi</dt><dd>Postaja meri od novembra 2019. Za prejšnja leta barve določi povprečje istega koledarskega dne, številke pa na plakatu ni.</dd></div>
+  </dl>
+  <p><a href="/zivi-relief/">Isti relief v živo, s trenutnim vremenom</a></p>
+</section>
+</main>
+<footer>
+  <p>Slike izdelkov so računalniški prikazi. Končni izdelki se lahko razlikujejo.</p>
+  <p>Relief: Copernicus GLO-30 DEM, © DLR e.V. 2010–2014 in © Airbus Defence and Space GmbH 2014–2018. Meritve: postaja Meteorec, Rečica ob Savinji.</p>
+</footer>
+<dialog id="dlg" aria-labelledby="h-dlg"><h2 id="h-dlg">Moj izbor</h2><ul id="list"></ul>
+  <p class="note" id="note"></p>
+  <button type="button" class="cta" id="close">Zapri</button></dialog>
+<script src="trgovina.js" defer></script>
+</body>
+</html>
