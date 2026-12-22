@@ -51,7 +51,7 @@ if(sc=='stena'){
  for(let i=0;i<11;i++){const a=rnd()*6.28,l=.24+rnd()*.12,sx=Math.cos(a)*.2,sz=Math.abs(Math.sin(a))*.2;const c=new T.CatmullRomCurve3([new T.Vector3(0,0,0),new T.Vector3(sx*.25,l*.5,sz*.3),new T.Vector3(sx,l*.92,sz)]);add(new T.TubeGeometry(c,24,.005,6),M({color:'#8d7350'}),-2.28,.4,.55);for(let k=0;k<9;k++){const p=c.getPoint(.62+k*.045);const e=add(new T.SphereGeometry(.022,8,8),M({color:'#c9ab7c',roughness:1}),-2.28+p.x+(rnd()-.5)*.06,.4+p.y,.55+p.z);e.scale.set(1,1.9,1)}}
  [['#22314f',.09],['#b5533c',.07],['#e2d8c8',.08]].reduce((y,[c,h],i)=>{const b=add(new T.BoxGeometry(.85-i*.08,h,.55),M({color:c}),1.85,y+h/2,.55);b.rotation.y=i*.09;return y+h},-.16);
  cam=new T.PerspectiveCamera(30,W/H,.1,60);cam.position.set(.35,1.25,9.1);cam.lookAt(0,1.12,0);ext=5;key.set(-5,5.5,6.5)}
-if(sc=='majice'){
+if(['majice','klasika','hoodie'].includes(sc)){
  const bg=cv(1024,1024,(x,w,h)=>{x.fillStyle='#d8cdbf';x.fillRect(0,0,w,h);x.globalAlpha=.1;for(let i=0;i<w;i+=3){x.fillStyle=rnd()>.5?'#fff':'#8f7f6c';x.fillRect(i,0,1.5,h);x.fillStyle=rnd()>.5?'#fff':'#8f7f6c';x.fillRect(0,i,w,1.5)}});bg.wrapS=bg.wrapT=T.RepeatWrapping;bg.repeat.set(4,3);add(new T.PlaneGeometry(16,12),M({map:bg,roughness:1}));
  const cloth=async(n,x,y,s,rot,col,draw,z0=0)=>{const h=new Float32Array(await (await fetch(n+'.h')).arrayBuffer()),N=900,g=new T.PlaneGeometry(s,s,N-1,N-1),p=g.attributes.position;for(let i=0;i<N*N;i++)p.setZ(i,h[i]*s*.92);g.computeVertexNormals();
   const mi=new Image();mi.src=n+'-m.png';await mi.decode();const c=cv(3000,3000,(k,w)=>{k.fillStyle=col;k.fillRect(0,0,w,w);k.globalAlpha=.10;for(let i=0;i<w;i+=4){k.fillStyle=i%8?'#fff':'#000';k.fillRect(i,0,1,w);k.fillRect(0,i,w,1)}k.globalAlpha=1;draw(k,w)});
@@ -62,8 +62,23 @@ if(sc=='majice'){
  const put=(e,y,sz)=>(k,w)=>k.drawImage(e,w*(.5-sz/2),w*y,w*sz,w*sz*1.18);
  // notranji hrbtni del ovratnika
  const back=(x,y,s,rot,c)=>{const g=new T.Shape();const a=(u,v)=>[(u-.5)*s,(.5-v)*s];g.moveTo(...a(.375,.08));g.quadraticCurveTo(...a(.5,.115),...a(.625,.08));g.lineTo(...a(.63,.17));g.lineTo(...a(.37,.17));const o=add(new T.ShapeGeometry(g,30),M({color:c,roughness:1,side:2}),x,y,.02);o.rotation.z=rot};
+ const lg=await im('logo.svg');await document.fonts.load('800 40px "Inter Display"');
+ // samo znak in napis Meteorec
+ const znak=(y,sz,c,ac)=>(k,w)=>{const f=w*sz;k.drawImage(lg,w*.5-f*.31,w*y,f*.62,f*.62);k.font=`700 ${f*.232}px "Inter Display"`;k.letterSpacing=(-.006*f)+'px';const A=k.measureText('Meteo').width,B=k.measureText('rec').width,x=w*.5-(A+B)/2,yy=w*y+f*.84;k.textAlign='left';k.fillStyle=c;k.fillText('Meteo',x,yy);k.fillStyle=ac;k.fillText('rec',x+A,yy);k.letterSpacing='0px'};
+ if(sc=='majice'){
  await cloth('tee',-1.72,.05,3.75,.05,'#15161b',put(e1,.265,.35));back(-1.72,.05,3.75,.05,'#0d0e12');
  await cloth('tee',1.5,.02,3.75,-.05,'#f1ede5',put(e2,.265,.35));back(1.5,.02,3.75,-.05,'#d8d2c6');
+ }
+ if(sc=='klasika'){
+  await cloth('tee',-1.84,.05,3.75,.05,'#15161b',znak(.27,.27,'#ffffff','#22d3ee'));back(-1.84,.05,3.75,.05,'#0d0e12');
+  await cloth('tee',1.64,.02,3.75,-.05,'#f4f3f0',znak(.27,.27,'#0d1430','#0891b2'));back(1.64,.02,3.75,-.05,'#dcd9d3')}
+ if(sc=='hoodie'){
+  const op=await im('hoodie-o.png');const lin=(c)=>{const o=document.createElement('canvas');o.width=o.height=900;const k=o.getContext('2d');k.drawImage(op,0,0);const d=k.getImageData(0,0,900,900),h=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));for(let i=0;i<d.data.length;i+=4){d.data[i+3]=d.data[i];for(let j=0;j<3;j++)d.data[i+j]=h[j]}k.putImageData(d,0,0);return o};
+  const mel=(on)=>(k,w)=>{if(!on)return;for(let i=0;i<90000;i++){k.globalAlpha=.10;k.fillStyle=rnd()>.5?'#fff':'#3a3f4a';k.fillRect(rnd()*w,rnd()*w,2+rnd()*9,2)}k.globalAlpha=1};
+  const hood=async(x,y,s,rot,col,lc,c,ac,vr,m)=>{const z=znak(.392,.212,c,ac),l=lin(lc);const o=await cloth('hoodie',x,y,s,rot,col,(k,w)=>{mel(m)(k,w);k.drawImage(l,0,0,w,w);const g=k.createLinearGradient(0,w*.07,0,w*.29);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,.12)');k.save();k.globalCompositeOperation='source-over';const t=lin('#000000');k.globalAlpha=.38;k.drawImage(t,0,0,w,w);k.restore();z(k,w)});
+   for(const q of [-1,1]){const P=[[.5+q*.03,.272],[.5+q*.045,.295],[.5+q*.042,.322],[.5+q*.05,q>0?.356:.35]].map(([u,v],i)=>new T.Vector3((u-.5)*s,(.5-v)*s,s*.031+.05));const cu=new T.CatmullRomCurve3(P);const t=new T.Mesh(new T.TubeGeometry(cu,50,.021,12),M({color:vr,roughness:.9})),e=P[3],p=new T.Mesh(new T.CylinderGeometry(.025,.025,.09,16),M({color:'#b9bdc6',metalness:1,roughness:.3})),r=new T.Mesh(new T.TorusGeometry(.034,.012,12,30),M({color:'#b9bdc6',metalness:1,roughness:.3}));p.position.copy(e);r.position.copy(P[0]);for(const a of [t,p,r]){a.castShadow=a.receiveShadow=true;o.add(a)}}};
+  await hood(-1.62,0,3.95,.03,'#16171c','#24262e','#ffffff','#22d3ee','#e9ebf0',0);
+  await hood(1.62,0,3.95,-.03,'#b4b7bd','#8f939b','#0d1430','#0a6f8a','#f4f5f7',1)}
  cam=new T.PerspectiveCamera(24,W/H,.1,60);cam.position.set(-.1,-.1,11.3);cam.lookAt(-.1,0,0);ext=4.6;key.set(-6,5,5)}
 if(sc=='torba'){
  add(new T.PlaneGeometry(16,12),M({color:'#31415c',roughness:1}));
@@ -77,7 +92,7 @@ if(sc=='torba'){
  await stk('emblem.png',1.1,-.98,.46);await stk('emblem-svetel.png',2.15,-.95,.46);
  cam=new T.PerspectiveCamera(24,W/H,.1,60);cam.position.set(0,-.1,10);cam.lookAt(0,0,0);ext=4.6;key.set(-6,5,5)}
 // akumulacija: ključna ploskovna luč + kupola
-const flat=sc=='majice'||sc=='torba';const lt=new T.DirectionalLight('#fff',1);lt.castShadow=true;lt.shadow.mapSize.set(2048,2048);Object.assign(lt.shadow.camera,{left:-ext,right:ext,top:ext,bottom:-ext,near:.1,far:30});lt.shadow.bias=-.0006;lt.shadow.normalBias=.012;S.add(lt,lt.target);if(!flat)lt.target.position.set(0,.8,.3);
+const flat=['majice','klasika','hoodie','torba'].includes(sc);const lt=new T.DirectionalLight('#fff',1);lt.castShadow=true;lt.shadow.mapSize.set(2048,2048);Object.assign(lt.shadow.camera,{left:-ext,right:ext,top:ext,bottom:-ext,near:.1,far:30});lt.shadow.bias=-.0006;lt.shadow.normalBias=.012;S.add(lt,lt.target);if(!flat)lt.target.position.set(0,.8,.3);
 const acc=new Float32Array(W*H*3),buf=new Uint8Array(W*H*4),gl=R.getContext(),lin=new Float32Array(256).map((_,i)=>{i/=255;return i<=.04045?i/12.92:((i+.055)/1.055)**2.4});
 const hal=(i,b)=>{let f=1,r=0;while(i){f/=b;r+=f*(i%b);i=i/b|0}return r};let wk=0;
 for(let i=0;i<NS;i++){const isK=i%2==0,u=hal(i+1,2),v=hal(i+1,3),w2=hal(i+1,5);
