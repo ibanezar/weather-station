@@ -193,3 +193,12 @@ Izvozi (Search Console 6 mesecev, Looker Studio strani × poizvedbe, GA4) so v `
 - **`WX-24H` (izmerjeno)** polni `inject_current_weather.py --live` iz urnih meritev WU, ki jih že prenese. Dež je razlika kumulative od polnoči; luknja čez polnoč = vsote ni (ne prenizka številka). Pod 20 urami ali pri meritvi, starejši od 3 h, pokaže rezervno besedilo.
 - **`WX-CMP` (napoved)** polni `inject_forecast.py` iz že prenesenih napovedi, brez novih klicev. Višine krajev (`CMP_ELEV`) so podvojitev `NEARBY_TOWNS`; ujemanje preverja `test_town_pages.py`.
 - Stran brez markerjev se tiho izpusti. Po spremembi generatorja zadošča `generate-seo-pages.yml` (sam požene oba injektorja).
+
+## Napake 404 v Search Console (22. 12. 2026)
+
+Pregled vseh 70 naslovov iz GSC; **števila ne poskušaj spraviti na nič**, večina je neškodljiva:
+
+- ~24 naslovov člankov, odrezanih pri vezaju (`/blog/gobe-pod-`): v repozitoriju jih ni, nastanejo zunaj strani. `404.html` prek `blog.json` odpre edini ustrezni članek ali ponudi več zadetkov (za obiskovalce; Google naslov še vedno vidi kot 404).
+- ~29 naslovov API-ja in delov kode (`/premium/…`, `/push/…`, `/100</div>`): Google jih izlušči iz JavaScripta. Ne preusmerjaj in ne blokiraj.
+- `/trend/`, `/koledar/`, `/baza-vrst/` so preusmeritve na `/gobarska-napoved/…` (ročne datoteke). Strani tem (`/blog/tema/…`) večinoma že obstajajo.
+- Test: `tools/test_404.py` (v `parity.yml`).
