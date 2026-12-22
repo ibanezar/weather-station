@@ -19,10 +19,10 @@ jobs:
           import urllib.request, json, os
           from datetime import datetime, timezone
 
-          WU_KEY = "619a8bb3ba4d42069a8bb3ba4d02061f"
-          url = (
-              "https://api.weather.com/v2/pws/observations/current"
-              "?stationId=IREICA1&format=json&units=m&apiKey=" + WU_KEY
+          # Prek workerja (Ecowitt), brez ključa: neposredni WU API od 2. 11. 2026 vrača 401.
+          url = urllib.request.Request(
+              "https://api.meteorec.si/current",
+              headers={"User-Agent": "meteorec-monitor/1.0"},
           )
 
           def write_output(**kv):
@@ -76,7 +76,7 @@ jobs:
               BODY="Zadnja zabeležena meritev: **${DETAIL}** (${AGE} min nazaj).\n\nPostaja ni oddajala podatkov več kot 2 uri. Preverite napajanje, omrežno povezavo in stanje naprave."
             else
               TITLE="Napaka pri pridobivanju podatkov IREICA1"
-              BODY="API Weather Underground ni vrnil veljavnih podatkov.\n\nPodrobnosti: \`${DETAIL}\`\n\nPreverite WU API ključ in dostopnost storitve."
+              BODY="`api.meteorec.si/current` ni vrnil veljavnih podatkov.\n\nPodrobnosti: \`${DETAIL}\`\n\nPreverite skrivnosti Ecowitt v Cloudflaru (EW_APP, EW_API, EW_MAC) in dostopnost storitve."
             fi
             gh issue create \
               --repo ${{ github.repository }} \
