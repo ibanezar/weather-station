@@ -114,6 +114,22 @@ check("naslov ≤ 60, opis ≤ 160",
       len("Bel božič v Rečici? Verjetnost snega 2026") <= 60 and len("Bel božič v Rečici: zgodovina snega na božič") <= 60)
 check("okno napovedi: 14.–26. december", B.WINDOW == (14, 26))
 
+# ── napoved v članku ──
+art = open(B.ARTICLE, encoding="utf-8").read()
+check("članek ima oznaki za napoved", bool(B.ART_RE.search(art)))
+low = [("Rečica ob Savinji", B.analyze_place(synth(), YEAR)), ("Celje", B.analyze_place(synth(n_cover_ecmwf=2), YEAR))]
+b = B.article_block(low, YEAR, today)
+check("članek: brez snega = ni verjeten, razpon deležev", "ni verjeten" in b and "od 0 do 2 %" in b and "<td>2 %</td>" in b)
+allsnow = [("Rečica ob Savinji", B.analyze_place(synth(51, 31), YEAR))]
+check("članek: povsod sneg = verjeten", "je bel božič verjeten" in B.article_block(allsnow, YEAR, today))
+check("članek: brez podatka ostane stari blok", B.article_block([("Rečica", B.analyze_place({}, YEAR))], YEAR, today) is None
+      and B.patch_article(art, None) == art)
+a1 = B.patch_article(art, b, datetime.date(2026, 12, 24))
+check("članek: datum in ponovitev", '"dateModified": "2026-12-24"' in a1 and B.patch_article(a1, b, datetime.date(2026, 12, 24)) == a1)
+a2 = B.patch_article(a1, B.article_archive())
+check("članek: po božiču napoved izgine, datum ostane", "Osveženo" not in a2 and '"dateModified": "2026-12-24"' in a2)
+check("članek: modelski približek", "ne uradna napoved" in b)
+
 if fails:
     print(f"\n{len(fails)} napak")
     sys.exit(1)
