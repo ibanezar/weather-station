@@ -28,16 +28,22 @@ function setup({ d, INTRO, STEP }) {
   const cl = v => Math.max(0, Math.min(1, v));
   const T = (t, px, py, size, w, col, al = 'left') => { x.font = `${w} ${size}px Inter`; x.fillStyle = col; x.textAlign = al; x.fillText(t, px, py); };
   function map(i, a, y) { x.save(); x.globalAlpha *= a; x.shadowColor = 'rgba(120,180,240,.4)'; x.shadowBlur = 40; x.imageSmoothingQuality = 'high'; x.drawImage(layer[i], 30, y, 1020, 1020 * d.h / d.w); x.restore(); }
+  const home = cells[Object.fromEntries(d.kraji)['Rečica ob Savinji']];
+  function pin(y) {           // Rečica ob Savinji, vedno nad snegom
+    const k = 1020 / d.w, px = 30 + (home % d.w + .5) * k, py = y + (Math.floor(home / d.w) + .5) * k;
+    x.beginPath(); x.arc(px, py, 13, 0, 7); x.fillStyle = GOLD; x.fill(); x.lineWidth = 5; x.strokeStyle = '#0a1424'; x.stroke();
+    x.font = '700 34px Inter'; x.textAlign = 'left'; x.lineJoin = 'round'; x.lineWidth = 9; x.strokeText('Rečica ob Savinji', px + 24, py + 12); x.fillStyle = '#ffd978'; x.fillText('Rečica ob Savinji', px + 24, py + 12);
+  }
   function snow(t, k) { x.fillStyle = 'rgba(255,255,255,.85)'; fl.slice(0, Math.round(170 * k)).forEach(f => { const y = (f.y + t * f.v) % 1; x.beginPath(); x.arc((f.x + Math.sin(y * 9 + f.p) * .012) * W, y * H, f.r, 0, 7); x.fill(); }); }
   window.render = t => {
     x.globalAlpha = 1; const g = x.createRadialGradient(540, 0, 0, 540, 200, 1200); g.addColorStop(0, '#1f3a60'); g.addColorStop(1, '#0a1424'); x.fillStyle = g; x.fillRect(0, 0, W, H);
     if (t < INTRO) {
-      map(best, 1, 480); snow(t, 1);
+      map(best, 1, 480); snow(t, 1); pin(480);
       T('Kje je bil', 60, 170, 118, 800, '#fff'); T('na božič sneg?', 60, 300, 118, 800, '#fff'); T(`${N} božičev, od ${d.od} do ${d.do}`, 62, 380, 46, 500, GOLD);
       T('Na karti: ' + (d.od + best), 60, 1230, 34, 500, '#b9c9de');
     } else if (t < END) {
       const q = (t - INTRO) / STEP, i = Math.min(N - 1, Math.floor(q)), f = cl((q - i) / .45), pr = i ? i - 1 : best, s = share[pr] + (share[i] - share[pr]) * f;
-      map(pr, 1, 330); map(i, f, 330); snow(t, s / 100);
+      map(pr, 1, 330); map(i, f, 330); snow(t, s / 100); pin(330);
       T(String(d.od + i), 52, 250, 230, 800, '#fff'); T(pct(share[i]), 1024, 170, share[i] > 0 && share[i] < 1 ? 58 : 96, 800, GOLD, 'right');
       T('Slovenije z vsaj 2 cm', 1024, 215, 32, 500, '#b9c9de', 'right'); T('snega 25. 12. zjutraj', 1024, 255, 32, 500, '#b9c9de', 'right');
       const bw = 960 / N; share.forEach((v, k) => { x.fillStyle = 'rgba(255,255,255,.08)'; x.fillRect(60 + k * bw, 1080, bw - 3, 130); if (k > i) return; const h = Math.max(4, 1.3 * v) * (k === i ? f : 1); x.fillStyle = k === i ? GOLD : '#97bede'; x.fillRect(60 + k * bw, 1210 - h, bw - 3, h); });
