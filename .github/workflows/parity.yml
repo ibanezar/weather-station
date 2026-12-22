@@ -106,6 +106,9 @@ jobs:
       - name: Test zimskih strani po SEO raziskavi (meja sneženja = izoterma − 250 m, naslovi, razmejitev, sneg na Golteh)
         run: python3 tools/test_zima_seo.py
 
+      - name: Test prototipa Živi relief (sklepi iz winter_engine, megla, velikost reliefa)
+        run: python3 tools/test_relief.py
+
       - name: Test strani Bel božič (delež scenarijev, razredi, zapis, zgodovina, izris)
         run: python3 tools/test_bela_recica.py
 
