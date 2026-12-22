@@ -11,6 +11,7 @@
 - [Domača stran](https://meteorec.si/): trenutne meritve, dnevni povzetek, 7-dnevna napoved, radar, nevihtna karta Slovenije.
 - [Vreme Rečica ob Savinji](https://meteorec.si/vreme-recica-ob-savinji/): trenutna meritev, 7-dnevna napoved in napoved po urah za osrednji kraj, s primerjavo Open-Meteo in poskusnega modela MTR (dno doline).
 - [Meteorec za podjetja](https://meteorec.si/podjetja/): postavitev vremenske postaje za kmetije, hmeljarje, turizem, gradbeništvo, občine, komunalo in zimsko službo, z nadzorno ploščo, opozorili na telefon in pregledom paketov.
+- [Demo nadzorne plošče za podjetja](https://meteorec.si/podjetja/demo/): predogled vseh paketov z živimi meritvami postaje IREICA1, grafi, opozorili, popravljeno napovedjo in vzorčnimi dodatnimi senzorji.
 - [Vremenska postaja za kmetijo in sadovnjak](https://meteorec.si/podjetja/kmetije/): pozeba, veter, dež in vlaga tal na vaši lokaciji, opozorilo na telefon, primerjava napovedi z meritvami postaje IREICA1.
 - [Vremenska postaja za kamp, turizem in gostinstvo](https://meteorec.si/podjetja/turizem/): nevihte, veter, dež in višina vode na lokaciji, opozorilo na telefon in vreme na spletni strani podjetja.
 - [Vremenska postaja za gradbišče](https://meteorec.si/podjetja/gradbenistvo/): veter, dež, temperatura in mraz na gradbišču, opozorilo na telefon, napajanje s sončno celico.
