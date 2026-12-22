@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-21",
-  "issued": "21.12.2026 7:00 CET",
-  "issued_at": "2026-12-21T07:30:43.674298+01:00",
-  "top_station": "Vogel",
-  "top_mm": 126,
+  "date": "2026-12-22",
+  "issued": "22.12.2026 7:00 CET",
+  "issued_at": "2026-12-22T07:30:40.586815+01:00",
+  "top_station": "Bilje",
+  "top_mm": 9,
   "n_stations": 19,
-  "station_mm": 22.8,
-  "should_post": true,
-  "image": "https://meteorec.si/og/precip-map/2026-12-21.jpg",
-  "image_story": "https://meteorec.si/og/precip-map/2026-12-21-story.jpg"
+  "station_mm": 8.7,
+  "should_post": false,
+  "image": "https://meteorec.si/og/precip-map/2026-12-22.jpg",
+  "image_story": "https://meteorec.si/og/precip-map/2026-12-22-story.jpg"
 }
