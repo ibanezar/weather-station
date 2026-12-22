@@ -3272,7 +3272,8 @@ def build_koledar_page(cal_data, month):
   if(active)active.scrollIntoView({inline:"center",block:"nearest"});
 })();</script>'''
     body = ('''  <figure class="gp-banner">
-    <img src="/gobarska-napoved/img/foto/gozd-mah-banner.jpg" loading="lazy" width="1400" height="600"
+    <img src="/gobarska-napoved/img/foto/gozd-mah-banner.jpg" srcset="/gobarska-napoved/img/foto/gozd-mah-banner-800.webp 800w, /gobarska-napoved/img/foto/gozd-mah-banner.jpg 1400w"
+      sizes="(max-width:820px) 92vw, 800px" fetchpriority="high" width="1400" height="600"
       alt="Dve gobi v mahu, avtorski makro posnetek">
     <figcaption>📷 Avtorski makro posnetek — jesenska rast v mahu</figcaption>
   </figure>
@@ -4871,7 +4872,7 @@ def build_baza_vrst_pages(species, vrste_credits_html):
 
 def build_dvojnice_page(vs_html, vs_count, credits_html):
     body = ('''  <figure class="gp-photo-card">
-    <img src="/gobarska-napoved/img/foto/sluzavka-portret.jpg" loading="lazy" width="640" height="853"
+    <img src="/gobarska-napoved/img/foto/sluzavka-portret.webp" fetchpriority="high" width="640" height="853"
       alt="Avtorski makro posnetek sluzavke v gozdu">
     <figcaption>📷 Avtorski makro posnetek — tudi navidez podobne gobe znajo biti povsem različne vrste</figcaption>
   </figure>
