@@ -4,10 +4,13 @@
 import { DurableObject } from "cloudflare:workers";
 
 const STATION = "IREICA1";
-const WU_KEY  = "619a8bb3ba4d42069a8bb3ba4d02061f";
+// Ključi NIKOLI v kodi (repozitorij je javen): WU_KEY, EW_APP, EW_API in EW_MAC so skrivnosti v Cloudflaru
+// (docs/nastavitev-skrivnosti.md). WU_KEY je neobvezen: WU je od 2. 11. 2026 stalno 401, brez ključa vrne isto
+// in worker vzame Ecowitt.
 const WU_BASE = "https://api.weather.com/v2/pws/";
-const CURRENT_URL = WU_BASE+"observations/current?stationId="+STATION+"&format=json&units=m&apiKey="+WU_KEY+"&numericPrecision=decimal";
-const HOURLY_URL  = WU_BASE+"observations/hourly/7day?stationId="+STATION+"&format=json&units=m&apiKey="+WU_KEY+"&numericPrecision=decimal";
+const wuKey = env => encodeURIComponent(env?.WU_KEY || "");
+const wuCurrentUrl = env => WU_BASE+"observations/current?stationId="+STATION+"&format=json&units=m&apiKey="+wuKey(env)+"&numericPrecision=decimal";
+const wuHourlyUrl  = env => WU_BASE+"observations/hourly/7day?stationId="+STATION+"&format=json&units=m&apiKey="+wuKey(env)+"&numericPrecision=decimal";
 
 const ANTHROPIC_KEY = "REPLACE_WITH_ANTHROPIC_API_KEY";
 // GEMINI_KEY: add as Secret in Cloudflare Workers dashboard → Settings → Variables → Secret variables
@@ -18,9 +21,11 @@ const GOOGLE_WEATHER_KEY = "REPLACE_WITH_GOOGLE_MAPS_API_KEY";
 // Kompaktna baza 51 vrst (iz species_rules.yaml) — kontekst za AI prepoznavo fotografij.
 const GOBE_SPECIES_DB = [{"id":"boletus_edulis","sl":"Jesenski goban (Jurček)","lat":"Boletus edulis","ed":"Užitna","dbl":"Žolčasti goban (Tylopilus felleus) – neužiten; loči se po izrazito grenkem okusu in rožnati trosovnici."},{"id":"boletus_reticulatus","sl":"Poletni goban","lat":"Boletus reticulatus","ed":"Užitna","dbl":"Žolčasti goban (Tylopilus felleus) – neužiten; loči se po izrazito grenkem okusu in mrežici na betu."},{"id":"boletus_pinophilus","sl":"Borov goban","lat":"Boletus pinophilus","ed":"Užitna","dbl":"Žolčasti goban (Tylopilus felleus) – neužiten, grenak okus. Druge vrste užitnih gobanov."},{"id":"boletus_aereus","sl":"Črni goban","lat":"Boletus aereus","ed":"Užitna","dbl":"Ni nevarnih neposrednih dvojnic zaradi zelo temnega klobuka in čvrstega, nespremenljivega belega mesa."},{"id":"neoboletus_erythropus","sl":"Žametasti goban","lat":"Neoboletus erythropus","ed":"Pogojno užitna","dbl":"Vražji goban (Rubroboletus satanas) – strupen; loči se po zelo svetlem (sivem) klobuku in rasti na apnencu."},{"id":"imleria_badia","sl":"Kostanjevka","lat":"Imleria badia","ed":"Užitna","dbl":"Žolčasti goban (Tylopilus felleus) – neužiten, grenak. Kostanjevka močno pomodri na cevkatem delu ob pritisku."},{"id":"xerocomellus_chrysenteron","sl":"Rdečebetka","lat":"Xerocomellus chrysenteron","ed":"Užitna","dbl":"Sorodni polstenci (npr. rdečeči polstenec), ki so prav tako večinoma užitni."},{"id":"suillus_grevillei","sl":"Macesnova lupljivka","lat":"Suillus grevillei","ed":"Užitna","dbl":"Druge maslenke in lupljivke pod iglavci, ki pa so vse užitne in nekatere prav tako sluzaste."},{"id":"rubroboletus_satanas","sl":"Vražji goban","lat":"Rubroboletus satanas","ed":"Strupena","dbl":"Žametasti goban (Neoboletus erythropus) – užiten po kuhanju (ima temno rjav klobuk, vražji pa siv/bel)."},{"id":"caloboletus_calopus","sl":"Leponogi postavnež","lat":"Caloboletus calopus","ed":"Neužitna","dbl":"Grenki goban (Caloboletus radicans) – neužiten in grenak. Leponogi ima izrazito rdeč spodnji del beta."},{"id":"cantharellus_cibarius","sl":"Navadna lisička","lat":"Cantharellus cibarius","ed":"Užitna","dbl":"Oljkov livkar (Omphalotus olearius) – strupen; raste v šopih na lesu (predvsem na Primorskem pod oljkami/hrasti)."},{"id":"craterellus_tubaeformis","sl":"Lijasta lisička","lat":"Craterellus tubaeformis","ed":"Užitna","dbl":"Zlatorumena lisička (Cantharellus lutescens) – prav tako užitna, nima tako izrazitih letvic."},{"id":"craterellus_cornucopioides","sl":"Črna trobenta","lat":"Craterellus cornucopioides","ed":"Užitna","dbl":"Ni nevarnih dvojnic zaradi specifične trobentaste oblike in povsem črne/sive barve."},{"id":"hydnum_repandum","sl":"Rumeni ježek","lat":"Hydnum repandum","ed":"Užitna","dbl":"Rdečerjavi ježek (Hydnum rufescens) – manjši, bolj oranžen, prav tako užiten (odstranijo se bodičke)."},{"id":"russula_cyanoxantha","sl":"Modrikasta golobica","lat":"Russula cyanoxantha","ed":"Užitna","dbl":"Zelena mušnica (Amanita phalloides) – smrtno strupena; mušnica ima obroček na betu in lupino v dnu beta, golobica ne."},{"id":"russula_vesca","sl":"Užitna golobica","lat":"Russula vesca","ed":"Užitna","dbl":"Druge rdeče golobice – nekatere so pekoče in neužitne/strupene (pripravite test s konico jezika)."},{"id":"russula_virescens","sl":"Zelena golobica","lat":"Russula virescens","ed":"Užitna","dbl":"Zelena mušnica (Amanita phalloides) – smrtno strupena! Mušnica ima kožnat obroček in lupino (vrečko) v dnu beta."},{"id":"russula_emetica","sl":"Bljuvna golobica","lat":"Russula emetica","ed":"Strupena","dbl":"Užitne rdeče golobice – bljuvna je izjemno pekoča in povzroča hude prebavne motnje."},{"id":"lactarius_deliciosus","sl":"Užitna sirovka","lat":"Lactarius deliciosus","ed":"Užitna","dbl":"Navadna tura (Lactarius torminosus) – strupena; raste pod brezami in izloča bel, zelo pekoč mleček."},{"id":"lactarius_deterrimus","sl":"Smrekova sirovka","lat":"Lactarius deterrimus","ed":"Užitna","dbl":"Druge sirovke z oranžnim mlečkom – vse so užitne (smrekova hitro pozeleni na mestih poškodb)."},{"id":"lactifluus_piperatus","sl":"Kravja mlečnica","lat":"Lactifluus piperatus","ed":"Pogojno užitna","dbl":"Polsteni mlečnik (Lactifluus vellereus) – neužiten; ima žametno dlako na klobuku in bolj razmaknjene lističe."},{"id":"lactifluus_vellereus","sl":"Polsteni mlečnik","lat":"Lactifluus vellereus","ed":"Neužitna","dbl":"Kravja mlečnica (Lactifluus piperatus) – pogojno užitna; ima popolnoma gladko kožico klobuka."},{"id":"amanita_caesarea","sl":"Knežja mušnica (Karželj)","lat":"Amanita caesarea","ed":"ZAŠČITENA","dbl":"Rdeča mušnica (Amanita muscaria) – strupena; rdeča mušnica ima bele lističe in bet ter luskice, karželj pa je živo rumen."},{"id":"amanita_rubescens","sl":"Rdečkasta mušnica (Bisernica)","lat":"Amanita rubescens","ed":"Pogojno užitna","dbl":"Panterjeva mušnica (Amanita pantherina) – zelo strupena! Bisernica vedno rdeči na zraku/poškodbah in ima narebren obroček."},{"id":"amanita_muscaria","sl":"Rdeča mušnica","lat":"Amanita muscaria","ed":"Strupena","dbl":"Knežja mušnica (Amanita caesarea) – užitna/zaščitena; karželj ima rumene lističe, bet in obroček."},{"id":"amanita_phalloides","sl":"Zelena mušnica","lat":"Amanita phalloides","ed":"Smrtno strupena","dbl":"Zelena golobica (Russula virescens) – užitna; golobica nima obročka na betu in nima lupine (vrečke) v dnu beta."},{"id":"amanita_pantherina","sl":"Panterjeva mušnica","lat":"Amanita pantherina","ed":"Zelo strupena","dbl":"Rdečkasta mušnica (Amanita rubescens) – užitna; rdečkasta rdeči ob poškodbi, panterjeva pa ne spreminja barve mesa."},{"id":"amanita_virosa","sl":"Koničasta mušnica","lat":"Amanita virosa","ed":"Smrtno strupena","dbl":"Poljski kukmaki (Agaricus campestris) – užitni; kukmaki nimajo lupine v dnu beta, njihovi lističi pa hitro pordečijo ali rjavijo."},{"id":"macrolepiota_procera","sl":"Orjaški dežnik (Marela)","lat":"Macrolepiota procera","ed":"Užitna","dbl":"Strupena rdečeča dežnica (Chlorophyllum brunneum) – strupena; meso ob poškodbi močno pordeči, bet nima marogastega vzorca."},{"id":"agaricus_campestris","sl":"Poljski kukmak","lat":"Agaricus campestris","ed":"Užitna","dbl":"Karbolni kukmak (Agaricus xanthodermus) – strupen; v dnu beta ob prerezu močno porumeni in smrdi po črnilu."},{"id":"agaricus_xanthodermus","sl":"Karbolni kukmak","lat":"Agaricus xanthodermus","ed":"Strupena","dbl":"Poljski kukmak (Agaricus campestris) – užiten; poljski kukmak prijetno diši po mandljih in v dnu beta ne rumeni."},{"id":"cortinarius_caperatus","sl":"Pšenična koprenka","lat":"Cortinarius caperatus","ed":"Užitna","dbl":"Sorodne strupene koprenke – pšenična se loči po narebranem svetlem klobuku z značilnim srebrnkastim prahom."},{"id":"armillaria_mellea","sl":"Sivorumena mraznica (Štorovka)","lat":"Armillaria mellea","ed":"Pogojno užitna","dbl":"Navadna žveplenjača (Hypholoma fasciculare) – strupena; nima obročka na betu, klobuk je žvepleno rumen in zelo grenak."},{"id":"flammulina_velutipes","sl":"Zimska panjevka","lat":"Flammulina velutipes","ed":"Užitna","dbl":"Strupena galerina (Galerina marginata) – smrtno strupena; galerina raste na iglavcih, ima obroček in nima žametnega beta."},{"id":"pleurotus_ostreatus","sl":"Bukov ostrigar","lat":"Pleurotus ostreatus","ed":"Užitna","dbl":"V času njegove rasti (pozno jeseni in pozimi) ni nevarnih podobnih gob na lesu."},{"id":"hypholoma_fasciculare","sl":"Navadna žveplenjača","lat":"Hypholoma fasciculare","ed":"Strupena","dbl":"Sivorumena mraznica (Armillaria mellea) – užitna po kuhanju; mraznica ima nežen obroček, luskice in bel trosni prah."},{"id":"laccaria_amethystina","sl":"Vijoličasta bledivka","lat":"Laccaria amethystina","ed":"Užitna","dbl":"Vijoličasta čeladica (Mycena pura) – strupena; loči se po izrazitem vonju po redkvici in tanjših, gostejših lističih."},{"id":"morchella_esculenta","sl":"Užitni smrček (Mavrah)","lat":"Morchella esculenta","ed":"Užitna","dbl":"Pomladanski hrček (Gyromitra esculenta) – zelo strupen; hrček ima možgansko naguban klobuk in ni votel."},{"id":"morchella_elata","sl":"Koničasti smrček","lat":"Morchella elata","ed":"Užitna","dbl":"Pomladanski hrček (Gyromitra esculenta) – zelo strupen; hrček ima klobuk podoben možganom in nima pravilnih navpičnih jamic."},{"id":"gyromitra_esculenta","sl":"Pomladanski hrček","lat":"Gyromitra esculenta","ed":"Zelo strupena","dbl":"Užitni smrček (Morchella esculenta) – užiten; smrček ima satast klobuk (kot panj) in je v celoti votel."},{"id":"gyromitra_infula","sl":"Jesenski hrček","lat":"Gyromitra infula","ed":"Strupena","dbl":"Rogati hrček (Gyromitra gigas) ali drugi jesenski hrčki, ki so vsi sumljivi in potencialno nevarni."},{"id":"paxillus_involutus","sl":"Navadna podvihanka","lat":"Paxillus involutus","ed":"Smrtno strupena","dbl":"Velike rjave livke – podvihanka se prepozna po močno spodvihanem žametnem robu klobuka in rjavenju ob dotiku."},{"id":"calvatia_gigantea","sl":"Orjaška plešivka","lat":"Calvatia gigantea","ed":"Užitna","dbl":"Zaradi izjemne velikosti (lahko kot velika bela žoga) in kroglaste oblike je praktično nezamenljiva."},{"id":"coprinus_comatus","sl":"Velika tintnica","lat":"Coprinus comatus","ed":"Užitna","dbl":"Gola tintnica (Coprinopsis atramentaria) – pogojno strupena z alkoholom; nima luskastega in visokega valjastega klobuka."},{"id":"auricularia_auricula_judae","sl":"Bezgova uhljevka","lat":"Auricularia auricula-judae","ed":"Užitna","dbl":"Vijoličasta zvedavka (Auricularia mesenterica) – neužitna; nima oblike ušesa in je bolj usnjata."},{"id":"lycoperdon_perlatum","sl":"Betičasta prašnica","lat":"Lycoperdon perlatum","ed":"Užitna","dbl":"Navadna smrdljivka (Scleroderma citrinum) – strupena; zelo trda, lupina je debela, usnjata, meso znotraj hitro počrni."},{"id":"gomphidius_glutinosus","sl":"Veliki slinar","lat":"Gomphidius glutinosus","ed":"Užitna","dbl":"Bakerasti polžar (Chroogomphus rutilus) – užiten; nima prozorne debele sluzi in je ves rdečkasto-bakerne barve."},{"id":"leccinum_scabrum","sl":"Brezov ded","lat":"Leccinum scabrum","ed":"Užitna","dbl":"Žolčasti goban (Tylopilus felleus) – neužiten, izredno grenak; loči se po rožnati trosovnici (cevke pod klobukom)."},{"id":"leccinum_versipelle","sl":"Brezov turek","lat":"Leccinum versipelle","ed":"Užitna","dbl":"Trepetlikov turek (Leccinum aurantiacum) – prav tako užiten in odličen, raste pod trepetlikami/topoli."},{"id":"leccinum_aurantiacum","sl":"Hrastov turek","lat":"Leccinum aurantiacum","ed":"Užitna","dbl":"Druge vrste užitnih turkov in dedov – vsi so varni in odlični za hrano."},{"id":"trametes_versicolor","sl":"Pisana ploskocevka","lat":"Trametes versicolor","ed":"Neužitna","dbl":"Bližnje sorodne ploskocevke – nobena ni strupena, so pa vse preveč lesene za neposredno prehrano."}];
 
-const EW_APP_FALLBACK = "A7E5CAF73FCC9BF859CDE788D69A1C91";
-const EW_API_FALLBACK = "0bd213c8-8e54-4bf6-b6da-127a1c605034";
-const EW_MAC = "BC:DD:C2:42:8D:56";
+// Poverilnice Ecowitt samo iz skrivnosti. S ključema in MAC-om se da prebrati tudi NOTRANJE meritve, mimo vseh zarez.
+function ecowittAuth(env) {
+  const app = env?.EW_APP, api = env?.EW_API, mac = env?.EW_MAC;
+  return app && api && mac ? { application_key: app, api_key: api, mac } : null;
+}
 
 // Enkraten popravek živega prikaza: 16,5 mm je bilo 9. 9. 2026 ročno zalitih v
 // dežemer za preverjanje delovanja senzorja, ne pravi dež — isti dogodek kot
@@ -588,12 +593,11 @@ const pad = n => String(n).padStart(2, "0");
 const fmtDate = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 
 async function fetchEcowitt(start, end, env) {
-  const app = env?.EW_APP || EW_APP_FALLBACK;
-  const api = env?.EW_API || EW_API_FALLBACK;
-  if (!app || !api) return null;
+  const auth = ecowittAuth(env);
+  if (!auth) return null;
   // Ecowitt device/history zahteva GET s query parametri — POST vrne 40010.
   const qs = new URLSearchParams({
-    application_key: app, api_key: api, mac: EW_MAC,
+    ...auth,
     start_date: start+" 00:00:00", end_date: end+" 23:59:59",
     cycle_type: "auto",
     call_back: "outdoor.temperature,outdoor.humidity,wind.wind_speed,rainfall.daily,pressure.relative",
@@ -635,11 +639,10 @@ async function fetchEcowittAsWuObs(env) {
   return null;
 }
 async function _fetchEcowittRealtimeObs(env) {
-  const app = env?.EW_APP || EW_APP_FALLBACK;
-  const api = env?.EW_API || EW_API_FALLBACK;
-  if (!app || !api) return null;
+  const auth = ecowittAuth(env);
+  if (!auth) return null;
   const qs = new URLSearchParams({
-    application_key: app, api_key: api, mac: EW_MAC,
+    ...auth,
     call_back: "outdoor,wind,pressure,rainfall,solar_and_uvi",
     temp_unitid: "1", pressure_unitid: "3", wind_speed_unitid: "7",
     rainfall_unitid: "12", solar_irradiance_unitid: "16",
@@ -725,13 +728,12 @@ async function _ecowittLastKnownObs(env) {
 // kanale (notranjih ne zahteva: pravilo z vrha CLAUDE.md). Vrne [] ali null,
 // če Ecowitt ne odgovori.
 async function fetchEcowittHourlyAsWuObs(env) {
-  const app = env?.EW_APP || EW_APP_FALLBACK;
-  const api = env?.EW_API || EW_API_FALLBACK;
-  if (!app || !api) return null;
+  const auth = ecowittAuth(env);
+  if (!auth) return null;
   const dayStr = d => d.toLocaleDateString("sv-SE", { timeZone: "Europe/Ljubljana" });
   const now = new Date();
   const qs = new URLSearchParams({
-    application_key: app, api_key: api, mac: EW_MAC,
+    ...auth,
     start_date: dayStr(new Date(now - 6 * 864e5)) + " 00:00:00",
     end_date: dayStr(now) + " 23:59:59",
     cycle_type: "30min",
@@ -1910,7 +1912,7 @@ async function _currentMetric(env) {
   const ew = await fetchEcowittAsWuObs(env);
   if (ew?.metric) return ew.metric;
   try {
-    const o = await (await fetch(CURRENT_URL, { headers: { "Accept": "application/json" } })).json();
+    const o = await (await fetch(wuCurrentUrl(env),{ headers: { "Accept": "application/json" } })).json();
     return o?.observations?.[0]?.metric || null;
   } catch (_) { return null; }
 }
@@ -5733,14 +5735,13 @@ export default {
 
       // ── /ecowitt-current ──────────────────────────────────
       if (path === "/ecowitt-current") {
-        const ewApp = env?.EW_APP || EW_APP_FALLBACK;
-        const ewApi = env?.EW_API || EW_API_FALLBACK;
-        if (!ewApp || !ewApi) {
+        const ewAuth = ecowittAuth(env);
+        if (!ewAuth) {
           return new Response(JSON.stringify({error:"no_key"}),
             {status:503, headers:{...CORS_ALLOWED,"Content-Type":"application/json"}});
         }
         const ewUrl = "https://api.ecowitt.net/api/v3/device/real_time?" + new URLSearchParams({
-          application_key: ewApp, api_key: ewApi, mac: EW_MAC,
+          ...ewAuth,
           call_back: "all", temp_unitid: "1", pressure_unitid: "3",
           wind_speed_unitid: "7", rainfall_unitid: "12", solar_irradiance_unitid: "16",
         });
@@ -6536,7 +6537,7 @@ Ton: navdušujoč, konkreten, praktičen. Max 4 stavki skupaj.`;
           + "&timezone=Europe%2FLjubljana";
         const [satRes, wuRes] = await Promise.all([
           fetch(satUrl, { cf: { cacheTtl: 1800, cacheEverything: true } }),
-          fetch(HOURLY_URL, { headers: { "Accept": "application/json" } }).catch(() => null),
+          fetch(wuHourlyUrl(env),{ headers: { "Accept": "application/json" } }).catch(() => null),
         ]);
         if (!satRes.ok) throw new Error("Satellite API HTTP " + satRes.status);
         const sat = await satRes.json();
@@ -7402,8 +7403,8 @@ Ton: navdušujoč, konkreten, praktičen. Max 4 stavki skupaj.`;
         const lon = url.searchParams.get("lon") || "14.9211";
         // Try v3 first (more reliable), then v2 fallback
         const urls = [
-          `https://api.weather.com/v3/location/near?geocode=${lat},${lon}&product=pws&format=json&language=en-US&apiKey=${WU_KEY}`,
-          `https://api.weather.com/v2/pws/nearby?geocode=${lat},${lon}&format=json&units=m&apiKey=${WU_KEY}`,
+          `https://api.weather.com/v3/location/near?geocode=${lat},${lon}&product=pws&format=json&language=en-US&apiKey=${wuKey(env)}`,
+          `https://api.weather.com/v2/pws/nearby?geocode=${lat},${lon}&format=json&units=m&apiKey=${wuKey(env)}`,
         ];
         for (const nearUrl of urls) {
           const ctrl = new AbortController();
@@ -7430,7 +7431,7 @@ Ton: navdušujoč, konkreten, praktičen. Max 4 stavki skupaj.`;
       if (path === "/wu-station-history") {
         const stationId = url.searchParams.get("id");
         if (!stationId) return new Response(JSON.stringify({ error: "id required" }), { status: 400, headers: { ...CORS_ALLOWED, "Content-Type": "application/json" } });
-        const histUrl = `https://api.weather.com/v2/pws/observations/daily/7day?stationId=${stationId}&format=json&units=m&apiKey=${WU_KEY}&numericPrecision=decimal`;
+        const histUrl = `https://api.weather.com/v2/pws/observations/daily/7day?stationId=${stationId}&format=json&units=m&apiKey=${wuKey(env)}&numericPrecision=decimal`;
         const ctrl = new AbortController();
         const tid = setTimeout(() => ctrl.abort(), 8000);
         try {
@@ -7450,7 +7451,7 @@ Ton: navdušujoč, konkreten, praktičen. Max 4 stavki skupaj.`;
       if (path === "/wu-station") {
         const stationId = url.searchParams.get("id");
         if (!stationId) return new Response(JSON.stringify({ error: "id required" }), { status: 400, headers: { ...CORS_ALLOWED, "Content-Type": "application/json" } });
-        const stUrl = `https://api.weather.com/v2/pws/observations/current?stationId=${stationId}&format=json&units=m&apiKey=${WU_KEY}&numericPrecision=decimal`;
+        const stUrl = `https://api.weather.com/v2/pws/observations/current?stationId=${stationId}&format=json&units=m&apiKey=${wuKey(env)}&numericPrecision=decimal`;
         const ctrl = new AbortController();
         const tid = setTimeout(() => ctrl.abort(), 8000);
         try {
@@ -10159,7 +10160,7 @@ POMEMBNO: Nikoli ne trdi 100% gotovosti. Vedno spomni uporabnika (v "note"), naj
       if (path === "/hourly") {
         let wuRes = null, wuText = "", good = false;
         try {
-          wuRes = await fetch(HOURLY_URL, { headers: { "Accept": "application/json" } });
+          wuRes = await fetch(wuHourlyUrl(env),{ headers: { "Accept": "application/json" } });
           wuText = await wuRes.text();
           if (wuRes.ok) {
             const p = JSON.parse(wuText);
@@ -10200,7 +10201,7 @@ POMEMBNO: Nikoli ne trdi 100% gotovosti. Vedno spomni uporabnika (v "note"), naj
           });
         }
       }
-      const apiUrl = CURRENT_URL;
+      const apiUrl = wuCurrentUrl(env);
       let res = null, bodyText = "";
       try {
         res = await fetch(apiUrl, { headers: { "Accept": "application/json" } });

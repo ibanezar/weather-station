@@ -17,6 +17,18 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      # Ključi Ecowitt niso več v kodi. Brez skrivnosti bi objava pustila stran brez meritev,
+      # zato se ustavi, v produkciji pa ostane prejšnja različica.
+      - name: Preveri skrivnosti Ecowitt v Cloudflaru
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          SEZNAM=$(npx --yes wrangler@3 secret list --name weatherireica1)
+          for s in EW_APP EW_API EW_MAC; do
+            echo "$SEZNAM" | grep -q "\"$s\"" || { echo "::error::Manjka skrivnost $s (docs/nastavitev-skrivnosti.md)"; exit 1; }
+          done
+
       - name: Deploy na Cloudflare Workers
         uses: cloudflare/wrangler-action@v3
         with:
