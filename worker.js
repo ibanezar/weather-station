@@ -2601,8 +2601,12 @@ async function _cronCheckRadarNowcast(env) {
 //
 // OPERA GeoTIFF je tlakovan, zato z zahtevkom Range preberemo samo štiri
 // ploščice nad našim oknom — ~115 KB namesto 2,7 MB cele datoteke.
-const OPERA_S3 = "https://s3.waw3-1.cloudferro.com/openradar-24h";
+// Naslov se je decembra 2026 preselil s CloudFerra k EUMETSAT-u (stari bucket je
+// ostal dosegljiv, a prazen, zato napake ni bilo videti). Kje je vir zdaj, piše v
+// https://eumetnet.github.io/openradardata-documentation/1-ORD-API-overview/
+const OPERA_S3 = "https://s3.r1.cloud.eumetsat.int/openradar-24h";
 const OPERA_MAX_AGE_MIN = 30;
+const OPERA_IZPAD_MIN = 90;   // nad tem radar_composite v /health javi izpad vira
 
 // Izsek, ki ga rišemo: Slovenija s celotnim alpsko-jadranskim zaledjem.
 // Dva izseka. Široki pokriva alpsko-jadransko zaledje, ozki pa dolino, kjer
@@ -2774,7 +2778,7 @@ function _msToStamp(ms) {
   return `${d.getUTCFullYear()}${p(d.getUTCMonth() + 1)}${p(d.getUTCDate())}T${p(d.getUTCHours())}${p(d.getUTCMinutes())}`;
 }
 
-// OPERA včasih obstane za več ur (zunanji vir, CloudFerro S3), ARSO pa teče
+// OPERA včasih obstane za več ur (zunanji vir), ARSO pa teče
 // naprej — brez tega bi seznam okvirjev ostal prazen in bi frontend javil
 // "Radar ni dosegljiv", čeprav je slovenski kompozit povsem v redu. Vrne
 // samo čas zadnjega ARSO okvirja (poravnan na 5-minutno mrežo); sam izris
@@ -3684,6 +3688,10 @@ async function _cronRenderRadarComposite(env) {
         }
       }
     }
+    // Slika nastane tudi brez OPERE (samo ARSO jedro), zato izpad vira sam po sebi
+    // ni viden: manjkajo obroč in nevihtne celice. Javimo ga v /health.
+    if (!stamp) return { ok: false, reason: "OPERA: v arhivu ni posnetkov zadnjih ur (se je naslov preselil?)" };
+    if (Date.now() - _compStampMs(stamp) > OPERA_IZPAD_MIN * 60000) return { ok: false, reason: `OPERA: zadnji posnetek je z ${stamp} UTC` };
     return true;
   } catch (_) { return false; }
 }
