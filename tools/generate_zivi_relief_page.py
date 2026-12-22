@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-tools/generate_zivi_relief_page.py — /zivi-relief/: črtni relief doline, obarvan po temperaturi na višini.
+tools/generate_zivi_relief_page.py — /zivi-relief/: osenčen relief doline, obarvan po temperaturi na višini.
 
 Risbo, drsnik in žive meritve vodi ročno pisani zivi-relief/relief.js (podatki: relief.json, napoved.json, primeri.json).
 Ta skript zapiše HTML: povzetek napovedi za iskalnike, dateModified (čas prenosa napovedi) in pečate ?v= za JS/CSS
@@ -104,7 +104,7 @@ MAIN = """<main>
     </div>
 
     <div class="legend">
-      <span class="lg-name">Barva črt: temperatura na tej višini (model)</span>
+      <span class="lg-name">Barva pobočij: temperatura na tej višini (model)</span>
       <div class="lg-bar" id="zr-lg-bar"></div>
       <div class="lg-num" id="zr-lg-num"></div>
     </div>

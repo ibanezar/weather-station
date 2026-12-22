@@ -49,7 +49,7 @@ def proj_y(d, z):
     return HORIZON + FOCAL * (CAM_H - (z - ELEV) * VE) / d
 
 
-def build_lines(A):
+def build_lines(A, step=1.0175):
     xs = np.arange(-20, W + 21, 2.0)
     out, d = [], 7000.0
     while d < 42000:
@@ -57,7 +57,7 @@ def build_lines(A):
         z = sample(A, g * FWD[0] + s * RIGHT[0], g * FWD[1] + s * RIGHT[1])
         z = np.convolve(np.pad(z, 2, "edge"), np.ones(5) / 5, "valid")
         out.append({"d": round(d), "y": [round(float(v), 1) for v in proj_y(d, z)], "z": [int(v) for v in z]})
-        d *= 1.0175
+        d *= step
     return out
 
 
