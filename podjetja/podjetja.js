@@ -189,7 +189,7 @@
     conn = v;
     var note = NOTES[v];
     if (v === 'sim' && CFG.showPrices && CFG.sim) note += ' Naš pribitek: ' + eur(CFG.sim.once) + ' enkratno in ' + eur(CFG.sim.month) + ' na mesec (brez podatkovnega paketa).';
-    $('#conn-note').textContent = note;
+    var cn = $('#conn-note'); if (cn) cn.textContent = note;   /* demo nima cenika */
     $$('[data-conn]').forEach(function (el) { el.textContent = LABELS[v]; });
     $$('[data-sim-add]').forEach(function (el) { el.hidden = v !== 'sim'; });
     $('#h-povezava').value = v;
@@ -217,6 +217,11 @@
     a.addEventListener('click', function () { var id = a.getAttribute('data-paket'); setPaket(id); track('select_package', { package: id, connection: conn }); track('package_select', { package: id, connection: conn }); });
   });
   setConn('wifi', false);
+  /* demo (/podjetja/demo/demo.js) prenese izbrani paket in dejavnost v isti obrazec */
+  window.PODJETJA_API = {
+    paket: setPaket, track: track,
+    segment: function (id, dej) { $('#h-segment').value = id; var s = $('#f-panoga'); if (s) s.value = dej; }
+  };
 
   /* ── segment (?segment=kmetija ali #kmetija) ──────────────── */
   var SEG = {};

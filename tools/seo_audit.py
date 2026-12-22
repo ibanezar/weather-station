@@ -204,6 +204,7 @@ CORE = {
     # Meteorec za podjetja: pristajalna stran za oglase (tools/generate_podjetja_page.py). /podjetja/hvala/ je noindex.
     "podjetja/":                          ("monthly", "0.7"),
     # Podstrani po dejavnostih (generate_podjetja_page.py: SEG_PAGES): vsaka je svoj iskalni cilj.
+    "podjetja/demo/":                     ("monthly", "0.6"),
     "podjetja/kmetije/":                  ("monthly", "0.6"),
     "podjetja/turizem/":                  ("monthly", "0.6"),
     "podjetja/gradbenistvo/":             ("monthly", "0.6"),

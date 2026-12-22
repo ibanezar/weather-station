@@ -15,6 +15,7 @@ on:
       - 'podjetja/**'
       - 'reciskipobi/**'
       - 'tools/generate_podjetja_page.py'
+      - 'tools/generate_podjetja_demo.py'
       - 'igra/**'
       - 'napovej/**'
       - 'nebo-nocoj/**'
