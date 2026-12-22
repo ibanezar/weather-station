@@ -106,6 +106,8 @@ CORE = {
     "zima/nad-meglo/":           ("daily",   "0.7"),
     # Bel božič: verjetnost snežne odeje 24.–26. 12. (tools/generate_bela_recica_page.py, zima-forecast.yml); napoved 14.–26. 12., sicer arhiv.
     "bela-recica/":              ("daily",   "0.6"),
+    # Božični časovni stroj: karte ARSO 25. 12. od 1961 (tools/build_bozic_karte.py + generate_bozic_page.py, ročno, enkrat na leto).
+    "bozicni-casovni-stroj/":    ("yearly",  "0.6"),
     "zima/snezna-odeja/":        ("daily",   "0.7"),
     "zima/prevoznost-prelazov/": ("daily",   "0.7"),
     # crnivec/ tu NI namenoma: od 25. 9. 2026 stran živi na crnivec.si (svoj
