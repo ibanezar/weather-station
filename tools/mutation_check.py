@@ -234,6 +234,7 @@ MUTACIJE = [
     ("stratosfera: SSW samo pozimi [29.10.]", "tools/generate_stratosfera_page.py", "if winter and u < 0:", "if u < 0:", "test_atmos.py"),
     ("dnevne strani: veto vsote dežja [29.10.]", "tools/day_score_common.py", "def rain_pts(c, d, h0=8, h1=18, cap=3, sum_veto=0.5):", "def rain_pts(c, d, h0=8, h1=18, cap=3, sum_veto=5.0):", "test_day_pages.py"),
     ("zasebnost: članek z notranjo meritvijo [29.10.]", "blog/vroc-julijski-dan-v-zgornji-savinjski-dolini-kaj-pravijo-ste-0712.html", "<p>Sončno obsevanje", "<p>Notranji senzor kaže 25,1 °C. Sončno obsevanje", "test_privacy.py"),
+    ("zasebnost: zapisan MAC postaje [22.12.]", "tools/update_history.py", 'os.environ.get("EW_MAC", "")', 'os.environ.get("EW_MAC", "%s")' % ":".join(["AA"] * 6), "test_privacy.py"),
     ("zasebnost: ecowitt-history [29.10.]", "worker.js", 'call_back: "outdoor.temperature,outdoor.humidity,wind.wind_speed,rainfall.daily,pressure.relative",', 'call_back: "outdoor.temperature,indoor.temperature,outdoor.humidity,wind.wind_speed,rainfall.daily,pressure.relative",', "test_privacy.py"),
     ("avtorizacija: podpis Paddle [30.10.]", "worker.js", "if (!_tsEqual(expected, sig.h1)) return _json({ error: \"Neveljaven podpis\" }, 401);", "", "test_worker_auth.mjs"),
     ("zimska opozorila: svežina po strani [29.10.]", "worker.js", "if (!page || !fresh(page)) continue;", "if (!page) continue;", "test_ocene.mjs"),

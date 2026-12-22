@@ -26,6 +26,11 @@ in za besedilo z meritvijo iz hiše (»notranji senzor«, »v hiši … 25 °C«
 `/ecowitt-history`). Pri tem je našel članek iz julija (`blog/vroc-julijski-dan-…-0712.html`), ki je navajal izmerjeno notranjo temperaturo in vlago
 (pred pravilom z 30. 7.); odstavek je odstranjen. Nasvet (»notranja temperatura naj bo 24 °C«) ni meritev in ni prepovedan.
 
+**Ključi postaje niso v kodi (22. 12. 2026).** `EW_APP`, `EW_API`, `EW_MAC` (in neobvezni `WU_KEY`) so samo skrivnosti v Cloudflaru
+in GitHubu, ker je repozitorij javen, z njimi pa se notranje meritve preberejo mimo vseh zarez. Ne vračaj rezervnih vrednosti v kodo;
+`test_privacy.py` jih zavrne, `deploy-worker.yml` se brez skrivnosti ustavi. Odjemalci berejo `api.meteorec.si/current` in `/hourly`
+(z lastnim User-Agent, privzeti Pythonov dobi 403). Navodila: `docs/nastavitev-skrivnosti.md`, razdelek 3.
+
 **To preverja stroj** (od 1. 10. 2026): `python3 tools/test_privacy.py`, workflow
 `privacy.yml`. Test požene pravi `worker.js` z lažnim Ecowittom in Varpoljem, ki
 vrneta blok `indoor`, in preveri, da ga ne vrne nobena javna točka; da ga režejo

@@ -13,6 +13,7 @@ da zarezi res držita — ob novem odjemalcu je pravilo lahko tiho pozabljeno (3
    fetch_current() ob odgovoru z `indoor` ne sme vrniti ničesar od tega.
 3. Vsak NOV odjemalec /ecowitt-current mora biti v seznamu in vsebovati zarezo.
 4. Javne datoteke (stran, JSON, zgodovina) ne vsebujejo `indoor`.
+5. V nobeni sledeni datoteki ni ključev Ecowitt/WU: z njimi se notranje meritve preberejo mimo vseh zarez.
 
 Zaženi:  python3 tools/test_privacy.py
 """
@@ -176,8 +177,31 @@ def test_public_files():
     check(scanned > 500, f"pregledanih javnih datotek je dovolj ({scanned})")
 
 
+# Vrednost, zapisana ob imenu ključa ali v naslovu API-ja, ter MAC naslov. Vrednosti se ne izpišejo.
+_VAL = r"(?:[0-9A-Fa-f]{32}|[0-9A-Fa-f]{8}(?:-[0-9A-Fa-f]{4}){3}-[0-9A-Fa-f]{12})"
+SECRET_PATTERNS = [
+    re.compile(r"(?:EW_\w+|ECOWITT\w*|WU_\w*KEY\w*|api_?key|application_key)\b[^\n]{0,40}?[\"'`=]" + _VAL + r"\b", re.I),
+    re.compile(r"\b(?:[0-9A-F]{2}:){5}[0-9A-F]{2}\b"),
+]
+
+
+def test_no_station_keys():
+    section("Ključi postaje (Ecowitt, WU, MAC) niso zapisani v repozitoriju")
+    files = subprocess.run(["git", "ls-files", "*.py", "*.js", "*.mjs", "*.yml", "*.yaml", "*.toml", "*.sh", "*.md",
+                            "*.html", "*.json", "*.txt"], capture_output=True, text=True, cwd=ROOT).stdout.splitlines()
+    for f in files:
+        try:
+            with open(os.path.join(ROOT, f), encoding="utf-8", errors="replace") as fh:
+                text = fh.read()
+        except OSError:
+            continue
+        for pat in SECRET_PATTERNS:
+            m = pat.search(text)
+            check(m is None, f"{f}: zapisan ključ ali MAC postaje", f"vrstica {text.count(chr(10), 0, m.start()) + 1}" if m else "")
+
+
 def main():
-    for t in (test_worker, test_python_clients, test_new_clients, test_public_files):
+    for t in (test_worker, test_python_clients, test_new_clients, test_public_files, test_no_station_keys):
         try:
             t()
         except Exception as e:  # noqa: BLE001
