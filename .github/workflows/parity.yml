@@ -287,6 +287,9 @@ jobs:
       - name: Test strani /mtr/ in kartic Kuhinja (generator = committano, skripte obstajajo)
         run: python3 tools/test_mtr_page.py
 
+      - name: Test dolžine dneva (izračun, besedila po dnevih, stran)
+        run: python3 tools/test_dolzina_dneva.py
+
       - name: Test sezonskega vodiča in uvrstitve meseca
         run: python3 tools/test_sezona.py
 
