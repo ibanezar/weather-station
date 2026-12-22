@@ -194,6 +194,7 @@ Izvozi (Search Console 6 mesecev, Looker Studio strani × poizvedbe, GA4) so v `
 `tools/town_blocks.py` gradi dva bloka, ki sta **namenoma samo na `/vreme-recica-ob-savinji/` in `/vreme-mozirje/`** (`"blocks": True` v `NEARBY_TOWNS`): enaka tabela na vseh krajevnih straneh bi bila podvojena vsebina, meritev iz Rečice pa je za Solčavo ali Luče premalo povedna.
 - **`WX-24H` (izmerjeno)** polni `inject_current_weather.py --live` iz urnih meritev WU, ki jih že prenese. Dež je razlika kumulative od polnoči; luknja čez polnoč = vsote ni (ne prenizka številka). Pod 20 urami ali pri meritvi, starejši od 3 h, pokaže rezervno besedilo.
 - **`WX-CMP` (napoved)** polni `inject_forecast.py` iz že prenesenih napovedi, brez novih klicev. Višine krajev (`CMP_ELEV`) so podvojitev `NEARBY_TOWNS`; ujemanje preverja `test_town_pages.py`.
+- **`WX-SUM` (napoved v stavkih, 22. 12. 2026)** je na ostalih krajevnih straneh (Nazarje, Ljubno, Gornji Grad, Luče, Solčava, Kamp Menina, Logarska dolina): danes, nocoj, jutri in naslednji dnevi za koordinate kraja, zato je besedilo na vsaki strani drugačno. Polni ga `inject_forecast.py` brez novih klicev; kraj s predlogom je v atributu `data-kraj` bloka (piše ga generator). Logarska ima modelsko napoved, meritev tam ni.
 - Stran brez markerjev se tiho izpusti. Po spremembi generatorja zadošča `generate-seo-pages.yml` (sam požene oba injektorja).
 
 ## Napake 404 v Search Console (22. 12. 2026)

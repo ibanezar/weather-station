@@ -153,5 +153,35 @@ check("primerjava: enake padavine brez »največ«", "povsod približno enako" i
     [(*x[:3], _om(3.0, 4.0)) for x in pl], "vreme-mozirje", _dt.datetime(2026, 12, 21, 9)))
 check("primerjava s premalo kraji", TB.build_cmp(pl[:2], "vreme-mozirje", _dt.datetime(2026, 12, 21, 9)) is None)
 
+# 8) Napoved v stavkih (WX-SUM): okna padavin, sneg, zvečer brez »danes«, premalo ur -> None, krog z markerji.
+def _omh(hi=6.0, wet=None, snow=0.0, n=168):
+    t0 = _dt.datetime(2026, 12, 22)
+    ts = [t0 + _dt.timedelta(hours=i) for i in range(n)]
+    dn = [t0 + _dt.timedelta(days=i) for i in range(n // 24)]
+    return {"hourly": {"time": [t.strftime("%Y-%m-%dT%H:%M") for t in ts],
+                       "temperature_2m": [hi if t.hour == 14 else hi - 7 if t.hour == 6 else hi - 4 for t in ts],
+                       "precipitation": [1.0 if t in (wet or ()) else 0.0 for t in ts],
+                       "precipitation_probability": [10] * n, "snowfall": [snow if t in (wet or ()) else 0 for t in ts]},
+            "daily": {"time": [d.strftime("%Y-%m-%d") for d in dn], "temperature_2m_max": [hi + i for i in range(len(dn))],
+                      "temperature_2m_min": [-float(i) for i in range(len(dn))], "precipitation_sum": [0.0] * len(dn)}}
+
+
+_w = [_dt.datetime(2026, 12, 23, h) for h in (16, 17, 18)]
+n10 = _dt.datetime(2026, 12, 22, 10, 5)
+z = TB.build_sum(_omh(wet=_w), "v Nazarjah", _omh(hi=7.5), n10)
+check("povzetek: danes, ponoči, jutri", all(x in z for x in ("Danes</strong> do večera bo do 6 °C", "ohladi na −1 °C",
+      "najtopleje okrog 14. ure, 6 °C")), z)
+check("povzetek: okno padavin", "padavine med 15. in 18. uro, skupaj 3,0 mm" in z and "snega" not in z, z)
+check("povzetek: razlika do Rečice", "za 1,5 °C nižja kot v Rečici" in z, z)
+check("povzetek: naslednji dnevi", "najtopleje bo v ponedeljek (12 °C)" in z and "najhladneje pa v ponedeljek (−6 °C)" in z, z)
+check("povzetek: napoved, ne meritev", "ne meritev" in z and "22. decembra ob 10.05" in z)
+check("povzetek: sneg", "približno 3 cm snega" in TB.build_sum(_omh(wet=_w, snow=1.0), "v Lučah", None, n10))
+zv = TB.build_sum(_omh(), "v Lučah", None, _dt.datetime(2026, 12, 22, 21, 5))
+check("povzetek: zvečer brez »danes do večera«", "Danes</strong>" not in zv and "Nocoj" in zv and "Rečici" not in zv)
+check("povzetek: polnoč je 24. ura", "med 23. in 24. uro" in TB.build_sum(_omh(wet=[_dt.datetime(2026, 12, 23)]), "v Lučah", None, n10))
+check("povzetek: premalo ur", TB.build_sum(_omh(n=30), "v Lučah", None, n10) is None)
+check("povzetek: kraj se ohrani", TB.sum_place(TB.fallback_sum("v Nazarjah")) == TB.sum_place(z) == "v Nazarjah"
+      and TB.sum_place("<p>brez</p>") is None)
+
 print(f"{ok} preverjanj, {fail} napak")
 sys.exit(1 if fail else 0)
