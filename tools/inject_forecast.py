@@ -118,7 +118,7 @@ def fetch_open_meteo(lat=LAT, lon=LON):
         "latitude": lat, "longitude": lon,
         "daily": ("temperature_2m_max,temperature_2m_min,precipitation_sum,"
                   "precipitation_probability_max,wind_speed_10m_max"),
-        "hourly": "temperature_2m,precipitation,precipitation_probability,wind_speed_10m",
+        "hourly": "temperature_2m,precipitation,precipitation_probability,wind_speed_10m,snowfall",
         "timezone": "Europe/Ljubljana",
         "forecast_days": 7,
     })
@@ -421,6 +421,22 @@ def inject_comparison(station_om, town_oms, now=None):
             print(f"{path}: posodobljena primerjava krajev.")
 
 
+def inject_summaries(station_om, town_oms, now=None):
+    """Napoved v stavkih (WX-SUM) na straneh, ki imajo markerja; brez napovedi ostane prejšnja."""
+    now = now or datetime.now(ZoneInfo("Europe/Ljubljana"))
+    for slug, om in town_oms.items():
+        path = os.path.join(ROOT, slug, "index.html")
+        html = open(path, encoding="utf-8").read() if os.path.exists(path) else ""
+        kraj = town_blocks.sum_place(html)
+        block = town_blocks.build_sum(om, kraj, station_om, now) if kraj else None
+        if not block:
+            continue
+        new = town_blocks.replace_block(html, town_blocks.SUM_START, town_blocks.SUM_END, block)
+        if new != html:
+            open(path, "w", encoding="utf-8").write(new)
+            print(f"{path}: posodobljen povzetek napovedi.")
+
+
 def main():
     dry = "--dry-run" in sys.argv[1:]
     exit_code = 0
@@ -469,6 +485,7 @@ def main():
 
     if not dry:
         inject_comparison(station_om, town_oms)
+        inject_summaries(station_om, town_oms)
     return exit_code
 
 

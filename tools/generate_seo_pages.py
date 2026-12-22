@@ -2655,6 +2655,7 @@ def gen_nearby_town_pages(hist, sitemap_urls):
         import town_blocks as TB
         h24 = f'{TB.fallback_24h(t["loc"])}\n' if t.get("blocks") else ""
         cmp_block = f"{TB.fallback_cmp()}\n" if t.get("blocks") else ""
+        sum_block = "" if t.get("blocks") else f'{TB.fallback_sum("v " + t["loc"])}\n'
 
         others = [o for o in NEARBY_TOWNS if o["slug"] != t["slug"]]
         nearby_links = ('  <h2>Vreme po krajih v dolini</h2>\n'
@@ -2724,7 +2725,7 @@ def gen_nearby_town_pages(hist, sitemap_urls):
   <h1 class="page-title">Vreme {town}</h1>
   <p class="post-meta">Najbližja postaja IREICA1 · {num(km,1)} km {dirn_st} · {t["elev"]} m n. m. · Zgornja Savinjska dolina</p>
 {wx_now}
-{disclaimer}
+{sum_block}{disclaimer}
 {h24}{kratko}
 {intro}
 {cta}
@@ -3062,10 +3063,10 @@ def gen_camp_menina_page(hist, sitemap_urls):
     trend_txt = (f"+{num(trend, 2)} °C na leto" if trend and trend > 0
                  else f"{num(trend, 2)} °C na leto")
 
-    title = "Vreme Kamp Menina — razmere za kampiranje ob Savinji"
-    desc = (f"Vreme za Kamp Menina v Rečici ob Savinji: postaja IREICA1 stoji le "
-            f"{num(km,1)} km {dirn_st}, na istem dolinskem dnu ob Savinji — brez višinske "
-            f"korekcije. Nočne temperature, padavine in vodostaj Savinje za kampiranje.")
+    import town_blocks as TB
+    title = "Vreme Kamp Menina danes, po urah in 7 dni"
+    desc = (f"Vreme za Kamp Menina: napoved po urah in za 7 dni ter meritve postaje IREICA1, "
+            f"{num(km,1)} km {dirn_st}. Nočne temperature, padavine in Savinja.")
 
     crumbs = [("Meteorec", "/"), ("Vreme Zgornja Savinjska dolina", "/vreme-zgornja-savinjska-dolina/"),
               ("Vreme Kamp Menina", None)]
@@ -3154,6 +3155,7 @@ def gen_camp_menina_page(hist, sitemap_urls):
   okolico Kampa Menina, izpeljan iz meritev postaje IREICA1 ({num(km,1)} km {dirn_st}). Za rezervacije
   in informacije o kampu se obrni neposredno na Kamp Menina.</div>
 {wx_now}
+{TB.fallback_sum("v Kampu Menina")}
 {kratko}
 {intro}
 {cta}
@@ -3377,15 +3379,16 @@ def gen_logarska_dolina_page(hist, sitemap_urls):
     dir_station_st = _opposite_compass(dir_station)
     km_solcava = _haversine_km(solcava["lat"], solcava["lon"], LOGARSKA_LAT, LOGARSKA_LON)
 
-    title = "Vreme Logarska dolina — najbližji realni vir"
-    desc = (f"Vreme v Logarski dolini in na Okrešlju: postaje ni, zato brez izmišljene ocene. "
-            f"Najbližji vir je Solčava, za gore pa uradna gorska napoved ARSO.")
+    import town_blocks as TB
+    title = "Vreme Logarska dolina danes, po urah in 7 dni"
+    desc = (f"Napoved za Logarsko dolino po urah in za 7 dni: temperatura, padavine in sneg. "
+            f"Modelska napoved za dno doline, za gore pa uradna napoved ARSO.")
 
     crumbs = [("Meteorec", "/"), ("Vreme Zgornja Savinjska dolina", "/vreme-zgornja-savinjska-dolina/"),
               ("Vreme Logarska dolina", None)]
 
-    disclaimer = (f'  <div class="partial-note">Pomembno: za razliko od ostalih strani na Meteorec tu '
-                  f'<strong>ne ponujamo ocene temperature</strong> za Logarsko dolino. Dolina je '
+    disclaimer = (f'  <div class="partial-note">Napoved na tej strani je modelska, za dno doline. '
+                  f'<strong>Meritev iz Logarske doline nimamo</strong> in jih ne ocenjujemo iz Rečice: dolina je '
                   f'{num(km_station,0)} km {dir_station} od postaje IREICA1 in bistveno više (dno doline '
                   f'~740 m, slap Rinka 1120 m, izvir Savinje 1280–1380 m) — razlika je prevelika za '
                   f'pošteno višinsko korekcijo, ki jo uporabljamo za bližnje kraje (do ~280 m razlike). '
@@ -3399,7 +3402,7 @@ def gen_logarska_dolina_page(hist, sitemap_urls):
   razmer v visokogorju, kjer se veter, sneg in nevihte pogosto močno razlikujejo od dolinskega dna.</p>'''
 
     nearest = f'''  <h2>Kar dejansko vemo</h2>
-  <p><strong>Solčava</strong>, vhod v Logarsko dolino, je naš najbližji vir realnih meritev — le
+  <p><strong>Solčava</strong>, vhod v Logarsko dolino, je najbližji kraj z našo stranjo — le
   {num(km_solcava,1)} km od doline, a še vedno {num(_haversine_km(LAT, LON, solcava["lat"], solcava["lon"]),0)} km
   od same postaje IREICA1 in klimatsko najbolj različen kraj v naši oceni. Glej
   <a href="/vreme-solcava/">Vreme Solčava</a> za polno oceno in njene omejitve.</p>
@@ -3416,7 +3419,7 @@ def gen_logarska_dolina_page(hist, sitemap_urls):
       <div class="sc-label">Gorska napoved</div><div class="sc-val">ARSO →</div>
       <div class="sc-sub">Uradna, za visokogorje</div></a>
     <a class="stat-card c-rain" href="/vreme-solcava/" style="text-decoration:none">
-      <div class="sc-label">Vreme Solčava</div><div class="sc-val">Najbližji vir →</div>
+      <div class="sc-label">Vreme Solčava</div><div class="sc-val">Najbližji kraj →</div>
       <div class="sc-sub">{num(km_solcava,1)} km od doline</div></a>
     <a class="stat-card c-up" href="/vodostaj-savinje/" style="text-decoration:none">
       <div class="sc-label">Vodostaj Savinje</div><div class="sc-val">Dolvodno →</div>
@@ -3427,7 +3430,7 @@ def gen_logarska_dolina_page(hist, sitemap_urls):
         ("Ima Meteorec meritve za Logarsko dolino?",
          f"Ne neposredno. Logarska dolina je {num(km_station,0)} km {dir_station} od postaje IREICA1 in "
          f"bistveno više (dno doline ~740 m proti {ELEV} m pri postaji) — prevelika razlika za zanesljivo "
-         f"oceno. Najbližji realni vir Meteorec je Solčava, vhod v dolino."),
+         f"oceno. Napoved na tej strani je modelska (Open-Meteo) za dno doline."),
         ("Kje dobim zanesljivo napoved za pohod v Logarski dolini ali na Rinko?",
          f'Za gorske razmere (veter, sneg, nevihte, meja sneženja) je pravi vir '
          f'<a href="{ARSO_MOUNTAIN_FORECAST}" rel="nofollow">uradna gorska napoved ARSO</a>, ne dolinska ocena.'),
@@ -3461,6 +3464,7 @@ def gen_logarska_dolina_page(hist, sitemap_urls):
 {stn_badge()}
   <h1 class="page-title">Vreme Logarska dolina</h1>
   <p class="post-meta">Postaja IREICA1 · {num(km_station,1)} km {dir_station_st} · Kamniško-Savinjske Alpe</p>
+{TB.fallback_sum('v Logarski dolini')}
 {disclaimer}
 {intro}
 {cta}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bloka za krajevni strani /vreme-recica-ob-savinji/ in /vreme-mozirje/:
+"""Bloki za krajevne strani. Za /vreme-recica-ob-savinji/ in /vreme-mozirje/:
 
   WX-24H — zadnjih 24 ur, IZMERJENO na postaji IREICA1 (stavek, graf, tabela);
            polni ga urni tools/inject_current_weather.py --live iz urnih meritev,
@@ -7,9 +7,14 @@
   WX-CMP — primerjava krajev za danes in jutri, NAPOVED Open-Meteo; polni ga urni
            tools/inject_forecast.py iz napovedi, ki jih že prenese za krajevne strani.
 
+Za ostale kraje (Nazarje, Ljubno, Gornji Grad, Luče, Solčava, Kamp Menina, Logarska):
+
+  WX-SUM — napoved za ta kraj v stavkih (danes, nocoj, jutri, naslednji dnevi), iz istih
+           odgovorov Open-Meteo. Številke so za vsako stran svoje, zato besedilo ni podvojeno.
+
 Meritev in napoved sta namenoma ločena bloka in tako označena. generate_seo_pages.py
 zapiše samo markerja z rezervnim besedilom. Stran brez markerjev se tiho izpusti,
-zato bloka nista na vseh krajevnih straneh: meritev iz Rečice je za Solčavo ali Luče
+zato prva bloka nista na vseh krajevnih straneh: meritev iz Rečice je za Solčavo ali Luče
 premalo povedna, enaka tabela na vseh straneh pa bi bila podvojena vsebina.
 Notranjih meritev tu ni: bereta se samo zunanja temperatura in vlaga, dež in veter.
 """
@@ -20,6 +25,8 @@ H24_START = "<!-- WX-24H:START (auto: tools/inject_current_weather.py) -->"
 H24_END = "<!-- WX-24H:END -->"
 CMP_START = "<!-- WX-CMP:START (auto: tools/inject_forecast.py) -->"
 CMP_END = "<!-- WX-CMP:END -->"
+SUM_START = "<!-- WX-SUM:START (auto: tools/inject_forecast.py) -->"
+SUM_END = "<!-- WX-SUM:END -->"
 
 MIN_HOURS = 20        # manj izmerjenih ur od 24 = povzetka ne objavimo
 MAX_AGE_H = 3         # zadnja meritev starejša = postaja ne oddaja
@@ -313,3 +320,97 @@ def _acc(name):
     """Tožilnik imena kraja za »napoved za …« (večina imen je enaka imenovalniku)."""
     return {"Rečica ob Savinji": "Rečico ob Savinji", "Solčava": "Solčavo",
             "Logarska dolina": "Logarsko dolino"}.get(name, name)
+
+
+# ── Napoved v stavkih za en kraj ────────────────────────────────────────────
+
+DAN_TOZ = ["v ponedeljek", "v torek", "v sredo", "v četrtek", "v petek", "v soboto", "v nedeljo"]
+WET_H = 0.1           # mm/h; manj je v modelu šum
+WET_SUM = 0.2         # mm; manjša vsota se ne omeni kot padavine
+
+
+def _sum_head(kraj):
+    """`kraj` je zveza s predlogom (»v Nazarjah«); injektor jo prebere iz atributa."""
+    return f'  <h2 id="danes-jutri" data-kraj="{kraj}">Vreme {kraj} danes in jutri</h2>'
+
+
+def fallback_sum(kraj):
+    return (f'{SUM_START}\n{_sum_head(kraj)}\n'
+            f'  <p>Povzetek napovedi se osveži vsako uro.</p>\n  {SUM_END}')
+
+
+def sum_place(html):
+    """Zveza s predlogom iz bloka WX-SUM ali None, če ga stran nima."""
+    m = re.search(re.escape(SUM_START) + r'.*?data-kraj="([^"]+)".*?' + re.escape(SUM_END), html, re.S)
+    return m.group(1) if m else None
+
+
+def _hours(om, lo, hi):
+    """Urne vrednosti z lo < žig <= hi. Padavine z žigom T veljajo za uro pred T."""
+    h = om["hourly"]
+    snow = h.get("snowfall") or [None] * len(h["time"])
+    out = []
+    for i, iso in enumerate(h["time"]):
+        t = datetime.fromisoformat(iso)
+        if lo < t <= hi and h["temperature_2m"][i] is not None:
+            out.append({"h": t, "t": h["temperature_2m"][i], "p": h["precipitation"][i] or 0,
+                        "pop": h["precipitation_probability"][i] or 0, "snow": snow[i] or 0})
+    return out
+
+
+def _rain_text(rows):
+    total = sum(r["p"] for r in rows)
+    wet = [r["h"] for r in rows if r["p"] >= WET_H]
+    if total < WET_SUM or not wet:
+        pop = max(r["pop"] for r in rows)
+        return ("padavin model ne kaže" if pop < 40 else
+                f"padavin model skoraj ne kaže, verjetnost zanje pa je do {_num(pop, 0)} %")
+    gaps = any(b - a > timedelta(hours=3) for a, b in zip(wet, wet[1:]))
+    txt = (f"padavine {'s presledki ' if gaps else ''}med {(wet[0] - timedelta(hours=1)).hour}. "
+           f"in {wet[-1].hour or 24}. uro, skupaj {_num(total, 0 if total >= 10 else 1)} mm")
+    snow = sum(r["snow"] for r in rows)
+    if snow >= 0.5:
+        txt += f" (od tega približno {_num(snow, 0) if snow >= 1.5 else '1'} cm snega)"
+    return txt
+
+
+def build_sum(om, kraj, base, now):
+    """Napoved za kraj v stavkih. `base` = napoved za Rečico (za razliko) ali None; `now` lokalni čas.
+    None, če ur za danes in jutri ni dovolj."""
+    now = now.replace(tzinfo=None)
+    mid = datetime(now.year, now.month, now.day) + timedelta(days=1)
+    morning, end = mid + timedelta(hours=8), mid + timedelta(hours=24)
+    day = _hours(om, now, mid - timedelta(hours=4))
+    night = _hours(om, max(now, mid - timedelta(hours=4)), morning)
+    tom = _hours(om, morning, end)
+    if len(night) < 8 or len(tom) < 14:
+        return None
+    p = []
+    if len(day) >= 3:
+        p.append(f"<strong>Danes</strong> do večera bo do {_num(max(r['t'] for r in day), 0)} °C, {_rain_text(day)}.")
+    cold = min(night, key=lambda r: r["t"])
+    p.append(f"<strong>Nocoj in ponoči</strong> se ohladi na {_num(cold['t'], 0)} °C, {_rain_text(night)}.")
+    warm = max(tom, key=lambda r: r["t"])
+    p.append(f"<strong>Jutri</strong> bo najtopleje okrog {warm['h'].hour}. ure, {_num(warm['t'], 0)} °C, {_rain_text(tom)}.")
+    ref = _hours(base, morning, end) if base else []
+    if len(ref) == len(tom):
+        d = warm["t"] - max(r["t"] for r in ref)
+        p[-1] += (" Najvišja temperatura bo podobna kot v Rečici ob Savinji." if abs(d) < 0.5 else
+                  f" Najvišja temperatura bo za {_num(abs(d))} °C {'višja' if d > 0 else 'nižja'} kot v Rečici ob Savinji.")
+
+    dd = om["daily"]
+    rest = [(datetime.fromisoformat(t), hi, lo, pr) for t, hi, lo, pr in
+            zip(dd["time"], dd["temperature_2m_max"], dd["temperature_2m_min"], dd["precipitation_sum"])
+            if datetime.fromisoformat(t) >= mid + timedelta(days=1) and None not in (hi, lo, pr)]
+    week = ""
+    if len(rest) >= 3:
+        def when(r):
+            return DAN_TOZ[r[0].weekday()]
+        a, b, c = max(rest, key=lambda r: r[1]), min(rest, key=lambda r: r[2]), max(rest, key=lambda r: r[3])
+        week = (f"  <p><strong>Naslednji dnevi:</strong> najtopleje bo {when(a)} ({_num(a[1], 0)} °C), "
+                f"najhladneje pa {when(b)} ({_num(b[2], 0)} °C). "
+                + (f"Največ padavin kaže {when(c)}, {_num(c[3], 0 if c[3] >= 10 else 1)} mm." if c[3] >= 1
+                   else "Omembe vrednih padavin model ne kaže.") + "</p>\n")
+    return (f'{SUM_START}\n{_sum_head(kraj)}\n{"".join(f"  <p>{x}</p>{chr(10)}" for x in p)}{week}'
+            f'  <p class="muted-note">Napoved Open-Meteo za ta kraj, ne meritev. Osveženo {_when(now)}. '
+            f'Podrobno: <a href="#po-urah">po urah</a> · <a href="#napoved">za 7 dni</a>.</p>\n  {SUM_END}')
