@@ -4057,18 +4057,6 @@ def station_facts(hist):
             f"{count('humidityAvg', lambda x: x >= 90)} — dno doline je vlažno, "
             f"kar je za kotlinsko lego značilno.")
 
-    # Kondenzacija: zrak se je ohladil do rosišča (tempLow <= dewptHigh).
-    cond = sum(1 for v in d.values()
-               if v.get("tempLow") is not None and v.get("dewptHigh") is not None
-               and v["tempLow"] <= v["dewptHigh"])
-    withdew = sum(1 for v in d.values()
-                  if v.get("tempLow") is not None and v.get("dewptHigh") is not None)
-    if withdew:
-        f["kondenzacija"] = (
-            f"{head} je na {cond} od {withdew} dni z merjenim rosiščem "
-            f"({100 * cond / withdew:.0f} %) najnižja nočna temperatura padla na rosišče "
-            f"ali podenj — takrat vodna para kondenzira v roso ali meglo.")
-
     # ── Padavine ────────────────────────────────────────────────────────────
     pk, pv = top("precipTotal")
     if pk:
@@ -4100,10 +4088,6 @@ def station_facts(hist):
             f"{head} je izmerila razpon zračnega tlaka od {num(lv, 0)} hPa ({fmtd(lk)}) "
             f"do {num(hv, 0)} hPa ({fmtd(hk)}) — razlika {num(hv - lv, 0)} hPa.")
         f["barometer"] = f["atmosferski-zracni-tlak"]
-        f["ciklon"] = (f"{head} je najnižji zračni tlak izmerila {num(lv, 0)} hPa "
-                       f"({fmtd(lk)}) — najgloblje ciklonsko območje v arhivu postaje.")
-        f["anticiklon"] = (f"{head} je najvišji zračni tlak izmerila {num(hv, 0)} hPa "
-                           f"({fmtd(hk)}) — najmočnejši anticiklon v arhivu postaje.")
 
     # ── Temperatura ─────────────────────────────────────────────────────────
     hot = longest_run(lambda v: (v.get("tempHigh") or -99) >= 30)

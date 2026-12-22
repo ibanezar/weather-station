@@ -20,7 +20,7 @@ def check(name, cond, detail=""):
 
 hist = g.load_history()
 extras = g.slovar_extras(hist)
-check("šest pojmov", len(extras) == 6, str(len(extras)))
+check("enajst pojmov (6 + 5 iz slovar_razlage)", len(extras) == 11, str(len(extras)))
 for slug, p in extras.items():
     check(f"{slug} odgovor", len(p["answer"]) > 40)
     check(f"{slug} FAQ >= 3", len(p["faq"]) >= 3)
@@ -48,6 +48,21 @@ f = g.fact_barometer(hist)
 check("barometer: delež v [0,1]", f is None or (0 <= f["p_drop"] <= 1 and 0 <= f["p_all"] <= 1))
 f = g.fact_inverzija(hist)
 check("inverzija: razpon pozitiven", f is None or (f["hi"] > 0 and f["lo"] > 0))
+
+# Daljše razlage (22. 12. 2026): številke s postaje, brez preusmeritev /pojmi/ za te pojme.
+import slovar_razlage as sr  # noqa: E402
+days = g.real_days(hist)
+check("rosišče 20 °C / 60 % ≈ 12 °C", abs(sr.dew_point(20, 60) - 12.0) < 0.1)
+check("rosišče pri 100 % = temperatura", abs(sr.dew_point(7, 100) - 7) < 1e-9)
+pr = sr.fact_pressure(days)
+check("tlak: ob nizkem več padavin kot ob visokem", pr and pr["low"] > pr["all"] > pr["high"])
+few = dict(list(days.items())[:20])
+check("premalo dni → brez številke", not any(f(few) for f in (sr.fact_pressure, sr.fact_humid, sr.fact_calm_humid, sr.fact_heavy)))
+bare = sr.terms(few, g.num, g.fmt_date, g.MES_GEN)
+check("razlage brez podatkov nimajo None/nan", all("None" not in t["body_html"] and "nan " not in t["body_html"] for t in bare))
+for t in sr.terms(days, g.num, g.fmt_date, g.MES_GEN):
+    check(f"{t['slug']} opis ≤ 160", len(t["desc"]) <= 160, str(len(t["desc"])))
+    check(f"{t['slug']} ni v /pojmi/", t["slug"] not in [p["slug"] for p in g.pages(hist)])
 
 # Sorodni pojmi, naslovi »Kaj je X?« in razmejitev biovremena (GSC 14. 11. 2026).
 import generate_seo_pages as seo  # noqa: E402
