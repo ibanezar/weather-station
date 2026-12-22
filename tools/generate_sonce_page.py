@@ -333,7 +333,8 @@ def build_body(places, data_ref):
   <h2>Preverjanje</h2>
 {validation_html()}
 {varpolje_html()}
-  <p class="muted-note">Nadaljevanje: <a href="/jutro-v-dolini/">kdaj se po prvem žarku dolina ogreje</a> ·
+  <p class="muted-note">Nadaljevanje: <a href="/dolzina-dneva/">dolžina dneva danes in po mesecih</a> ·
+  <a href="/jutro-v-dolini/">kdaj se po prvem žarku dolina ogreje</a> ·
   <a href="/zima/">MeteoZima</a> · <a href="/vreme-recica-ob-savinji/">Vreme Rečica ob Savinji</a>.</p>'''
 
 

@@ -200,7 +200,7 @@ FRESHNESS_PAGES = {
     "teden/index.html": 8, "trendi/index.html": 8,
     "tocnost-napovedi/index.html": 2, "gobarska-napoved/index.html": 2,
     "meteogasilec/index.html": 2, "nevihte/index.html": 1,
-    "agrometeo/index.html": 2, "test-napovedi/index.html": 32,
+    "dolzina-dneva/index.html": 3, "agrometeo/index.html": 2, "test-napovedi/index.html": 32,
     # zima (zima-forecast.yml, dnevno; Open-Meteo izpad ali zamujen cron pustita stare številke, 26. 11. 2026 sta bili
     # strani 2 dni stari brez opozorila): prag 2 dni, kot pri drugih dnevnih straneh
     "zima/index.html": 2, "zima/meja-snezenja/index.html": 2, "zima/poledica/index.html": 2,

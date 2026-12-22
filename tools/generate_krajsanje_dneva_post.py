@@ -462,7 +462,7 @@ def build_article(D, f):
         "90,833°). Napaka je do približno dveh minut. Uradni podatki (ARSO, Astronomsko društvo) se lahko razlikujejo za minuto ali dve.",
         "Račun predpostavlja ravno obzorje. Rečica leži v ozki dolini, zato sonce dejansko vzide pozneje in zaide prej "
         "(na dnu doline pogosto za več deset minut, odvisno od pobočij) – dolžina dneva, ki jo čutite na vrtu, "
-        "je torej krajša od astronomske, spremembe po dnevih pa so enake.",
+        "je torej krajša od astronomske, spremembe po dnevih pa so enake. Današnjo dolžino in tabelo po mesecih najdete na strani <a href=\"/dolzina-dneva/\">Dolžina dneva</a>.",
         "Temperaturna krivulja je iz meritev postaje IREICA1 (zunanja temperatura) in ima samo nekaj let podatkov, "
         "zato je to tipični potek v zadnjih letih, ne dolgoletna klimatološka norma; poletni vrh je na krivulji ploščat in nanj vplivajo posamezni vročinski valovi.",
     ]
