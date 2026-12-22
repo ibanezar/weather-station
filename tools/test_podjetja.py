@@ -231,4 +231,35 @@ for sg in G.SEG_PAGES:
     pf = G.build_segment(sg)
     check(not re.search(r"\d[\d.]*\u00a0?€", pf) and "hasOfferCatalog" not in pf, f"{sg['slug']}: SHOW_PRICES=False skrije vse zneske, tudi v FAQ in JSON-LD")
 G.SHOW_PRICES = old
+
+# ── demo nadzorne plošče (/podjetja/demo/) ──
+import generate_podjetja_demo as D
+demo, djs = read("podjetja/demo/index.html"), read("podjetja/demo/demo.js")
+check(demo == D.build_demo(), "demo: committana stran je enaka izhodu generatorja")
+mods = {m[0]: m for m in D.MODULES}
+rank = [p["id"] for p in G.PACKAGES]
+for p in G.PACKAGES:
+    for it in p["items"]:
+        if it.startswith("Vse iz"):
+            continue
+        cov = D.DEMO_COVER.get(it, [])
+        check(cov and all(c in mods and rank.index(mods[c][2]) <= rank.index(p["id"]) for c in cov), f"demo pokaže postavko paketa {p['name']}: {it}")
+check(re.findall(r"^    (\w+): \{ ime:", djs, re.M) == [c["id"] for c in G.CASES], "demo: dejavnosti v demo.js = CASES")
+check(re.findall(r"dej: '([^']+)'", djs) == [c["dej"] for c in G.CASES], "demo: dejavnost za obrazec = CASES")
+check({m[0] for m in D.MODULES if m[4] != "live"} == {"strele", "tla", "postaje", "voda"}, "demo: senzorji, ki jih IREICA1 nima, so vzorec")
+for mid, m in mods.items():
+    blk = demo.split(f'id="m-{mid}"')[1].split("</section>")[0]
+    check(("zorec</span>" in blk) == (m[4] != "live"), f"demo: kartica {mid} ima pravo oznako vira")
+ids3 = re.findall(r'\bid="([^"]+)"', demo)
+check(len(ids3) == len(set(ids3)) and len(re.findall(r"<h1[ >]", demo)) == 1, "demo: enolični ID-ji, en <h1>")
+used = set(re.findall(r"(?:\$\(|put\()'#?([a-z][\w-]*)'", djs)) & {i for i in re.findall(r"put\('([\w-]+)'", djs)} | set(re.findall(r"\$\('#([\w-]+)'\)", djs))
+check(used <= set(ids3), f"demo: vsi ID-ji iz demo.js so na strani ({sorted(used - set(ids3))})")
+check(not re.search(r"indoor|tempinf|notranj\w*\s+(senzor|merilnik)", demo + djs, re.I) and "ecowitt-current" not in djs, "demo: brez notranjih meritev")
+check("toče ne zazna" in demo and "ne nadomeščajo uradnih opozoril ARSO" in demo and "ožarn" not in demo.split('id="povprasevanje"')[0], "demo: omejitve so napisane, požarne ogroženosti ni")
+check("temperature cestišča in višine snega ne meri" in djs, "demo: zimska služba pove, česa postaja ne meri")
+check(all('data-cta="hero-demo"' in x for x in [page, *seg_pages.values()]), "gumb za demo je v herou glavne strani in podstrani")
+check("€" not in demo, "demo: brez zneskov (cenik je na /podjetja/)")
+check('href="/podjetja/demo/"' in page and all(f"/podjetja/demo/?segment={sg['seg']}" in seg_pages[sg["slug"]] for sg in G.SEG_PAGES), "demo je povezan z glavne strani in vseh podstrani")
+check('"podjetja/demo/"' in core and "https://meteorec.si/podjetja/demo/</loc>" in sm and "https://meteorec.si/podjetja/demo/" in llms, "demo: v CORE, sitemapu in llms.txt")
+check(len(re.search(r"<title>(.*?)</title>", demo).group(1)) <= 60 and len(D.DESC) <= 155, "demo: dolžina naslova in opisa")
 sys.exit(1 if fails else 0)

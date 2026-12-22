@@ -56,6 +56,7 @@ LINKS = {
         ("/zima/", "Zima in prelazi", "snežna odeja, meja sneženja, prevoznost prelazov"),
         ("/kakovost-zraka/", "Kakovost zraka", "pozimi inverzija zadrži dim v dolini"),
         ("/biovreme/", "Biovreme", "mraz in hitre spremembe tlaka"),
+        ("/dolzina-dneva/", "Dolžina dneva", "za koliko se dan po solsticiju že daljša"),
         ("/vreme/mesec/", "Vreme po mesecih", "koliko mraza je v dolini običajno"),
         ("/zima/sneg-ugibalnik/", "Snežni ugibalnik", "ugibaj, kdaj bo prvi sneg v dolini"),
     ],

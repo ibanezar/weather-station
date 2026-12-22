@@ -1,8 +1,18 @@
 {
+  "zima-2026-2027-el-nino-napoved": [
+    "el-nino-2026",
+    "mega-el-nino-10-c-je-konica-rekordi-so-resnicni-1124",
+    "zime-nekoc-in-zdaj-1012"
+  ],
+  "bela-bozic-zgornja-savinjska-dolina-1027": [
+    "kdaj-pade-prvi-sneg-v-dolini-recica-1027",
+    "crnivec-pozimi-sneg-verige-1027",
+    "prvi-sneg-golte-solcava-menina-1027"
+  ],
   "ursidi-luna-radiant-1222": [
     "vpliv-lune-na-rast-gob-0921",
     "sonce-v-dolini-najkrajsi-dan-1221",
-    "nebo-po-nevihti-1118"
+    "krajsanje-dneva-recica-ob-savinji-1005"
   ],
   "sonce-v-dolini-najkrajsi-dan-1221": [
     "krajsanje-dneva-recica-ob-savinji-1005",
@@ -134,11 +144,6 @@
     "prvi-sneg-golte-solcava-menina-1027",
     "bela-bozic-zgornja-savinjska-dolina-1027"
   ],
-  "bela-bozic-zgornja-savinjska-dolina-1027": [
-    "kdaj-pade-prvi-sneg-v-dolini-recica-1027",
-    "crnivec-pozimi-sneg-verige-1027",
-    "prvi-sneg-golte-solcava-menina-1027"
-  ],
   "test-napovedi-2026-10": [
     "test-napovedi-2026-09",
     "test-napovedi-2026-07",
@@ -158,11 +163,6 @@
     "zima-2026-2027-el-nino-napoved",
     "mega-el-nino-10-c-je-konica-rekordi-so-resnicni-1124",
     "vremenski-povzetek-junij-2026"
-  ],
-  "zima-2026-2027-el-nino-napoved": [
-    "el-nino-2026",
-    "mega-el-nino-10-c-je-konica-rekordi-so-resnicni-1124",
-    "zime-nekoc-in-zdaj-1012"
   ],
   "16-noci-pod-5-c-slane-se-ni-1021": [
     "mraz-in-inverzija-ta-teden-1201",
@@ -487,7 +487,7 @@
   "podnebno-povprecje-kako-vroc-je-res-ta-avgust-0806": [
     "danes-vrh-vrocine-32-4-c-v-zgornji-savinjski-dolini-nato-ohl-0717",
     "kdaj-popusti-vrocina-po-vrhuncu-35-6-c-0816",
-    "31-1-c-danes-na-recici-vrocina-se-vraca-a-le-za-kratek-cas-0714"
+    "31-5-c-danes-v-recici-ob-savinji-nato-obrat-dez-in-ohladitev-0713"
   ],
   "je-letosnja-susa-rekordna-kaj-pravi-spi": [
     "podnebna-zgodovina-recica-savinji-1950-2025",
@@ -595,8 +595,8 @@
     "temperaturni-trend-v-savinjski-dolini-od-28-9-c-danes-do-hla-0719"
   ],
   "koliko-sonca-smo-dejansko-ujeli-v-zgornji-savinjski-dolini-t-0722": [
-    "napoved-za-ta-teden-v-savinjski-dolini-vroca-sobota-dez-se-v-0720",
     "sonce-v-dolini-najkrajsi-dan-1221",
+    "krajsanje-dneva-recica-ob-savinji-1005",
     "temperaturni-trend-v-savinjski-dolini-od-28-9-c-danes-do-hla-0719"
   ],
   "medtem-ko-istro-pustosi-5-centimetrska-toca-pri-nas-velja-or-0721": [
@@ -821,8 +821,8 @@
   ],
   "vremenski-povzetek-maj-2026": [
     "vremenski-povzetek-julij-2026",
-    "vremenski-povzetek-avgust-2026",
-    "vremenski-povzetek-junij-2026"
+    "vremenski-povzetek-junij-2026",
+    "vremenski-povzetek-avgust-2026"
   ],
   "vremenski-povzetek-april-2026": [
     "vremenski-povzetek-julij-2026",

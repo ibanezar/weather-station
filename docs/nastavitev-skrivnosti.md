@@ -1,6 +1,6 @@
 # Manjkajoči skrivnosti (stanje 1. 10. 2026)
 
-Dve stvari lahko nastavi samo lastnik; brez njiju del avtomatike tiho ne dela.
+Tri stvari lahko nastavi samo lastnik; brez njiju del avtomatike tiho ne dela.
 
 ## 1. `GH_DISPATCH_TOKEN` (Cloudflare Worker)
 
@@ -31,3 +31,20 @@ jutranjega povzetka prek workerja. Naročniki zato ne dobijo nič.
 2. GitHub → repozitorij → **Settings → Secrets and variables → Actions → New repository secret**,
    ime `SUBSCRIBE_SECRET`, ista vrednost.
 3. Preveri: Actions → *Morning digest* → **Run workflow**; tek mora biti zelen.
+
+## 3. Ključi Ecowitt (Cloudflare Worker in GitHub Actions)
+
+**Zakaj:** do 22. 12. 2026 so bili ključi zapisani v javni kodi in so še v zgodovini Gita. Z njimi se dajo
+prebrati tudi meritve iz hiše, zato jih je treba **zamenjati**, ne samo umakniti. Worker brez teh skrivnosti
+nima meritev; `deploy-worker.yml` se v tem primeru ustavi in pusti prejšnjo različico.
+
+1. ecowitt.net → uporabniški profil → ključi API: ustvari **nov** Application Key in **nov** API Key.
+   Starih še **ne** briši.
+2. Cloudflare → Workers & Pages → `weatherireica1` → Settings → Variables and Secrets → Add, tip *Secret*:
+   `EW_APP` (Application Key), `EW_API` (API Key), `EW_MAC` (MAC naslov postaje z ecowitt.net).
+3. GitHub → repozitorij → Settings → Secrets and variables → Actions: posodobi `EW_APP` in `EW_API`
+   (`EW_MAC` ostane).
+4. Združi spremembo v `main` in počakaj, da je *Deploy Cloudflare Worker* zelen. Preveri, da
+   `https://api.meteorec.si/current` vrne svežo meritev.
+5. Šele zdaj na ecowitt.net **izbriši stara ključa**. Še enkrat preveri `/current`.
+6. Weather Underground: v profilu zamenjaj API ključ. Nikamor ga ni treba vpisati; `WU_KEY` je neobvezen.

@@ -4,10 +4,13 @@
 import { DurableObject } from "cloudflare:workers";
 
 const STATION = "IREICA1";
-const WU_KEY  = "619a8bb3ba4d42069a8bb3ba4d02061f";
+// Ključi NIKOLI v kodi (repozitorij je javen): WU_KEY, EW_APP, EW_API in EW_MAC so skrivnosti v Cloudflaru
+// (docs/nastavitev-skrivnosti.md). WU_KEY je neobvezen: WU je od 2. 11. 2026 stalno 401, brez ključa vrne isto
+// in worker vzame Ecowitt.
 const WU_BASE = "https://api.weather.com/v2/pws/";
-const CURRENT_URL = WU_BASE+"observations/current?stationId="+STATION+"&format=json&units=m&apiKey="+WU_KEY+"&numericPrecision=decimal";
-const HOURLY_URL  = WU_BASE+"observations/hourly/7day?stationId="+STATION+"&format=json&units=m&apiKey="+WU_KEY+"&numericPrecision=decimal";
+const wuKey = env => encodeURIComponent(env?.WU_KEY || "");
+const wuCurrentUrl = env => WU_BASE+"observations/current?stationId="+STATION+"&format=json&units=m&apiKey="+wuKey(env)+"&numericPrecision=decimal";
+const wuHourlyUrl  = env => WU_BASE+"observations/hourly/7day?stationId="+STATION+"&format=json&units=m&apiKey="+wuKey(env)+"&numericPrecision=decimal";
 
 const ANTHROPIC_KEY = "REPLACE_WITH_ANTHROPIC_API_KEY";
 // GEMINI_KEY: add as Secret in Cloudflare Workers dashboard → Settings → Variables → Secret variables
@@ -18,9 +21,11 @@ const GOOGLE_WEATHER_KEY = "REPLACE_WITH_GOOGLE_MAPS_API_KEY";
 // Kompaktna baza 51 vrst (iz species_rules.yaml) — kontekst za AI prepoznavo fotografij.
 const GOBE_SPECIES_DB = [{"id":"boletus_edulis","sl":"Jesenski goban (Jurček)","lat":"Boletus edulis","ed":"Užitna","dbl":"Žolčasti goban (Tylopilus felleus) – neužiten; loči se po izrazito grenkem okusu in rožnati trosovnici."},{"id":"boletus_reticulatus","sl":"Poletni goban","lat":"Boletus reticulatus","ed":"Užitna","dbl":"Žolčasti goban (Tylopilus felleus) – neužiten; loči se po izrazito grenkem okusu in mrežici na betu."},{"id":"boletus_pinophilus","sl":"Borov goban","lat":"Boletus pinophilus","ed":"Užitna","dbl":"Žolčasti goban (Tylopilus felleus) – neužiten, grenak okus. Druge vrste užitnih gobanov."},{"id":"boletus_aereus","sl":"Črni goban","lat":"Boletus aereus","ed":"Užitna","dbl":"Ni nevarnih neposrednih dvojnic zaradi zelo temnega klobuka in čvrstega, nespremenljivega belega mesa."},{"id":"neoboletus_erythropus","sl":"Žametasti goban","lat":"Neoboletus erythropus","ed":"Pogojno užitna","dbl":"Vražji goban (Rubroboletus satanas) – strupen; loči se po zelo svetlem (sivem) klobuku in rasti na apnencu."},{"id":"imleria_badia","sl":"Kostanjevka","lat":"Imleria badia","ed":"Užitna","dbl":"Žolčasti goban (Tylopilus felleus) – neužiten, grenak. Kostanjevka močno pomodri na cevkatem delu ob pritisku."},{"id":"xerocomellus_chrysenteron","sl":"Rdečebetka","lat":"Xerocomellus chrysenteron","ed":"Užitna","dbl":"Sorodni polstenci (npr. rdečeči polstenec), ki so prav tako večinoma užitni."},{"id":"suillus_grevillei","sl":"Macesnova lupljivka","lat":"Suillus grevillei","ed":"Užitna","dbl":"Druge maslenke in lupljivke pod iglavci, ki pa so vse užitne in nekatere prav tako sluzaste."},{"id":"rubroboletus_satanas","sl":"Vražji goban","lat":"Rubroboletus satanas","ed":"Strupena","dbl":"Žametasti goban (Neoboletus erythropus) – užiten po kuhanju (ima temno rjav klobuk, vražji pa siv/bel)."},{"id":"caloboletus_calopus","sl":"Leponogi postavnež","lat":"Caloboletus calopus","ed":"Neužitna","dbl":"Grenki goban (Caloboletus radicans) – neužiten in grenak. Leponogi ima izrazito rdeč spodnji del beta."},{"id":"cantharellus_cibarius","sl":"Navadna lisička","lat":"Cantharellus cibarius","ed":"Užitna","dbl":"Oljkov livkar (Omphalotus olearius) – strupen; raste v šopih na lesu (predvsem na Primorskem pod oljkami/hrasti)."},{"id":"craterellus_tubaeformis","sl":"Lijasta lisička","lat":"Craterellus tubaeformis","ed":"Užitna","dbl":"Zlatorumena lisička (Cantharellus lutescens) – prav tako užitna, nima tako izrazitih letvic."},{"id":"craterellus_cornucopioides","sl":"Črna trobenta","lat":"Craterellus cornucopioides","ed":"Užitna","dbl":"Ni nevarnih dvojnic zaradi specifične trobentaste oblike in povsem črne/sive barve."},{"id":"hydnum_repandum","sl":"Rumeni ježek","lat":"Hydnum repandum","ed":"Užitna","dbl":"Rdečerjavi ježek (Hydnum rufescens) – manjši, bolj oranžen, prav tako užiten (odstranijo se bodičke)."},{"id":"russula_cyanoxantha","sl":"Modrikasta golobica","lat":"Russula cyanoxantha","ed":"Užitna","dbl":"Zelena mušnica (Amanita phalloides) – smrtno strupena; mušnica ima obroček na betu in lupino v dnu beta, golobica ne."},{"id":"russula_vesca","sl":"Užitna golobica","lat":"Russula vesca","ed":"Užitna","dbl":"Druge rdeče golobice – nekatere so pekoče in neužitne/strupene (pripravite test s konico jezika)."},{"id":"russula_virescens","sl":"Zelena golobica","lat":"Russula virescens","ed":"Užitna","dbl":"Zelena mušnica (Amanita phalloides) – smrtno strupena! Mušnica ima kožnat obroček in lupino (vrečko) v dnu beta."},{"id":"russula_emetica","sl":"Bljuvna golobica","lat":"Russula emetica","ed":"Strupena","dbl":"Užitne rdeče golobice – bljuvna je izjemno pekoča in povzroča hude prebavne motnje."},{"id":"lactarius_deliciosus","sl":"Užitna sirovka","lat":"Lactarius deliciosus","ed":"Užitna","dbl":"Navadna tura (Lactarius torminosus) – strupena; raste pod brezami in izloča bel, zelo pekoč mleček."},{"id":"lactarius_deterrimus","sl":"Smrekova sirovka","lat":"Lactarius deterrimus","ed":"Užitna","dbl":"Druge sirovke z oranžnim mlečkom – vse so užitne (smrekova hitro pozeleni na mestih poškodb)."},{"id":"lactifluus_piperatus","sl":"Kravja mlečnica","lat":"Lactifluus piperatus","ed":"Pogojno užitna","dbl":"Polsteni mlečnik (Lactifluus vellereus) – neužiten; ima žametno dlako na klobuku in bolj razmaknjene lističe."},{"id":"lactifluus_vellereus","sl":"Polsteni mlečnik","lat":"Lactifluus vellereus","ed":"Neužitna","dbl":"Kravja mlečnica (Lactifluus piperatus) – pogojno užitna; ima popolnoma gladko kožico klobuka."},{"id":"amanita_caesarea","sl":"Knežja mušnica (Karželj)","lat":"Amanita caesarea","ed":"ZAŠČITENA","dbl":"Rdeča mušnica (Amanita muscaria) – strupena; rdeča mušnica ima bele lističe in bet ter luskice, karželj pa je živo rumen."},{"id":"amanita_rubescens","sl":"Rdečkasta mušnica (Bisernica)","lat":"Amanita rubescens","ed":"Pogojno užitna","dbl":"Panterjeva mušnica (Amanita pantherina) – zelo strupena! Bisernica vedno rdeči na zraku/poškodbah in ima narebren obroček."},{"id":"amanita_muscaria","sl":"Rdeča mušnica","lat":"Amanita muscaria","ed":"Strupena","dbl":"Knežja mušnica (Amanita caesarea) – užitna/zaščitena; karželj ima rumene lističe, bet in obroček."},{"id":"amanita_phalloides","sl":"Zelena mušnica","lat":"Amanita phalloides","ed":"Smrtno strupena","dbl":"Zelena golobica (Russula virescens) – užitna; golobica nima obročka na betu in nima lupine (vrečke) v dnu beta."},{"id":"amanita_pantherina","sl":"Panterjeva mušnica","lat":"Amanita pantherina","ed":"Zelo strupena","dbl":"Rdečkasta mušnica (Amanita rubescens) – užitna; rdečkasta rdeči ob poškodbi, panterjeva pa ne spreminja barve mesa."},{"id":"amanita_virosa","sl":"Koničasta mušnica","lat":"Amanita virosa","ed":"Smrtno strupena","dbl":"Poljski kukmaki (Agaricus campestris) – užitni; kukmaki nimajo lupine v dnu beta, njihovi lističi pa hitro pordečijo ali rjavijo."},{"id":"macrolepiota_procera","sl":"Orjaški dežnik (Marela)","lat":"Macrolepiota procera","ed":"Užitna","dbl":"Strupena rdečeča dežnica (Chlorophyllum brunneum) – strupena; meso ob poškodbi močno pordeči, bet nima marogastega vzorca."},{"id":"agaricus_campestris","sl":"Poljski kukmak","lat":"Agaricus campestris","ed":"Užitna","dbl":"Karbolni kukmak (Agaricus xanthodermus) – strupen; v dnu beta ob prerezu močno porumeni in smrdi po črnilu."},{"id":"agaricus_xanthodermus","sl":"Karbolni kukmak","lat":"Agaricus xanthodermus","ed":"Strupena","dbl":"Poljski kukmak (Agaricus campestris) – užiten; poljski kukmak prijetno diši po mandljih in v dnu beta ne rumeni."},{"id":"cortinarius_caperatus","sl":"Pšenična koprenka","lat":"Cortinarius caperatus","ed":"Užitna","dbl":"Sorodne strupene koprenke – pšenična se loči po narebranem svetlem klobuku z značilnim srebrnkastim prahom."},{"id":"armillaria_mellea","sl":"Sivorumena mraznica (Štorovka)","lat":"Armillaria mellea","ed":"Pogojno užitna","dbl":"Navadna žveplenjača (Hypholoma fasciculare) – strupena; nima obročka na betu, klobuk je žvepleno rumen in zelo grenak."},{"id":"flammulina_velutipes","sl":"Zimska panjevka","lat":"Flammulina velutipes","ed":"Užitna","dbl":"Strupena galerina (Galerina marginata) – smrtno strupena; galerina raste na iglavcih, ima obroček in nima žametnega beta."},{"id":"pleurotus_ostreatus","sl":"Bukov ostrigar","lat":"Pleurotus ostreatus","ed":"Užitna","dbl":"V času njegove rasti (pozno jeseni in pozimi) ni nevarnih podobnih gob na lesu."},{"id":"hypholoma_fasciculare","sl":"Navadna žveplenjača","lat":"Hypholoma fasciculare","ed":"Strupena","dbl":"Sivorumena mraznica (Armillaria mellea) – užitna po kuhanju; mraznica ima nežen obroček, luskice in bel trosni prah."},{"id":"laccaria_amethystina","sl":"Vijoličasta bledivka","lat":"Laccaria amethystina","ed":"Užitna","dbl":"Vijoličasta čeladica (Mycena pura) – strupena; loči se po izrazitem vonju po redkvici in tanjših, gostejših lističih."},{"id":"morchella_esculenta","sl":"Užitni smrček (Mavrah)","lat":"Morchella esculenta","ed":"Užitna","dbl":"Pomladanski hrček (Gyromitra esculenta) – zelo strupen; hrček ima možgansko naguban klobuk in ni votel."},{"id":"morchella_elata","sl":"Koničasti smrček","lat":"Morchella elata","ed":"Užitna","dbl":"Pomladanski hrček (Gyromitra esculenta) – zelo strupen; hrček ima klobuk podoben možganom in nima pravilnih navpičnih jamic."},{"id":"gyromitra_esculenta","sl":"Pomladanski hrček","lat":"Gyromitra esculenta","ed":"Zelo strupena","dbl":"Užitni smrček (Morchella esculenta) – užiten; smrček ima satast klobuk (kot panj) in je v celoti votel."},{"id":"gyromitra_infula","sl":"Jesenski hrček","lat":"Gyromitra infula","ed":"Strupena","dbl":"Rogati hrček (Gyromitra gigas) ali drugi jesenski hrčki, ki so vsi sumljivi in potencialno nevarni."},{"id":"paxillus_involutus","sl":"Navadna podvihanka","lat":"Paxillus involutus","ed":"Smrtno strupena","dbl":"Velike rjave livke – podvihanka se prepozna po močno spodvihanem žametnem robu klobuka in rjavenju ob dotiku."},{"id":"calvatia_gigantea","sl":"Orjaška plešivka","lat":"Calvatia gigantea","ed":"Užitna","dbl":"Zaradi izjemne velikosti (lahko kot velika bela žoga) in kroglaste oblike je praktično nezamenljiva."},{"id":"coprinus_comatus","sl":"Velika tintnica","lat":"Coprinus comatus","ed":"Užitna","dbl":"Gola tintnica (Coprinopsis atramentaria) – pogojno strupena z alkoholom; nima luskastega in visokega valjastega klobuka."},{"id":"auricularia_auricula_judae","sl":"Bezgova uhljevka","lat":"Auricularia auricula-judae","ed":"Užitna","dbl":"Vijoličasta zvedavka (Auricularia mesenterica) – neužitna; nima oblike ušesa in je bolj usnjata."},{"id":"lycoperdon_perlatum","sl":"Betičasta prašnica","lat":"Lycoperdon perlatum","ed":"Užitna","dbl":"Navadna smrdljivka (Scleroderma citrinum) – strupena; zelo trda, lupina je debela, usnjata, meso znotraj hitro počrni."},{"id":"gomphidius_glutinosus","sl":"Veliki slinar","lat":"Gomphidius glutinosus","ed":"Užitna","dbl":"Bakerasti polžar (Chroogomphus rutilus) – užiten; nima prozorne debele sluzi in je ves rdečkasto-bakerne barve."},{"id":"leccinum_scabrum","sl":"Brezov ded","lat":"Leccinum scabrum","ed":"Užitna","dbl":"Žolčasti goban (Tylopilus felleus) – neužiten, izredno grenak; loči se po rožnati trosovnici (cevke pod klobukom)."},{"id":"leccinum_versipelle","sl":"Brezov turek","lat":"Leccinum versipelle","ed":"Užitna","dbl":"Trepetlikov turek (Leccinum aurantiacum) – prav tako užiten in odličen, raste pod trepetlikami/topoli."},{"id":"leccinum_aurantiacum","sl":"Hrastov turek","lat":"Leccinum aurantiacum","ed":"Užitna","dbl":"Druge vrste užitnih turkov in dedov – vsi so varni in odlični za hrano."},{"id":"trametes_versicolor","sl":"Pisana ploskocevka","lat":"Trametes versicolor","ed":"Neužitna","dbl":"Bližnje sorodne ploskocevke – nobena ni strupena, so pa vse preveč lesene za neposredno prehrano."}];
 
-const EW_APP_FALLBACK = "A7E5CAF73FCC9BF859CDE788D69A1C91";
-const EW_API_FALLBACK = "0bd213c8-8e54-4bf6-b6da-127a1c605034";
-const EW_MAC = "BC:DD:C2:42:8D:56";
+// Poverilnice Ecowitt samo iz skrivnosti. S ključema in MAC-om se da prebrati tudi NOTRANJE meritve, mimo vseh zarez.
+function ecowittAuth(env) {
+  const app = env?.EW_APP, api = env?.EW_API, mac = env?.EW_MAC;
+  return app && api && mac ? { application_key: app, api_key: api, mac } : null;
+}
 
 // Enkraten popravek živega prikaza: 16,5 mm je bilo 9. 9. 2026 ročno zalitih v
 // dežemer za preverjanje delovanja senzorja, ne pravi dež — isti dogodek kot
@@ -588,12 +593,11 @@ const pad = n => String(n).padStart(2, "0");
 const fmtDate = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 
 async function fetchEcowitt(start, end, env) {
-  const app = env?.EW_APP || EW_APP_FALLBACK;
-  const api = env?.EW_API || EW_API_FALLBACK;
-  if (!app || !api) return null;
+  const auth = ecowittAuth(env);
+  if (!auth) return null;
   // Ecowitt device/history zahteva GET s query parametri — POST vrne 40010.
   const qs = new URLSearchParams({
-    application_key: app, api_key: api, mac: EW_MAC,
+    ...auth,
     start_date: start+" 00:00:00", end_date: end+" 23:59:59",
     cycle_type: "auto",
     call_back: "outdoor.temperature,outdoor.humidity,wind.wind_speed,rainfall.daily,pressure.relative",
@@ -635,11 +639,10 @@ async function fetchEcowittAsWuObs(env) {
   return null;
 }
 async function _fetchEcowittRealtimeObs(env) {
-  const app = env?.EW_APP || EW_APP_FALLBACK;
-  const api = env?.EW_API || EW_API_FALLBACK;
-  if (!app || !api) return null;
+  const auth = ecowittAuth(env);
+  if (!auth) return null;
   const qs = new URLSearchParams({
-    application_key: app, api_key: api, mac: EW_MAC,
+    ...auth,
     call_back: "outdoor,wind,pressure,rainfall,solar_and_uvi",
     temp_unitid: "1", pressure_unitid: "3", wind_speed_unitid: "7",
     rainfall_unitid: "12", solar_irradiance_unitid: "16",
@@ -725,13 +728,12 @@ async function _ecowittLastKnownObs(env) {
 // kanale (notranjih ne zahteva: pravilo z vrha CLAUDE.md). Vrne [] ali null,
 // če Ecowitt ne odgovori.
 async function fetchEcowittHourlyAsWuObs(env) {
-  const app = env?.EW_APP || EW_APP_FALLBACK;
-  const api = env?.EW_API || EW_API_FALLBACK;
-  if (!app || !api) return null;
+  const auth = ecowittAuth(env);
+  if (!auth) return null;
   const dayStr = d => d.toLocaleDateString("sv-SE", { timeZone: "Europe/Ljubljana" });
   const now = new Date();
   const qs = new URLSearchParams({
-    application_key: app, api_key: api, mac: EW_MAC,
+    ...auth,
     start_date: dayStr(new Date(now - 6 * 864e5)) + " 00:00:00",
     end_date: dayStr(now) + " 23:59:59",
     cycle_type: "30min",
@@ -1910,7 +1912,7 @@ async function _currentMetric(env) {
   const ew = await fetchEcowittAsWuObs(env);
   if (ew?.metric) return ew.metric;
   try {
-    const o = await (await fetch(CURRENT_URL, { headers: { "Accept": "application/json" } })).json();
+    const o = await (await fetch(wuCurrentUrl(env),{ headers: { "Accept": "application/json" } })).json();
     return o?.observations?.[0]?.metric || null;
   } catch (_) { return null; }
 }
@@ -2599,8 +2601,12 @@ async function _cronCheckRadarNowcast(env) {
 //
 // OPERA GeoTIFF je tlakovan, zato z zahtevkom Range preberemo samo štiri
 // ploščice nad našim oknom — ~115 KB namesto 2,7 MB cele datoteke.
-const OPERA_S3 = "https://s3.waw3-1.cloudferro.com/openradar-24h";
+// Naslov se je decembra 2026 preselil s CloudFerra k EUMETSAT-u (stari bucket je
+// ostal dosegljiv, a prazen, zato napake ni bilo videti). Kje je vir zdaj, piše v
+// https://eumetnet.github.io/openradardata-documentation/1-ORD-API-overview/
+const OPERA_S3 = "https://s3.r1.cloud.eumetsat.int/openradar-24h";
 const OPERA_MAX_AGE_MIN = 30;
+const OPERA_IZPAD_MIN = 90;   // nad tem radar_composite v /health javi izpad vira
 
 // Izsek, ki ga rišemo: Slovenija s celotnim alpsko-jadranskim zaledjem.
 // Dva izseka. Široki pokriva alpsko-jadransko zaledje, ozki pa dolino, kjer
@@ -2772,7 +2778,7 @@ function _msToStamp(ms) {
   return `${d.getUTCFullYear()}${p(d.getUTCMonth() + 1)}${p(d.getUTCDate())}T${p(d.getUTCHours())}${p(d.getUTCMinutes())}`;
 }
 
-// OPERA včasih obstane za več ur (zunanji vir, CloudFerro S3), ARSO pa teče
+// OPERA včasih obstane za več ur (zunanji vir), ARSO pa teče
 // naprej — brez tega bi seznam okvirjev ostal prazen in bi frontend javil
 // "Radar ni dosegljiv", čeprav je slovenski kompozit povsem v redu. Vrne
 // samo čas zadnjega ARSO okvirja (poravnan na 5-minutno mrežo); sam izris
@@ -3682,6 +3688,10 @@ async function _cronRenderRadarComposite(env) {
         }
       }
     }
+    // Slika nastane tudi brez OPERE (samo ARSO jedro), zato izpad vira sam po sebi
+    // ni viden: manjkajo obroč in nevihtne celice. Javimo ga v /health.
+    if (!stamp) return { ok: false, reason: "OPERA: v arhivu ni posnetkov zadnjih ur (se je naslov preselil?)" };
+    if (Date.now() - _compStampMs(stamp) > OPERA_IZPAD_MIN * 60000) return { ok: false, reason: `OPERA: zadnji posnetek je z ${stamp} UTC` };
     return true;
   } catch (_) { return false; }
 }
@@ -3728,6 +3738,231 @@ async function _cronRenderIconAndCells(env) {
     } catch (_) {}
   }
   return cellsErr ? { ok: false, reason: "celice: " + cellsErr } : undefined;   // za _cronBeat
+}
+
+// ═══════════════════════════════════════════════════════════
+//  Višina padavin (vrh radarskega odboja) za Radar v 3D
+// ═══════════════════════════════════════════════════════════
+// Kompozit je ploska slika. Višino dajo prostorski posnetki posameznih radarjev
+// (ODIM HDF5, 9–10 naklonov na 5 minut). Slovenskih v odprtem arhivu ni, zato so
+// tu trije hrvaški in madžarski Pogányvár. To je najvišja točka, kjer radar še vidi
+// padavine, NE vrh oblaka; nad Rečico je najnižji snop na ~2,4 km.
+//
+// Isti izračun je v tools/build_radar3d.py (posnetek za prototip); usklajenost
+// preverja tools/test_radar_vrh.py. Če spremeniš eno, spremeni drugo.
+const VRH_RADARJI = [["HR", "hrpun"], ["HR", "hrbil"], ["HR", "hrgol"], ["HU", "hupog"]];
+const VRH_MREZA = { lon0: 13.3, lon1: 16.7, nx: 240, lat0: 46.95, lat1: 45.35, ny: 90 };   // = lab/radar-3d/teren.json
+const VRH_Q_KM = 0.25;          // korak zapisa; 0 = višina ni znana
+const VRH_DBZ = 7, VRH_RHO = 0.8, VRH_MAX_KM = 200, VRH_AE = 8495;
+const VRH_R2 = "radar/vrh.json";
+const VRH_OKNO_MIN = 70;        // animacija sega uro nazaj, kompozit zaostaja do 10 minut
+const VRH_NA_TIK = 3;          // koliko terminov sme en tik izračunati (po izpadu se okno zapolni v ~30 min)
+const VRH_IZPAD_MIN = 60;
+
+// Najmanjši bralnik HDF5: superblok v0, objektne glave v1, skupine z B-drevesom,
+// kosi z eno samo stopnjo stiskanja (deflate). Tako arhiv zapisuje vse štiri radarje;
+// ob drugačni obliki vrže napako (vidna v /health), ne ugiba.
+function _h5Odpri(buf) {
+  const u8 = new Uint8Array(buf), dv = new DataView(buf);
+  const u64 = (o) => dv.getUint32(o, true) + dv.getUint32(o + 4, true) * 4294967296;
+  const ime = (o) => { let e = o; while (u8[e]) e++; return String.fromCharCode(...u8.subarray(o, e)); };
+  const sig = (o, s) => { if (String.fromCharCode(u8[o], u8[o + 1], u8[o + 2], u8[o + 3]) !== s) throw new Error("HDF5: pričakovan " + s); };
+  if (dv.getUint32(0) !== 0x89484446 || u8[8] !== 0 || u8[13] !== 8 || u8[14] !== 8) throw new Error("HDF5: nepodprt superblok");
+
+  function sporocila(addr) {
+    if (u8[addr] !== 1) throw new Error("HDF5: nepodprta glava objekta");
+    let n = dv.getUint16(addr + 2, true);
+    const out = [], bloki = [[addr + 16, dv.getUint32(addr + 8, true)]];
+    while (bloki.length && n > 0) {
+      let [o, len] = bloki.shift();
+      const konec = o + len;
+      while (o + 8 <= konec && n-- > 0) {
+        const t = dv.getUint16(o, true), l = dv.getUint16(o + 2, true);
+        if (t === 0x10) bloki.push([u64(o + 8), u64(o + 16)]); else out.push([t, o + 8]);
+        o += 8 + l;
+      }
+    }
+    return out;
+  }
+  function otroci(addr) {
+    const m = sporocila(addr).find((x) => x[0] === 0x11), out = {};
+    if (!m) return out;
+    const kup = u64(m[1] + 8); sig(kup, "HEAP");
+    const imena = u64(kup + 24);
+    (function drevo(a) {
+      sig(a, "TREE");
+      for (let i = 0, n = dv.getUint16(a + 6, true); i < n; i++) {
+        const c = u64(a + 32 + i * 16);
+        if (u8[a + 5]) { drevo(c); continue; }
+        sig(c, "SNOD");
+        for (let k = 0, s = dv.getUint16(c + 6, true); k < s; k++) out[ime(imena + u64(c + 8 + k * 40))] = u64(c + 16 + k * 40);
+      }
+    })(u64(m[1]));
+    return out;
+  }
+  // Število ali niz na naslovu `o`, tip opisan na `t`.
+  function vrednost(t, o) {
+    const cls = u8[t] & 15, le = !(u8[t + 1] & 1), n = dv.getUint32(t + 4, true);
+    if (cls === 1) return n === 8 ? dv.getFloat64(o, le) : dv.getFloat32(o, le);
+    if (cls === 0) { let v = 0; for (let i = 0; i < n; i++) v = v * 256 + u8[le ? o + n - 1 - i : o + i]; return (u8[t + 1] & 8) && v >= 2 ** (8 * n - 1) ? v - 2 ** (8 * n) : v; }
+    if (cls === 3) return String.fromCharCode(...u8.subarray(o, o + n)).replace(/\0.*$/, "").trim();
+    return null;
+  }
+  function atributi(addr) {
+    const out = {};
+    for (const [t, o] of sporocila(addr)) {
+      if (t !== 0x0c) continue;
+      const v = u8[o], a = dv.getUint16(o + 2, true), b = dv.getUint16(o + 4, true), c = dv.getUint16(o + 6, true);
+      const p = (x) => v === 1 ? (x + 7) & ~7 : x, i = o + (v === 3 ? 9 : 8);
+      out[ime(i)] = vrednost(i + p(a), i + p(a) + p(b) + p(c));
+    }
+    return out;
+  }
+  async function polje(addr) {
+    let dim, tip, kosi, st;
+    for (const [t, o] of sporocila(addr)) {
+      if (t === 1) dim = [0, 1].map((k) => u64(o + (u8[o] === 1 ? 8 : 4) + k * 8));
+      if (t === 3) tip = { n: dv.getUint32(o + 4, true), le: !(u8[o + 1] & 1) };
+      if (t === 8) { if (u8[o] !== 3 || u8[o + 1] !== 2) throw new Error("HDF5: polje ni v kosih"); kosi = { a: u64(o + 3), d: [dv.getUint32(o + 11, true), dv.getUint32(o + 15, true)] }; }
+      if (t === 11) st = u8[o + 1] === 1 && dv.getUint16(o + (u8[o] === 1 ? 8 : 2), true) === 1;
+    }
+    if (!dim || !tip || !kosi || !st || tip.n > 2) throw new Error("HDF5: nepodprta oblika polja");
+    const [R, C] = dim, out = new Uint16Array(R * C), delo = [];
+    (function drevo(a) {
+      sig(a, "TREE");
+      for (let i = 0, n = dv.getUint16(a + 6, true); i < n; i++) {
+        const k = a + 24 + i * 40, c = u64(k + 32);     // ključ: velikost, maska, 3 odmiki (vrstica, stolpec, bajt)
+        if (u8[a + 5]) drevo(c); else delo.push([c, dv.getUint32(k, true), u64(k + 8), u64(k + 16)]);
+      }
+    })(kosi.a);
+    for (const [c, len, r0, c0] of delo) {
+      const b = await _inflate(u8.subarray(c, c + len));
+      for (let r = r0; r < Math.min(R, r0 + kosi.d[0]); r++) {
+        for (let x = c0; x < Math.min(C, c0 + kosi.d[1]); x++) {
+          const i = ((r - r0) * kosi.d[1] + x - c0) * tip.n;
+          out[r * C + x] = tip.n === 1 ? b[i] : tip.le ? b[i] | b[i + 1] << 8 : b[i] << 8 | b[i + 1];
+        }
+      }
+    }
+    return out;
+  }
+  return { koren: u64(64), otroci, atributi, polje };
+}
+
+// Vrh odboja (km, NaN = ga radar ne vidi) in razdalja do radarja za vsako točko mreže.
+async function _vrhRadar(buf) {
+  const f = _h5Odpri(buf), k = f.otroci(f.koren), w = f.atributi(k.where), G = VRH_MREZA, N = G.nx * G.ny, rd = Math.PI / 180;
+  const h0 = w.height / 1000, s = new Float64Array(N), az = new Float64Array(N);
+  for (let i = 0; i < N; i++) {
+    const la = G.lat0 + (G.lat1 - G.lat0) * Math.floor(i / G.nx) / (G.ny - 1), lo = G.lon0 + (G.lon1 - G.lon0) * (i % G.nx) / (G.nx - 1);
+    const dy = (la - w.lat) * 111.32, dx = (lo - w.lon) * 111.32 * Math.cos((la + w.lat) / 2 * rd);
+    s[i] = Math.hypot(dx, dy); az[i] = (Math.atan2(dx, dy) / rd + 360) % 360;
+  }
+  const skeni = [];
+  for (const ime of Object.keys(k).filter((x) => x.startsWith("dataset"))) {
+    const d = f.otroci(k[ime]), a = f.atributi(d.where), el = a.elangle * rd, pol = {};
+    for (const x of Object.keys(d).filter((q) => q.startsWith("data"))) {
+      const p = f.otroci(d[x]), m = f.atributi(p.what);
+      if (m.quantity === "DBZH" || m.quantity === "RHOHV") pol[m.quantity] = { m, v: await f.polje(p.data) };
+    }
+    if (!pol.DBZH) continue;
+    const z = new Float64Array(N).fill(NaN), h = new Float64Array(N);
+    const beri = (q, i) => { const v = q.v[i]; return v === q.m.undetect || v === q.m.nodata ? NaN : v * q.m.gain + q.m.offset; };
+    for (let i = 0; i < N; i++) {
+      if (s[i] > VRH_MAX_KM) continue;
+      const th = s[i] / VRH_AE, r = (VRH_AE + h0) * Math.sin(th) / Math.cos(el + th);
+      h[i] = (VRH_AE + h0) * Math.cos(el) / Math.cos(el + th) - VRH_AE;
+      const bin = Math.trunc((r - (a.rstart || 0)) * 1000 / a.rscale);
+      if (bin < 0 || bin >= a.nbins) continue;
+      const c = (Math.floor(az[i] / 360 * a.nrays) % a.nrays) * a.nbins + bin;
+      const v = beri(pol.DBZH, c);
+      z[i] = Number.isNaN(v) || (pol.RHOHV && !(beri(pol.RHOHV, c) >= VRH_RHO)) ? -20 : v;
+    }
+    skeni.push({ el, z, h });
+  }
+  if (!skeni.length) throw new Error("v posnetku ni odbojnosti");
+  skeni.sort((a, b) => a.el - b.el);
+  const top = new Float64Array(N).fill(NaN);
+  for (let i = 0; i < N; i++) {
+    // Od prvega snopa z odbojem navzgor do prve vrzeli; odboj nad suho vrzeljo je motnja.
+    for (let e = 0; e < skeni.length; e++) {
+      const v = skeni[e].z[i];
+      if (!(v >= VRH_DBZ)) { if (!Number.isNaN(top[i])) break; continue; }
+      const nad = skeni[e + 1], g = nad ? nad.z[i] : NaN;
+      top[i] = skeni[e].h[i] + (g < VRH_DBZ ? (v - VRH_DBZ) / (v - g) * (nad.h[i] - skeni[e].h[i]) : 0);
+    }
+  }
+  return { s, top };
+}
+
+// Združi radarje: v vsaki točki velja najbližji, ki tam vidi odboj; nato mediana 3 × 3.
+function _vrhZdruzi(radarji) {
+  const { nx, ny } = VRH_MREZA, N = nx * ny, top = new Float64Array(N).fill(NaN), naj = new Float64Array(N).fill(Infinity), out = new Uint8Array(N);
+  for (const r of radarji) for (let i = 0; i < N; i++) if (!Number.isNaN(r.top[i]) && r.s[i] < naj[i]) { naj[i] = r.s[i]; top[i] = r.top[i]; }
+  for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) {
+    if (Number.isNaN(top[y * nx + x])) continue;
+    const o = [];
+    for (let b = Math.max(0, y - 1); b <= Math.min(ny - 1, y + 1); b++) for (let a = Math.max(0, x - 1); a <= Math.min(nx - 1, x + 1); a++) { const v = top[b * nx + a]; if (!Number.isNaN(v)) o.push(v); }
+    o.sort((p, q) => p - q);
+    const m = o.length >> 1, med = o.length % 2 ? o[m] : (o[m - 1] + o[m]) / 2;
+    out[y * nx + x] = Math.max(1, Math.min(80, Math.round(med / VRH_Q_KM)));
+  }
+  return out;
+}
+
+const _b64 = (b) => { let s = ""; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192)); return btoa(s); };
+
+// Ključi prostorskih posnetkov zadnjih dveh ur: { zig: { radar: ključ } }. Ime datoteke
+// našteje naklone in ni napovedljivo, zato je potreben seznam.
+async function _vrhKljuci() {
+  const out = {};
+  await Promise.all(VRH_RADARJI.flatMap(([drz, ime]) => [3600e3, 0].map(async (nazaj) => {
+    const s = _msToStamp(Date.now() - nazaj), pfx = `${s.slice(0, 4)}/${s.slice(4, 6)}/${s.slice(6, 8)}/${drz}/${ime}/PVOL/${ime}@${s.slice(0, 11)}`;
+    try {
+      const r = await fetch(`${OPERA_S3}?list-type=2&prefix=${encodeURIComponent(pfx)}&max-keys=200`, { cf: { cacheTtl: 30 } });
+      if (!r.ok) return;
+      for (const m of (await r.text()).matchAll(/<Key>([^<]+@(\d{8}T\d{3}[05])@[^<]*DBZH[^<]*\.h5)<\/Key>/g)) {
+        const t = out[m[2]] ||= {};
+        if (!t[ime] || m[1].length > t[ime].length) t[ime] = m[1];     // daljše ime = več naklonov
+      }
+    } catch (_) {}
+  })));
+  return out;
+}
+
+async function _cronRadarVrh(env) {
+  const r2 = env?.PHOTOS_R2;
+  if (!r2) return { ok: false, reason: "ni shrambe" };
+  let imamo = [];
+  try { const o = await r2.get(VRH_R2); if (o) imamo = JSON.parse(await o.text()).okvirji || []; } catch (_) {}
+  const od = Date.now() - VRH_OKNO_MIN * 60000;
+  imamo = imamo.filter((f) => _compStampMs(f.zig) >= od);
+  const kljuci = await _vrhKljuci();
+  // Od najnovejšega nazaj; termin računamo znova, če je medtem prišel še kak radar.
+  const cakajo = Object.keys(kljuci).filter((z) => _compStampMs(z) >= od).sort().reverse()
+    .filter((z) => { const f = imamo.find((x) => x.zig === z); return !f || Object.keys(kljuci[z]).length > f.radarji.length; });
+  let napaka = null, novih = 0;
+  for (const zig of cakajo.slice(0, VRH_NA_TIK)) {
+    const del = [], radarji = [];
+    for (const [, ime] of VRH_RADARJI) {              // zaporedno: vsak posnetek je ~1 MB, razširjen nekajkrat več
+      const kl = kljuci[zig][ime];
+      if (!kl) continue;
+      try {
+        const r = await fetch(`${OPERA_S3}/${kl.split("/").map(encodeURIComponent).join("/")}`);
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        del.push(await _vrhRadar(await r.arrayBuffer())); radarji.push(ime);
+      } catch (e) { napaka = `${ime} ${zig}: ${String((e && e.message) || e)}`; }
+    }
+    if (!del.length) continue;
+    imamo = imamo.filter((f) => f.zig !== zig);
+    imamo.push({ zig, radarji, v: _b64(_vrhZdruzi(del)) }); novih++;
+  }
+  imamo.sort((a, b) => a.zig < b.zig ? -1 : 1);
+  if (novih) await r2.put(VRH_R2, JSON.stringify({ mreza: VRH_MREZA, qv: VRH_Q_KM, okvirji: imamo }), { httpMetadata: { contentType: "application/json" } });
+  if (napaka) return { ok: false, reason: napaka };
+  const zadnji = imamo.length ? imamo[imamo.length - 1].zig : null;
+  if (!zadnji || Date.now() - _compStampMs(zadnji) > VRH_IZPAD_MIN * 60000) return { ok: false, reason: "prostorskih radarskih posnetkov ni" + (zadnji ? ` od ${zadnji} UTC` : "") };
+  return true;
 }
 
 // ── Varovalka za nezanesljiv GitHub Actions "schedule" prožilec ─────────────
@@ -3780,7 +4015,7 @@ async function _cronDispatchGithubWorkflow(env, workflowFile, inputs) {
 // 15 min (ne ob vsakem tiku): ~900 zapisov/dan.
 const CRON_JOBS = {           // ime → največja dovoljena starost zadnjega teka (min)
   thresholds: 20, nowcast: 20, rain_start_stop: 20, fc_thresholds: 20, aurora: 20, crnivec: 20, migrena: 20, nebo: 20, snegofili: 20, ocene: 20,
-  lightning: 20, radar_composite: 20, icon_cells: 20, varpolje_solar: 20,
+  lightning: 20, radar_composite: 20, radar_vrh: 20, icon_cells: 20, varpolje_solar: 20,
   score_napovej: 30 * 60, dispatch: 30 * 60, rr24h_snapshot: 30 * 60, dispatch_precip: 30 * 60,
 };
 const CRON_BEAT_WRITE_MS = 15 * 60000;
@@ -4598,6 +4833,10 @@ export default {
     }
     if (event.cron === "2-59/5 * * * *") {
       ctx.waitUntil(_cronBeat(env, "icon_cells", () => _cronRenderIconAndCells(env)));
+      return;
+    }
+    if (event.cron === "1-59/5 * * * *") {            // lasten urnik: do 8 MB prenosa in razširjanja na tik
+      ctx.waitUntil(_cronBeat(env, "radar_vrh", () => _cronRadarVrh(env)));
       return;
     }
     if (event.cron === "5 2 * * *") {
@@ -5733,14 +5972,13 @@ export default {
 
       // ── /ecowitt-current ──────────────────────────────────
       if (path === "/ecowitt-current") {
-        const ewApp = env?.EW_APP || EW_APP_FALLBACK;
-        const ewApi = env?.EW_API || EW_API_FALLBACK;
-        if (!ewApp || !ewApi) {
+        const ewAuth = ecowittAuth(env);
+        if (!ewAuth) {
           return new Response(JSON.stringify({error:"no_key"}),
             {status:503, headers:{...CORS_ALLOWED,"Content-Type":"application/json"}});
         }
         const ewUrl = "https://api.ecowitt.net/api/v3/device/real_time?" + new URLSearchParams({
-          application_key: ewApp, api_key: ewApi, mac: EW_MAC,
+          ...ewAuth,
           call_back: "all", temp_unitid: "1", pressure_unitid: "3",
           wind_speed_unitid: "7", rainfall_unitid: "12", solar_irradiance_unitid: "16",
         });
@@ -6536,7 +6774,7 @@ Ton: navdušujoč, konkreten, praktičen. Max 4 stavki skupaj.`;
           + "&timezone=Europe%2FLjubljana";
         const [satRes, wuRes] = await Promise.all([
           fetch(satUrl, { cf: { cacheTtl: 1800, cacheEverything: true } }),
-          fetch(HOURLY_URL, { headers: { "Accept": "application/json" } }).catch(() => null),
+          fetch(wuHourlyUrl(env),{ headers: { "Accept": "application/json" } }).catch(() => null),
         ]);
         if (!satRes.ok) throw new Error("Satellite API HTTP " + satRes.status);
         const sat = await satRes.json();
@@ -6790,6 +7028,16 @@ Ton: navdušujoč, konkreten, praktičen. Max 4 stavki skupaj.`;
         }
         return new Response(JSON.stringify(data), {
           headers: { ...CORS_ALLOWED, "Content-Type": "application/json", "Cache-Control": "public, max-age=120" },
+        });
+      }
+
+      // ── /radar-vrh.json ──────────────────────────────────────
+      // Višina padavin (vrh radarskega odboja) zadnje ure za Radar v 3D: vsak okvir
+      // je base64 mreže nx × ny, bajt = višina v korakih qv (km), 0 = ni znana.
+      if (path === "/radar-vrh.json") {
+        const o = await env?.PHOTOS_R2?.get(VRH_R2).catch(() => null);
+        return new Response(o ? await o.text() : JSON.stringify({ mreza: VRH_MREZA, qv: VRH_Q_KM, okvirji: [] }), {
+          headers: { ...CORS_ALLOWED, "Content-Type": "application/json", "Cache-Control": `public, max-age=${o ? 120 : 60}` },
         });
       }
 
@@ -7402,8 +7650,8 @@ Ton: navdušujoč, konkreten, praktičen. Max 4 stavki skupaj.`;
         const lon = url.searchParams.get("lon") || "14.9211";
         // Try v3 first (more reliable), then v2 fallback
         const urls = [
-          `https://api.weather.com/v3/location/near?geocode=${lat},${lon}&product=pws&format=json&language=en-US&apiKey=${WU_KEY}`,
-          `https://api.weather.com/v2/pws/nearby?geocode=${lat},${lon}&format=json&units=m&apiKey=${WU_KEY}`,
+          `https://api.weather.com/v3/location/near?geocode=${lat},${lon}&product=pws&format=json&language=en-US&apiKey=${wuKey(env)}`,
+          `https://api.weather.com/v2/pws/nearby?geocode=${lat},${lon}&format=json&units=m&apiKey=${wuKey(env)}`,
         ];
         for (const nearUrl of urls) {
           const ctrl = new AbortController();
@@ -7430,7 +7678,7 @@ Ton: navdušujoč, konkreten, praktičen. Max 4 stavki skupaj.`;
       if (path === "/wu-station-history") {
         const stationId = url.searchParams.get("id");
         if (!stationId) return new Response(JSON.stringify({ error: "id required" }), { status: 400, headers: { ...CORS_ALLOWED, "Content-Type": "application/json" } });
-        const histUrl = `https://api.weather.com/v2/pws/observations/daily/7day?stationId=${stationId}&format=json&units=m&apiKey=${WU_KEY}&numericPrecision=decimal`;
+        const histUrl = `https://api.weather.com/v2/pws/observations/daily/7day?stationId=${stationId}&format=json&units=m&apiKey=${wuKey(env)}&numericPrecision=decimal`;
         const ctrl = new AbortController();
         const tid = setTimeout(() => ctrl.abort(), 8000);
         try {
@@ -7450,7 +7698,7 @@ Ton: navdušujoč, konkreten, praktičen. Max 4 stavki skupaj.`;
       if (path === "/wu-station") {
         const stationId = url.searchParams.get("id");
         if (!stationId) return new Response(JSON.stringify({ error: "id required" }), { status: 400, headers: { ...CORS_ALLOWED, "Content-Type": "application/json" } });
-        const stUrl = `https://api.weather.com/v2/pws/observations/current?stationId=${stationId}&format=json&units=m&apiKey=${WU_KEY}&numericPrecision=decimal`;
+        const stUrl = `https://api.weather.com/v2/pws/observations/current?stationId=${stationId}&format=json&units=m&apiKey=${wuKey(env)}&numericPrecision=decimal`;
         const ctrl = new AbortController();
         const tid = setTimeout(() => ctrl.abort(), 8000);
         try {
@@ -10159,7 +10407,7 @@ POMEMBNO: Nikoli ne trdi 100% gotovosti. Vedno spomni uporabnika (v "note"), naj
       if (path === "/hourly") {
         let wuRes = null, wuText = "", good = false;
         try {
-          wuRes = await fetch(HOURLY_URL, { headers: { "Accept": "application/json" } });
+          wuRes = await fetch(wuHourlyUrl(env),{ headers: { "Accept": "application/json" } });
           wuText = await wuRes.text();
           if (wuRes.ok) {
             const p = JSON.parse(wuText);
@@ -10200,7 +10448,7 @@ POMEMBNO: Nikoli ne trdi 100% gotovosti. Vedno spomni uporabnika (v "note"), naj
           });
         }
       }
-      const apiUrl = CURRENT_URL;
+      const apiUrl = wuCurrentUrl(env);
       let res = null, bodyText = "";
       try {
         res = await fetch(apiUrl, { headers: { "Accept": "application/json" } });

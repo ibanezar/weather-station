@@ -10,8 +10,8 @@ Vsak zapis dobi oznako "src": "station" (meritev) ali "src": "era5" (model).
 
     python3 tools/update_history.py 2026-06
 
-Ecowitt poverilnice se berejo iz okolja (EW_APP / EW_API / EW_MAC); če niso
-nastavljene, se uporabijo javne konstante iz Worker-ja (worker.js).
+Ecowitt poverilnice se berejo SAMO iz okolja (EW_APP / EW_API / EW_MAC, GitHub
+skrivnosti); v kodi jih ni, ker je repozitorij javen.
 """
 import json, os, sys, re, time, calendar, urllib.request, urllib.parse, urllib.error
 from datetime import date as _date, datetime, timezone, timedelta
@@ -51,6 +51,12 @@ PRECIP_OVERRIDES = {
     },
 }
 
+# Dnevi z napačno meritvijo vetra: polji sta null (ni podatka), da ponovni zajem meseca napake ne vrne.
+# validate_history.py null dovoli samo za te dneve.
+WIND_INVALID = {
+    "2024-04-01": "115,6 km/h je napaka merilnika (potrdil lastnik 22. 12. 2026); naslednji najmočnejši sunek je 77,1 km/h",
+}
+
 # Odštevki (mm) — za razliko od PRECIP_OVERRIDES zgoraj (ki postavi ABSOLUTNO
 # vrednost, ker je prava dnevna vrednost že znana) se to odšteje od dejansko
 # izmerjenega dnevnega seštevka. Uporabno, kadar je bil dežemer tisti dan
@@ -69,11 +75,11 @@ PRECIP_TEST_DEDUCTIONS = {
 # ki bi sicer napihnile dnevni maksimum (solarHigh). Take odčitke zavržemo.
 SOLAR_MAX_WM2 = 1500
 
-# Ecowitt poverilnice — okolje najprej, sicer javni fallback (enak kot v worker.js)
+# Ecowitt poverilnice — samo iz okolja (repozitorij je javen, ključev v kodi ni)
 # .strip() odstrani morebitne presledke/nove vrstice iz prilepljenih secrets.
-EW_APP = (os.environ.get("EW_APP") or "A7E5CAF73FCC9BF859CDE788D69A1C91").strip()
-EW_API = (os.environ.get("EW_API") or "0bd213c8-8e54-4bf6-b6da-127a1c605034").strip()
-EW_MAC = (os.environ.get("EW_MAC") or "BC:DD:C2:42:8D:56").strip()
+EW_APP = os.environ.get("EW_APP", "").strip()
+EW_API = os.environ.get("EW_API", "").strip()
+EW_MAC = os.environ.get("EW_MAC", "").strip()
 
 
 # ── Pomožne funkcije za vrednosti ──────────────────────────────────────────
@@ -376,7 +382,9 @@ def _complete(m):
 
 def _apply_precip_corrections(date, rec):
     """Uporabi PRECIP_OVERRIDES (absolutna vrednost) ali PRECIP_TEST_DEDUCTIONS
-    (odštevek od izmerjenega) za dani dan, če je vpisan katerikoli od obeh."""
+    (odštevek od izmerjenega) za dani dan, če je vpisan katerikoli od obeh; veter iz WIND_INVALID izbriše."""
+    if date in WIND_INVALID:
+        rec["windspeedHigh"] = rec["windgustHigh"] = None
     if date in PRECIP_OVERRIDES:
         rec["precipTotal"] = PRECIP_OVERRIDES[date]["precipTotal"]
         rec.pop("precipMelt", None)   # ročno postavljen seštevek ni razčlenjiv po urah
@@ -389,6 +397,9 @@ def _apply_precip_corrections(date, rec):
 def main():
     if len(sys.argv) < 2:
         sys.exit("Uporaba: update_history.py YYYY-MM")
+    # Brez ključev bi mesec tiho napolnil model (ERA5) namesto meritev postaje.
+    if not (EW_APP and EW_API and EW_MAC):
+        sys.exit("Manjkajo EW_APP / EW_API / EW_MAC v okolju (docs/nastavitev-skrivnosti.md).")
     ym = sys.argv[1]
     y, m = int(ym[:4]), int(ym[5:7])
     start     = f"{ym}-01"

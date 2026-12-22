@@ -31,7 +31,7 @@ HEADER = """# Meteorec — celotno besedilo ključnih strani
 
 
 def clean(s):
-    s = re.sub(r"<!-- (WX-STATIC|WX-24H|WX-CMP):START.*?\1:END -->", " ", s, flags=re.S)
+    s = re.sub(r"<!-- (WX-STATIC|WX-24H|WX-CMP|WX-SUM):START.*?\1:END -->", " ", s, flags=re.S)
     s = re.sub(r"<(script|style|svg|noscript|template)\b.*?</\1>", " ", s, flags=re.S | re.I)
     s = re.sub(r"<(nav|header|footer|form|button|select|details)\b.*?</\1>", " ", s, flags=re.S | re.I)
     return s

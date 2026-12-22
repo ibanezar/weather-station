@@ -579,6 +579,7 @@ def package_card(p):
         <ul>{items}</ul>
         {price_block(p)}
         <a class="btn {"" if p["id"] == "pro" else "btn-ghost"}" href="#povprasevanje" data-paket="{p["id"]}" aria-label="Izberem paket {e(p["name"])}">Izberem paket {e(p["name"])}</a>
+        <a class="link" href="/podjetja/demo/?paket={p["id"]}">Poglejte {e(p["name"])} v demu</a>
       </article>'''
 
 
@@ -873,7 +874,7 @@ def bottom_html(cfg):
 '''
 
 
-def hero_html(tag, old, words, lead, cta2, img, w, h, alt, crumb=None):
+def hero_html(tag, old, words, lead, cta2, img, w, h, alt, crumb=None, seg=None):
     """Hero. words = (navadni del, označeni del); H1 se animira po besedah, kot na glavni strani."""
     plain, marked = words
     i = 0
@@ -898,6 +899,7 @@ def hero_html(tag, old, words, lead, cta2, img, w, h, alt, crumb=None):
       <div class="row">
         <a class="btn btn-hero" href="#povprasevanje" data-cta="hero">Pridobite ponudbo</a>
         <a class="btn btn-line" href="{cta2[0]}" data-cta="hero-paketi">{e(cta2[1])}</a>
+        <a class="btn btn-line" href="/podjetja/demo/{f"?segment={seg}" if seg else ""}" data-cta="hero-demo">Preizkusite demo</a>
       </div>
       <ul class="trust" aria-label="Zakaj Meteorec">{trust_html()}</ul>
     </div>
@@ -912,6 +914,11 @@ def hero_html(tag, old, words, lead, cta2, img, w, h, alt, crumb=None):
 '''
 
 
+def demo_teaser(seg=None):
+    import generate_podjetja_demo as D   # leni uvoz: demo uporablja gradnike iz te datoteke
+    return D.teaser_html(seg)
+
+
 def build_main():
     cfg = cfg_json()
     head = page_head(TITLE, DESC, URL, "index, follow, max-image-preview:large", og_title="Vreme na vašem polju",
@@ -919,8 +926,8 @@ def build_main():
     series, errs = load_data()
     c0 = CASES[0]
     return head + "<body>\n" + top_html(
-        [("#primeri", "Primeri"), ("#pozeba", "Dokaz"), ("#paketi", "Paketi"), ("#faq", "Vprašanja")],
-        [("#primeri", "Primeri"), ("#paketi", "Paketi"), ("#kako", "Kako poteka"), ("#faq", "Vprašanja")]) + f'''<main id="vsebina">
+        [("#primeri", "Primeri"), ("/podjetja/demo/", "Demo"), ("#pozeba", "Dokaz"), ("#paketi", "Paketi"), ("#faq", "Vprašanja")],
+        [("#primeri", "Primeri"), ("/podjetja/demo/", "Demo"), ("#paketi", "Paketi"), ("#kako", "Kako poteka"), ("#faq", "Vprašanja")]) + f'''<main id="vsebina">
 ''' + hero_html("METEOREC ZA PODJETJA", "Vreme v sosednji dolini.", ("Vreme na", "vašem polju."),
                   "Vaša lastna vremenska postaja z meritvami na vaši lokaciji in opozorili na telefon. Postavimo jo, nastavimo in predamo. Manj tveganja, boljše odločitve.",
                   ("#paketi", "Oglejte si pakete"), c0["img"], c0["w"], c0["h"], c0["alt"]) + f'''<div class="stats"><ul class="wrap stats-list">{stats_html()}</ul></div>
@@ -936,7 +943,7 @@ def build_main():
     <p class="fine illus-note">{e(ILLUS_NOTE)}</p>
   </div></section>
 
-  {izjava_html()}
+{demo_teaser()}  {izjava_html()}
 
   {napoved_html(errs)}
 
@@ -1159,12 +1166,12 @@ def build_segment(sg):
   <section class="band band-alt" id="prag-sekcija"><div class="wrap sec">{prag_html(series)}</div></section>
 
   ''' + noc_html() + "\n"
-    nav = [(URL, "Za podjetja"), ("#odlocitve", "Kaj spremljate")] + ([("#pozeba", "Dokaz")] if sg.get("dokaz") else []) + \
+    nav = [(URL, "Za podjetja"), ("#odlocitve", "Kaj spremljate"), (f"/podjetja/demo/?segment={sg['seg']}", "Demo")] + ([("#pozeba", "Dokaz")] if sg.get("dokaz") else []) + \
         [("#paketi", "Paketi"), ("#faq", "Vprašanja")]
     body = ("<body>\n" + top_html(nav, nav) + '<main id="vsebina">\n'
             + hero_html(sg["tag"], sg["old"], sg["words"], sg["lead"], ("#paketi", "Oglejte si pakete"),
-                        *hero_img(case), crumb=sg["nav"])
-            + decisions_html(sg) + dok
+                        *hero_img(case), crumb=sg["nav"], seg=sg["seg"])
+            + decisions_html(sg) + demo_teaser(sg["seg"]) + dok
             + proof_html() + (shema_html() + "\n" if sg.get("dokaz") else "")
             + f'  <p class="wrap fine illus-note">{e(ILLUS_NOTE)}</p>\n\n'
             + packages_html() + steps_html() + faq_html(faq) + others_html(sg) + form_html() + "</main>\n"
@@ -1209,6 +1216,8 @@ def main():
     write("podjetja/hvala/index.html", build_hvala())
     for sg in SEG_PAGES:
         write(f"podjetja/{sg['slug']}/index.html", build_segment(sg))
+    import generate_podjetja_demo as D
+    write("podjetja/demo/index.html", D.build_demo())
 
 
 if __name__ == "__main__":

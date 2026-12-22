@@ -144,6 +144,16 @@ Pristajalna stran za oglase (kmetije, turizem, gradbeništvo, občine) z obrazce
 - **Odprto za Filipa (pregled predlaga, podatkov ni):** garancija, območje postavitve, obseg vzdrževanja in strošek mobilne naročnine (FAQ še ne trdi nič), prave fotografije postaje in nadzorne plošče, reference. Ne izmišljaj jih.
 - Pisave (Bricolage Grotesque, DM Sans) so gostovane lokalno v `podjetja/fonts/`; ne nalagaj jih od Googla.
 
+### Demo nadzorne plošče (`/podjetja/demo/`, 22. 12. 2026)
+
+Filipova želja: stranka naj vidi, kaj dobi, z vsem, kar ponujamo. Generator `tools/generate_podjetja_demo.py` (kliče ga `main()` v `generate_podjetja_page.py`), ročno pisana `podjetja/demo/demo.js` in `demo.css`.
+
+- **Nova postavka paketa v `PACKAGES` = vnos v `DEMO_COVER` in po potrebi modul v `MODULES`** (`test_podjetja.py` sicer pade). Nova dejavnost v `CASES` = vnos v `SEG` v `demo.js`.
+- **Oznaka vira na kartici je obvezna:** »IREICA1« samo za prave podatke (`/`, `/hourly`, `napoved-modela-live.json`, `forecast_verification.json`), »Vzorec« za senzorje, ki jih IREICA1 nima (strele, vlaga tal, višina vode, druge postaje). Ob izpadu vira se pokažejo vzorčne meritve in oznaka se spremeni v »Vzorec«.
+- **Mesečno poročilo** (`monthly_report()`) pokaže zadnje tri zaključene mesece, tudi ko je popravek slabši od splošne napovedi (november 2026: 1,3 proti 1,1 °C). Ne izbiraj samo lepih mesecev.
+- Stanje je v naslovu (`?segment=…&paket=…`), izbira se prenese v obrazec prek `window.PODJETJA_API` (`podjetja.js`). Zneskov na demu ni. Dogodki: `demo_package`, `demo_industry`, `demo_alert_test`.
+- Demo je ponazoritev; prava nadzorna plošča za stranke v tem repozitoriju ne obstaja.
+
 ## TV prikaz (`/tv/`, 3. 12. 2026)
 
 Ena nepomična stran za televizor (16:9, ročno pisan `tv/index.html`, brez generatorja in workflowa). **noindex, ni v `CORE`, sitemapu in `llms.txt` in ni povezana od nikoder** (isti vzorec kot `/anketa-rezultati/`); naslov je `meteorec.si/tv/`.

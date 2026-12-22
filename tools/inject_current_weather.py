@@ -104,15 +104,15 @@ def fmtd(iso):
     return f"{dd}. {MES_GEN[m]} {y}"
 
 
-WU_URL = ("https://api.weather.com/v2/pws/observations/current"
-          "?stationId=IREICA1&format=json&units=m&apiKey=619a8bb3ba4d42069a8bb3ba4d02061f")
+# Meritve v obliki WU prek našega workerja (brez ključa v kodi). Neposredni WU API od 2. 11. 2026
+# vrača 401; worker sam vzame Ecowitt in vrne enako obliko zapisa. /hourly je urna zgodovina zadnjih
+# 7 dni (7-dnevna tabela in dnevni min/max/povprečje). Privzeti User-Agent Pythona dobi 403.
+def _obs_request(path):
+    return urllib.request.Request("https://api.meteorec.si/" + path, headers={"User-Agent": "meteorec-inject/1.0"})
 
-# Isti WU API, isti ključ in postaja kot WU_URL zgoraj — samo drug endpoint
-# (uro-natančna zgodovina zadnjih 7 dni namesto trenutne meritve), da lahko
-# napolnimo 7-dnevno tabelo in dnevni min/max/povprečje z realnimi podatki.
-WU_HOURLY_URL = ("https://api.weather.com/v2/pws/observations/hourly/7day"
-                  "?stationId=IREICA1&format=json&units=m&apiKey=619a8bb3ba4d42069a8bb3ba4d02061f"
-                  "&numericPrecision=decimal")
+
+WU_URL = _obs_request("current")
+WU_HOURLY_URL = _obs_request("hourly")
 
 MES_ABBR = {1: "jan.", 2: "feb.", 3: "mar.", 4: "apr.", 5: "maj", 6: "jun.",
             7: "jul.", 8: "avg.", 9: "sep.", 10: "okt.", 11: "nov.", 12: "dec."}

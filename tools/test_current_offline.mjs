@@ -22,7 +22,7 @@ const file = path.join(dir, 'worker.mjs');
 fs.writeFileSync(file, src);
 const mod = await import(pathToFileURL(file).href);
 
-const env = { EW_APP: 'app', EW_API: 'api', PHOTOS_R2: { get: async () => null, put: async () => {} },
+const env = { EW_APP: 'app', EW_API: 'api', EW_MAC: 'm', PHOTOS_R2: { get: async () => null, put: async () => {} },
   COUNTER_KV: { get: async () => null, put: async () => {}, delete: async () => {} } };
 const ctx = { waitUntil() {}, passThroughOnException() {} };
 let fails = 0;

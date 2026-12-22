@@ -15,10 +15,12 @@ on:
       - 'podjetja/**'
       - 'reciskipobi/**'
       - 'tools/generate_podjetja_page.py'
+      - 'tools/generate_podjetja_demo.py'
       - 'igra/**'
       - 'napovej/**'
       - 'nebo-nocoj/**'
       - 'snegofili/**'
+      - 'bozicni-casovni-stroj/**'
       - 'crnivec-igra/**'
       - 'cam-worker/**'
       - 'cam/**'
@@ -27,6 +29,7 @@ on:
       - 'meteogasilec/gasilec.js'
       - 'vodostaj-savinje/reka.js'
       - 'tools/**'
+      - 'zivi-relief/**'
       - '404.html'
       - '.github/workflows/parity.yml'
   push:
@@ -40,12 +43,14 @@ on:
       - 'napovej/**'
       - 'nebo-nocoj/**'
       - 'snegofili/**'
+      - 'bozicni-casovni-stroj/**'
       - 'crnivec-igra/**'
       - 'cam-worker/**'
       - 'cam/**'
       - 'meteogasilec/gasilec.js'
       - 'vodostaj-savinje/reka.js'
       - 'tools/**'
+      - 'zivi-relief/**'
       - '.github/workflows/parity.yml'
   workflow_dispatch: {}
 
@@ -104,8 +109,20 @@ jobs:
       - name: Test zimskih strani po SEO raziskavi (meja sneženja = izoterma − 250 m, naslovi, razmejitev, sneg na Golteh)
         run: python3 tools/test_zima_seo.py
 
+      - name: Test strani Živi relief (sklepi iz winter_engine, megla, velikost reliefa)
+        run: python3 tools/test_relief.py
+
       - name: Test strani Bel božič (delež scenarijev, razredi, zapis, zgodovina, izris)
         run: python3 tools/test_bela_recica.py
+
+      - name: Test biovremena (ena ocena za vse kraje in dni, izpad zraka)
+        run: python3 tools/test_biovreme.py
+
+      - name: Test bloka »Zima doslej«
+        run: python3 tools/test_zima_doslej.py
+
+      - name: Test božičnega časovnega stroja (karte ARSO, logika, usklajenost s stranjo)
+        run: node tools/test_bozic.mjs
 
       - name: Test »Snegofili« (točke, okna snega, vdelava kamer)
         run: python3 tools/test_snegofili.py
@@ -242,6 +259,17 @@ jobs:
       - name: Test avtorizacije končnih točk (premium, webhook, admin, skrivnosti)
         run: node tools/test_worker_auth.mjs
 
+      - name: Izpad radarskega vira OPERA je viden v /health
+        run: node tools/test_opera_vir.mjs
+
+      - name: Radar v 3D (vrh odboja, oblika podatkov)
+        run: python3 tools/test_radar3d.py
+
+      - name: Višine padavin v živo (bralnik HDF5 v workerju proti h5py)
+        run: |
+          pip install h5py --quiet
+          python3 tools/test_radar_vrh.py
+
       - name: Test rezerve za /hourly (WU 401 → Ecowitt, grafi ne obstanejo v »Nalaganje…«)
         run: node tools/test_hourly_fallback.mjs
 
@@ -281,6 +309,9 @@ jobs:
 
       - name: Test strani /mtr/ in kartic Kuhinja (generator = committano, skripte obstajajo)
         run: python3 tools/test_mtr_page.py
+
+      - name: Test dolžine dneva (izračun, besedila po dnevih, stran)
+        run: python3 tools/test_dolzina_dneva.py
 
       - name: Test sezonskega vodiča in uvrstitve meseca
         run: python3 tools/test_sezona.py

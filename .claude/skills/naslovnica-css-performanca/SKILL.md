@@ -165,3 +165,8 @@ oznako pobriše. CLS na telefonu: 0,06. **Nov element nad vsebino, ki ga odkrije
 dobi isto obravnavo** (odločitev v `<head>` ali rezerviran prostor), ne `hidden=false` po
 nalaganju.
 
+## Fotografije na podstraneh: velikost in GPS (22. 12. 2026)
+
+- **Ročno dodana fotografija gre skozi `python3 tools/shrink_photos.py`** (`--check` samo preveri): `img/blog` do 1600 px brez metapodatkov, drugje odstrani samo GPS. Fotografije s telefona nosijo koordinate; pet jih je bilo javno objavljenih (odstranjeno 22. 12. 2026, v git zgodovini ostanejo). V CI ni.
+- **Slika nad pregibom ne sme imeti `loading="lazy"`**: dobi `fetchpriority="high"` in manjšo različico za telefon (`srcset`; pri ozadju v CSS dva `preload` z `media`, kot na `/snegofili/`).
+- Laboratorij (390 px, 200 kB/s, CPU 4×): večina podstrani ima LCP ~1,1 s. Odprto: `/snegofili/` LCP ~3,4 s (štiri datoteke CSS) in premik ob zamenjavi pisave Space Grotesk pri naslovih člankov (članek 0822: CLS 0,18; nima rezervne pisave z enakimi merami, kot jo ima Inter).

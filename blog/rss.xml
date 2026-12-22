@@ -5,8 +5,32 @@
     <link>https://meteorec.si/blog/</link>
     <description>Vremenski povzetki, rekordi in analize iz Rečice ob Savinji (postaja IREICA1).</description>
     <language>sl</language>
-    <lastBuildDate>Thu, 17 Dec 2026 20:26:45 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 15:21:43 +0000</lastBuildDate>
     <atom:link href="https://meteorec.si/blog/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Zima 2026/27: kakšna bo? Napoved in potek doslej</title>
+      <link>https://meteorec.si/blog/zima-2026-2027-el-nino-napoved.html</link>
+      <guid isPermaLink="true">https://meteorec.si/blog/zima-2026-2027-el-nino-napoved.html</guid>
+      <pubDate>Tue, 22 Dec 2026 08:00:00 +0000</pubDate>
+      <description>Kakšna bo zima 2026/27? Sezonske napovedi kažejo na toplejšo od povprečja. Dnevno osvežene meritve v Rečici, zadnji podatki o El Niñu in primerjava zim.</description>
+      <category>analiza</category>
+      <category>podnebje</category>
+      <category>ireica1</category>
+      <category>napoved</category>
+      <category>2026</category>
+    </item>
+    <item>
+      <title>Bel božič: bo letos sneg? Napoved in prejšnja leta</title>
+      <link>https://meteorec.si/blog/bela-bozic-zgornja-savinjska-dolina-1027.html</link>
+      <guid isPermaLink="true">https://meteorec.si/blog/bela-bozic-zgornja-savinjska-dolina-1027.html</guid>
+      <pubDate>Tue, 22 Dec 2026 08:00:00 +0000</pubDate>
+      <description>Ali bo letos bel božič? Napoved snežne odeje za 24., 25. in 26. december v petih krajih po Sloveniji in kako pogost je bil sneg na božič v zadnjih letih.</description>
+      <category>bel božič</category>
+      <category>božič</category>
+      <category>sneg</category>
+      <category>zima</category>
+      <category>podatki</category>
+    </item>
     <item>
       <title>Ursidi 22. 12.: vrh ob 23.00, luna pa skoraj do zore</title>
       <link>https://meteorec.si/blog/ursidi-luna-radiant-1222.html</link>
@@ -334,18 +358,6 @@
       <category>zima</category>
     </item>
     <item>
-      <title>Bel božič v Savinjski dolini: kako pogost je?</title>
-      <link>https://meteorec.si/blog/bela-bozic-zgornja-savinjska-dolina-1027.html</link>
-      <guid isPermaLink="true">https://meteorec.si/blog/bela-bozic-zgornja-savinjska-dolina-1027.html</guid>
-      <pubDate>Thu, 05 Nov 2026 08:00:00 +0000</pubDate>
-      <description>Na Črnivcu je bil sneg na božič v 2 od 5 let, v Rečici je bil hladen padavinski dan v 2 od 7. Podatki postaje in ARSO za zadnje božiče.</description>
-      <category>bel božič</category>
-      <category>božič</category>
-      <category>sneg</category>
-      <category>zima</category>
-      <category>podatki</category>
-    </item>
-    <item>
       <title>Test napovedi: oktober 2026 — zmagal ICON</title>
       <link>https://meteorec.si/blog/test-napovedi-2026-10.html</link>
       <guid isPermaLink="true">https://meteorec.si/blog/test-napovedi-2026-10.html</guid>
@@ -387,18 +399,6 @@
       <category>podnebje</category>
       <category>IREICA1</category>
       <category>analiza</category>
-      <category>2026</category>
-    </item>
-    <item>
-      <title>Zima 2026/2027 na Rečici ob Savinji: kaj pravi najmočnejši El Niño doslej</title>
-      <link>https://meteorec.si/blog/zima-2026-2027-el-nino-napoved.html</link>
-      <guid isPermaLink="true">https://meteorec.si/blog/zima-2026-2027-el-nino-napoved.html</guid>
-      <pubDate>Tue, 27 Oct 2026 08:00:00 +0000</pubDate>
-      <description>Niño 3.4 je avgusta 2026 dosegel +2,7 °C, NOAA daje 75 % verjetnost zgodovinsko najmočnejšega El Niña. Kaj to pomeni za zimo v Zgornji Savinjski dolini in kaj pove postaja IREICA1.</description>
-      <category>analiza</category>
-      <category>podnebje</category>
-      <category>ireica1</category>
-      <category>napoved</category>
       <category>2026</category>
     </item>
     <item>

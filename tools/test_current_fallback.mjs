@@ -54,7 +54,7 @@ globalThis.fetch = async (url) => {
   return new Response('{}', { status: 200 });
 };
 const mod = await import(pathToFileURL(file).href);
-const env = { EW_APP: 'a', EW_API: 'b' };
+const env = { EW_APP: 'a', EW_API: 'b', EW_MAC: 'm' };
 const call = () => mod.default.fetch(new Request('https://x.test/', { headers: { Origin: 'https://meteorec.si' } }), env, { waitUntil() {} });
 
 // 1) WU 401, Ecowitt ok → 200 z meritvijo, WU se sploh ne kliče

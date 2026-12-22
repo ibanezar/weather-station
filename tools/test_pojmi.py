@@ -20,7 +20,7 @@ def check(name, cond, detail=""):
 
 hist = g.load_history()
 extras = g.slovar_extras(hist)
-check("enajst pojmov (6 + 5 iz slovar_razlage)", len(extras) == 11, str(len(extras)))
+check("osemnajst pojmov (6 + 12 iz slovar_razlage)", len(extras) == 18, str(len(extras)))
 for slug, p in extras.items():
     check(f"{slug} odgovor", len(p["answer"]) > 40)
     check(f"{slug} FAQ >= 3", len(p["faq"]) >= 3)
@@ -52,14 +52,21 @@ check("inverzija: razpon pozitiven", f is None or (f["hi"] > 0 and f["lo"] > 0))
 # Daljše razlage (22. 12. 2026): številke s postaje, brez preusmeritev /pojmi/ za te pojme.
 import slovar_razlage as sr  # noqa: E402
 days = g.real_days(hist)
+check("sondaža: isti naslov slike ARSO kot na strani Žled", f'"{sr.SOUNDING_IMG}"' in open(os.path.join(g.ROOT, "tools", "generate_zima_page.py"), encoding="utf-8").read())
 check("rosišče 20 °C / 60 % ≈ 12 °C", abs(sr.dew_point(20, 60) - 12.0) < 0.1)
 check("rosišče pri 100 % = temperatura", abs(sr.dew_point(7, 100) - 7) < 1e-9)
 pr = sr.fact_pressure(days)
 check("tlak: ob nizkem več padavin kot ob visokem", pr and pr["low"] > pr["all"] > pr["high"])
+from update_history import WIND_INVALID, _apply_precip_corrections  # noqa: E402
+check("napačni sunki so v history.json null", all(hist[d]["windgustHigh"] is None and hist[d]["windspeedHigh"] is None for d in WIND_INVALID))
+rec = {"windspeedHigh": 115.6, "windgustHigh": 115.6, "precipTotal": 12.9}
+_apply_precip_corrections("2024-04-01", rec)
+check("ponovni zajem napačnega sunka ne vrne", rec["windgustHigh"] is None and rec["windspeedHigh"] is None and rec["precipTotal"] == 12.9)
 few = dict(list(days.items())[:20])
-check("premalo dni → brez številke", not any(f(few) for f in (sr.fact_pressure, sr.fact_humid, sr.fact_calm_humid, sr.fact_heavy)))
+check("premalo dni → brez številke", not any(f(few) for f in (sr.fact_pressure, sr.fact_humid, sr.fact_calm_humid, sr.fact_heavy, sr.fact_gust, sr.fact_rain_rate)))
+check("tlak na 366 m ≈ 970 hPa", abs(sr.station_pressure(1013.25, 366) - 970) < 1)
 bare = sr.terms(few, g.num, g.fmt_date, g.MES_GEN)
-check("razlage brez podatkov nimajo None/nan", all("None" not in t["body_html"] and "nan " not in t["body_html"] for t in bare))
+check("razlage brez podatkov nimajo None/nan", not any(re.search(r"\bNone\b|\bnan\b", t["body_html"]) for t in bare))
 for t in sr.terms(days, g.num, g.fmt_date, g.MES_GEN):
     check(f"{t['slug']} opis ≤ 160", len(t["desc"]) <= 160, str(len(t["desc"])))
     check(f"{t['slug']} ni v /pojmi/", t["slug"] not in [p["slug"] for p in g.pages(hist)])

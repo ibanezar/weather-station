@@ -58,6 +58,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .leg-item{display:flex;align-items:center;gap:.35rem;font-size:.75rem;color:var(--muted);
   font-family:'JetBrains Mono',monospace}
 .leg-dot{width:10px;height:3px;border-radius:2px}
+/* do izrisa grafov drži prostor, da se razdelek MTR pod njimi ne premakne (CLS 0,19) */
+#loading{min-height:100vh}
 .loading{text-align:center;color:var(--muted);padding:3rem 0;font-size:.92rem}
 .mtr-acc{margin-top:2.2rem}
 .mtr-acc-h2{font-size:1.3rem;margin:0 0 .5rem;color:var(--text)}

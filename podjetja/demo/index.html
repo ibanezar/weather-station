@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>document.documentElement.classList.add('js');</script>
+<script>(function(){try{var t=localStorage.getItem('wx-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<title>Demo nadzorne plošče za podjetja | Meteorec</title>
+<link rel="canonical" href="https://meteorec.si/podjetja/demo/">
+<link rel="alternate" hreflang="sl" href="https://meteorec.si/podjetja/demo/">
+<link rel="alternate" hreflang="x-default" href="https://meteorec.si/podjetja/demo/">
+<meta name="description" content="Preizkusite nadzorno ploščo Meteorec: meritve v živo, grafi, opozorila, napoved in dodatni senzorji. Izberite paket in dejavnost.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Filip Eremita">
+<meta name="theme-color" content="#10181E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://meteorec.si/podjetja/demo/">
+<meta property="og:site_name" content="Meteorec">
+<meta property="og:title" content="Demo nadzorne plošče za podjetja">
+<meta property="og:description" content="Preizkusite nadzorno ploščo Meteorec: meritve v živo, grafi, opozorila, napoved in dodatni senzorji. Izberite paket in dejavnost.">
+<meta property="og:image" content="https://meteorec.si/og/podjetja.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="sl_SI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Demo nadzorne plošče za podjetja">
+<meta name="twitter:description" content="Preizkusite nadzorno ploščo Meteorec: meritve v živo, grafi, opozorila, napoved in dodatni senzorji. Izberite paket in dejavnost.">
+<meta name="twitter:image" content="https://meteorec.si/og/podjetja.jpg">
+<link rel="preload" href="/podjetja/fonts/Bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/podjetja/fonts/DMSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/podjetja/podjetja.css?v=55d4b64d">
+<link rel="stylesheet" href="/podjetja/demo/demo.css?v=5c0f338b">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","@id":"https://meteorec.si/podjetja/demo/","name":"Demo nadzorne plošče za podjetja","description":"Preizkusite nadzorno ploščo Meteorec: meritve v živo, grafi, opozorila, napoved in dodatni senzorji. Izberite paket in dejavnost.","url":"https://meteorec.si/podjetja/demo/","inLanguage":"sl","isPartOf":{"@id":"https://meteorec.si/#website"},"image":"https://meteorec.si/og/podjetja.jpg"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Meteorec","item":"https://meteorec.si/"},{"@type":"ListItem","position":2,"name":"Za podjetja","item":"https://meteorec.si/podjetja/"},{"@type":"ListItem","position":3,"name":"Demo"}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#vsebina">Preskoči na vsebino</a>
+<header class="top"><div class="wrap top-in">
+  <a class="brand" href="/" aria-label="Meteorec, domača stran"><img src="/logo.svg" alt="" width="32" height="32"><span>Meteo<em>rec</em></span></a>
+  <nav aria-label="Razdelki"><a href="/podjetja/">Za podjetja</a><a href="/podjetja/#paketi">Paketi in cene</a><a class="btn btn-sm" href="#povprasevanje" data-cta="nav">Pridobite ponudbo</a></nav>
+  <button class="burger" id="burger" type="button" aria-label="Odpri meni" aria-expanded="false" aria-controls="mob"><i></i><i></i></button>
+</div></header>
+<nav class="mob" id="mob" aria-label="Meni">
+  <a href="/podjetja/">Za podjetja</a><a href="/podjetja/#paketi">Paketi in cene</a>
+  <a class="btn btn-hero" href="#povprasevanje" data-cta="meni">Pridobite ponudbo</a>
+</nav>
+<main id="vsebina">
+<section class="hero demo-hero" aria-labelledby="h1"><div class="wrap">
+  <p class="crumbs"><a href="/podjetja/">Za podjetja</a> <span aria-hidden="true">/</span> Demo</p>
+  <h1 id="h1">Vaša nadzorna plošča</h1>
+  <p class="lead">Izberite dejavnost in paket. Kartice z oznako IREICA1 kažejo prave podatke naše postaje v Rečici ob Savinji, kartice z oznako Vzorec pa senzorje, ki jih dodamo po vaši izbiri.</p>
+</div></section>
+<div class="demo-bar"><div class="wrap demo-bar-in">
+  <div class="demo-f"><label for="d-seg">Dejavnost</label><select id="d-seg"><option value="kmetija">Kmetija in sadovnjak</option><option value="kamp">Kamp in turizem</option><option value="gradbenistvo">Gradbeništvo</option><option value="obcina">Občina in prireditve</option><option value="hmelj">Hmeljišče</option><option value="komunala">Komunala in javne službe</option><option value="zimska">Zimska služba</option></select></div>
+  <div class="demo-f grow"><span id="d-pak-l">Paket</span><div class="dm-seg" role="group" aria-labelledby="d-pak-l" id="d-pak"><button type="button" data-v="osnovni" aria-pressed="false">Osnovni</button><button type="button" data-v="pro" aria-pressed="false">Pro</button><button type="button" data-v="premium" aria-pressed="false">Premium</button><button type="button" data-v="po-meri" aria-pressed="true">Po meri</button></div></div>
+</div></div>
+<div class="wrap demo-wrap">
+  <h2 class="demo-ime"><span id="d-ime">Vaše podjetje</span></h2>
+  <p class="demo-namig" id="d-namig" aria-live="polite"></p>
+  <noscript><p class="err">Za demo potrebujete vklopljen JavaScript.</p></noscript>
+  <div class="demo-grid">
+<section class="dm s8" id="m-zdaj" data-tier="osnovni" data-src="live" aria-labelledby="mh-zdaj">
+<div class="dm-head"><h3 id="mh-zdaj">Zdaj na postaji</h3><span class="dm-src zivo">IREICA1</span></div>
+<p class="dm-sub">Trenutne meritve na vaši lokaciji. <span class="dm-za" hidden>Pomembno za vas</span></p>
+<div class="dm-body"><div class="dm-tiles"><div class="dm-tile big"><span>Temperatura</span><b id="d-temp">–</b></div><div class="dm-tile "><span>Vlaga</span><b id="d-hum">–</b></div><div class="dm-tile "><span>Rosišče</span><b id="d-dew">–</b></div><div class="dm-tile "><span>Veter</span><b id="d-wind">–</b></div><div class="dm-tile "><span>Sunki</span><b id="d-gust">–</b></div><div class="dm-tile "><span>Dež danes</span><b id="d-rain">–</b></div><div class="dm-tile "><span>Tlak</span><b id="d-pres">–</b></div></div></div>
+<div class="dm-lock" hidden><p>Na voljo v paketu <strong>Osnovni</strong></p><button class="btn btn-sm" type="button" data-pokazi="osnovni">Pokaži paket Osnovni</button></div>
+</section>
+<section class="dm s4" id="m-stanje" data-tier="osnovni" data-src="live" aria-labelledby="mh-stanje">
+<div class="dm-head"><h3 id="mh-stanje">Stanje postaje</h3><span class="dm-src zivo">IREICA1</span></div>
+<p class="dm-sub">Postavimo, nastavimo in spremljamo delovanje. <span class="dm-za" hidden>Pomembno za vas</span></p>
+<div class="dm-body"><dl class="dm-dl"><div><dt>Zadnji stik</dt><dd id="d-stik">Nalagam</dd></div>
+<div><dt>Postaja</dt><dd id="d-stanje">–</dd></div>
+<div><dt>Meritve v 7 dneh</dt><dd id="d-popolnost">–</dd></div>
+<div><dt>Podpora</dt><dd id="d-podpora">Vključena v naročnino</dd></div></dl></div>
+<div class="dm-lock" hidden><p>Na voljo v paketu <strong>Osnovni</strong></p><button class="btn btn-sm" type="button" data-pokazi="osnovni">Pokaži paket Osnovni</button></div>
+</section>
+<section class="dm s8" id="m-graf" data-tier="pro" data-src="live" aria-labelledby="mh-graf">
+<div class="dm-head"><h3 id="mh-graf">Potek meritev</h3><span class="dm-src zivo">IREICA1</span></div>
+<p class="dm-sub">Kaj se je dogajalo in kdaj. <span class="dm-za" hidden>Pomembno za vas</span></p>
+<div class="dm-body"><div class="dm-ctl"><div class="dm-seg" role="group" aria-label="Količina" id="g-kol">
+<button type="button" data-v="temp" aria-pressed="true">Temperatura</button><button type="button" data-v="gust" aria-pressed="false">Sunki</button><button type="button" data-v="rain" aria-pressed="false">Dež</button><button type="button" data-v="hum" aria-pressed="false">Vlaga</button></div>
+<div class="dm-seg" role="group" aria-label="Obdobje" id="g-obd"><button type="button" data-v="24" aria-pressed="true">24 ur</button><button type="button" data-v="168" aria-pressed="false">7 dni</button></div></div>
+<div class="dm-chart" id="g-svg"><p class="dm-p">Nalagam meritve.</p></div><p class="dm-p" id="g-opis" aria-live="polite"></p>
+<details class="dm-det"><summary>Tabela po dnevih</summary><div class="dm-scroll" id="g-tab"></div></details></div>
+<div class="dm-lock" hidden><p>Na voljo v paketu <strong>Pro</strong></p><button class="btn btn-sm" type="button" data-pokazi="pro">Pokaži paket Pro</button></div>
+</section>
+<section class="dm s4" id="m-opozorila" data-tier="pro" data-src="live" aria-labelledby="mh-opozorila">
+<div class="dm-head"><h3 id="mh-opozorila">Opozorila na telefon</h3><span class="dm-src zivo">IREICA1</span></div>
+<p class="dm-sub">Premaknite mejo in poglejte, kaj bi v zadnjih 7 dneh sprožila. <span class="dm-za" hidden>Pomembno za vas</span></p>
+<div class="dm-body"><div class="dm-sl"><label for="o-temp">Mraz: opozori pri</label><output id="o-temp-v" for="o-temp">0 °C</output><input type="range" id="o-temp" min="-10" max="5" step="1" value="0"></div>
+<div class="dm-sl"><label for="o-gust">Veter: opozori pri sunkih</label><output id="o-gust-v" for="o-gust">30 km/h</output><input type="range" id="o-gust" min="10" max="80" step="5" value="30"></div>
+<p class="dm-p" id="o-izid" aria-live="polite">Nalagam meritve.</p><ul class="dm-list" id="o-log"></ul>
+<p class="dm-p">Opozorilo na nevihto nastavimo ob postavitvi.</p>
+<button class="btn btn-sm" type="button" id="o-test">Pokaži primer opozorila</button>
+<div class="notif dm-notif" id="o-notif" role="status" hidden></div></div>
+<div class="dm-lock" hidden><p>Na voljo v paketu <strong>Pro</strong></p><button class="btn btn-sm" type="button" data-pokazi="pro">Pokaži paket Pro</button></div>
+</section>
+<section class="dm s4" id="m-strele" data-tier="premium" data-src="sample" aria-labelledby="mh-strele">
+<div class="dm-head"><h3 id="mh-strele">Strele v okolici</h3><span class="dm-src sample">Vzorec</span></div>
+<p class="dm-sub">Oddaljenost zaznanih strel v zadnji uri. <span class="dm-za" hidden>Pomembno za vas</span></p>
+<div class="dm-body"><div class="dm-chart" id="s-svg"></div><p class="dm-p" id="s-opis"></p></div>
+<div class="dm-lock" hidden><p>Na voljo v paketu <strong>Premium</strong></p><button class="btn btn-sm" type="button" data-pokazi="premium">Pokaži paket Premium</button></div>
+</section>
+<section class="dm s4" id="m-tla" data-tier="premium" data-src="sample" aria-labelledby="mh-tla">
+<div class="dm-head"><h3 id="mh-tla">Vlaga tal</h3><span class="dm-src sample">Vzorec</span></div>
+<p class="dm-sub">Dva senzorja na mestih, ki jih izberete. <span class="dm-za" hidden>Pomembno za vas</span></p>
+<div class="dm-body"><div id="t-telo"></div></div>
+<div class="dm-lock" hidden><p>Na voljo v paketu <strong>Premium</strong></p><button class="btn btn-sm" type="button" data-pokazi="premium">Pokaži paket Premium</button></div>
+</section>
+<section class="dm s4" id="m-napoved" data-tier="premium" data-src="live" aria-labelledby="mh-napoved">
+<div class="dm-head"><h3 id="mh-napoved">Lokalna napoved</h3><span class="dm-src zivo">IREICA1</span></div>
+<p class="dm-sub">Napoved, popravljena z meritvami postaje. <span class="dm-za" hidden>Pomembno za vas</span></p>
+<div class="dm-body"><div id="n-telo"><p class="dm-p">Nalagam napoved.</p></div></div>
+<div class="dm-lock" hidden><p>Na voljo v paketu <strong>Premium</strong></p><button class="btn btn-sm" type="button" data-pokazi="premium">Pokaži paket Premium</button></div>
+</section>
+<section class="dm s6" id="m-porocilo" data-tier="premium" data-src="live" aria-labelledby="mh-porocilo">
+<div class="dm-head"><h3 id="mh-porocilo">Mesečno poročilo o natančnosti</h3><span class="dm-src zivo">IREICA1</span></div>
+<p class="dm-sub">Koliko je napoved zgrešila in ali popravek pomaga. <span class="dm-za" hidden>Pomembno za vas</span></p>
+<div class="dm-body"><table class="dm-tab"><caption>Povprečna napaka najnižje nočne temperature</caption><thead><tr><th scope="col">Mesec</th><th scope="col">Splošna</th><th scope="col">Popravljena</th><th scope="col">Izid</th></tr></thead><tbody><tr><th scope="row">september 2026</th><td>1,3 °C</td><td>0,8 °C</td><td>popravek boljši</td></tr><tr><th scope="row">oktober 2026</th><td>2,0 °C</td><td>1,1 °C</td><td>popravek boljši</td></tr><tr><th scope="row">november 2026</th><td>1,1 °C</td><td>1,3 °C</td><td>popravek slabši</td></tr></tbody></table><p class="dm-p">V zadnjem mesecu je bil popravek slabši od splošne napovedi. Poročilo pokaže tudi to. Splošna napoved: Open-Meteo, izdana dan prej.</p></div>
+<div class="dm-lock" hidden><p>Na voljo v paketu <strong>Premium</strong></p><button class="btn btn-sm" type="button" data-pokazi="premium">Pokaži paket Premium</button></div>
+</section>
+<section class="dm s6" id="m-vticnik" data-tier="osnovni" data-src="live" aria-labelledby="mh-vticnik">
+<div class="dm-head"><h3 id="mh-vticnik">Vtičnik za spletno stran</h3><span class="dm-src zivo">IREICA1</span></div>
+<p class="dm-sub">Vreme za vaše goste, stranke ali prebivalce. <span class="dm-za" hidden>Pomembno za vas</span></p>
+<div class="dm-body"><div class="dm-web"><div class="dm-web-bar" aria-hidden="true"><i></i><i></i><i></i><span>www.vasa-stran.si</span></div>
+<div class="dm-web-in"><div class="dm-web-txt" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="dm-wid"><span id="w-ime">Vreme pri nas</span><b id="w-temp">–</b><small id="w-vec">–</small><small id="w-cas"></small></div></div></div>
+<p class="dm-p">Obiskovalci vaše spletne strani vidijo vreme na vaši lokaciji.</p></div>
+<div class="dm-lock" hidden><p>Na voljo v paketu <strong>Osnovni</strong></p><button class="btn btn-sm" type="button" data-pokazi="osnovni">Pokaži paket Osnovni</button></div>
+</section>
+<section class="dm s4" id="m-postaje" data-tier="po-meri" data-src="mix" aria-labelledby="mh-postaje">
+<div class="dm-head"><h3 id="mh-postaje">Več postaj</h3><span class="dm-src sample">Delno vzorec</span></div>
+<p class="dm-sub">Vse lokacije na enem mestu. <span class="dm-za" hidden>Pomembno za vas</span></p>
+<div class="dm-body"><ul class="dm-list dm-st" id="p-telo"></ul></div>
+<div class="dm-lock" hidden><p>Na voljo v paketu <strong>Po meri</strong></p><button class="btn btn-sm" type="button" data-pokazi="po-meri">Pokaži paket Po meri</button></div>
+</section>
+<section class="dm s4" id="m-voda" data-tier="po-meri" data-src="sample" aria-labelledby="mh-voda">
+<div class="dm-head"><h3 id="mh-voda">Višina vode</h3><span class="dm-src sample">Vzorec</span></div>
+<p class="dm-sub">Primer dodatnega senzorja po dogovoru. <span class="dm-za" hidden>Pomembno za vas</span></p>
+<div class="dm-body"><div class="dm-chart" id="v-svg"></div><p class="dm-p" id="v-opis"></p></div>
+<div class="dm-lock" hidden><p>Na voljo v paketu <strong>Po meri</strong></p><button class="btn btn-sm" type="button" data-pokazi="po-meri">Pokaži paket Po meri</button></div>
+</section>
+<section class="dm s4" id="m-pravila" data-tier="po-meri" data-src="live" aria-labelledby="mh-pravila">
+<div class="dm-head"><h3 id="mh-pravila">Opozorila po vaših pravilih</h3><span class="dm-src zivo">IREICA1</span></div>
+<p class="dm-sub">Sestavite pravilo in ga preizkusite na zadnjih 7 dneh. <span class="dm-za" hidden>Pomembno za vas</span></p>
+<div class="dm-body"><div class="dm-cond"><select id="r1-k" aria-label="Pogoj 1: količina"><option value="temp" selected>temperatura (°C)</option><option value="gust">sunki vetra (km/h)</option><option value="rain">dež na uro (mm)</option><option value="hum">vlaga (%)</option></select><select id="r1-o" aria-label="Pogoj 1: smer"><option value="lt" selected>največ</option><option value="gt">najmanj</option></select><input id="r1-v" type="number" step="0.5" value="1" aria-label="Pogoj 1: vrednost"></div><label class="dm-in"><input type="checkbox" id="r-in" checked> in hkrati</label><div class="dm-cond"><select id="r2-k" aria-label="Pogoj 2: količina"><option value="temp">temperatura (°C)</option><option value="gust">sunki vetra (km/h)</option><option value="rain">dež na uro (mm)</option><option value="hum" selected>vlaga (%)</option></select><select id="r2-o" aria-label="Pogoj 2: smer"><option value="lt">največ</option><option value="gt" selected>najmanj</option></select><input id="r2-v" type="number" step="0.5" value="90" aria-label="Pogoj 2: vrednost"></div><p class="dm-p" id="r-izid" aria-live="polite">Nalagam meritve.</p></div>
+<div class="dm-lock" hidden><p>Na voljo v paketu <strong>Po meri</strong></p><button class="btn btn-sm" type="button" data-pokazi="po-meri">Pokaži paket Po meri</button></div>
+</section>
+  </div>
+  <div class="demo-cta"><div><strong id="d-cta-t">Ogledujete si paket Po meri.</strong><span>Mesto postaje, senzorje in meje opozoril določimo skupaj ob ogledu.</span></div>
+    <div class="row"><a class="btn" id="d-cta" href="#povprasevanje" data-cta="demo-paket">Želim ponudbo za ta paket</a><a class="btn btn-ghost" href="/podjetja/#paketi">Primerjajte pakete</a></div></div>
+  <p class="fine">Demo je ponazoritev; razporeditev in senzorje prilagodimo vaši lokaciji. Postaja toče ne zazna. Opozorila so pomoč pri odločanju in ne nadomeščajo uradnih opozoril ARSO.</p>
+</div>
+  <section class="band band-alt"><div class="wrap sec" id="povprasevanje" aria-labelledby="h-vprasalnik">
+    <span id="po-meri"></span>
+    <h2 class="rz" id="h-vprasalnik">Pridobite ponudbo za svojo lokacijo</h2>
+    <p>Povejte nam nekaj osnovnih informacij. Pripravili bomo predlog vremenske postaje glede na vaše potrebe. Ponudbo oblikujemo po ogledu lokacije.</p>
+    <form class="rz" id="q" novalidate autocomplete="on">
+      <p class="chosen" id="chosen" hidden></p>
+      <div class="f"><label for="f-firma"><span>Podjetje ali kmetija *</span></label><input type="text" id="f-firma" name="firma" autocomplete="organization" placeholder="Ime podjetja ali kmetije" maxlength="120" required></div>
+      <div class="f"><label for="f-kraj"><span>Lokacija postaje *</span></label><input type="text" id="f-kraj" name="kraj" placeholder="Kraj, naselje ali območje" maxlength="160" required></div>
+      <div class="f"><label for="f-panoga"><span>Vaša dejavnost *</span></label><select id="f-panoga" name="dejavnost" required><option value="" selected disabled>Izberite dejavnost</option><option>Kmetijstvo, sadjarstvo, vinogradništvo</option><option>Gradbeništvo</option><option>Turizem in gostinstvo</option><option>Prireditve in šport</option><option>Občina ali javna ustanova</option><option>Komunala in javne službe</option><option>Zimska služba in vzdrževanje cest</option><option>Drugo</option></select></div>
+      <div class="f"><label for="f-kontakt"><span>E-pošta ali telefonska številka *</span></label><input type="text" id="f-kontakt" name="kontakt" autocomplete="email" inputmode="email" placeholder="Kako vas lahko kontaktiramo?" maxlength="120" required aria-describedby="kontakt-help"><small id="kontakt-help">Vpišite enega od obeh. Na ta naslov ali številko odgovorimo.</small></div>
+      <details class="more" id="dodatno">
+        <summary><span>Dodatne informacije (neobvezno)</span><i><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M12 5v14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i></summary>
+        <div class="more-in">
+          <div class="f"><label for="f-st"><span>Koliko postaj potrebujete?</span></label><select id="f-st" name="postaj"><option>1</option><option>2 do 3</option><option>4 ali več</option></select></div>
+          <fieldset class="f wide"><legend>Kaj želite spremljati?</legend>
+            <div class="chips">
+          <label for="m1"><input type="checkbox" id="m1" name="m" value="pozeba">Pozeba</label>
+          <label for="m2"><input type="checkbox" id="m2" name="m" value="veter">Veter</label>
+          <label for="m3"><input type="checkbox" id="m3" name="m" value="dež in toča">Dež in toča</label>
+          <label for="m4"><input type="checkbox" id="m4" name="m" value="vlaga tal">Vlaga tal</label>
+          <label for="m5"><input type="checkbox" id="m5" name="m" value="strele">Strele</label>
+          <label for="m6"><input type="checkbox" id="m6" name="m" value="požarna ogroženost">Požarna ogroženost</label>
+          <label for="m7"><input type="checkbox" id="m7" name="m" value="višina vode">Višina vode</label>
+          <label for="m8"><input type="checkbox" id="m8" name="m" value="mraz in poledica">Mraz in poledica</label>
+          <label for="m9"><input type="checkbox" id="m9" name="m" value="temperatura in megla">Temperatura in megla</label>
+            </div>
+          </fieldset>
+          <fieldset class="f wide"><legend>Ali imate WiFi?</legend>
+            <div class="chips">
+          <label for="w1"><input type="radio" id="w1" name="w" value="Da, WiFi je na voljo">Da</label>
+          <label for="w2"><input type="radio" id="w2" name="w" value="Ne, potreben je mobilni internet">Ne</label>
+          <label for="w3"><input type="radio" id="w3" name="w" value="Ne vem, preverite z mano" checked>Ne vem</label>
+            </div>
+          </fieldset>
+          <div class="f wide"><label for="f-opomba"><span>Opombe in posebne želje</span></label><textarea id="f-opomba" name="opomba" rows="3" maxlength="1000"></textarea></div>
+        </div>
+      </details>
+      <div class="f wide hp" aria-hidden="true"><label for="f-web">Spletna stran</label><input type="text" id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
+      <input type="hidden" name="paket" id="h-paket"><input type="hidden" name="povezava" id="h-povezava"><input type="hidden" name="segment" id="h-segment">
+      <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="fbclid">
+      <div class="f wide consent"><label for="f-soglasje"><input type="checkbox" id="f-soglasje" name="soglasje" required><span>Strinjam se, da Meteorec obdela moje podatke za pripravo ponudbe, kot piše v <a href="/zasebnost.html#povprasevanja">politiki zasebnosti</a>.</span></label></div>
+      <p class="err" id="form-err" role="alert" hidden></p>
+      <div class="f wide"><button class="btn" type="submit" id="send">Pripravite mi ponudbo</button><small class="req">* obvezna polja</small></div>
+      <noscript><p class="err">Za oddajo obrazca potrebujete vklopljen JavaScript.</p></noscript>
+    </form>
+  </div></section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>Meteorec, Zgornja Savinjska dolina · <a href="/">meteorec.si</a></span>
+    <span><a href="/zasebnost.html">Zasebnost</a> · <a href="/o-postaji.html">O postaji</a> · <a href="/tocnost-napovedi/">Točnost napovedi</a></span>
+  </div>
+</footer>
+<div class="sticky-cta" id="sticky" hidden>
+  <span class="sticky-t"><strong>Vremenska postaja za vaše podjetje</strong><span>Ponudba po meri vaše lokacije</span></span>
+  <a class="btn btn-hero" href="#povprasevanje" data-cta="sticky">Pridobite ponudbo</a>
+</div>
+<div class="cookie" id="cookie" role="region" aria-label="Piškotki in merjenje obiska" hidden>
+  <p>Z vašim soglasjem merimo obisk in uspeh oglasov (Google, Meta). Brez soglasja se ti sledilniki ne naložijo. <a href="/zasebnost.html">Več</a></p>
+  <div class="row"><button class="btn btn-sm" type="button" data-consent="accepted">Sprejmem</button><button class="btn btn-sm btn-ghost" type="button" data-consent="declined">Zavrnem</button></div>
+</div>
+<script>window.PODJETJA_CFG={"worker": "https://api.meteorec.si", "pixel": "", "email": "filip.eremita@gmail.com", "showPrices": true, "sim": {"once": 390, "month": 19}};</script>
+<script src="/podjetja/podjetja.js?v=6dad10c7" defer></script>
+<script src="/podjetja/demo/demo.js?v=ff78e2d4" defer></script>
+</body>
+</html>

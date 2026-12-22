@@ -9,6 +9,9 @@ zraka + cvetni prah. Reuses the existing /kakovost-zraka/ fetch/thresholds
 for the air-quality factor instead of reforking the Open-Meteo Air Quality
 call (see tools/generate_kakovost_zraka_page.py).
 
+Od 22. 12. 2026 stran oceni tri koledarske dni (danes, jutri, pojutrišnjem) za Rečico in sedem mest. Vse ocene na strani
+računa ena funkcija, assess(): dnevni razpon tlaka, najvišji AQI in cvetni prah dneva, občutena temperatura in UV.
+
 This is informational only, not medical advice — see the disclaimer in
 build_body() before editing the "Priporočila" copy.
 
@@ -20,7 +23,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import generate_seo_pages as seo  # noqa: E402 — shared template helpers
-from generate_kakovost_zraka_page import fetch_air_quality, aqi_level  # noqa: E402 — don't refork
+from generate_kakovost_zraka_page import aqi_level  # noqa: E402 — don't refork
 
 ROOT = seo.ROOT
 SITE = seo.SITE
@@ -31,43 +34,60 @@ LEVEL_RANK = {"ugodno": 0, "zmerno": 1, "obremenjujoče": 2}
 LEVEL_ORDER = ["ugodno", "zmerno", "obremenjujoče"]
 
 
-def fetch_forecast():
-    params = urllib.parse.urlencode({
-        "latitude": LAT, "longitude": LON,
-        "hourly": "pressure_msl",
-        "daily": "apparent_temperature_max,apparent_temperature_min,uv_index_max",
-        "timezone": "Europe/Ljubljana",
-        "forecast_days": 2,
-    })
-    url = f"https://api.open-meteo.com/v1/forecast?{params}"
-    req = urllib.request.Request(url, headers={"Accept": "application/json"})
+# Prvi kraj je Rečica: zanjo stran izpiše tudi razčlenitev po dejavnikih.
+PLACES = [
+    ("Rečica ob Savinji", LAT, LON),
+    ("Ljubljana", 46.056, 14.506), ("Maribor", 46.557, 15.646), ("Celje", 46.231, 15.260), ("Kranj", 46.239, 14.356),
+    ("Novo mesto", 45.804, 15.169), ("Koper", 45.548, 13.730), ("Murska Sobota", 46.662, 16.166),
+]
+N_DAYS = 3
+POLLEN = {"grass_pollen": "Trave", "birch_pollen": "Breza", "alder_pollen": "Jelša",
+          "mugwort_pollen": "Pelin", "ragweed_pollen": "Ambrozija"}
+DAN = ["ponedeljek", "torek", "sreda", "četrtek", "petek", "sobota", "nedelja"]
+
+
+def _get(base, **params):
+    params.update(latitude=",".join(str(p[1]) for p in PLACES), longitude=",".join(str(p[2]) for p in PLACES),
+                  timezone="Europe/Ljubljana")
+    req = urllib.request.Request(f"{base}?{urllib.parse.urlencode(params)}", headers={"Accept": "application/json"})
     with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
+        d = json.load(r)
+    if not isinstance(d, list) or len(d) != len(PLACES):
+        raise ValueError("odgovor nima vseh krajev")
+    return d
 
 
-def now_index(times):
-    now_str = datetime.datetime.now(ZoneInfo("Europe/Ljubljana")).strftime("%Y-%m-%dT%H")
-    for i, t in enumerate(times):
-        if t[:13] == now_str:
-            return i
-    return 0
+def fetch_forecast():
+    return _get("https://api.open-meteo.com/v1/forecast", hourly="pressure_msl",
+                daily="apparent_temperature_max,apparent_temperature_min,uv_index_max", forecast_days=N_DAYS)
 
 
-def pressure_level(hourly):
-    times = hourly.get("time") or []
-    vals = hourly.get("pressure_msl") or []
-    if not times or not vals:
+def fetch_air():
+    return _get("https://air-quality-api.open-meteo.com/v1/air-quality", hourly=",".join(["european_aqi", *POLLEN]),
+                forecast_days=N_DAYS, domains="cams_europe")
+
+
+def day_vals(hourly, key, day):
+    """Urne vrednosti koledarskega dneva (ISO datum) brez manjkajočih."""
+    return [v for t, v in zip(hourly.get("time") or [], hourly.get(key) or []) if t[:10] == day and v is not None]
+
+
+def pressure_level(vals):
+    if len(vals) < 12:
         return "—", "ni podatka"
-    i0 = now_index(times)
-    window = [v for v in vals[i0:i0 + 24] if v is not None]
-    if len(window) < 2:
-        return "—", "ni podatka"
-    swing = max(window) - min(window)
+    swing = max(vals) - min(vals)
+    diff = vals[-1] - vals[0]
+    trend = "pada" if diff <= -2 else "raste" if diff >= 2 else "brez izrazite smeri"
+    detail = f"{seo.num(swing, 1)} hPa razlike čez dan, {trend}"
     if swing < 4:
-        return "ugodno", f"{seo.num(swing, 1)} hPa v naslednjih 24 h — stabilno"
+        return "ugodno", detail
     if swing < 8:
-        return "zmerno", f"{seo.num(swing, 1)} hPa v naslednjih 24 h — spremenljivo"
-    return "obremenjujoče", f"{seo.num(swing, 1)} hPa v naslednjih 24 h — izrazita sprememba (možen prehod fronte)"
+        return "zmerno", detail
+    return "obremenjujoče", detail
+
+
+def deg(v):
+    return str(round(v)).replace("-", "−")
 
 
 def thermal_level(amax, amin):
@@ -85,27 +105,27 @@ def thermal_level(amax, amin):
         lvl = "ugodno"
     parts = []
     if amax is not None:
-        parts.append(f"občutena do {seo.num(amax, 0)} °C")
+        parts.append(f"najvišja {deg(amax)} °C")
     if amin is not None:
-        parts.append(f"občutena od {seo.num(amin, 0)} °C")
-    return lvl, " · ".join(parts) if parts else "ni podatka", amax, amin
+        parts.append(f"najnižja {deg(amin)} °C")
+    return lvl, "občutena temperatura: " + ", ".join(parts) if parts else "ni podatka", amax, amin
 
 
 def uv_level(uv):
     if uv is None:
         return "—", "ni podatka"
     if uv >= 8:
-        return "obremenjujoče", f"UV indeks {seo.num(uv, 0)} — zelo visok/ekstremen"
+        return "obremenjujoče", f"UV indeks {seo.num(uv, 0)} (zelo visok)"
     if uv >= 6:
-        return "zmerno", f"UV indeks {seo.num(uv, 0)} — visok"
-    return "ugodno", f"UV indeks {seo.num(uv, 0)} — nizek/zmeren"
+        return "zmerno", f"UV indeks {seo.num(uv, 0)} (visok)"
+    return "ugodno", f"UV indeks {seo.num(uv, 0)} (nizek ali zmeren)"
 
 
 def air_level(aqi, dom_val, dom_pollen):
-    lvl_label, _ = aqi_level(aqi)
     if aqi is None:
-        air_bucket = 0
-    elif lvl_label in ("ODLIČNO", "DOBRO"):
+        return "—", "ni podatka"
+    lvl_label, _ = aqi_level(aqi)
+    if lvl_label in ("ODLIČNO", "DOBRO"):
         air_bucket = 0
     elif lvl_label == "ZMERNO":
         air_bucket = 1
@@ -114,76 +134,111 @@ def air_level(aqi, dom_val, dom_pollen):
     pollen_bucket = 0 if dom_val <= 50 else (1 if dom_val <= 200 else 2)
     bucket = max(air_bucket, pollen_bucket)
     lvl = LEVEL_ORDER[bucket]
-    detail = f"EU AQI {aqi if aqi is not None else '—'} ({lvl_label.lower() if aqi is not None else '—'})"
+    detail = f"evropski indeks do {round(aqi)} ({lvl_label.lower()})"
     if dom_val > 10:
         detail += f" · cvetni prah ({dom_pollen.lower()}): {'visok' if dom_val > 50 else 'zmeren'}"
     return lvl, detail
 
 
-def build_body(fc_data, aq_data):
-    hourly = fc_data.get("hourly") or {}
-    daily = fc_data.get("daily") or {}
+def assess(fc, air, i):
+    """Ocena enega kraja za i-ti dan: {day, level, factors: [(ključ, oznaka, raven, podrobnost)]}."""
+    daily = fc.get("daily") or {}
+    day = daily["time"][i]
 
-    p_lvl, p_detail = pressure_level(hourly)
-
-    amax = (daily.get("apparent_temperature_max") or [None])[0]
-    amin = (daily.get("apparent_temperature_min") or [None])[0]
-    t_lvl, t_detail, _, _ = thermal_level(amax, amin)
-
-    uv = (daily.get("uv_index_max") or [None])[0]
-    u_lvl, u_detail = uv_level(uv)
-
-    aq_hourly = aq_data.get("hourly") or {}
-    aq_times = aq_hourly.get("time") or []
-    aqi = dom_val = None
-    dom_pollen = "—"
-    if aq_times:
-        ai = now_index(aq_times)
-        def aq_get(key):
-            arr = aq_hourly.get(key) or []
-            return arr[ai] if 0 <= ai < len(arr) else None
-        aqi = aq_get("european_aqi")
-        pollen_lbls = {"grass_pollen": "Trave", "birch_pollen": "Breza", "alder_pollen": "Jelša",
-                       "mugwort_pollen": "Pelin", "ragweed_pollen": "Ambrozija"}
-        dom_val = 0
-        for key, lbl in pollen_lbls.items():
-            v = aq_get(key)
-            if v is not None and v > dom_val:
-                dom_val, dom_pollen = v, lbl
-    a_lvl, a_detail = air_level(aqi, dom_val or 0, dom_pollen)
-
+    def dv(key):
+        arr = daily.get(key) or []
+        return arr[i] if i < len(arr) else None
+    t_lvl, t_detail, _, _ = thermal_level(dv("apparent_temperature_max"), dv("apparent_temperature_min"))
+    ah = (air or {}).get("hourly") or {}
+    aqi = max(day_vals(ah, "european_aqi", day), default=None)
+    dom_val, dom = max(((max(day_vals(ah, k, day), default=0), lbl) for k, lbl in POLLEN.items()), key=lambda x: x[0])
     factors = [
-        ("🌬 Zračni tlak", p_lvl, p_detail),
-        ("🌡 Toplotna obremenitev", t_lvl, t_detail),
-        ("☀️ UV indeks", u_lvl, u_detail),
-        ("🌫 Kakovost zraka in cvetni prah", a_lvl, a_detail),
+        ("tlak", "Zračni tlak", *pressure_level(day_vals(fc.get("hourly") or {}, "pressure_msl", day))),
+        ("toplota", "Toplotna obremenitev", t_lvl, t_detail),
+        ("uv", "UV-indeks", *uv_level(dv("uv_index_max"))),
+        ("zrak", "Kakovost zraka in cvetni prah", *air_level(aqi, dom_val, dom)),
     ]
-    ranked = [LEVEL_RANK[lvl] for _, lvl, _ in factors if lvl in LEVEL_RANK]
-    composite = LEVEL_ORDER[max(ranked)] if ranked else "—"
+    ranked = [LEVEL_RANK[f[2]] for f in factors if f[2] in LEVEL_RANK]
+    return {"day": day, "level": LEVEL_ORDER[max(ranked)] if ranked else "—", "factors": factors}
 
-    composite_desc = {
-        "ugodno": "nič od štirih dejavnikov trenutno ne izstopa",
-        "zmerno": "vsaj en dejavnik je danes izrazitejši",
-        "obremenjujoče": "vsaj en dejavnik je danes precej izrazit",
-        "—": "ni na voljo dovolj podatkov",
-    }[composite]
 
-    answer = (f'  <p class="archive-intro">Današnje biovreme za Rečico ob Savinji je <strong>{composite.upper()}</strong> '
-              f'— {composite_desc}. Ocena združuje zračni tlak, toplotno obremenitev, UV indeks in kakovost zraka '
-              f'— nazadnje posodobljeno {TODAY.isoformat()}.</p>')
+VZROK = {"tlak": "sprememba zračnega tlaka", "toplota": "občutena temperatura", "uv": "UV-sevanje", "zrak": "kakovost zraka ali cvetni prah"}
 
-    quick_cards = "\n".join(f'''    <div class="stat-card {cls}">
-      <div class="sc-label">{label}</div>
-      <div class="sc-val">{lvl.capitalize() if lvl != "—" else "—"}</div>
-      <div class="sc-sub">{detail}</div>
-    </div>''' for (label, lvl, detail), cls in zip(factors, ["c-up", "c-temp", "c-rain", "c-down"]))
-    quick = f'  <div class="stat-grid">\n{quick_cards}\n  </div>'
 
-    rows = "\n".join(
-        f'      <tr><th>{label}</th><td>{detail} <span class="muted-note" style="margin:0;display:inline">({lvl if lvl != "—" else "ni podatka"})</span></td></tr>'
-        for label, lvl, detail in factors
-    )
-    factor_table = '  <table class="stats">\n' + rows + "\n  </table>"
+def vzroki(a):
+    """Dejavniki, ki določijo skupno oceno (pri ugodno in brez podatka prazno)."""
+    if a["level"] not in ("zmerno", "obremenjujoče"):
+        return []
+    return [VZROK[k] for k, _, lvl, _ in a["factors"] if lvl == a["level"]]
+
+
+def day_label(iso, i):
+    d = datetime.date.fromisoformat(iso)
+    return f"{['Danes', 'Jutri', DAN[d.weekday()].capitalize()][min(i, 2)]}, {d.day}. {d.month}."
+
+
+def summary(res):
+    """Izračunan odgovor za vrh strani: Rečica danes in jutri, nato kraji."""
+    rec = res[0][1]
+
+    def one(a):
+        v = vzroki(a)
+        return a["level"] + (f" ({' in '.join(v) if len(v) < 3 else ', '.join(v[:-1]) + ' in ' + v[-1]})" if v else "")
+    out = f"<strong>Biovreme danes v Rečici ob Savinji: {one(rec[0])}.</strong> Jutri: {one(rec[1])}."
+    worst = [n for n, d in res if d[0]["level"] == "obremenjujoče"]
+    if len(worst) == len(res):
+        out += " Danes je obremenjujoče v vseh osmih krajih v tabeli."
+    elif worst:
+        out += f" Danes je obremenjujoče v {len(worst)} od {len(res)} krajev v tabeli: {', '.join(worst)}."
+    else:
+        out += " Obremenjujoče danes ni v nobenem od osmih krajev v tabeli."
+    return out
+
+
+COLOR = {"ugodno": "var(--green,#34d399)", "zmerno": "#fbbf24", "obremenjujoče": "#fb7185", "—": "var(--muted)"}
+
+
+def lvl_html(lvl):
+    return f'<span style="color:{COLOR[lvl]};font-weight:600">{lvl if lvl != "—" else "ni podatka"}</span>'
+
+
+def build_body(fc_data, aq_data, now):
+    aq_data = aq_data or [None] * len(PLACES)
+    res = [(p[0], [assess(f, a, i) for i in range(N_DAYS)]) for p, f, a in zip(PLACES, fc_data, aq_data)]
+    rec = res[0][1]
+    p_lvl, t_lvl, u_lvl, a_lvl = (f[2] for f in rec[0]["factors"])
+    cas = f"{now.day}. {now.month}. {now.year} ob {now.hour}.{now.minute:02d}"
+
+    answer = f'  <p class="archive-intro" id="na-kratko">{summary(res)}</p>'
+
+    heads = "".join(f"<th>{day_label(a['day'], i)}</th>" for i, a in enumerate(rec))
+    place_rows = "\n".join(f"      <tr><th>{n}</th>" + "".join(f"<td>{lvl_html(a['level'])}</td>" for a in days) + "</tr>" for n, days in res)
+    places = f'''  <h2>Biovreme po Sloveniji: danes, jutri in pojutrišnjem</h2>
+  <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Biovreme po krajih"><table class="stats bio-t">
+    <thead><tr><th>Kraj</th>{heads}</tr></thead>
+    <tbody>
+{place_rows}
+    </tbody></table></div>
+  <p class="muted-note">Skupna ocena je enaka najslabšemu od štirih dejavnikov. Modelska napoved, osveženo {cas}.</p>'''
+
+    fac_rows = "\n".join(
+        f"      <tr><th>{rec[0]['factors'][k][1]}</th>" + "".join(
+            f"<td>{lvl_html(a['factors'][k][2])}<br><small>{a['factors'][k][3] if a['factors'][k][2] != '—' else ''}</small></td>" for a in rec) + "</tr>"
+        for k in range(4))
+    factor_table = f'''  <h2>Zakaj taka ocena: Rečica ob Savinji po dejavnikih</h2>
+  <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Dejavniki biovremena"><table class="stats bio-t">
+    <thead><tr><th>Dejavnik</th>{heads}</tr></thead>
+    <tbody>
+{fac_rows}
+    </tbody></table></div>
+  <h2>Kako računamo oceno</h2>
+  <ul class="bio-ul">
+    <li><strong>Zračni tlak:</strong> razlika med najvišjo in najnižjo vrednostjo dneva. Pod 4 hPa je ugodno, od 8 hPa obremenjujoče.</li>
+    <li><strong>Toplotna obremenitev:</strong> obremenjujoče je pri občuteni temperaturi od 32 °C navzgor ali od −10 °C navzdol, zmerno od 28 °C ali od −5 °C.</li>
+    <li><strong>UV-indeks:</strong> od 6 zmerno, od 8 obremenjujoče.</li>
+    <li><strong>Zrak in cvetni prah:</strong> najvišji evropski indeks kakovosti zraka in najvišja koncentracija cvetnega prahu v dnevu.</li>
+  </ul>
+  <p class="muted-note">Meje so naša izbira, zato se ocena lahko razlikuje od biovremenske napovedi ARSO.</p>'''
 
     about = '''  <div class="card" style="margin-bottom:1rem">
     <div class="clabel">📖 O biovremenu</div>
@@ -207,7 +262,7 @@ def build_body(fc_data, aq_data):
         rec_items.append(f'🌫 Kakovost zraka ali cvetni prah danes nista optimalna — podrobnosti in priporočila za astmatike/alergike na <a href="/kakovost-zraka/">strani o kakovosti zraka</a>.')
     if not rec_items:
         rec_items.append("😊 Noben dejavnik danes ne izstopa. Uživajte na prostem!")
-    rec_html = "  <ul>\n" + "\n".join(f"    <li>{i}</li>" for i in rec_items) + "\n  </ul>"
+    rec_html = "  <ul class=\"bio-ul\">\n" + "\n".join(f"    <li>{i}</li>" for i in rec_items) + "\n  </ul>"
     disclaimer = ('  <p class="muted-note"><strong>To ni zdravniško priporočilo.</strong> Biovreme je splošna, '
                   'informativna ocena na podlagi vremenskih podatkov — ne nadomešča nasveta zdravnika. Če imate '
                   'zdravstvene težave, ki jih povezujete z vremenom, se posvetujte z zdravnikom.</p>')
@@ -216,15 +271,16 @@ def build_body(fc_data, aq_data):
         ("Kaj je biovreme?",
          "Biovreme je dnevna ocena, kako lahko vreme vpliva na počutje — združuje zračni tlak (prehode front), "
          "toplotno obremenitev, UV sevanje in kakovost zraka. Ni medicinska diagnoza, temveč informativen povzetek."),
-        ("Kakšno je danes biovreme v Rečici ob Savinji?",
-         f"Današnja skupna ocena je {composite} — {composite_desc}. Razčlenitev po štirih dejavnikih je v tabeli zgoraj."),
+        ("Kakšno bo biovreme jutri?",
+         f"V Rečici ob Savinji bo jutri po modelski napovedi {rec[1]['level']}. Ocene za druge kraje so v tabeli zgoraj." if rec[1]["level"] != "—"
+         else "Za jutri ni dovolj podatkov."),
         ("Ali sprememba zračnega tlaka res vpliva na počutje?",
          "Raziskave v Sloveniji so v preteklosti povezovale prehode front in razvoj ciklonov s pogostejšimi glavoboli, "
          "nekaterimi možganskožilnimi dogodki in več prometnimi nesrečami (zaradi slabše koncentracije in reakcijskega "
          "časa). Gre za statistične povezave na ravni populacije, ne za zanesljivo napoved za posameznika."),
         ("Od kod prihajajo podatki za to stran?",
          "Zračni tlak, toplotna obremenitev in UV indeks: Open-Meteo napoved. Kakovost zraka in cvetni prah: "
-         "Open-Meteo Air Quality API (CAMS Europe) — isti vir kot na strani /kakovost-zraka/."),
+         "Open-Meteo Air Quality API (CAMS Europe), isti vir kot na strani o kakovosti zraka."),
     ]
     faq_html = "  <h2>Pogosta vprašanja</h2>\n  <div class=\"faq\">\n" + "\n".join(
         f'    <details><summary>{q}</summary><p>{a}</p></details>' for q, a in qa
@@ -249,47 +305,51 @@ def build_body(fc_data, aq_data):
 
     body = f'''{seo.crumbs_html([("Meteorec", "/"), ("Biovreme", None)])}
 {seo.stn_badge()}
-  <h1 class="page-title">Biovreme — Zgornja Savinjska dolina</h1>
-  <p class="post-meta">Zračni tlak, toplotna obremenitev, UV indeks in kakovost zraka · osvežuje se dnevno · {TODAY.isoformat()}</p>
+  <h1 class="page-title">Biovreme danes in jutri</h1>
+  <p class="post-meta">Rečica ob Savinji in sedem slovenskih mest · osveženo {cas}</p>
 {answer}
-{quick}
-  <h2>Razčlenitev po dejavnikih</h2>
-{factor_table}
-{about}
-  <h2>Priporočila</h2>
+{places}
+  <h2>Priporočila za danes</h2>
 {rec_html}
 {disclaimer}
+{factor_table}
+{about}
 {sources}
 {faq_html}
   <a class="back-link" href="/">← Nazaj na trenutno vreme</a>'''
 
-    return body, composite
+    return body, res, qa
 
 
 def main():
     print(f"[{TODAY}] Pridobivam podatke za biovreme …")
     try:
         fc_data = fetch_forecast()
-        aq_data = fetch_air_quality()
-    except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, json.JSONDecodeError) as e:
-        print(f"✗ Napaka pri pridobivanju podatkov: {e}", file=sys.stderr)
+    except (OSError, ValueError) as e:
+        print(f"✗ Napaka pri pridobivanju napovedi: {e}", file=sys.stderr)
         sys.exit(1)
+    try:
+        aq_data = fetch_air()
+    except (OSError, ValueError) as e:
+        print(f"::warning::Kakovost zraka ni na voljo, ocena je brez nje: {e}")
+        aq_data = None
 
-    body, composite = build_body(fc_data, aq_data)
+    now = datetime.datetime.now(ZoneInfo("Europe/Ljubljana"))
+    body, res, qa = build_body(fc_data, aq_data, now)
 
     url = "/biovreme/"
-    title = "Biovreme danes: ocena za Savinjsko dolino"
-    desc = (f"Biovreme danes: {composite}. Zračni tlak, toplotna obremenitev, UV indeks in kakovost zraka "
-            f"za Rečico ob Savinji — informativna ocena, ne zdravniško priporočilo.")
-
+    title = "Biovreme danes in jutri: napoved po Sloveniji"
+    desc = ("Biovreme danes, jutri in pojutrišnjem za Ljubljano, Maribor, Celje, Koper in druge kraje: "
+            "zračni tlak, toplotna obremenitev, UV in kakovost zraka.")
     schema = "\n".join([
-        seo.webpage_schema(url, title, desc, date_published="2026-08-09"),
+        seo.webpage_schema(url, title, desc, date_published="2026-08-09", date_modified=now.date().isoformat()),
         seo.crumbs_schema([("Meteorec", "/"), ("Biovreme", None)]),
+        seo.faq_schema(qa),
+        "<style>.bio-ul{padding-left:1.2rem}table.stats.bio-t th,table.stats.bio-t td{padding:.5rem .4rem;font-size:.82rem;width:auto;vertical-align:top;text-align:left}.bio-t small{color:var(--muted)}</style>",
     ])
-
     html = seo.page_shell(title, desc, url, schema, body)
     seo.write_page("biovreme/index.html", html, force=True)
-    print(f"  → biovreme/index.html (biovreme: {composite})")
+    print("  → biovreme/index.html: " + "; ".join(f"{n} {'/'.join(a['level'] for a in d)}" for n, d in res))
 
 
 if __name__ == "__main__":

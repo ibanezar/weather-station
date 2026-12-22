@@ -111,3 +111,24 @@ Ideja po Neurje.si »Snow Map« (sneženje po urah, meja sneženja, skupni novi 
 - **Test:** `tools/test_snezna_karta.mjs` šteje pobarvane točke PREKRIVNEGA sloja prek `data-px` na platnu (podlaga je pobarvana povsod, kanal alfa ne pove nič), preveri relief (`data-rel`), predvajanje, premor in da ročna izbira ure ustavi predvajanje. Ob spremembi izrisa poženi tudi pregled z živim odgovorom (`curl …/sneg-karta.json`, Playwright, posnetek `.sk-map` pri 390 in 1200 px). **Ni narejeno:** izvoz v MP4/WebM iz brskalnika (MediaRecorder), animacija ločljivosti 2,5 km (GeoSphere AROME iz razvojnega okolja ni dosegljiv), 15-minutni koraki (model je urni).
 - Stran je v `CORE`, `llms.txt` in na hubu `/zima/`.
 
+
+## Božični časovni stroj (`/bozicni-casovni-stroj/`, 22. 12. 2026)
+
+Interaktivna karta snega 25. 12. ob 7. uri od 1961 (ideja: časovni trak ARSO). Namen je ločen od `/bela-recica/` (napoved za letos).
+
+- **Letna rutina (ročno):** ko ARSO objavi novo karto, `python3 tools/build_bozic_karte.py` (prebere razrede iz barv PNG v mreži 1 km → `karte.json`), popravi `MODIFIED` in zadnji odgovor FAQ v `tools/generate_bozic_page.py`, nato ga poženi. Nov okvir ali paleta slike = skripta se ustavi. 22. 12. 2026 karte za 2025 še ni bilo.
+- **Karte do 2013 so gladke, od 2014 upoštevajo relief.** Deležev pred in po 2014 se ne primerja. Gladke karte v dolinah kažejo preveč snega (1981–2010: Rečica 63 % po kartah, 30–40 % po ARSO-vi verjetnostni karti; Bovec 100 % proti 30–40 %). Stran zato pokaže obe številki in opozorilo (`OVER`), kviz take kraje izpusti. **Številke s teh kart za našo dolino ne uporabljaj v člankih brez te opombe.**
+- Bel božič je tu ≥ 2 cm (0–2 cm ima na kartah isto barvo kot kopno), verjetnost ARSO pa je za ≥ 1 cm.
+- `stroj.js`/`stroj.css` sta ročno pisana; po spremembi poženi generator (`?v=`). Test: `tools/test_bozic.mjs` (v `parity.yml`). OG slika: `og/bozicni-casovni-stroj.jpg`.
+
+
+## Živi relief (`/zivi-relief/` in kartica `#relief-card` na naslovnici, 22. 12. 2026)
+
+Osenčen relief doline (180 prerezov, Copernicus GLO-30), obarvan po modelski temperaturi na višini; svetla točka je živa meritev IREICA1.
+
+- **Sklepi so iz `winter_engine.py`** (inverzija, ničta izoterma, meja sneženja), `tools/build_relief_napoved.py` jih zapiše v `zivi-relief/napoved.json`; `relief.js` samo interpolira in riše. Megla je sklep (rosišče, veter, inverzija), pragovi niso preverjeni z opazovanji; meja je lahko nižja kot na `/zima/nad-meglo/` (ustavi se pri prvi plasti, toplejši od dna).
+- **`relief.js` in `stage.css` sta skupna strani in kartici** (`data-compact`: samo trenutna ura, meritev iz `window.__wxObs`, brez lastnih klicev API-ja; naloži ju `loadRelief()` v `app.js` šele blizu zaslona). Cloudflare ju hrani leto dni: po spremembi poženi `python3 tools/generate_zivi_relief_page.py` (pečata `?v=` na strani IN v `index.html`), sicer `test_relief.py` pade. **Novega naslova `?v=` ne odpiraj, dokler `pages build and deployment` ni končan:** 22. 12. 2026 je prezgodnji `curl` v eno Cloudflarovo vozlišče za leto dni shranil staro kodo pod novim pečatom (rešitev: nov pečat).
+- **Izris (prenova 22. 12. 2026; prej 105 barvnih črt, Filipu preveč):** `prepare()` izračuna senco pobočij, `raster()` za vsako točko platna enkrat (ob velikosti odra) zapiše višino, razdaljo in senco, `draw()` na uro samo prebarva (barva po višini × senca, zračna perspektiva, megla po poti pogleda, bela meja). Na sliki je samo ena črta: ničta izoterma oziroma meja sneženja; plastnic ne dodajaj. Slika za Facebook (`build_meteorec_cover.py`) ostaja črtna.
+- Dnevno v `zima-forecast.yml` (`continue-on-error`). Datoteka ima 54 ur; brez osvežitve stran pove, da je napoved zastarela, relief je takrat siv.
+- `relief.json` je enkraten (`tools/build_relief_lines.py`, ročno). `primeri.json` sta resnična dneva. OG slika `og/zivi-relief.jpg` je ročni posnetek primera 3. 12. 2026 (osveži ga ob spremembi izrisa).
+- Barvna lestvica se prilagodi prikazanim 24 uram: iste barve ob različnih dneh ne pomenijo iste temperature.

@@ -94,7 +94,9 @@ CORE = {
     "snegofili/":                ("daily",   "0.7"),
     "snegofili/svet-snega/":     ("monthly", "0.6"),
     "sonce-v-dolini/":           ("monthly", "0.7"),
+    "dolzina-dneva/":            ("daily", "0.7"),
     "jutro-v-dolini/":           ("daily",   "0.7"),
+    "zivi-relief/":              ("daily",   "0.7"),   # tools/generate_zivi_relief_page.py (zima-forecast.yml)
     # /mtr/ »Kako nastaja MTR«: kuhinja modela (tools/generate_mtr_page.py, ročno; vsebina je tam).
     "mtr/":                      ("weekly",  "0.6"),
     # Širša slika ozračja (tools/generate_{sinopticna,stratosfera,indeksi,prah}_page.py, atmos-forecast.yml).
@@ -106,6 +108,8 @@ CORE = {
     "zima/nad-meglo/":           ("daily",   "0.7"),
     # Bel božič: verjetnost snežne odeje 24.–26. 12. (tools/generate_bela_recica_page.py, zima-forecast.yml); napoved 14.–26. 12., sicer arhiv.
     "bela-recica/":              ("daily",   "0.6"),
+    # Božični časovni stroj: karte ARSO 25. 12. od 1961 (tools/build_bozic_karte.py + generate_bozic_page.py, ročno, enkrat na leto).
+    "bozicni-casovni-stroj/":    ("yearly",  "0.6"),
     "zima/snezna-odeja/":        ("daily",   "0.7"),
     "zima/prevoznost-prelazov/": ("daily",   "0.7"),
     # crnivec/ tu NI namenoma: od 25. 9. 2026 stran živi na crnivec.si (svoj
@@ -200,6 +204,7 @@ CORE = {
     # Meteorec za podjetja: pristajalna stran za oglase (tools/generate_podjetja_page.py). /podjetja/hvala/ je noindex.
     "podjetja/":                          ("monthly", "0.7"),
     # Podstrani po dejavnostih (generate_podjetja_page.py: SEG_PAGES): vsaka je svoj iskalni cilj.
+    "podjetja/demo/":                     ("monthly", "0.6"),
     "podjetja/kmetije/":                  ("monthly", "0.6"),
     "podjetja/turizem/":                  ("monthly", "0.6"),
     "podjetja/gradbenistvo/":             ("monthly", "0.6"),

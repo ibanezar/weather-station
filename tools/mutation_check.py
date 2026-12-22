@@ -23,6 +23,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # (opis, datoteka, staro, novo[, test])  — `staro` se mora v datoteki pojaviti natanko enkrat;
 # `test` je skripta v tools/ (privzeto test_parity.py)
 MUTACIJE = [
+    ("višine: drug prag odboja kot v Pythonu [22.12.]", "worker.js", "const VRH_DBZ = 7,", "const VRH_DBZ = 9,", "test_radar_vrh.py"),
+    ("višine: odboj nad vrzeljo šteje [22.12.]", "worker.js", "if (!Number.isNaN(top[i])) break; continue;", "continue;", "test_radar_vrh.py"),
+    ("višine: zadnji radar namesto najbližjega [22.12.]", "worker.js", "r.s[i] < naj[i]", "true", "test_radar_vrh.py"),
+    ("višine: izpad posnetkov ni javljen [22.12.]", "worker.js", "if (!zadnji || Date.now()", "if (zadnji && Date.now()", "test_radar_vrh.py"),
+    ("radar: izpad OPERE ni javljen [22.12.]", "worker.js", 'if (!stamp) return { ok: false, reason: "OPERA: v arhivu', 'if (false) return { ok: false, reason: "OPERA: v arhivu', "test_opera_vir.mjs"),
+    ("radar: star posnetek OPERE ni javljen [22.12.]", "worker.js", "const OPERA_IZPAD_MIN = 90;", "const OPERA_IZPAD_MIN = 9000;", "test_opera_vir.mjs"),
     ("mtr pas: napovedovalnik ne uporabi sezonskega K", "tools/predict_recica_mos.py", 'band_k = mos.band_k_at((entry.get("band_k") or {}).get(target), feats["sin_doy"], feats["cos_doy"], SD_OOS_K)', 'band_k = SD_OOS_K', "test_mtr_extras.py"),
     ("mtr pas: pozimi se pas lahko zoži", "tools/train_recica_mos.py", "    if not cold or cold <= base:\n        return base", "    if not cold:\n        return base", "test_mtr_extras.py"),
     ("mtr pas: premajhen vzorec se objavi", "tools/train_recica_mos.py", 'cold["n"] < BAND_MIN_COLD or cold["k"] <= BAND_BASE_K', 'cold["k"] <= BAND_BASE_K', "test_mtr_extras.py"),
@@ -234,6 +240,7 @@ MUTACIJE = [
     ("stratosfera: SSW samo pozimi [29.10.]", "tools/generate_stratosfera_page.py", "if winter and u < 0:", "if u < 0:", "test_atmos.py"),
     ("dnevne strani: veto vsote dežja [29.10.]", "tools/day_score_common.py", "def rain_pts(c, d, h0=8, h1=18, cap=3, sum_veto=0.5):", "def rain_pts(c, d, h0=8, h1=18, cap=3, sum_veto=5.0):", "test_day_pages.py"),
     ("zasebnost: članek z notranjo meritvijo [29.10.]", "blog/vroc-julijski-dan-v-zgornji-savinjski-dolini-kaj-pravijo-ste-0712.html", "<p>Sončno obsevanje", "<p>Notranji senzor kaže 25,1 °C. Sončno obsevanje", "test_privacy.py"),
+    ("zasebnost: zapisan MAC postaje [22.12.]", "tools/update_history.py", 'os.environ.get("EW_MAC", "")', 'os.environ.get("EW_MAC", "%s")' % ":".join(["AA"] * 6), "test_privacy.py"),
     ("zasebnost: ecowitt-history [29.10.]", "worker.js", 'call_back: "outdoor.temperature,outdoor.humidity,wind.wind_speed,rainfall.daily,pressure.relative",', 'call_back: "outdoor.temperature,indoor.temperature,outdoor.humidity,wind.wind_speed,rainfall.daily,pressure.relative",', "test_privacy.py"),
     ("avtorizacija: podpis Paddle [30.10.]", "worker.js", "if (!_tsEqual(expected, sig.h1)) return _json({ error: \"Neveljaven podpis\" }, 401);", "", "test_worker_auth.mjs"),
     ("zimska opozorila: svežina po strani [29.10.]", "worker.js", "if (!page || !fresh(page)) continue;", "if (!page) continue;", "test_ocene.mjs"),

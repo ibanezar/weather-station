@@ -804,6 +804,7 @@ def build_hub_body(data):
     <li><a href="/zima/meja-snezenja/">Do katere višine bo snežilo?</a> Meja sneženja in napoved za dolino.</li>
     <li><a href="/zima/snezna-karta/">Kje sneži po Sloveniji?</a> Snežna karta po urah, do 48 ur naprej.</li>
     <li><a href="/snegofili/">Koliko snega je zapadlo in kje je največ?</a> Snegofili: Alpe, kamere, izmerjena odeja ARSO.</li>
+    <li><a href="/bozicni-casovni-stroj/">Kje je bil sneg na božič?</a> Božični časovni stroj: karte ARSO od leta 1961, po krajih.</li>
     <li><a href="/vreme-v-gorah/">Kakšno je vreme na Golteh?</a> Golte, Menina planina, Smrekovec, Raduha.</li>
     <li><a href="/zima/poledica/">Je cesta spolzka?</a> Poledica, žled in <a href="/zima/prevoznost-prelazov/">prevoznost prelazov</a>.</li>
   </ul>'''
@@ -862,6 +863,9 @@ def build_hub_body(data):
     <a class="phenom-card zima-phenom" href="/sonce-v-dolini/" style="{card_style("fog", "")}">
       <span class="ph-icon">{icon_html("fog", 30)}</span>Sonce v dolini
       <div class="ph-count">kdaj res posije</div></a>
+    <a class="phenom-card zima-phenom" href="/zivi-relief/" style="{card_style("fog", "")}">
+      <span class="ph-icon">{icon_html("fog", 30)}</span>Živi relief
+      <div class="ph-count">inverzija na pobočjih</div></a>
     <a class="phenom-card zima-phenom" href="/jutro-v-dolini/" style="{card_style("fog", "")}">
       <span class="ph-icon">{icon_html("fog", 30)}</span>Jutro v dolini
       <div class="ph-count">kdaj se ogreje</div></a>
@@ -1342,7 +1346,7 @@ def build_zled_body(data):
          "Žled nastane, ko dež ali pršeč dež pade na podhlajena tla in drevesa ter takoj zmrzne v plast ledu. "
          "Poledica je širši pojem: zmrznjena površina po vseh poteh, tudi po sevalnem ohlajanju ob jasni noči "
          "(to ocenjuje stran Poledica). Žled je redkejši, a veliko bolj nevaren — v žledolomu 2014 je ob "
-         "prelomu januarja in februarja poškodoval okoli 40 % slovenskih gozdov."),
+         "prelomu januarja in februarja prizadel več kot polovico površine slovenskih gozdov."),
         ("Kako beremo, ali bo žled, na vertikalni sondaži?",
          "Iščemo tri stvari: pri tleh temperatura pod 0 °C, nad njo plast s temperaturo nad 0 °C (tam se "
          "sneg stopi v dež) in vlažen zrak, ki dež vzdržuje. Če je pod ničlo vsa višina, pada sneg; če je nad "
@@ -1368,7 +1372,7 @@ def build_zled_body(data):
 {outlook_html}
   <h2>Vertikalna sondaža nad Ljubljano</h2>
   <p class="archive-intro">Balon se spusti iz Ljubljane (Bežigrad) in izmeri temperaturo, vlago ter veter po
-  višini. Na sliki spodaj poglej, ali je pri tleh pod ničlo, nad tem pa topla plast — to je tipična
+  višini (<a href="/slovar/vertikalna-sondaza/">kako beremo vertikalno sondažo</a>). Na sliki spodaj poglej, ali je pri tleh pod ničlo, nad tem pa topla plast — to je tipična
   »recepta« za žled. Sondaža je za Ljubljano, ne za Rečico, zato je lahko v naši dolini ob jasni noči pri tleh
   hladneje.</p>
   <p><img src="{ARSO_SOUNDING_IMG}" alt="Vertikalna sondaža atmosfere nad Ljubljano (ARSO)" loading="lazy"

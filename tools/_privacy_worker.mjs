@@ -52,7 +52,7 @@ globalThis.fetch = async (url) => {
 };
 
 const mod = await import(pathToFileURL(file).href);
-const env = { EW_APP: 'x', EW_API: 'y' };
+const env = { EW_APP: 'x', EW_API: 'y', EW_MAC: 'm' };
 const ctx = { waitUntil() {}, passThroughOnException() {} };
 const out = {};
 for (const p of ['/ecowitt-current', '/varpolje-current', '/current', '/ecowitt-history?start=2026-10-01&end=2026-10-02']) {
