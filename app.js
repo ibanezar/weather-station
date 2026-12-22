@@ -10286,7 +10286,7 @@ function computeAN(){
 }
 
 // Fallback hardcoded data from XLSX analysis (used if localStorage has <30 days)
-const AN_FALLBACK={years:[2020,2021,2022,2023,2024,2025],annualTemps:[10.20,9.77,10.97,11.07,11.48,11.18],trendLine:[10.05,10.34,10.63,10.92,11.21,11.50],annualRain:[1353,1396,1069,1959,1449,1287],annualFrost:[0,70,108,106,90,93],annualSummer:[0,78,103,92,95,90],annualHot30:[0,29,36,26,46,29],seasonTemps:{Pomlad:[9.8,8.2,9.5,9.8,11.4,10.9],Poletje:[19.1,20.1,21.0,20.0,21.3,20.5],Jesen:[10.0,9.5,11.1,12.4,10.6,11.0],Zima:[2.4,1.1,2.1,2.2,2.5,2.1]},monthlyTemp:[1.0,3.8,6.2,9.8,13.9,20.0,20.8,20.3,15.8,11.4,5.3,1.6],monthlyRain:[93.8,72.6,91.3,86.8,181.3,110.2,176.4,97.8,167.7,144.1,131.7,124.5],sepRain:[145,67,293,48,247,206],octRain:[203,71,52,238,207,94],topGusts:[{d:'1. apr 2024',v:115.6},{d:'18. avg 2022',v:77.1},{d:'9. mar 2023',v:73.4},{d:'21. okt 2020',v:64.4}],rainMatrix:{2020:[24,36,100,22,110,180,171,137,145,203,56,164],2021:[112,97,34,78,263,45,179,149,67,71,185,84],2022:[17,30,33,94,124,122,86,41,293,52,77,140],2023:[160,25,78,90,171,161,291,96,48,238,183,170],2024:[95,90,121,118,183,124,148,89,247,207,53,30],2025:[91,60,162,85,114,30,183,75,206,94,88,36]},months:['Jan','Feb','Mar','Apr','Maj','Jun','Jul','Avg','Sep','Okt','Nov','Dec']};
+const AN_FALLBACK={years:[2020,2021,2022,2023,2024,2025],annualTemps:[10.20,9.77,10.97,11.07,11.48,11.18],trendLine:[10.05,10.34,10.63,10.92,11.21,11.50],annualRain:[1353,1396,1069,1959,1449,1287],annualFrost:[0,70,108,106,90,93],annualSummer:[0,78,103,92,95,90],annualHot30:[0,29,36,26,46,29],seasonTemps:{Pomlad:[9.8,8.2,9.5,9.8,11.4,10.9],Poletje:[19.1,20.1,21.0,20.0,21.3,20.5],Jesen:[10.0,9.5,11.1,12.4,10.6,11.0],Zima:[2.4,1.1,2.1,2.2,2.5,2.1]},monthlyTemp:[1.0,3.8,6.2,9.8,13.9,20.0,20.8,20.3,15.8,11.4,5.3,1.6],monthlyRain:[93.8,72.6,91.3,86.8,181.3,110.2,176.4,97.8,167.7,144.1,131.7,124.5],sepRain:[145,67,293,48,247,206],octRain:[203,71,52,238,207,94],topGusts:[{d:'18. avg 2022',v:77.1},{d:'9. mar 2023',v:73.4},{d:'21. okt 2020',v:64.4}],rainMatrix:{2020:[24,36,100,22,110,180,171,137,145,203,56,164],2021:[112,97,34,78,263,45,179,149,67,71,185,84],2022:[17,30,33,94,124,122,86,41,293,52,77,140],2023:[160,25,78,90,171,161,291,96,48,238,183,170],2024:[95,90,121,118,183,124,148,89,247,207,53,30],2025:[91,60,162,85,114,30,183,75,206,94,88,36]},months:['Jan','Feb','Mar','Apr','Maj','Jun','Jul','Avg','Sep','Okt','Nov','Dec']};
 
 
 // Update only KPI cards (no chart recreation)
@@ -10677,7 +10677,7 @@ const XLSX_KLIMA=[{"m": 1, "name": "Jan", "T": 1.0, "Tmin": -16.5, "Tmax": 15.2,
 const XLSX_LETNO=[{"y": 2020, "T": 10.22, "Tmin": -8.8, "Tmax": 34.6, "rain": 1353, "frost": 115, "ice": 2, "summer": 72, "hot": 14, "tropical": 0, "HDD": 2957, "CDD": 18.7}, {"y": 2021, "T": 9.76, "Tmin": -13.2, "Tmax": 34.5, "rain": 1396, "frost": 125, "ice": 6, "summer": 78, "hot": 29, "tropical": 0, "HDD": 3254, "CDD": 50.9}, {"y": 2022, "T": 10.97, "Tmin": -10.3, "Tmax": 36.5, "rain": 1069, "frost": 112, "ice": 1, "summer": 103, "hot": 36, "tropical": 0, "HDD": 2877, "CDD": 49.3}, {"y": 2023, "T": 11.07, "Tmin": -10.2, "Tmax": 34.9, "rain": 1959, "frost": 108, "ice": 2, "summer": 92, "hot": 26, "tropical": 0, "HDD": 2735, "CDD": 44.7}, {"y": 2024, "T": 11.48, "Tmin": -15.6, "Tmax": 35.3, "rain": 1449, "frost": 92, "ice": 1, "summer": 95, "hot": 46, "tropical": 0, "HDD": 2747, "CDD": 63.0}, {"y": 2025, "T": 11.18, "Tmin": -9.7, "Tmax": 36.0, "rain": 1287, "frost": 94, "ice": 3, "summer": 90, "hot": 29, "tropical": 0, "HDD": 2738, "CDD": 53.1}, {"y": 2026, "T": 9.74, "Tmin": -16.5, "Tmax": 36.1, "rain": 506, "frost": 59, "ice": 4, "summer": 35, "hot": 14, "tropical": 0, "HDD": 1648, "CDD": 29.0}];
 // Letni podatki: y, T, Tmin, Tmax, rain, frost, ice, summer, hot, tropical, HDD, CDD
 
-const XLSX_WIND=[{"dir": "N", "pct": 1.3, "avg": 3.4, "max": 64.4}, {"dir": "NE", "pct": 8.0, "avg": 1.9, "max": 60.5}, {"dir": "E", "pct": 8.6, "avg": 2.0, "max": 55.0}, {"dir": "SE", "pct": 23.4, "avg": 1.9, "max": 48.0}, {"dir": "S", "pct": 51.5, "avg": 2.4, "max": 115.6}, {"dir": "SW", "pct": 6.2, "avg": 3.6, "max": 73.4}, {"dir": "W", "pct": 0.6, "avg": 2.8, "max": 46.0}, {"dir": "NW", "pct": 0.4, "avg": 1.7, "max": 40.4}];
+const XLSX_WIND=[{"dir": "N", "pct": 1.3, "avg": 3.4, "max": 64.4}, {"dir": "NE", "pct": 8.0, "avg": 1.9, "max": 60.5}, {"dir": "E", "pct": 8.6, "avg": 2.0, "max": 55.0}, {"dir": "SE", "pct": 23.4, "avg": 1.9, "max": 48.0}, {"dir": "S", "pct": 51.5, "avg": 2.4, "max": 77.1}, {"dir": "SW", "pct": 6.2, "avg": 3.6, "max": 73.4}, {"dir": "W", "pct": 0.6, "avg": 2.8, "max": 46.0}, {"dir": "NW", "pct": 0.4, "avg": 1.7, "max": 40.4}];
 // Smeri vetra: dir, pct[%], avg[km/h], max[km/h]
 // Dominantno: S=51.5%, SE=23.4% (dolinska kanalizacija)
 
@@ -10694,7 +10694,7 @@ const STATION_RECORDS = {
   Tmax:  {val: 36.5, date: '2022-07-23', desc: 'Rekord dnevnega maksimuma'},
   Tmin:  {val: -16.5, date: '2026-01-08', desc: 'Rekord dnevnega minimuma'},
   rain1d:{val: 235.5, date: '2023-08-04', desc: '≥235.5 mm/12h (poplave; izpad elektrike)'},
-  gust:  {val: 115.6, date: '2024-04-01', desc: 'Rekordni sunek vetra'},
+  gust:  {val: 77.1, date: '2022-08-18', desc: 'Rekordni sunek vetra'},
   frost: {val: 125, year: 2021, desc: 'Rekord zmrzalnih dni (Tmin ≤ 0°C)'},
   summer:{val: 103, year: 2022, desc: 'Rekord poletnih dni (Tmax ≥ 25°C)'},
   hot:   {val: 46,  year: 2024, desc: 'Rekord vročih dni (Tmax ≥ 30°C)'},
@@ -22022,7 +22022,7 @@ const GLOSSARY_TERMS=[
    score:obs=>0},
   {term:'Žled',icon:'🌨',cat:'padavine',
    def:'Poledica, ki nastane, ko dež pada skozi plast toplega zraka v spodnjo, hladnejšo plast in ob dotiku s površinami pod 0 °C v trenutku zamrzne.',
-   fun:'Na prelomu januarja in februarja 2014 je žled poškodoval kar 40 % slovenskih gozdov. Kot samostojen pojav je bil v državni bazi naravnih nesreč podrobneje opredeljen šele v zadnjih desetletjih.',
+   fun:'Na prelomu januarja in februarja 2014 je žled prizadel več kot polovico površine slovenskih gozdov, okoli 600.000 ha.',
    score:obs=>{const t=obs?.metric?.temp??20,r=obs?.metric?.precipRate??0;return(t<2&&t>-6&&r>0)?10:0;}},
   {term:'Nevihta',icon:'⚡',cat:'padavine',
    def:'Atmosferski pojav z močnimi električnimi razelektritvami (strelami) in grmenjem. Nastane ob močno razvitem kumulonimbusu.',
@@ -22070,7 +22070,7 @@ const GLOSSARY_TERMS=[
   // VETER
   {term:'Beaufortova lestvica',icon:'💨',cat:'veter',
    def:'Empirična lestvica od 0 (brezvetrje) do 12 (orkan), ki se uporablja za ocenjevanje hitrosti vetra na podlagi njegovih vidnih učinkov na morju ali kopnem.',
-   fun:'Admiral Francis Beaufort jo je razvil leta 1806 za potrebe britanske mornarice – dolga leta preden so v meteorologiji začeli uporabljati mehanske anemometre.',
+   fun:'Francis Beaufort, častnik britanske mornarice, jo je zasnoval leta 1805. Prvotno ni imela hitrosti vetra, opisovala je le, kako veter vpliva na jadrnico.',
    score:obs=>{const w=obs?.metric?.windSpeed??0;return w>5?Math.min(9,w/4):2;}},
   {term:'Sunek vetra',icon:'💥',cat:'veter',
    def:'Kratkotrajno (običajno pod 3 sekunde) in naglo povečanje hitrosti vetra glede na njegovo povprečno vrednost v tistem času.',
@@ -22086,7 +22086,7 @@ const GLOSSARY_TERMS=[
    score:obs=>2},
   {term:'Burja',icon:'🌬',cat:'veter',
    def:'Močan, sunkovit in hladen severovzhodni veter, ki piha z gorskih pregrad proti jadranski obali. Nastane, ko hladen zrak s celine prestopi Dinaride in se strmo spusti proti morju.',
-   fun:'Burja v Tržaškem zalivu in Vipavski dolini lahko preseže hitrost 200 km/h. Na morju trga vrhove valov in ustvarja gost morski prš ter hitro izsušuje obalno vegetacijo.',
+   fun:'Med dolgotrajno burjo februarja 2012 je ARSO v Dolenjah pri Ajdovščini izmeril sunek 129 km/h. Na morju burja trga vrhove valov in ustvarja gost morski prš.',
    score:obs=>{const w=obs?.metric?.windGust??0,d=obs?.winddir??-1;return(w>35&&d>=0&&d<90)?9:w>30?4:0;}},
   {term:'Fen (Föhn)',icon:'🌡',cat:'veter',
    def:'Topel in izsušen veter, ki piha z gora v dolino na zavetrni strani gorovja. Nastane zaradi adiabatnega segrevanja zraka med njegovim spuščanjem.',
@@ -22103,7 +22103,7 @@ const GLOSSARY_TERMS=[
 
   // TLAK
   {term:'Atmosferski (zračni) tlak',icon:'🔵',cat:'tlak',
-   def:'Sila, s katero teža zračnega stebra pritiskata na enoto površine. Meri se v hektopaskalih (hPa); povprečni tlak ob morski gladini znaša 1013,25 hPa.',
+   def:'Sila, s katero teža zračnega stebra pritiska na enoto površine. Meri se v hektopaskalih (hPa); povprečni tlak ob morski gladini znaša 1013,25 hPa.',
    fun:'Z višino zračni tlak upada (za približno 1,2 hPa na vsakih 10 metrov vzpona). Na vrhu Mount Everesta (8848 m) znaša tlak le še okoli 310 hPa, kar močno otežuje dihanje.',
    score:obs=>{const p=obs?.metric?.pressure??1013;return Math.abs(p-1013)>15?8:Math.abs(p-1013)>5?5:2;}},
   {term:'Anticiklon',icon:'🔵',cat:'tlak',

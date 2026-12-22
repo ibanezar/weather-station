@@ -1343,7 +1343,7 @@ def build_zled_body(data):
          "Žled nastane, ko dež ali pršeč dež pade na podhlajena tla in drevesa ter takoj zmrzne v plast ledu. "
          "Poledica je širši pojem: zmrznjena površina po vseh poteh, tudi po sevalnem ohlajanju ob jasni noči "
          "(to ocenjuje stran Poledica). Žled je redkejši, a veliko bolj nevaren — v žledolomu 2014 je ob "
-         "prelomu januarja in februarja poškodoval okoli 40 % slovenskih gozdov."),
+         "prelomu januarja in februarja prizadel več kot polovico površine slovenskih gozdov."),
         ("Kako beremo, ali bo žled, na vertikalni sondaži?",
          "Iščemo tri stvari: pri tleh temperatura pod 0 °C, nad njo plast s temperaturo nad 0 °C (tam se "
          "sneg stopi v dež) in vlažen zrak, ki dež vzdržuje. Če je pod ničlo vsa višina, pada sneg; če je nad "

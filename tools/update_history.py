@@ -51,6 +51,12 @@ PRECIP_OVERRIDES = {
     },
 }
 
+# Dnevi z napačno meritvijo vetra: polji sta null (ni podatka), da ponovni zajem meseca napake ne vrne.
+# validate_history.py null dovoli samo za te dneve.
+WIND_INVALID = {
+    "2024-04-01": "115,6 km/h je napaka merilnika (potrdil lastnik 22. 12. 2026); naslednji najmočnejši sunek je 77,1 km/h",
+}
+
 # Odštevki (mm) — za razliko od PRECIP_OVERRIDES zgoraj (ki postavi ABSOLUTNO
 # vrednost, ker je prava dnevna vrednost že znana) se to odšteje od dejansko
 # izmerjenega dnevnega seštevka. Uporabno, kadar je bil dežemer tisti dan
@@ -376,7 +382,9 @@ def _complete(m):
 
 def _apply_precip_corrections(date, rec):
     """Uporabi PRECIP_OVERRIDES (absolutna vrednost) ali PRECIP_TEST_DEDUCTIONS
-    (odštevek od izmerjenega) za dani dan, če je vpisan katerikoli od obeh."""
+    (odštevek od izmerjenega) za dani dan, če je vpisan katerikoli od obeh; veter iz WIND_INVALID izbriše."""
+    if date in WIND_INVALID:
+        rec["windspeedHigh"] = rec["windgustHigh"] = None
     if date in PRECIP_OVERRIDES:
         rec["precipTotal"] = PRECIP_OVERRIDES[date]["precipTotal"]
         rec.pop("precipMelt", None)   # ročno postavljen seštevek ni razčlenjiv po urah

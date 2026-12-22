@@ -10,6 +10,9 @@ MIN_COUNT minimalno pričakovano skupno število dni (pred posodobitvijo)
 import json, os, sys
 from datetime import date as _date
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from update_history import WIND_INVALID  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 REQUIRED = ['tempHigh', 'tempLow', 'tempAvg', 'precipTotal', 'windspeedHigh', 'windspeedAvg', 'humidityAvg']
@@ -89,6 +92,8 @@ def main():
                 errors.append(f"{key}: manjka polje '{field}'")
                 continue
             val = entry[field]
+            if val is None and field == 'windspeedHigh' and key in WIND_INVALID:
+                continue   # potrjena napaka merilnika, glej update_history.py
             if val is None:
                 errors.append(f"{key}.{field}: vrednost je null")
                 continue
