@@ -257,6 +257,7 @@ check(used <= set(ids3), f"demo: vsi ID-ji iz demo.js so na strani ({sorted(used
 check(not re.search(r"indoor|tempinf|notranj\w*\s+(senzor|merilnik)", demo + djs, re.I) and "ecowitt-current" not in djs, "demo: brez notranjih meritev")
 check("toče ne zazna" in demo and "ne nadomeščajo uradnih opozoril ARSO" in demo and "ožarn" not in demo.split('id="povprasevanje"')[0], "demo: omejitve so napisane, požarne ogroženosti ni")
 check("temperature cestišča in višine snega ne meri" in djs, "demo: zimska služba pove, česa postaja ne meri")
+check(all('data-cta="hero-demo"' in x for x in [page, *seg_pages.values()]), "gumb za demo je v herou glavne strani in podstrani")
 check("€" not in demo, "demo: brez zneskov (cenik je na /podjetja/)")
 check('href="/podjetja/demo/"' in page and all(f"/podjetja/demo/?segment={sg['seg']}" in seg_pages[sg["slug"]] for sg in G.SEG_PAGES), "demo je povezan z glavne strani in vseh podstrani")
 check('"podjetja/demo/"' in core and "https://meteorec.si/podjetja/demo/</loc>" in sm and "https://meteorec.si/podjetja/demo/" in llms, "demo: v CORE, sitemapu in llms.txt")

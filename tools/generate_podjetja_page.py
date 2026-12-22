@@ -874,7 +874,7 @@ def bottom_html(cfg):
 '''
 
 
-def hero_html(tag, old, words, lead, cta2, img, w, h, alt, crumb=None):
+def hero_html(tag, old, words, lead, cta2, img, w, h, alt, crumb=None, seg=None):
     """Hero. words = (navadni del, označeni del); H1 se animira po besedah, kot na glavni strani."""
     plain, marked = words
     i = 0
@@ -899,6 +899,7 @@ def hero_html(tag, old, words, lead, cta2, img, w, h, alt, crumb=None):
       <div class="row">
         <a class="btn btn-hero" href="#povprasevanje" data-cta="hero">Pridobite ponudbo</a>
         <a class="btn btn-line" href="{cta2[0]}" data-cta="hero-paketi">{e(cta2[1])}</a>
+        <a class="btn btn-line" href="/podjetja/demo/{f"?segment={seg}" if seg else ""}" data-cta="hero-demo">Preizkusite demo</a>
       </div>
       <ul class="trust" aria-label="Zakaj Meteorec">{trust_html()}</ul>
     </div>
@@ -1169,7 +1170,7 @@ def build_segment(sg):
         [("#paketi", "Paketi"), ("#faq", "Vprašanja")]
     body = ("<body>\n" + top_html(nav, nav) + '<main id="vsebina">\n'
             + hero_html(sg["tag"], sg["old"], sg["words"], sg["lead"], ("#paketi", "Oglejte si pakete"),
-                        *hero_img(case), crumb=sg["nav"])
+                        *hero_img(case), crumb=sg["nav"], seg=sg["seg"])
             + decisions_html(sg) + demo_teaser(sg["seg"]) + dok
             + proof_html() + (shema_html() + "\n" if sg.get("dokaz") else "")
             + f'  <p class="wrap fine illus-note">{e(ILLUS_NOTE)}</p>\n\n'
