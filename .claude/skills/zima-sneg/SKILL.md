@@ -111,3 +111,12 @@ Ideja po Neurje.si »Snow Map« (sneženje po urah, meja sneženja, skupni novi 
 - **Test:** `tools/test_snezna_karta.mjs` šteje pobarvane točke PREKRIVNEGA sloja prek `data-px` na platnu (podlaga je pobarvana povsod, kanal alfa ne pove nič), preveri relief (`data-rel`), predvajanje, premor in da ročna izbira ure ustavi predvajanje. Ob spremembi izrisa poženi tudi pregled z živim odgovorom (`curl …/sneg-karta.json`, Playwright, posnetek `.sk-map` pri 390 in 1200 px). **Ni narejeno:** izvoz v MP4/WebM iz brskalnika (MediaRecorder), animacija ločljivosti 2,5 km (GeoSphere AROME iz razvojnega okolja ni dosegljiv), 15-minutni koraki (model je urni).
 - Stran je v `CORE`, `llms.txt` in na hubu `/zima/`.
 
+
+## Božični časovni stroj (`/bozicni-casovni-stroj/`, 22. 12. 2026)
+
+Interaktivna karta snega 25. 12. ob 7. uri od 1961 (ideja: časovni trak ARSO). Namen je ločen od `/bela-recica/` (napoved za letos).
+
+- **Letna rutina (ročno):** ko ARSO objavi novo karto, `python3 tools/build_bozic_karte.py` (prebere razrede iz barv PNG v mreži 1 km → `karte.json`), popravi `MODIFIED` in zadnji odgovor FAQ v `tools/generate_bozic_page.py`, nato ga poženi. Nov okvir ali paleta slike = skripta se ustavi. 22. 12. 2026 karte za 2025 še ni bilo.
+- **Karte do 2013 so gladke, od 2014 upoštevajo relief.** Deležev pred in po 2014 se ne primerja. Gladke karte v dolinah kažejo preveč snega (1981–2010: Rečica 63 % po kartah, 30–40 % po ARSO-vi verjetnostni karti; Bovec 100 % proti 30–40 %). Stran zato pokaže obe številki in opozorilo (`OVER`), kviz take kraje izpusti. **Številke s teh kart za našo dolino ne uporabljaj v člankih brez te opombe.**
+- Bel božič je tu ≥ 2 cm (0–2 cm ima na kartah isto barvo kot kopno), verjetnost ARSO pa je za ≥ 1 cm.
+- `stroj.js`/`stroj.css` sta ročno pisana; po spremembi poženi generator (`?v=`). Test: `tools/test_bozic.mjs` (v `parity.yml`). OG slika: `og/bozicni-casovni-stroj.jpg`.
