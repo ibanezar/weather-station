@@ -4143,7 +4143,7 @@ SLOVAR_SEE_ALSO = {
              ("/zima/poledica/", "Poledica: ko zmrzuje vlaga na cesti")],
     # Razmejitev dvojnika (GSC 14. 11. 2026: »biovreme« se je delilo med /biovreme/ in /slovar/biovreme/):
     # slovar odgovarja na »kaj je«, /biovreme/ na »biovreme danes«.
-    "biovreme": [("/biovreme/", "Biovreme danes: ocena za Rečico ob Savinji")],
+    "biovreme": [("/biovreme/", "Biovreme danes in jutri po Sloveniji")],
 }
 
 # Naslov slovarske strani po meri, kjer bi splošna oblika tekmovala z drugo stranjo.

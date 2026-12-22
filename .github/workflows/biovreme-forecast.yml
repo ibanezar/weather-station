@@ -2,7 +2,7 @@ name: Biovreme
 
 on:
   schedule:
-    - cron: '15 6 * * *'   # 6:15 UTC daily, po kakovost-zraka-forecast.yml
+    - cron: '40 0,5,11,17 * * *'   # štirikrat na dan; prvič kmalu po polnoči, da »danes« ni včerajšnji dan
   workflow_dispatch:        # allow manual trigger
 
 jobs:
