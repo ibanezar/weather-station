@@ -124,10 +124,11 @@ Interaktivna karta snega 25. 12. ob 7. uri od 1961 (ideja: časovni trak ARSO). 
 
 ## Živi relief (`/zivi-relief/` in kartica `#relief-card` na naslovnici, 22. 12. 2026)
 
-Črtni relief doline (105 črt, Copernicus GLO-30), obarvan po modelski temperaturi na višini; svetla točka je živa meritev IREICA1.
+Osenčen relief doline (180 prerezov, Copernicus GLO-30), obarvan po modelski temperaturi na višini; svetla točka je živa meritev IREICA1.
 
 - **Sklepi so iz `winter_engine.py`** (inverzija, ničta izoterma, meja sneženja), `tools/build_relief_napoved.py` jih zapiše v `zivi-relief/napoved.json`; `relief.js` samo interpolira in riše. Megla je sklep (rosišče, veter, inverzija), pragovi niso preverjeni z opazovanji; meja je lahko nižja kot na `/zima/nad-meglo/` (ustavi se pri prvi plasti, toplejši od dna).
 - **`relief.js` in `stage.css` sta skupna strani in kartici** (`data-compact`: samo trenutna ura, meritev iz `window.__wxObs`, brez lastnih klicev API-ja; naloži ju `loadRelief()` v `app.js` šele blizu zaslona). Cloudflare ju hrani leto dni: po spremembi poženi `python3 tools/generate_zivi_relief_page.py` (pečata `?v=` na strani IN v `index.html`), sicer `test_relief.py` pade.
+- **Izris (prenova 22. 12. 2026; prej 105 barvnih črt, Filipu preveč):** `prepare()` izračuna senco pobočij, `raster()` za vsako točko platna enkrat (ob velikosti odra) zapiše višino, razdaljo in senco, `draw()` na uro samo prebarva (barva po višini × senca, zračna perspektiva, megla po poti pogleda, bela meja). Na sliki je samo ena črta: ničta izoterma oziroma meja sneženja; plastnic ne dodajaj. Slika za Facebook (`build_meteorec_cover.py`) ostaja črtna.
 - Dnevno v `zima-forecast.yml` (`continue-on-error`). Datoteka ima 54 ur; brez osvežitve stran pove, da je napoved zastarela, relief je takrat siv.
-- `relief.json` je enkraten (`tools/build_relief_lines.py`, ročno). `primeri.json` sta resnična dneva. OG slika `og/zivi-relief.jpg` je ročni posnetek 3. 12. 2026.
+- `relief.json` je enkraten (`tools/build_relief_lines.py`, ročno). `primeri.json` sta resnična dneva. OG slika `og/zivi-relief.jpg` je ročni posnetek primera 3. 12. 2026 (osveži ga ob spremembi izrisa).
 - Barvna lestvica se prilagodi prikazanim 24 uram: iste barve ob različnih dneh ne pomenijo iste temperature.
