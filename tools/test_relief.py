@@ -64,6 +64,29 @@ for dz in R["z"]:
         hmax = max(hmax, a * R["q"])
 assert hmax > 2200, "Kamniško-Savinjske Alpe manjkajo"
 
+# 4b) drugi kraji: relief za vsak kraj, isti pogled (kamera, poudarek), njegova višina; gumb, napoved in ključi se ujemajo
+import relief_kraji as rk  # noqa: E402
+K = json.loads(read("napoved-kraji.json"))
+page_html, ids = read("index.html"), {k["id"] for k in rk.kraji()}
+assert set(K["kraji"]) == ids and len(ids) == len(rk.seo.NEARBY_TOWNS), "manjka kraj"
+for kr in rk.kraji():
+    raw = read(f"relief-{kr['id']}.json")
+    assert len(gzip.compress(raw.encode())) < 150_000
+    Q = json.loads(raw)
+    assert all(Q[k] == R[k] for k in ("w", "h", "x0", "dx", "ve", "focal", "cam", "horizon", "sx", "sd", "d"))
+    assert Q["elev"] == kr["elev"] and Q["ime"] == kr["ime"] and Q["pogled"] == kr["pogled"] and Q["fx"] == kr["fx"], kr["id"]
+    assert Q["peaks"], f"{kr['id']}: noben vrh ni podpisan"
+    ure = K["kraji"][kr["id"]]
+    assert len(ure) == rn.HOURS_AHEAD and all(x["z"][0] == kr["elev"] for x in ure)
+    assert not any("izm" in x for x in ure)
+    assert page_html.count(f'data-kraj="{kr["id"]}"') == 1
+assert page_html.count("data-kraj=") == len(ids) + 1
+# višina kraja pride v profil in v sklepe (brez inverzije je »vrh« dno TEGA kraja, ne Rečice)
+v = rn.ura(hourly(-6.0, -1.0, 4.0), 0, 522)
+assert v["z"] == [522, 780, 1500, 3000] and v["inv"] == 10.0
+assert we.compute_inversion_profile(hourly(6.0, 3.0, -1.0), 0, 522) == (522, 0.0)
+assert we.compute_inversion_profile(hourly(6.0, 3.0, -1.0), 0) == (we.ELEV, 0.0)
+
 # 5) podatki: polne ure, primera imata meritev, živa napoved je nima
 P, N = json.loads(read("primeri.json")), json.loads(read("napoved.json"))
 assert P["pravila"] == N["pravila"] == rn.PRAVILA
@@ -80,6 +103,8 @@ for s in ("Copernicus GLO-30 DEM", "© DLR e.V. 2010–2014", "© Airbus Defence
           "višine so poudarjene 1,5-krat", "Megla je sklep"):
     assert s in html, s
 assert "noindex" not in html and "@" + "KRATKO" not in html
+assert "kraj === 'gornji-grad'" in js, "meritev smeta imeti samo Rečica in Gornji Grad"
+assert "@" + "KRAJI" not in html
 assert "ne meritev" in js and "prefers-reduced-motion" in js
 assert "https://api.meteorec.si" in js and "workers.dev" not in js + html and "open-meteo.com" not in js
 

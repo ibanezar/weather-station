@@ -29,9 +29,12 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--amber);curs
 .lg-num span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 .lg-num span:first-child{transform:none}.lg-num span:last-child{transform:translateX(-100%)}
 .modes{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
-.modes button{font:500 14.5px/1.2 inherit;font-family:inherit;min-height:44px;padding:0 15px;border-radius:9px;border:1px solid #3a4c72;background:transparent;color:var(--ink);cursor:pointer}
-.modes button[aria-pressed=true]{background:var(--ink);color:#0a1428;border-color:var(--ink)}
 :focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.places{display:flex;gap:8px;max-width:1240px;margin:auto;padding:10px 20px 4px;overflow-x:auto;scrollbar-width:none}
+.places::-webkit-scrollbar{display:none}
+.places button,.modes button{font:500 14.5px/1.2 Inter,"Inter Fallback",system-ui,sans-serif;flex:none;min-height:44px;padding:0 15px;border-radius:9px;border:1px solid #3a4c72;background:transparent;color:var(--ink);cursor:pointer}
+.places button[aria-pressed=true],.modes button[aria-pressed=true]{background:var(--ink);color:#0a1428;border-color:var(--ink)}
+.places button:focus-visible{outline-offset:-3px}
 .note{grid-column:1/-1;min-height:1.55em;margin:-6px 0 0;font-size:14.5px;color:var(--mut);max-width:70em}
 .facts{max-width:1240px;margin:28px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
 .facts section{border-top:1px solid var(--line);padding:16px 0 20px}
