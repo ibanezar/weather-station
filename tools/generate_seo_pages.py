@@ -2270,6 +2270,17 @@ NEARBY_TOWNS = [
 ]
 
 
+def relief_link(town, slug=None):
+    """Odstavek s povezavo na »Živi relief« tega kraja (slug krajevne strani; brez njega Rečica)."""
+    from relief_kraji import POGLEDI   # uvaža ta modul, zato šele ob klicu
+    kid = slug.replace("vreme-", "") if slug else None
+    if kid and kid not in POGLEDI:
+        return ""
+    href = f"/zivi-relief/?kraj={kid}" if kid else "/zivi-relief/"
+    return (f'  <p id="relief">Je zdaj topleje v dolini ali na pobočjih? <a href="{href}">Živi relief: {town}</a> pokaže '
+            f'temperaturo po višini za 24 ur naprej, po modelu.</p>')
+
+
 def _haversine_km(lat1, lon1, lat2, lon2):
     r = 6371.0
     p1, p2 = math.radians(lat1), math.radians(lat2)
@@ -2731,6 +2742,7 @@ def gen_nearby_town_pages(hist, sitemap_urls):
 {cta}
 {fch}
 {fc7}
+{relief_link(town, t["slug"])}
 {cmp_block}{facts}
 {month_charts}
 {comparison}
@@ -3930,6 +3942,7 @@ def gen_landing_page(hist, sitemap_urls):
 {kratko}
 {recent_html}{fch}
 {fc7}
+{relief_link("Rečica ob Savinji")}
 {TB.fallback_cmp()}
 {cta}
 {intro}

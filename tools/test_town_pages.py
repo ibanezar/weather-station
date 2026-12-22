@@ -190,5 +190,13 @@ check("Okrešelj: rezervni blok ima oznaki", TB.OKR_START in TB.fallback_okr() a
 check("povzetek: kraj se ohrani", TB.sum_place(TB.fallback_sum("v Nazarjah")) == TB.sum_place(z) == "v Nazarjah"
       and TB.sum_place("<p>brez</p>") is None)
 
+# Povezava na Živi relief: vsaka krajevna stran kaže na svoj kraj, ki ga izbirnik na /zivi-relief/ res ima.
+relief = open(os.path.join(g.ROOT, "zivi-relief", "index.html"), encoding="utf-8").read()
+for t in g.NEARBY_TOWNS:
+    m = re.search(r'href="/zivi-relief/\?kraj=([a-z-]+)"', g.relief_link(t["town"], t["slug"]))
+    check(f"{t['slug']} povezava na relief", m and f'data-kraj="{m.group(1)}"' in relief)
+check("Rečica: povezava na relief brez kraja", 'href="/zivi-relief/"' in g.relief_link("Rečica ob Savinji"))
+check("neznan kraj nima povezave", g.relief_link("X", "vreme-x") == "")
+
 print(f"{ok} preverjanj, {fail} napak")
 sys.exit(1 if fail else 0)
