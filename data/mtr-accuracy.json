@@ -1,30 +1,30 @@
 {
-  "generated_at": "2026-12-21T07:46:59Z",
-  "n_records": 246,
+  "generated_at": "2026-12-22T07:53:47Z",
+  "n_records": 248,
   "date_range": {
     "from": "2026-08-04",
-    "to": "2026-12-20"
+    "to": "2026-12-21"
   },
   "rolling_window_days": 30,
   "leads": {
     "1": {
-      "n": 136,
+      "n": 137,
       "date_range": {
         "from": "2026-08-04",
-        "to": "2026-12-20"
+        "to": "2026-12-21"
       },
       "all_time": {
         "tmax": {
-          "n": 136,
+          "n": 137,
           "mae_mtr": 1.31,
           "mae_om": 1.64,
           "improvement_pct": 20.1
         },
         "tmin": {
-          "n": 136,
-          "mae_mtr": 1.14,
+          "n": 137,
+          "mae_mtr": 1.13,
           "mae_om": 1.58,
-          "improvement_pct": 27.8
+          "improvement_pct": 28.5
         }
       },
       "rolling": {
@@ -952,6 +952,13 @@
             "mae_mtr": 1.87,
             "mae_om": 1.78,
             "improvement_pct": -5.1
+          },
+          {
+            "date": "2026-12-21",
+            "n": 29,
+            "mae_mtr": 1.9,
+            "mae_om": 1.74,
+            "improvement_pct": -9.2
           }
         ],
         "tmin": [
@@ -1878,28 +1885,35 @@
             "mae_mtr": 1.17,
             "mae_om": 1.88,
             "improvement_pct": 37.8
+          },
+          {
+            "date": "2026-12-21",
+            "n": 29,
+            "mae_mtr": 1.17,
+            "mae_om": 1.83,
+            "improvement_pct": 36.1
           }
         ]
       }
     },
     "2": {
-      "n": 110,
+      "n": 111,
       "date_range": {
         "from": "2026-08-31",
-        "to": "2026-12-20"
+        "to": "2026-12-21"
       },
       "all_time": {
         "tmax": {
-          "n": 110,
-          "mae_mtr": 1.5,
-          "mae_om": 1.81,
-          "improvement_pct": 17.1
+          "n": 111,
+          "mae_mtr": 1.51,
+          "mae_om": 1.82,
+          "improvement_pct": 17.0
         },
         "tmin": {
-          "n": 110,
-          "mae_mtr": 1.38,
-          "mae_om": 2.18,
-          "improvement_pct": 36.7
+          "n": 111,
+          "mae_mtr": 1.39,
+          "mae_om": 2.16,
+          "improvement_pct": 35.6
         }
       },
       "rolling": {
@@ -2645,6 +2659,13 @@
             "mae_mtr": 1.63,
             "mae_om": 1.41,
             "improvement_pct": -15.6
+          },
+          {
+            "date": "2026-12-21",
+            "n": 29,
+            "mae_mtr": 1.67,
+            "mae_om": 1.47,
+            "improvement_pct": -13.6
           }
         ],
         "tmin": [
@@ -3389,6 +3410,13 @@
             "mae_mtr": 1.27,
             "mae_om": 1.93,
             "improvement_pct": 34.2
+          },
+          {
+            "date": "2026-12-21",
+            "n": 29,
+            "mae_mtr": 1.33,
+            "mae_om": 1.87,
+            "improvement_pct": 28.9
           }
         ]
       }
@@ -3397,33 +3425,33 @@
   "seasons": {
     "zima": {
       "1": {
-        "n": 19,
+        "n": 20,
         "tmax": {
-          "n": 19,
-          "mae_mtr": 1.99,
-          "mae_om": 2.07,
-          "improvement_pct": 3.9
+          "n": 20,
+          "mae_mtr": 1.98,
+          "mae_om": 2.04,
+          "improvement_pct": 2.9
         },
         "tmin": {
-          "n": 19,
-          "mae_mtr": 1.44,
-          "mae_om": 2.41,
-          "improvement_pct": 40.2
+          "n": 20,
+          "mae_mtr": 1.37,
+          "mae_om": 2.33,
+          "improvement_pct": 41.2
         }
       },
       "2": {
-        "n": 19,
+        "n": 20,
         "tmax": {
-          "n": 19,
-          "mae_mtr": 2.2,
-          "mae_om": 1.83,
-          "improvement_pct": -20.2
+          "n": 20,
+          "mae_mtr": 2.17,
+          "mae_om": 1.86,
+          "improvement_pct": -16.7
         },
         "tmin": {
-          "n": 19,
-          "mae_mtr": 1.45,
-          "mae_om": 2.37,
-          "improvement_pct": 38.8
+          "n": 20,
+          "mae_mtr": 1.52,
+          "mae_om": 2.29,
+          "improvement_pct": 33.6
         }
       }
     },
@@ -3511,18 +3539,18 @@
     },
     "mokro": {
       "label": "dan s padavinami (≥ 1 mm)",
-      "n": 34,
+      "n": 35,
       "tmax": {
-        "n": 34,
+        "n": 35,
         "mae_mtr": 1.44,
         "mae_om": 1.29,
         "improvement_pct": -11.6
       },
       "tmin": {
-        "n": 34,
-        "mae_mtr": 1.0,
-        "mae_om": 1.04,
-        "improvement_pct": 3.8
+        "n": 35,
+        "mae_mtr": 0.98,
+        "mae_om": 1.03,
+        "improvement_pct": 4.9
       }
     },
     "vmes": {
