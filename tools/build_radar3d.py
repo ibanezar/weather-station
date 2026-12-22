@@ -13,6 +13,8 @@ kaže padavine, snop pa ne vidi ničesar, je višina neznana (0), ne izmišljena
 Arhiv hrani samo zadnjih ~24 ur. Viri: EUMETNET OPERA / Open Radar Data; DEM © DLR e.V. 2010–2014 in © Airbus
 Defence and Space GmbH 2014–2018.
 
+Isti izračun višine v živo dela worker (_vrhRadar, _cronRadarVrh); usklajenost preverja tools/test_radar_vrh.py.
+
 Usage:
   pip install numpy h5py tifffile imagecodecs
   python3 tools/build_radar3d.py teren --cache DIR
@@ -199,6 +201,17 @@ def seznam(prefix):
     return [p.split("</Key>")[0] for p in t.split("<Key>")[1:]]
 
 
+def mediana(top):
+    """Mediana 3 × 3 pobriše posamezne konice; neznano ostane neznano."""
+    p = np.pad(top, 1, constant_values=np.nan)
+    okna = np.stack([p[1 + i:NY + 1 + i, 1 + j:NX + 1 + j] for i in (-1, 0, 1) for j in (-1, 0, 1)])
+    import warnings
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        med = np.nanmedian(okna, axis=0)
+    return np.where(np.isnan(top), np.nan, med)
+
+
 def visina(zig, cache):
     """Za vsako točko vzame najbližji radar, ki tam vidi odboj (njegov snop je najožji)."""
     top, naj = np.full((NY, NX), np.nan), np.full((NY, NX), 1e9)
@@ -211,14 +224,7 @@ def visina(zig, cache):
             s, t = beri_pvol(prenesi(f"{ARHIV}/{urllib.parse.quote(kl[0])}", os.path.join(cache, f"{ime}-{zig}.h5")))
             bolje = ~np.isnan(t) & (s < naj)
             top, naj = np.where(bolje, t, top), np.where(bolje, s, naj)
-    # Mediana 3 × 3 pobriše posamezne konice; neznano ostane neznano.
-    p = np.pad(top, 1, constant_values=np.nan)
-    okna = np.stack([p[1 + i:NY + 1 + i, 1 + j:NX + 1 + j] for i in (-1, 0, 1) for j in (-1, 0, 1)])
-    import warnings
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore")
-        med = np.nanmedian(okna, axis=0)
-    return np.where(np.isnan(top), np.nan, med)
+    return mediana(top)
 
 
 def okvir(zig, cache):

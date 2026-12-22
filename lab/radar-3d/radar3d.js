@@ -167,7 +167,16 @@
   }
   // Živa slika: paletni PNG v Mercatorju; barvo vsake točke preslikamo nazaj v stopnjo lestvice.
   async function zivo() {
-    const m = await json(API + '/radar-composite.json'), [[la0, lo0], [la1, lo1]] = m.meje;
+    const [m, vis] = await Promise.all([json(API + '/radar-composite.json'), json(API + '/radar-vrh.json').catch(() => null)]), [[la0, lo0], [la1, lo1]] = m.meje;
+    // Višine: najbližji termin, največ 10 minut stran; mreža mora biti ista kot teren.
+    const ms = (z) => Date.parse(z.replace(/^(....)(..)(..)T(..)(..)$/, '$1-$2-$3T$4:$5:00Z')), g3 = vis && vis.mreza;
+    const vrhi = g3 && g3.nx === NX && g3.ny === NY && g3.lon0 === lonlat.lon[0] && g3.lat0 === lonlat.lat[0] ? vis.okvirji : [];
+    const visine = (zig) => {
+      const t = ms(zig), f = vrhi.reduce((a, b) => !a || Math.abs(ms(b.zig) - t) < Math.abs(ms(a.zig) - t) ? b : a, null);
+      if (!f || Math.abs(ms(f.zig) - t) > 600000) return null;
+      if (!f.b) f.b = atob(f.v);
+      return (i) => f.b.charCodeAt(i) * vis.qv;
+    };
     if (!m.okvirji || !m.okvirji.length) throw new Error('ni okvirjev');
     const merc = (l) => Math.log(Math.tan(Math.PI / 4 + l * Math.PI / 360)), c2 = document.createElement('canvas'), g = c2.getContext('2d', { willReadFrequently: true });
     const slike = await Promise.all(m.okvirji.map((f) => new Promise((da) => {
@@ -188,7 +197,9 @@
           for (let b = 1; b < RGB.length; b++) { const e = (px[q] - RGB[b][0]) ** 2 + (px[q + 1] - RGB[b][1]) ** 2 + (px[q + 2] - RGB[b][2]) ** 2; if (e < naj) { naj = e; j[r * NX + c] = b; } }
         }
       }
-      out.push({ cas: new Date(s.f.cas), j, v: new Float32Array(NX * NY) });
+      const vi = visine(s.f.zig), v = new Float32Array(NX * NY);
+      if (vi) for (let i = 0; i < j.length; i++) if (j[i]) v[i] = vi(i);
+      out.push({ cas: new Date(s.f.cas), j, v, h: !!vi });
     }
     if (!out.length) throw new Error('slike se niso naložile');
     return out;
@@ -214,8 +225,8 @@
   }
 
   const VIRI = {
-    posnetek: { nalozi: posnetek, opis: (s) => `Resnične padavine 22. decembra 2026. Vrh odboja sega do ${s.vrh} km, ob nevihtah poleti seže tudi nad 12 km.`, op: 'Jakost: evropski kompozit OPERA. Višina: hrvaški radarji in madžarski radar Pogányvár; slovenski v odprtem arhivu niso na voljo. Kjer višine ni, je obarvana samo črta terena.' },
-    zivo: { nalozi: zivo, opis: (s) => s.mokrih ? `Zadnja slika je z ${ura(s.cas)}. Padavine pokrivajo ${s.delez < 1 ? 'manj kot 1' : 'približno ' + Math.round(s.delez)} % Slovenije.` : `Zadnja slika je z ${ura(s.cas)}. Nad Slovenijo radar ne vidi padavin.`, op: 'Živa slika našega radarja (ARSO in OPERA). Višin v živo še ne računamo, zato so padavine narisane na tleh.' },
+    posnetek: { nalozi: posnetek, opis: (s) => `Resnične padavine 22. decembra 2026. Vrh odboja nad Slovenijo sega do ${s.vrh}\u00a0km, ob nevihtah poleti seže tudi nad 12 km.`, op: 'Jakost: evropski kompozit OPERA. Višina: hrvaški radarji in madžarski radar Pogányvár; slovenski v odprtem arhivu niso na voljo. Kjer višine ni, je obarvana samo črta terena.' },
+    zivo: { nalozi: zivo, opis: (s) => s.mokrih ? `Zadnja slika je z ${ura(s.cas)}. Padavine pokrivajo ${s.delez < 1 ? 'manj kot 1' : 'približno ' + Math.round(s.delez)} % Slovenije${s.vrh ? `, najvišje segajo do ${s.vrh}\u00a0km` : ''}.` : `Zadnja slika je z ${ura(s.cas)}. Nad Slovenijo radar ne vidi padavin.`, op: () => okvirji.length && !okvirji[okvirji.length - 1].h ? 'Živa slika našega radarja (ARSO in OPERA). Višine trenutno niso na voljo, zato so padavine narisane na tleh.' : 'Lega in jakost: naš radar (ARSO in OPERA). Višina: hrvaški radarji in madžarski radar Pogányvár, nova slika vsakih 5 minut. Kjer višine ni, je obarvana samo črta terena.' },
     nevihta: { nalozi: async () => nevihta(), opis: () => 'Izmišljena poletna nevihta z oblakom do 13\u00a0km. Samo za ogled, kako bi bilo videti.', op: 'To niso podatki. Nevihta je izračunana v brskalniku in ne ustreza nobenemu resničnemu dnevu.' },
   };
   const ura = (d) => d.toLocaleTimeString('sl-SI', { hour: 'numeric', minute: '2-digit', timeZone: 'Europe/Ljubljana' }).replace(':', '.');
@@ -223,7 +234,7 @@
   function stanje() {
     const o = okvirji[okvirji.length - 1]; let m = 0, n = 0, vrh = 0;
     for (let i = 0; i < o.j.length; i++) if (SLO[i]) { n++; if (o.j[i] >= 1) m++; }
-    for (const f of okvirji) { const q = f.v.filter((x) => x > 0).sort(); if (q.length) vrh = Math.max(vrh, q[Math.floor(q.length * .99)]); }
+    for (const f of nacin === 'zivo' ? [o] : okvirji) { const q = f.v.filter((x, i) => x > 0 && SLO[i]).sort(); if (q.length) vrh = Math.max(vrh, q[Math.floor(q.length * .99)]); }
     return { cas: o.cas, mokrih: m, delez: 100 * m / n, vrh: Math.round(vrh) };
   }
   function kazi() {
@@ -250,13 +261,14 @@
   async function izberi(n) {
     const moj = ++vlecem; nacin = n; predvajaj(false);
     document.querySelectorAll('[data-nacin]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.nacin === n));
-    $('r3-op').textContent = VIRI[n].op; $('r3-izmisljeno').hidden = n !== 'nevihta';
+    $('r3-izmisljeno').hidden = n !== 'nevihta';
     if (!shramba[n]) {
       $('r3-opis').textContent = 'Nalagam radarske slike.';
       try { shramba[n] = await VIRI[n].nalozi(); } catch (e) { if (moj === vlecem) { okvirji = []; $('r3-opis').textContent = 'Radarskih slik zdaj ni mogoče naložiti. Poskusite znova čez nekaj minut.'; $('r3-ura').textContent = ''; $('r3-play').disabled = $('r3-cas').disabled = true; zahtevaj(); } return; }
     }
     if (moj !== vlecem) return;
     okvirji = shramba[n]; pos = okvirji.length - 1; $('r3-cas').max = pos; $('r3-play').disabled = $('r3-cas').disabled = pos < 1;
+    const op = VIRI[n].op; $('r3-op').textContent = typeof op === 'function' ? op() : op;
     $('r3-opis').textContent = VIRI[n].opis(stanje()); kazi();
     if (n === 'zivo') setTimeout(() => { delete shramba.zivo; }, 300000);
     if (!mirno) { pos = 0; predvajaj(true); }

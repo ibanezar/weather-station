@@ -3740,6 +3740,231 @@ async function _cronRenderIconAndCells(env) {
   return cellsErr ? { ok: false, reason: "celice: " + cellsErr } : undefined;   // za _cronBeat
 }
 
+// ═══════════════════════════════════════════════════════════
+//  Višina padavin (vrh radarskega odboja) za Radar v 3D
+// ═══════════════════════════════════════════════════════════
+// Kompozit je ploska slika. Višino dajo prostorski posnetki posameznih radarjev
+// (ODIM HDF5, 9–10 naklonov na 5 minut). Slovenskih v odprtem arhivu ni, zato so
+// tu trije hrvaški in madžarski Pogányvár. To je najvišja točka, kjer radar še vidi
+// padavine, NE vrh oblaka; nad Rečico je najnižji snop na ~2,4 km.
+//
+// Isti izračun je v tools/build_radar3d.py (posnetek za prototip); usklajenost
+// preverja tools/test_radar_vrh.py. Če spremeniš eno, spremeni drugo.
+const VRH_RADARJI = [["HR", "hrpun"], ["HR", "hrbil"], ["HR", "hrgol"], ["HU", "hupog"]];
+const VRH_MREZA = { lon0: 13.3, lon1: 16.7, nx: 240, lat0: 46.95, lat1: 45.35, ny: 90 };   // = lab/radar-3d/teren.json
+const VRH_Q_KM = 0.25;          // korak zapisa; 0 = višina ni znana
+const VRH_DBZ = 7, VRH_RHO = 0.8, VRH_MAX_KM = 200, VRH_AE = 8495;
+const VRH_R2 = "radar/vrh.json";
+const VRH_OKNO_MIN = 70;        // animacija sega uro nazaj, kompozit zaostaja do 10 minut
+const VRH_NA_TIK = 3;          // koliko terminov sme en tik izračunati (po izpadu se okno zapolni v ~30 min)
+const VRH_IZPAD_MIN = 60;
+
+// Najmanjši bralnik HDF5: superblok v0, objektne glave v1, skupine z B-drevesom,
+// kosi z eno samo stopnjo stiskanja (deflate). Tako arhiv zapisuje vse štiri radarje;
+// ob drugačni obliki vrže napako (vidna v /health), ne ugiba.
+function _h5Odpri(buf) {
+  const u8 = new Uint8Array(buf), dv = new DataView(buf);
+  const u64 = (o) => dv.getUint32(o, true) + dv.getUint32(o + 4, true) * 4294967296;
+  const ime = (o) => { let e = o; while (u8[e]) e++; return String.fromCharCode(...u8.subarray(o, e)); };
+  const sig = (o, s) => { if (String.fromCharCode(u8[o], u8[o + 1], u8[o + 2], u8[o + 3]) !== s) throw new Error("HDF5: pričakovan " + s); };
+  if (dv.getUint32(0) !== 0x89484446 || u8[8] !== 0 || u8[13] !== 8 || u8[14] !== 8) throw new Error("HDF5: nepodprt superblok");
+
+  function sporocila(addr) {
+    if (u8[addr] !== 1) throw new Error("HDF5: nepodprta glava objekta");
+    let n = dv.getUint16(addr + 2, true);
+    const out = [], bloki = [[addr + 16, dv.getUint32(addr + 8, true)]];
+    while (bloki.length && n > 0) {
+      let [o, len] = bloki.shift();
+      const konec = o + len;
+      while (o + 8 <= konec && n-- > 0) {
+        const t = dv.getUint16(o, true), l = dv.getUint16(o + 2, true);
+        if (t === 0x10) bloki.push([u64(o + 8), u64(o + 16)]); else out.push([t, o + 8]);
+        o += 8 + l;
+      }
+    }
+    return out;
+  }
+  function otroci(addr) {
+    const m = sporocila(addr).find((x) => x[0] === 0x11), out = {};
+    if (!m) return out;
+    const kup = u64(m[1] + 8); sig(kup, "HEAP");
+    const imena = u64(kup + 24);
+    (function drevo(a) {
+      sig(a, "TREE");
+      for (let i = 0, n = dv.getUint16(a + 6, true); i < n; i++) {
+        const c = u64(a + 32 + i * 16);
+        if (u8[a + 5]) { drevo(c); continue; }
+        sig(c, "SNOD");
+        for (let k = 0, s = dv.getUint16(c + 6, true); k < s; k++) out[ime(imena + u64(c + 8 + k * 40))] = u64(c + 16 + k * 40);
+      }
+    })(u64(m[1]));
+    return out;
+  }
+  // Število ali niz na naslovu `o`, tip opisan na `t`.
+  function vrednost(t, o) {
+    const cls = u8[t] & 15, le = !(u8[t + 1] & 1), n = dv.getUint32(t + 4, true);
+    if (cls === 1) return n === 8 ? dv.getFloat64(o, le) : dv.getFloat32(o, le);
+    if (cls === 0) { let v = 0; for (let i = 0; i < n; i++) v = v * 256 + u8[le ? o + n - 1 - i : o + i]; return (u8[t + 1] & 8) && v >= 2 ** (8 * n - 1) ? v - 2 ** (8 * n) : v; }
+    if (cls === 3) return String.fromCharCode(...u8.subarray(o, o + n)).replace(/\0.*$/, "").trim();
+    return null;
+  }
+  function atributi(addr) {
+    const out = {};
+    for (const [t, o] of sporocila(addr)) {
+      if (t !== 0x0c) continue;
+      const v = u8[o], a = dv.getUint16(o + 2, true), b = dv.getUint16(o + 4, true), c = dv.getUint16(o + 6, true);
+      const p = (x) => v === 1 ? (x + 7) & ~7 : x, i = o + (v === 3 ? 9 : 8);
+      out[ime(i)] = vrednost(i + p(a), i + p(a) + p(b) + p(c));
+    }
+    return out;
+  }
+  async function polje(addr) {
+    let dim, tip, kosi, st;
+    for (const [t, o] of sporocila(addr)) {
+      if (t === 1) dim = [0, 1].map((k) => u64(o + (u8[o] === 1 ? 8 : 4) + k * 8));
+      if (t === 3) tip = { n: dv.getUint32(o + 4, true), le: !(u8[o + 1] & 1) };
+      if (t === 8) { if (u8[o] !== 3 || u8[o + 1] !== 2) throw new Error("HDF5: polje ni v kosih"); kosi = { a: u64(o + 3), d: [dv.getUint32(o + 11, true), dv.getUint32(o + 15, true)] }; }
+      if (t === 11) st = u8[o + 1] === 1 && dv.getUint16(o + (u8[o] === 1 ? 8 : 2), true) === 1;
+    }
+    if (!dim || !tip || !kosi || !st || tip.n > 2) throw new Error("HDF5: nepodprta oblika polja");
+    const [R, C] = dim, out = new Uint16Array(R * C), delo = [];
+    (function drevo(a) {
+      sig(a, "TREE");
+      for (let i = 0, n = dv.getUint16(a + 6, true); i < n; i++) {
+        const k = a + 24 + i * 40, c = u64(k + 32);     // ključ: velikost, maska, 3 odmiki (vrstica, stolpec, bajt)
+        if (u8[a + 5]) drevo(c); else delo.push([c, dv.getUint32(k, true), u64(k + 8), u64(k + 16)]);
+      }
+    })(kosi.a);
+    for (const [c, len, r0, c0] of delo) {
+      const b = await _inflate(u8.subarray(c, c + len));
+      for (let r = r0; r < Math.min(R, r0 + kosi.d[0]); r++) {
+        for (let x = c0; x < Math.min(C, c0 + kosi.d[1]); x++) {
+          const i = ((r - r0) * kosi.d[1] + x - c0) * tip.n;
+          out[r * C + x] = tip.n === 1 ? b[i] : tip.le ? b[i] | b[i + 1] << 8 : b[i] << 8 | b[i + 1];
+        }
+      }
+    }
+    return out;
+  }
+  return { koren: u64(64), otroci, atributi, polje };
+}
+
+// Vrh odboja (km, NaN = ga radar ne vidi) in razdalja do radarja za vsako točko mreže.
+async function _vrhRadar(buf) {
+  const f = _h5Odpri(buf), k = f.otroci(f.koren), w = f.atributi(k.where), G = VRH_MREZA, N = G.nx * G.ny, rd = Math.PI / 180;
+  const h0 = w.height / 1000, s = new Float64Array(N), az = new Float64Array(N);
+  for (let i = 0; i < N; i++) {
+    const la = G.lat0 + (G.lat1 - G.lat0) * Math.floor(i / G.nx) / (G.ny - 1), lo = G.lon0 + (G.lon1 - G.lon0) * (i % G.nx) / (G.nx - 1);
+    const dy = (la - w.lat) * 111.32, dx = (lo - w.lon) * 111.32 * Math.cos((la + w.lat) / 2 * rd);
+    s[i] = Math.hypot(dx, dy); az[i] = (Math.atan2(dx, dy) / rd + 360) % 360;
+  }
+  const skeni = [];
+  for (const ime of Object.keys(k).filter((x) => x.startsWith("dataset"))) {
+    const d = f.otroci(k[ime]), a = f.atributi(d.where), el = a.elangle * rd, pol = {};
+    for (const x of Object.keys(d).filter((q) => q.startsWith("data"))) {
+      const p = f.otroci(d[x]), m = f.atributi(p.what);
+      if (m.quantity === "DBZH" || m.quantity === "RHOHV") pol[m.quantity] = { m, v: await f.polje(p.data) };
+    }
+    if (!pol.DBZH) continue;
+    const z = new Float64Array(N).fill(NaN), h = new Float64Array(N);
+    const beri = (q, i) => { const v = q.v[i]; return v === q.m.undetect || v === q.m.nodata ? NaN : v * q.m.gain + q.m.offset; };
+    for (let i = 0; i < N; i++) {
+      if (s[i] > VRH_MAX_KM) continue;
+      const th = s[i] / VRH_AE, r = (VRH_AE + h0) * Math.sin(th) / Math.cos(el + th);
+      h[i] = (VRH_AE + h0) * Math.cos(el) / Math.cos(el + th) - VRH_AE;
+      const bin = Math.trunc((r - (a.rstart || 0)) * 1000 / a.rscale);
+      if (bin < 0 || bin >= a.nbins) continue;
+      const c = (Math.floor(az[i] / 360 * a.nrays) % a.nrays) * a.nbins + bin;
+      const v = beri(pol.DBZH, c);
+      z[i] = Number.isNaN(v) || (pol.RHOHV && !(beri(pol.RHOHV, c) >= VRH_RHO)) ? -20 : v;
+    }
+    skeni.push({ el, z, h });
+  }
+  if (!skeni.length) throw new Error("v posnetku ni odbojnosti");
+  skeni.sort((a, b) => a.el - b.el);
+  const top = new Float64Array(N).fill(NaN);
+  for (let i = 0; i < N; i++) {
+    // Od prvega snopa z odbojem navzgor do prve vrzeli; odboj nad suho vrzeljo je motnja.
+    for (let e = 0; e < skeni.length; e++) {
+      const v = skeni[e].z[i];
+      if (!(v >= VRH_DBZ)) { if (!Number.isNaN(top[i])) break; continue; }
+      const nad = skeni[e + 1], g = nad ? nad.z[i] : NaN;
+      top[i] = skeni[e].h[i] + (g < VRH_DBZ ? (v - VRH_DBZ) / (v - g) * (nad.h[i] - skeni[e].h[i]) : 0);
+    }
+  }
+  return { s, top };
+}
+
+// Združi radarje: v vsaki točki velja najbližji, ki tam vidi odboj; nato mediana 3 × 3.
+function _vrhZdruzi(radarji) {
+  const { nx, ny } = VRH_MREZA, N = nx * ny, top = new Float64Array(N).fill(NaN), naj = new Float64Array(N).fill(Infinity), out = new Uint8Array(N);
+  for (const r of radarji) for (let i = 0; i < N; i++) if (!Number.isNaN(r.top[i]) && r.s[i] < naj[i]) { naj[i] = r.s[i]; top[i] = r.top[i]; }
+  for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) {
+    if (Number.isNaN(top[y * nx + x])) continue;
+    const o = [];
+    for (let b = Math.max(0, y - 1); b <= Math.min(ny - 1, y + 1); b++) for (let a = Math.max(0, x - 1); a <= Math.min(nx - 1, x + 1); a++) { const v = top[b * nx + a]; if (!Number.isNaN(v)) o.push(v); }
+    o.sort((p, q) => p - q);
+    const m = o.length >> 1, med = o.length % 2 ? o[m] : (o[m - 1] + o[m]) / 2;
+    out[y * nx + x] = Math.max(1, Math.min(80, Math.round(med / VRH_Q_KM)));
+  }
+  return out;
+}
+
+const _b64 = (b) => { let s = ""; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192)); return btoa(s); };
+
+// Ključi prostorskih posnetkov zadnjih dveh ur: { zig: { radar: ključ } }. Ime datoteke
+// našteje naklone in ni napovedljivo, zato je potreben seznam.
+async function _vrhKljuci() {
+  const out = {};
+  await Promise.all(VRH_RADARJI.flatMap(([drz, ime]) => [3600e3, 0].map(async (nazaj) => {
+    const s = _msToStamp(Date.now() - nazaj), pfx = `${s.slice(0, 4)}/${s.slice(4, 6)}/${s.slice(6, 8)}/${drz}/${ime}/PVOL/${ime}@${s.slice(0, 11)}`;
+    try {
+      const r = await fetch(`${OPERA_S3}?list-type=2&prefix=${encodeURIComponent(pfx)}&max-keys=200`, { cf: { cacheTtl: 30 } });
+      if (!r.ok) return;
+      for (const m of (await r.text()).matchAll(/<Key>([^<]+@(\d{8}T\d{3}[05])@[^<]*DBZH[^<]*\.h5)<\/Key>/g)) {
+        const t = out[m[2]] ||= {};
+        if (!t[ime] || m[1].length > t[ime].length) t[ime] = m[1];     // daljše ime = več naklonov
+      }
+    } catch (_) {}
+  })));
+  return out;
+}
+
+async function _cronRadarVrh(env) {
+  const r2 = env?.PHOTOS_R2;
+  if (!r2) return { ok: false, reason: "ni shrambe" };
+  let imamo = [];
+  try { const o = await r2.get(VRH_R2); if (o) imamo = JSON.parse(await o.text()).okvirji || []; } catch (_) {}
+  const od = Date.now() - VRH_OKNO_MIN * 60000;
+  imamo = imamo.filter((f) => _compStampMs(f.zig) >= od);
+  const kljuci = await _vrhKljuci();
+  // Od najnovejšega nazaj; termin računamo znova, če je medtem prišel še kak radar.
+  const cakajo = Object.keys(kljuci).filter((z) => _compStampMs(z) >= od).sort().reverse()
+    .filter((z) => { const f = imamo.find((x) => x.zig === z); return !f || Object.keys(kljuci[z]).length > f.radarji.length; });
+  let napaka = null, novih = 0;
+  for (const zig of cakajo.slice(0, VRH_NA_TIK)) {
+    const del = [], radarji = [];
+    for (const [, ime] of VRH_RADARJI) {              // zaporedno: vsak posnetek je ~1 MB, razširjen nekajkrat več
+      const kl = kljuci[zig][ime];
+      if (!kl) continue;
+      try {
+        const r = await fetch(`${OPERA_S3}/${kl.split("/").map(encodeURIComponent).join("/")}`);
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        del.push(await _vrhRadar(await r.arrayBuffer())); radarji.push(ime);
+      } catch (e) { napaka = `${ime} ${zig}: ${String((e && e.message) || e)}`; }
+    }
+    if (!del.length) continue;
+    imamo = imamo.filter((f) => f.zig !== zig);
+    imamo.push({ zig, radarji, v: _b64(_vrhZdruzi(del)) }); novih++;
+  }
+  imamo.sort((a, b) => a.zig < b.zig ? -1 : 1);
+  if (novih) await r2.put(VRH_R2, JSON.stringify({ mreza: VRH_MREZA, qv: VRH_Q_KM, okvirji: imamo }), { httpMetadata: { contentType: "application/json" } });
+  if (napaka) return { ok: false, reason: napaka };
+  const zadnji = imamo.length ? imamo[imamo.length - 1].zig : null;
+  if (!zadnji || Date.now() - _compStampMs(zadnji) > VRH_IZPAD_MIN * 60000) return { ok: false, reason: "prostorskih radarskih posnetkov ni" + (zadnji ? ` od ${zadnji} UTC` : "") };
+  return true;
+}
+
 // ── Varovalka za nezanesljiv GitHub Actions "schedule" prožilec ─────────────
 // 31. 8. 2026 se je izkazalo, da GitHub cron dogodkov ne le zamuja, ampak jih
 // nekaterim delovnim tokovom (storm-map.yml, vodostaj-forecast.yml) tisti dan
@@ -3790,7 +4015,7 @@ async function _cronDispatchGithubWorkflow(env, workflowFile, inputs) {
 // 15 min (ne ob vsakem tiku): ~900 zapisov/dan.
 const CRON_JOBS = {           // ime → največja dovoljena starost zadnjega teka (min)
   thresholds: 20, nowcast: 20, rain_start_stop: 20, fc_thresholds: 20, aurora: 20, crnivec: 20, migrena: 20, nebo: 20, snegofili: 20, ocene: 20,
-  lightning: 20, radar_composite: 20, icon_cells: 20, varpolje_solar: 20,
+  lightning: 20, radar_composite: 20, radar_vrh: 20, icon_cells: 20, varpolje_solar: 20,
   score_napovej: 30 * 60, dispatch: 30 * 60, rr24h_snapshot: 30 * 60, dispatch_precip: 30 * 60,
 };
 const CRON_BEAT_WRITE_MS = 15 * 60000;
@@ -4608,6 +4833,10 @@ export default {
     }
     if (event.cron === "2-59/5 * * * *") {
       ctx.waitUntil(_cronBeat(env, "icon_cells", () => _cronRenderIconAndCells(env)));
+      return;
+    }
+    if (event.cron === "1-59/5 * * * *") {            // lasten urnik: do 8 MB prenosa in razširjanja na tik
+      ctx.waitUntil(_cronBeat(env, "radar_vrh", () => _cronRadarVrh(env)));
       return;
     }
     if (event.cron === "5 2 * * *") {
@@ -6799,6 +7028,16 @@ Ton: navdušujoč, konkreten, praktičen. Max 4 stavki skupaj.`;
         }
         return new Response(JSON.stringify(data), {
           headers: { ...CORS_ALLOWED, "Content-Type": "application/json", "Cache-Control": "public, max-age=120" },
+        });
+      }
+
+      // ── /radar-vrh.json ──────────────────────────────────────
+      // Višina padavin (vrh radarskega odboja) zadnje ure za Radar v 3D: vsak okvir
+      // je base64 mreže nx × ny, bajt = višina v korakih qv (km), 0 = ni znana.
+      if (path === "/radar-vrh.json") {
+        const o = await env?.PHOTOS_R2?.get(VRH_R2).catch(() => null);
+        return new Response(o ? await o.text() : JSON.stringify({ mreza: VRH_MREZA, qv: VRH_Q_KM, okvirji: [] }), {
+          headers: { ...CORS_ALLOWED, "Content-Type": "application/json", "Cache-Control": `public, max-age=${o ? 120 : 60}` },
         });
       }
 

@@ -174,7 +174,8 @@ skok v času (»slika preskoči iz 6:15 na 6:40«). Tri zareze, ki to preprečuj
 
 Slovenija iz črt, padavine kot zavese do **vrha radarskega odboja** (ne vrha oblaka). `tools/build_radar3d.py` (ročno) zgradi `teren.json` in `posnetek.json`; arhiv hrani samo ~24 ur.
 - Slovenskih, avstrijskih in italijanskih prostorskih posnetkov v odprtem arhivu ni. Višina je iz `hrpun`, `hrbil`, `hrgol`, `hupog`; najnižji snop je nad Rečico ~2,4 km, snopi so 1–3 km narazen. Kjer višine ni, je obarvana samo črta terena: ne izmišljaj je.
-- Kompozit OPERA ima lahko ozke proge v smeri radarja (Goli čez Snežnik, do 120 mm/h); `brez_prog()` jih izloči. Živi način (`/radar-composite`) višin nima. Test: `tools/test_radar3d.py`.
+- Kompozit OPERA ima lahko ozke proge v smeri radarja (Goli čez Snežnik, do 120 mm/h); `brez_prog()` jih izloči. Test: `tools/test_radar3d.py`.
+- **Višine v živo:** `_cronRadarVrh()` v workerju (lasten cron `1-59/5`, `/health` ime `radar_vrh`) prebere posnetke HDF5 z lastnim malim bralnikom in zapiše zadnjih 70 min v R2 `radar/vrh.json`; javno `GET /radar-vrh.json` (~9 kB stisnjeno). En termin je ~5 MB prenosa in ~0,5 s procesorja. Izračun je namerna podvojitev `build_radar3d.py` (`tools/test_radar_vrh.py` na istih datotekah, tudi na pravih: podaj poti). Mreža mora biti ista kot `teren.json`.
 
 ## Vrsta padavin ob ledišču: sneg ni dež (26. 11. 2026)
 

@@ -264,6 +264,11 @@ jobs:
       - name: Radar v 3D (vrh odboja, oblika podatkov)
         run: python3 tools/test_radar3d.py
 
+      - name: Višine padavin v živo (bralnik HDF5 v workerju proti h5py)
+        run: |
+          pip install h5py --quiet
+          python3 tools/test_radar_vrh.py
+
       - name: Test rezerve za /hourly (WU 401 → Ecowitt, grafi ne obstanejo v »Nalaganje…«)
         run: node tools/test_hourly_fallback.mjs
 

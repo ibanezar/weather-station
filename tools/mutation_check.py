@@ -23,6 +23,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # (opis, datoteka, staro, novo[, test])  — `staro` se mora v datoteki pojaviti natanko enkrat;
 # `test` je skripta v tools/ (privzeto test_parity.py)
 MUTACIJE = [
+    ("višine: drug prag odboja kot v Pythonu [22.12.]", "worker.js", "const VRH_DBZ = 7,", "const VRH_DBZ = 9,", "test_radar_vrh.py"),
+    ("višine: odboj nad vrzeljo šteje [22.12.]", "worker.js", "if (!Number.isNaN(top[i])) break; continue;", "continue;", "test_radar_vrh.py"),
+    ("višine: zadnji radar namesto najbližjega [22.12.]", "worker.js", "r.s[i] < naj[i]", "true", "test_radar_vrh.py"),
+    ("višine: izpad posnetkov ni javljen [22.12.]", "worker.js", "if (!zadnji || Date.now()", "if (zadnji && Date.now()", "test_radar_vrh.py"),
     ("radar: izpad OPERE ni javljen [22.12.]", "worker.js", 'if (!stamp) return { ok: false, reason: "OPERA: v arhivu', 'if (false) return { ok: false, reason: "OPERA: v arhivu', "test_opera_vir.mjs"),
     ("radar: star posnetek OPERE ni javljen [22.12.]", "worker.js", "const OPERA_IZPAD_MIN = 90;", "const OPERA_IZPAD_MIN = 9000;", "test_opera_vir.mjs"),
     ("mtr pas: napovedovalnik ne uporabi sezonskega K", "tools/predict_recica_mos.py", 'band_k = mos.band_k_at((entry.get("band_k") or {}).get(target), feats["sin_doy"], feats["cos_doy"], SD_OOS_K)', 'band_k = SD_OOS_K', "test_mtr_extras.py"),
