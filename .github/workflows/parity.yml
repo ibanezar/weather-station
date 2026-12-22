@@ -109,6 +109,9 @@ jobs:
       - name: Test strani Bel božič (delež scenarijev, razredi, zapis, zgodovina, izris)
         run: python3 tools/test_bela_recica.py
 
+      - name: Test biovremena (ena ocena za vse kraje in dni, izpad zraka)
+        run: python3 tools/test_biovreme.py
+
       - name: Test božičnega časovnega stroja (karte ARSO, logika, usklajenost s stranjo)
         run: node tools/test_bozic.mjs
 
