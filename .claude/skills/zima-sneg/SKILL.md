@@ -120,3 +120,14 @@ Interaktivna karta snega 25. 12. ob 7. uri od 1961 (ideja: časovni trak ARSO). 
 - **Karte do 2013 so gladke, od 2014 upoštevajo relief.** Deležev pred in po 2014 se ne primerja. Gladke karte v dolinah kažejo preveč snega (1981–2010: Rečica 63 % po kartah, 30–40 % po ARSO-vi verjetnostni karti; Bovec 100 % proti 30–40 %). Stran zato pokaže obe številki in opozorilo (`OVER`), kviz take kraje izpusti. **Številke s teh kart za našo dolino ne uporabljaj v člankih brez te opombe.**
 - Bel božič je tu ≥ 2 cm (0–2 cm ima na kartah isto barvo kot kopno), verjetnost ARSO pa je za ≥ 1 cm.
 - `stroj.js`/`stroj.css` sta ročno pisana; po spremembi poženi generator (`?v=`). Test: `tools/test_bozic.mjs` (v `parity.yml`). OG slika: `og/bozicni-casovni-stroj.jpg`.
+
+
+## Živi relief (`/zivi-relief/` in kartica `#relief-card` na naslovnici, 22. 12. 2026)
+
+Črtni relief doline (105 črt, Copernicus GLO-30), obarvan po modelski temperaturi na višini; svetla točka je živa meritev IREICA1.
+
+- **Sklepi so iz `winter_engine.py`** (inverzija, ničta izoterma, meja sneženja), `tools/build_relief_napoved.py` jih zapiše v `zivi-relief/napoved.json`; `relief.js` samo interpolira in riše. Megla je sklep (rosišče, veter, inverzija), pragovi niso preverjeni z opazovanji; meja je lahko nižja kot na `/zima/nad-meglo/` (ustavi se pri prvi plasti, toplejši od dna).
+- **`relief.js` in `stage.css` sta skupna strani in kartici** (`data-compact`: samo trenutna ura, meritev iz `window.__wxObs`, brez lastnih klicev API-ja; naloži ju `loadRelief()` v `app.js` šele blizu zaslona). Cloudflare ju hrani leto dni: po spremembi poženi `python3 tools/generate_zivi_relief_page.py` (pečata `?v=` na strani IN v `index.html`), sicer `test_relief.py` pade.
+- Dnevno v `zima-forecast.yml` (`continue-on-error`). Datoteka ima 54 ur; brez osvežitve stran pove, da je napoved zastarela, relief je takrat siv.
+- `relief.json` je enkraten (`tools/build_relief_lines.py`, ročno). `primeri.json` sta resnična dneva. OG slika `og/zivi-relief.jpg` je ročni posnetek 3. 12. 2026.
+- Barvna lestvica se prilagodi prikazanim 24 uram: iste barve ob različnih dneh ne pomenijo iste temperature.

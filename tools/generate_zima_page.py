@@ -863,6 +863,9 @@ def build_hub_body(data):
     <a class="phenom-card zima-phenom" href="/sonce-v-dolini/" style="{card_style("fog", "")}">
       <span class="ph-icon">{icon_html("fog", 30)}</span>Sonce v dolini
       <div class="ph-count">kdaj res posije</div></a>
+    <a class="phenom-card zima-phenom" href="/zivi-relief/" style="{card_style("fog", "")}">
+      <span class="ph-icon">{icon_html("fog", 30)}</span>Živi relief
+      <div class="ph-count">inverzija na pobočjih</div></a>
     <a class="phenom-card zima-phenom" href="/jutro-v-dolini/" style="{card_style("fog", "")}">
       <span class="ph-icon">{icon_html("fog", 30)}</span>Jutro v dolini
       <div class="ph-count">kdaj se ogreje</div></a>

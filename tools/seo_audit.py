@@ -96,6 +96,7 @@ CORE = {
     "sonce-v-dolini/":           ("monthly", "0.7"),
     "dolzina-dneva/":            ("daily", "0.7"),
     "jutro-v-dolini/":           ("daily",   "0.7"),
+    "zivi-relief/":              ("daily",   "0.7"),   # tools/generate_zivi_relief_page.py (zima-forecast.yml)
     # /mtr/ »Kako nastaja MTR«: kuhinja modela (tools/generate_mtr_page.py, ročno; vsebina je tam).
     "mtr/":                      ("weekly",  "0.6"),
     # Širša slika ozračja (tools/generate_{sinopticna,stratosfera,indeksi,prah}_page.py, atmos-forecast.yml).

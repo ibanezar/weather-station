@@ -206,7 +206,7 @@ FRESHNESS_PAGES = {
     "zima/index.html": 2, "zima/meja-snezenja/index.html": 2, "zima/poledica/index.html": 2,
     "zima/zled/index.html": 2, "zima/kurilni-semafor/index.html": 2, "zima/nad-meglo/index.html": 2,
     "zima/snezna-odeja/index.html": 2, "zima/prevoznost-prelazov/index.html": 2,
-    "snegofili/index.html": 2, "vreme-v-gorah/index.html": 2, "jutro-v-dolini/index.html": 2,
+    "snegofili/index.html": 2, "vreme-v-gorah/index.html": 2, "jutro-v-dolini/index.html": 2, "zivi-relief/index.html": 2,
     "zima/poraba-drv/index.html": 3,
 }
 DATE_MOD_RE = re.compile(r'"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})')

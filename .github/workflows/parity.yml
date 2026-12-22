@@ -28,6 +28,7 @@ on:
       - 'meteogasilec/gasilec.js'
       - 'vodostaj-savinje/reka.js'
       - 'tools/**'
+      - 'zivi-relief/**'
       - '404.html'
       - '.github/workflows/parity.yml'
   push:
@@ -48,6 +49,7 @@ on:
       - 'meteogasilec/gasilec.js'
       - 'vodostaj-savinje/reka.js'
       - 'tools/**'
+      - 'zivi-relief/**'
       - '.github/workflows/parity.yml'
   workflow_dispatch: {}
 
@@ -105,6 +107,9 @@ jobs:
 
       - name: Test zimskih strani po SEO raziskavi (meja sneženja = izoterma − 250 m, naslovi, razmejitev, sneg na Golteh)
         run: python3 tools/test_zima_seo.py
+
+      - name: Test strani Živi relief (sklepi iz winter_engine, megla, velikost reliefa)
+        run: python3 tools/test_relief.py
 
       - name: Test strani Bel božič (delež scenarijev, razredi, zapis, zgodovina, izris)
         run: python3 tools/test_bela_recica.py
