@@ -180,6 +180,13 @@ zv = TB.build_sum(_omh(), "v Lučah", None, _dt.datetime(2026, 12, 22, 21, 5))
 check("povzetek: zvečer brez »danes do večera«", "Danes</strong>" not in zv and "Nocoj" in zv and "Rečici" not in zv)
 check("povzetek: polnoč je 24. ura", "med 23. in 24. uro" in TB.build_sum(_omh(wet=[_dt.datetime(2026, 12, 23)]), "v Lučah", None, n10))
 check("povzetek: premalo ur", TB.build_sum(_omh(n=30), "v Lučah", None, n10) is None)
+
+# Okrešelj (WX-OKR): napoved na višini koče, samo na strani Logarska dolina.
+okr = TB.build_okr(_omh(n=168), n10)
+check("Okrešelj: pet dni in višina", okr.count("<tr><th") == 6 and "1378 m" in okr and "ne meritev" in okr and "ARSO" in okr)
+check("Okrešelj: sneg v tabeli", "24 cm" in TB.build_okr(_omh(n=168, wet=[_dt.datetime(2026, 12, 23, h) for h in range(1, 24)] + [_dt.datetime(2026, 12, 24)], snow=1.0), n10))
+check("Okrešelj: premalo ur", TB.build_okr(_omh(n=40), n10) is None)
+check("Okrešelj: rezervni blok ima oznaki", TB.OKR_START in TB.fallback_okr() and TB.OKR_END in TB.fallback_okr())
 check("povzetek: kraj se ohrani", TB.sum_place(TB.fallback_sum("v Nazarjah")) == TB.sum_place(z) == "v Nazarjah"
       and TB.sum_place("<p>brez</p>") is None)
 

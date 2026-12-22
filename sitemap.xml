@@ -753,6 +753,13 @@
     <image:image><image:loc>https://meteorec.si/og/poplave-2023.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://meteorec.si/blog/zima-2026-2027-el-nino-napoved.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://meteorec.si/og/zima-2026-2027-el-nino-napoved.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://meteorec.si/blog/bela-bozic-zgornja-savinjska-dolina-1027.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -975,13 +982,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://meteorec.si/og/el-nino-2026.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://meteorec.si/blog/zima-2026-2027-el-nino-napoved.html</loc>
-    <lastmod>2026-10-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://meteorec.si/og/zima-2026-2027-el-nino-napoved.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://meteorec.si/blog/16-noci-pod-5-c-slane-se-ni-1021.html</loc>
@@ -1237,7 +1237,7 @@
   </url>
   <url>
     <loc>https://meteorec.si/blog/invazivka-tedenski-pregled-20260920.html</loc>
-    <lastmod>2026-09-28</lastmod>
+    <lastmod>2026-09-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://meteorec.si/og/invazivka-tedenski-pregled-20260920.jpg</image:loc></image:image>
@@ -1272,7 +1272,7 @@
   </url>
   <url>
     <loc>https://meteorec.si/blog/invazivka-tedenski-pregled-20260830.html</loc>
-    <lastmod>2026-09-07</lastmod>
+    <lastmod>2026-08-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://meteorec.si/og/invazivka-tedenski-pregled-20260830.jpg</image:loc></image:image>
@@ -1363,7 +1363,7 @@
   </url>
   <url>
     <loc>https://meteorec.si/blog/invazivka-tedenski-pregled-20260815.html</loc>
-    <lastmod>2026-08-17</lastmod>
+    <lastmod>2026-08-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://meteorec.si/og/invazivka-tedenski-pregled-20260815.jpg</image:loc></image:image>
@@ -1678,7 +1678,7 @@
   </url>
   <url>
     <loc>https://meteorec.si/blog/nevihtni-pas-14-julij-2026.html</loc>
-    <lastmod>2026-07-14</lastmod>
+    <lastmod>2026-07-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://meteorec.si/og/nevihtni-pas-14-julij-2026.jpg</image:loc></image:image>
@@ -1699,7 +1699,7 @@
   </url>
   <url>
     <loc>https://meteorec.si/blog/vroc-julijski-dan-v-zgornji-savinjski-dolini-kaj-pravijo-ste-0712.html</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-07-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://meteorec.si/og/vroc-julijski-dan-v-zgornji-savinjski-dolini-kaj-pravijo-ste-0712.jpg</image:loc></image:image>
@@ -1860,7 +1860,7 @@
   </url>
   <url>
     <loc>https://meteorec.si/blog/nevihte-toca-hudourniki-julij-2026.html</loc>
-    <lastmod>2026-07-08</lastmod>
+    <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://meteorec.si/og/nevihte-toca-hudourniki-julij-2026.jpg</image:loc></image:image>
@@ -1902,7 +1902,7 @@
   </url>
   <url>
     <loc>https://meteorec.si/blog/vremenski-povzetek-maj-2026.html</loc>
-    <lastmod>2026-07-04</lastmod>
+    <lastmod>2026-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://meteorec.si/og/vremenski-povzetek-maj-2026.jpg</image:loc></image:image>

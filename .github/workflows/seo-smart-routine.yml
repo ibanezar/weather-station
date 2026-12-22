@@ -65,6 +65,10 @@ jobs:
         continue-on-error: true
         run: python3 tools/generate_dolzina_dneva_page.py
 
+      - name: Zima doslej (blok v članku o zimi 2026/27)
+        continue-on-error: true
+        run: python3 tools/generate_zima_doslej.py
+
       # llms-full.txt: uvodno besedilo ključnih strani na enem mestu (GEO). Izrezano iz objavljenih HTML strani, zato teče
       # za vsemi generatorji strani; napaka ne sme podreti hub strani.
       - name: llms-full.txt
@@ -77,7 +81,7 @@ jobs:
           git config user.email "bot@meteorec.si"
           # Posamezen `git add` na manjkajočo pot (npr. data/sneg-porocila-dnevno.csv, dokler ni poročil) PREKINE celoten add,
           # `|| true` pa napako požre: od 18. 11. 2026 je zato dnevni tek tiho ne commita ničesar. Zato vsako pot dodamo posebej.
-          for p in klima/ padavine/ temperatura/ teden/ novosti/ novosti.json sitemap-seo.xml sezona/ dolzina-dneva/ llms-full.txt data/sneg-ugibalnik.json data/zmrzal-ugibalnik.json data/sneg-porocila-dnevno.csv zima/poraba-drv/ vreme-za-prireditev/ rojstnodnevno-vreme/; do
+          for p in klima/ padavine/ temperatura/ teden/ novosti/ novosti.json sitemap-seo.xml sezona/ dolzina-dneva/ blog/zima-2026-2027-el-nino-napoved.html llms-full.txt data/sneg-ugibalnik.json data/zmrzal-ugibalnik.json data/sneg-porocila-dnevno.csv zima/poraba-drv/ vreme-za-prireditev/ rojstnodnevno-vreme/; do
             if [ -e "$p" ]; then git add "$p"; fi
           done
           git diff --cached --quiet && echo "Ni sprememb." && exit 0

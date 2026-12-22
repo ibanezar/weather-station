@@ -112,7 +112,7 @@ def daylabel(iso):
     return f"{DAYS_SHORT[d.weekday()]} {d.day}. {MES_ABBR[d.month]}"
 
 
-def fetch_open_meteo(lat=LAT, lon=LON):
+def fetch_open_meteo(lat=LAT, lon=LON, elevation=None):
     """7 dni dnevne napovedi + urna napoved za dano koordinato. None ob napaki."""
     params = urllib.parse.urlencode({
         "latitude": lat, "longitude": lon,
@@ -121,6 +121,7 @@ def fetch_open_meteo(lat=LAT, lon=LON):
         "hourly": "temperature_2m,precipitation,precipitation_probability,wind_speed_10m,snowfall",
         "timezone": "Europe/Ljubljana",
         "forecast_days": 7,
+        **({"elevation": elevation} if elevation is not None else {}),
     })
     url = f"https://api.open-meteo.com/v1/forecast?{params}"
     # 14. 11. 2026: en sam poskus je pri prehodni napaki (SSL handshake timeout, 429) pustil 10 krajevnih strani
@@ -437,6 +438,22 @@ def inject_summaries(station_om, town_oms, now=None):
             print(f"{path}: posodobljen povzetek napovedi.")
 
 
+OKR_PAGE = os.path.join(ROOT, "vreme-logarska-dolina", "index.html")
+OKR_LAT, OKR_LON = 46.3708, 14.5913     # Frischaufov dom na Okrešlju
+
+
+def inject_okreselj(om, now=None):
+    """Napoved za Okrešelj (WX-OKR) na strani Logarska dolina; brez napovedi ostane prejšnja."""
+    html = open(OKR_PAGE, encoding="utf-8").read() if os.path.exists(OKR_PAGE) else ""
+    block = town_blocks.build_okr(om, now or datetime.now(ZoneInfo("Europe/Ljubljana"))) if om else None
+    if not block:
+        return
+    new = town_blocks.replace_block(html, town_blocks.OKR_START, town_blocks.OKR_END, block)
+    if new != html:
+        open(OKR_PAGE, "w", encoding="utf-8").write(new)
+        print(f"{OKR_PAGE}: posodobljena napoved za Okrešelj.")
+
+
 def main():
     dry = "--dry-run" in sys.argv[1:]
     exit_code = 0
@@ -486,6 +503,8 @@ def main():
     if not dry:
         inject_comparison(station_om, town_oms)
         inject_summaries(station_om, town_oms)
+        time.sleep(INTER_TOWN_PAUSE_S)
+        inject_okreselj(fetch_open_meteo(OKR_LAT, OKR_LON, town_blocks.OKR_ELEV))
     return exit_code
 
 

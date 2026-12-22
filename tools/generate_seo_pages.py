@@ -3381,8 +3381,8 @@ def gen_logarska_dolina_page(hist, sitemap_urls):
 
     import town_blocks as TB
     title = "Vreme Logarska dolina danes, po urah in 7 dni"
-    desc = (f"Napoved za Logarsko dolino po urah in za 7 dni: temperatura, padavine in sneg. "
-            f"Modelska napoved za dno doline, za gore pa uradna napoved ARSO.")
+    desc = ("Napoved za Logarsko dolino po urah in za 7 dni ter vreme na Okrešlju po dnevih: temperatura, padavine in sneg. "
+            "Modelska napoved, ne meritev.")
 
     crumbs = [("Meteorec", "/"), ("Vreme Zgornja Savinjska dolina", "/vreme-zgornja-savinjska-dolina/"),
               ("Vreme Logarska dolina", None)]
@@ -3435,8 +3435,8 @@ def gen_logarska_dolina_page(hist, sitemap_urls):
          f'Za gorske razmere (veter, sneg, nevihte, meja sneženja) je pravi vir '
          f'<a href="{ARSO_MOUNTAIN_FORECAST}" rel="nofollow">uradna gorska napoved ARSO</a>, ne dolinska ocena.'),
         ("Kakšno je vreme na Okrešlju?",
-         "Na Okrešlju (krnica nad Logarsko dolino, 1280–1380 m) ni vremenske postaje, zato številke ne "
-         "objavljamo. Splošno pravilo: temperatura pade za približno 0,6 °C na vsakih 100 m višine, torej "
+         "Na Okrešlju (krnica nad Logarsko dolino, 1280–1380 m) nimamo vremenske postaje, zato je na tej strani "
+         "modelska napoved po dnevih za višino Frischaufovega doma. Splošno pravilo: temperatura pade za približno 0,6 °C na vsakih 100 m višine, torej "
          "je tam okvirno 5–6 °C hladneje kot v Rečici (366 m), veter in sneg pa sta lahko povsem drugačna. "
          "Za pohod glej uradno gorsko napoved ARSO."),
         ("Kje izvira reka Savinja?",
@@ -3470,6 +3470,7 @@ def gen_logarska_dolina_page(hist, sitemap_urls):
 {cta}
 {_forecast_markers('Logarska dolina')[0]}
 {_forecast_markers('Logarska dolina')[1]}
+{TB.fallback_okr()}
 {nearest}
 {faq_html}
   <p class="muted-note">Vir: meteorološka postaja IREICA1, Rečica ob Savinji ({ELEV} m n. m.). Za gorske
