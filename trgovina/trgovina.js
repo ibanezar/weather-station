@@ -175,7 +175,7 @@
   }
   function add(t) { items.push(String(t)); save(); list(); $('dlg').showModal(); }
   document.querySelectorAll('[data-add]').forEach(function (b) { b.addEventListener('click', function () { add(b.dataset.add); }); });
-  document.querySelectorAll('.tee').forEach(function (f) { f.addEventListener('submit', function (e) { e.preventDefault(); add('Majica, ' + f.b.value + ', ' + f.s.value); }); });
+  document.querySelectorAll('.tee').forEach(function (f) { f.addEventListener('submit', function (e) { e.preventDefault(); add(f.dataset.n + ', ' + f.b.value + ', ' + f.s.value); }); });
   $('f').addEventListener('submit', function (e) { e.preventDefault(); var q = new FormData(this); add('Plakat ' + cur.date + ($('n').value.trim() ? ' »' + $('n').value.trim() + '«' : '') + ', ' + q.get('v') + ', ' + q.get('o')); });
   $('bag').addEventListener('click', function () { list(); $('dlg').showModal(); }); $('close').addEventListener('click', function () { $('dlg').close(); });
   save();
