@@ -513,8 +513,10 @@ def art_bozic(c):
         ]),
         USE_NOTE,
     ]
-    title = "Bel božič v Savinjski dolini: kako pogost je?"
-    desc = "Na Črnivcu je bil sneg na božič v 2 od 5 let, v Rečici je bil hladen padavinski dan v 2 od 7. Podatki postaje in ARSO za zadnje božiče."
+    # 22. 12. 2026: objavljeni članek ima na vrhu blok bozic-napoved (piše ga generate_bela_recica_page.py) in ročno popravljen
+    # razdelek »letos«; ponovni zagon tega generatorja bi oboje povozil.
+    title = "Bel božič: bo letos sneg? Napoved in prejšnja leta"
+    desc = "Ali bo letos bel božič? Napoved snežne odeje za 24., 25. in 26. december v petih krajih po Sloveniji in kako pogost je bil sneg na božič v zadnjih letih."
     return dict(
         slug="bela-bozic-zgornja-savinjska-dolina-1027", title=title, desc=desc, og_title="Bel božič\nv Savinjski dolini",
         tags=["bel božič", "božič", "sneg", "zima", "podatki"], og_photo="misty-valley", accent="#22d3ee", lead=lead,

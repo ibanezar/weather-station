@@ -18,6 +18,7 @@ import html as _html
 import json
 import math
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -597,6 +598,65 @@ def page(body, title, desc, today):
     return seo.page_shell(title, desc, URL, schema, body)
 
 
+# ── Napoved v članku o belem božiču ──────────────────────────────────────────
+
+ARTICLE = os.path.join(ROOT, "blog", "bela-bozic-zgornja-savinjska-dolina-1027.html")
+ART_RE = re.compile(r"(<!-- bozic-napoved:start[^>]*-->\n).*?([ \t]*<!-- bozic-napoved:end -->)", re.S)
+
+
+def article_block(places_res, year, today):
+    """Napoved za vrh članka: poved in tabela po krajih. Brez podatka za 25. 12. vrne None."""
+    p25 = [(n, r["days"][25]["p_cover"]) for n, r in places_res if r["days"][25]["p_cover"] is not None]
+    if not p25:
+        return None
+    lo, hi = min(p for _, p in p25), max(p for _, p in p25)
+    if hi < 0.05:
+        s = "Po nižinah bel božič ni verjeten."
+    elif lo >= 0.5:
+        s = "Po nižinah je bel božič verjeten."
+    elif hi < 0.25:
+        s = "Po nižinah je bel božič malo verjeten."
+    else:
+        s = "Po nižinah je bel božič možen, ni pa zanesljiv."
+    rng = pct(hi) if pct(lo) == pct(hi) else f"od {round(lo * 100)} do {pct(hi)}"
+    d = places_res[0][1]["days"][25]
+    temp = (f" V Rečici ob Savinji kaže na božič od {deg(d['tmin'][1])} do {deg(d['tmax'][1])} °C." if d["tmin"] and d["tmax"] else "")
+    rows = "".join(f"<tr><td>{esc(n)}</td>" + "".join(f"<td>{esc(pct(r['days'][dd]['p_cover']))}</td>" for dd in DAYS) + "</tr>"
+                   for n, r in places_res)
+    return (f'    <h2 id="napoved">Bo na božič {year} sneg?</h2>\n'
+            f"    <p><strong>{s}</strong> Vsaj 1 cm snežne odeje ima na božično jutro {rng} napovednih scenarijev v petih krajih spodaj.{temp}</p>\n"
+            '<div class="zt" tabindex="0" role="region" aria-label="Verjetnost snežne odeje po krajih"><table style="min-width:0"><thead><tr><th>Kraj</th>'
+            + "".join(f"<th>{dd}. 12.</th>" for dd in DAYS) + f"</tr></thead><tbody>{rows}</tbody></table></div>\n"
+            f'<p class="zt-note">V tabeli je delež scenarijev s snežno odejo ob 7. uri. Osveženo {today.day}. {today.month}. {today.year}. Ansambla ECMWF in GFS (Open-Meteo). To je modelski približek za nižine, ne uradna napoved. '
+            'Podrobno za Rečico: <a href="/bela-recica/" style="color:var(--blue)">Bel božič v Rečici</a>. Za gore: <a href="/snegofili/" style="color:var(--blue)">Snegofili</a>.</p>\n')
+
+
+def article_archive():
+    return ('    <p id="napoved"><strong>Napoved za božič je tu od 14. do 26. decembra.</strong> Zunaj tega obdobja ostane pregled prejšnjih let; '
+            'za sneg v vašem kraju od leta 1961 glejte <a href="/bozicni-casovni-stroj/" style="color:var(--blue)">Božični časovni stroj</a>.</p>\n')
+
+
+def patch_article(html, block, today=None):
+    """Zamenja blok; `today` (samo ob napovedi) osveži tudi dateModified."""
+    if not block or not ART_RE.search(html):
+        return html
+    out = ART_RE.sub(lambda m: m.group(1) + block + m.group(2), html, count=1)
+    if today and out != html:
+        out = re.sub(r'("dateModified": *")[^"]*', lambda m: m.group(1) + today.isoformat(), out, count=1)
+    return out
+
+
+def update_article(block, today=None):
+    if not os.path.exists(ARTICLE):
+        return
+    old = open(ARTICLE, encoding="utf-8").read()
+    new = patch_article(old, block, today)
+    if new != old:
+        with open(ARTICLE, "w", encoding="utf-8") as f:
+            f.write(new)
+        print("  → članek o belem božiču: napoved osvežena")
+
+
 def main():
     today = today_lj()
     rows = build_history(today)
@@ -623,7 +683,9 @@ def main():
         places_res = [(n, analyze_place(bm, year)) for n, bm in by_place if any(m in bm for m in DEPTH_MODELS)]
         series = fan(rec)
         body = build_forecast_body(places_res, series, rows, year, today)
+        update_article(article_block(places_res, year, today), today)
     else:
+        update_article(article_archive())
         title = "Bel božič v Rečici: zgodovina snega na božič"
         desc = "Kolikokrat je bilo na božič v Zgornji Savinjski dolini sneg? Višina snežne odeje po letih (ARSO) in vreme, ki ga je izmerila postaja v Rečici."
         body = build_archive_body(rows, today)
