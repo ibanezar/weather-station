@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Radar v 3D · Laboratorij Meteorec</title>
+<link rel="stylesheet" href="/fonts/fonts.css?v=c490d62a">
+<link rel="stylesheet" href="/zivi-relief/relief.css">
+<style>
+main{background:linear-gradient(180deg,#0a1730,#071123 520px,#050c18)}
+#r3-oder{position:relative;height:clamp(330px,44vw,640px);overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+#r3-oder:active{cursor:grabbing}
+#r3-oder:focus-visible{outline-offset:-4px}
+#r3-cv{display:block;width:100%;height:100%}
+.r3-n{position:absolute;left:0;top:0;font-size:13px;line-height:1;color:#e8eefb;white-space:nowrap;pointer-events:none;text-shadow:0 0 4px #071123,0 0 4px #071123,0 0 8px #071123}
+.r3-n::before{content:"";position:absolute;left:-2.5px;top:-2.5px;width:5px;height:5px;border-radius:50%;background:#e8eefb}
+.r3-n{text-indent:8px;margin-top:-6px}.r3-n::before{top:4px}
+.r3-n.rec{color:#ffd98a;font-weight:700;font-size:15px;margin:-20px 0 0 -62px;text-indent:0}.r3-n.rec::before,.r3-n.mer::before{display:none}
+.r3-n.mer{color:#ffd98a;font-size:12px}
+#r3-izmisljeno{position:absolute;left:20px;top:14px;background:#ffd98a;color:#0a1428;font-weight:700;font-size:14px;line-height:1;padding:8px 11px;border-radius:7px}
+#r3-ura{font-weight:600;font-variant-numeric:tabular-nums;min-height:1.55em}
+.r3-lg{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:8px 0 4px}.r3-lg i{flex:1}
+#r3-play svg{width:20px;height:20px}#r3-play[data-igra="1"] .p,#r3-play:not([data-igra="1"]) .s{display:none}
+#r3-op{min-height:3.1em}
+@media(max-width:760px){#r3-oder{height:300px}.r3-n.sirse{display:none}.r3-n{font-size:12.5px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="/"><span>Meteo<b>rec</b></span></a><nav><a href="/lab/">Laboratorij</a></nav></header>
+<main>
+<div class="head">
+  <h1>Radar v 3D</h1>
+  <p class="verdict" id="r3-opis" role="status">Nalagam teren.</p>
+</div>
+<div id="r3-oder" tabindex="0" role="img" aria-label="Slovenija iz črt, padavine kot barvne zavese. S puščicama levo in desno zavrtite pogled.">
+  <canvas id="r3-cv"></canvas>
+  <span id="r3-izmisljeno" hidden>Izmišljena nevihta</span>
+</div>
+<div class="panel">
+  <div class="time">
+    <button class="play" id="r3-play" type="button" aria-label="Predvajaj" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path class="p" d="M5 2.5v15l12-7.5z"/><path class="s" d="M4 3h4.5v14H4zM11.5 3H16v14h-4.5z"/></svg></button>
+    <div class="track"><label for="r3-cas" id="r3-ura">&nbsp;</label><input type="range" id="r3-cas" min="0" max="12" step="any" value="12" disabled></div>
+  </div>
+  <div class="legend">
+    <span class="lg-name">Jakost padavin (mm/h, ocena)</span>
+    <div class="r3-lg" aria-hidden="true"><i style="background:#5a96ff"></i><i style="background:#3278ff"></i><i style="background:#005aeb"></i><i style="background:#00a0e6"></i><i style="background:#00c8b4"></i><i style="background:#28cd46"></i><i style="background:#82dc00"></i><i style="background:#d2e600"></i><i style="background:#ffc800"></i><i style="background:#ff9600"></i><i style="background:#ff5a00"></i><i style="background:#e11414"></i><i style="background:#af003c"></i><i style="background:#be00be"></i></div>
+    <div class="lg-num"><span style="left:0">0,1</span><span style="left:21.4%">1</span><span style="left:42.9%">5</span><span style="left:64.3%">20</span><span style="left:100%">120</span></div>
+  </div>
+  <div class="modes" role="group" aria-label="Kaj prikaže">
+    <button type="button" data-nacin="posnetek" aria-pressed="true">Dež 22. decembra</button>
+    <button type="button" data-nacin="zivo" aria-pressed="false">Zadnja ura v živo</button>
+    <button type="button" data-nacin="nevihta" aria-pressed="false">Izmišljena nevihta</button>
+  </div>
+  <p class="note" id="r3-op"></p>
+</div>
+<div class="about">
+  <h2>Kaj pomeni višina</h2>
+  <p>Zavesa sega od tal do najvišje točke, kjer radar še vidi padavine. To ni vrh oblaka: nad njo je lahko še oblak, iz katerega nič ne pada. Rumeni drog nad Rečico kaže 5 in 10 km.</p>
+  <p>Višina je groba. Radarski snopi so nad nami 1 do 3 km narazen, najnižji je približno 2,4 km visoko, zato nizkih padavin pod njim radar ne izmeri. Višine terena in zaves so petkrat poudarjene.</p>
+  <p class="src">Radar: ARSO in EUMETNET OPERA / Open Radar Data (CC BY 4.0), obdelava Meteorec. Relief: Copernicus GLO-90 DEM, © DLR e.V. 2010–2014 in © Airbus Defence and Space GmbH 2014–2018. Prikaz ni uradno opozorilo.</p>
+</div>
+</main>
+<script src="radar3d.js" defer></script>
+</body>
+</html>
