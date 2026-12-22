@@ -1,4 +1,4 @@
-/* Radar v 3D (prototip): Slovenija iz črt, padavine kot zavese od tal do vrha radarskega odboja.
+/* Radar v 3D (/radar-3d/ in kartica na naslovnici): Slovenija iz črt, padavine kot zavese od tal do vrha radarskega odboja.
    Podatki: teren.json in posnetek.json (tools/build_radar3d.py), »zdaj« iz api.meteorec.si/radar-composite.
    Višina zavese je samo tam, kjer jo je radar izmeril; drugje je obarvana le črta terena. */
 (() => {
@@ -11,8 +11,10 @@
   const KRAJI = [['Ljubljana', 14.506, 46.051, 0], ['Maribor', 15.646, 46.554, 0], ['Koper', 13.73, 45.548, 0], ['Novo mesto', 15.169, 45.804, 1], ['Triglav', 13.837, 46.378, 1], ['Murska Sobota', 16.166, 46.662, 1]];
   const RECICA = [14.9211, 46.3258];
 
-  const $ = (id) => document.getElementById(id);
-  const cv = $('r3-cv'), oder = $('r3-oder'), ctx = cv.getContext('2d');
+  // Kartica na naslovnici (data-compact) nima drsnika, izbire in razlage: manjkajoči element nadomesti prazen, ki ni v strani.
+  const DIR = '/radar-3d/', nadom = {};
+  const $ = (id) => document.getElementById(id) || (nadom[id] ||= document.createElement(id === 'r3-cas' ? 'input' : 'span'));
+  const cv = $('r3-cv'), oder = $('r3-oder'), kartica = oder.hasAttribute('data-compact'), ctx = cv.getContext('2d');
   const mirno = matchMedia('(prefers-reduced-motion:reduce)').matches;
   let T, SLO, NX, NY, tx, ty, okvirji = [], pos = 0, igra = false, nacin = null, zasuk = ZASUK0;
   let sx, sy, W = 0, H = 0, dpr = 1, kam = null, raf = 0;
@@ -143,7 +145,7 @@
   let lonlat;
   const json = async (u) => { const r = await fetch(u, { cache: 'no-cache' }); if (!r.ok) throw new Error(u + ' HTTP ' + r.status); return r.json(); };
   async function teren() {
-    const [d, p] = await Promise.all([json('teren.json'), json('slovenija.json')]);
+    const [d, p] = await Promise.all([json(DIR + 'teren.json'), json(DIR + 'slovenija.json')]);
     NX = d.nx; NY = d.ny; lonlat = d; T = new Float32Array(NX * NY); SLO = new Uint8Array(NX * NY); sx = new Float32Array(NX * NY); sy = new Float32Array(NX * NY);
     tx = []; ty = [];
     for (let r = 0; r < NY; r++) {
@@ -158,7 +160,7 @@
     }
   }
   async function posnetek() {
-    const d = await json('posnetek.json');
+    const d = await json(DIR + 'posnetek.json');
     return d.okvirji.map((o) => {
       const j = new Float32Array(NX * NY), v = new Float32Array(NX * NY); let i = 0;
       o.i.forEach((k, n) => { i += k; j[i] = parseInt(o.j[n], 16); v[i] = o.v[n] * d.qv; });
@@ -186,6 +188,7 @@
     const out = [];
     for (const s of slike) {
       if (!s) continue;
+      await new Promise((da) => setTimeout(da));          // vmes pusti dihati glavni niti
       const w = c2.width = s.im.naturalWidth, h = c2.height = s.im.naturalHeight; g.clearRect(0, 0, w, h); g.drawImage(s.im, 0, 0);
       const px = g.getImageData(0, 0, w, h).data, j = new Float32Array(NX * NY);
       for (let r = 0; r < NY; r++) {
@@ -226,7 +229,7 @@
 
   const VIRI = {
     posnetek: { nalozi: posnetek, opis: (s) => `Resnične padavine 22. decembra 2026. Vrh odboja nad Slovenijo sega do ${s.vrh}\u00a0km, ob nevihtah poleti seže tudi nad 12 km.`, op: 'Jakost: evropski kompozit OPERA. Višina: hrvaški radarji in madžarski radar Pogányvár; slovenski v odprtem arhivu niso na voljo. Kjer višine ni, je obarvana samo črta terena.' },
-    zivo: { nalozi: zivo, opis: (s) => s.mokrih ? `Zadnja slika je z ${ura(s.cas)}. Padavine pokrivajo ${s.delez < 1 ? 'manj kot 1' : 'približno ' + Math.round(s.delez)} % Slovenije${s.vrh ? `, najvišje segajo do ${s.vrh}\u00a0km` : ''}.` : `Zadnja slika je z ${ura(s.cas)}. Nad Slovenijo radar ne vidi padavin.`, op: () => okvirji.length && !okvirji[okvirji.length - 1].h ? 'Živa slika našega radarja (ARSO in OPERA). Višine trenutno niso na voljo, zato so padavine narisane na tleh.' : 'Lega in jakost: naš radar (ARSO in OPERA). Višina: hrvaški radarji in madžarski radar Pogányvár, nova slika vsakih 5 minut. Kjer višine ni, je obarvana samo črta terena.' },
+    zivo: { nalozi: zivo, opis: (s) => s.mokrih ? `Zadnja slika je z ${ura(s.cas)}. Padavine pokrivajo ${s.delez < 1 ? 'manj kot 1' : 'približno ' + Math.round(s.delez)} % Slovenije${s.vrh ? `, najvišje segajo do ${s.vrh}\u00a0km` : ''}.` : `Zadnja slika je z ${ura(s.cas)}. Nad Slovenijo radar ne vidi padavin.${kartica ? '' : ' Kako je videti dež, pokaže gumb »Dež 22. decembra«.'}`, op: () => okvirji.length && !okvirji[okvirji.length - 1].h ? 'Živa slika našega radarja (ARSO in OPERA). Višine trenutno niso na voljo, zato so padavine narisane na tleh.' : 'Lega in jakost: naš radar (ARSO in OPERA). Višina: hrvaški radarji in madžarski radar Pogányvár, nova slika vsakih 5 minut. Kjer višine ni, je obarvana samo črta terena.' },
     nevihta: { nalozi: async () => nevihta(), opis: () => 'Izmišljena poletna nevihta z oblakom do 13\u00a0km. Samo za ogled, kako bi bilo videti.', op: 'To niso podatki. Nevihta je izračunana v brskalniku in ne ustreza nobenemu resničnemu dnevu.' },
   };
   const ura = (d) => d.toLocaleTimeString('sl-SI', { hour: 'numeric', minute: '2-digit', timeZone: 'Europe/Ljubljana' }).replace(':', '.');
@@ -250,7 +253,7 @@
     const korak = (t) => {
       if (!igra) return; const dt = Math.max(0, Math.min(120, t - prej)); prej = t;
       if (vidno && !document.hidden) {
-        if (pos >= okvirji.length - 1) { stoj += dt; if (stoj > 1400) { stoj = 0; pos = 0; } } else pos = Math.min(okvirji.length - 1, pos + dt / 420);
+        if (pos >= okvirji.length - 1) { stoj += dt; if (kartica) { predvajaj(false); return; } if (stoj > 1400) { stoj = 0; pos = 0; } } else pos = Math.min(okvirji.length - 1, pos + dt / 420);
         kazi();
       }
       requestAnimationFrame(korak);
@@ -270,10 +273,20 @@
     okvirji = shramba[n]; pos = okvirji.length - 1; $('r3-cas').max = pos; $('r3-play').disabled = $('r3-cas').disabled = pos < 1;
     const op = VIRI[n].op; $('r3-op').textContent = typeof op === 'function' ? op() : op;
     $('r3-opis').textContent = VIRI[n].opis(stanje()); kazi();
-    if (n === 'zivo') setTimeout(() => { delete shramba.zivo; }, 300000);
-    if (!mirno) { pos = 0; predvajaj(true); }
-    document.body.dataset.r3 = n;
+    if (!mirno && okvirji.some((f) => f.j.some((x) => x >= 1))) { pos = 0; predvajaj(true); }
+    oder.dataset.nalozeno = n;
   }
+
+  // Živa slika se na 5 minut osveži sama, če jo kdo gleda; predvajanja ne prekine, ob napaki ostane prejšnja.
+  setInterval(async () => {
+    if (nacin !== 'zivo') { delete shramba.zivo; return; }
+    if (!vidno || document.hidden || igra) return;
+    const nova = await zivo().catch(() => null);
+    if (!nova || nacin !== 'zivo' || igra) return;
+    const naKoncu = pos >= okvirji.length - 1;
+    shramba.zivo = okvirji = nova; $('r3-cas').max = nova.length - 1; pos = naKoncu ? nova.length - 1 : Math.min(pos, nova.length - 1);
+    $('r3-play').disabled = $('r3-cas').disabled = nova.length < 2; $('r3-opis').textContent = VIRI.zivo.opis(stanje()); $('r3-op').textContent = VIRI.zivo.op(); kazi();
+  }, 300000);
 
   // ── Dotik: levo in desno zavrti pogled, navpično ostane pomik strani ──
   let prijem = null;
@@ -287,7 +300,7 @@
   document.querySelectorAll('[data-nacin]').forEach((b) => b.addEventListener('click', () => izberi(b.dataset.nacin)));
   new IntersectionObserver((v) => { vidno = v[0].isIntersecting; }).observe(oder);
 
-  teren().then(() => { pripraviNapise(); velikost(); new ResizeObserver(velikost).observe(oder); return izberi(new URLSearchParams(location.search).get('nacin') in VIRI ? new URLSearchParams(location.search).get('nacin') : 'posnetek'); })
+  teren().then(() => { pripraviNapise(); velikost(); new ResizeObserver(velikost).observe(oder); const q = new URLSearchParams(location.search).get('nacin'); return izberi(!kartica && q in VIRI ? q : 'zivo'); })
     .catch(() => { $('r3-opis').textContent = 'Terena ni mogoče naložiti. Osvežite stran.'; });
   window.__r3 = { postavi: (p, z) => { predvajaj(false); pos = p; if (z != null) obrni(z); kazi(); }, get n() { return okvirji.length; }, meri: () => { const t = performance.now(); for (let i = 0; i < 10; i++) narisi(); return (performance.now() - t) / 10; } };
 })();

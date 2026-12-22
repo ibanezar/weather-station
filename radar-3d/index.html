@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N2B38HHG');</script>
+<!-- End Google Tag Manager -->
+<meta charset="UTF-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LE8PJ1HR8B"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-LE8PJ1HR8B');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar padavin v 3D: kako visoko segajo padavine | Meteorec</title>
+<link rel="canonical" href="https://meteorec.si/radar-3d/">
+<link rel="alternate" hreflang="sl" href="https://meteorec.si/radar-3d/">
+<link rel="alternate" hreflang="x-default" href="https://meteorec.si/radar-3d/">
+<meta name="description" content="Padavine nad Slovenijo zadnjo uro v 3D: barva pove, kako močno pada, višina zavese pa, kako visoko sega radarski odboj. Nova slika vsakih 5 minut.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Filip Eremita">
+<meta name="theme-color" content="#081428">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://meteorec.si/radar-3d/">
+<meta property="og:site_name" content="Meteorec">
+<meta property="og:title" content="Radar padavin v 3D: kako visoko segajo padavine">
+<meta property="og:description" content="Padavine nad Slovenijo zadnjo uro v 3D: barva pove, kako močno pada, višina zavese pa, kako visoko sega radarski odboj. Nova slika vsakih 5 minut.">
+<meta property="og:image" content="https://meteorec.si/og/radar-3d.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="sl_SI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Radar padavin v 3D: kako visoko segajo padavine">
+<meta name="twitter:description" content="Padavine nad Slovenijo zadnjo uro v 3D: barva pove, kako močno pada, višina zavese pa, kako visoko sega radarski odboj. Nova slika vsakih 5 minut.">
+<meta name="twitter:image" content="https://meteorec.si/og/radar-3d.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","@id":"https://meteorec.si/radar-3d/","name":"Radar padavin v 3D: kako visoko segajo padavine","description":"Padavine nad Slovenijo zadnjo uro v 3D: barva pove, kako mo\u010dno pada, vi\u0161ina zavese pa, kako visoko sega radarski odboj. Nova slika vsakih 5 minut.","url":"https://meteorec.si/radar-3d/","image":"https://meteorec.si/og/radar-3d.jpg","inLanguage":"sl","isPartOf":{"@id":"https://meteorec.si/#website"},"about":{"@type":"Place","name":"Rečica ob Savinji","sameAs":["https://www.wikidata.org/wiki/Q969326", "https://en.wikipedia.org/wiki/Re%C4%8Dica_ob_Savinji"],"geo":{"@type":"GeoCoordinates","latitude":46.325779,"longitude":14.921137,"elevation":366}},"datePublished":"2026-12-22","dateModified":"2026-12-22"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Meteorec","item":"https://meteorec.si/"},{"@type":"ListItem","position":2,"name":"Radar v 3D"}]}
+</script>
+<link rel="stylesheet" href="/fonts/fonts.css?v=c490d62a">
+<link rel="stylesheet" href="/zivi-relief/relief.css?v=d1e9db4d">
+<link rel="stylesheet" href="/radar-3d/stage.css?v=41f4a531">
+<link rel="stylesheet" href="/radar-3d/radar3d.css?v=333f469a">
+<script src="/radar-3d/radar3d.js?v=f88dd43e" defer></script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N2B38HHG"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<header class="top">
+  <a class="logo" href="/"><img src="/logo.svg" width="30" height="30" alt=""><span>Meteo<b>rec</b></span></a>
+  <nav aria-label="Glavna navigacija"><a href="/">Vreme v živo</a><a href="/nevihte/">Nevihte</a></nav>
+</header>
+<main>
+  <div class="head">
+    <nav class="crumbs" aria-label="Drobtine"><a href="/">Meteorec</a> › <span aria-current="page">Radar v 3D</span></nav>
+    <h1>Radar v 3D</h1>
+    <p class="verdict" id="r3-opis" role="status">Nalagam radarske slike.</p>
+  </div>
+
+  <div class="r3-oder" id="r3-oder" tabindex="0" role="img" aria-label="Slovenija iz črt, padavine kot barvne zavese. S puščicama levo in desno zavrtite pogled.">
+    <canvas id="r3-cv"></canvas>
+    <span id="r3-izmisljeno" hidden>Izmišljena nevihta</span>
+  </div>
+
+  <div class="panel">
+    <div class="time">
+      <button class="play r3-play" id="r3-play" type="button" aria-label="Predvajaj" disabled><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path class="p" d="M5 2.5v15l12-7.5z"/><path class="s" d="M4 3h4.5v14H4zM11.5 3H16v14h-4.5z"/></svg></button>
+      <div class="track"><label for="r3-cas" id="r3-ura">&nbsp;</label><input type="range" id="r3-cas" min="0" max="12" step="any" value="12" disabled></div>
+    </div>
+    <div class="legend">
+      <span class="lg-name">Jakost padavin (mm/h, ocena)</span>
+      <div class="r3-lg" aria-hidden="true"><i style="background:#5a96ff"></i><i style="background:#3278ff"></i><i style="background:#005aeb"></i><i style="background:#00a0e6"></i><i style="background:#00c8b4"></i><i style="background:#28cd46"></i><i style="background:#82dc00"></i><i style="background:#d2e600"></i><i style="background:#ffc800"></i><i style="background:#ff9600"></i><i style="background:#ff5a00"></i><i style="background:#e11414"></i><i style="background:#af003c"></i><i style="background:#be00be"></i></div>
+      <div class="lg-num"><span style="left:0">0,1</span><span style="left:21.4%">1</span><span style="left:42.9%">5</span><span style="left:64.3%">20</span><span style="left:100%">120</span></div>
+    </div>
+    <div class="modes" role="group" aria-label="Kaj prikaže">
+      <button type="button" data-nacin="zivo" aria-pressed="true">Zadnja ura v živo</button>
+      <button type="button" data-nacin="posnetek" aria-pressed="false">Dež 22. decembra</button>
+      <button type="button" data-nacin="nevihta" aria-pressed="false">Izmišljena nevihta</button>
+    </div>
+    <p class="note" id="r3-op"></p>
+  </div>
+
+  <section class="about">
+    <h2>Kaj pomeni višina</h2>
+    <p>Zavesa sega od tal do najvišje točke, kjer radar še vidi padavine. To <strong>ni vrh oblaka</strong>: nad njo je lahko še oblak, iz katerega nič ne pada. Pozimi padavine navadno segajo le nekaj kilometrov visoko, poletna nevihta pa lahko preseže 10 km. Rumeni drog nad Rečico ob Savinji kaže 5 in 10 km.</p>
+    <p>Višina je groba. Radarski snopi so nad Rečico 1 do 3 km narazen, najnižji je približno 2,4 km visoko, zato nizkih padavin pod njim radar ne izmeri. Kjer višine ni, je obarvana samo črta terena. Višine terena in zaves so petkrat poudarjene.</p>
+    <h2>Od kod so podatki</h2>
+    <p>Lego in jakost da isti radar kot na <a href="/">naslovnici</a>: ARSO nad Slovenijo in evropski kompozit OPERA okrog nje. Višino izračunam iz posnetkov treh hrvaških radarjev in madžarskega radarja Pogányvár, ker slovenskih prostorskih posnetkov v evropskem odprtem arhivu ni.</p>
+    <p>Radar snega in dežja ne loči, jakost v mm/h pa je ocena za dež. Včasih vidi tudi motnjo, ki ni padavina.</p>
+    <p class="src">Vir: ARSO in EUMETNET OPERA / Open Radar Data (CC BY 4.0), obdelava Meteorec. Relief: Copernicus GLO-90 DEM, © DLR e.V. 2010–2014 in © Airbus Defence and Space GmbH 2014–2018. To ni uradno opozorilo; za ukrepanje veljata ARSO in URSZR.</p>
+    <noscript><p>Za prikaz je potreben JavaScript. Trenutno vreme je na <a href="/">naslovnici</a>.</p></noscript>
+    <p>Sorodno: <a href="/nevihte/">nevihte</a>, <a href="/padavine-karta/">padavinska karta</a>, <a href="/zivi-relief/">živi relief doline</a>.</p>
+  </section>
+</main>
+  <footer class="site-foot">
+    <span>© 2026 Meteorec · Rečica ob Savinji</span>
+    <span><a href="/">Vreme v živo</a> · <a href="/blog/">Blog</a> · <a href="/vreme/">Arhiv</a> · <a href="/vreme/mesec/">Po mesecih</a> · <a href="/podatki/">Podatki</a> · <a href="/vreme-recica-ob-savinji/">Vreme Rečica ob Savinji</a> · <a href="/vreme-zgornja-savinjska-dolina/">Vreme Zgornja Savinjska dolina</a> · <a href="/tocnost-napovedi/">Točnost napovedi</a></span>
+  </footer>
+</body>
+</html>

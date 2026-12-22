@@ -1,0 +1,13 @@
+/* Oder »Radarja v 3D«: skupno za /radar-3d/ in kartico na naslovnici (višino določi stran, da ob nalaganju ni skoka). */
+.r3-oder{font-family:Inter,'Inter Fallback',system-ui,sans-serif;position:relative;overflow:hidden;width:100%;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.r3-oder:active{cursor:grabbing}
+.r3-oder:focus-visible{outline-offset:-4px}
+.r3-oder canvas{display:block;width:100%;height:100%}
+.r3-n{position:absolute;left:0;top:0;font-size:13px;line-height:1;color:#e8eefb;white-space:nowrap;pointer-events:none;text-shadow:0 0 4px #071123,0 0 4px #071123,0 0 8px #071123;text-indent:8px;margin-top:-6px}
+.r3-n::before{content:"";position:absolute;left:-2.5px;top:4px;width:5px;height:5px;border-radius:50%;background:#e8eefb}
+.r3-n.rec{color:#ffd98a;font-weight:700;font-size:15px;margin:-20px 0 0 -62px;text-indent:0}
+.r3-n.mer{color:#ffd98a;font-size:12px}
+.r3-n.rec::before,.r3-n.mer::before{display:none}
+.r3-play svg{display:block;fill:currentColor}
+.r3-play[data-igra="1"] .p,.r3-play:not([data-igra="1"]) .s{display:none}
+@media(max-width:760px){.r3-n.sirse{display:none}.r3-n{font-size:12.5px}}

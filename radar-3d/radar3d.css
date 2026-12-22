@@ -1,0 +1,8 @@
+/* /radar-3d/: dopolnilo k zivi-relief/relief.css (glava, plošča, gumbi, besedilo so skupni). */
+main{background:linear-gradient(180deg,#0a1730,#071123 520px,#050c18)}
+.r3-oder{height:clamp(330px,44vw,640px)}
+#r3-izmisljeno{position:absolute;left:20px;top:14px;background:#ffd98a;color:#0a1428;font-weight:700;font-size:14px;line-height:1;padding:8px 11px;border-radius:7px}
+#r3-ura{min-height:1.55em}
+.r3-lg{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:8px 0 4px}.r3-lg i{flex:1}
+#r3-op{min-height:3.1em}
+@media(max-width:760px){.r3-oder{height:300px}}

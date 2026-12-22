@@ -11499,8 +11499,11 @@ async function fetchHeroPm(){
   }catch(e){if(sub)sub.textContent='meritev ni dosegljiva';console.warn('PM2,5 Varpolje:',e);}
 }
 // Kartica »Živi relief«: koda in podatki (~40 kB stisnjeno) se naložijo šele, ko je kartica blizu zaslona. Meritev dobi iz window.__wxObs.
-function loadRelief(){
-  const c=document.getElementById('relief-card');if(!c)return;
+// Isto velja za kartico »Radar v 3D« (~35 kB + zadnja ura radarskih slik).
+function loadRelief(){_loadStage('relief-card');}
+function loadRadar3d(){_loadStage('radar3d-card');}
+function _loadStage(id){
+  const c=document.getElementById(id);if(!c)return;
   const l=document.createElement('link');l.rel='stylesheet';l.href=c.dataset.css;
   l.onload=()=>{const s=document.createElement('script');s.src=c.dataset.js;document.head.appendChild(s);};
   document.head.appendChild(l);
@@ -18888,6 +18891,7 @@ async function init(){
     runAdvancedOnly(()=>fetchHeroValley());
     runAdvancedOnly(()=>fetchHeroPm());
     runAdvancedOnly(()=>_whenVisible('relief','relief-card',loadRelief));
+    runAdvancedOnly(()=>_whenVisible('radar3d','radar3d-card',loadRadar3d));
   },800);
 
   // ── Wave 3: secondary widgets (2.5 s) ──
