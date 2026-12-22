@@ -3,7 +3,7 @@
 tools/build_relief_lines.py — ROČNO, enkratno: črte reliefa za »Živi relief« (zivi-relief/relief.json).
 
 Geometrija (kamera, črte, vrhovi) je UVOŽENA iz tools/build_meteorec_cover.py, da sta slika za Facebook in stran
-isti relief. Brskalnik DEM-a ne prenaša: dobi višine 105 črt, zaokrožene na 2 m in zapisane kot razlike med
+isti relief. Brskalnik DEM-a ne prenaša: dobi višine 180 prerezov, zaokrožene na 1 m in zapisane kot razlike med
 sosednjima točkama. Izhod je commitan; znova ga poženi samo, če se spremeni kamera.
 
 Vir: Copernicus GLO-30 DEM, © DLR e.V. 2010–2014 in © Airbus Defence and Space GmbH 2014–2018.
@@ -23,7 +23,8 @@ import build_meteorec_cover as cover  # noqa: E402
 
 OUT = os.path.join(cover.ROOT, "zivi-relief", "relief.json")
 KEEP = 2       # vsaka druga točka (4 px pri širini 1640)
-Q = 2          # korak višine v metrih
+Q = 1          # korak višine v metrih (grobejši korak se pri senčenju pozna kot stopnice)
+STEP = 1.01    # razmerje razdalj sosednjih prerezov; stran iz njih senči ploskev, slika za Facebook riše redkejše črte
 MAX_GZ = 150_000
 
 
@@ -33,7 +34,7 @@ def encode(zs):
 
 
 def build(dem):
-    lines = cover.build_lines(dem)
+    lines = cover.build_lines(dem, STEP)
     peaks = [{k: p[k] for k in ("name", "h", "x", "y")} for p in cover.find_peaks(dem, lines)]
     return {
         "w": cover.W, "h": cover.HGT, "x0": -20, "dx": 2 * KEEP, "q": Q,

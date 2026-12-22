@@ -1,4 +1,4 @@
-// »Živi relief«: črte reliefa (relief.json) obarva po temperaturi na višini.
+// »Živi relief«: osenčen relief (višine iz relief.json), obarvan po temperaturi na višini.
 // Vse sklepe (inverzija, meja sneženja, megla) izračuna tools/build_relief_napoved.py; tu je samo izris.
 // Poganja stran /zivi-relief/ in kartico na naslovnici (#zr-stage z data-compact: samo trenutna ura, brez lastnih klicev API-ja).
 (() => {
@@ -9,7 +9,8 @@ const DIR = '/zivi-relief/';
 const cv = $('cv'), ctx = cv.getContext('2d'), stage = $('stage'), hr = $('hr');
 const calm = matchMedia('(prefers-reduced-motion:reduce)'), compact = 'compact' in stage.dataset;
 const Y0 = 96, Y1 = 640;              // izrez prizora po višini (enote naslovne slike)
-const BINS = 96, MIN_SPAN = 12;       // barvnih stopenj; najmanjši razpon lestvice v °C
+const MIN_SPAN = 12;                  // najmanjši razpon barvne lestvice v °C
+const MAX_PX = 1.5e6;                 // največ točk platna (hitrost predvajanja)
 const MEAS_MAX_MIN = 40;              // starejša meritev ni »zdaj« (enako kot dolinski profil)
 // Hladno → toplo. Znamčni cian (#22d3ee) ni barva podatka, zato ga tu ni.
 const RAMP = [[0,[42,100,238]],[.26,[104,98,248]],[.48,[172,104,240]],[.68,[238,124,190]],[.86,[255,176,130]],[1,[255,233,176]]];
@@ -26,7 +27,6 @@ const ramp = t => {
   }
   return RAMP[RAMP.length - 1][1];
 };
-const COL = Array.from({length: BINS}, (_, i) => `rgb(${ramp(i / (BINS - 1))})`);
 const tempAt = (r, z) => {
   const Z = r.z, C = r.c;
   if (z <= Z[0]) return C[0];
@@ -41,21 +41,71 @@ const edgeOf = r => r.sneg != null ? r.sneg : r.izoterma;
 
 // ── relief ──
 const projY = (d, z) => R.horizon + R.focal * (R.cam - (z - R.elev) * R.ve) / d;
+// Senca pobočij se izračuna enkrat: svetloba z leve, nekaj je pride tudi od gledalca, da osojna pobočja niso črna.
 function prepare() {
-  const near = new Float32Array(R.z[0].length).fill(1e4);
+  const n = R.z[0].length, K = R.z.length;
   tab = R.z.map((dz, k) => {
-    const n = dz.length, z = new Float32Array(n), y = new Float32Array(n), vis = new Uint8Array(n);
+    const z = new Float32Array(n), y = new Float32Array(n);
     let a = 0;
     for (let i = 0; i < n; i++) { a += dz[i]; z[i] = a * R.q; y[i] = projY(R.d[k], z[i]); }
-    for (let i = 0; i < n; i++) { vis[i] = y[i] <= near[i] + 1 ? 1 : 0; if (y[i] < near[i]) near[i] = y[i]; }
-    return {d: R.d[k], z, y, vis, low: y.reduce((m, v) => Math.max(m, v)), a: Math.min(1, Math.max(.62, 1.3 - R.d[k] / 45000))};
+    return {d: R.d[k], z, y, sh: new Float32Array(n)};
   });
+  for (let k = 0; k < K; k++) {
+    const A = tab[Math.max(0, k - 1)], B = tab[Math.min(K - 1, k + 1)], L = tab[k], m = L.d / R.focal;
+    for (let i = 0; i < n; i++) {
+      const l = Math.max(0, i - 1), r = Math.min(n - 1, i + 1);
+      const p = (L.z[r] - L.z[l]) * R.ve / ((r - l) * R.dx * m);                       // naklon v desno
+      const q = (B.z[i] - A.z[i]) * R.ve / (B.d - A.d) - p * (R.x0 + i * R.dx - R.sx) / R.focal; // naklon stran od gledalca
+      const u = 1 / Math.hypot(p, q, 1);
+      const sun = Math.max(0, (p * .72 + q * .22 + .62) * u), front = Math.max(0, (q * .8 + .6) * u);
+      L.sh[i] = Math.pow(.1 + .72 * sun + .22 * front, .62);   // blaga krivulja: ravno dno ≈ .8, osoje niso črne
+    }
+  }
 }
+// Za vsako točko platna: višina, razdalja, senca in greben (spredaj proti ozadju). Odvisno samo od velikosti odra, ne od ure.
+function raster(q) {
+  const W = Math.round(view.w * q), H = Math.round(view.h * q), k = view.s * q, N = W * H;
+  const g = {q, W, H, z: new Float32Array(N), d: new Float32Array(N), sh: new Float32Array(N), gr: new Float32Array(N), a: new Uint8Array(N), img: ctx.createImageData(W, H)};
+  const last = tab[0].z.length - 2;
+  for (let x = 0; x < W; x++) {
+    const cx = Math.max(0, Math.min(last + .999, (view.x0 + (x + .5) / k - R.x0) / R.dx)), c = cx | 0, u = cx - c;
+    const at = (L, key) => L[key][c] + (L[key][c + 1] - L[key][c]) * u;
+    let top = H, y0 = H + 1, z0 = at(tab[0], 'z'), s0 = at(tab[0], 'sh'), d0 = tab[0].d;
+    for (let j = 0; j < tab.length; j++) {
+      const L = tab[j], y1 = (at(L, 'y') - Y0) * k, z1 = at(L, 'z'), s1 = at(L, 'sh');
+      if (y1 < top) {
+        const from = Math.max(0, Math.ceil(y1 - .5)), base = top;
+        for (let y = base - 1; y >= from; y--) {
+          const t = y0 > y1 ? Math.max(0, Math.min(1, (y0 - y - .5) / (y0 - y1))) : 1, i = y * W + x;
+          g.z[i] = z0 + (z1 - z0) * t; g.d[i] = d0 + (L.d - d0) * t; g.sh[i] = s0 + (s1 - s0) * t; g.a[i] = 255;
+        }
+        // rob proti nebu: delna pokritost namesto stopnic
+        top = Math.min(top, from);
+        if (from > 0) { const i = (from - 1) * W + x; g.z[i] = z1; g.d[i] = L.d; g.sh[i] = s1; g.a[i] = Math.max(0, Math.min(1, from - y1)) * 255; }
+      }
+      y0 = y1; z0 = z1; s0 = s1; d0 = L.d;
+    }
+  }
+  // strmina višine na točko (za enako debelo mejo) in svetel rob grebena, za katerim je ozadje precej dlje
+  for (let y = 1; y < H; y++) for (let x = 1; x < W; x++) {
+    const i = y * W + x; if (!g.a[i]) continue;
+    let e = 1; const same = j => g.a[j] && Math.abs(g.d[j] - g.d[i]) < g.d[i] * .03;
+    for (const j of [i - 1, i + 1, i - W, i + W]) if (same(j)) e = Math.max(e, Math.abs(g.z[i] - g.z[j]));
+    g.gr[i] = e;
+    const back = g.a[i - W] < 128 ? 1 : Math.min(1, Math.max(0, (g.d[i - W] / g.d[i] - 1.06) / .25));
+    if (back > 0) g.sh[i] = Math.min(1.2, g.sh[i] + .25 * back);
+  }
+  return g;
+}
+const buf = () => {
+  const full = Math.min(Math.max(1.5, view.dpr), Math.sqrt(MAX_PX / (view.w * view.h))), q = lowRes ? Math.min(1, full / 2) : full;
+  return view.bufs[q] = view.bufs[q] || raster(q);
+};
 function layout() {
   // višino odra določa CSS (brez skoka ob nalaganju); ozek zaslon pokaže ožji izrez okoli postaje
   const w = stage.clientWidth, h = stage.clientHeight, s = h / (Y1 - Y0), vw = w / s;
   const x0 = mix(750, R.w / 2, Math.max(0, Math.min(1, (vw - 620) / 1000))) - vw / 2;
-  view = {w, h, s, x0, dpr: Math.min(2, devicePixelRatio || 1)};
+  view = {w, h, s, x0, bufs: {}, dpr: Math.min(2, devicePixelRatio || 1)};
   place($('st'), R.sx, projY(R.sd, R.elev));
   R.peaks.forEach((p, i) => {
     const e = $('pk' + i);
@@ -68,90 +118,45 @@ function layout() {
 }
 function place(e, X, Y) { e.style.left = (X - view.x0) * view.s + 'px'; e.style.top = (Y - Y0) * view.s + 'px'; }
 
+const HAZE = [46, 44, 92], FOG = [158, 178, 224], EDGE = [244, 248, 255];
 function draw(r) {
-  const t0 = performance.now(), {s, x0} = view, q = lowRes ? 1 : view.dpr;
-  const W = Math.round(view.w * q), H = Math.round(view.h * q);
+  const t0 = performance.now(), g = buf(), {W, H, z, d, sh, gr, a, img} = g, out = img.data;
   if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
-  const k = s * q;
-  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H);
-  ctx.setTransform(k, 0, 0, k, -x0 * k, -Y0 * k);
-  ctx.lineJoin = 'round'; ctx.lineCap = 'butt';
-  const c0 = Math.max(0, Math.floor((x0 - R.x0) / R.dx) - 1);
-  const c1 = Math.min(tab[0].z.length - 1, Math.ceil((x0 + view.w / s - R.x0) / R.dx) + 1);
-  const hop = lowRes ? 2 : 1;                       // med gibanjem na počasnem telefonu vsaka druga točka
-  const X = c => R.x0 + c * R.dx;
-  const maxQ = 1500, bin = new Uint8Array(maxQ);   // barva po višini (2 m)
-  for (let i = 0; i < maxQ; i++) bin[i] = Math.round(Math.max(0, Math.min(1, (tempAt(r, i * R.q) - dom[0]) / (dom[1] - dom[0]))) * (lowRes ? 23 : BINS - 1)) * (lowRes ? 4 : 1);
-  const lw = 1 / Math.pow(s, .45), edge = edgeOf(r), fogA = r.fogA != null ? r.fogA : (r.megla ? 1 : 0), fogZ = r.megla;
-
-  let B = 0;                                        // do kod je platno že porisano (nižje ni treba prekrivati)
-  const fog = (d, dd, end) => {                          // rezina megle v razdalji d: vse pod višino fogZ
-    const layers = [[0, .45], [45, .55]];
-    for (const [down, part] of layers) {
-      const y = projY(d, fogZ - down);
-      if (y > end) continue;
-      ctx.globalAlpha = fogA * part * (1 - Math.exp(-dd / 3600));
-      ctx.fillStyle = '#a9c0ee'; ctx.fillRect(x0 - 2, y, view.w / s + 4, end - y);
+  const lut = new Uint8Array(3000 * 3);             // barva po višini (1 m)
+  for (let i = 0; i < 3000; i++) { const c = mono ? [124, 138, 166] : ramp((tempAt(r, i) - dom[0]) / (dom[1] - dom[0])); lut[i * 3] = c[0]; lut[i * 3 + 1] = c[1]; lut[i * 3 + 2] = c[2]; }
+  const edge = edgeOf(r) || -1e4, fogA = r.fogA != null ? r.fogA : (r.megla ? 1 : 0), fogZ = fogA > 0 && r.megla || 0;
+  const eye = Math.max(R.elev + R.cam / R.ve, fogZ + 100), half = 1.1 * g.q;   // oko je nad meglo
+  for (let i = 0, o = 0, n = W * H; i < n; i++, o += 4) {
+    if (!a[i]) { out[o + 3] = 0; continue; }
+    const Z = z[i], D = d[i], s = sh[i], l = (Z | 0) * 3, h = Math.min(.5, Math.max(0, (D - 9000) / 50000));
+    let R1 = lut[l] * s, G1 = lut[l + 1] * s, B1 = lut[l + 2] * s;
+    R1 += (HAZE[0] - R1) * h; G1 += (HAZE[1] - G1) * h; B1 += (HAZE[2] - B1) * h;
+    if (Z < fogZ) {                                 // pot pogleda skozi plast megle
+      const f = fogA * .92 * (1 - Math.exp(-D * (fogZ - Z) / (eye - Z) / 900)), v = .84 + .16 * s;
+      R1 += (FOG[0] * v - R1) * f; G1 += (FOG[1] * v - G1) * f; B1 += (FOG[2] * v - B1) * f;
     }
-    ctx.globalAlpha = 1;
-  };
-  for (let i = tab.length - 1; i >= 0; i--) {
-    const L = tab[i], z = L.z, y = L.y; B = Math.min(Y1 + 4, Math.max(B, L.low + 3));
-    if (fogA > 0 && fogZ) fog(L.d, L.d * .0175, B);
-    ctx.beginPath(); ctx.moveTo(X(c0), y[c0]);
-    for (let c = c0 + 1; c < c1; c += hop) ctx.lineTo(X(c), y[c]);
-    ctx.lineTo(X(c1), y[c1]);
-    ctx.lineTo(X(c1), B); ctx.lineTo(X(c0), B); ctx.closePath();
-    ctx.fillStyle = '#050c18'; ctx.fill();
-    ctx.globalAlpha = L.a; ctx.lineWidth = (L.d < 9500 ? 1.9 : L.d < 14000 ? 1.55 : 1.2) * lw;
-    let open = false, cur = -1;                     // vidni odseki, združeni po barvi
-    for (let c = c0; c + hop <= c1; c += hop) {
-      if (!L.vis[c] && !L.vis[c + hop]) { if (open) { ctx.stroke(); open = false; } continue; }
-      const b = bin[Math.max(0, Math.round((z[c] + z[c + hop]) / 2 / R.q))];
-      if (!open || b !== cur) {
-        if (open) ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(X(c), y[c]); ctx.strokeStyle = mono ? '#7c8aa6' : COL[b]; cur = b; open = true;
-      }
-      ctx.lineTo(X(c + hop), y[c + hop]);
-    }
-    if (open) ctx.stroke();
-    if (i > 0 && edge) contour(L, tab[i - 1], edge, c0, c1, X, lw);
-    ctx.globalAlpha = 1;
+    const e = half + .5 - Math.abs(Z - edge) / gr[i];
+    if (e > 0) { const f = Math.min(1, e) * .9; R1 += (EDGE[0] - R1) * f; G1 += (EDGE[1] - G1) * f; B1 += (EDGE[2] - B1) * f; }
+    out[o] = R1; out[o + 1] = G1; out[o + 2] = B1; out[o + 3] = a[i];
   }
-  if (fogA > 0 && fogZ) for (let d = R.d[0] / 1.0175; projY(d, fogZ - 45) < Y1; d /= 1.0175) fog(d, d * .0175, Y1 + 4);
+  ctx.putImageData(img, 0, 0);
   cost = performance.now() - t0;
-}
-// plastnica na višini H med dvema sosednjima črtama (marching squares)
-function contour(A, B, H, c0, c1, X, lw) {
-  ctx.beginPath(); let any = false;
-  const p = [0, 0, 0, 0, 0, 0, 0, 0];
-  for (let c = c0; c < c1; c++) {
-    const a = A.z[c] - H, b = A.z[c + 1] - H, d = B.z[c] - H, e = B.z[c + 1] - H;
-    if ((a > 0) === (b > 0) && (a > 0) === (d > 0) && (a > 0) === (e > 0)) continue;
-    let n = 0;
-    const add = (u, v, xu, yu, xv, yv) => { if ((u > 0) !== (v > 0)) { const t = u / (u - v); p[n++] = mix(xu, xv, t); p[n++] = mix(yu, yv, t); } };
-    add(a, b, X(c), A.y[c], X(c + 1), A.y[c + 1]); add(b, e, X(c + 1), A.y[c + 1], X(c + 1), B.y[c + 1]);
-    add(d, e, X(c), B.y[c], X(c + 1), B.y[c + 1]); add(a, d, X(c), A.y[c], X(c), B.y[c]);
-    for (let j = 0; j + 3 < n; j += 4) { ctx.moveTo(p[j], p[j + 1]); ctx.lineTo(p[j + 2], p[j + 3]); any = true; }
-  }
-  if (any) { ctx.lineWidth = 2.6 * lw; ctx.strokeStyle = '#f4f8ff'; ctx.stroke(); }
 }
 function edgeLabel(r) {
   const el = $('edge'), H = edgeOf(r); el.hidden = true;
   if (!H) return;
-  const vw = view.w / view.s, tx = view.x0 + vw * .8; let best = null;
-  for (const L of tab) for (let c = 0; c < L.z.length - 1; c++) {
-    if (!L.vis[c] || (L.z[c] > H) === (L.z[c + 1] > H)) continue;
-    const x = R.x0 + c * R.dx, y = L.y[c];
-    if (x < view.x0 + vw * .6 || x > view.x0 + vw * .9) continue;
-    const g = Math.abs(x - tx) + L.d / 100;
-    if (!best || g < best[0]) best = [g, x, y];
+  const g = buf(); let best = null;
+  for (let y = 2; y < g.H; y += 2) for (let x = Math.round(g.W * .6); x < g.W * .9; x += 2) {
+    const i = y * g.W + x;
+    if (g.a[i] < 255 || Math.abs(g.z[i] - H) > g.gr[i] * 1.5) continue;
+    const c = Math.abs(x - g.W * .8) / g.q / view.s + g.d[i] / 100;
+    if (!best || c < best[0]) best = [c, x / g.q, y / g.q];
   }
   if (!best) return;
   el.textContent = (r.sneg != null ? 'Meja sneženja ' : 'Ničta izoterma ') + metres(H);
-  el.hidden = false; place(el, best[1], best[2]);
-  const half = el.offsetWidth / 2, x = parseFloat(el.style.left);
-  el.style.left = Math.max(half + 6, Math.min(view.w - half - 6, x)) + 'px';
+  el.hidden = false; el.style.top = best[2] + 'px';
+  const half = el.offsetWidth / 2;
+  el.style.left = Math.max(half + 6, Math.min(view.w - half - 6, best[1])) + 'px';
 }
 
 // ── podatki ──
@@ -275,7 +280,7 @@ function ticks() {
 const FLAT = {z: [0, 3000], c: [0, 0], izoterma: null, sneg: null, megla: null, fogA: 0};
 function fail(msg) {
   rows = []; hr.disabled = $('play').disabled = true; $('verdict').textContent = msg; $('when').textContent = 'Ni podatkov';
-  $('edge').hidden = true; $('st').hidden = true; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+  $('edge').hidden = true; $('st').hidden = true; ctx.clearRect(0, 0, cv.width, cv.height);
   if (tab) { mono = true; draw(FLAT); point(live && {t: live.t, sub: `izmerjeno ob ${clock(live.at)}`}); }   // relief ostane, a brez barv temperature
   for (const id of ['f-meas', 'f-mod', 'f-meas-n', 'f-mod-n', 'f-fog', 'ticks', 'lg-num']) $(id).textContent = '';
 }
