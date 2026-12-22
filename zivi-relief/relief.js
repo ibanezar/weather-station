@@ -1,5 +1,5 @@
 // »Živi relief«: osenčen relief (višine iz relief.json), obarvan po temperaturi na višini.
-// Vse sklepe (inverzija, meja sneženja, megla) izračuna tools/build_relief_napoved.py; tu je samo izris.
+// Vse sklepe (inverzija, meja sneženja, megla) izračuna tools/build_relief_napoved.py; tu je samo izris (senca, barva, megla).
 // Poganja stran /zivi-relief/ in kartico na naslovnici (#zr-stage z data-compact: samo trenutna ura, brez lastnih klicev API-ja).
 (() => {
 'use strict';
