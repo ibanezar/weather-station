@@ -22022,7 +22022,7 @@ const GLOSSARY_TERMS=[
    score:obs=>0},
   {term:'Žled',icon:'🌨',cat:'padavine',
    def:'Poledica, ki nastane, ko dež pada skozi plast toplega zraka v spodnjo, hladnejšo plast in ob dotiku s površinami pod 0 °C v trenutku zamrzne.',
-   fun:'Na prelomu januarja in februarja 2014 je žled poškodoval kar 40 % slovenskih gozdov. Kot samostojen pojav je bil v državni bazi naravnih nesreč podrobneje opredeljen šele v zadnjih desetletjih.',
+   fun:'Na prelomu januarja in februarja 2014 je žled prizadel več kot polovico površine slovenskih gozdov, okoli 600.000 ha.',
    score:obs=>{const t=obs?.metric?.temp??20,r=obs?.metric?.precipRate??0;return(t<2&&t>-6&&r>0)?10:0;}},
   {term:'Nevihta',icon:'⚡',cat:'padavine',
    def:'Atmosferski pojav z močnimi električnimi razelektritvami (strelami) in grmenjem. Nastane ob močno razvitem kumulonimbusu.',
@@ -22070,7 +22070,7 @@ const GLOSSARY_TERMS=[
   // VETER
   {term:'Beaufortova lestvica',icon:'💨',cat:'veter',
    def:'Empirična lestvica od 0 (brezvetrje) do 12 (orkan), ki se uporablja za ocenjevanje hitrosti vetra na podlagi njegovih vidnih učinkov na morju ali kopnem.',
-   fun:'Admiral Francis Beaufort jo je razvil leta 1806 za potrebe britanske mornarice – dolga leta preden so v meteorologiji začeli uporabljati mehanske anemometre.',
+   fun:'Francis Beaufort, častnik britanske mornarice, jo je zasnoval leta 1805. Prvotno ni imela hitrosti vetra, opisovala je le, kako veter vpliva na jadrnico.',
    score:obs=>{const w=obs?.metric?.windSpeed??0;return w>5?Math.min(9,w/4):2;}},
   {term:'Sunek vetra',icon:'💥',cat:'veter',
    def:'Kratkotrajno (običajno pod 3 sekunde) in naglo povečanje hitrosti vetra glede na njegovo povprečno vrednost v tistem času.',
@@ -22086,7 +22086,7 @@ const GLOSSARY_TERMS=[
    score:obs=>2},
   {term:'Burja',icon:'🌬',cat:'veter',
    def:'Močan, sunkovit in hladen severovzhodni veter, ki piha z gorskih pregrad proti jadranski obali. Nastane, ko hladen zrak s celine prestopi Dinaride in se strmo spusti proti morju.',
-   fun:'Burja v Tržaškem zalivu in Vipavski dolini lahko preseže hitrost 200 km/h. Na morju trga vrhove valov in ustvarja gost morski prš ter hitro izsušuje obalno vegetacijo.',
+   fun:'Med dolgotrajno burjo februarja 2012 je ARSO v Dolenjah pri Ajdovščini izmeril sunek 129 km/h. Na morju burja trga vrhove valov in ustvarja gost morski prš.',
    score:obs=>{const w=obs?.metric?.windGust??0,d=obs?.winddir??-1;return(w>35&&d>=0&&d<90)?9:w>30?4:0;}},
   {term:'Fen (Föhn)',icon:'🌡',cat:'veter',
    def:'Topel in izsušen veter, ki piha z gora v dolino na zavetrni strani gorovja. Nastane zaradi adiabatnega segrevanja zraka med njegovim spuščanjem.',
@@ -22103,7 +22103,7 @@ const GLOSSARY_TERMS=[
 
   // TLAK
   {term:'Atmosferski (zračni) tlak',icon:'🔵',cat:'tlak',
-   def:'Sila, s katero teža zračnega stebra pritiskata na enoto površine. Meri se v hektopaskalih (hPa); povprečni tlak ob morski gladini znaša 1013,25 hPa.',
+   def:'Sila, s katero teža zračnega stebra pritiska na enoto površine. Meri se v hektopaskalih (hPa); povprečni tlak ob morski gladini znaša 1013,25 hPa.',
    fun:'Z višino zračni tlak upada (za približno 1,2 hPa na vsakih 10 metrov vzpona). Na vrhu Mount Everesta (8848 m) znaša tlak le še okoli 310 hPa, kar močno otežuje dihanje.',
    score:obs=>{const p=obs?.metric?.pressure??1013;return Math.abs(p-1013)>15?8:Math.abs(p-1013)>5?5:2;}},
   {term:'Anticiklon',icon:'🔵',cat:'tlak',
