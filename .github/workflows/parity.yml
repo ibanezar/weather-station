@@ -27,6 +27,7 @@ on:
       - 'meteogasilec/gasilec.js'
       - 'vodostaj-savinje/reka.js'
       - 'tools/**'
+      - '404.html'
       - '.github/workflows/parity.yml'
   push:
     branches: [main]
@@ -292,6 +293,9 @@ jobs:
 
       - name: Test bloka »Na kratko« in FAQ na bazi vrst gob
         run: python3 tools/test_baza_kratko.py
+
+      - name: Test strani 404 (odrezani naslovi člankov) in preusmeritev
+        run: python3 tools/test_404.py
 
       - name: Test vremenskih pojmov (/pojmi/)
         run: python3 tools/test_pojmi.py

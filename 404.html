@@ -58,5 +58,24 @@ button:hover{opacity:.9}
     <a href="/o-postaji.html">📍 O postaji</a>
   </div>
 </div>
+<script>
+// Search Console (22. 12. 2026): naslovi člankov, odrezani pri vezaju (/blog/gobe-pod-). Nastanejo zunaj strani,
+// ko kdo prelomi povezavo. En sam članek s tem začetkom = odpri ga; več = ponudi jih. Test: tools/test_404.py
+function najdiClanke(path, posts) {
+  var m = /^\/blog\/([a-z0-9][a-z0-9-]{4,})$/.exec(path);
+  return m ? posts.filter(function (p) { return p.slug.indexOf(m[1]) === 0; }) : [];
+}
+if (location.pathname === '/gobarska-') location.replace('/gobarska-napoved/');
+else if (location.pathname.indexOf('/blog/') === 0) fetch('/blog.json').then(function (r) { return r.json(); }).then(function (posts) {
+  var hits = najdiClanke(location.pathname, posts);
+  if (hits.length === 1) { location.replace(hits[0].url); return; }
+  var box = document.querySelector('.links');
+  hits.slice(0, 5).forEach(function (p) {
+    var a = document.createElement('a');
+    a.href = p.url; a.textContent = p.title;
+    box.insertBefore(a, box.firstChild);
+  });
+}).catch(function () {});
+</script>
 </body>
 </html>
