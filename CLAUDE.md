@@ -249,3 +249,9 @@ Podrobna pravila so od 18. 12. 2026 razdeljena v skille (`.claude/skills/<ime>/S
 | `igre-termika-365` | Igre na strani: Termika (/igra/), 365-0 (/365-0/, 365-0-game/), Zamudometer zbora (/reciskipobi/). |
 | `podjetja-gasilec-tv-kamera` | Stran za podjetja (/podjetja/), MeteoGasilec (/meteogasilec/), TV prikaz (/tv/), vremenska kamera (cam-worker/, cam/, časovni zdrs), anketa. |
 | `jezkov-kviz` | Ježkov kviz (jezkov-kviz/, izakov-kviz/): kviz za otroka, risanje, pisanje, branje, igre, zaklep z geslom, časovna omejitev, PWA. |
+
+## Dostopnost podstrani (23. 12. 2026)
+
+- Vsaka stran ima `<main>` (članek `<article role="main">`, ker `blog.css` rabi `.wrap > article`) in povezavo »Preskoči na vsebino«. Doda ju `add_landmarks()` iz `tools/landmarks.py`: kliče ga
+  ovoj `page_shell()` (SEO in smart rutina), `wire_all()` (vsak blog članek) in strani tem. **Nov generator z lastno predlogo ga pokliče tudi**; objavljene strani popravi `python3 tools/landmarks.py --write`.
+- V skupnih slogih ni pisave pod 12 px (izjema: besedilo v SVG). Povezave in gumbi so visoki vsaj 24 px. Preverja `tools/test_landmarks.py` (v `parity.yml`).

@@ -47,7 +47,7 @@ body{
 
 /* postaja-značka (kot na glavni strani) */
 .stn-badge{display:inline-flex;align-items:center;gap:.4rem;font-family:'JetBrains Mono',monospace;
-  font-size:.6rem;letter-spacing:.16em;color:var(--text);text-transform:uppercase;
+  font-size:.75rem;letter-spacing:.16em;color:var(--text);text-transform:uppercase;
   border:1px solid var(--stn-border);border-radius:20px;padding:3px 11px;background:var(--stn-bg);margin-bottom:1.2rem}
 .stn-badge span{width:4px;height:4px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green)}
 
@@ -113,7 +113,7 @@ article strong{color:#fff}
 .stat-card:nth-child(1){animation-delay:.05s}.stat-card:nth-child(2){animation-delay:.1s}
 .stat-card:nth-child(3){animation-delay:.15s}.stat-card:nth-child(4){animation-delay:.2s}
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-.sc-label{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;font-family:'JetBrains Mono',monospace}
+.sc-label{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;font-family:'JetBrains Mono',monospace}
 .sc-val{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:2rem;line-height:1.1;margin:.2rem 0 .15rem;color:#fff}
 .sc-sub{font-size:.78rem;color:var(--muted);line-height:1.3}
 .stat-card.c-temp .sc-val{color:var(--amber)}
@@ -126,7 +126,7 @@ article strong{color:#fff}
 .chart-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:16px;
   padding:1.3rem 1.3rem .9rem;margin:1rem 0 1.8rem;
   -webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%)}
-.chart-card h3{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);
+.chart-card h3{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);
   font-family:'JetBrains Mono',monospace;margin-bottom:.9rem}
 .chart-card canvas{max-height:210px}
 
@@ -203,7 +203,7 @@ article strong{color:#fff}
 
 /* ── Share bar (deljeno za vse blog objave) ── */
 .share-bar { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; margin: 2rem 0 1.4rem; padding: 1rem 1.2rem; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 14px; }
-.share-label { font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-family: 'JetBrains Mono', monospace; margin-right: .3rem; flex-shrink: 0; }
+.share-label { font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-family: 'JetBrains Mono', monospace; margin-right: .3rem; flex-shrink: 0; }
 .share-btn { display: inline-flex; align-items: center; gap: .38rem; padding: .42rem .85rem; border-radius: 8px; font-size: .82rem; font-weight: 600; text-decoration: none; border: none; cursor: pointer; transition: opacity .15s, transform .1s; line-height: 1; }
 .share-btn:hover { opacity: .85; transform: translateY(-1px); }
 .share-btn:active { transform: translateY(0); }
@@ -278,15 +278,15 @@ article strong{color:#fff}
 .bf-tag:hover{border-color:var(--blue);color:var(--text)}
 .bf-tag.on{background:var(--stn-bg);border-color:var(--stn-border);color:var(--blue)}
 .bf-tag[hidden]{display:none}
-.bf-count{font-size:.7rem;opacity:.7;font-family:'JetBrains Mono',monospace}
+.bf-count{font-size:.75rem;opacity:.7;font-family:'JetBrains Mono',monospace}
 .bf-empty{color:var(--muted);text-align:center;padding:1.5rem 0;font-size:.95rem}
 
 .card-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.6rem}
-.card-tag{font-size:.72rem;color:var(--muted);background:rgba(255,255,255,.05);border:1px solid var(--border);
+.card-tag{font-size:.75rem;color:var(--muted);background:rgba(255,255,255,.05);border:1px solid var(--border);
   border-radius:6px;padding:.1rem .45rem;font-family:'JetBrains Mono',monospace}
 
 /* značka priljubljenosti (visoka povprečna ocena) */
-.post-pop{display:inline-flex;align-items:center;gap:.25rem;font-size:.72rem;font-weight:600;color:var(--amber);
+.post-pop{display:inline-flex;align-items:center;gap:.25rem;font-size:.75rem;font-weight:600;color:var(--amber);
   background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35);border-radius:999px;padding:.12rem .5rem;margin-top:.5rem}
 
 /* ── Bralni napredek ──────────────────────────────────────── */
@@ -366,7 +366,7 @@ article strong{color:#fff}
 .post-likes{display:inline-flex;align-items:center;gap:.3rem;font-size:.82rem;color:var(--amber)}
 .bf-more{border-style:dashed;color:var(--muted);font-style:italic}
 .bf-more:hover{border-style:solid}
-.post-new{display:inline-block;font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+.post-new{display:inline-block;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
   color:var(--green);background:rgba(52,211,153,.15);border:1px solid rgba(52,211,153,.4);
   border-radius:999px;padding:.06rem .45rem;margin-right:.5rem;vertical-align:middle}
 
@@ -378,7 +378,7 @@ article h2{position:relative}
 article h2:hover .h-anchor,.h-anchor:focus-visible{opacity:.65}
 .h-anchor:hover{color:var(--blue);opacity:1}
 .h-anchor.copied{color:var(--green);opacity:1}
-.h-anchor.copied::after{content:" kopirano";font-size:.6rem;font-family:'JetBrains Mono',monospace;vertical-align:middle}
+.h-anchor.copied::after{content:" kopirano";font-size:.75rem;font-family:'JetBrains Mono',monospace;vertical-align:middle}
 @media(hover:none){.h-anchor{opacity:.5}}
 
 /* ── Gumb "na vrh" ────────────────────────────────────────── */
@@ -454,7 +454,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 }
 .side-block{background:var(--card-bg);border:1px solid var(--card-border);border-radius:14px;
   padding:.9rem 1rem;box-shadow:var(--card-shadow)}
-.side-title{font-size:.7rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);
+.side-title{font-size:.75rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);
   font-family:'JetBrains Mono',monospace;margin-bottom:.6rem}
 .side-toc{display:flex;flex-direction:column;gap:.1rem}
 .side-toc a{display:block;color:var(--muted);text-decoration:none;font-size:.86rem;line-height:1.4;
@@ -481,20 +481,20 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .side-live-temp{font-size:2rem;font-weight:700;line-height:1;color:var(--text)}
 .side-live-temp span{font-size:1rem;font-weight:500;color:var(--muted);margin-left:.15rem}
 .side-live-grid{display:flex;flex-wrap:wrap;gap:.4rem .7rem;margin-top:.55rem;font-size:.82rem;color:var(--muted)}
-.side-live-time{margin-top:.5rem;font-size:.72rem;color:var(--muted);font-family:'JetBrains Mono',monospace}
+.side-live-time{margin-top:.5rem;font-size:.75rem;color:var(--muted);font-family:'JetBrains Mono',monospace}
 
 /* ── Sidebar na seznamu: kategorije + najbolje ocenjeni ───── */
 .side-cats{display:flex;flex-wrap:wrap;gap:.4rem}
 .side-cat{display:inline-flex;align-items:center;gap:.3rem;font-size:.8rem;text-decoration:none;
   color:var(--blue);background:var(--stn-bg);border:1px solid var(--stn-border);border-radius:999px;padding:.22rem .6rem}
 .side-cat:hover{background:rgba(77,159,248,.22)}
-.side-cat span{font-size:.68rem;opacity:.7;font-family:'JetBrains Mono',monospace}
+.side-cat span{font-size:.75rem;opacity:.7;font-family:'JetBrains Mono',monospace}
 .side-list{display:flex;flex-direction:column;gap:.5rem}
 .side-post{display:flex;align-items:flex-start;gap:.5rem;justify-content:space-between;text-decoration:none;color:var(--text)}
 .side-post-t{font-size:.85rem;line-height:1.35}
 .side-post:hover .side-post-t{color:var(--blue)}
 .side-post-r{flex-shrink:0;font-size:.78rem;color:var(--amber);font-weight:600;white-space:nowrap}
-.side-post-d{flex-shrink:0;font-size:.72rem;color:var(--muted);white-space:nowrap;font-family:'JetBrains Mono',monospace}
+.side-post-d{flex-shrink:0;font-size:.75rem;color:var(--muted);white-space:nowrap;font-family:'JetBrains Mono',monospace}
 
 /* ── Mobile app shell (fixed bottom tab nav) ───────────────────────────
    Same pattern as style.css's copy for index.html — kept in sync by hand
@@ -512,7 +512,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
   .app-bottomnav::-webkit-scrollbar{display:none}
   .app-bottomnav a{flex:0 0 auto;width:4.2rem;min-height:2.75rem;display:flex;flex-direction:column;align-items:center;
     justify-content:center;gap:.15rem;padding:.3rem .2rem;color:var(--muted);text-decoration:none;
-    font-size:.62rem;line-height:1.2;border-radius:10px;white-space:nowrap}
+    font-size:.75rem;line-height:1.2;border-radius:10px;white-space:nowrap}
   .app-bottomnav a .ic{display:block;font-size:1.2rem;line-height:1}
   .app-bottomnav a .ic svg{width:1.3rem;height:1.3rem;display:block}
   .app-bottomnav a.active{color:var(--blue)}
@@ -524,3 +524,24 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 
 /* Tap-cilji (19. 11. 2026): povzetki FAQ in pojasnil so ~27 px visoki; padding poveča površino dotika, vsebina se ne premakne. */
 details>summary{padding-block:.65rem}
+
+/* Preskoči na vsebino (WCAG 2.4.1): povezavo in <main> doda tools/landmarks.py. */
+.skip-link{position:absolute;left:.75rem;top:-6rem;z-index:1000;padding:.6rem 1rem;border-radius:8px;background:#0f172a;color:#fff;font-weight:600;text-decoration:none}
+.skip-link:focus{top:.75rem;outline:2px solid #22d3ee;outline-offset:2px}
+
+/* ── Spodnja meja besedila 12 px in tarče vsaj 24 px (WCAG 2.5.8) ─────────────
+   Velja tudi za razrede, ki jih pišejo generatorji v lastne sloge, zato `html body`. */
+html body small{font-size:max(12px,.83em)}
+html body :is(.card-tag,.post-new,.bf-count,.stn-badge,.section-label,.app-bottomnav a,.gp-bottomnav a,.gp-terr,
+  .gp-feat-badge,.lvl,.zh-stat-label,.mtn-avk-link,.sc-label,.clabel,.dv-sc,.dv-strip-h>span,.crn-t-sub,.crn-ck-src,
+  .lb-rank,.dp-track>span,.dp-val>em,.bs-axis>span>span,.tnc-heat-key>span,.sola-res-tag){font-size:max(12px,.75rem)}
+html body .hv small,html body .tnc-card th,html body table thead th{font-size:max(12px,.75rem)}
+.site-foot a,.crumbs a,.sola-crumbs a,.rss-link,td>a:only-child,th>a:only-child{display:inline-block;min-width:24px;min-height:24px;line-height:24px}
+.site-foot .social-link{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px}
+main li>a:only-child{display:inline-block;min-height:24px;line-height:24px}
+.ft-sources a,.ft-copy a,.radar-legend a{display:inline-block;min-height:24px;line-height:24px}
+html body :is(.dv-sc,.dp-track>span,.ft-copy a,.crn-t-sub,.crn-ck-src,.tnc-card thead th){font-size:max(12px,.75rem)}
+.sola-foot a,.foot .wrap>span>a{display:inline-block;min-height:24px;line-height:24px}
+html body .crn-ck>*{min-width:0;overflow-wrap:anywhere}
+html body :is(.lvl,.gp-tag,.gp-hero-best-label,.dv-k,.crn-says-h,.sg-fresh>span,.dp-track>span,span.crn-t-sub,span.crn-ck-src){font-size:max(12px,.75rem)}
+html body .crn-ck .crn-ck-src{white-space:normal}

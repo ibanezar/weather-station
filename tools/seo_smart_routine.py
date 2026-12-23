@@ -21,6 +21,7 @@ from generate_monthly_post import seo_title, PLACE_SAMEAS
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from asset_version import css_links
+from landmarks import add_landmarks
 CSS_LINKS = css_links('fonts/fonts.css', 'blog/blog.css', 'vreme/vreme.css')
 SITE = "https://meteorec.si"
 LAT, LON, ELEV = 46.325779, 14.921137, 366
@@ -290,7 +291,7 @@ def wrap_wide_tables(body):
 def page_shell(title, desc, canonical, head_extras, body_content):
     full_url = f"{SITE}{canonical}"
     body_content = wrap_wide_tables(body_content)
-    return f'''<!DOCTYPE html>
+    return add_landmarks(f'''<!DOCTYPE html>
 <html lang="sl">
 <head>
 {GTM_HEAD}
@@ -331,7 +332,7 @@ def page_shell(title, desc, canonical, head_extras, body_content):
 </div>
 {app_bottomnav(_active_tab_for(canonical))}
 </body>
-</html>'''
+</html>''')
 
 def write_page(rel_path, html, force=True):
     full_path = os.path.join(ROOT, rel_path)

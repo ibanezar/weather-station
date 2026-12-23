@@ -55,7 +55,7 @@ li{margin-bottom:.5rem}
 .sola-brand img{width:40px;height:40px;flex-shrink:0}
 .sola-brand-name{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:1.35rem;letter-spacing:-.02em}
 .sola-brand-name em{font-style:normal;color:var(--cyan)}
-.sola-brand-tag{display:block;font-size:.68rem;font-weight:700;letter-spacing:.06em;
+.sola-brand-tag{display:block;font-size:.75rem;font-weight:700;letter-spacing:.06em;
   text-transform:uppercase;color:var(--muted);margin-top:.1rem}
 .sola-back-main{display:inline-flex;align-items:center;gap:.4rem;font-size:.85rem;font-weight:600;
   color:var(--blue);text-decoration:none;padding:.5rem .95rem;border-radius:999px;
@@ -92,7 +92,7 @@ li{margin-bottom:.5rem}
 .sola-res-card:hover{transform:translateY(-2px);box-shadow:0 10px 34px rgba(10,60,110,.14)}
 .sola-res-thumb{aspect-ratio:16/9;width:100%;object-fit:cover;display:block;background:var(--bg-2)}
 .sola-res-body{padding:1.2rem 1.3rem 1.4rem}
-.sola-res-tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;
+.sola-res-tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;
   text-transform:uppercase;color:var(--blue);background:var(--chip-bg);border:1px solid var(--chip-border);
   padding:.22rem .6rem;border-radius:999px;margin-bottom:.6rem}
 .sola-res-body h3{margin:0 0 .4rem;font-size:1.25rem}
@@ -148,3 +148,8 @@ li{margin-bottom:.5rem}
   h2{font-size:1.3rem}
   .sola-live iframe{height:250px}
 }
+
+/* Preskoči na vsebino (WCAG 2.4.1): povezavo in <main> doda tools/landmarks.py. */
+.skip-link{position:absolute;left:.75rem;top:-6rem;z-index:1000;padding:.6rem 1rem;border-radius:8px;background:#0f172a;color:#fff;font-weight:600;text-decoration:none}
+.skip-link:focus{top:.75rem;outline:2px solid #22d3ee;outline-offset:2px}
+.sola-foot a,.sola-crumbs a{display:inline-block;min-height:24px;line-height:24px}

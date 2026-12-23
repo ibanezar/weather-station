@@ -148,10 +148,11 @@
 .best-val{color:var(--green);font-weight:700}
 </style>
 <link rel="stylesheet" href="/fonts/fonts.css?v=c490d62a">
-<link rel="stylesheet" href="/blog/blog.css?v=9542c0b0">
-<link rel="stylesheet" href="/vreme/vreme.css?v=a32fe9ac">
+<link rel="stylesheet" href="/blog/blog.css?v=38d95cf0">
+<link rel="stylesheet" href="/vreme/vreme.css?v=f1d1e0ef">
 </head>
 <body>
+<a class="skip-link" href="#main-content">Preskoči na vsebino</a>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N2B38HHG"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -169,6 +170,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="/vreme/">Arhiv</a>
     </nav>
   </header>
+  <main id="main-content">
   <nav class="crumbs" aria-label="Drobtine">
     <a href="/">Meteorec</a> › <span aria-current="page">Točnost napovedi</span>
   </nav>
@@ -281,6 +283,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   arhiv postaje naknadno dopolni meritev za pretekli dan, napako preračunamo na dopolnjeno meritev. ARSO za Rečico ob Savinji ne objavlja krajevne napovedi, zato jemljemo najbližji kraj z njihovega seznama — Ljubno ob Savinji. Open-Meteo je vezan neposredno na koordinate postaje. ECMWF AIFS jemljemo prek Open-Meteo (model ecmwf_aifs025_single); dnevi, napolnjeni iz arhiva preteklih napovedi, so sešteti iz urnih vrednosti, sproti zabeleženi pa iz dnevne agregacije Open-Meteo — razlika je nekaj desetink stopinje. Google DeepMind WeatherNext 2 jemljemo prek ensemble API-ja Open-Meteo (model google_weathernext2_ensemble_mean, povprečje članov izračuna Open-Meteo). Vir: Google DeepMind WeatherNext 2, CC BY 4.0. Google WeatherNext 3: © 2024–2026 Google LLC (Google DeepMind, WeatherNext Data), licenca <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; <strong>eksperimentalni podatki, ki jih Google ni validiral za rabo v praksi</strong>. Spremenjeno: dnevna vrednost je največ oziroma najmanj ansamblskega povprečja urnih vrednosti v eni celici 0,05° (46,30° S / 14,90° V, dno doline), padavine so vsota urnih vrednosti v celici 0,1°.</p>
   <p class="muted-note">Vir napovedi ARSO: Agencija Republike Slovenije za okolje (<a href="https://meteo.arso.gov.si" target="_blank" rel="noopener">ARSO</a>).</p>
   <a class="back-link" href="/">← Nazaj na trenutno vreme</a>
+  </main>
   <footer class="site-foot">
     <span>© 2026 Meteorec · Rečica ob Savinji</span>
     <span><a href="/">Vreme v živo</a> · <a href="/blog/">Blog</a> · <a href="/vreme/">Arhiv</a> · <a href="/vreme/mesec/">Po mesecih</a> · <a href="/podatki/">Podatki</a> · <a href="/vreme-recica-ob-savinji/">Vreme Rečica ob Savinji</a> · <a href="/vreme-zgornja-savinjska-dolina/">Vreme Zgornja Savinjska dolina</a> · <a href="/tocnost-napovedi/">Točnost napovedi</a></span>

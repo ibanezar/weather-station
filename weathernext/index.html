@@ -37,12 +37,13 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","inLanguage":"sl","mainEntity":[{"@type":"Question","name":"Kaj je WeatherNext 3?","acceptedAnswer":{"@type":"Answer","text":"Globalni vremenski model Google DeepMind in Google Research, ki temelji na strojnem u\u010denju. Objavljen je bil 3. septembra 2026. Vsak tek ima 64 \u010dlanov (razli\u010dic) za 15 dni naprej po urah; temperaturo in rosi\u0161\u010de ra\u010duna na mre\u017ei 0,05\u00b0 (okoli 5 km), ki je u\u010dena tudi na meritvah postaj, ostalo na mre\u017ei 0,1\u00b0."}},{"@type":"Question","name":"Kaj pomenita pasova okoli \u010drte?","acceptedAnswer":{"@type":"Answer","text":"Kvantila ansambla za vsako uro: v temnej\u0161em pasu je polovica \u010dlanov, v svetlej\u0161em 80 %. \u0160ir\u0161i pas pomeni, da se \u010dlani razhajajo in je napoved manj gotova. Pri padavinah stran pove razred dele\u017ea \u010dlanov (vsaj polovica, \u010detrtina ali desetina), ne natan\u010dne verjetnosti."}},{"@type":"Question","name":"Ali je to uradna napoved?","acceptedAnswer":{"@type":"Answer","text":"Ne. Googlovi podatki WeatherNext 3 so eksperimentalni in niso validirani za rabo v praksi. Za odlo\u010ditve veljajo napovedi in opozorila ARSO. Vrsta padavin (de\u017e, sneg) je na\u0161a ocena iz temperature celice, ne izhod modela."}},{"@type":"Question","name":"Zakaj je zraven napoved izpred 15 dni?","acceptedAnswer":{"@type":"Answer","text":"Da se vidi, koliko lahko napovedi zaupate: isti model je pred 15 dnevi napovedal dneve, ki so zdaj mimo, in stran jih postavi ob meritve na\u0161e postaje IREICA1. Spodaj je \u0161e natan\u010dnost napovedi za naslednji dan od septembra 2026."}},{"@type":"Question","name":"Zakaj celica 46,30 / 14,90 in ne najbli\u017eja to\u010dka?","acceptedAnswer":{"@type":"Answer","text":"Re\u010dica le\u017ei skoraj na sredini med dvema vozli\u0161\u010dema mre\u017ee 5 km. Najbli\u017eje vozli\u0161\u010de je na pobo\u010dju (okoli 955 m) in je napovedovalo do 3,5 \u00b0C prenizko najvi\u0161jo temperaturo. Pravilo, izbrano vnaprej: najbli\u017eje vozli\u0161\u010de, ki ni ve\u010d kot 100 m vi\u0161je od postaje; to je 46,30 / 14,90 na dnu doline (413 m)."}},{"@type":"Question","name":"Kako natan\u010den je za Re\u010dico?","acceptedAnswer":{"@type":"Answer","text":"Od septembra 2026 je pri najvi\u0161ji temperaturi za naslednji dan pribli\u017eno tako natan\u010den kot model ICON in natan\u010dnej\u0161i od ECMWF IFS, AIFS in WeatherNext 2; pri najni\u017eji je slab\u0161i od ICON in na\u0161ega modela MTR. Najvi\u0161jo praviloma napove nekoliko prenizko, najni\u017ejo previsoko. Primerjava na istih dneh je na strani Test napovedi."}},{"@type":"Question","name":"Kako pogosto se stran osve\u017ei?","acceptedAnswer":{"@type":"Answer","text":"Dvakrat na dan: z najnovej\u0161im popolnim tekom (Google jih izra\u010duna \u0161tirikrat na dan), s tekom izpred 15 dni za preverbo in z zemljevidoma za jutri in v\u010deraj."}}]}
 </script>
-<link rel="stylesheet" href="/weathernext/wn.css?v=40dcf3ec2b">
+<link rel="stylesheet" href="/weathernext/wn.css?v=eba1ee30">
 <link rel="stylesheet" href="/fonts/fonts.css?v=c490d62a">
-<link rel="stylesheet" href="/blog/blog.css?v=9542c0b0">
-<link rel="stylesheet" href="/vreme/vreme.css?v=a32fe9ac">
+<link rel="stylesheet" href="/blog/blog.css?v=38d95cf0">
+<link rel="stylesheet" href="/vreme/vreme.css?v=f1d1e0ef">
 </head>
 <body>
+<a class="skip-link" href="#main-content">Preskoči na vsebino</a>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N2B38HHG"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -60,6 +61,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="/vreme/">Arhiv</a>
     </nav>
   </header>
+  <main id="main-content">
   <nav class="crumbs" aria-label="Drobtine">
     <a href="/">Meteorec</a> › <span aria-current="page">WeatherNext 3</span>
   </nav>
@@ -77,6 +79,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
   <p class="muted-note">Še iz širše slike ozračja: <a href="/sinopticna/">Sinoptična karta</a> · <a href="/stratosfera/">Stratosfera in polarni vrtinec</a> · <a href="/indeksi/">Indeksi AO, NAO, ENSO</a> · <a href="/prah/">Saharski prah</a> · <a href="/primerjava-modelov/">Primerjava modelov za Rečico</a></p>
   <a class="back-link" href="/">← Nazaj na trenutno vreme</a>
+  </main>
   <footer class="site-foot">
     <span>© 2026 Meteorec · Rečica ob Savinji</span>
     <span><a href="/">Vreme v živo</a> · <a href="/blog/">Blog</a> · <a href="/vreme/">Arhiv</a> · <a href="/vreme/mesec/">Po mesecih</a> · <a href="/podatki/">Podatki</a> · <a href="/vreme-recica-ob-savinji/">Vreme Rečica ob Savinji</a> · <a href="/vreme-zgornja-savinjska-dolina/">Vreme Zgornja Savinjska dolina</a> · <a href="/tocnost-napovedi/">Točnost napovedi</a></span>

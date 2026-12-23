@@ -16,6 +16,7 @@ import statistics as st
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from asset_version import css_links, asset_href
+from landmarks import add_landmarks
 # Tema strani se pregenerirajo ob vsaki objavi, zato verzija pride v HTML sama.
 CSS_LINKS = css_links('fonts/fonts.css', 'blog/blog.css')
 SITE = "https://meteorec.si"
@@ -846,7 +847,7 @@ def build_tag_pages(posts):
 '''
         d = os.path.join(ROOT, "blog", "tema", slug)
         os.makedirs(d, exist_ok=True)
-        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(html)
+        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(add_landmarks(html))
         made.append(slug)
 
     # Tema strani, ki so padle pod prag dveh objav (npr. ko se objave umaknejo),
@@ -951,6 +952,13 @@ def wire_all(entry, url, stats=None):
         inject_related_links(posts)
     except Exception as e:
         print(f"⚠ statične notranje povezave preskočene: {e}")
+    # <main> in »Preskoči na vsebino« za novi članek (vsi generatorji gredo skozi wire_all).
+    post = os.path.join(ROOT, "blog", f"{entry['slug']}.html")
+    if os.path.exists(post):
+        with open(post, encoding="utf-8") as f:
+            text = f.read()
+        with open(post, "w", encoding="utf-8") as f:
+            f.write(add_landmarks(text))
     # Kratka povezava meteorec.si/i/<koda> — Instagram povezav ne naredi
     # klikabilnih, zato mora biti dovolj kratka, da se jo da pretipkati.
     try:
