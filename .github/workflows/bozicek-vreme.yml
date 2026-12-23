@@ -1,0 +1,40 @@
+name: Božiček nad Slovenijo (osvežitev napovedi)
+
+# /bozicek/: napoved za 292 krajev na sveti večer (Open-Meteo) → bozicek/vreme.json. Teče samo 23. in 24. decembra.
+# Ure preleta (bozicek/let.json) nastanejo enkrat in se potem NE spreminjajo, ker jih ljudje delijo.
+# GitHub cron zamuja ure in izpušča teke, zato je urnik gost; po 25. 12. ob 1. uri UTC skript ne naredi ničesar.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * 23,24 12 *'
+  push:
+    branches: ['claude/dreamy-faraday-2qulql']
+    paths: ['.github/workflows/bozicek-vreme.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bozicek-vreme
+  cancel-in-progress: false
+
+jobs:
+  vreme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Osveži napoved
+        run: |
+          if [ -e bozicek/let.json ]; then python3 tools/bozicek_let.py; else python3 tools/bozicek_let.py --pot; fi
+      - name: Shrani
+        run: |
+          git config user.name  "meteorec-bot"
+          git config user.email "bot@meteorec.si"
+          git add bozicek/vreme.json bozicek/let.json
+          git diff --cached --quiet && echo "Ni sprememb." && exit 0
+          git commit -m "data: napoved za Božička $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push && exit 0; sleep 5; done
+          exit 1
