@@ -4,8 +4,10 @@
 |---|---|---|
 | `/bozicek/` | stran | let v živo od 18.00, ura in napoved za 292 krajev |
 | `og/bozicek.jpg` | OG 1200×630 | slika za link objavo (se potegne sama) |
-| `img/bozicek-1224/bozicek.mp4` | feed 1080×1350, 40 s, brez zvoka | let, kraji, lučke |
-| `img/bozicek-1224/bozicek-zgodba.mp4` | zgodba 1080×1920, 40 s, brez zvoka | isto |
+| `bozicek-objava.mp4` | feed 1080×1350, 40 s, brez zvoka | let, kraji, lučke |
+| `bozicek-zgodba.mp4` | zgodba 1080×1920, 40 s, brez zvoka | isto |
+
+Videa nista v repozitoriju (skupaj 44 MB). Znova ju posname `node tools/bozicek_video.mjs <izhod.mp4> 1080 1350` oziroma `1080 1920`.
 
 **Objavite 24. 12. dopoldne**, da se do 18. ure razširi. Zvečer ob 18.00 še zgodba s povezavo. Ure preleta so po objavi zamrznjene.
 Vreme v posnetku je napoved z dne 23. 12.; na strani se osvežuje, zato se lahko za stopinjo razlikuje.

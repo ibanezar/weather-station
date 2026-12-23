@@ -110,7 +110,10 @@ def main():
         seo.crumbs_schema([("Meteorec", "/"), ("Zima", "/zima/"), ("Božiček nad Slovenijo", None)]),
         seo.faq_schema(faq), f'<link rel="stylesheet" href="{URL}let.css?v={ver("let.css")}">'])
     assert len(title) <= 60 and len(desc) <= 160, (len(title), len(desc))
-    seo.write_page("bozicek/index.html", seo.page_shell(title, desc, URL, head, body, og_image=img), force=True)
+    page = seo.page_shell(title, desc, URL, head, body, og_image=img)
+    assert page.count('src="/logo.svg"') == 1
+    # kapa je v svoji datoteki: /logo.svg si brskalniki zapomnijo za leto dni
+    seo.write_page("bozicek/index.html", page.replace('src="/logo.svg"', f'src="{URL}logo-kapa.svg?v={ver("logo-kapa.svg")}"'), force=True)
     print(f"✓ {URL}: {n} krajev, {km} km")
 
 
