@@ -33,11 +33,12 @@ Primerjava z dnevnim tlakom postaje Celje (NOAA GSOD, do avgusta 2025, preverjen
 - **Po tem ostane sezonski odmik**: poleti ~0, pozimi –3 do –5 hPa. Ujema se s preračunom na morsko gladino s stalnim odmikom, ki ne upošteva temperature.
 - Dnevne spremembe so dobre (korelacija s Celjem 0,99), zato analiza uporablja samo spremembe, brez 5. in 6. 8. 2022.
 
-Kaj je na strani zaradi tega napačno (**ni popravljeno**, čaka na odločitev):
+**Popravljeno 23. 12. 2026:** `correct_pressure()` v `tools/update_history.py` tlak pred 5. 8. 2022 zniža za 8,9 hPa, 5. in 6. 8. 2022 ostaneta brez tlaka; `history.json` je popravljen enkratno, popravek pa teče tudi ob vsakem zajemu in v `backfill_extra_vars.py`, ker Ecowitt še vrača surove vrednosti. Številke na strani: najvišji tlak 1043,9 → 1037,4 hPa (17. 1. 2025), povprečni 1018,1 → 1015,7 hPa, dni nad 1025 hPa 410 → 192 (dež v 6 % namesto 13 %). Popravljen je tudi stavek v članku z 6. 12. 2026.
 
-- rekord 1043,9 hPa (20. 3. 2022) na naslovnici, v `slovar/barometer/`, `slovar/atmosferski-zracni-tlak/` in `slovar/anticiklon/`. Po stopnici je najvišji izmerjeni 1037,4 hPa (17. 1. 2025);
-- povprečni tlak 1018,1 hPa na naslovnici (po stopnici 1015,5);
-- »nad 1025 hPa 410 dni« v slovarju: po odštetju stopnice približno 190 dni.
+Ostane:
+
+- sezonski odmik po stopnici (pozimi –3 do –5 hPa) **ni popravljen**, zato so zimske ravni tlaka nekoliko prenizke;
+- do 30. 6. 2024 ima arhiv en sam tlak na dan (najvišji = najnižji = povprečni), zato najvišji tlak v tem obdobju ni prava dnevna konica.
 
 ## Omejitve
 

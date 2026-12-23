@@ -11,7 +11,7 @@ Kaj današnji dan na postaji pove o jutrišnjem? (docs/analiza-znaki-jutri.md)
    Brier na istih dneh: klimatologija / samo postaja / samo modeli / modeli + postaja.
 
 Uporablja samo zunanje meritve. Dnevi `src=era5` so izločeni. Tlak ima 5.-6. 8. 2022 stopnico
-(~8,9 hPa, preverjeno s Celjem), zato se uporabi samo SPREMEMBA tlaka, brez teh dveh dni.
+(~8,9 hPa, preverjeno s Celjem), v history.json popravljeno 23. 12. 2026; uporabi se samo SPREMEMBA tlaka, brez teh dveh dni.
 
 usage: study_znaki_jutri.py [--boot N]
 """

@@ -57,7 +57,13 @@ check("rosišče 20 °C / 60 % ≈ 12 °C", abs(sr.dew_point(20, 60) - 12.0) < 0
 check("rosišče pri 100 % = temperatura", abs(sr.dew_point(7, 100) - 7) < 1e-9)
 pr = sr.fact_pressure(days)
 check("tlak: ob nizkem več padavin kot ob visokem", pr and pr["low"] > pr["all"] > pr["high"])
-from update_history import WIND_INVALID, _apply_precip_corrections  # noqa: E402
+from update_history import WIND_INVALID, _apply_precip_corrections, correct_pressure  # noqa: E402
+# Stopnica v tlaku 5.-6. 8. 2022 (docs/analiza-znaki-jutri.md): surov zajem se popravi, arhiv je popravljen.
+_p = {"pressureHigh": 1043.9, "pressureLow": 1043.9, "pressureAvg": 1043.9, "tempAvg": 3.0}
+check("tlak pred stopnico se zniža za 8,9 hPa", correct_pressure("2022-08-04", dict(_p)) == {**{k: 1035.0 for k in _p}, "tempAvg": 3.0})
+check("prehodna dneva ostaneta brez tlaka", correct_pressure("2022-08-05", dict(_p)) == correct_pressure("2022-08-06", dict(_p)) == {"tempAvg": 3.0})
+check("tlak po stopnici ostane, kot je", correct_pressure("2022-08-07", dict(_p)) == _p)
+check("history.json ima popravljen tlak", hist["2022-03-20"]["pressureHigh"] == 1035.0 and "pressureAvg" not in hist["2022-08-05"])
 check("napačni sunki so v history.json null", all(hist[d]["windgustHigh"] is None and hist[d]["windspeedHigh"] is None for d in WIND_INVALID))
 rec = {"windspeedHigh": 115.6, "windgustHigh": 115.6, "precipTotal": 12.9}
 _apply_precip_corrections("2024-04-01", rec)

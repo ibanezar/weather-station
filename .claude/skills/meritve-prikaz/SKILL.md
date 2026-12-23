@@ -226,3 +226,7 @@ Zavihek »Vodostaj« (`app.js`, `initVodostaj`), stran `/vodostaj-savinje/` in
 - Nobena od teh oznak ni uradno opozorilo in tako mora tudi pisati na strani;
   za ukrepanje veljata ARSO in URSZR.
 
+
+## Tlak v history.json: stopnica avgusta 2022 (23. 12. 2026)
+
+Postaja je do 4. 8. 2022 kazala ~8,9 hPa preveč (primerjava s Celjem, `docs/analiza-znaki-jutri.md`). `correct_pressure()` v `update_history.py` surov zajem popravi, `history.json` je že popravljen: **ne kliči ga na podatkih iz `history.json`** (popravek bi se odštel dvakrat). 5. in 6. 8. 2022 sta brez tlaka. Pozimi ostane odmik –3 do –5 hPa, do 30. 6. 2024 je na dan ena sama vrednost. Blok »Tlak in vlaga« na naslovnici je vtipkan ročno. Test: `test_pojmi.py`.

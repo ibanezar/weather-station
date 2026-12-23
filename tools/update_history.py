@@ -57,6 +57,15 @@ WIND_INVALID = {
     "2024-04-01": "115,6 km/h je napaka merilnika (potrdil lastnik 22. 12. 2026); naslednji najmočnejši sunek je 77,1 km/h",
 }
 
+# Tlak: 5.–6. 8. 2022 je relativni tlak postaje glede na Celje (NOAA GSOD) v dveh dneh padel za 8,9 hPa
+# (mediana mesečnih razlik 8,3–9,3; korelacija dnevnih sprememb 0,99), pred tem je kazala previsoko.
+# Vrednosti pred tem se znižajo za to stopnico, prehodna dneva ostaneta brez tlaka. Ecowitt še vedno vrača
+# surove vrednosti, zato popravek teče ob vsakem zajemu. Glej docs/analiza-znaki-jutri.md.
+PRESSURE_STEP_FIRST_GOOD = "2022-08-07"
+PRESSURE_STEP_MIXED = ("2022-08-05", "2022-08-06")
+PRESSURE_STEP_HPA = 8.9
+PRESSURE_FIELDS = ("pressureHigh", "pressureLow", "pressureAvg")
+
 # Odštevki (mm) — za razliko od PRECIP_OVERRIDES zgoraj (ki postavi ABSOLUTNO
 # vrednost, ker je prava dnevna vrednost že znana) se to odšteje od dejansko
 # izmerjenega dnevnega seštevka. Uporabno, kadar je bil dežemer tisti dan
@@ -248,7 +257,7 @@ def normalize_ecowitt(data):
             "uviHigh":       round(max(uv), 1) if uv else None,
         }
         rec.update({k: v for k, v in opt.items() if v is not None})
-        out[d] = rec
+        out[d] = correct_pressure(d, rec)
     return out
 
 
@@ -379,6 +388,17 @@ def openmeteo_days(start, end, ym):
 # ── Združevanje ────────────────────────────────────────────────────────────
 def _complete(m):
     return all(m.get(f) is not None for f in REQUIRED)
+
+def correct_pressure(date, rec):
+    """Popravi stopnico v SUROVEM tlaku (glej PRESSURE_STEP_*). Kliči enkrat, samo na surovih vrednostih."""
+    if date < PRESSURE_STEP_FIRST_GOOD:
+        for f in PRESSURE_FIELDS:
+            if date in PRESSURE_STEP_MIXED:
+                rec.pop(f, None)
+            elif rec.get(f) is not None:
+                rec[f] = round(rec[f] - PRESSURE_STEP_HPA, 1)
+    return rec
+
 
 def _apply_precip_corrections(date, rec):
     """Uporabi PRECIP_OVERRIDES (absolutna vrednost) ali PRECIP_TEST_DEDUCTIONS
