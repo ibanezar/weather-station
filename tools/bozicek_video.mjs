@@ -22,7 +22,7 @@ if (og) await writeFile(out, Buffer.from((await page.evaluate(([w, h]) => window
 else if (slika) await writeFile(out, await frame(+A));
 else {
   const dur = await page.evaluate(() => window.DUR), fps = +F, i0 = Math.round((A ? +A : 0) * fps), i1 = Math.round((B ? +B : dur) * fps);
-  const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", F, "-c:v", "mjpeg", "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out], { stdio: ["pipe", "inherit", "inherit"] });
+  const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", F, "-c:v", "mjpeg", "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "22", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out], { stdio: ["pipe", "inherit", "inherit"] });
   const done = new Promise((ok, no) => ff.on("close", c => c ? no(new Error("ffmpeg " + c)) : ok()));
   for (let i = i0; i < i1; i++) if (!ff.stdin.write(await frame(i / fps))) await new Promise(r => ff.stdin.once("drain", r));
   ff.stdin.end(); await done;

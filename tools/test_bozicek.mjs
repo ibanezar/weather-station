@@ -24,6 +24,11 @@ ok('vsaka vrsta ima ime in misel', Object.keys(S.IME).every(k => S.MISEL[k]) && 
 ok('zapis števil in vetra', S.st(-2.6) === '–3' && S.st(-.3) === '0' && S.ura(1330) === '22.10' && S.veter(350) === 'severni' && S.veter(315) === 'severozahodni' && S.doVzleta(1500) === '1 dan 1 h' && S.doVzleta(61) === '1 h 1 min');
 const st = S.steza(K, P.wx, P.wy), far = K.map(k => { const p = st.pot(k[5]); return Math.hypot(p[0] - P.wx(k[2]), p[1] - P.wy(k[1])); });
 ok('sani so ob uri kraja blizu kraja (največ ' + Math.max(...far).toFixed(1) + ' km)', Math.max(...far) < 14 && far.reduce((a, b) => a + b) / far.length < 5);
+// kamera: sani ostanejo v kadru od blizu, na pogledu vse Slovenije in ves čas prehoda (23. 12. 2026 so med prehodom ušle čez spodnji rob)
+const D = S.podatki(L, V, P.wx, P.wy), pr = P.Prizor.prototype; let out = 0;
+for (const [w, h] of [[1200, 750], [360, 450], [1080, 1920]]) for (let min = 1080; min <= 1440; min += 6) for (let ov = 0; ov <= 1.001; ov += .1) {
+  const c = pr.camera.call({ D }, { min, t: 1, ov, w, h }), q = D.kam(min), z = pr.proj(c, q[0], q[1], 9, w, h); if (!(z[2] > 0 && z[0] > 0 && z[0] < w && z[1] > .15 * h && z[1] < .85 * h)) out++; }
+ok('sani so ves čas v kadru', out === 0);
 // namerni podvojitvi: okvir podlage in največja višina
 const py = read('tools/build_bozicek_relief.py');
 ok('okvir in HMAX enaka v podlagi in prizoru', py.match(/^OKVIR = \(([^)]+)\)/m)[1].split(',').map(Number).join() === P.OKVIR.join() && +py.match(/^HMAX = ([\d.]+)/m)[1] === P.HMAX);

@@ -283,8 +283,13 @@
     var Do = Math.max(292 / (2 * tx), 214 / (2 * ty)) * 1.06, sw = Math.sin(s.t * .07) * .05;
     var lead = this.D.smer(s.min) * dn * tx * mix(.36, .30, port); var eN = [t[0] + lead - dn * .10 + Math.sin(sw) * dn, t[1] - dn * mix(.98, 1.06, port), ZF + dn * mix(.205, .24, port)], fN = norm([.10 - sw * .9, 1, mix(-.150, -.185, port)]);
     var p = mix(1.02, 1.22, port), eO = [-4, wy(46.10) - Math.cos(p) * Do, Math.sin(p) * Do], po = p - .085 * port, fO = norm([0, Math.cos(po), -Math.sin(po)]);
-    var k = ov, e = [mix(eN[0], eO[0], k), mix(eN[1], eO[1], k), mix(eN[2], eO[2], k)], F = norm([mix(fN[0], fO[0], k), mix(fN[1], fO[1], k), mix(fN[2], fO[2], k)]);
-    var R = norm(cross(F, [0, 0, 1])), U = cross(R, F), n = 1, fr = 1400;
+    // prehod: oddaljevanje je enakomerno za oko, smer pogleda pa se popravi tako, da sani na zaslonu drsijo premo med obema legama (sicer uidejo iz kadra)
+    var k = ov, q = Math.log(Do / dn), ke = (Math.exp(q * k) - 1) / (Math.exp(q) - 1), e = [mix(eN[0], eO[0], ke), mix(eN[1], eO[1], ke), mix(eN[2], eO[2], ke)], F, R, U, n = 1, fr = 1400;
+    var os = function (f) { F = f; R = norm(cross(F, [0, 0, 1])); U = cross(R, F); }, kje = function (o) { var a = t[0] - o[0], b = t[1] - o[1], c = ZF - (a * a + b * b) * .00016 - o[2], z = a * F[0] + b * F[1] + c * F[2]; return [(a * R[0] + b * R[1]) / z, (a * U[0] + b * U[1] + c * U[2]) / z]; };
+    os(fN); if (k > 0) {
+      var sN = kje(eN), sO, c, i; os(fO); sO = kje(eO);
+      if (k < 1) { os(norm([t[0] - e[0], t[1] - e[1], ZF - e[2]])); for (i = 0; i < 8; i++) { c = kje(e); var gx = c[0] - mix(sN[0], sO[0], k), gy = c[1] - mix(sN[1], sO[1], k); os(norm([F[0] + R[0] * gx + U[0] * gy, F[1] + R[1] * gx + U[1] * gy, F[2] + U[2] * gy])); } }
+    }
     var V = new Float32Array([R[0], U[0], -F[0], 0, R[1], U[1], -F[1], 0, R[2], U[2], -F[2], 0, -(R[0] * e[0] + R[1] * e[1] + R[2] * e[2]), -(U[0] * e[0] + U[1] * e[1] + U[2] * e[2]), F[0] * e[0] + F[1] * e[1] + F[2] * e[2], 1]);
     var Pm = new Float32Array([1 / tx, 0, 0, 0, 0, 1 / ty, 0, 0, 0, 0, -(fr + n) / (fr - n), -1, 0, 0, -2 * fr * n / (fr - n), 0]);
     return { M: mul(Pm, V), e: e, F: F, R: R, U: U, A: [tx, ty], px: H / (2 * ty), ov: ov, fog: mix(.0050, .00105, ov) };

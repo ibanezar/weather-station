@@ -18,14 +18,14 @@ window.ready = (async () => { [L, V] = await Promise.all(['let', 'vreme'].map(n 
 window.risi = (T, W, H) => {
   const [min, ov, d] = key(T), v = Math.max(.02, (key(T + .05)[0] - key(T - .05)[0]) / .1), story = H > 1600, c = $('c'), x = c.getContext('2d'); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
   Z.render({ min, t: T + 3, v, ov, d, w: W, h: H, k: 2.05, moj: -1, gs: window.GS || 1 }); x.drawImage(Z.glc, 0, 0, W, H); x.drawImage(Z.ovc, 0, 0);
-  const top = story ? 250 : 62, p = 64, F = '"Space Grotesk",Inter,sans-serif', I = 'Inter,sans-serif', uvod = 1 - ss(2.5, 3.3, T), kon = ss(KON, KON + .8, T), hud = (1 - uvod) * (1 - kon);
+  const top = story ? 250 : 62, p = 64, F = '"Space Grotesk",Inter,sans-serif', I = 'Inter,sans-serif', uvod = 1 - ss(2.4, 2.9, T), kon = ss(KON, KON + .6, T), hud = ss(2.9, 3.4, T) * (1 - ss(KON - .5, KON, T));   // napisi se zamenjajo, ne prekrijejo
   let g = x.createLinearGradient(0, 0, 0, top + 330); g.addColorStop(0, 'rgba(3,8,22,.78)'); g.addColorStop(1, 'rgba(3,8,22,0)'); x.fillStyle = g; x.fillRect(0, 0, W, top + 330); x.textBaseline = 'alphabetic';
   if (uvod > 0) { x.globalAlpha = uvod * ss(0, .5, T + .45); x.textAlign = 'left'; x.fillStyle = '#fff'; x.font = `700 136px ${F}`; x.fillText('Božiček nad', p, top + 118); x.fillText('Slovenijo', p, top + 252); x.fillStyle = '#ffd766'; x.font = `600 42px ${I}`; x.fillText('24. december, od 18. ure do polnoči', p, top + 330); }
   if (hud > 0) { let i = 0; const K = L.kraji; while (i + 1 < K.length && K[i + 1][5] <= min + .4) i++; const k = K[i], q = S.vreme(V.kraji[k[0]], k[5]);
     x.globalAlpha = hud; x.textAlign = 'left'; x.fillStyle = '#fff'; x.font = `700 176px ${F}`; x.fillText(S.ura(Math.max(1080, Math.min(1440, min))), p - 8, top + 130);
-    const near = 1 - ss(.25, .6, ov), X = story ? p : W - p, Y = story ? top + 214 : top + 56; x.textAlign = story ? 'left' : 'right';   // zgodba: levo pod uro, da ne prekrije lune
+    const near = 1 - ss(.25, .42, ov), dalec = ss(.42, .6, ov), X = p, Y = top + 214;   // levo pod uro, da ne prekrije lune
     if (near > 0) { x.globalAlpha = hud * near; let s = 54; do { x.font = `700 ${s}px ${I}`; s -= 3; } while (x.measureText(k[0]).width > W * .47); x.fillText(k[0], X, Y); x.fillStyle = '#c8d6ee'; x.font = `500 36px ${I}`; x.fillText(S.st(q.t) + ' °C, ' + S.IME[S.vrsta(q)], X, Y + 56); }
-    if (near < 1) { x.globalAlpha = hud * (1 - near); x.fillStyle = '#fff'; x.font = `700 54px ${I}`; x.fillText(`${i + 1} od ${K.length}`, X, Y); x.fillStyle = '#c8d6ee'; x.font = `500 36px ${I}`; x.fillText('krajev', X, Y + 56); } }
+    if (dalec > 0) { x.globalAlpha = hud * dalec; x.fillStyle = '#fff'; x.font = `700 54px ${I}`; x.fillText(`${i + 1} od ${K.length}`, X, Y); x.fillStyle = '#c8d6ee'; x.font = `500 36px ${I}`; x.fillText('krajev', X, Y + 56); } }
   if (kon > 0) { x.globalAlpha = kon; x.textAlign = 'left'; x.fillStyle = '#fff'; x.font = `700 124px ${F}`; x.fillText('Kdaj pride', p, top + 112); x.fillText('k vam?', p, top + 236); x.fillStyle = '#ffd766'; x.font = `700 58px ${I}`; x.fillText('meteorec.si/bozicek', p, top + 328); }
   x.globalAlpha = .85; x.textAlign = 'left'; x.fillStyle = '#b9c9e4'; x.font = `500 24px ${I}`; const bot = story ? H - 330 : H - 40; x.shadowColor = '#030816'; x.shadowBlur = 10; x.fillText('Pot in ure so igra, vreme je napoved modela (Open-Meteo). Relief: Copernicus DEM.', p, bot); x.shadowBlur = 0; x.globalAlpha = 1;
   return c.toDataURL('image/jpeg', .94);
