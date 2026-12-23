@@ -42,4 +42,8 @@ for (const [f, O] of [['jeleni.webp', P.JEL], ['sani.webp', P.SANI]]) ok(f + ' u
 ok('Rudolfov nos za vsako sličico', P.JEL.nos.length === P.JEL.n && P.JEL.nos.every(n => n[0] > P.JEL.w / 2 && n[0] < P.JEL.w));
 ok('obe sliki vprege in slika za deljenje na strani', /data-jeleni="[^"]+jeleni\.webp\?v=\w+"/.test(page) && /data-sani="[^"]+sani\.webp\?v=\w+"/.test(page) && statSync(new URL('og/bozicek-sani.jpg', R)).size > 5e4 && page.includes('Grab3D'));
 ok('podlaga pod 1 MB', statSync(new URL('bozicek/teren.webp', R)).size < 1e6);
+// glasba: posnetek z navedbo vira, naloži se šele ob kliku (ne ob odprtju strani)
+const ljs = read('bozicek/let.js');
+ok('glasba je posnetek pod 1,5 MB, z navedbo avtorja in licence', /data-glasba="[^"]+glasba\.mp3\?v=\w+"/.test(page) && statSync(new URL('bozicek/glasba.mp3', R)).size < 1.5e6 && page.includes('Kevin MacLeod') && page.includes('creativecommons.org/licenses/by/3.0'));
+ok('glasba se ne naloži sama in ne igra v ozadju', !/<audio|autoplay/.test(page) && /bz-zvok'\)\.onclick = zvok/.test(ljs) && /document\.hidden\) \{ glasbaPrej/.test(ljs) && !/createOscillator/.test(ljs));
 if (bad) { console.error(`✗ ${bad} napak`); process.exit(1); } console.log('✓ vse v redu');

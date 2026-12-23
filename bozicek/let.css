@@ -32,6 +32,7 @@
 .bz-gumbi #bz-play{background:var(--zl);border-color:var(--zl);color:#241a02;min-width:8rem}
 .bz-gumbi #bz-play:hover{background:#ffe59a}
 .bz-gumbi .r{margin-left:auto}
+.bz-gumbi .on{border-color:var(--zl);color:var(--zl)}
 .bz-gumbi #bz-zivo{background:#c91f2d;border-color:#e8505b}
 .bz :is(button,input,a):focus-visible{outline:3px solid var(--zl);outline-offset:2px}
 .bz-kart{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:1.6rem 2.2rem;margin-top:1.1rem;padding:1.5rem 1.6rem;border-radius:20px;background:var(--card-bg);border:1px solid var(--card-border);color:var(--text);box-shadow:var(--card-shadow)}

@@ -37,7 +37,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","inLanguage":"sl","mainEntity":[{"@type":"Question","name":"Kdaj Bo\u017ei\u010dek leti nad Slovenijo?","acceptedAnswer":{"@type":"Answer","text":"24. decembra 2026 vzleti ob 18. uri v Hodo\u0161u in ob polno\u010di kon\u010da na Kredarici. Vmes obi\u0161\u010de 292 krajev. Uro za svoj kraj poi\u0161\u010dete v iskalniku na tej strani."}},{"@type":"Question","name":"Ali gre za pravo vreme?","acceptedAnswer":{"@type":"Answer","text":"Da, vreme je prava napoved. Za vsak kraj in uro preleta poka\u017eemo temperaturo, obla\u010dnost, padavine in veter okoli 3 km visoko po modelu, ki ga objavlja Open-Meteo. To je napoved, ne meritev. Pot, ure preleta in lu\u010dke so igra."}},{"@type":"Question","name":"Kaj pa, \u010de otroci ob uri preleta \u0161e ne spijo?","acceptedAnswer":{"@type":"Answer","text":"Potem gre Bo\u017ei\u010dek najprej k sosedom in se vrne pozneje. Ura pove, kdaj leti mimo, ne kdaj pusti darila."}},{"@type":"Question","name":"Mojega kraja ni na seznamu. Kaj naj naredim?","acceptedAnswer":{"@type":"Answer","text":"Izberite najbli\u017ejega. Na poti je 292 krajev, od katerih je nekaj planinskih, na primer Rogla, Kanin in Velika planina."}},{"@type":"Question","name":"Zakaj leti ravno po tej poti?","acceptedAnswer":{"@type":"Answer","text":"Pot dolgo 1982 km smo izra\u010dunali tako, da ne zapravlja \u010dasa z ovinki. Hitrost smo popravili za napovedani veter na vi\u0161ini okoli 3 km."}}]}
 </script>
-<link rel="stylesheet" href="/bozicek/let.css?v=fb578e72">
+<link rel="stylesheet" href="/bozicek/let.css?v=ebb3e842">
 <link rel="stylesheet" href="/fonts/fonts.css?v=c490d62a">
 <link rel="stylesheet" href="/blog/blog.css?v=38d95cf0">
 <link rel="stylesheet" href="/vreme/vreme.css?v=f1d1e0ef">
@@ -67,7 +67,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </nav>
   <h1 class="page-title">Božiček nad Slovenijo</h1>
   <p class="archive-intro">Na sveti večer obišče 292 krajev, od Hodoša do Kredarice. Poiščite svojega in preverite, ob kateri uri leti mimo in kakšno vreme ga čaka.</p>
-<div class="bz" id="bz" data-let="/bozicek/let.json?v=8e36c11e" data-vreme="/bozicek/vreme.json" data-teren="/bozicek/teren.webp?v=47700691" data-visine="/bozicek/visine.webp?v=4a01807c" data-jeleni="/bozicek/jeleni.webp?v=80e4169a" data-sani="/bozicek/sani.webp?v=d6fa6da7">
+<div class="bz" id="bz" data-let="/bozicek/let.json?v=8e36c11e" data-vreme="/bozicek/vreme.json" data-teren="/bozicek/teren.webp?v=47700691" data-visine="/bozicek/visine.webp?v=4a01807c" data-glasba="/bozicek/glasba.mp3?v=f1c2bf85" data-jeleni="/bozicek/jeleni.webp?v=80e4169a" data-sani="/bozicek/sani.webp?v=d6fa6da7">
   <section class="bz-oder" id="bz-oder" aria-label="Animacija leta nad Slovenijo">
     <canvas id="bz-gl" aria-hidden="true"></canvas><canvas id="bz-ov" role="img" aria-label="Božiček s sanmi leti nad nočno Slovenijo, za njim se prižigajo lučke krajev"></canvas>
     <div class="bz-zg"><div><div class="bz-ura" id="bz-ura">18.00</div><div class="bz-stanje" id="bz-stanje">24. december</div></div>
@@ -75,7 +75,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="bz-sp"><input class="bz-cas" id="bz-cas" type="range" min="1080" max="1440" value="1080" step="1" aria-label="Ura leta">
       <div class="bz-gumbi"><button type="button" id="bz-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Predvajaj</span></button><button type="button" id="bz-zivo" hidden>V živo</button>
         <button type="button" id="bz-pogled" aria-pressed="false" aria-label="Pogled na vso Slovenijo"><svg viewBox="0 0 24 24" aria-hidden="true" class="c"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5zM9 4v13.5M15 6.5V20"/></svg><span>Vsa Slovenija</span></button>
-        <button type="button" class="r" id="bz-zvok" aria-pressed="false" aria-label="Zvončki"><svg viewBox="0 0 24 24" aria-hidden="true" class="c"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg><span>Zvončki</span></button>
+        <button type="button" class="r" id="bz-zvok" aria-label="Glasba"><svg viewBox="0 0 24 24" aria-hidden="true" class="c"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><span>Glasba</span></button>
         <button type="button" id="bz-cel" aria-label="Celozaslonski način"><svg viewBox="0 0 24 24" aria-hidden="true" class="c"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div></div>
   </section>
   <section class="bz-kart">
@@ -110,7 +110,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <details><summary>Mojega kraja ni na seznamu. Kaj naj naredim?</summary><p>Izberite najbližjega. Na poti je 292 krajev, od katerih je nekaj planinskih, na primer Rogla, Kanin in Velika planina.</p></details>
     <details><summary>Zakaj leti ravno po tej poti?</summary><p>Pot dolgo 1982 km smo izračunali tako, da ne zapravlja časa z ovinki. Hitrost smo popravili za napovedani veter na višini okoli 3 km.</p></details>
   </div>
-  <p class="muted-note">Napoved: <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a> (CC BY 4.0). Relief: Copernicus DEM GLO-30, © DLR e.V. 2010–2014 in © Airbus Defence and Space GmbH 2014–2018, zagotavljata EU in ESA; vse pravice pridržane. Kraji: GeoNames (CC BY 4.0). 3D-modeli Božička, sani in jelena: Grab3D (CC0). Meja: Natural Earth. Višina snega: Vir: ARSO. Senčenje, vprega in izris so naši.</p>
+  <p class="muted-note">Napoved: <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a> (CC BY 4.0). Relief: Copernicus DEM GLO-30, © DLR e.V. 2010–2014 in © Airbus Defence and Space GmbH 2014–2018, zagotavljata EU in ESA; vse pravice pridržane. Kraji: GeoNames (CC BY 4.0). 3D-modeli Božička, sani in jelena: Grab3D (CC0). Glasba: P. I. Čajkovski, Ples sladkorne vile, izvedba <a href="https://incompetech.com/" rel="noopener">Kevin MacLeod (incompetech.com)</a>, <a href="https://creativecommons.org/licenses/by/3.0/deed.sl" rel="license noopener">CC BY 3.0</a>, skrajšan uvod. Meja: Natural Earth. Višina snega: Vir: ARSO. Senčenje, vprega in izris so naši.</p>
   <div class="card" style="margin-bottom:1rem"><div class="clabel">Povezave</div>
     <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.65rem">
       <a href="/bozicni-casovni-stroj/" class="mtn-avk-link">Beli božiči od leta 1961 →</a>
@@ -120,7 +120,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div></div>
   <a class="back-link" href="/">← Nazaj na trenutno vreme</a>
 <script src="/bozicek/prizor.js?v=eca6fab3" defer></script>
-<script src="/bozicek/let.js?v=d283b809" defer></script>
+<script src="/bozicek/let.js?v=d00d03b9" defer></script>
   </main>
   <footer class="site-foot">
     <span>© 2026 Meteorec · Rečica ob Savinji</span>
