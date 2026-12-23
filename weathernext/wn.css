@@ -99,7 +99,7 @@
 .wn-ax{fill:#8f9cb3;font-size:12px}
 .wn-dl{fill:#c3cee0;font-size:12px;font-weight:600}
 .wn-dl.we{fill:#ffb38a}
-.wn-dl2{fill:#7f8ca3;font-size:11px}
+.wn-dl2{fill:#7f8ca3;font-size:12px}
 .wn-night{fill:rgba(0,0,0,.28)}
 .wn-b90{fill-opacity:.17}
 .wn-b50{fill-opacity:.36}
@@ -137,7 +137,7 @@
 
 /* ── dnevi ────────────────────────────────────────────── */
 .wn-dhead,.wn-day{display:grid;grid-template-columns:8rem 3rem minmax(12rem,1fr) 10rem 7rem 6rem;gap:.9rem;align-items:center}
-.wn-dhead{font-size:.72rem;color:var(--wn-tx3);text-transform:uppercase;letter-spacing:.05em;font-weight:600;padding:0 1rem .4rem}
+.wn-dhead{font-size:.75rem;color:var(--wn-tx3);text-transform:uppercase;letter-spacing:.05em;font-weight:600;padding:0 1rem .4rem}
 .wn-days{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.35rem}
 .wn-day{background:var(--wn-card);border:1px solid var(--wn-line);border-radius:14px;padding:.55rem 1rem;transition:background .15s}
 .wn-day:hover{background:#14264a}
@@ -146,7 +146,7 @@
 .wn-dname span{font-size:.78rem;color:var(--wn-tx3)}
 .wn-dicon img{display:block}
 .wn-dtemp{display:grid;grid-template-columns:3.4rem 1fr 3.4rem;align-items:center;gap:.25rem .6rem}
-.wn-dtemp .ob{grid-column:2;font-size:.74rem;color:var(--wn-tx3);text-align:center}
+.wn-dtemp .ob{grid-column:2;font-size:.75rem;color:var(--wn-tx3);text-align:center}
 .wn-dpr .ob{display:block}
 .wn-rbar b.t{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;border-radius:2px;background:#eef2f8;
   box-shadow:0 0 0 2px var(--wn-card)}
@@ -216,7 +216,7 @@
 /* »zdaj« v grafih napovedi */
 .wn-past{fill:rgba(11,20,36,.45)}
 .wn-nowl{stroke:#fff;stroke-width:1.4;stroke-dasharray:3 3;opacity:.8}
-.wn-nowt{fill:#fff;font-size:11.5px;font-weight:700;paint-order:stroke;stroke:var(--wn-bg2);stroke-width:4px}
+.wn-nowt{fill:#fff;font-size:12px;font-weight:700;paint-order:stroke;stroke:var(--wn-bg2);stroke-width:4px}
 
 @media(max-width:900px){
   .wn-hero{grid-template-columns:1fr;padding:1.8rem 1.2rem 1.2rem}
@@ -240,7 +240,7 @@
   .wn-scroll .wn-chart{width:920px;max-width:none}
   .wn-scroll .wn-chart[data-wn="press"],.wn-scroll .wn-chart[data-wn="wind"]{width:760px}
   .wn-scroll .wn-chart[data-wn^="verif"]{width:820px}
-  .wn-cwrap::after{content:"← drsi →";position:absolute;right:.7rem;top:.3rem;font-size:.7rem;color:var(--wn-tx3);pointer-events:none}
+  .wn-cwrap::after{content:"← drsi →";position:absolute;right:.7rem;top:.3rem;font-size:.75rem;color:var(--wn-tx3);pointer-events:none}
   .wn-dwind span{display:none}
   .wn{border-radius:18px}
 }

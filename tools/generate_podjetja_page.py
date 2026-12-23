@@ -1184,7 +1184,7 @@ def build_hvala():
                      URL + "hvala/", "noindex, follow")
     return head + '''<body>
 <header class="top"><div class="wrap top-in"><a class="brand" href="/" aria-label="Meteorec, domača stran"><img src="/logo.svg" alt="" width="32" height="32"><span>Meteo<em>rec</em></span></a></div></header>
-<main class="wrap thanks">
+<main id="main-content" class="wrap thanks">
   <h1>Hvala, prejeli smo povpraševanje.</h1>
   <p class="lead">Odgovorimo vam na e-naslov ali telefon, ki ste ga vpisali, in se dogovorimo za ogled lokacije. Ponudbo pripravimo po ogledu.</p>
   <h2 class="next-h">Kaj sledi</h2>

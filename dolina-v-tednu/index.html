@@ -38,10 +38,11 @@
 {"@context":"https://schema.org","@type":"FAQPage","inLanguage":"sl","mainEntity":[{"@type":"Question","name":"Kaj dobim v e-po\u0161ti?","acceptedAnswer":{"@type":"Answer","text":"Vsak ponedeljek en kratek povzetek preteklega tedna na postaji IREICA1: najvi\u0161ja in najni\u017eja temperatura, odstopanje od obi\u010dajnega, padavine, zmrzal, novosti s postaje, \u010dlanki tega tedna in napoved poskusnega modela MTR za nekaj dni naprej."}},{"@type":"Question","name":"Kaj pomeni \u00bbobi\u010dajno\u00ab?","acceptedAnswer":{"@type":"Answer","text":"Povpre\u010dje istega koledarskega tedna v prej\u0161njih letih meritev (postaja meri od novembra 2019). Primerjava se izpi\u0161e samo, \u010de so vsaj tri prej\u0161nja leta s podatki; ob tako kratkem nizu je to orientacija, ne klimatolo\u0161ka norma."}},{"@type":"Question","name":"Kako se prijavim in odjavim?","acceptedAnswer":{"@type":"Answer","text":"Vpi\u0161ete e-naslov, nato potrdite prijavo v sporo\u010dilu, ki ga prejmete (dvojni opt-in). Vsako sporo\u010dilo ima povezavo za odjavo z enim klikom. E-naslov uporabljamo samo za ta povzetek in ga ne zdru\u017eujemo z naro\u010dnino na nove blog \u010dlanke."}},{"@type":"Question","name":"Koliko je to v e-po\u0161ti uradno?","acceptedAnswer":{"@type":"Answer","text":"Ni\u010d: so meritve amaterske postaje in modelska napoved. Uradna opozorila izdaja ARSO."}}]}
 </script>
 <link rel="stylesheet" href="/fonts/fonts.css?v=c490d62a">
-<link rel="stylesheet" href="/blog/blog.css?v=9542c0b0">
-<link rel="stylesheet" href="/vreme/vreme.css?v=a32fe9ac">
+<link rel="stylesheet" href="/blog/blog.css?v=38d95cf0">
+<link rel="stylesheet" href="/vreme/vreme.css?v=f1d1e0ef">
 </head>
 <body>
+<a class="skip-link" href="#main-content">Preskoči na vsebino</a>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N2B38HHG"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -59,6 +60,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="/vreme/">Arhiv</a>
     </nav>
   </header>
+  <main id="main-content">
   <nav class="crumbs" aria-label="Drobtine">
     <a href="/">Meteorec</a> › <span aria-current="page">Dolina v tednu</span>
   </nav>
@@ -95,6 +97,7 @@ fetch(API+"/tedenski/prijava",{method:"POST",headers:{"Content-Type":"applicatio
 m.textContent=x.j.already?"Ta e-naslov je že prijavljen.":"Skoraj gotovo: v e-pošti potrdite prijavo.";if(!x.j.already)f.reset();})
 .catch(function(){b.disabled=false;m.textContent="Napaka v povezavi, poskusite znova.";});});})();
 </script>
+  </main>
   <footer class="site-foot">
     <span>© 2026 Meteorec · Rečica ob Savinji</span>
     <span><a href="/">Vreme v živo</a> · <a href="/blog/">Blog</a> · <a href="/vreme/">Arhiv</a> · <a href="/vreme/mesec/">Po mesecih</a> · <a href="/podatki/">Podatki</a> · <a href="/vreme-recica-ob-savinji/">Vreme Rečica ob Savinji</a> · <a href="/vreme-zgornja-savinjska-dolina/">Vreme Zgornja Savinjska dolina</a> · <a href="/tocnost-napovedi/">Točnost napovedi</a></span>

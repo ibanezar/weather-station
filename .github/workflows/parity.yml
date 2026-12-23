@@ -10,6 +10,14 @@ on:
     paths:
       - 'app.js'
       - 'style.css'
+      - 'blog/blog.css'
+      - 'vreme/vreme.css'
+      - 'snegofili/snegofili.css'
+      - 'podjetja/podjetja.css'
+      - 'weathernext/wn.css'
+      - 'sola/sola.css'
+      - 'tools/landmarks.py'
+      - 'tools/test_landmarks.py'
       - 'worker.js'
       - '365-0-game/src/engine/**'
       - 'podjetja/**'
@@ -40,6 +48,14 @@ on:
     paths:
       - 'app.js'
       - 'style.css'
+      - 'blog/blog.css'
+      - 'vreme/vreme.css'
+      - 'snegofili/snegofili.css'
+      - 'podjetja/podjetja.css'
+      - 'weathernext/wn.css'
+      - 'sola/sola.css'
+      - 'tools/landmarks.py'
+      - 'tools/test_landmarks.py'
       - 'worker.js'
       - '365-0-game/src/engine/**'
       - 'igra/**'
@@ -352,6 +368,9 @@ jobs:
 
       - name: Test decimalne vejice v besedilu zavihkov (_slDecText)
         run: python3 tools/test_decimals.py
+
+      - name: Oznaka main, povezava Preskoči na vsebino in spodnja meja pisave 12 px
+        run: python3 tools/test_landmarks.py
 
       - name: Test poti v `git add` v workflowih (manjkajoč pathspec tiho ustavi commit)
         run: python3 tools/test_workflow_git_add.py
