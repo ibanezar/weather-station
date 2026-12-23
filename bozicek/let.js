@@ -73,11 +73,11 @@
   var ds = app.dataset;
   json(ds.let).then(function (l) {
     L = l; $('bz-list').innerHTML = l.kraji.map(function (k) { return k[0]; }).sort(function (a, b) { return a.localeCompare(b, 'sl'); }).map(function (n) { return '<option value="' + n + '">'; }).join('');
-    return Promise.all([json(ds.vreme + '?t=' + Math.floor(Date.now() / 6e5)).catch(function () { return null; }), slika(ds.teren).catch(function () { return null; }), slika(ds.visine).catch(function () { return null; })]);
+    return Promise.all([json(ds.vreme + '?t=' + Math.floor(Date.now() / 6e5)).catch(function () { return null; }), slika(ds.teren).catch(function () { return null; }), slika(ds.visine).catch(function () { return null; }), slika(ds.jeleni).catch(function () { return null; }), slika(ds.sani).catch(function () { return null; })]);
   }).then(function (r) {
     V = r[0]; D = podatki(L, V, B.wx, B.wy); kartica(); obvesti();
     var q = new URLSearchParams(location.search).get('kraj'), i = q ? najdi(q) : -1; if (i >= 0) izberi(i, false);
-    try { if (!r[1] || !r[2]) throw 0; Z = new B.Prizor($('bz-gl'), $('bz-ov'), D, { teren: r[1], visine: r[2] }); } catch (e) { app.classList.add('brez3d'); return; }
+    try { if (!r[1] || !r[2] || !r[3] || !r[4]) throw 0; Z = new B.Prizor($('bz-gl'), $('bz-ov'), D, { teren: r[1], visine: r[2], jeleni: r[3], sani: r[4] }); } catch (e) { app.classList.add('brez3d'); return; }
     start();
   }).catch(function () { $('bz-kje').textContent = 'Podatkov ni bilo mogoče naložiti. Osvežite stran.'; });
 

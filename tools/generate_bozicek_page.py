@@ -54,7 +54,7 @@ def main():
     body = f'''{seo.crumbs_html([("Meteorec", "/"), ("Zima", "/zima/"), ("Božiček nad Slovenijo", None)])}
   <h1 class="page-title">Božiček nad Slovenijo</h1>
   <p class="archive-intro">Na sveti večer obišče {n} krajev, od Hodoša do Kredarice. Poiščite svojega in preverite, ob kateri uri leti mimo in kakšno vreme ga čaka.</p>
-<div class="bz" id="bz" data-let="{URL}let.json?v={ver("let.json")}" data-vreme="{URL}vreme.json" data-teren="{URL}teren.webp?v={ver("teren.webp")}" data-visine="{URL}visine.webp?v={ver("visine.webp")}">
+<div class="bz" id="bz" data-let="{URL}let.json?v={ver("let.json")}" data-vreme="{URL}vreme.json" data-teren="{URL}teren.webp?v={ver("teren.webp")}" data-visine="{URL}visine.webp?v={ver("visine.webp")}" data-jeleni="{URL}jeleni.webp?v={ver("jeleni.webp")}" data-sani="{URL}sani.webp?v={ver("sani.webp")}">
   <section class="bz-oder" id="bz-oder" aria-label="Animacija leta nad Slovenijo">
     <canvas id="bz-gl" aria-hidden="true"></canvas><canvas id="bz-ov" role="img" aria-label="Božiček s sanmi leti nad nočno Slovenijo, za njim se prižigajo lučke krajev"></canvas>
     <div class="bz-zg"><div><div class="bz-ura" id="bz-ura">18.00</div><div class="bz-stanje" id="bz-stanje">24. december</div></div>
@@ -93,7 +93,7 @@ def main():
   <div class="faq">
 {chr(10).join(f"    <details><summary>{esc(q)}</summary><p>{esc(t)}</p></details>" for q, t in faq)}
   </div>
-  <p class="muted-note">Napoved: <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a> (CC BY 4.0). Relief: Copernicus DEM GLO-30, © DLR e.V. 2010–2014 in © Airbus Defence and Space GmbH 2014–2018, zagotavljata EU in ESA; vse pravice pridržane. Kraji: GeoNames (CC BY 4.0). Meja: Natural Earth. Višina snega: Vir: ARSO. Senčenje, vprega in izris so naši.</p>
+  <p class="muted-note">Napoved: <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a> (CC BY 4.0). Relief: Copernicus DEM GLO-30, © DLR e.V. 2010–2014 in © Airbus Defence and Space GmbH 2014–2018, zagotavljata EU in ESA; vse pravice pridržane. Kraji: GeoNames (CC BY 4.0). 3D-modeli Božička, sani in jelena: Grab3D (CC0). Meja: Natural Earth. Višina snega: Vir: ARSO. Senčenje, vprega in izris so naši.</p>
   <div class="card" style="margin-bottom:1rem"><div class="clabel">Povezave</div>
     <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.65rem">
       <a href="/bozicni-casovni-stroj/" class="mtn-avk-link">Beli božiči od leta 1961 →</a>
@@ -104,7 +104,7 @@ def main():
   <a class="back-link" href="/">← Nazaj na trenutno vreme</a>
 <script src="{URL}prizor.js?v={ver("prizor.js")}" defer></script>
 <script src="{URL}let.js?v={ver("let.js")}" defer></script>'''
-    img = f"{seo.SITE}/og/bozicek.jpg"
+    img = f"{seo.SITE}/og/bozicek-sani.jpg"
     head = "\n".join([
         seo.webpage_schema(URL, title, desc, date_published=PUBLISHED, date_modified=MODIFIED, image=img),
         seo.crumbs_schema([("Meteorec", "/"), ("Zima", "/zima/"), ("Božiček nad Slovenijo", None)]),

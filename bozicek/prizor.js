@@ -98,120 +98,28 @@
     x.putImageData(im, 0, 0); return c;
   }
 
-  /* ── vprega (vektorsko, galop v 16 sličicah) ── */
-  var FR = 16, RW = 214, RH = 190, RX = 104, RY = 112;            // okvir jelena v enotah risbe
-  function limb(x, ax, ay, a1, l1, a2, l2, w, fill, hoof) {
-    var bx = ax + Math.sin(a1) * l1, by = ay + Math.cos(a1) * l1, cx = bx + Math.sin(a2) * l2, cy = by + Math.cos(a2) * l2;
-    x.fillStyle = fill; var p = Math.PI / 2, n1 = [Math.cos(a1), -Math.sin(a1)], n2 = [Math.cos(a2), -Math.sin(a2)];
-    x.beginPath(); x.moveTo(ax + n1[0] * w, ay + n1[1] * w);
-    x.quadraticCurveTo(mix(ax, bx, .55) + n1[0] * w * .72, mix(ay, by, .55) + n1[1] * w * .72, bx + n1[0] * w * .42, by + n1[1] * w * .42);
-    x.lineTo(cx + n2[0] * w * .24, cy + n2[1] * w * .24); x.lineTo(cx - n2[0] * w * .24, cy - n2[1] * w * .24);
-    x.lineTo(bx - n1[0] * w * .46, by - n1[1] * w * .46);
-    x.quadraticCurveTo(mix(ax, bx, .5) - n1[0] * w * .85, mix(ay, by, .5) - n1[1] * w * .85, ax - n1[0] * w, ay - n1[1] * w); x.closePath(); x.fill();
-    var a3 = a2 + .5; x.fillStyle = hoof; x.beginPath(); x.moveTo(cx - n2[0] * 2.4, cy - n2[1] * 2.4); x.lineTo(cx + n2[0] * 2.6, cy + n2[1] * 2.6);
-    x.lineTo(cx + Math.sin(a3) * 7 + 2.2, cy + Math.cos(a3) * 7); x.lineTo(cx + Math.sin(a3) * 7 - 3.4, cy + Math.cos(a3) * 7 - .6); x.closePath(); x.fill(); void p;
-  }
-  function deer(x, ph, far, nose) {           // gleda desno, izhodišče = sredina trupa
-    var T = Math.PI * 2, body = x.createLinearGradient(0, -24, 0, 26), dark = far ? '#2b1f22' : '#3d2a26', hoof = far ? '#120e14' : '#191218';
-    body.addColorStop(0, far ? '#5d463c' : '#a37a58'); body.addColorStop(.42, far ? '#46332f' : '#7b5640'); body.addColorStop(1, far ? '#2b1f22' : '#46302a');
-    var pitch = Math.sin(ph * T + .6) * .075; x.save(); x.rotate(-pitch); x.translate(0, Math.sin(ph * T * 1) * 2.4);
-    var g = function (o, m, amp) { return m + amp * Math.sin((ph + o) * T); };
-    // zadnji in sprednji nogi na drugi strani
-    limb(x, -29, 7, g(.10, -.25, .85), 27, g(.10 - .17, -.62, .75), 29, 8.6, dark, hoof);
-    limb(x, 25, 9, g(.60, .32, .82), 23, g(.60 - .16, -.22, .95), 27, 6.4, dark, hoof);
-    // rep
-    x.fillStyle = far ? '#8d8078' : '#efe4d6'; x.beginPath(); x.moveTo(-40, -9); x.quadraticCurveTo(-52, -17, -53, -7); x.quadraticCurveTo(-49, 0, -40, 1); x.fill();
-    // trup, vrat, glava v enem obrisu
-    x.fillStyle = body; x.beginPath(); x.moveTo(-41, -5); x.bezierCurveTo(-40, -19, -25, -20, -10, -16); x.bezierCurveTo(4, -13.5, 14, -15, 24, -20);
-    x.bezierCurveTo(33, -26, 40, -39, 46, -50); x.bezierCurveTo(49, -56, 57, -58, 63, -53); x.bezierCurveTo(70, -48, 77, -44, 82.5, -39.5); x.bezierCurveTo(85, -36, 83, -32, 79, -32);
-    x.bezierCurveTo(72, -32, 66, -34, 60.5, -35); x.bezierCurveTo(55, -26, 50, -12, 43, -1); x.bezierCurveTo(38, 9, 32, 15, 22, 15); x.bezierCurveTo(8, 15, -4, 11, -14, 10);
-    x.bezierCurveTo(-24, 13, -34, 14, -39, 8); x.bezierCurveTo(-43, 3, -42, 0, -41, -5); x.closePath(); x.fill();
-    if (!far) {                                // svetla griva in trebuh, mesečina po hrbtu
-      x.fillStyle = 'rgba(240,226,208,.62)'; x.beginPath(); x.moveTo(59, -35); x.bezierCurveTo(54, -24, 50, -9, 42, 1); x.bezierCurveTo(39, 7, 35, 10, 31, 10); x.bezierCurveTo(40, -2, 45, -20, 50, -34); x.closePath(); x.fill();
-      x.fillStyle = 'rgba(240,226,208,.24)'; x.beginPath(); x.moveTo(24, 14.6); x.bezierCurveTo(8, 15, -4, 11, -14, 10); x.bezierCurveTo(-4, 7, 12, 8, 24, 14.6); x.fill();
-    }
-    x.strokeStyle = far ? 'rgba(170,200,245,.38)' : 'rgba(205,226,255,.9)'; x.lineWidth = 1.7; x.lineCap = 'round'; x.beginPath(); x.moveTo(-40, -8); x.bezierCurveTo(-38, -19, -25, -20.4, -10, -16.4); x.bezierCurveTo(4, -14, 14, -15.4, 24, -20.4); x.bezierCurveTo(33, -26.4, 40, -39.4, 46, -50.4); x.bezierCurveTo(48, -54.6, 53, -57, 58, -55.8); x.stroke();
-    // bližnji nogi
-    limb(x, -30, 5, g(0, -.25, .90), 28, g(-.17, -.62, .78), 30, 9.6, body, hoof);
-    limb(x, 27, 8, g(.50, .32, .86), 24, g(.50 - .16, -.22, .98), 28, 7, body, hoof);
-    // uho, oko, smrček
-    x.fillStyle = dark; x.beginPath(); x.moveTo(50, -53); x.quadraticCurveTo(40, -61, 36, -55); x.quadraticCurveTo(41, -50, 50, -49); x.fill();
-    x.fillStyle = '#0c0a10'; x.beginPath(); x.arc(64.5, -46.5, 2, 0, 7); x.fill(); x.fillStyle = '#fff'; x.beginPath(); x.arc(65.2, -47.2, .7, 0, 7); x.fill();
-    x.fillStyle = nose ? '#ff2a1f' : '#17121a'; x.beginPath(); x.arc(81.5, -36.6, nose ? 5 : 2.9, 0, 7); x.fill();
-    if (nose) { x.fillStyle = 'rgba(255,255,255,.85)'; x.beginPath(); x.arc(80.2, -38.3, 1.4, 0, 7); x.fill(); }
-    // rogovje
-    [[0, 1, far ? '#7d6a58' : '#d9bd94'], [5, .86, far ? '#5d5046' : '#a38762']].reverse().forEach(function (q) {
-      x.save(); x.translate(53 + q[0], -55); x.scale(q[1], q[1]); x.strokeStyle = q[2]; x.lineJoin = 'round';
-      var a = function (w, p) { x.lineWidth = w; x.beginPath(); x.moveTo(p[0], p[1]); for (var i = 2; i < p.length; i += 4) x.quadraticCurveTo(p[i], p[i + 1], p[i + 2], p[i + 3]); x.stroke(); };
-      a(3.1, [0, 0, -9, -11, -19, -20, -30, -31, -23, -48]); a(2.3, [-12, -13.5, -6, -20, -7, -31]); a(2.1, [-24.4, -29, -36, -34, -39, -45]); a(1.9, [-25, -38, -17, -42, -15, -51]); a(1.9, [-1, -1.5, 8, -5, 11, -14]); a(1.6, [-37, -39, -45, -41, -48, -49]);
-      x.restore();
-    });
-    // oprsnica z zvončki
-    if (!far) {
-      x.strokeStyle = '#c4232b'; x.lineWidth = 4.4; x.beginPath(); x.moveTo(29, -23); x.quadraticCurveTo(40, -9, 38, 6); x.stroke(); x.beginPath(); x.moveTo(8, -15); x.quadraticCurveTo(12, 0, 8, 14); x.stroke();
-      x.lineWidth = 2.8; x.beginPath(); x.moveTo(-40, -6); x.quadraticCurveTo(-8, -3, 38, -5); x.stroke();
-      x.fillStyle = '#ffd766'; [[33, -16.5], [37.6, -8], [39, 1], [10.6, -6], [10.6, 4], [-14, -4.2]].forEach(function (b) { x.beginPath(); x.arc(b[0], b[1], 2.7, 0, 7); x.fill(); });
-      x.fillStyle = 'rgba(255,255,255,.9)'; [[32.4, -17.2], [37, -8.7], [38.4, .3]].forEach(function (b) { x.beginPath(); x.arc(b[0], b[1], .9, 0, 7); x.fill(); });
-    }
-    x.restore();
-  }
-  function sleigh(x, t) {                      // sani z Božičkom; izhodišče na sredini, vleka v desno
-    var g = x.createLinearGradient(0, -34, 0, 40); g.addColorStop(0, '#f2404a'); g.addColorStop(.5, '#c21b2b'); g.addColorStop(1, '#6d0c1d');
-    var au = x.createLinearGradient(0, -40, 0, 60); au.addColorStop(0, '#fff0b8'); au.addColorStop(.5, '#f2b93f'); au.addColorStop(1, '#a86a16');
-    x.lineCap = 'round'; x.lineJoin = 'round';
-    // vreča in darila
-    x.fillStyle = '#5b3a26'; x.beginPath(); x.moveTo(-66, 2); x.bezierCurveTo(-88, -22, -80, -66, -52, -72); x.bezierCurveTo(-26, -78, -8, -54, -14, 2); x.closePath(); x.fill();
-    x.fillStyle = 'rgba(255,214,160,.20)'; x.beginPath(); x.moveTo(-60, -14); x.bezierCurveTo(-76, -34, -70, -62, -50, -68); x.bezierCurveTo(-60, -50, -58, -30, -50, -10); x.fill();
-    [[-46, -90, 26, 24, '#1f8a5b', '#ffe08a', -.18], [-22, -86, 22, 26, '#2f6fd0', '#fff', .14], [-66, -76, 20, 19, '#f3efe6', '#d3222f', -.3]].forEach(function (b) {
-      x.save(); x.translate(b[0], b[1] + 12); x.rotate(b[6]); x.fillStyle = b[4]; x.fillRect(-b[2] / 2, -b[3] / 2, b[2], b[3]); x.fillStyle = b[5]; x.fillRect(-2.4, -b[3] / 2, 4.8, b[3]); x.fillRect(-b[2] / 2, -2.4, b[2], 4.8);
-      x.strokeStyle = b[5]; x.lineWidth = 2.6; x.beginPath(); x.ellipse(-5, -b[3] / 2 - 3.6, 5, 3.2, .5, 0, 7); x.ellipse(5, -b[3] / 2 - 3.6, 5, 3.2, -.5, 0, 7); x.stroke();
-      x.fillStyle = 'rgba(200,225,255,.30)'; x.fillRect(-b[2] / 2, -b[3] / 2, b[2], 2); x.restore();
-    });
-    x.fillStyle = '#6d462d'; x.beginPath(); x.moveTo(-70, -8); x.bezierCurveTo(-72, -38, -62, -54, -44, -56); x.bezierCurveTo(-26, -58, -12, -42, -14, -4); x.closePath(); x.fill();
-    x.strokeStyle = 'rgba(40,22,14,.55)'; x.lineWidth = 2; x.beginPath(); x.moveTo(-58, -46); x.quadraticCurveTo(-64, -30, -60, -14); x.moveTo(-34, -53); x.quadraticCurveTo(-28, -34, -32, -12); x.stroke(); x.strokeStyle = 'rgba(205,226,255,.6)'; x.lineWidth = 1.8; x.beginPath(); x.moveTo(-70, -12); x.bezierCurveTo(-72, -38, -62, -54, -44, -56); x.stroke(); x.strokeStyle = '#e8c27a'; x.lineWidth = 4; x.beginPath(); x.moveTo(-60, -50); x.quadraticCurveTo(-44, -62, -26, -51); x.stroke();
-    // Božiček: trup, brada, kapa, roka
-    var b = Math.sin(t * 5) * 1.2; x.save(); x.translate(0, b);
-    x.fillStyle = '#c91f2d'; x.beginPath(); x.moveTo(-10, 6); x.bezierCurveTo(-16, -24, -8, -46, 14, -48); x.bezierCurveTo(36, -48, 44, -22, 42, 8); x.closePath(); x.fill();
-    x.fillStyle = 'rgba(255,150,140,.35)'; x.beginPath(); x.moveTo(-8, -6); x.bezierCurveTo(-12, -28, -4, -44, 12, -46.5); x.bezierCurveTo(2, -36, -1, -20, 0, -2); x.fill();
-    x.strokeStyle = '#f6f1ea'; x.lineWidth = 8.5; x.beginPath(); x.moveTo(29, -40); x.quadraticCurveTo(36, -20, 34, 2); x.stroke();
-    x.strokeStyle = '#1d1620'; x.lineWidth = 7; x.beginPath(); x.moveTo(-12, -9); x.quadraticCurveTo(14, -2, 41, -9); x.stroke(); x.strokeStyle = '#ffd766'; x.lineWidth = 2.4; x.strokeRect(24, -11.5, 10, 8.5);
-    x.strokeStyle = 'rgba(205,226,255,.75)'; x.lineWidth = 1.8; x.beginPath(); x.moveTo(-11, 0); x.bezierCurveTo(-15, -26, -6, -46, 12, -48); x.stroke();
-    x.fillStyle = '#f7c9a6'; x.beginPath(); x.arc(20, -59, 13, 0, 7); x.fill();
-    x.fillStyle = '#fff'; x.beginPath(); x.moveTo(8, -60); x.bezierCurveTo(4, -40, 14, -28, 26, -29); x.bezierCurveTo(38, -31, 39, -44, 33.4, -53); x.bezierCurveTo(27, -50, 20, -50, 16.6, -55); x.closePath(); x.fill();
-    x.fillStyle = '#f0a487'; x.beginPath(); x.arc(32.6, -58, 3.7, 0, 7); x.fill(); x.fillStyle = '#231a22'; x.beginPath(); x.arc(27, -61.5, 1.9, 0, 7); x.fill(); x.fillStyle = 'rgba(232,96,84,.45)'; x.beginPath(); x.arc(24, -56.5, 3.6, 0, 7); x.fill();
-    x.strokeStyle = '#fff'; x.lineWidth = 2.6; x.beginPath(); x.moveTo(24, -65.6); x.quadraticCurveTo(27, -67.4, 30, -65.4); x.stroke(); x.strokeStyle = 'rgba(150,170,205,.55)'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(12, -50); x.bezierCurveTo(11, -41, 16, -34, 24, -32.5); x.moveTo(19, -48); x.bezierCurveTo(19, -41, 24, -37, 30, -36.5); x.stroke();
-    x.fillStyle = '#fff'; x.beginPath(); x.ellipse(28, -53.4, 8, 3.2, .2, 0, 7); x.fill();
-    var w = Math.sin(t * 6) * 4; x.fillStyle = '#d8222f'; x.beginPath(); x.moveTo(7, -68); x.bezierCurveTo(10, -86, 24, -86, 33, -69); x.bezierCurveTo(24, -73, 14, -72, 7, -68); x.fill();
-    x.beginPath(); x.moveTo(10, -77); x.bezierCurveTo(4, -90, -12, -88, -22, -78 + w); x.bezierCurveTo(-12, -80 + w * .5, -4, -76, 8, -67); x.fill();
-    x.fillStyle = '#fff'; x.beginPath(); x.arc(-23, -76 + w, 5.4, 0, 7); x.fill(); x.lineWidth = 7; x.strokeStyle = '#fff'; x.beginPath(); x.moveTo(7.6, -67); x.quadraticCurveTo(20, -73, 33, -68); x.stroke();
-    var wa = Math.sin(t * 7) * .28 - .15; x.save(); x.translate(30, -36); x.rotate(wa); x.strokeStyle = '#d8222f'; x.lineWidth = 12.5; x.beginPath(); x.moveTo(0, 0); x.lineTo(15, -20); x.stroke(); x.strokeStyle = '#fff'; x.lineWidth = 13; x.beginPath(); x.moveTo(15.6, -21); x.lineTo(17.4, -23.4); x.stroke();
-    x.fillStyle = '#27402f'; x.beginPath(); x.arc(21, -30, 6.8, 0, 7); x.fill(); x.restore(); x.restore();
-    // korito
-    x.fillStyle = g; x.beginPath(); x.moveTo(-86, -34); x.bezierCurveTo(-98, -44, -104, -28, -92, -24); x.bezierCurveTo(-90, 4, -80, 26, -54, 30); x.lineTo(42, 30); x.bezierCurveTo(64, 28, 72, 10, 71, -10);
-    x.bezierCurveTo(78, -14, 88, -22, 80, -30); x.bezierCurveTo(74, -34, 68, -28, 66, -22); x.bezierCurveTo(58, -4, 44, -2, 24, -2); x.bezierCurveTo(-12, -2, -40, -8, -58, -20); x.bezierCurveTo(-68, -26, -76, -30, -86, -34); x.closePath(); x.fill();
-    x.strokeStyle = au; x.lineWidth = 4; x.beginPath(); x.moveTo(-92, -24); x.bezierCurveTo(-104, -28, -98, -44, -86, -34); x.bezierCurveTo(-76, -30, -68, -26, -58, -20); x.bezierCurveTo(-40, -8, -12, -2, 24, -2); x.bezierCurveTo(44, -2, 58, -4, 66, -22); x.bezierCurveTo(68, -28, 74, -34, 80, -30); x.bezierCurveTo(88, -22, 78, -14, 71, -10); x.stroke();
-    x.lineWidth = 2; x.beginPath(); x.moveTo(-76, -4); x.bezierCurveTo(-60, 14, -30, 14, -14, 14); x.bezierCurveTo(-26, 4, -44, 4, -42, 14); x.moveTo(-6, 14); x.bezierCurveTo(16, 16, 44, 16, 58, 2); x.moveTo(10, 14); x.bezierCurveTo(20, 4, 36, 4, 34, 13); x.stroke();
-    // sanice
-    x.lineWidth = 4.6; x.beginPath(); x.moveTo(-88, 46); x.lineTo(58, 46); x.bezierCurveTo(84, 46, 98, 32, 92, 16); x.bezierCurveTo(88, 8, 78, 12, 80, 20); x.stroke();
-    x.lineWidth = 3.4; x.beginPath(); x.moveTo(-58, 30); x.lineTo(-64, 45); x.moveTo(-12, 30); x.lineTo(-12, 45); x.moveTo(36, 30); x.lineTo(44, 45); x.stroke();
-    x.strokeStyle = 'rgba(214,232,255,.75)'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(-85, -37); x.bezierCurveTo(-76, -33, -68, -29, -58, -23); x.moveTo(-88, 43.6); x.lineTo(56, 43.6); x.stroke();
-    // svetilka
-    x.fillStyle = '#ffe9a8'; x.beginPath(); x.arc(76, -42, 5, 0, 7); x.fill(); x.strokeStyle = '#b57a1e'; x.lineWidth = 2; x.beginPath(); x.moveTo(76, -36); x.lineTo(77, -30); x.stroke();
-  }
-  function Atlas() { this.k = 0; }
-  Atlas.prototype.get = function (k) {        // sličice galopa v velikosti zaslona (dražji del risbe se naredi enkrat)
-    k = Math.ceil(k * 12) / 12; if (k === this.k) return this; this.k = k; this.f = [];
-    for (var v = 0; v < 3; v++) { var c = cnv(Math.ceil(RW * k) * FR, Math.ceil(RH * k)), x = c.getContext('2d'); this.w = Math.ceil(RW * k); this.h = Math.ceil(RH * k);
-      for (var i = 0; i < FR; i++) { x.save(); x.translate(i * this.w, 0); x.scale(k, k); x.translate(RX, RY); deer(x, i / FR, v === 1, v === 2); x.restore(); } this.f.push(c); }
-    return this;
+  /* ── vprega: izrisani 3D-modeli (tools/bozicek_vprega.py), sličice v mreži ── */
+  var ENM = 76, FR = 12;                       // enot risbe na meter; sličic galopa
+  var JEL = { w: 398, h: 350, n: 12, st: 4, m: 170, a: [203.9, 175.2], ovr: [258.2, 187.8], zad: [69.6, 165.0], nos: [[332.8, 140.0], [333.8, 143.1], [334.3, 146.2], [334.2, 148.3], [333.6, 148.9], [332.4, 147.9], [331.0, 145.5], [329.7, 142.4], [329.0, 139.4], [329.2, 137.2], [330.1, 136.6], [331.4, 137.5]] }, SANI = { w: 551, h: 464, n: 6, st: 3, m: 190, a: [275.5, 306.6], roka: [351.8, 232.9], luc: [499.5, 218.4], vlek: [469.1, 371.8] };
+  function Vprega(jel, sani) { this.k = 0; this.J = mips(jel); this.S = mips(sani); }
+  function mips(im) { var o = [im], w = im.width, h = im.height; for (var i = 0; i < 2; i++) { w = Math.round(w / 2); h = Math.round(h / 2); var c = cnv(w, h), x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(o[i], 0, 0, w, h); o.push(c); } return o; }
+  Vprega.prototype.get = function (k) {        // pomanjšava na velikost zaslona se naredi enkrat, ne na vsako sličico
+    k = Math.ceil(k * 12) / 12; if (k === this.k) return this; this.k = k;
+    var red = function (M, O) { var z = ENM * k / O.m, m = z < .25 ? 2 : z < .5 ? 1 : 0, c = cnv(Math.max(1, Math.round(M[0].width * z)), Math.max(1, Math.round(M[0].height * z))), x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(M[m], 0, 0, c.width, c.height); return c; };
+    var j = red(this.J, JEL), d = cnv(j.width, j.height), x = d.getContext('2d'); x.drawImage(j, 0, 0); x.globalCompositeOperation = 'source-atop'; x.fillStyle = 'rgba(9,16,40,.40)'; x.fillRect(0, 0, d.width, d.height);   // drugi jelen v paru je v senci
+    this.j = [j, d]; this.s = red(this.S, SANI); return this;
   };
+  function slicica(x, c, O, i) {               // i-ta sličica; izhodišče je sidro modela, enote risbe
+    var w = c.width / O.st, h = c.height / Math.ceil(O.n / O.st), e = ENM / O.m; x.drawImage(c, i % O.st * w, Math.floor(i / O.st) * h, w, h, -O.a[0] * e, -O.a[1] * e, O.w * e, O.h * e);
+  }
+  function tocka(O, p) { return [(p[0] - O.a[0]) * ENM / O.m, (p[1] - O.a[1]) * ENM / O.m]; }
   function glow(r, g, b) { var c = cnv(64, 64), x = c.getContext('2d'), q = x.createRadialGradient(32, 32, 0, 32, 32, 32), s = r + ',' + g + ',' + b; q.addColorStop(0, 'rgba(255,255,255,1)'); q.addColorStop(.14, 'rgba(' + s + ',.9)'); q.addColorStop(.4, 'rgba(' + s + ',.22)'); q.addColorStop(1, 'rgba(' + s + ',0)'); x.fillStyle = q; x.fillRect(0, 0, 64, 64); return c; }
 
   /* ── prizor ── */
   function Prizor(glc, ovc, D, img) {         // D: {kraji:[[ime,lat,lon,m,preb,min]], oblaki(min)->[[x,y,k]], pot(min)->[x,y]}
     var gl = null, o = { antialias: true, alpha: false, powerPreference: 'high-performance' }; gl = glc.getContext('webgl2', o) || glc.getContext('webgl', o); if (!gl) throw new Error('webgl');
     if (!gl.getParameter(gl.MAX_VERTEX_TEXTURE_IMAGE_UNITS)) throw new Error('vtf');
-    this.gl = gl; this.g2 = typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext; this.glc = glc; this.ovc = ovc; this.D = D; this.atlas = new Atlas();
+    this.gl = gl; this.g2 = typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext; this.glc = glc; this.ovc = ovc; this.D = D; this.vpr = new Vprega(img.jeleni, img.sani);
     this.B = [wx(OKVIR[0]), wy(OKVIR[1]), wx(OKVIR[2]), wy(OKVIR[3])];
     this.pT = prog(gl, VS_T, FS_T, ['a']); this.pS = prog(gl, VS_Q, FS_S, ['a']); this.pP = prog(gl, VS_P, FS_P, ['a', 'b', 'k']); this.pC = prog(gl, VS_C, FS_C, ['a']);
     this.tT = this.tex(img.teren, true); this.tH = this.tex(img.visine); var nt = noiseTex(); this.tN = this.tex(nt, true, true); this.tL = this.tex(moonTex(nt), true);
@@ -281,7 +189,8 @@
     var W = s.w, H = s.h, as = W / H, ov = sst(0, 1, s.ov), t = this.D.kam(s.min), dn = s.d || 104, port = cl((1.25 - as) / .65, 0, 1);
     var fv = mix(mix(40, 50, port), 38, ov) * Math.PI / 180, ty = Math.tan(fv / 2), tx = ty * as;
     var Do = Math.max(292 / (2 * tx), 214 / (2 * ty)) * 1.06, sw = Math.sin(s.t * .07) * .05;
-    var lead = this.D.smer(s.min) * dn * tx * mix(.36, .30, port); var eN = [t[0] + lead - dn * .10 + Math.sin(sw) * dn, t[1] - dn * mix(.98, 1.06, port), ZF + dn * mix(.205, .24, port)], fN = norm([.10 - sw * .9, 1, mix(-.150, -.185, port)]);
+    var dx_ = this.D.smer(s.min), lead = dx_ / Math.sqrt(dx_ * dx_ + .05) * dn * tx * mix(.37, .42, port);   // cela vprega v kadru tudi takoj po ovinku
+    var eN = [t[0] + lead - dn * .10 + Math.sin(sw) * dn, t[1] - dn * mix(.98, 1.06, port), ZF + dn * mix(.205, .24, port)], fN = norm([.10 - sw * .9, 1, mix(-.150, -.185, port)]);
     var p = mix(1.02, 1.22, port), eO = [-4, wy(46.10) - Math.cos(p) * Do, Math.sin(p) * Do], po = p - .085 * port, fO = norm([0, Math.cos(po), -Math.sin(po)]);
     // prehod: oddaljevanje je enakomerno za oko, smer pogleda pa se popravi tako, da sani na zaslonu drsijo premo med obema legama (sicer uidejo iz kadra)
     var k = ov, q = Math.log(Do / dn), ke = (Math.exp(q * k) - 1) / (Math.exp(q) - 1), e = [mix(eN[0], eO[0], ke), mix(eN[1], eO[1], ke), mix(eN[2], eO[2], ke)], F, R, U, n = 1, fr = 1400;
@@ -334,32 +243,39 @@
       [[5, .10], [1, 1]].forEach(function (h) { x.strokeStyle = 'rgba(255,205,112,' + (al * h[1]).toFixed(3) + ')'; x.lineWidth = Math.max(.8 * k, c.px / p[2] * mix(.30 * Math.pow(e, 1.5), .85, c.ov)) * h[0]; x.beginPath(); for (i = i0; i <= i1; i++) x.lineTo(Q[i][0], Q[i][1]); x.stroke(); }); }
     if (s.napisi !== false) this.labels(x, s, c, k);
     // velikost vprege: na vsej karti ostane vidna
-    var as_ = W / H, pc = this.proj(c, P0[0], P0[1], ZF, W, H), un = mix(c.px / pc[2] * .088 * ((s.d || 104) / 104) * (as_ < 1 ? .82 : 1), Math.min(W, H) / 1650, c.ov), al0 = sst(D.start - 9, D.start - 6, s.min);
-    x.globalAlpha = al0; this.team(x, s, c, un, W, H, P0); x.globalAlpha = 1;
+    var as_ = W / H, pc = this.proj(c, P0[0], P0[1], ZF, W, H), un = mix(c.px / pc[2] * .088 * ((s.d || 104) / 104) * (as_ < 1 ? .82 : 1.2) * (s.vec || 1), Math.min(W, H) / 1650, c.ov), al0 = sst(D.start - 9, D.start - 6, s.min);
+    x.globalAlpha = al0; this.team(x, s, c, Math.min(un, W / 960), W, H, P0); x.globalAlpha = 1;
   };
   Z.team = function (x, s, c, un, W, H, P0) {
-    var D = this.D, S = this, t = s.t, i, j, sc = this.proj(c, P0[0], P0[1], ZF, W, H), kmu = sc[2] / c.px * un;   // km na enoto risbe
+    var D = this.D, S = this, t = s.t, tb = s.tb == null ? t : s.tb, i, sc = this.proj(c, P0[0], P0[1], ZF, W, H), kmu = sc[2] / c.px * un;   // km na enoto risbe
     // vsaka žival leži na (zglajeni) poti pred sanmi, zato se vprega v ovinku upogne
     var A = D.pot(s.min - .4), Bp = D.pot(s.min + .4), v = Math.hypot(Bp[0] - A[0], Bp[1] - A[1]) / .8 || 1;
-    var at = function (u) { var q = D.pot(s.min + u * kmu / v), h = Math.sin(t * 1.3 - u * .012) * 5 * un; var r = S.proj(c, q[0], q[1], ZF, W, H); return [r[0], r[1] + h]; };
-    var rows = [[555, 2, 1], [430, 0, 0], [335, 0, 0], [240, 0, 0], [145, 0, 0]], pts = [], sl = at(0), q0;
+    var at = function (u) { var q = D.pot(s.min + u * kmu / v), h = Math.sin(tb * 1.3 - u * .012) * 5 * un; var r = S.proj(c, q[0], q[1], ZF, W, H); return [r[0], r[1] + h]; };
+    var rows = [[606, 2, 1], [482, 0, 0], [378, 0, 0], [274, 0, 0], [170, 0, 0]], pts = [], sl = at(0), q0;
     // širina na zaslonu ne sme biti krajša od risbe: ob vožnji proti severu ali jugu se vrsta raztegne vstran
-    var dirx = D.smer(s.min), sx = dirx / Math.sqrt(dirx * dirx + .035), sg = sx < 0 ? -1 : 1, fs = Math.max(.42, Math.abs(sx)) * sg;
-    var off = [], lo = 0; for (i = 4; i >= 0; i--) { q0 = at(rows[i][0]); var dd = (q0[0] - sl[0]) * sg, mn = lo + (i === 4 ? 112 : 78) * un * Math.max(.55, Math.abs(fs)); lo = Math.max(mn, Math.min(dd, lo + (mn - lo) * 1.24)); off[i] = lo * sg; }
+    var dirx = D.smer(s.min), sx = dirx / Math.sqrt(dirx * dirx + .035), sg = sx < 0 ? -1 : 1, fs = Math.max(.55, Math.abs(sx)) * sg;
+    var off = [], lo = 0; for (i = 4; i >= 0; i--) { q0 = at(rows[i][0]); var dd = (q0[0] - sl[0]) * sg, mn = lo + (i === 4 ? 140 : 90) * un * Math.max(.55, Math.abs(fs)); lo = Math.max(mn, Math.min(dd, lo + (mn - lo) * 1.24)); off[i] = lo * sg; }
+    var lim = Math.max(.7, Math.min(1, ((sg > 0 ? W - sl[0] : sl[0]) - 122 * un * Math.abs(fs)) / lo)); off = off.map(function (o) { return o * lim; });   // Rudolf ne gre čez rob
     rows.forEach(function (r, n) { var q = at(r[0]), dx = off[n]; pts.push([sl[0] + dx, mix(q[1], sl[1] - r[0] * un * .035, .55)]); });
-    var at2 = this.atlas.get(Math.max(.12, un * 1)), ang = function (a, b) { return cl(Math.atan2(b[1] - a[1], (b[0] - a[0]) * sg), -.42, .42); };
+    var V = this.vpr.get(Math.max(.12, un)), ang = function (a, b) { return cl(Math.atan2(b[1] - a[1], (b[0] - a[0]) * sg), -.42, .42); };
     // mehak sij pod vprego
-    x.save(); x.globalCompositeOperation = 'lighter'; var a0 = x.globalAlpha; x.globalAlpha = a0 * .15; var mid = pts[2], R = 430 * un; x.drawImage(this.sp.white, mid[0] - R, mid[1] - R * .52, 2 * R, R * 1.04); x.globalAlpha = a0 * .20; R = 170 * un; x.drawImage(this.sp.gold, sl[0] - R, sl[1] - R, 2 * R, 2 * R); x.restore();
+    if (s.tb == null) { x.save(); x.globalCompositeOperation = 'lighter'; var a0 = x.globalAlpha; x.globalAlpha = a0 * .15; var mid = pts[2], R = 430 * un; x.drawImage(this.sp.white, mid[0] - R, mid[1] - R * .52, 2 * R, R * 1.04); x.globalAlpha = a0 * .20; R = 170 * un; x.drawImage(this.sp.gold, sl[0] - R, sl[1] - R, 2 * R, 2 * R); x.restore(); }
     this.sparks(x, s, c, un, sl, sg, W, H);
-    // vajeti
-    x.strokeStyle = 'rgba(255,214,120,.8)'; x.lineWidth = Math.max(.7, 1.7 * un); x.beginPath(); x.moveTo(sl[0] + 76 * un * fs, sl[1] - 4 * un); for (i = 4; i >= 0; i--) x.lineTo(pts[i][0] + 2 * un * fs, pts[i][1] - 5 * un); x.stroke();
-    var spr = function (q, f, fr, an, dx, dy, sca) { x.save(); x.translate(q[0] + dx * un * fs, q[1] + dy * un); x.scale(fs * sca, sca); x.rotate(an); fr = ((Math.floor(fr) % FR) + FR) % FR; x.drawImage(at2.f[f], fr * at2.w, 0, at2.w, at2.h, -RX * un, -RY * un, RW * un, RH * un); x.restore(); };
-    var sp = t * 1.55 * FR;
-    for (i = 4; i >= 0; i--) { var back = i === 4 ? sl : pts[i + 1], an = ang(back, pts[i]), r = rows[i]; if (!r[2]) spr(pts[i], 1, sp + i * 5 + 4, an, 15, -13, .95); spr(pts[i], r[2] ? 2 : 0, sp + i * 5, an, 0, 0, 1); }
-    x.save(); x.translate(sl[0], sl[1] + 4 * un); x.scale(fs * un, un); x.rotate(ang(sl, pts[4]) * .8 - .03 + Math.sin(t * 1.9) * .02); sleigh(x, t); x.restore();
+    var sp = t * 1.45 * FR, an = [], fz = [], sa;
+    for (i = 4; i >= 0; i--) { an[i] = ang(i === 4 ? sl : pts[i + 1], pts[i]); fz[i] = ((Math.floor(sp + i * 5) % FR) + FR) % FR; }
+    sa = ang(sl, pts[4]) * .8 - .03 + Math.sin(tb * 1.9) * .02;
+    var na = function (q, a, p) { var c = Math.cos(a), d = Math.sin(a); return [q[0] + (p[0] * c - p[1] * d) * un * fs, q[1] + (p[0] * d + p[1] * c) * un]; };   // točka modela na zaslonu
+    var S0 = [sl[0], sl[1] + 4 * un], jel = function (i, far) { x.save(); x.translate(pts[i][0] + (far ? 18 * un * fs : 0), pts[i][1] - (far ? 14 * un : 0)); x.scale(fs * un, un); x.rotate(an[i]); slicica(x, V.j[far ? 1 : 0], JEL, far ? (fz[i] + 5) % FR : fz[i]); x.restore(); };
+    var crta = function (p, w, c) { x.strokeStyle = c; x.lineWidth = Math.max(.6, w * un); x.beginPath(); p.forEach(function (q, n) { if (n) x.lineTo(q[0], q[1]); else x.moveTo(q[0], q[1]); }); x.stroke(); };
+    var vl = [na(S0, sa, tocka(SANI, SANI.vlek))], uz = [na(S0, sa, tocka(SANI, SANI.roka))];
+    for (i = 4; i >= 0; i--) { if (!rows[i][2]) jel(i, true); }
+    for (i = 4; i >= 0; i--) { var o1 = na(pts[i], an[i], tocka(JEL, JEL.zad)), o2 = na(pts[i], an[i], tocka(JEL, JEL.ovr)); crta([vl[0], o1], 2.4, '#7d1420'); vl = [o1]; jel(i, false); uz.push(o2); }
+    x.save(); x.translate(S0[0], S0[1]); x.scale(fs * un, un); x.rotate(sa); var mh = Math.floor(tb * 10) % 10; slicica(x, V.s, SANI, mh > 5 ? 10 - mh : mh); x.restore();
+    crta(uz, 1.5, 'rgba(214,168,92,.9)');       // vajeti
     // rdeči nos in svetilka
-    var no = pts[0], nx = no[0] + 81 * un * fs, ny = no[1] - 38 * un, an0 = ang(pts[1], no); ny += Math.sin(an0) * 81 * un; x.save(); x.globalCompositeOperation = 'lighter'; var pu = 1 + .18 * Math.sin(t * 5.2), r2 = 62 * un * pu; x.drawImage(this.sp.red, nx - r2, ny - r2, 2 * r2, 2 * r2); r2 *= .5; x.drawImage(this.sp.red, nx - r2, ny - r2, 2 * r2, 2 * r2);
-    r2 = 44 * un; x.drawImage(this.sp.gold, sl[0] + 76 * un * fs - r2, sl[1] - 40 * un - r2, 2 * r2, 2 * r2); x.restore();
+    var no = na(pts[0], an[0], tocka(JEL, JEL.nos[fz[0]])), lu = na(S0, sa, tocka(SANI, SANI.luc)), rn = 4.6 * un, gn = x.createRadialGradient(no[0] - rn * .3, no[1] - rn * .4, 0, no[0], no[1], rn); gn.addColorStop(0, '#ffb3a6'); gn.addColorStop(.35, '#ff2f22'); gn.addColorStop(1, '#b3080c'); x.fillStyle = gn; x.beginPath(); x.arc(no[0], no[1], rn, 0, 7); x.fill();
+    x.save(); x.globalCompositeOperation = 'lighter'; var pu = 1 + .18 * Math.sin(tb * 5.2), r2 = 40 * un * pu; x.drawImage(this.sp.red, no[0] - r2, no[1] - r2, 2 * r2, 2 * r2);
+    r2 = 40 * un; x.drawImage(this.sp.gold, lu[0] - r2, lu[1] - r2, 2 * r2, 2 * r2); x.restore();
     var e0 = sl[0] - 110 * un * fs, e1 = pts[0][0] + 100 * un * fs; this.last = { x0: Math.min(e0, e1), x1: Math.max(e0, e1), y: sl[1], un: un };
   };
   Z.sparks = function (x, s, c, un, sl, sg, W, H) {      // iskrice: deterministične (starost iz časa), zato je posnetek enak strani
@@ -386,5 +302,5 @@
       x.strokeStyle = 'rgba(3,8,20,.80)'; x.lineWidth = 3.2 * k; x.strokeText(l.n, bx, by); x.fillStyle = l.me ? '#ffe08a' : l.on ? '#fff1d2' : '#b4c6e2'; x.fillText(l.n, bx, by); x.globalAlpha = 1;
     });
   };
-  root.BozicekPrizor = { Prizor: Prizor, wx: wx, wy: wy, OKVIR: OKVIR, HMAX: HMAX, deer: deer, sleigh: sleigh };
+  root.BozicekPrizor = { Prizor: Prizor, wx: wx, wy: wy, OKVIR: OKVIR, HMAX: HMAX, Vprega: Vprega, slicica: slicica, tocka: tocka, JEL: JEL, SANI: SANI, ENM: ENM };
 })(typeof window !== 'undefined' ? window : globalThis);
