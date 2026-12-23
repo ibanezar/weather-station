@@ -1,7 +1,7 @@
 // Posname animacijo /bozicek/ v MP4 (brez zvoka) ali posamezne sličice. Montaža je v tools/bozicek_video.html.
 //   node tools/bozicek_video.mjs <izhod.mp4> <širina> <višina> [od_s] [do_s] [fps=30]
 //   node tools/bozicek_video.mjs --slika <izhod.jpg> <širina> <višina> <s>
-//   node tools/bozicek_video.mjs --og og/bozicek.jpg 1200 630
+//   node tools/bozicek_video.mjs --og og/bozicek-sani.jpg 1200 630
 // Daljši posnetek razdeli na kose (od–do) in jih združi z ffmpeg concat: izris v programskem WebGL je počasen.
 import { spawn } from "node:child_process";
 import { createServer } from "node:http";

@@ -36,5 +36,10 @@ ok('vsi kraji so v okvirju', K.every(k => k[2] > P.OKVIR[0] && k[2] < P.OKVIR[2]
 const rows = [...page.matchAll(/<tr><th><a href="\/bozicek\/\?kraj=[^"]+">([^<]+)<\/a><\/th><td>([\d.]+)<\/td>/g)];
 ok('tabela na strani = let.json', rows.length > 15 && rows.every(r => T(r[1]) === r[2]));
 ok('stran loči igro od napovedi in navede vire', /Pot in ure so igra, vreme pa prava napoved/.test(page) && ['Open-Meteo', 'Copernicus DEM', 'GeoNames', 'Vir: ARSO'].every(v => page.includes(v)));
+// vprega: sličice iz bozicek_vprega.py morajo ustrezati konstantam v prizoru, sicer jeleni »skačejo« po listu
+const webp = f => { const b = readFileSync(new URL('bozicek/' + f, R)), i = b.indexOf('VP8X'); return [b.readUIntLE(i + 12, 3) + 1, b.readUIntLE(i + 15, 3) + 1]; };
+for (const [f, O] of [['jeleni.webp', P.JEL], ['sani.webp', P.SANI]]) ok(f + ' ustreza konstantam', webp(f).join() === [O.w * O.st, O.h * Math.ceil(O.n / O.st)].join() && statSync(new URL('bozicek/' + f, R)).size < 2e5);
+ok('Rudolfov nos za vsako sličico', P.JEL.nos.length === P.JEL.n && P.JEL.nos.every(n => n[0] > P.JEL.w / 2 && n[0] < P.JEL.w));
+ok('obe sliki vprege in slika za deljenje na strani', /data-jeleni="[^"]+jeleni\.webp\?v=\w+"/.test(page) && /data-sani="[^"]+sani\.webp\?v=\w+"/.test(page) && statSync(new URL('og/bozicek-sani.jpg', R)).size > 5e4 && page.includes('Grab3D'));
 ok('podlaga pod 1 MB', statSync(new URL('bozicek/teren.webp', R)).size < 1e6);
 if (bad) { console.error(`✗ ${bad} napak`); process.exit(1); } console.log('✓ vse v redu');
