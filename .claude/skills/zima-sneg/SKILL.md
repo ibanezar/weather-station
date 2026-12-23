@@ -133,7 +133,7 @@ Igra za sveti večer: 3D let nad reliefom Slovenije (WebGL), 292 krajev od 18.00
 - Posnetek: `tools/bozicek_video.mjs` (montaža v `bozicek_video.html`); programski WebGL rabi okoli 1 s na sličico, zato snemaj po kosih in jih združi z ffmpeg.
 - **Kapa na logotipu in pasica na naslovnici** (23. 12. 2026) sta v `index.html` med oznakami `BOZIC-GLAVA`, `BOZIC-KAPA`, `BOZIC-PASICA` (slog je v bloku, ne v `style.css`). 25. 12. opolnoči po našem času se skrijeta sami; **26. 12. bloke izbriši** skupaj z `bozicek/pasica.webp` in `vprega.webp`. `/logo.svg` ne menjaj: predpomnjen je za leto dni, zato ima `/bozicek/` svoj `logo-kapa.svg`.
 - Naslednje leto: datumi so vpisani v `let.js` (`VZLET`), `bozicek_let.py`, generatorju in cronu.
-
+- **Glasba** (`bozicek/glasba.mp3`, 23. 12. 2026): Čajkovski, Ples sladkorne vile, izvedba Kevin MacLeod, CC BY 3.0 (vir: Wikimedia Commons, `Dance of the Sugar Plum Fairies (ISRC USUAN1100270).mp3`; uvod skrajšan na 2 s, +5 dB, 112 kb/s). Navedba avtorja in licence v opombi strani je obvezna. Naloži se šele ob kliku, v ozadju se ustavi. Sintetični zvončki so umaknjeni (Filip: »grozna je«); zvoka ne računaj v brskalniku.
 
 ## Živi relief (`/zivi-relief/` in kartica `#relief-card` na naslovnici, 22. 12. 2026)
 

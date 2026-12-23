@@ -66,7 +66,7 @@
 
   var $ = function (id) { return document.getElementById(id); }, app = $('bz'); if (!app) return;
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches, B = window.BozicekPrizor;
-  var L, V, D, Z, moj = -1, min = START, t = 0, ov = 0, ovT = 0, d = 104, dT = 104, v = 3, nacin = 'let', igra = false, vid = true, zadnji = 0, raf = 0, dpr = 1, pocasi = 0, sound = null, cilj = null;
+  var L, V, D, Z, moj = -1, min = START, t = 0, ov = 0, ovT = 0, d = 104, dT = 104, v = 3, nacin = 'let', igra = false, vid = true, zadnji = 0, raf = 0, dpr = 1, pocasi = 0, glasba = null, glasbaPrej = false, cilj = null;
   var zdaj = function () { return Date.now() / 6e4 - VZLET; };
   function slika(u) { return new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = u; }); }
   function json(u) { return fetch(u).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
@@ -131,17 +131,25 @@
   $('bz-pogled').onclick = function () { ovT = ovT > .5 ? 0 : 1; vmes(); if (igra) kick(); else { var n = 0; (function f() { narisi(1 / 60); if (ov !== ovT && ++n < 240) requestAnimationFrame(f); })(); } };
   $('bz-zivo').onclick = zivo;
   $('bz-cas').oninput = function () { nacin = 'let'; cilj = null; v = 3; dT = 104; min = +this.value; zNap = -1; vmes(); if (!igra) narisi(0); };
-  $('bz-zvok').onclick = function () { zvok(); this.setAttribute('aria-pressed', !!sound); this.lastElementChild.textContent = sound ? 'Tišina' : 'Zvončki'; };
+  $('bz-zvok').onclick = zvok;
   if (!$('bz-oder').requestFullscreen) $('bz-cel').hidden = true;
   $('bz-cel').onclick = function () { document.fullscreenElement ? document.exitFullscreen() : $('bz-oder').requestFullscreen(); };
 
-  /* zvončki: sintetični (brez posnetkov), v ritmu galopa */
-  function zvok() {
-    if (sound) { clearInterval(sound.i); sound.c.close(); sound = null; return; }
-    var A = window.AudioContext || window.webkitAudioContext; if (!A) return; var c = new A(), g = c.createGain(), n = c.currentTime + .1, s = 0; g.gain.value = .16; g.connect(c.destination);
-    function zvon(at, vol) { [2093, 2637, 3322, 4186, 5274, 6217].forEach(function (f, i) { var o = c.createOscillator(), e = c.createGain(); o.type = 'sine'; o.frequency.value = f * (1 + (Math.random() - .5) * .012); e.gain.setValueAtTime(0, at); e.gain.linearRampToValueAtTime(vol * [.5, .7, .9, .8, .55, .35][i], at + .004); e.gain.exponentialRampToValueAtTime(.0001, at + .24 - i * .02); o.connect(e); e.connect(g); o.start(at); o.stop(at + .3); }); }
-    sound = { c: c, i: setInterval(function () { while (n < c.currentTime + .35) { zvon(n, s % 4 === 0 ? .42 : s % 2 ? .16 : .28); n += .1613; s++; } }, 90) };
+  /* glasba: posnetek (P. I. Čajkovski, Ples sladkorne vile; Kevin MacLeod, CC BY 3.0), naloži se šele ob kliku.
+     Prej so bili tu sintetični zvončki (23. 12. 2026 umaknjeni, zveneli so ostro); ne računaj zvoka v brskalniku. */
+  function gumbGlasbe() {
+    var g = $('bz-zvok'), on = !!glasba && !glasba.paused; g.lastElementChild.textContent = on ? 'Ustavi glasbo' : 'Glasba';
+    g.setAttribute('aria-label', g.lastElementChild.textContent); g.classList.toggle('on', on);     // napis je na telefonu skrit
   }
+  function zvok() {
+    if (!glasba) { glasba = new Audio(ds.glasba); glasba.loop = true; glasba.onplay = glasba.onpause = gumbGlasbe; }
+    if (!glasba.paused) { glasba.pause(); return; }
+    var p = glasba.play(); if (p) p.catch(function () { glasba = null; gumbGlasbe(); });
+  }
+  document.addEventListener('visibilitychange', function () {      // zavihek v ozadju ne igra
+    if (!glasba) return;
+    if (document.hidden) { glasbaPrej = !glasba.paused; glasba.pause(); } else if (glasbaPrej) { glasbaPrej = false; zvok(); }
+  });
 
   /* ── vaš kraj ── */
   var IK = {

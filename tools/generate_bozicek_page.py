@@ -54,7 +54,7 @@ def main():
     body = f'''{seo.crumbs_html([("Meteorec", "/"), ("Zima", "/zima/"), ("Božiček nad Slovenijo", None)])}
   <h1 class="page-title">Božiček nad Slovenijo</h1>
   <p class="archive-intro">Na sveti večer obišče {n} krajev, od Hodoša do Kredarice. Poiščite svojega in preverite, ob kateri uri leti mimo in kakšno vreme ga čaka.</p>
-<div class="bz" id="bz" data-let="{URL}let.json?v={ver("let.json")}" data-vreme="{URL}vreme.json" data-teren="{URL}teren.webp?v={ver("teren.webp")}" data-visine="{URL}visine.webp?v={ver("visine.webp")}" data-jeleni="{URL}jeleni.webp?v={ver("jeleni.webp")}" data-sani="{URL}sani.webp?v={ver("sani.webp")}">
+<div class="bz" id="bz" data-let="{URL}let.json?v={ver("let.json")}" data-vreme="{URL}vreme.json" data-teren="{URL}teren.webp?v={ver("teren.webp")}" data-visine="{URL}visine.webp?v={ver("visine.webp")}" data-glasba="{URL}glasba.mp3?v={ver("glasba.mp3")}" data-jeleni="{URL}jeleni.webp?v={ver("jeleni.webp")}" data-sani="{URL}sani.webp?v={ver("sani.webp")}">
   <section class="bz-oder" id="bz-oder" aria-label="Animacija leta nad Slovenijo">
     <canvas id="bz-gl" aria-hidden="true"></canvas><canvas id="bz-ov" role="img" aria-label="Božiček s sanmi leti nad nočno Slovenijo, za njim se prižigajo lučke krajev"></canvas>
     <div class="bz-zg"><div><div class="bz-ura" id="bz-ura">18.00</div><div class="bz-stanje" id="bz-stanje">24. december</div></div>
@@ -62,7 +62,7 @@ def main():
     <div class="bz-sp"><input class="bz-cas" id="bz-cas" type="range" min="{d["start"]}" max="{d["konec"]}" value="{d["start"]}" step="1" aria-label="Ura leta">
       <div class="bz-gumbi"><button type="button" id="bz-play">{ic('<path d="M8 5l11 7-11 7z"/>')}<span>Predvajaj</span></button><button type="button" id="bz-zivo" hidden>V živo</button>
         <button type="button" id="bz-pogled" aria-pressed="false" aria-label="Pogled na vso Slovenijo">{ic('<path d="M9 4 3 6.500v13.500l6-2.500 6 2.500 6-2.500V4l-6 2.500zM9 4v13.500M15 6.500V20"/>'.replace("500", "5"), line)}<span>Vsa Slovenija</span></button>
-        <button type="button" class="r" id="bz-zvok" aria-pressed="false" aria-label="Zvončki">{ic('<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/>', line)}<span>Zvončki</span></button>
+        <button type="button" class="r" id="bz-zvok" aria-label="Glasba">{ic('<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>', line)}<span>Glasba</span></button>
         <button type="button" id="bz-cel" aria-label="Celozaslonski način">{ic('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', line)}</button></div></div>
   </section>
   <section class="bz-kart">
@@ -93,7 +93,7 @@ def main():
   <div class="faq">
 {chr(10).join(f"    <details><summary>{esc(q)}</summary><p>{esc(t)}</p></details>" for q, t in faq)}
   </div>
-  <p class="muted-note">Napoved: <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a> (CC BY 4.0). Relief: Copernicus DEM GLO-30, © DLR e.V. 2010–2014 in © Airbus Defence and Space GmbH 2014–2018, zagotavljata EU in ESA; vse pravice pridržane. Kraji: GeoNames (CC BY 4.0). 3D-modeli Božička, sani in jelena: Grab3D (CC0). Meja: Natural Earth. Višina snega: Vir: ARSO. Senčenje, vprega in izris so naši.</p>
+  <p class="muted-note">Napoved: <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a> (CC BY 4.0). Relief: Copernicus DEM GLO-30, © DLR e.V. 2010–2014 in © Airbus Defence and Space GmbH 2014–2018, zagotavljata EU in ESA; vse pravice pridržane. Kraji: GeoNames (CC BY 4.0). 3D-modeli Božička, sani in jelena: Grab3D (CC0). Glasba: P. I. Čajkovski, Ples sladkorne vile, izvedba <a href="https://incompetech.com/" rel="noopener">Kevin MacLeod (incompetech.com)</a>, <a href="https://creativecommons.org/licenses/by/3.0/deed.sl" rel="license noopener">CC BY 3.0</a>, skrajšan uvod. Meja: Natural Earth. Višina snega: Vir: ARSO. Senčenje, vprega in izris so naši.</p>
   <div class="card" style="margin-bottom:1rem"><div class="clabel">Povezave</div>
     <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.65rem">
       <a href="/bozicni-casovni-stroj/" class="mtn-avk-link">Beli božiči od leta 1961 →</a>
