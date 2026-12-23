@@ -1,0 +1,63 @@
+/* /bozicek/ — nočni prizor je temen v obeh temah; kartica pod njim uporablja žetone strani */
+.bz{--zl:#ffd766;--n0:#050a18;margin:1rem 0}
+.bz [hidden]{display:none!important}
+.bz-oder{position:relative;overflow:hidden;border-radius:22px;background:radial-gradient(80% 60% at 70% 20%,#1b3158,transparent 70%),linear-gradient(#0a1430,#050a18);color:#eef4ff;aspect-ratio:16/10;max-height:82vh;width:100%;
+  box-shadow:0 24px 60px -24px rgba(3,8,24,.75),0 0 0 1px rgba(160,190,240,.14);isolation:isolate}
+@media (min-width:761px){.bz-oder{width:min(1200px,calc(100vw - 3rem));margin-left:50%;transform:translateX(-50%)}.bz-kart{width:min(940px,calc(100vw - 3rem));margin-left:50%;transform:translateX(-50%)}}
+.bz-oder:fullscreen{transform:none;margin:0;width:100vw}
+.bz-oder canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.1s ease}
+.bz.gotovo .bz-oder canvas{opacity:1}
+.bz-oder:fullscreen{border-radius:0;max-height:none;aspect-ratio:auto}
+.bz-zg{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding:1.15rem 1.35rem 3rem;background:linear-gradient(rgba(4,8,22,.62),transparent);pointer-events:none}
+.bz-ura{font:700 clamp(2.9rem,8.4vw,5.6rem)/.88 "Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 2px 26px rgba(4,8,22,.7)}
+.bz-stanje{display:inline-flex;white-space:nowrap;align-items:center;gap:.45rem;margin-top:.7rem;font-size:.86rem;font-weight:600;color:#dbe7fb}
+.bz-stanje::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:var(--zl)}
+.bz.zivo .bz-stanje::before{background:#ff4438;animation:bz-u 1.4s infinite}
+@keyframes bz-u{50%{box-shadow:0 0 0 .4rem rgba(255,68,56,0)}0%{box-shadow:0 0 0 0 rgba(255,68,56,.7)}}
+.bz-zdaj{text-align:right;max-width:48%;text-shadow:0 1px 14px rgba(4,8,22,.9)}
+.bz-zdaj b{display:block;font-size:clamp(1.05rem,2.7vw,1.7rem);line-height:1.15;font-weight:700;color:#fff;text-wrap:balance}
+.bz-zdaj span{display:block;margin-top:.25rem;font-size:.88rem;color:#c8d6ee;font-variant-numeric:tabular-nums}
+.bz-sp{position:absolute;inset:auto 0 0;padding:3.2rem 1.35rem 1.1rem;background:linear-gradient(transparent,rgba(4,8,22,.80) 62%)}
+.bz-cas{-webkit-appearance:none;appearance:none;display:block;width:100%;height:28px;margin:0;background:transparent;cursor:pointer;touch-action:pan-y}
+.bz-cas::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--zl) var(--p,0%),rgba(255,255,255,.24) var(--p,0%))}
+.bz-cas::-moz-range-track{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--zl) var(--p,0%),rgba(255,255,255,.24) var(--p,0%))}
+.bz-cas::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7.5px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,215,102,.42),0 2px 8px rgba(0,0,0,.5)}
+.bz-cas::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,215,102,.42),0 2px 8px rgba(0,0,0,.5)}
+.bz-gumbi{display:flex;gap:.5rem;align-items:center;margin-top:.55rem}
+.bz-gumbi button{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-width:44px;height:44px;padding:0 .95rem;border-radius:12px;border:1px solid rgba(200,220,255,.24);background:rgba(14,26,56,.62);
+  color:#fff;font:600 .88rem/1 Inter,system-ui,sans-serif;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.bz-gumbi button:hover{background:rgba(60,88,150,.62)}
+.bz-gumbi svg{width:20px;height:20px;fill:currentColor;flex:none}
+.bz-gumbi svg.c{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bz-gumbi #bz-play{background:var(--zl);border-color:var(--zl);color:#241a02;min-width:8rem}
+.bz-gumbi #bz-play:hover{background:#ffe59a}
+.bz-gumbi .r{margin-left:auto}
+.bz-gumbi #bz-zivo{background:#c91f2d;border-color:#e8505b}
+.bz :is(button,input,a):focus-visible{outline:3px solid var(--zl);outline-offset:2px}
+.bz-kart{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:1.6rem 2.2rem;margin-top:1.1rem;padding:1.5rem 1.6rem;border-radius:20px;background:var(--card-bg);border:1px solid var(--card-border);color:var(--text);box-shadow:var(--card-shadow)}
+.bz-kart h2{margin:0 0 .4rem;font-size:1.5rem;letter-spacing:-.02em;text-wrap:balance}
+.bz-kart p{margin:.3rem 0;line-height:1.55}
+.bz-form{display:flex;gap:.55rem;margin-top:.9rem}
+.bz-form input{flex:1;min-width:0;height:52px;padding:0 1rem;font:600 1.08rem Inter,system-ui,sans-serif;color:var(--text);background:transparent;border:2px solid color-mix(in srgb,var(--text) 34%,transparent);border-radius:14px}
+.bz-form input{padding:0 .8rem}.bz-form button,.bz-akc button{flex:none;height:52px;padding:0 1.15rem;border:0;border-radius:14px;font:700 .98rem Inter,system-ui,sans-serif;cursor:pointer}
+.bz-form button,.bz-akc #bz-glej{background:#b91c2b;color:#fff}
+.bz-form button:hover,.bz-akc #bz-glej:hover{background:#9d1523}
+.bz-res{border-left:1px solid var(--border);padding-left:2.2rem}
+.bz-r-ura{font:700 clamp(4rem,11vw,6.4rem)/.86 "Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.025em;font-variant-numeric:tabular-nums;margin:.15rem 0 .5rem}
+.bz-r-kraj{font-size:1.25rem;font-weight:700;margin:0!important;line-height:1.2!important}
+.bz-r-red{font-size:.88rem;color:var(--muted)}
+.bz-r-vr{display:flex;flex-wrap:wrap;gap:.5rem 1.7rem;margin:.9rem 0 .7rem}
+.bz-r-vr div{display:grid;grid-template-columns:auto;font-size:.82rem;color:var(--muted);line-height:1.35}
+.bz-r-vr .i{grid-template-columns:auto auto;column-gap:.6rem;align-items:center;justify-content:start}
+.bz-r-vr .i svg{grid-row:1/3;width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;color:var(--text)}
+.bz-r-vr b{font-size:1.18rem;color:var(--text);font-variant-numeric:tabular-nums}
+.bz-akc{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1rem}
+.bz-akc button{height:46px;font-size:.92rem;background:color-mix(in srgb,var(--text) 10%,transparent);color:var(--text)}
+.bz-akc button:hover{background:color-mix(in srgb,var(--text) 18%,transparent)}
+.bz-op{font-size:.84rem;color:var(--muted);line-height:1.5;margin:.8rem 0 0}
+.bz.brez3d .bz-oder{aspect-ratio:auto;padding:1.2rem}.bz.brez3d .bz-oder>*{display:none}.bz.brez3d .bz-oder::after{content:"Ta naprava ne zmore 3D prikaza. Uro preleta za svoj kraj najdete spodaj."}
+@media (max-width:760px){
+  .bz-oder{aspect-ratio:4/5.6;max-height:none;border-radius:18px}.bz-zg{padding:.95rem 1rem 2.4rem}.bz-sp{padding:3rem 1rem .9rem}
+  .bz-gumbi button{padding:0 .75rem}.bz-gumbi button:not(#bz-play):not(#bz-zivo) span{display:none}.bz-gumbi #bz-play{min-width:7.4rem}
+  .bz-kart{grid-template-columns:minmax(0,1fr);padding:1.2rem 1.1rem}.bz-res{border-left:0;border-top:1px solid var(--border);padding:1.1rem 0 0}.bz-akc button{flex:1 1 auto}}
+@media (prefers-reduced-motion:reduce){.bz *{animation:none!important;transition:none!important}}

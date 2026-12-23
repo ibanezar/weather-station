@@ -7,9 +7,6 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '17 * 23,24 12 *'
-  push:
-    branches: ['claude/dreamy-faraday-2qulql']
-    paths: ['.github/workflows/bozicek-vreme.yml']
 
 permissions:
   contents: write

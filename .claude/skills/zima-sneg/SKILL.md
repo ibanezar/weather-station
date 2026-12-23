@@ -122,6 +122,17 @@ Interaktivna karta snega 25. 12. ob 7. uri od 1961 (ideja: časovni trak ARSO). 
 - `stroj.js`/`stroj.css` sta ročno pisana; po spremembi poženi generator (`?v=`). Test: `tools/test_bozic.mjs` (v `parity.yml`). OG slika: `og/bozicni-casovni-stroj.jpg`.
 
 
+## Božiček nad Slovenijo (`/bozicek/`, 23. 12. 2026)
+
+Igra za sveti večer: 3D let nad reliefom Slovenije (WebGL), 292 krajev od 18.00 (Hodoš) do 24.00 (Kredarica); vreme je napoved Open-Meteo.
+
+- **Ure v `bozicek/let.json` so po objavi zamrznjene** (ljudje jih delijo); `bozicek_let.py --pot` poženi samo za novo leto. Brez argumenta skript osveži samo `vreme.json` (`bozicek-vreme.yml`, 23. in 24. 12.; GitHub cron zamuja, zato ga 24. 12. popoldne poženi ročno).
+- `prizor.js` je čista funkcija stanja: stran, slika za deljenje, OG in MP4 rišejo isto. `let.js`/`let.css`/`prizor.js` so ročno pisani; po spremembi poženi `generate_bozicek_page.py` (`?v=`).
+- `teren.webp`/`visine.webp` sta enkratna (`build_bozicek_relief.py`, sneg po meritvah ARSO 23. 12. 2026). `OKVIR` in `HMAX` sta namerno podvojena (preverja `tools/test_bozicek.mjs`, v `parity.yml`).
+- Posnetek: `tools/bozicek_video.mjs` (montaža v `bozicek_video.html`); programski WebGL rabi okoli 1 s na sličico, zato snemaj po kosih in jih združi z ffmpeg.
+- Naslednje leto: datumi so vpisani v `let.js` (`VZLET`), `bozicek_let.py`, generatorju in cronu.
+
+
 ## Živi relief (`/zivi-relief/` in kartica `#relief-card` na naslovnici, 22. 12. 2026)
 
 Osenčen relief doline (180 prerezov, Copernicus GLO-30), obarvan po modelski temperaturi na višini; svetla točka je živa meritev IREICA1.

@@ -111,6 +111,8 @@ CORE = {
     "bela-recica/":              ("daily",   "0.6"),
     # Božični časovni stroj: karte ARSO 25. 12. od 1961 (tools/build_bozic_karte.py + generate_bozic_page.py, ročno, enkrat na leto).
     "bozicni-casovni-stroj/":    ("yearly",  "0.6"),
+    # Božiček nad Slovenijo: igra z napovedjo za sveti večer (tools/generate_bozicek_page.py, ročno; napoved bozicek-vreme.yml).
+    "bozicek/":                  ("yearly",  "0.6"),
     "zima/snezna-odeja/":        ("daily",   "0.7"),
     "zima/prevoznost-prelazov/": ("daily",   "0.7"),
     # crnivec/ tu NI namenoma: od 25. 9. 2026 stran živi na crnivec.si (svoj

@@ -32,7 +32,7 @@ HMAX = 3800.0
 SNOW_M = (1450.0, 1850.0)              # prehod kopno → sneg
 TILES_LAT, TILES_LON = (47, 46, 45), (12, 13, 14, 15, 16, 17)
 PX, BLOCK = 3600, 6                    # 1″ → 6″ (~185 × 128 m)
-W = 2560
+W = 3072
 MOON_AZ, MOON_ALT, EXAG = 48.0, 24.0, 1.9
 
 
@@ -144,8 +144,8 @@ def main():
     img += (rng.random(img.shape[:2]) - .5)[..., None] / 255
     os.makedirs(OUT, exist_ok=True)
     t = os.path.join(OUT, "teren.webp")
-    Image.fromarray((np.clip(img, 0, 1) * 255).round().astype("uint8")).save(t, "WEBP", quality=84, method=6)
-    hs = np.asarray(Image.fromarray(nd.gaussian_filter(z, 1.6)).resize((640, round(640 * H / W)), Image.BOX))
+    Image.fromarray((np.clip(img, 0, 1) * 255).round().astype("uint8")).save(t, "WEBP", quality=80, method=6)
+    hs = np.asarray(Image.fromarray(nd.gaussian_filter(z, 1.5)).resize((768, round(768 * H / W)), Image.BOX))
     v = np.sqrt(np.clip(hs, 0, HMAX) / HMAX) * 255
     h = os.path.join(OUT, "visine.webp")
     Image.fromarray(v.round().astype("uint8")).convert("RGB").save(h, "WEBP", lossless=True, method=6)

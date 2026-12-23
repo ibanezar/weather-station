@@ -31,6 +31,7 @@ on:
       - 'nebo-nocoj/**'
       - 'snegofili/**'
       - 'bozicni-casovni-stroj/**'
+      - 'bozicek/**'
       - 'crnivec-igra/**'
       - 'cam-worker/**'
       - 'cam/**'
@@ -63,6 +64,7 @@ on:
       - 'nebo-nocoj/**'
       - 'snegofili/**'
       - 'bozicni-casovni-stroj/**'
+      - 'bozicek/**'
       - 'crnivec-igra/**'
       - 'cam-worker/**'
       - 'cam/**'
@@ -143,6 +145,9 @@ jobs:
 
       - name: Test božičnega časovnega stroja (karte ARSO, logika, usklajenost s stranjo)
         run: node tools/test_bozic.mjs
+
+      - name: Test »Božiček nad Slovenijo« (ure, napoved, logika, usklajenost s stranjo)
+        run: node tools/test_bozicek.mjs
 
       - name: Test »Snegofili« (točke, okna snega, vdelava kamer)
         run: python3 tools/test_snegofili.py
