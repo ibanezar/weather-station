@@ -1,0 +1,38 @@
+<!doctype html><meta charset="utf-8"><title>Posnetek /bozicek/</title><link rel="stylesheet" href="/fonts/fonts.css"><style>body{margin:0;background:#000}</style>
+<canvas id="g"></canvas><canvas id="o"></canvas><canvas id="c"></canvas><script src="/bozicek/prizor.js"></script><script src="/bozicek/let.js"></script>
+<script>
+// Montaža posnetka: isti prizor kot na strani, čas in kamera po ključnih točkah. Poganja jo tools/bozicek_video.mjs.
+const KT = [ // [s, minuta leta, pogled (1 = vsa Slovenija), razdalja kamere]
+  [0, 1078, 1, 110], [3.2, 1080, 1, 110], [5.4, 1086, 0, 96], [10.4, 1106, 0, 78], [12.6, 1124, .92, 96], [15.6, 1220, 1, 100], [17.6, 1232, 0, 92], [21.8, 1247, 0, 78], [23.6, 1262, .7, 92],
+  [25.2, 1272, 0, 88], [30.4, 1293, 0, 74], [32.4, 1312, .95, 96], [35.4, 1376, 1, 100], [37.2, 1386, 0, 88], [41.0, 1400, 0, 78], [43.0, 1416, 1, 100], [45.6, 1440, 1, 100], [50, 1441.5, 1, 100]];
+for (const k of KT) k[0] *= .8;          // ključne točke so zapisane za 50 s
+const DUR = 40, KON = 36.8;
+const m = KT.map((k, i) => [1, 2, 3].map(j => { const a = KT[Math.max(0, i - 1)], b = KT[Math.min(KT.length - 1, i + 1)], l = (k[j] - a[j]) / (k[0] - a[0] || 1), r = (b[j] - k[j]) / (b[0] - k[0] || 1); return l * r <= 0 ? 0 : 2 * l * r / (l + r); }));
+function key(T) { let i = 0; while (i < KT.length - 2 && KT[i + 1][0] <= T) i++; const a = KT[i], b = KT[i + 1], h = b[0] - a[0], u = Math.min(1, Math.max(0, (T - a[0]) / h));
+  return [1, 2, 3].map((j, q) => (2 * u ** 3 - 3 * u * u + 1) * a[j] + (u ** 3 - 2 * u * u + u) * h * m[i][q] + (-2 * u ** 3 + 3 * u * u) * b[j] + (u ** 3 - u * u) * h * m[i + 1][q]); }
+const im = u => new Promise((r, x) => { const i = new Image(); i.onload = () => r(i); i.onerror = x; i.src = u; }), $ = id => document.getElementById(id), S = window.BozicekLet, P = window.BozicekPrizor;
+const ss = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+let L, V, D, Z;
+window.ready = (async () => { [L, V] = await Promise.all(['let', 'vreme'].map(n => fetch(`/bozicek/${n}.json`).then(r => r.json()))); D = S.podatki(L, V, P.wx, P.wy);
+  Z = new P.Prizor($('g'), $('o'), D, { teren: await im('/bozicek/teren.webp'), visine: await im('/bozicek/visine.webp') }); await Promise.all(['700 90px "Space Grotesk"', '600 30px Inter', '500 30px Inter', '700 30px Inter'].map(f => document.fonts.load(f, 'Čž9'))); return L.kraji.length; })();
+window.risi = (T, W, H) => {
+  const [min, ov, d] = key(T), v = Math.max(.02, (key(T + .05)[0] - key(T - .05)[0]) / .1), story = H > 1600, c = $('c'), x = c.getContext('2d'); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+  Z.render({ min, t: T + 3, v, ov, d, w: W, h: H, k: 2.05, moj: -1, gs: window.GS || 1 }); x.drawImage(Z.glc, 0, 0, W, H); x.drawImage(Z.ovc, 0, 0);
+  const top = story ? 250 : 62, p = 64, F = '"Space Grotesk",Inter,sans-serif', I = 'Inter,sans-serif', uvod = 1 - ss(2.4, 2.9, T), kon = ss(KON, KON + .6, T), hud = ss(2.9, 3.4, T) * (1 - ss(KON - .5, KON, T));   // napisi se zamenjajo, ne prekrijejo
+  let g = x.createLinearGradient(0, 0, 0, top + 330); g.addColorStop(0, 'rgba(3,8,22,.78)'); g.addColorStop(1, 'rgba(3,8,22,0)'); x.fillStyle = g; x.fillRect(0, 0, W, top + 330); x.textBaseline = 'alphabetic';
+  if (uvod > 0) { x.globalAlpha = uvod * ss(0, .5, T + .45); x.textAlign = 'left'; x.fillStyle = '#fff'; x.font = `700 136px ${F}`; x.fillText('Božiček nad', p, top + 118); x.fillText('Slovenijo', p, top + 252); x.fillStyle = '#ffd766'; x.font = `600 42px ${I}`; x.fillText('24. december, od 18. ure do polnoči', p, top + 330); }
+  if (hud > 0) { let i = 0; const K = L.kraji; while (i + 1 < K.length && K[i + 1][5] <= min + .4) i++; const k = K[i], q = S.vreme(V.kraji[k[0]], k[5]);
+    x.globalAlpha = hud; x.textAlign = 'left'; x.fillStyle = '#fff'; x.font = `700 176px ${F}`; x.fillText(S.ura(Math.max(1080, Math.min(1440, min))), p - 8, top + 130);
+    const near = 1 - ss(.25, .42, ov), dalec = ss(.42, .6, ov), X = p, Y = top + 214;   // levo pod uro, da ne prekrije lune
+    if (near > 0) { x.globalAlpha = hud * near; let s = 54; do { x.font = `700 ${s}px ${I}`; s -= 3; } while (x.measureText(k[0]).width > W * .47); x.fillText(k[0], X, Y); x.fillStyle = '#c8d6ee'; x.font = `500 36px ${I}`; x.fillText(S.st(q.t) + ' °C, ' + S.IME[S.vrsta(q)], X, Y + 56); }
+    if (dalec > 0) { x.globalAlpha = hud * dalec; x.fillStyle = '#fff'; x.font = `700 54px ${I}`; x.fillText(`${i + 1} od ${K.length}`, X, Y); x.fillStyle = '#c8d6ee'; x.font = `500 36px ${I}`; x.fillText('krajev', X, Y + 56); } }
+  if (kon > 0) { x.globalAlpha = kon; x.textAlign = 'left'; x.fillStyle = '#fff'; x.font = `700 124px ${F}`; x.fillText('Kdaj pride', p, top + 112); x.fillText('k vam?', p, top + 236); x.fillStyle = '#ffd766'; x.font = `700 58px ${I}`; x.fillText('meteorec.si/bozicek', p, top + 328); }
+  x.globalAlpha = .85; x.textAlign = 'left'; x.fillStyle = '#b9c9e4'; x.font = `500 24px ${I}`; const bot = story ? H - 330 : H - 40; x.shadowColor = '#030816'; x.shadowBlur = 10; x.fillText('Pot in ure so igra, vreme je napoved modela (Open-Meteo). Relief: Copernicus DEM.', p, bot); x.shadowBlur = 0; x.globalAlpha = 1;
+  return c.toDataURL('image/jpeg', .94);
+};
+window.DUR = DUR;
+window.og = (W, H) => {   // og/bozicek.jpg: node tools/bozicek_video.mjs --og og/bozicek.jpg 1200 630
+  const c = $('c'), x = c.getContext('2d'); c.width = W; c.height = H; Z.render({ min: 1393.5, t: 8, v: 5, ov: 0, d: 62, w: W, h: H, k: 1.7, moj: -1, napisi: false }); x.drawImage(Z.glc, 0, 0, W, H); x.drawImage(Z.ovc, 0, 0);
+  let g = x.createLinearGradient(0, 0, 0, 300); g.addColorStop(0, 'rgba(3,8,22,.8)'); g.addColorStop(1, 'rgba(3,8,22,0)'); x.fillStyle = g; x.fillRect(0, 0, W, 300);
+  x.fillStyle = '#fff'; x.font = '700 84px "Space Grotesk",Inter,sans-serif'; x.fillText('Božiček', 56, 112); x.fillText('nad Slovenijo', 56, 200); x.fillStyle = '#ffd766'; x.font = '600 36px Inter,sans-serif'; x.fillText('Kdaj pride k vam?', 58, 262); return c.toDataURL('image/jpeg', .9); };
+</script>

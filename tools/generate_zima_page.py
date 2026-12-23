@@ -805,6 +805,7 @@ def build_hub_body(data):
     <li><a href="/zima/snezna-karta/">Kje sneži po Sloveniji?</a> Snežna karta po urah, do 48 ur naprej.</li>
     <li><a href="/snegofili/">Koliko snega je zapadlo in kje je največ?</a> Snegofili: Alpe, kamere, izmerjena odeja ARSO.</li>
     <li><a href="/bozicni-casovni-stroj/">Kje je bil sneg na božič?</a> Božični časovni stroj: karte ARSO od leta 1961, po krajih.</li>
+    <li><a href="/bozicek/">Kdaj pride Božiček?</a> Let nad Slovenijo na sveti večer: ura in napoved za vaš kraj.</li>
     <li><a href="/vreme-v-gorah/">Kakšno je vreme na Golteh?</a> Golte, Menina planina, Smrekovec, Raduha.</li>
     <li><a href="/zima/poledica/">Je cesta spolzka?</a> Poledica, žled in <a href="/zima/prevoznost-prelazov/">prevoznost prelazov</a>.</li>
   </ul>'''
