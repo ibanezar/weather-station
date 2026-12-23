@@ -148,5 +148,7 @@ Zasebna šaljiva aplikacija zbora: vnos, kdo je zamudil, za koliko in zakaj, s p
 
 - **Stran je nepovezana in `noindex`**, izvzeta v `indexnow-bot.yml`; ni v `CORE` in ne v sitemapu. Vsebuje nenadne prestrašitve in temo smrti, zato je ne povezuj z naslovnice ali z otroških strani brez Filipove odločitve.
 - **Vreme:** `vremeIz()` bere samo zunanje vrednosti (`temp`, `windSpeed`, `precipRate`, `humidity`) iz `https://api.meteorec.si/current`, enkrat ob nalaganju in samo na meteorec.si. Brez odgovora igra sama izbere vreme noči.
-- **Napredek** je v `localStorage`: `zadnja-luc` (število prižganih svetilk), `zadnja-luc-noc`, `zadnja-luc-uci`, `zadnja-luc-grafika3`. Stari zapisi morajo delovati tudi po posodobitvi.
+- **Napredek** je v `localStorage`: `zadnja-luc` (število najdenih orožij, pred 23. 12. 2026 prižganih svetilk), `zadnja-luc-noc` (seme, težavnost, spomini, junak `j`), `zadnja-luc-uci`, `zadnja-luc-grafika3`. Stari zapisi morajo delovati tudi po posodobitvi.
+- **Cilj in boj:** pet orožij ob svetilkah (`ORO`, `SV`), nato Gospodar gozda pred kočo (`gospodar()`), šele potem vrata ali klet. Junak je v `J` (`beriJ()` prenese tudi star zapis brez `j`), škoda v `rana()`, poškodbe igralca samo prek `rani()`.
+- **Brez zamrznitve ob prvem prihodu pošasti:** ob nalaganju se trikrat izriše vse, kar je sicer skrito (tudi orožja, lačni in volna v sobah). Nov material ali model mora biti takrat v sceni, sicer se senčilnik prevede sredi igre.
 - Razpored noči je odvisen od semena (`naredi(seme, tez)`). Ob spremembi mest za petrolej preveri, da trakovi ne vodijo čez potok ali most: na takem mestu igralec obtiči.
