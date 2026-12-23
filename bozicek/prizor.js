@@ -253,11 +253,13 @@
     var at = function (u) { var q = D.pot(s.min + u * kmu / v), h = Math.sin(tb * 1.3 - u * .012) * 5 * un; var r = S.proj(c, q[0], q[1], ZF, W, H); return [r[0], r[1] + h]; };
     var rows = [[606, 2, 1], [482, 0, 0], [378, 0, 0], [274, 0, 0], [170, 0, 0]], pts = [], sl = at(0), q0;
     // širina na zaslonu ne sme biti krajša od risbe: ob vožnji proti severu ali jugu se vrsta raztegne vstran
-    var dirx = D.smer(s.min), sx = dirx / Math.sqrt(dirx * dirx + .035), sg = sx < 0 ? -1 : 1, fs = Math.max(.55, Math.abs(sx)) * sg;
-    var off = [], lo = 0; for (i = 4; i >= 0; i--) { q0 = at(rows[i][0]); var dd = (q0[0] - sl[0]) * sg, mn = lo + (i === 4 ? 140 : 90) * un * Math.max(.55, Math.abs(fs)); lo = Math.max(mn, Math.min(dd, lo + (mn - lo) * 1.24)); off[i] = lo * sg; }
-    var lim = Math.max(.7, Math.min(1, ((sg > 0 ? W - sl[0] : sl[0]) - 122 * un * Math.abs(fs)) / lo)); off = off.map(function (o) { return o * lim; });   // Rudolf ne gre čez rob
-    rows.forEach(function (r, n) { var q = at(r[0]), dx = off[n]; pts.push([sl[0] + dx, mix(q[1], sl[1] - r[0] * un * .035, .55)]); });
-    var V = this.vpr.get(Math.max(.12, un)), ang = function (a, b) { return cl(Math.atan2(b[1] - a[1], (b[0] - a[0]) * sg), -.42, .42); };
+    var dirx = D.smer(s.min), sx = dirx / Math.sqrt(dirx * dirx + .035), sg = sx < 0 ? -1 : 1, fb = Math.max(.55, Math.abs(sx));
+    // obrat smeri traja .9 s ne glede na hitrost predvajanja: vprega zavije proti gledalcu, namesto da bi se v hipu prezrcalila; mirujoča slika (s.mir) je vedno od strani
+    var dd_ = (D.smer(s.min + .02) - D.smer(s.min - .02)) / .04, ob = s.mir ? 1 : Math.abs(dirx) < 1e-9 ? 0 : sst(0, 1, Math.min(1, Math.abs(dirx) / (Math.abs(dd_) * Math.min(3, s.v || .02) * .45 + 1e-9))), fs = Math.max(.2, fb * ob) * sg;
+    var off = [], lo = 0; for (i = 4; i >= 0; i--) { q0 = at(rows[i][0]); var dd = (q0[0] - sl[0]) * sg, mn = lo + (i === 4 ? 140 : 90) * un * fb; lo = Math.max(mn, Math.min(dd, lo + (mn - lo) * 1.24)); off[i] = lo * sg; }
+    var lim = Math.max(.7, Math.min(1, ((sg > 0 ? W - sl[0] : sl[0]) - 122 * un * fb) / lo)); off = off.map(function (o) { return o * lim * ob; });   // Rudolf ne gre čez rob
+    rows.forEach(function (r, n) { var q = at(r[0]), dx = off[n]; pts.push([sl[0] + dx, mix(q[1], sl[1] - r[0] * un * .035, .55) + (1 - ob) * r[0] * un * .22]); });
+    var V = this.vpr.get(Math.max(.12, un)), ang = function (a, b) { return cl(Math.atan2(b[1] - a[1], (b[0] - a[0]) * sg), -.42, .42) * ob; };
     // mehak sij pod vprego
     if (s.tb == null) { x.save(); x.globalCompositeOperation = 'lighter'; var a0 = x.globalAlpha; x.globalAlpha = a0 * .15; var mid = pts[2], R = 430 * un; x.drawImage(this.sp.white, mid[0] - R, mid[1] - R * .52, 2 * R, R * 1.04); x.globalAlpha = a0 * .20; R = 170 * un; x.drawImage(this.sp.gold, sl[0] - R, sl[1] - R, 2 * R, 2 * R); x.restore(); }
     this.sparks(x, s, c, un, sl, sg, W, H);

@@ -108,7 +108,7 @@
   function narisi(dt) {
     if (!Z || !Z.vw) return; t += dt; ov += (ovT - ov) * (still ? 1 : Math.min(1, dt * 2.6)); d += (dT - d) * Math.min(1, dt * 1.6); if (Math.abs(ov - ovT) < .002) ov = ovT;
     if (nacin === 'zivo') min = zdaj(); else if (igra) { min += dt * v; if (cilj !== null && min > cilj + 5) { v += (3 - v) * Math.min(1, dt * .8); dT = 104; } if (min >= KONEC + 3) { min = KONEC + 3; ovT = 1; if (ov > .98) { igra = false; vmes(); } } }
-    Z.render({ min: min, t: t, v: v, ov: ov, d: d, w: Z.vw, h: Z.vh, k: dpr, moj: moj, gs: pocasi ? .6 : 1 }); napisi();
+    Z.render({ min: min, t: t, v: v, ov: ov, d: d, w: Z.vw, h: Z.vh, k: dpr, moj: moj, mir: !igra, gs: pocasi ? .6 : 1 }); napisi();
   }
   var zNap = -1, zKje = null;
   function kjeSem() { var K = L.kraji, i = 0; while (i + 1 < K.length && K[i + 1][5] <= min + .4) i++; return i; }
@@ -169,7 +169,7 @@
   /* slika za deljenje: isti prizor nad izbranim krajem */
   function voscilnica(W, H) {
     var k = L.kraji[moj], w = V && V.kraji[k[0]], q = w && vreme(w, k[5]), c = document.createElement('canvas'), x = c.getContext('2d'); c.width = W; c.height = H;
-    if (Z) { Z.render({ min: k[5] + .3, t: t || 2, v: .5, ov: 0, d: 78, w: W, h: H, k: 1.9, moj: -1, napisi: false }); x.drawImage(Z.glc, 0, 0, W, H); x.drawImage(Z.ovc, 0, 0); if (Z.vw) narisi(0); }
+    if (Z) { Z.render({ min: k[5] + .3, t: t || 2, v: .5, ov: 0, d: 78, w: W, h: H, k: 1.9, moj: -1, mir: true, napisi: false }); x.drawImage(Z.glc, 0, 0, W, H); x.drawImage(Z.ovc, 0, 0); if (Z.vw) narisi(0); }
     return napisVoscilnice(x, W, H, k[0], ura(k[5]), q ? 'Napoved: ' + st(q.t) + ' °C, ' + IME[vrsta(q)] : ''), c;
   }
   function napisVoscilnice(x, W, H, kraj, cas, vr) {
