@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-22",
-  "issued": "22.12.2026 7:00 CET",
-  "issued_at": "2026-12-22T07:30:40.586815+01:00",
-  "top_station": "Bilje",
-  "top_mm": 9,
+  "date": "2026-12-23",
+  "issued": "23.12.2026 7:00 CET",
+  "issued_at": "2026-12-23T07:31:02.410236+01:00",
+  "top_station": "Topol pri Medvodah",
+  "top_mm": 6,
   "n_stations": 19,
-  "station_mm": 8.7,
+  "station_mm": 0.5,
   "should_post": false,
-  "image": "https://meteorec.si/og/precip-map/2026-12-22.jpg",
-  "image_story": "https://meteorec.si/og/precip-map/2026-12-22-story.jpg"
+  "image": "https://meteorec.si/og/precip-map/2026-12-23.jpg",
+  "image_story": "https://meteorec.si/og/precip-map/2026-12-23-story.jpg"
 }
