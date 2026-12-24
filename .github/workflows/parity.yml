@@ -110,6 +110,8 @@ jobs:
         run: python3 tools/test_why_card.py
       - name: Dogodek v živo (zmrzal pozimi šele pod -10 °C)
         run: python3 tools/test_live_event.py
+      - name: Naslovnica si ne nasprotuje (oznaka vira, urni trak, megla, vrstni red nad herom)
+        run: python3 tools/test_naslovnica_skladnost.py
       - name: Preverjanje povezav (hosti, ki zavračajo robote, niso mrtvi)
         run: python3 tools/test_check_links.py
 

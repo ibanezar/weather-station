@@ -1490,6 +1490,13 @@ function _renderOneAlert(wrap,a){
   div.dataset.alertTitle=a.title;
   wrap.appendChild(div);
 }
+// Vir v oznaki pasice: »ARSO« samo ob uradnem opozorilu. Obvestila iz naše postaje (zmrzal, UV, lastni pragovi) so
+// »Postaja«; v mešani pasici jih označi beseda pred besedilom, da jih nihče ne bere kot uradna (test_naslovnica_skladnost.py).
+function alertBarLabel(alerts){return alerts.some(a=>a.official)?'ARSO':'Postaja';}
+function alertBarSegments(alerts){
+  const mixed=alerts.some(a=>a.official);
+  return alerts.map(a=>(mixed&&!a.official?'Postaja: ':'')+a.title+(a.desc?' — '+a.desc:'')+(a.meta?' · '+a.meta:''));
+}
 function renderAllAlerts(){
   const wrap=document.getElementById('alerts-wrap');if(!wrap)return;
   const all=[..._meteoalarmAlerts,..._liveAlerts];
@@ -1502,7 +1509,7 @@ function renderAllAlerts(){
   const labelColor=topCls.includes('red')?'#dc2626':topCls.includes('orange')?'#ea580c':'#d97706';
   const triColor=topCls.includes('red')?'#dc2626':topCls.includes('orange')?'#ea580c':'#d97706';
   const hasOfficial=uniq.some(a=>a.official);
-  const segments=uniq.map(a=>a.title+(a.desc?' — '+a.desc:'')+(a.meta?' · '+a.meta:''));
+  const segments=alertBarSegments(uniq);
   const text=segments.join('          ·          ');
   const tickerText=text+'          ·          '+text;
   const duration=Math.max(14,text.length*.1)+'s';
@@ -1510,7 +1517,7 @@ function renderAllAlerts(){
   div.className='alert-ticker';
   div.innerHTML=
     '<div class="ticker-label" style="background:'+labelBg+';color:'+labelColor+'">'+
-      warnTriangle(13,triColor)+'<span>ARSO</span>'+
+      warnTriangle(13,triColor)+'<span>'+alertBarLabel(uniq)+'</span>'+
       (hasOfficial?'<span class="alert-official">uradno</span>':'')+
     '</div>'+
     '<div class="ticker-track"><span class="ticker-text" style="animation-duration:'+duration+'">'+tickerText+'</span></div>'+
@@ -1724,8 +1731,8 @@ function checkThresholdAlerts(obs){
 
 function checkAlerts(obs){
   const m=obs.metric,uv=obs.uv??0,wind=m.windSpeed??0,base=[];
-  if(m.temp!=null&&m.temp<=0)      {maybePushAlert('❄️ Zmrzal','Temperatura: '+m.temp.toFixed(1)+'°C. Možna zmrzel.');} if(m.temp!=null&&m.temp<=0) base.push({cls:'a-freeze',icon:'🧊',title:'Zmrzovalne razmere',desc:'Temperatura pri ali pod 0°C — na površinah verjetna zmrzel in led.'});
-  else if(m.temp!=null&&m.temp<=3) base.push({cls:'a-frost', icon:'❄️',title:'Blizu zmrzišča',desc:'Temperatura pod 3°C — zaščitite občutljive rastline.'});
+  if(m.temp!=null&&m.temp<=0)      {maybePushAlert('❄️ Zmrzal','Temperatura: '+m.temp.toFixed(1)+'°C. Možna zmrzel.');} if(m.temp!=null&&m.temp<=0) base.push({cls:'a-freeze',icon:'🧊',title:'Zmrzovalne razmere',desc:'Temperatura pri ali pod 0\u00A0°C — na površinah verjetna zmrzel in led.'});
+  else if(m.temp!=null&&m.temp<=3) base.push({cls:'a-frost', icon:'❄️',title:'Blizu zmrzišča',desc:'Temperatura pod 3\u00A0°C — zaščitite občutljive rastline.'});
   if(uv>=11)         base.push({cls:'a-uv',icon:'☀️',title:'Ekstremni UV — UV '+uv,desc:'Izogibajte se bivanju zunaj. Nujen SPF 50+ in senca.'});
   else if(uv>=8)     base.push({cls:'a-uv',icon:'🌞',title:'Zelo visok UV — UV '+uv,desc:'Priporočena zaščita pred soncem.'});
   if(m.temp!=null&&m.temp>=35)     base.push({cls:'a-heat',icon:'🌡️',title:'Opozorilo pred vročino — '+m.temp.toFixed(1)+'°C',desc:'Pijte dovolj tekočine in se izogibajte dalj časa trajajočim aktivnostim.'});
@@ -1767,6 +1774,32 @@ function _cuDayCode(d,h,i){
     if(w!=null&&(worst==null||w>worst))worst=w;
   }
   return worst==null?c:worst;
+}
+// »Naslednjih 24 ur«: temperature so iste kot v krivulji na glavni kartici (_anchoredTemps), prvi stolpec »zdaj« je
+// meritev, kadar je sveža. Prej je trak bral surov model in ob izmerjenih 0,9 °C pisal »zdaj 4°« (24. 12. 2026).
+function cuHourlyTemps(hours,temps,obsT,obsAgeMin){
+  const fresh=typeof obsT==='number'&&isFinite(obsT)&&obsAgeMin<=ANCHOR_MAX_AGE_MIN;
+  return hours.map((x,i)=>i===0&&fresh?obsT:temps[i]);
+}
+function renderCuHourly(){
+  const strip=document.getElementById('cu-hourly');
+  if(!strip||!_forecastHours.length)return;
+  const age=_lastObsTime?(Date.now()-_lastObsTime.getTime())/60000:Infinity;
+  const temps=cuHourlyTemps(_forecastHours,_anchoredTemps(),_liveTemp??_lastTemp,age);
+  const left=strip.scrollLeft;
+  strip.innerHTML='';
+  _forecastHours.map((x,i)=>({x,i})).filter(o=>o.i%2===0).slice(0,13).forEach(({x,i})=>{
+    const hr=x.t.getHours(),t=temps[i];
+    const div=document.createElement('div');
+    div.className='cu-hour'+(i===0?' cu-now':'');
+    div.innerHTML=
+      '<span class="cu-ht">'+(i===0?'zdaj':(hr<10?'0':'')+hr+':00')+'</span>'+
+      '<span class="cu-he">'+_wmoImg(x.wmo,x.isDay,40)+'</span>'+
+      '<span class="cu-htemp" style="color:'+tempColor(t)+'">'+Math.round(t)+'°</span>'+
+      (x.prob>=15?'<span class="cu-hprob">'+x.prob+'%</span>':'<span class="cu-hprob" style="opacity:.25">—</span>');
+    strip.appendChild(div);
+  });
+  strip.scrollLeft=left;
 }
 async function fetchComingUp(){
   clearTimeout(_cuRetryTimer);
@@ -1815,24 +1848,7 @@ async function _fetchComingUpOnce(){
     renderHeroBriefing();
     renderHeroRainOutlook();
     try{renderStormTeaser();}catch(_){}
-    const stripHours=hours.filter((_,i)=>i===0||i%2===0).slice(0,13);
-
-    // Hourly cells
-    const strip=document.getElementById('cu-hourly');
-    if(strip){
-      strip.innerHTML='';
-      stripHours.forEach((x,i)=>{
-        const hr=x.t.getHours();
-        const div=document.createElement('div');
-        div.className='cu-hour'+(i===0?' cu-now':'');
-        div.innerHTML=
-          '<span class="cu-ht">'+(i===0?'zdaj':(hr<10?'0':'')+hr+':00')+'</span>'+
-          '<span class="cu-he">'+_wmoImg(x.wmo,x.isDay,40)+'</span>'+
-          '<span class="cu-htemp" style="color:'+tempColor(x.temp)+'">'+Math.round(x.temp)+'°</span>'+
-          (x.prob>=15?'<span class="cu-hprob">'+x.prob+'%</span>':'<span class="cu-hprob" style="opacity:.25">—</span>');
-        strip.appendChild(div);
-      });
-    }
+    renderCuHourly();
 
     // Next 7 days — was next 3; the homepage now leans on this strip as
     // the primary "tomorrow / this weekend" answer (see cu-wrap position),
@@ -2746,8 +2762,9 @@ function _catmullRomPath(P){
 // Po zgledu meteoblue mLM (napoved izhaja iz trenutne meritve) in popravka na Črnivcu
 // (generate_crnivec_page.py, NEXT_BIAS_HOURS): razlika meritev − model ob »zdaj« se prenese v
 // naslednje ure in linearno izzveni. Brez tega krivulja skoči z izmerjenih 6,2 °C na modelskih 4,1 °C
-// že prvo uro. Velja SAMO za temperaturo v krivulji in drsniku na junaški kartici; obeti, ploščice
-// »hitra vprašanja« in stavek »Danes« berejo nespremenjeno modelsko napoved (_forecastHours[].temp).
+// že prvo uro. Velja za temperaturo v krivulji in drsniku na junaški kartici ter od 24. 12. 2026 za urni trak v
+// obetih in ploščico »Zmrzal« (prej je stran za isto uro kazala dve temperaturi: 1,8° in 3°). Stavek »Danes«,
+// kartice dni in ostala hitra vprašanja berejo nespremenjeno modelsko napoved (_forecastHours[].temp).
 // Čas izzvenevanja (6 h) je po zgledu Črnivca in NI izmerjen na Rečici: ni urnega arhiva napovedi.
 // Orodje za merjenje: tools/ai/eval_anchor.py (poganja se na GitHubovem tekaču, ima omrežje).
 const ANCHOR_HOURS=6;
@@ -2781,6 +2798,13 @@ function anchorHours(hours,nowMs,obsT,obsAgeMin){
 function _anchoredTemps(){
   const age=_lastObsTime?(Date.now()-_lastObsTime.getTime())/60000:Infinity;
   return anchorHours(_forecastHours,Date.now(),_liveTemp??_lastTemp,age).temps;
+}
+
+// Iste ure s popravljeno temperaturo; surova modelska vrednost ostane v `raw` (ploščica »Zmrzal« jo pokaže posebej).
+function _anchoredHours(hrs){
+  const age=_lastObsTime?(Date.now()-_lastObsTime.getTime())/60000:Infinity;
+  const t=anchorHours(hrs,Date.now(),_liveTemp??_lastTemp,age).temps;
+  return hrs.map((h,i)=>({...h,temp:t[i],raw:h.temp}));
 }
 
 // ── Junaška kartica: graf »poteka dneva« (1. 11. 2026, varianta C: črta + stolpci po 3 ure) ──
@@ -3287,6 +3311,7 @@ function applyObs(obs){
   refreshLife();
   updateOBLog(); // keep O-B log current even when analysis tab isn't open
   drawHeroSparkline();
+  try{renderCuHourly();renderQa();}catch(e){console.warn('obeti/QA:',e);}   // nova meritev premakne prve ure in stanje megle
   if(_daInit){ try{runKalmanFilter();}catch(e){} }
   if(document.getElementById('tab-storm')?.classList.contains('active'))
     try{buildTurbulenceIndex();}catch(e){}
@@ -18598,7 +18623,8 @@ function _qaRainRun(hrs){
 
 /* Vsak odgovor vrne model ploščice: stanje (hit|near|none), kratek odgovor in vsebino podrobnosti. */
 const _QA={
-  frost(hrs){
+  frost(hrs0){
+    const hrs=_anchoredHours(hrs0);
     // jutranji okvir 0:00–9:00: prvo jutro z vsaj 4 urami (ob 8:00 je današnje jutro že mimo), sicer zadnje
     const mr=_qaRuns(hrs,h=>h.t.getHours()<=9),pick=mr.find(r=>r.to-r.from>=3)||mr[mr.length-1];
     const cand=pick?hrs.slice(pick.from,pick.to+1):hrs;
@@ -18611,12 +18637,12 @@ const _QA={
     const head=state==='hit'?`Zmrzal je verjetna: <em>${tv}</em> ${when} ob ${_qaH(m.t)}`
       :state==='near'?`Blizu ledišča: <em>${tv}</em> ${when} ob ${_qaH(m.t)}`
       :`Zmrzali ne kaže: najnižja <em>${tv}</em> ${when} ob ${_qaH(m.t)}`;
-    const facts=[['Pod 0 °C',run?_qaH(hrs[run.from].t)+' do '+_qaH(hrs[run.to].t,1):'ne'],['Open-Meteo, najnižja',tv]];
+    const facts=[['Pod 0 °C',run?_qaH(hrs[run.from].t)+' do '+_qaH(hrs[run.to].t,1):'ne'],['Open-Meteo, najnižja',_qaNum(Math.min(...cand.map(h=>h.raw)))+' °C']];
     if(mtr)facts.splice(1,0,['MTR, zmrzal',pct!=null?pct+'\u00A0%':'pod 10\u00A0%']);
     return{id:'frost',label:'Zmrzal',icon:'i-thermometer-snowflake',state,pill:{hit:'Da',near:'Blizu',none:'Ne'}[state],
       val:tv,sub:when+' ob '+_qaH(m.t),meta:mtr?(pct!=null?'MTR '+pct+'\u00A0%':'MTR pod 10\u00A0%'):'',
       head,chart:_qaTempChart(hrs,{thr:0,fillBelow:true,aria:'Temperatura v naslednjih 24 urah, najnižja '+tv+' ob '+_qaH(m.t)}),facts,
-      src:'Modelska napoved za dno doline, ne meritev. Jutranji okvir 0:00 do 9:00. Open-Meteo in MTR sta prikazana ločeno.'};
+      src:'Modelska napoved za dno doline, prvih 6 ur popravljena po zadnji meritvi postaje. Jutranji okvir 0:00 do 9:00. Open-Meteo in MTR sta prikazana ločeno.'};
   },
   rain(hrs){
     const maxP=Math.max(...hrs.map(h=>h.prob));
@@ -18648,8 +18674,8 @@ const _QA={
       facts:[['Najmočneje',wet.mm>0?'okoli '+_qaH(wet.t,-1):'—'],['Verjetnost',p+'\u00A0%'],['Trajanje',(i1-i0+1)+' h']],
       src:'Modelska napoved Open-Meteo. Količina je napoved za dolino, ni radarska meritev.'};
   },
-  fog(hrs){return _qaCodeTopic(hrs,'fog','Megla','i-cloud-fog',_QA_FOG,'near','Možna','slaba vidnost','vidljivost dobra',
-    'Megla je možna','Megle ne kaže','Vidljivosti nihče ne meri: ocena je iz modelske vlage in vetra za dno doline.');},
+  fog(hrs){return _qaFogNow(_qaCodeTopic(hrs,'fog','Megla','i-cloud-fog',_QA_FOG,'near','Možna','slaba vidnost','v 24 h',
+    'Megla je možna','Megle ne kaže','Vidljivosti nihče ne meri: ocena je iz modelske vlage in vetra za dno doline.'),_wxCond==='fog');},
   snow(hrs){return _qaCodeTopic(hrs,'snow','Sneg','i-snowflake',_QA_SNOW,'hit','Da','sneženje','v 24 h',
     'Možno sneženje','Sneženja ne kaže','Modelska napoved. Postaja snega ne meri; višina snežne odeje ni napovedana.');},
   storm(hrs){return _qaCodeTopic(hrs,'storm','Nevihta','i-cloud-lightning',_QA_STORM,'near','Možna','možna nevihta','v 24 h',
@@ -18666,6 +18692,14 @@ const _QA={
       src:'Modelska napoved za dolino. Črtkana črta je 30 °C.'};
   }
 };
+// Glavna kartica ob vlagi > 91 % in brezvetrju pravi »Možna megla« (_wxCond, iz meritve). Če model megle ne kaže, ploščica
+// ne sme hkrati trditi »Ne«: pove, da je možna zdaj, model pa ostane naveden posebej.
+function _qaFogNow(m,fogNow){
+  if(!fogNow||m.state!=='none')return m;
+  return{...m,state:'near',pill:'Možna',val:'Zdaj',sub:'vlažno, brez vetra',meta:'',head:'Megla je možna <em>zdaj</em>',
+    facts:[['Model, naslednjih 24 ur','megle ne kaže']],
+    src:'Vidljivosti nihče ne meri. Za zdaj sklepamo iz izmerjene vlage in vetra na postaji, za naslednje ure iz modela Open-Meteo.'};
+}
 function _qaCodeTopic(hrs,id,label,icon,codes,yesState,yesPill,yesMeta,noSub,yes,no,src){
   const test=h=>codes.includes(h.wmo),runs=_qaRuns(hrs,test);
   const aria=label+' po urah v naslednjih 24 urah';

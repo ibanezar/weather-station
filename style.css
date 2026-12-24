@@ -5106,7 +5106,7 @@ main .subscribe-box .sub-desc{font-size:var(--fs-sm);line-height:1.5}
 .wnp-sub2{display:none}
 @media(max-width:720px){.wnp-sub{display:none}}
 @media(max-width:560px){
-  main>.wn-promo{order:0;margin:.35rem 0 .45rem;min-height:56px;gap:.55rem}
+  .wn-promo{min-height:56px;gap:.55rem}
   .wnp-dot,.wnp-g{display:none}
   .wnp-txt{display:flex;flex-direction:column;gap:.1rem;font-size:.9rem;line-height:1.2}
   .wnp-txt b,.wnp-sub2{overflow:hidden;text-overflow:ellipsis}
@@ -5217,3 +5217,72 @@ main .subscribe-box .sub-desc{font-size:var(--fs-sm);line-height:1.5}
 .ft-social a,.ft-donate-link{min-width:24px;min-height:24px}
 .sskj-toggle{min-width:24px;min-height:24px}
 .ft-copy{font-size:.75rem}.ft-copy a{font-size:inherit}
+
+/* ── Vrh naslovnice na tablici in namizju: temperatura nad pregibom (24. 12. 2026) ────────────────────────
+   Pri 1440 × 900 se je temperatura začela pri 673 px (ob božični pasici 917, ob prvem obisku 1095). Zdaj:
+   · glava je ena vrstica (logotip levo, meni in izdelki desno); pilula postaje in podnaslov odpadeta, isto piše .hero-station;
+   · preklop Prikaz stoji v isti vrstici kot stanje; pod 1024 px je v meniju (.qn-mode), kot na telefonu;
+   · tekoči trak je skrit (ponavlja hero; ostane v DOM, JS ga polni); ura odpade, ker jo ima naprava;
+   · ponudba pogleda je ena vrstica;
+   · pasici WeatherNext in Božiček sta v #tab-current pod hero kartico (velja za vse širine).
+   Nov element nad herom: samo, če odgovarja na »kakšno je vreme zdaj«. */
+@media (min-width:561px){
+  .wrap{padding-top:.75rem}
+  header{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;text-align:left;padding:.9rem 0 .7rem}
+  .title-row{justify-content:flex-start}
+  .title-row h1{font-size:2.1rem}
+  .station-logo{width:46px;height:46px}
+  header .stn-badge,header .sub-loc,.ticker-wrap,.status #local-time{display:none}
+  header .sskj-entry{flex:1 0 100%;order:9;margin-top:0}
+  .quick-nav{margin:0;justify-content:flex-start}
+  .status{min-height:44px;padding:.15rem 0 .6rem;gap:.6rem 1rem}
+  .countdown-wrap{clear:both;margin:0 0 .8rem}
+  .tab-nav-wrap{margin-bottom:.9rem}
+  .mode-intro{display:flex;align-items:center;justify-content:center;gap:1rem;max-width:none;margin:.2rem 0 .6rem;padding:.55rem 3rem .55rem 1.1rem}
+  .mode-intro[hidden]{display:none}
+  html[data-mode-intro="1"] .mode-intro[hidden]{display:flex}
+  .mode-intro-title{margin:0;font-size:1rem}
+  .mode-intro-sub,.mode-intro-btn small{display:none}
+  .mode-intro-btns{display:flex;gap:.6rem}
+  .mode-intro-btn{flex-direction:row;align-items:center;gap:.5rem;padding:.5rem 1rem}
+}
+/* gumb teme je pritrjen desno zgoraj; dokler je rob strani ožji od njega, mu glava pusti prostor */
+@media (min-width:561px) and (max-width:1290px){
+  header{padding-right:3rem}
+}
+@media (min-width:561px) and (max-width:1023px){
+  .mode-switch-wrap{display:none}
+  .qn-mode{display:flex;align-items:center;gap:.35rem;padding:.3rem .7rem .4rem}
+  .qn-mode-lbl{margin-right:auto;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .qn-mode-btn{border:1px solid var(--card-border);background:none;color:var(--muted);border-radius:999px;padding:.32rem .72rem;font:600 .78rem 'Inter','Inter Fallback',sans-serif;cursor:pointer}
+  .qn-mode-btn[aria-pressed="true"]{background:linear-gradient(135deg,var(--blue),#2563eb);color:#fff;border-color:transparent}
+}
+@media (min-width:1024px){
+  .mode-switch-wrap{float:left;margin:0}
+  .mode-switch{padding:.2rem .25rem .2rem .3rem}
+  .mode-btn{padding:.42rem .85rem}
+  .mode-btn-txt small{display:none}
+  .status{justify-content:flex-end}
+}
+/* ožje namizje in tablica: gumba obvestil sta ikoni (ime ostane v DOM), da se vrstica ob prihodu gumba Namesti ne prelomi */
+@media (min-width:561px) and (max-width:1199px){
+  .status-actions .notif-btn.labeled,.status-actions .install-btn{width:44px;height:44px;padding:0;gap:0;border-radius:50%;font-size:0;justify-content:center}
+  .status-actions .notif-btn.labeled .ic,.status-actions .install-btn .ic{width:18px;height:18px}
+}
+/* preprosti pogled ima ožji ovoj (860 px): ikoni namesto besedila, brez »Posodobljeno« (isto pove .hero-station) */
+@media (min-width:561px){
+  html[data-mode="simple"] .status .st-upd{display:none}
+  html[data-mode="simple"] .status-actions .notif-btn.labeled{width:44px;height:44px;padding:0;gap:0;border-radius:50%;font-size:0;justify-content:center}
+  html[data-mode="simple"] .status-actions .notif-btn.labeled .ic{width:18px;height:18px}
+}
+/* majhna tablica: stanje v eni vrstici; značke izdelkov so že v Meniju */
+@media (min-width:561px) and (max-width:700px){
+  .status .st-upd,.quick-nav>a{display:none}
+}
+/* hitra vprašanja na telefonu: značka »Možna« je bila ob desnem robu odrezana */
+@media (max-width:420px){
+  .qa-th{gap:.15rem;margin-right:-.35rem}
+  .qa-chip{width:1.5rem;height:1.5rem}
+  .qa-chip .ic{width:.9rem;height:.9rem}
+  .qa-pill{letter-spacing:0;padding:2px 4px}
+}
