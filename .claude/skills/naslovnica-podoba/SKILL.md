@@ -57,6 +57,17 @@ Filip: zgornji del je »natrpan, preveč vsega namesto vremenskih podatkov«. Pr
 - Posledica (stanje do 9. 11. 2026): zavihki Napoved/MTR … so bili pod herom (~1,6 zaslona), zdaj nad njim. Če se pokaže, da jih obiskovalci iščejo, jih je mogoče vrniti nad hero z enim pravilom (`main>.tab-nav-wrap{order:-1}`) ali dodati spodnji navigaciji.
 - Po spremembi: `npm run minify && node tools/critical_css.mjs` in commit `index.html`.
 
+### Vrh strani na tablici in namizju, skladnost podatkov (24. 12. 2026)
+
+Pregled: temperatura se je na namizju (1440 × 900) začela pri 917 px (ob prvem obisku 1095), stran pa si je nasprotovala. Test: `tools/test_naslovnica_skladnost.py` (v `parity.yml`, 5 mutacij).
+
+- **Pasici WeatherNext (`.wn-promo`) in Božiček (`BOZIC-PASICA`) sta pod hero kartico**, v `#tab-current` z `simple-keep` (na vseh širinah). WeatherNext je bil od 8. 12. 2026 na vrhu po Filipovi želji; 24. 12. je potrdil premik. Nova pasica ali ponudba gre pod hero, ne nad njega.
+- **Od 561 px je glava ena vrstica** (logotip levo, meni in izdelki desno), preklop Prikaz je v vrsti s stanjem (≥ 1024 px; pod tem v meniju), tekoči trak je skrit na vseh širinah (JS ga še polni), ponudba pogleda je ena vrstica. Blok »Vrh naslovnice na tablici in namizju« na koncu `style.css`. Temperatura: namizje 917 → 320 px, prvi obisk 1095 → 393 px, telefon 583 → 274 px (ob vidni pasici opozoril).
+- **Oznaka pasice opozoril** je »ARSO« samo ob uradnem opozorilu, sicer »Postaja«; v mešani pasici imajo naša obvestila predpono »Postaja: « (`alertBarLabel()`, `alertBarSegments()`).
+- **Ista ura ima povsod isto temperaturo**: urni trak v obetih in ploščica »Zmrzal« bereta zasidrane ure (`_anchoredTemps()`, `_anchoredHours()`) kot krivulja na hero kartici; »zdaj« je meritev, če je mlajša od 30 min. Surovi Open-Meteo ostane v podrobnostih zmrzali. Točnost sidranja za Rečico še ni izmerjena (`tools/ai/eval_anchor.py`).
+- **Megla**: kadar glavna kartica pravi »Možna megla«, ploščica ne sme reči »Ne« (`_qaFogNow()`), in nikjer ne trdimo »vidljivost dobra«: vidljivosti nihče ne meri.
+- V predizrisanem HTML ni zapečenih meritev brez skripte, ki jih osvežuje (razpon dneva je kazal poletnih 18,2–28,0 °C, dokler se podatki niso naložili): vrednost je »—«.
+
 ### Hero B: ploščice namesto ene škatle (1. 11. 2026)
 
 Filip je hero kartico imel za »veliko zmedo« (pred prvo meritvijo devet blokov petih slogov, podvojene informacije). Izbral je varianto B iz štirih predlogov. Samo videz in razporeditev, id-ji so ostali:
