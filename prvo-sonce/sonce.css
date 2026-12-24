@@ -64,3 +64,6 @@
 /* ?vdelava=1: samo prizor in iskalnik (iframe pri medijih) */
 .ps-vdelava body>:not(.wrap):not(main),.ps-vdelava .wrap>:not(main),.ps-vdelava main>:not(.ps):not(.ps-podpis){display:none!important}
 .ps-podpis{display:none}.ps-vdelava .ps-podpis{display:block;text-align:right;font-size:.88rem;margin:.4rem 0}
+.ps-gumbi button{white-space:nowrap}
+@media (min-width:500px) and (max-width:760px){.ps-oder{aspect-ratio:1/1}}
+@media (max-width:420px){.ps-gumbi #ps-vsa svg{display:none}}
