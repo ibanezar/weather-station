@@ -5,7 +5,7 @@
 const $ = i => document.getElementById(i), S = window.PrvoSonce, P = window.PrvoSoncePrizor, im = u => new Promise((r, x) => { const i = new Image(); i.onload = () => r(i); i.onerror = x; i.src = u; });
 const mix = (a, b, t) => a + (b - a) * t, ss = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 // odseki: [od s, do s, minuta na začetku, minuta na koncu, kraj ali null (film)]
-const O = [[0, 6.4, 446, 455, null], [6.4, 17, 455, 482, null], [17, 23, 478, 490, 'Ljubljana'], [23, 29, 540, 556, 'Kamnik'], [29, 37, 500, 640, null], [37, 40, 640, 660, null]], DUR = 40, KON = 36.4, F = '"Space Grotesk",Inter,sans-serif', I = 'Inter,sans-serif';
+const O = [[0, 6.4, 446, 455, null], [6.4, 17, 455, 482, null], [17, 23, 478, 490, 'Ljubljana'], [23, 29, 540, 556, 'Kamnik'], [29, 37, 556, 690, null], [37, 40, 690, 712, null]], DUR = 40, KON = 36.4, F = '"Space Grotesk",Inter,sans-serif', I = 'Inter,sans-serif';
 let K, Z, D;
 window.DUR = DUR;
 window.ready = (async () => { D = await (await fetch('/prvo-sonce/kraji.json')).json(); K = D.kraji.map(S.kraj); Z = new P.Prizor($('g'), $('o'), { kraji: K }, { barva: await im('/prvo-sonce/barva.webp'), relief: await im('/prvo-sonce/relief.webp'), visine: await im('/prvo-sonce/visine.webp') }, await (await fetch('/prvo-sonce/luci.bin')).arrayBuffer()); await Promise.all(['700 90px "Space Grotesk"', '600 30px Inter', '500 30px Inter', '700 30px Inter'].map(f => document.fonts.load(f, 'Čž9'))); return K.length; })();
