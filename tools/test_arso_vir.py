@@ -6,7 +6,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ["tocnost-napovedi/index.html", "test-napovedi/index.html",
          "meteogasilec/vodotoki/index.html", "vodostaj-savinje/index.html",
          "padavine-karta/index.html", "meteogasilec/index.html", "toca/index.html", "nevihte/index.html",
-         "bozicni-casovni-stroj/index.html", "bozicek/index.html", "slovar/vertikalna-sondaza/index.html", "radar-3d/index.html"]
+         "bozicni-casovni-stroj/index.html", "bozicek/index.html", "prvo-sonce/index.html", "slovar/vertikalna-sondaza/index.html", "radar-3d/index.html"]
 OK = re.compile(r"(Vir[a-z]*(?:<[^>]+>|[^<]){0,60}(ARSO|Agencij\w+ (RS|Republike Slovenije) za okolje))"
                 r"|(Agencija Republike Slovenije za okolje)", re.I)
 bad = [p for p in PAGES if (ROOT / p).exists() and not OK.search((ROOT / p).read_text(encoding="utf-8"))]

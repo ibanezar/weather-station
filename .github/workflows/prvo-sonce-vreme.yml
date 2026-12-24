@@ -1,0 +1,38 @@
+name: Prvo sonce leta 2027 (osvežitev napovedi)
+
+# /prvo-sonce/: napoved oblačnosti za jutro 1. januarja 2027 po krajih (Open-Meteo) → prvo-sonce/vreme.json.
+# Ure (prvo-sonce/kraji.json) so izračun iz reliefa in se NE spreminjajo, ker jih ljudje delijo.
+# GitHub cron zamuja ure in izpušča teke, zato je urnik gost; pred 28. 12. in po 1. 1. opoldne skript ne naredi ničesar.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 */2 28-31 12 *'
+    - cron: '23 0-9 1 1 *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prvo-sonce-vreme
+  cancel-in-progress: false
+
+jobs:
+  vreme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Osveži napoved
+        run: python3 tools/prvo_sonce_vreme.py
+      - name: Shrani
+        run: |
+          [ -e prvo-sonce/vreme.json ] || { echo "Napovedi še ni."; exit 0; }
+          git config user.name  "meteorec-bot"
+          git config user.email "bot@meteorec.si"
+          git add prvo-sonce/vreme.json
+          git diff --cached --quiet && echo "Ni sprememb." && exit 0
+          git commit -m "data: napoved za prvo sonce $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push && exit 0; sleep 5; done
+          exit 1

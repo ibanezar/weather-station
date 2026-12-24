@@ -32,6 +32,7 @@ on:
       - 'snegofili/**'
       - 'bozicni-casovni-stroj/**'
       - 'bozicek/**'
+      - 'prvo-sonce/**'
       - 'crnivec-igra/**'
       - 'cam-worker/**'
       - 'cam/**'
@@ -65,6 +66,7 @@ on:
       - 'snegofili/**'
       - 'bozicni-casovni-stroj/**'
       - 'bozicek/**'
+      - 'prvo-sonce/**'
       - 'crnivec-igra/**'
       - 'cam-worker/**'
       - 'cam/**'
@@ -150,6 +152,9 @@ jobs:
 
       - name: Test »Božiček nad Slovenijo« (ure, napoved, logika, usklajenost s stranjo)
         run: node tools/test_bozicek.mjs
+
+      - name: Test »Prvo sonce« (ure, obzorja, logika, usklajenost s stranjo in CSV)
+        run: node tools/test_prvo_sonce.mjs
 
       - name: Test »Snegofili« (točke, okna snega, vdelava kamer)
         run: python3 tools/test_snegofili.py
