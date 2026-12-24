@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-23",
-  "issued": "23.12.2026 7:00 CET",
-  "issued_at": "2026-12-23T07:31:02.410236+01:00",
-  "top_station": "Topol pri Medvodah",
-  "top_mm": 6,
+  "date": "2026-12-24",
+  "issued": "24.12.2026 7:00 CET",
+  "issued_at": "2026-12-24T07:30:43.623377+01:00",
+  "top_station": "Celje",
+  "top_mm": 0,
   "n_stations": 19,
-  "station_mm": 0.5,
+  "station_mm": 0.0,
   "should_post": false,
-  "image": "https://meteorec.si/og/precip-map/2026-12-23.jpg",
-  "image_story": "https://meteorec.si/og/precip-map/2026-12-23-story.jpg"
+  "image": "https://meteorec.si/og/precip-map/2026-12-24.jpg",
+  "image_story": "https://meteorec.si/og/precip-map/2026-12-24-story.jpg"
 }
