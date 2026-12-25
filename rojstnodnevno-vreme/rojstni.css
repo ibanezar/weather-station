@@ -1,0 +1,121 @@
+/* /rojstnodnevno-vreme/ -- prizor je enak v obeh temah; kartica pod njim uporablja žetone strani. Osnova je brezsonca.css. */
+.ro{--zl:#ffd766;--or:#2457b8;--se:#4f86e8;margin:1rem 0}
+.ro [hidden]{display:none!important}
+.ro-oder{position:relative;overflow:hidden;border-radius:22px;background:radial-gradient(120% 90% at 50% 0,#4a3f63,#1b2547 55%,#0b1228);color:#fff;aspect-ratio:16/9.6;max-height:84vh;width:100%;box-shadow:0 24px 60px -24px rgba(20,12,40,.7);isolation:isolate}
+@media (min-width:761px){.ro-oder{width:min(1240px,calc(100vw - 3rem));margin-left:50%;transform:translateX(-50%)}.ro-kart{width:min(940px,calc(100vw - 3rem));margin-left:50%;transform:translateX(-50%)}}
+.ro-oder:fullscreen{transform:none;margin:0;width:100vw;border-radius:0;max-height:none;aspect-ratio:auto}
+.ro-oder canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.4s ease}
+.ro.gotovo .ro-oder canvas{opacity:1}
+#ro-ov{cursor:grab;touch-action:pan-y}#ro-ov:active{cursor:grabbing}
+.ro-zg{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding:1.15rem 1.4rem 3rem;background:linear-gradient(rgba(14,14,40,.50),transparent);pointer-events:none;text-shadow:0 1px 16px rgba(14,14,40,.75)}
+.ro-dat{font:700 clamp(2rem,5.2vw,3.7rem)/.95 "Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ro-stanje{display:inline-flex;align-items:center;gap:.45rem;margin-top:.75rem;font-size:.88rem;font-weight:600;white-space:nowrap}
+.ro-st{text-align:right;font-size:.88rem;line-height:1.35;max-width:46%}
+.ro-st b{display:block;font:700 clamp(1.5rem,3.6vw,2.4rem)/1 "Space Grotesk",Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.ro-st strong{display:block;margin-top:.55rem;font-size:1rem}
+.ro-sp{position:absolute;inset:auto 0 0;padding:3.2rem 1.4rem 1.1rem;background:linear-gradient(transparent,rgba(12,12,34,.72) 62%)}
+.ro-cas{-webkit-appearance:none;appearance:none;display:block;width:100%;height:28px;margin:0;background:transparent;cursor:pointer;touch-action:pan-y}
+.ro-cas::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--zl) var(--p,0%),rgba(255,255,255,.30) var(--p,0%))}
+.ro-cas::-moz-range-track{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--zl) var(--p,0%),rgba(255,255,255,.30) var(--p,0%))}
+.ro-cas::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8.5px;border-radius:50%;background:#fff3cf;box-shadow:0 0 0 5px rgba(255,215,102,.36),0 0 22px 4px rgba(255,190,90,.75)}
+.ro-cas::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#fff3cf;box-shadow:0 0 0 5px rgba(255,215,102,.36),0 0 22px 4px rgba(255,190,90,.75)}
+.ro-gumbi{display:flex;gap:.5rem;align-items:center;margin-top:.55rem}
+.ro-gumbi button{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-width:44px;height:44px;padding:0 1rem;border-radius:12px;border:1px solid rgba(200,220,255,.30);background:rgba(16,26,58,.62);color:#fff;font:600 .9rem/1 Inter,system-ui,sans-serif;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.ro-gumbi button:hover{background:rgba(52,78,140,.72)}
+.ro-gumbi svg{width:20px;height:20px;fill:currentColor;flex:none}
+.ro-gumbi svg.c{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ro-gumbi #ro-play{background:var(--zl);border-color:var(--zl);color:#2c1b02;min-width:8rem}
+.ro-gumbi #ro-play:hover{background:#ffe59a}
+.ro-gumbi .r{margin-left:auto}
+.ro :is(button,input,a):focus-visible{outline:3px solid var(--zl);outline-offset:2px}
+.ro-kart{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:1.5rem 2.2rem;margin-top:1.1rem;padding:1.5rem 1.6rem;border-radius:20px;background:var(--card-bg);border:1px solid var(--card-border);color:var(--text);box-shadow:var(--card-shadow)}
+.ro-kart h2{margin:0 0 .4rem;font-size:1.5rem;letter-spacing:-.02em;text-wrap:balance}
+.ro-kart p{margin:.35rem 0;line-height:1.55}
+.ro-form{display:flex;gap:.55rem;margin-top:.9rem}
+.ro-form input{flex:1;min-width:0;height:52px;padding:0 .9rem;font:600 1.08rem Inter,system-ui,sans-serif;color:var(--text);background:transparent;border:2px solid color-mix(in srgb,var(--text) 34%,transparent);border-radius:14px}
+.ro-form button,.ro-akc button,.ro-moja{height:52px;padding:0 1.15rem;border:0;border-radius:14px;font:700 .98rem Inter,system-ui,sans-serif;cursor:pointer;flex:none}
+.ro-form button,.ro-akc #ro-glej{background:var(--or);color:#fff}
+.ro-form button:hover,.ro-akc #ro-glej:hover{background:#1b4593}
+.ro-res{border-left:1px solid var(--border);padding-left:2.2rem}
+.ro-r-kraj{font-size:1.25rem;font-weight:700;margin:0!important;line-height:1.2!important}
+.ro-akc{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1rem}
+.ro-akc button{height:46px;font-size:.92rem;background:color-mix(in srgb,var(--text) 10%,transparent);color:var(--text)}
+.ro-dve{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:0 2rem}
+.ro-vsi summary{cursor:pointer;font-weight:600;padding:.7rem 0;min-height:24px}
+.ro-koda{display:block;overflow-x:auto;padding:.8rem 1rem;border-radius:12px;background:color-mix(in srgb,var(--text) 7%,transparent);font-size:.85rem;white-space:pre}
+.ro.brez3d .ro-oder{aspect-ratio:auto;padding:1.2rem}.ro.brez3d .ro-oder>*{display:none}.ro.brez3d .ro-oder::after{content:"Ta naprava ne zmore 3D prikaza. Izračun za svoj kraj najdete spodaj."}
+@media (max-width:760px){
+  .ro-oder{aspect-ratio:4/5.4;max-height:none;border-radius:18px}.ro-zg{padding:.95rem 1rem 2.4rem}.ro-sp{padding:3rem 1rem .9rem}
+  .ro-gumbi button{padding:0 .8rem}
+  .ro-kart{grid-template-columns:minmax(0,1fr);padding:1.2rem 1.1rem}.ro-res{border-left:0;border-top:1px solid var(--border);padding:1.1rem 0 0}.ro-akc button{flex:1 1 auto}}
+@media (prefers-reduced-motion:reduce){.ro *{animation:none!important;transition:none!important}}
+/* ?vdelava=1: samo prizor in iskalnik (iframe pri medijih) */
+.ro-vdelava body>:not(.wrap):not(main),.ro-vdelava .wrap>:not(main),.ro-vdelava main>:not(.vi):not(.ro-podpis){display:none!important}
+.ro-podpis{display:none}.ro-vdelava .ro-podpis{display:block;text-align:right;font-size:.88rem;margin:.4rem 0}
+.ro-gumbi button{white-space:nowrap}
+@media (min-width:500px) and (max-width:760px){.ro-oder{aspect-ratio:1/1}}
+@media (max-width:760px){.ro-gumbi #ro-zvok span{display:none}.ro-gumbi #ro-zvok.on{background:var(--zl);color:#2c1b02}}
+
+.ro-stanje{margin-top:.5rem}
+.ro-st b{font-size:clamp(2rem,5.2vw,3.7rem);line-height:.95;color:#a9cbff}.ro-st strong{margin-top:.4rem}.ro-st small{display:block;font-size:.88rem;opacity:.85}
+.ro-nal{position:absolute;inset:0;display:none;place-items:center;font-weight:600;pointer-events:none;text-shadow:0 1px 10px #0b1228}.ro.nalaga .ro-nal,.ro:not(.gotovo):not(.brez3d) .ro-nal{display:grid}
+.ro-cas::-webkit-slider-runnable-track{background:linear-gradient(90deg,#cfe3ff,#9fc4ff var(--gl,60%),#ff9b54 var(--gl,60%),#c9572b)}.ro-cas::-moz-range-track{background:linear-gradient(90deg,#cfe3ff,#9fc4ff var(--gl,60%),#ff9b54 var(--gl,60%),#c9572b)}
+.ro-izbor{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 0;justify-content:center}
+.ro-izbor button{height:44px;padding:0 1rem;border-radius:22px;border:1px solid var(--card-border);background:var(--card-bg);color:var(--text);font:600 .92rem Inter,system-ui,sans-serif;cursor:pointer}
+.ro-izbor button:hover{border-color:var(--se)}.ro-izbor button[aria-pressed=true]{background:#2457b8;border-color:#2457b8;color:#fff}
+.ro-r-vel{font:700 clamp(2.5rem,7vw,4.1rem)/1 "Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.025em;font-variant-numeric:tabular-nums;margin:.3rem 0 .15rem}
+.ro-r-pod{font-weight:600;margin:0 0 .6rem!important}
+table.stats td.st,table.stats th.st{text-align:right;font-variant-numeric:tabular-nums}
+.ro-tab{overflow-x:auto}
+@media (max-width:760px){.ro-zg{gap:.5rem}.ro-dat,.ro-st b{font-size:1.7rem}.ro-dat{white-space:nowrap}.ro-gumbi{gap:.4rem}.ro-gumbi button{padding:0 .7rem}.ro-gumbi #ro-play{min-width:0;padding:0 .85rem 0 .7rem;gap:.35rem;flex:none}.ro-gumbi #ro-pog span{display:none}.ro-st{max-width:52%}.ro-tocka{bottom:8.6rem}.ro-izbor{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:.3rem;scrollbar-width:none}.ro-izbor button{flex:none}}
+.ro-tab .st{white-space:nowrap}.ro-tab table.stats :is(th,td){padding-left:.7rem;padding-right:.7rem}
+.ro-dve{margin-top:1.6rem}
+.ro-oder{background:linear-gradient(#5d8fc4,#dfe9f5 55%,#eef3fa)}
+.ro-zg{background:linear-gradient(rgba(14,24,54,.42),transparent)}
+.ro-st b{color:#fff}.ro-vr{display:block;margin-top:.45rem;font-weight:600}
+.ro-polja{display:grid;gap:1rem;margin-top:1.1rem}.ro-polja label,.ro-polja legend{display:block;font-weight:600;margin:0 0 .4rem;padding:0}.ro-polja fieldset{border:0;margin:0;padding:0;min-width:0}
+.ro-polja select,.ro-polja input[type=text]{width:100%;height:48px;padding:0 .8rem;font:600 1rem Inter,system-ui,sans-serif;color:var(--text);background:var(--card-bg);border:2px solid color-mix(in srgb,var(--text) 34%,transparent);border-radius:12px}
+.ro-r-vel{font-size:clamp(2.1rem,5.6vw,3.3rem);text-wrap:balance}
+.ro>h2{margin-top:2.4rem}.ro-op{margin-top:1rem!important}
+/* vdelava: brez karte in lestvice */
+.ro-vdelava .ro>h2,.ro-vdelava .ro>.archive-intro,.ro-vdelava .ro-karta,.ro-vdelava .ro-dve{display:none}
+
+.ro-oder{background:linear-gradient(#8fa9c9,#e9c98c 55%,#5b3216)}
+.ro-zg{background:radial-gradient(34% 120% at 0 0,rgba(16,20,44,.62),transparent),radial-gradient(24% 110% at 100% 0,rgba(16,20,44,.55),transparent)}
+.ro-cas::-webkit-slider-runnable-track{background:linear-gradient(90deg,#ffd766 var(--p,0%),rgba(255,255,255,.34) var(--p,0%))}.ro-cas::-moz-range-track{background:linear-gradient(90deg,#ffd766 var(--p,0%),rgba(255,255,255,.34) var(--p,0%))}
+.ro-desno{display:grid;gap:1.3rem;align-content:start;border-left:1px solid var(--border);padding-left:2.2rem}.ro-res{border:0;padding:0}.ro-napoved h2{font-size:1.2rem}.ro-napoved p{font-size:1.05rem}
+.ro-tab table.stats :is(td,th):not(.st){text-align:left}
+.ro-izbor{justify-content:flex-start;margin-top:.7rem}
+.ro-vdelava .ro>h2{display:none}
+@media (max-width:760px){.ro-zg{background:radial-gradient(72% 120% at 0 0,rgba(16,20,44,.66),transparent),radial-gradient(40% 110% at 100% 0,rgba(16,20,44,.5),transparent)}.ro-izid{left:1rem;bottom:7.1rem;font-size:.92rem;max-width:62%}.ro-desno{border-left:0;border-top:1px solid var(--border);padding:1.1rem 0 0}.ro-graf{overflow-x:auto}.ro-graf svg{min-width:640px}}
+
+/* ── rojstni dan ── */
+.ro-oder{background:linear-gradient(#7d5b3f,#c99a63 40%,#3c2415)}
+.ro-zg{background:none;padding:1rem 1.2rem}
+.ro-zg>div{background:rgba(34,20,12,.72);border-radius:14px;padding:.6rem .9rem .65rem;text-shadow:none}
+.ro-st{max-width:none}.ro-st b,.ro-dat{font-size:clamp(1.35rem,2.6vw,2rem);line-height:1.05}.ro-st small{margin-top:.25rem;opacity:1}
+.ro-stanje{margin:.3rem 0 0;font-size:.9rem;display:block}
+.ro-sp{padding:4rem 1.4rem 1.1rem;background:linear-gradient(transparent,rgba(30,16,8,.86) 58%)}
+.ro-potek{display:flex;gap:.7rem;align-items:baseline;font-size:.95rem;font-weight:600;min-height:1.5em}.ro-potek b{font:700 1.2rem "Space Grotesk",Inter,system-ui,sans-serif;min-width:4.6rem}
+.ro-gumbi #ro-play{min-width:7.4rem}
+.ro-datum{display:grid;grid-template-columns:4.6rem minmax(0,1fr) 5.8rem;gap:.5rem;margin-top:.3rem}
+.ro-datum :is(input,select),.ro-polja :is(input[type=text],input[list],select){width:100%;height:50px;padding:0 .75rem;font:600 1.05rem Inter,system-ui,sans-serif;color:var(--text);background:var(--card-bg);border:2px solid color-mix(in srgb,var(--text) 34%,transparent);border-radius:12px;box-sizing:border-box}
+.ro-polja label,.ro-polja legend{display:block;font-weight:600;margin:0 0 .35rem;padding:0}.ro-polja fieldset{border:0;margin:0;padding:0;min-width:0}
+.ro-form{display:block;margin:0}.ro-form button{width:100%;margin-top:1rem;font-size:1.05rem}
+.ro-res{border-left:1px solid var(--border);padding-left:2.2rem}
+.ro-r-vel{font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1.08;margin:.4rem 0 1rem;text-wrap:balance}
+.ro-dej{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem 1.2rem;margin:0 0 1rem}.ro-dej dt{font-size:.88rem;color:var(--muted)}.ro-dej dd{margin:.1rem 0 0;font-weight:700;font-size:1.08rem;line-height:1.25}
+.ro-post{padding:.7rem .9rem;border-radius:12px;background:color-mix(in srgb,#2457b8 12%,transparent)}
+.ro-del{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.4rem}.ro-del button,.ro-kaj button,.ro-kor button{height:44px;padding:0 .95rem;border-radius:22px;border:1px solid var(--card-border);background:var(--card-bg);color:var(--text);font:600 .92rem Inter,system-ui,sans-serif;cursor:pointer}
+.ro-del button[aria-pressed=true],.ro-kaj button[aria-pressed=true]{background:#2457b8;border-color:#2457b8;color:#fff}
+.ro-kaj{display:flex;flex-wrap:wrap;gap:.45rem;margin:.9rem 0}
+.ro-sl{overflow-x:auto;margin:.8rem 0 .4rem}.ro-sl svg{display:block;width:100%;min-width:660px;height:auto}.ro-sl text{font:600 13px Inter,system-ui,sans-serif;fill:var(--muted)}
+#ro-graf rect{cursor:pointer;fill:#9aa7b8}#ro-graf .sonce{fill:#f0a800}#ro-graf .delno{fill:#e6c983}#ro-graf .dez{fill:#2f74c8}#ro-graf .sneg{fill:#8fd3f4}#ro-graf .oblacno{fill:#94a0b0}#ro-graf .moj{stroke:var(--text);stroke-width:3}#ro-graf .m{stroke:color-mix(in srgb,var(--text) 13%,transparent)}#ro-graf .n{stroke:color-mix(in srgb,var(--text) 45%,transparent)}
+.ro-kljuc{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;font-size:.9rem;font-weight:600}.ro-kljuc i{display:inline-block;width:13px;height:13px;border-radius:4px;margin-right:.4rem;vertical-align:-1px}
+.ro-kor{display:flex;align-items:center;gap:.6rem;margin:.6rem 0;font-weight:600}.ro-kor button{width:44px;padding:0;font-size:1.2rem}
+#ro-kol rect{fill:#e09a00}#ro-kol.dez rect{fill:#2f74c8}#ro-kol.sneg rect{fill:#3f9fd0}#ro-kol .moj{stroke:var(--text);stroke-width:2.5}
+@media (max-width:760px){.ro-res{border-left:0;padding:1.2rem 0 0}.ro-zg{padding:.7rem;background:none}.ro-zg>div{padding:.5rem .7rem}.ro-dej{grid-template-columns:repeat(2,minmax(0,1fr))}.ro-dat,.ro-st b{font-size:1.25rem}.ro-gumbi #ro-play,.ro-gumbi #ro-vsi{padding:0 .75rem;min-width:0}.ro-sp{padding:3.4rem 1rem .9rem}}
+.ro-vdelava .ro-pod{display:none!important}
+.ro-tab td{white-space:nowrap}
+.ro-sp{background:linear-gradient(transparent,rgba(30,16,8,.80) 70%)}
+@media (max-width:760px){.ro-gumbi #ro-vsi svg{display:none}}
