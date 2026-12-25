@@ -11,7 +11,7 @@
 
   /* dejavnosti: ključi = CASES v generatorju (preverja test_podjetja.py) */
   var SEG = {
-    kmetija: { ime: 'Sadovnjak, primer', dej: 'Kmetijstvo, sadjarstvo, vinogradništvo', temp: 0, gust: 30, za: ['opozorila', 'tla', 'napoved'],
+    kmetija: { ime: 'Sadovnjak, primer', dej: 'Kmetijstvo, sadjarstvo, vinogradništvo', temp: 2, gust: 30, za: ['opozorila', 'tla', 'napoved'],
       namig: 'Pri pozebi šteje vsaka stopinja. Spodaj nastavite mejo in poglejte, kdaj bi vas postaja zbudila.', tla: ['Spodnji del nasada', 'Zgornji del nasada'], st: ['Sadovnjak', 'Njiva ob potoku', 'Vinograd'], r: ['temp', 'lt', 1, 'hum', 'gt', 90] },
     kamp: { ime: 'Kamp, primer', dej: 'Turizem in gostinstvo', temp: 3, gust: 35, za: ['strele', 'vticnik', 'voda'],
       namig: 'Terasa, šotori in senčniki so odvisni od sunkov in neviht, gostje pa od vremena, ki ga pokažete na svoji strani.', tla: ['Prostor za šotore', 'Zelenica'], st: ['Recepcija', 'Prostor ob vodi', 'Terasa'], r: ['gust', 'gt', 30, 'rain', 'gt', 0.5] },
@@ -19,7 +19,7 @@
       namig: 'Veter pri delu na višini ter mraz in dež ob betoniranju. Mejo določite po navodilih proizvajalca in svojem načrtu varnosti.', tla: ['Gradbena jama', 'Dostopna pot'], st: ['Gradbišče A', 'Gradbišče B', 'Skladišče'], r: ['temp', 'lt', 5, 'rain', 'gt', 0.5] },
     obcina: { ime: 'Občina, primer', dej: 'Občina ali javna ustanova', temp: 0, gust: 45, za: ['vticnik', 'postaje', 'opozorila'],
       namig: 'Meritev za vaš kraj, vtičnik za občinsko stran in opora pri odločitvah o prireditvah.', tla: ['Mestni park', 'Športno igrišče'], st: ['Občinska stavba', 'Zgornja vas', 'Prireditveni prostor'], r: ['gust', 'gt', 40, 'rain', 'gt', 2] },
-    hmelj: { ime: 'Hmeljišče, primer', dej: 'Kmetijstvo, sadjarstvo, vinogradništvo', temp: 0, gust: 35, za: ['opozorila', 'tla', 'strele'],
+    hmelj: { ime: 'Hmeljišče, primer', dej: 'Kmetijstvo, sadjarstvo, vinogradništvo', temp: 2, gust: 35, za: ['opozorila', 'tla', 'strele'],
       namig: 'Pozeba spomladi, veter na žičnicah in vlaga: vse na vašem hmeljišču.', tla: ['Hmeljišče sever', 'Hmeljišče jug'], st: ['Hmeljišče sever', 'Hmeljišče jug', 'Sušilnica'], r: ['hum', 'gt', 90, 'temp', 'gt', 12] },
     komunala: { ime: 'Komunala, primer', dej: 'Komunala in javne službe', temp: 0, gust: 45, za: ['pravila', 'voda', 'postaje'],
       namig: 'Naliv, veter in mraz v kraju, kjer delate. Pretoka in zapolnjenosti kanalov postaja ne meri.', tla: ['Park', 'Nasip'], st: ['Center kraja', 'Čistilna naprava', 'Zgornji zaselek'], r: ['rain', 'gt', 4, 'gust', 'gt', 0] },

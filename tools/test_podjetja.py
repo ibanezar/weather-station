@@ -128,7 +128,7 @@ check({p["kind"] for p in G.PARTS} == {"osnovno", "dodatno"}, "osnovni in dodatn
 phone = page.split('id="phone"')[1].split("</div>\n      </div>")[0]
 check("–" not in phone and "Nalagam" not in phone, "telefon v herou ob prvem izrisu nima praznih vrednosti")
 check('class="phone is-sample"' in page and "Vzorčne vrednosti, ne meritev" in page and ">Primer prikaza<" in page, "vzorčne vrednosti so označene kot primer")
-check("is-live" in read("podjetja/podjetja.js") and "V živo z IREICA1" in read("podjetja/podjetja.js"), "JS prekliče oznako »primer«, ko je meritev prebrana")
+check("is-live" in read("podjetja/podjetja.js") and "V živo · IREICA1" in read("podjetja/podjetja.js"), "JS prekliče oznako »primer«, ko je meritev prebrana")
 check('data-cta="hero"' in page and "Pridobite ponudbo" in page.split('class="hero-text"')[1].split("</ul>")[0], "hero ima glavni CTA in vrstico zaupanja")
 check('class="trust"' in page, "vrstica zaupanja pod CTA")
 check('class="trak' not in page and "trak-in" not in read("podjetja/podjetja.css"), "drseči trak dejavnosti je zamenjan s statičnim naborom")
@@ -165,9 +165,29 @@ for ev in ("hero_cta_click", "industry_select", "package_select", "pricing_conne
     check(ev in jsq, f"merjenje: dogodek {ev}")
 check("track(" in jsq and "consent() === 'accepted'" in jsq, "dogodki gredo samo po soglasju")
 # noč: shema je označena kot ilustracija, obvestilo kot primer
-check("Ilustrativna shema" in page and "Primer obvestila, ne meritev" in page and 'class="noc-svg"' in page, "noč: graf in obvestilo sta označena kot ponazoritev")
-check("Kako brati graf" in page and "Želim spremljati vreme na svoji lokaciji" in page and "Želim takšna opozorila na svoji lokaciji" in page, "primerjava napovedi in kalkulator imata razlago in CTA")
-check("Pogovorimo se o vaši lokaciji" in page and "Vi spremljate svoje delo." in page, "FAQ in koraki imajo sklepni poudarek")
+check(all(x in read("podjetja/kmetije/index.html") for x in ("Ilustrativna shema", "Primer obvestila, ne meritev", 'class="noc-svg"')) and "/podjetja/kmetije/#noc" in page, "noč: graf in obvestilo sta označena kot ponazoritev")
+check("Vsak stolpec je ena noč" in page and page.count('class="chart-y"') == 1 and "+4 °C" in page, "graf napake napovedi ima razlago in oznake osi (tudi na telefonu)")
+check("Želim takšna opozorila na svoji lokaciji" in page, "kalkulator ima CTA")
+check("Vi spremljate svoje delo." in page, "koraki imajo sklepni poudarek")
+# ── prenova 25. 12. 2026: trditve se med seboj ne smejo razhajati ──
+allp = {"glavna": page, **{sg["slug"]: read(f"podjetja/{sg['slug']}/index.html") for sg in G.SEG_PAGES}}
+for ime, pg in allp.items():
+    vid = H.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<script.*?</script>", " ", pg, flags=re.S)))
+    slabo = [x for x in re.findall(r"[^.?!]*\b[Tt]oč(?:a|e|o|i)\b[^.?!]*", vid) if not re.search(r"ne zazna|zazna točo", x)]
+    check(not slabo, f"{ime}: toče ne obljubljamo ({[x.strip()[-60:] for x in slabo]})")
+    check("bo padla pod" not in vid, f"{ime}: opozorilo pride ob izmerjeni meji, ne iz napovedi")
+check("bo padla pod" not in jsq and "in točo" not in jsq, "JS: primeri opozoril so meritve, brez toče")
+check("V živo" not in page.split('class="hero-ph"')[1].split("</figure>")[0] and 'class="chip chip-' not in page, "ilustracija v herou nima oznake »v živo«")
+check(G.NOC_MEJA > 0 and ("00.40", G.NOC_MEJA) == (G.NOC[1][0], dict((round(h, 2), t) for h, t in G.NOC_MERITEV)[3.67]), "noč: opozorilo pride ob meji nad ničlo, ob izmerjeni vrednosti")
+pom = sum(1 for d, v in series if v is not None and v <= 0 and d[5:7] in ("04", "05"))
+check(f'<b id="prag-s">{pom}</b>' in page and page.count(' class="pom"') == sum(1 for d, v in series if v is not None and d[5:7] in ("04", "05")), f"kalkulator: april in maj ({pom}) se ujemata z meritvami")
+check(page.index('id="demo"') < page.index('id="primeri"') < page.index('id="pozeba"') < page.index('id="paketi"') < page.index('id="shema"') < page.index('id="povprasevanje"'), "vrstni red: demo, dejavnosti, dokaz, paketi, postaja, obrazec")
+check(page.split('class="hero-text"')[1].split("</ul>")[0].count('class="btn') == 2, "hero ima dva gumba")
+check("$$('.case[id]')" in jsq, "izbira dejavnosti upošteva samo kartice z id-jem (sicer se polje v obrazcu izprazni)")
+from PIL import Image as _I
+for f, w, h_ in re.findall(r'(?:srcset|src)="/(podjetja/demo/predogled[^"]*)"[^>]*? width="(\d+)" height="(\d+)"', page):
+    check(_I.open(os.path.join(ROOT, f)).size == (int(w), int(h_)), f"{f}: mere v HTML so prave (brez CLS)")
+check(f"Posnetek dema s podatki postaje IREICA1, " in page, "posnetek dema je označen z virom in datumom")
 # ── podstrani po dejavnostih (/podjetja/kmetije/ …) ──
 seg_pages = {}
 for sg in G.SEG_PAGES:
