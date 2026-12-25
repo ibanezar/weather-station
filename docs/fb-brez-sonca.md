@@ -1,4 +1,4 @@
-# FB/IG objave in sporočilo medijem: Kraji brez sonca (načrtovano 11. 1. 2027)
+# FB/IG objave in sporočilo medijem: Kraji brez sonca (stran objavljena 25. 12. 2026)
 
 | Datoteka | Format | Vsebina |
 |---|---|---|

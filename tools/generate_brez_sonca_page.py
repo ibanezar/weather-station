@@ -21,7 +21,7 @@ import generate_seo_pages as seo  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 URL = "/brez-sonca/"
 DIR = os.path.join(ROOT, "brez-sonca")
-PUBLISHED = MODIFIED = "2027-01-11"
+PUBLISHED = MODIFIED = "2026-12-25"
 PRIVZETO = "cezsoca"
 IZBOR = ["cezsoca", "solcava", "jesenice", "ukanc", "kropa", "robic", "trenta"]
 MESR = ["januarja", "februarja", "marca", "aprila", "maja", "junija", "julija", "avgusta", "septembra", "oktobra", "novembra", "decembra"]
