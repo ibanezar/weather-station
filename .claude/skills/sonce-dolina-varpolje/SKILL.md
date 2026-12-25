@@ -1,6 +1,6 @@
 ---
 name: sonce-dolina-varpolje
-description: Sonce v dolini, jutro v dolini (obzorje, DEM, prvi žarek) in sosednja postaja Varpolje IREICA7 (dolinski dvoboj, dolinski profil). Uporabi pri sonce-v-dolini, jutro-v-dolini, horizons.json, varpolje*.
+description: Sonce v dolini, jutro v dolini (obzorje, DEM, prvi žarek) in sosednja postaja Varpolje IREICA7 (dolinski dvoboj, dolinski profil), Prvo sonce leta (/prvo-sonce/). Uporabi pri prvo-sonce, sonce-v-dolini, jutro-v-dolini, horizons.json, varpolje*.
 ---
 
 # sonce-dolina-varpolje
@@ -31,6 +31,22 @@ Dve strani, ki ju drugje ni: koliko sonca dolina ZARES dobi (hribi zakrijejo kol
 - Napovedi se beležijo v `data/jutro-napovedi.csv` (samo jutra po današnjem; zadnja izdaja pred dnem prepiše), `eval_jutro.py` jih ocenjuje proti meritvi; rezultat na strani od 10 ocenjenih. `winter_engine.compute_warmup_inputs()` piše vhode v `winter-data.json` → `warmup`.
 - Notranjih meritev tu ni (zunanja polja, `test_privacy.py` zeleno). Test: `tools/test_sonce.py` (v `parity.yml`). Vrstica v `REGISTER` (`check_freshness.py`), kartici na hubu `/zima/` (v generatorju; stran se osveži ob naslednjem teku), `CORE`, `llms.txt`.
 - **Ni narejeno:** zimski zamik (potrebuje zimo), obzorje za poljubno točko, upoštevanje megle, ločena napoved za Varpolje. **Živega Open-Meteo odgovora za `warmup` ni bilo mogoče preizkusiti** (peskovnik): oblika je preizkušena na sintetičnih podatkih; po prvem teku `zima-forecast.yml` preveri `jutro-v-dolini/`.
+
+## Prvo sonce leta 2027 (`/prvo-sonce/`, 24. 12. 2026)
+
+Ob kateri uri 1. januarja 2027 sonce doseže 292 krajev (seznam `data/bozicek-kraji.json`), s 3D animacijo jutra (lasten WebGL, brez knjižnic).
+
+- **Ura kraja = polovica naselja**: mediana do 40 pozidanih točk (ESA WorldCover), razpon 10.–90. percentil; planine, prelazi in koče (`GORE`) okolica 250 m. Ena sama točka je zavajala (Ljubljana). GLO-30 vsebuje stavbe, zato je teren v naseljih in na ravnem
+  očiščen z morfološkim odpiranjem (~210 m); gozd ostane. Obzorje do 160 km, prvih 150 m preskočenih. **To je geometrija ob jasnem nebu, ne napoved in ne meritev; s postajo ni preverjena** (glej zgoraj, IREICA1).
+- **`/sonce-v-dolini/` da za iste kraje lahko nekaj minut drugačno uro** (ena točka, obzorje do 30 km, preprostejši lom, stavbe v modelu). Ne izenačuj ju na silo.
+- `tools/build_prvo_sonce.py` (`dem | kraji | cas | slike`) je enkraten in potrebuje ploščice GLO-30 in WorldCover, ki jih v repozitoriju ni. **Ure (`prvo-sonce/kraji.json`) so objavljene in deljene: ne spreminjaj jih brez razloga** (`test_prvo_sonce.mjs` jih zaklene).
+  Napačne lege iz `data/bozicek-kraji.json` so popravljene v `POPRAVKI` (Mojstrana, Kranjska Gora, Koroška Bela, Črnivec …); **pri vsaki novi strani po krajih uporabi popravljene lege iz `prvo-sonce/kraji.json`**.
+- Čas prvega žarka za vsako točko je v `relief.webp` (8 bitov, `koda()` ↔ `koda2min()`); iz njega so sence, ugašanje lučk in »moja lokacija« (ostane v brskalniku). Okvir, `HMAX`, `T0` in koda so podvojeni v Pythonu in JS (test).
+- Navpično pretiravanje je 2,2, sonce je enako raztegnjeno, da vzide za pravim grebenom. **Megla v kotlinah in zimske barve so risba**, stran in video to povesta.
+- **Zvok je obvezen na strani in v videu** (Filip, 25. 12. 2026: »Vedno bova tudi dodala zvok«). `tools/prvo_sonce_glasba.sh`: Grieg, Jutro (Musopen, javna last); na strani gumb »Glasba« (naloži se ob kliku), v videu je vstop orkestra poravnan s prvim soncem v Ljubljani (20,5 s). Ob spremembi odsekov `O` v `prvo_sonce_video.html` popravi tudi reze.
+- Napoved: `tools/prvo_sonce_vreme.py` + `prvo-sonce-vreme.yml`, samo 28. 12.–1. 1. opoldne; prej stran napovedi ne pokaže.
+- Po spremembi `prizor.js`/`sonce.js`/`sonce.css`: `python3 tools/generate_prvo_sonce_page.py` (pečat `?v=`, CSV). Video in slike: `tools/prvo_sonce_video.mjs`. Vdelava za medije: `?vdelava=1`.
+- Za leto 2028: datum v `build_prvo_sonce.py` (`DAN`), `POLNOC` v `sonce.js`, besedila, okno napovedi. Ure se med leti premaknejo za manj kot minuto.
 
 ## Sosednja postaja Varpolje (IREICA7) — dolinski dvoboj
 

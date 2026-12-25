@@ -113,6 +113,8 @@ CORE = {
     "bozicni-casovni-stroj/":    ("yearly",  "0.6"),
     # Božiček nad Slovenijo: igra z napovedjo za sveti večer (tools/generate_bozicek_page.py, ročno; napoved bozicek-vreme.yml).
     "bozicek/":                  ("yearly",  "0.6"),
+    # Prvo sonce leta 2027: ura prvega žarka po krajih (tools/build_prvo_sonce.py + generate_prvo_sonce_page.py, ročno; napoved prvo-sonce-vreme.yml).
+    "prvo-sonce/":               ("yearly",  "0.6"),
     "zima/snezna-odeja/":        ("daily",   "0.7"),
     "zima/prevoznost-prelazov/": ("daily",   "0.7"),
     # crnivec/ tu NI namenoma: od 25. 9. 2026 stran živi na crnivec.si (svoj

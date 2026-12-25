@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8"><title>Posnetek /prvo-sonce/</title><link rel="stylesheet" href="/fonts/fonts.css"><style>body{margin:0;background:#000}</style>
+<canvas id="g"></canvas><canvas id="o"></canvas><canvas id="c"></canvas><script src="/prvo-sonce/prizor.js"></script><script src="/prvo-sonce/sonce.js"></script>
+<script>
+// Montaža posnetka: isti prizor in ista kamera kot na strani. Poganja jo tools/prvo_sonce_video.mjs.
+const $ = i => document.getElementById(i), S = window.PrvoSonce, P = window.PrvoSoncePrizor, im = u => new Promise((r, x) => { const i = new Image(); i.onload = () => r(i); i.onerror = x; i.src = u; });
+const mix = (a, b, t) => a + (b - a) * t, ss = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+// odseki: [od s, do s, minuta na začetku, minuta na koncu, kraj ali null (film)]
+const O = [[0, 6.4, 446, 455, null], [6.4, 17, 455, 482, null], [17, 23, 478, 490, 'Ljubljana'], [23, 29, 540, 556, 'Kamnik'], [29, 37, 556, 690, null], [37, 40, 690, 712, null]], DUR = 40, KON = 36.4, F = '"Space Grotesk",Inter,sans-serif', I = 'Inter,sans-serif';
+let K, Z, D;
+window.DUR = DUR;
+window.ready = (async () => { D = await (await fetch('/prvo-sonce/kraji.json')).json(); K = D.kraji.map(S.kraj); Z = new P.Prizor($('g'), $('o'), { kraji: K }, { barva: await im('/prvo-sonce/barva.webp'), relief: await im('/prvo-sonce/relief.webp'), visine: await im('/prvo-sonce/visine.webp') }, await (await fetch('/prvo-sonce/luci.bin')).arrayBuffer()); await Promise.all(['700 90px "Space Grotesk"', '600 30px Inter', '500 30px Inter', '700 30px Inter'].map(f => document.fonts.load(f, 'Čž9'))); return K.length; })();
+const risiPrizor = (x, o, W, H) => { Z.render(Object.assign({ w: W, h: H, gs: window.GS || 1, napisi: true, moj: null }, o)); x.drawImage(Z.glc, 0, 0, W, H); x.drawImage(Z.ovc, 0, 0, W, H); };
+const senca = (x, W, H, h, a, dol) => { const g = x.createLinearGradient(0, dol ? H : 0, 0, dol ? H - h : h); g.addColorStop(0, `rgba(10,12,36,${a})`); g.addColorStop(1, 'rgba(10,12,36,0)'); x.fillStyle = g; x.fillRect(0, dol ? H - h : 0, W, h); };
+window.risi = (T, W, H) => {
+  const c = $('c'), x = c.getContext('2d'); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+  let i = O.findIndex(o => T < o[1]); if (i < 0) i = O.length - 1; const o = O[i], u = (T - o[0]) / (o[1] - o[0]), min = mix(o[2], o[3], u), k = o[4] && K.find(q => q.ime === o[4]), as = W / H;
+  let kam; if (k) { kam = Object.assign({}, S.kamKraj(Z, P, k, as)); kam.az += mix(-7, 7, u); kam.d *= mix(1.12, .96, u); } else kam = S.kamere(min, T, as);
+  risiPrizor(x, { min, t: T + 3, kam, k: 2.05, moj: k }, W, H);
+  const story = H > 1600, top = story ? 250 : 62, p = 64, uvod = 1 - ss(3.2, 3.8, T), kon = ss(KON, KON + .6, T), hud = ss(3.8, 4.4, T) * (1 - ss(KON - .5, KON, T)); senca(x, W, H, top + 360, .62); x.textBaseline = 'alphabetic'; x.textAlign = 'left';
+  if (uvod > 0) { x.globalAlpha = uvod * ss(0, .5, T + .45); x.fillStyle = '#fff'; x.font = `700 136px ${F}`; x.fillText('Prvo sonce', p, top + 118); x.fillText('leta 2027', p, top + 252); x.fillStyle = '#ffd766'; x.font = `600 42px ${I}`; x.fillText('Kdaj posije pri vas?', p, top + 330); }
+  if (hud > 0) { x.globalAlpha = hud; x.fillStyle = '#fff'; x.font = `700 176px ${F}`; x.fillText(S.ura(min), p - 8, top + 130); const n = K.filter(q => q.med <= min).length;
+    if (k) { const je = min >= k.med; x.font = `700 58px ${I}`; x.fillText(k.ime, p, top + 212); x.fillStyle = je ? '#ffd766' : '#d5deef'; x.font = `600 38px ${I}`; x.fillText(je ? 'prvo sonce ob ' + S.ura(k.med) : 'še v senci', p, top + 270); }
+    else { x.font = `700 54px ${I}`; x.fillText(`${n} od ${K.length}`, p, top + 212); x.fillStyle = '#d5deef'; x.font = `500 36px ${I}`; x.fillText('krajev že ima sonce', p, top + 266); } }
+  if (kon > 0) { x.globalAlpha = kon; x.fillStyle = '#fff'; x.font = `700 124px ${F}`; x.fillText('Kdaj posije', p, top + 112); x.fillText('pri vas?', p, top + 236); x.fillStyle = '#ffd766'; x.font = `700 54px ${I}`; x.fillText('meteorec.si/prvo-sonce', p, top + 328); }
+  x.globalAlpha = .85; x.fillStyle = '#fff'; x.font = `500 25px ${I}`; senca(x, W, H, story ? 330 : 120, .5, true); x.globalAlpha = .9; x.fillStyle = '#fff'; x.fillText('Izračun iz reliefa ob jasnem nebu. Megla je narisana.', p, H - (story ? 250 : 42)); x.globalAlpha = 1;
+  return c.toDataURL('image/jpeg', .94);
+};
+window.og = (W, H) => { const c = $('c'), x = c.getContext('2d'); c.width = W; c.height = H; risiPrizor(x, { min: 453.5, t: 8, k: 1.5, kam: { x: -15, y: -10, az: 124, p: -7, d: 54, fov: 44 }, napisi: false }, W, H); senca(x, W, H, 330, .5);
+  x.textAlign = 'left'; x.fillStyle = '#fff'; x.font = `700 92px ${F}`; x.fillText('Prvo sonce leta 2027', 54, 122); x.fillStyle = '#ffe08a'; x.font = `600 40px ${I}`; x.fillText('Kdaj posije pri vas?', 58, 188); return c.toDataURL('image/jpeg', .9); };
+window.kartica = (ime, W, H) => { const c = $('c'); c.width = W; c.height = H; const k = K.find(q => q.ime === ime); S.slikaKraja(Z, P, k, c, 0, 0, W, H, 1.9); S.napisRazglednice(c.getContext('2d'), W, H, k); return c.toDataURL('image/jpeg', .93); };
+</script>
