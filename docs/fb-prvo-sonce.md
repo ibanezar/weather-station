@@ -22,7 +22,7 @@ Kdaj posije pri vas? Napišite kraj in uro v komentar.
 
 👉 https://meteorec.si/prvo-sonce/?utm_source=facebook&utm_medium=social&utm_campaign=prvo-sonce-1230
 
-(Ure so izračunane iz reliefa in veljajo ob jasnem nebu za polovico naselja. Megla v posnetku je narisana.)
+(Ure so izračunane na podlagi reliefa in veljajo ob jasnem nebu za polovico naselja. Megla v posnetku je ponazorjena.)
 
 ## Objava 2: zgodba 1. januarja ob 7.20
 

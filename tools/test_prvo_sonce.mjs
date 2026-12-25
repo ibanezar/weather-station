@@ -38,6 +38,6 @@ const rows = [...page.matchAll(/<tr><th><a href="\/prvo-sonce\/\?kraj=[^"]+">([^
 ok('tabele na strani = kraji.json', rows.length > 300 && rows.every(r => N(r[1]).med < 9000 ? T(r[1]) === r[2] : /ne doseže/.test(r[2])));
 const csv = read('prvo-sonce/ure-po-krajih.csv').trim().split('\n').slice(1).map(l => l.split(';'));
 ok('CSV = kraji.json', csv.length === K.length && csv.every(c => N(c[0]).med < 9000 ? T(c[0]) === c[1] : c[1] === 'do 14. ure ne'));
-ok('stran pove, kaj je risba, in navede vire', /Megla v kotlinah je narisana in ni napoved/.test(page) && /ni napoved vremena/.test(page) && ['Open-Meteo', 'Copernicus DEM', 'WorldCover', 'GeoNames', 'Vir: ARSO'].every(v => page.includes(v)));
+ok('stran pove, kaj je risba, in navede vire', /Megla v kotlinah je ponazorjena in ni napoved/.test(page) && /ni napoved vremena/.test(page) && ['Open-Meteo', 'Copernicus DEM', 'WorldCover', 'GeoNames', 'Vir: ARSO'].every(v => page.includes(v)));
 if (existsSync(new URL('prvo-sonce/vreme.json', R))) { const V = JSON.parse(read('prvo-sonce/vreme.json')); ok('napoved: vsak kraj, 5 polj, 7 ur', K.every(k => V.kraji[k.ime]?.length === 5 && V.kraji[k.ime].every(a => a.length === 7 && a.every(v => typeof v === 'number')))); }
 console.log(bad ? `\n${bad} napak` : '\nvse v redu'); process.exit(bad ? 1 : 0);

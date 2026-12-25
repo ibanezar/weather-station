@@ -89,7 +89,7 @@ def main():
       <form class="ps-form" id="ps-form"><input id="ps-kraj" list="ps-list" autocomplete="off" enterkeyhint="search" aria-label="Vaš kraj" placeholder="npr. Celje"><datalist id="ps-list"></datalist><button type="submit">Poišči</button></form>
       <button type="button" class="ps-moja" id="ps-moja" hidden>{ic('<circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>')}Uporabi mojo lokacijo</button>
       <p id="ps-say" role="status"></p>
-      <p class="ps-op">Izračun iz reliefa ob jasnem nebu, ni napoved vremena.</p>
+      <p class="ps-op">Izračun na podlagi reliefa ob jasnem nebu, ni napoved vremena.</p>
     </div>
     <div class="ps-res" id="ps-res" aria-live="polite" hidden>
       <p class="ps-r-kraj" id="ps-r-kraj"></p>
@@ -113,8 +113,8 @@ def main():
   <div><h2>Kje bodo čakali najdlje</h2>
   <p class="archive-intro">Sonce je 1. januarja nizko, zato hrib na jugu zadrži jutro tudi do poldneva.</p>
   {tab(ima[-12:][::-1])}</div></div>
-  <h2>Kaj je izračunano in kaj narisano</h2>
-  <p class="archive-intro">Ure, relief, sence in lega sonca so izračunani. Lučke stojijo na mestih, kjer so v resnici hiše. Megla v kotlinah je narisana in ni napoved. Barve pokrajine so s satelitskega posnetka, ki smo ga prebarvali v zimo, snežna meja v gorah pa je približno tam, kjer so sneg 23. decembra izmerile postaje ARSO. Hribi so v animaciji {"2,2"}-krat višji kot v resnici, sonce pa je temu prilagojeno, zato vzide za pravim grebenom.</p>
+  <h2>Kaj je izračunano in kaj ponazorjeno</h2>
+  <p class="archive-intro">Ure, relief, sence in lega sonca so izračunani. Lučke stojijo na mestih, kjer so v resnici hiše. Megla v kotlinah je ponazorjena in ni napoved. Barve pokrajine so s satelitskega posnetka, ki smo ga prebarvali v zimo, snežna meja v gorah pa je približno tam, kjer so sneg 23. decembra izmerile postaje ARSO. Hribi so v animaciji {"2,2"}-krat višji kot v resnici, sonce pa je temu prilagojeno, zato vzide za pravim grebenom.</p>
   <h2>Pogosta vprašanja</h2>
   <div class="faq">
 {chr(10).join(f"    <details><summary>{esc(q)}</summary><p>{esc(t)}</p></details>" for q, t in faq)}

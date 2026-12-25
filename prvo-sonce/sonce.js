@@ -73,7 +73,7 @@
     g = x.createLinearGradient(0, 0, 0, H * .17); g.addColorStop(0, 'rgba(8,12,34,.55)'); g.addColorStop(1, 'rgba(8,12,34,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H * .17);
     x.textBaseline = 'alphabetic'; x.textAlign = 'left'; x.fillStyle = '#fff'; x.font = '600 34px ' + I; x.fillText('Prvo sonce leta 2027', p, 92); x.textAlign = 'right'; x.font = '500 30px ' + I; x.fillText('1. januar', W - p, 92); x.textAlign = 'left';
     var ima = k.med < 9000; x.fillStyle = '#ffd766'; x.font = '700 ' + (ima ? 236 : 128) + 'px ' + F; x.fillText(ima ? ura(k.med) : 'Brez sonca', p - 10, H - 262); var s = 92; do { x.font = '700 ' + s + 'px ' + F; s -= 4; } while (x.measureText(k.ime).width > W - 2 * p); x.fillStyle = '#fff'; x.fillText(k.ime, p, H - 156);
-    x.fillStyle = '#d5deef'; x.font = '500 30px ' + I; x.fillText(ima ? 'Izračun iz reliefa' : 'Velja za polovico naselja', p, H - 84); x.textAlign = 'right'; x.fillStyle = '#ffe08a'; x.font = '600 32px ' + I; x.fillText('meteorec.si/prvo-sonce', W - p, H - 84); x.textAlign = 'left';
+    x.fillStyle = '#d5deef'; x.font = '500 30px ' + I; x.fillText(ima ? 'Izračun na podlagi reliefa' : 'Velja za polovico naselja', p, H - 84); x.textAlign = 'right'; x.fillStyle = '#ffe08a'; x.font = '600 32px ' + I; x.fillText('meteorec.si/prvo-sonce', W - p, H - 84); x.textAlign = 'left';
   }
   api.obzorje = obzorje; api.slikaKraja = slikaKraja; api.napisRazglednice = napisRazglednice; window.PrvoSonce = api;
 

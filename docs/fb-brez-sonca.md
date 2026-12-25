@@ -20,7 +20,7 @@ Kako je pri vas? Napišite, kdaj se sonce vrne k vam. Zanima me, ali se izračun
 
 👉 https://meteorec.si/brez-sonca/?utm_source=facebook&utm_medium=social&utm_campaign=brez-sonca-0111
 
-(Izračunano iz reliefa, velja ob jasnem nebu. Sosednjih hiš in posameznih dreves ne upošteva. Glasba: Vivaldi, Zima, John Harrison, CC BY-SA 4.0, prav tako video.)
+(Izračunano na podlagi reliefa, velja ob jasnem nebu. Sosednjih hiš in posameznih dreves ne upošteva. Glasba: Vivaldi, Zima, John Harrison, CC BY-SA 4.0, prav tako video.)
 
 ## Objava 2: zgodba
 
@@ -34,7 +34,7 @@ Nalepka s povezavo: https://meteorec.si/brez-sonca/?utm_source=instagram&utm_med
 
 Pozdravljeni,
 
-za vseh 580.782 hišnih številk v Sloveniji sem iz reliefa izračunal, ali jih sonce pozimi doseže. Na najkrajši dan jih je brez neposrednega sonca 4967, raztresene so po 656 naseljih. Največ jih je na Jesenicah (369), v Čezsoči pa je takih 173 od 187.
+za vseh 580.782 hišnih številk v Sloveniji sem na podlagi reliefa izračunal, ali jih sonce pozimi doseže. Na najkrajši dan jih je brez neposrednega sonca 4967, raztresene so po 656 naseljih. Največ jih je na Jesenicah (369), v Čezsoči pa je takih 173 od 187.
 
 Na strani je maketa vsake doline, na kateri vidite, kako se senca širi in spet umika: https://meteorec.si/brez-sonca/
 

@@ -65,6 +65,21 @@ Osnutek, 10. 10. 2026. Pravila z oznako **[potrdi]** sem sklepal iz Filipovih po
 - Predolg uvod z več podatki v enem stavku → razbiti na dva.
 - »Opažanja nam pomagajo preverjati« brez povezave → vedno povezava na kraj, kjer opažanje vnesejo.
 
+**Iz lekture besedil v videih (25. 12. 2026).** Napisi v videih in na slikah gredo pred objavo v lekturo kot besedilo, ne kot slika.
+
+| Ne | Da |
+|---|---|
+| Izračun iz reliefa, izračun iz izmerjenega vremena | Izračun na podlagi reliefa, na podlagi izmerjenega vremena |
+| Megla je narisana, snežak je narisan (opomba pod sliko) | Megla je ponazorjena, snežak je ponazorjen |
+| Po 20 dneh pade glava. | Po 20 dneh snežaku pade glava. |
+| samo še lužica (samostojen napis) | Ostane le še lužica. |
+| Pregovor ni obljubljal nič. | Pregovor ni ničesar obljubljal. |
+| sneg na tleh ali čez dan pod 5 °C | sneg na tleh ali temperatura čez dan pod 5 °C |
+| krajev, kjer bi medved videl senco | krajev, v katerih bi medved videl svojo senco |
+| 8-krat bolj sončen teden (v 8 letih od 14) | Več sonca v 8 od 14 let |
+
+»8-krat več sonca« pomeni osemkratno količino. Kadar štejemo leta, napišemo »v 8 od 14 let«.
+
 ## 6. Slovnica: mesta, kjer se najpogosteje zmotim
 
 Preverjeno v Slovenskem pravopisu (2001): števniki »dva dni«, »kljub« z dajalnikom, vejica pred »in«, zapis ure, pomišljaj, decimalna vejica (viri na koncu). Z oznako **[potrdi]** ostajajo pravila, ki jih v Pravopisu nisem našel ali kjer se norma in raba razlikujeta.

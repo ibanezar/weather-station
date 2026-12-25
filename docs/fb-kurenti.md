@@ -9,7 +9,7 @@ Videa ni v repozitoriju: `node tools/prvo_sonce_video.mjs --stran tools/kurenti_
 
 **Kdaj:** medijem v četrtek, 4. februarja, dopoldne. Video na Facebook isti dan okoli 19.30. V soboto ob 8.00 stran preklopi v živo.
 
-Podatki so izračun ERA5 za 292 krajev, ne meritev. Zima = sneg na tleh ali čez dan pod 5 °C.
+Podatki so izračun ERA5 za 292 krajev, ne meritev. Zima = sneg na tleh ali temperatura čez dan pod 5 °C.
 
 ---
 
