@@ -20,7 +20,7 @@ import generate_seo_pages as seo  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 URL = "/prvo-sonce/"
 DIR = os.path.join(ROOT, "prvo-sonce")
-PUBLISHED = MODIFIED = "2026-12-29"
+PUBLISHED = MODIFIED = "2026-12-25"
 VECJI = ["Murska Sobota", "Ptuj", "Maribor", "Krško", "Kranj", "Jesenice", "Kočevje", "Domžale", "Koper", "Nova Gorica", "Velenje", "Ljubljana", "Slovenj Gradec",
          "Novo mesto", "Celje", "Rečica ob Savinji", "Postojna", "Trbovlje", "Kamnik", "Bovec", "Kranjska Gora", "Tržič"]
 esc = html.escape
