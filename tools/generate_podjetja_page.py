@@ -59,15 +59,15 @@ PACKAGES = [
 
 CASES = [
     dict(id="kmetija", page="kmetije", dej="Kmetijstvo, sadjarstvo, vinogradništvo", title="Kmetija in sadovnjak",
-         text="Pozeba, toča in vlaga tal na vašem nasadu, ne v sosednji dolini. Opozorilo dobite, ko je še čas za ukrep.",
-         tags=["Pozeba", "Toča", "Vlaga tal"], img="primer-kmetija", w=1200, h=800,
+         text="Pozeba, veter in vlaga tal na vašem nasadu. Opozorilo dobite, ko temperatura pade na mejo, ki jo nastavite.",
+         tags=["Pozeba", "Veter", "Vlaga tal"], img="primer-kmetija", w=1200, h=800,
          alt="Ilustracija: vremenska postaja v sadovnjaku z jabolki ob jutranji megli"),
     dict(id="kamp", page="turizem", dej="Turizem in gostinstvo", title="Kamp in turizem",
          text="Nevihte, višina vode in veter za goste na prostem. Odločitev o terasi ali prireditvi temelji na meritvi pri vas.",
          tags=["Nevihte", "Višina vode", "Veter"], img="primer-kamp", w=800, h=450,
          alt="Ilustracija: vremenska postaja ob glamping šotorih in lesenih kočah v hribovitem okolju"),
     dict(id="gradbenistvo", page="gradbenistvo", dej="Gradbeništvo", title="Gradbeništvo",
-         text="Veter pri delu na višini ter dež in temperatura pri vgrajevanju betona. Beton ne čaka na napačno napoved.",
+         text="Veter pri delu na višini ter dež in temperatura pri vgrajevanju betona.",
          tags=["Veter", "Dež", "Temperatura"], img="primer-gradbenistvo", w=800, h=450,
          alt="Ilustracija: vremenska postaja na gradbišču z dvigalom in delavcema v zaščitni opremi"),
     dict(id="obcina", page="obcine", dej="Občina ali javna ustanova", title="Občina in prireditve",
@@ -75,7 +75,7 @@ CASES = [
          tags=["Neurja", "Veter", "Vtičnik"], img="primer-obcina", w=800, h=450,
          alt="Ilustracija: vremenska postaja na mestnem trgu med pripravo prireditve"),
     dict(id="hmelj", page="hmeljarji", dej="Kmetijstvo, sadjarstvo, vinogradništvo", title="Hmeljišče",
-         text="Pozeba spomladi, veter na visokih žičnicah in nevihte: meritve na vašem hmeljišču, ne v sosednji dolini.",
+         text="Pozeba spomladi, veter na visokih žičnicah in nevihte: meritve na vašem hmeljišču.",
          tags=["Pozeba", "Veter", "Nevihte"], img="primer-hmelj", w=1200, h=800,
          alt="Ilustracija: vremenska postaja med vrstami hmeljišča z visokimi žičnicami ob jutranji megli"),
     dict(id="komunala", page="komunala", dej="Komunala in javne službe", title="Komunala in javne službe",
@@ -128,7 +128,8 @@ DEJAVNOSTI = ["Kmetijstvo, sadjarstvo, vinogradništvo", "Gradbeništvo", "Turiz
 POSTAJ = ["1", "2 do 3", "4 ali več"]
 SPREMLJATI = ["pozeba", "veter", "dež in toča", "vlaga tal", "strele", "požarna ogroženost", "višina vode", "mraz in poledica",
               "temperatura in megla"]
-SPREMLJATI_LBL = ["Pozeba", "Veter", "Dež in toča", "Vlaga tal", "Strele", "Požarna ogroženost", "Višina vode", "Mraz in poledica",
+# »Dež«: postaja toče ne zazna. Vrednost v SPREMLJATI je ostala »dež in toča«, ker jo preverja worker (POV_SPREMLJATI).
+SPREMLJATI_LBL = ["Pozeba", "Veter", "Dež", "Vlaga tal", "Strele", "Požarna ogroženost", "Višina vode", "Mraz in poledica",
                   "Temperatura in megla"]
 WIFI = ["Da, WiFi je na voljo", "Ne, potreben je mobilni internet", "Ne vem, preverite z mano"]
 WIFI_LBL = ["Da", "Ne", "Ne vem"]
@@ -221,7 +222,7 @@ ICONS = {
     "check": "M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M8 12l3 3 5-6",
     "headset": "M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v5H4zM17 14h3v5h-3zM20 19c0 2-2 2-5 2",
 }
-TAG_ICON = {"Pozeba": "snow", "Toča": "hail", "Vlaga tal": "drop", "Nevihte": "bolt", "Višina vode": "drop", "Veter": "wind",
+TAG_ICON = {"Pozeba": "snow", "Vlaga tal": "drop", "Nevihte": "bolt", "Višina vode": "drop", "Veter": "wind",
             "Dež": "hail", "Temperatura": "thermo", "Mraz": "snow", "Padavine": "hail", "Požarna ogroženost": "flame", "Neurja": "bolt", "Vtičnik": "dash"}
 ICONS["dash"] = "M3 4h18v12H3zM8 20h8M12 16v4M7 12l3-3 3 2 4-4"
 ICONS["truck"] = "M2 16V6h11v10M13 9h4l4 4v3M8 16h5M2 16h2M19 16h2M4 18.5a2 2 0 1 0 4 0 2 2 0 1 0-4 0M15 18.5a2 2 0 1 0 4 0 2 2 0 1 0-4 0"
@@ -239,19 +240,11 @@ def ic(name, cls="ic"):
             f'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
 
-STATS = [("calendar", "Od 2019", "lastna postaja IREICA1"), ("refresh", "Vsakih 5 minut", "nova meritev na strani"),
-         ("signal", "WiFi ali mobilni internet", "kjer koli stoji postaja"), ("bell", "Opozorila na telefon", "pozeba, veter, nevihta (Pro)")]
-
-
 TRUST = ["Lastna postaja IREICA1 od 2019", "Postavitev, nastavitev in predaja", "Podpora v mesečni naročnini"]
 
 
 def trust_html():
     return "".join(f'<li>{CHECK}<span>{e(t)}</span></li>' for t in TRUST)
-
-
-def stats_html():
-    return "".join(f'<li>{ic(i)}<span><strong>{e(t)}</strong>{e(d)}</span></li>' for i, t, d in STATS)
 
 
 # ── Resnični podatki: postaja IREICA1 proti napovedi ─────────────────────────────────────
@@ -314,32 +307,25 @@ def stats(errs):
 
 
 def error_svg(errs, st_):
-    W, H, L, R, T, B = 760, 270, 46, 92, 16, 30
-    plot_h = H - T - B
-    zero = T + plot_h / 2
-    sc = (plot_h / 2) / 6.0
-    n = len(errs)
-    bw = (W - L - R) / n
+    """Stolpci v SVG (raztegne se na širino), oznake osi v HTML: v SVG so bile na telefonu premajhne in zato skrite."""
+    W, H, lim = 760, 240, 6.0
+    zero, sc = H / 2, H / 2 / lim
+    bw = W / len(errs)
     out = [f'<svg class="chart" viewBox="0 0 {W} {H}" role="img" aria-label="{e(error_alt(st_))}" preserveAspectRatio="none">']
-    for v in (-4, -2, 0, 2, 4):
+    osi = []
+    for v in (4, 2, 0, -2, -4):
         y = zero - v * sc
-        out.append(f'<line x1="{L}" x2="{W - R}" y1="{y:.1f}" y2="{y:.1f}" class="{"z" if v == 0 else "g"}"/>'
-                   f'<text x="{L - 8}" y="{y + 4:.1f}" text-anchor="end" class="t">{sl(v, 0, True) if v else "0"} °C</text>')
+        out.append(f'<line x1="0" x2="{W}" y1="{y:.1f}" y2="{y:.1f}" class="{"z" if v == 0 else "g"}"/>')
+        osi.append(f'<span style="top:{100 * y / H:.1f}%">{sl(v, 0, True) if v else "0"} °C</span>')
     for i, (d, err, f_, a) in enumerate(errs):
-        c = max(-6.0, min(6.0, err))
-        h = abs(c) * sc
-        x = L + i * bw
-        y = zero - h if c >= 0 else zero
-        cls = "up" if err > 0 else "dn"
+        h = min(lim, abs(err)) * sc
         tip = f"{fmt_date(d)}: napoved {sl(f_)} °C, meritev {sl(a)} °C"
-        out.append(f'<rect x="{x + .6:.2f}" y="{y:.2f}" width="{max(bw - 1.2, .8):.2f}" height="{max(h, .6):.2f}" class="{cls}"><title>{e(tip)}</title></rect>')
-    ym = zero - max(-6, min(6, st_["mean"])) * sc
-    out.append(f'<line x1="{L}" x2="{W - R}" y1="{ym:.1f}" y2="{ym:.1f}" class="m"/>')
-    out.append(f'<text x="{W - R + 8}" y="{ym - 2:.1f}" class="t m">povprečje</text><text x="{W - R + 8}" y="{ym + 13:.1f}" class="t m">{sl(st_["mean"], 1, True)}\u00a0°C</text>')
-    out.append(f'<text x="{L}" y="{H - 8}" class="t d">{fmt_date(errs[0][0])}</text>'
-               f'<text x="{W - R}" y="{H - 8}" text-anchor="end" class="t d">{fmt_date(errs[-1][0])}</text>')
-    out.append('</svg>')
-    return "".join(out)
+        out.append(f'<rect x="{i * bw + .6:.2f}" y="{zero - h if err >= 0 else zero:.2f}" width="{max(bw - 1.2, .8):.2f}" height="{max(h, .6):.2f}" '
+                   f'class="{"up" if err > 0 else "dn"}"><title>{e(tip)}</title></rect>')
+    ym = zero - max(-lim, min(lim, st_["mean"])) * sc
+    out.append(f'<line x1="0" x2="{W}" y1="{ym:.1f}" y2="{ym:.1f}" class="m"/></svg>')
+    return (f'<div class="chart-box"><div class="chart-y" aria-hidden="true">{"".join(osi)}</div>{"".join(out)}'
+            f'<div class="chart-x" aria-hidden="true"><span>{fmt_date(errs[0][0])}</span><span>{fmt_date(errs[-1][0])}</span></div></div>')
 
 
 def error_alt(st_):
@@ -355,9 +341,9 @@ def napoved_html(errs):
 
     def pc(k):
         return sl(100 * k / n, 1)
-    return f'''<section class="band" id="pozeba" aria-labelledby="h-pozeba"><div class="wrap sec">
+    return f'''<section class="band band-alt" id="pozeba" aria-labelledby="h-pozeba"><div class="wrap sec">
     <h2 class="rz" id="h-pozeba">Napoved je za dolino. Vi imate polje.</h2>
-    <p class="rz">Napoved, ki jo vidite v aplikaciji, velja za celico na zemljevidu, ne za vaš nasad ali gradbišče. Spodaj je primerjava z našo pravo meritvijo.</p>
+    <p class="rz">Napoved, ki jo vidite v aplikaciji, velja za celico na zemljevidu, ne za vaš nasad ali gradbišče. Koliko se zmoti, smo izmerili na svoji postaji.</p>
     <div class="data-grid">
       <div class="bignum rz">
         <b>{sl(abs(st_["mean"]), 1, True) if st_["mean"] > 0 else sl(st_["mean"], 1, True)} °C</b>
@@ -369,11 +355,10 @@ def napoved_html(errs):
       </div>
       <figure class="rz">
         {error_svg(errs, st_)}
-        <figcaption><span class="lg up"></span>napoved toplejša od meritve <span class="lg dn"></span>napoved hladnejša od meritve. <strong>Kako brati graf:</strong> vsak stolpec je ena noč, višji stolpec pomeni večje odstopanje napovedi od meritve. Vir: napoved Open-Meteo, izdana dan prej, in meritev postaje IREICA1 v Rečici ob Savinji. <a href="/tocnost-napovedi/">Primerjava več virov</a>.</figcaption>
+        <figcaption><span class="lgs"><span><i class="lg up"></i>napoved previsoka</span><span><i class="lg dn"></i>napoved prenizka</span><span><i class="lg av"></i>povprečje {sl(st_["mean"], 1, True)} °C</span></span>
+          Vsak stolpec je ena noč. Vir: napoved Open-Meteo, izdana dan prej, in meritev postaje IREICA1 v Rečici ob Savinji. Na vaši lokaciji so lahko odstopanja drugačna. <a href="/tocnost-napovedi/">Primerjava več virov</a></figcaption>
       </figure>
     </div>
-    <div class="cta-line rz"><p>Na vaši lokaciji so lahko odstopanja drugačna. Zato je smiselno spremljati dejanske meritve.</p>
-      <a class="btn" href="#povprasevanje" data-cta="napoved">Želim spremljati vreme na svoji lokaciji</a></div>
   </div></section>'''
 
 
@@ -387,34 +372,41 @@ def prag_html(series):
             bars.append('<i class="na"></i>')
         else:
             h = 14 + (t - lo) / (hi - lo) * 86
-            bars.append(f'<i style="--h:{h:.0f}%" data-t="{t}" title="{fmt_date(d)}: {sl(t)} °C"></i>')
+            pom = ' class="pom"' if d[5:7] in ("04", "05") else ""
+            bars.append(f'<i style="--h:{h:.0f}%" data-t="{t}"{pom} title="{fmt_date(d)}: {sl(t)} °C"></i>')
     cnt = sum(1 for t in vals if t <= 0)
+    pom_cnt = sum(1 for d, t in series if t is not None and t <= 0 and d[5:7] in ("04", "05"))
     coldest = min(series, key=lambda x: 99 if x[1] is None else x[1])
     return f'''<div class="calc rz" id="prag-kalk" data-n="{n}">
       <div class="calc-head"><h3>Kolikokrat bi vas postaja opozorila v zadnjih 12 mesecih?</h3>
-      <p>Nastavite mejo, pod katero želite opozorilo. Vsaka črtica predstavlja en dan. Obarvani so dnevi, ko je temperatura dosegla nastavljeno mejo ali padla pod njo.</p></div>
+      <p>Nastavite mejo. Vsaka črtica je en dan na naši postaji; obarvani so dnevi, ko je temperatura padla na mejo ali pod njo.</p></div>
       <div class="calc-ctl"><label for="prag">Opozori me, ko temperatura pade na</label>
         <output id="prag-v" for="prag">0 °C</output>
         <input type="range" id="prag" min="-10" max="5" step="1" value="0" aria-describedby="prag-t prag-hint"></div>
-      <p class="calc-hint" id="prag-hint">Ničla: zmrzal. Osnovna meja za pozebo pri cvetju in mladih poganjkih (okvirno, odvisno od vrste in faze rasti).</p>
-      <div class="calc-res" aria-live="polite"><b id="prag-n">{cnt}</b><span id="prag-t">{dan_word(cnt)} od {n} dni z meritvijo, ko je postaja izmerila 0 °C ali manj.</span></div>
+      <p class="calc-hint" id="prag-hint">Ničla: zmrzal je že tu. Če potrebujete čas za zaščito, nastavite mejo nekaj stopinj višje.</p>
+      <div class="calc-res" aria-live="polite">
+        <div class="res-pom"><b id="prag-s">{pom_cnt}</b><span><span id="prag-sd">{dan_word(pom_cnt)}</span> aprila in maja, ko je pozeba za sadje in trto najbolj nevarna</span></div>
+        <div><b id="prag-n">{cnt}</b><span id="prag-t">{dan_word(cnt)} od {n} dni z meritvijo, ko je postaja izmerila 0 °C ali manj</span></div></div>
       <div class="noci" id="noci" aria-hidden="true">{"".join(bars)}</div>
       <div class="noci-os"><span>{fmt_date(series[0][0])}</span><span>najhladnejša: {sl(min(vals))} °C ({fmt_date(coldest[0])})</span><span>{fmt_date(series[-1][0])}</span></div>
-      <p class="fine">Meritev postaje IREICA1 v Rečici ob Savinji (dnevni minimum, {fmt_date_y(series[0][0])} do {fmt_date_y(series[-1][0])}, {n} dni z meritvijo). To je zgodovina ene konkretne postaje: na vašem polju bo število opozoril drugačno, ravno zato je smiselna lastna postaja. Brez meritve na lokaciji tega ne veste.</p>
+      <p class="fine">Meritev postaje IREICA1 v Rečici ob Savinji (dnevni minimum, {fmt_date_y(series[0][0])} do {fmt_date_y(series[-1][0])}, {n} dni z meritvijo). Na vaši lokaciji bo število drugačno.</p>
       <div><a class="btn" href="#povprasevanje" data-cta="kalkulator">Želim takšna opozorila na svoji lokaciji</a></div>
     </div>'''
 
 
+# Opozorilo pride ob IZMERJENI meji (Filip, 25. 12. 2026), ne iz napovedi. Meja v primeru je zato 2 °C:
+# ob 00.40 pride opozorilo, ničla pa šele ob 02.10, torej ostane čas za zaščito.
+NOC_MEJA = 2
 NOC = [("21.00", "moon", "Večer", "Napoved obeta jasno noč, najnižja temperatura naj bi ostala nad ničlo."),
-       ("00.40", "thermo", "Ohlajanje", "Postaja na vašem polju beleži, da zrak pada hitreje, kot je napovedano."),
-       ("02.10", "bell", "Opozorilo", "Temperatura doseže mejo, ki ste jo nastavili. Telefon zavibrira."),
-       ("02.25", "flame", "Ukrep", "Zaščito (škropljenje, ogrevanje, kritje) vklopite, ko je še čas."),
+       ("00.40", "bell", "Opozorilo", "Postaja izmeri 2 °C, kolikor je meja, ki ste jo nastavili. Telefon zavibrira."),
+       ("00.55", "flame", "Ukrep", "Vklopite zaščito: škropljenje, ogrevanje ali kritje."),
+       ("02.10", "thermo", "Ničla", "Temperatura na polju pade pod ničlo. Zaščita že teče."),
        ("07.30", "dash", "Pregled", "Zjutraj vidite, kdaj je padlo in kako dolgo je trajalo.")]
 ICONS["moon"] = "M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"
 
 
 # Ilustrativna krivulja noči (ni meritev): ura od 21.00 (h) in temperatura (°C). Napoved ostane nad ničlo,
-# meritev na polju pade pod mejo ob 02.10.
+# meritev na polju doseže mejo 2 °C ob 00.40 in ničlo ob 02.10.
 NOC_MERITEV = [(0, 4.2), (2.0, 3.0), (3.67, 2.0), (5.17, 0.0), (6.8, -1.6), (8.5, -2.4), (9.8, -1.2), (10.5, 0.2)]
 NOC_NAPOVED = [(0, 4.4), (2.0, 3.6), (3.67, 3.0), (5.17, 2.4), (6.8, 1.9), (8.5, 1.5), (9.8, 1.9), (10.5, 2.4)]
 
@@ -438,32 +430,34 @@ def noc_svg():
     act = [(X(h), Y(t)) for h, t in NOC_MERITEV]
     fc = [(X(h), Y(t)) for h, t in NOC_NAPOVED]
     out = [f'<svg class="noc-svg" viewBox="0 0 {W} {H}" role="img" aria-label="Ilustrativen potek temperature od 21.00 do 7.30: '
-           f'napoved ostane nad ničlo, meritev na polju pade pod nastavljeno mejo ob 2.10 in doseže najnižjo vrednost okoli 5.30.">']
+           f'napoved ostane nad ničlo, meritev na polju doseže nastavljeno mejo 2 °C ob 0.40, ničlo ob 2.10 in najnižjo vrednost okoli 5.30.">']
     for t in (-4, -2, 0, 2, 4, 6):
         out.append(f'<line x1="{L}" x2="{W - R}" y1="{Y(t):.1f}" y2="{Y(t):.1f}" class="{"nz" if t == 0 else "ng"}"/>'
                    f'<text x="{L - 8}" y="{Y(t) + 4:.1f}" text-anchor="end" class="nt">{sl(t, 0, True) if t else "0"}</text>')
-    # območje pod mejo (od presečišča do 07.30), samo ponazoritev
+    # območje pod ničlo (od presečišča do 07.30), samo ponazoritev
     x0 = X(5.17)
-    area = f"M{x0:.1f},{Y(0):.1f} " + " ".join(f"L{x:.1f},{min(y, Y(0)):.1f}" for x, y in act[3:]) + f" L{act[-1][0]:.1f},{Y(0):.1f} Z"
+    area = f"M{x0:.1f},{Y(0):.1f} " + " ".join(f"L{x:.1f},{max(y, Y(0)):.1f}" for x, y in act[3:]) + f" L{act[-1][0]:.1f},{Y(0):.1f} Z"
     out.append(f'<path d="{area}" class="na"/>')
     out.append(f'<path d="{_smooth(fc)}" class="nf"/>')
     out.append(f'<path d="{_smooth(act)}" class="nm"/>')
     for h, lab in ((0, "21.00"), (3.67, "00.40"), (5.17, "02.10"), (10.5, "07.30")):
         out.append(f'<text x="{X(h):.1f}" y="{H - 10}" text-anchor="{"end" if h == 10.5 else ("start" if h == 0 else "middle")}" class="nt">{lab}</text>')
-    out.append(f'<circle cx="{X(3.67):.1f}" cy="{Y(2.0):.1f}" r="5" class="nd"/>')
-    out.append(f'<circle cx="{X(5.17):.1f}" cy="{Y(0):.1f}" r="9" class="nb"/><circle cx="{X(5.17):.1f}" cy="{Y(0):.1f}" r="4.5" class="nb2"/>')
-    out.append(f'<text x="{X(5.17) + 14:.1f}" y="{Y(0) - 12:.1f}" class="nl">02.10 opozorilo</text>')
+    ym = Y(NOC_MEJA)
+    out.append(f'<line x1="{L}" x2="{W - R}" y1="{ym:.1f}" y2="{ym:.1f}" class="nmj"/>')
+    out.append(f'<circle cx="{X(5.17):.1f}" cy="{Y(0):.1f}" r="5" class="nd"/>')
+    out.append(f'<circle cx="{X(3.67):.1f}" cy="{ym:.1f}" r="9" class="nb"/><circle cx="{X(3.67):.1f}" cy="{ym:.1f}" r="4.5" class="nb2"/>')
+    out.append(f'<text x="{X(3.67) - 12:.1f}" y="{ym + 24:.1f}" text-anchor="end" class="nl">00.40 opozorilo</text>')
     out.append(f'<text x="{W - R}" y="{Y(NOC_NAPOVED[-1][1]) - 8:.1f}" text-anchor="end" class="nl nlf">napoved</text>')
     out.append(f'<text x="{X(8.5):.1f}" y="{Y(-2.4) + 20:.1f}" text-anchor="middle" class="nl nlm">meritev na polju</text>')
-    out.append(f'<text x="{L + 4}" y="{Y(0) + 15:.1f}" class="nt nmeja">vaša meja 0\u00a0°C</text>')
+    out.append(f'<text x="{L + 4}" y="{ym - 7:.1f}" class="nt nmeja">vaša meja {NOC_MEJA}\u00a0°C</text>')
     out.append('</svg>')
     return "".join(out)
 
 
-NOTIF_HTML = '''<div class="notif" role="img" aria-label="Primer obvestila na zaslonu telefona: opozorilo pred pozebo">
+NOTIF_HTML = '''<div class="notif" role="img" aria-label="Primer obvestila na zaslonu telefona: opozorilo ob meji 2 °C">
       <span class="notif-app"><img src="/logo.svg" alt="" width="18" height="18">Meteorec <i>zdaj</i></span>
       <b>Opozorilo: pozeba</b>
-      <span>Temperatura na vašem polju je padla na 0,0\u00a0°C, vaša meja je 0\u00a0°C. Zaščito vklopite, dokler je še čas.</span>
+      <span>Temperatura na vašem polju je padla na 2,0\u00a0°C, kolikor je vaša meja.</span>
       <small>Primer obvestila, ne meritev</small>
     </div>'''
 
@@ -477,7 +471,7 @@ def noc_html():
     <h2 class="rz" id="h-noc">Ena noč na vašem polju</h2>
     <p class="rz">Izmišljen primer, kako lahko poteka noč s pozebo. Ure in vrednosti so ponazoritev, ne meritev.</p>
     <div class="noc-top rz">
-      <figure class="noc-fig">{noc_svg()}<figcaption>Ilustrativna shema: napoved pravi, da bo noč ostala nad ničlo, postaja na polju pa izmeri drugače.</figcaption></figure>
+      <figure class="noc-fig">{noc_svg()}<figcaption>Ilustrativna shema: po napovedi temperatura ostane nad ničlo, postaja na polju pa izmeri zmrzal.</figcaption></figure>
       {NOTIF_HTML}
     </div>
     <ol class="noc" id="noc-list">{items}</ol>
@@ -492,7 +486,7 @@ PARTS = [
     dict(id="dez", name="Dežemer", x=74, y=53, kind="osnovno",
          text="Meri količino in jakost padavin. Za betoniranje, košnjo, obiranje in odločitve o termenu del."),
     dict(id="temp", name="Temperatura in vlaga", x=28, y=44, kind="osnovno",
-         text="Senzor v zaščitnem ohišju meri temperaturo in vlago zraka. Iz tega izračunamo tudi rosišče, osnovo za opozorilo pred pozebo."),
+         text="Senzor v zaščitnem ohišju meri temperaturo in vlago zraka. Iz tega izračunamo tudi rosišče, ki pomaga oceniti nevarnost slane."),
     dict(id="sonce", name="Sončna celica", x=48, y=75, kind="osnovno",
          text="Napaja postajo tam, kjer ni vtičnice. Način napajanja izberemo po ogledu lokacije."),
     dict(id="zbiralnik", name="Zbiralnik podatkov", x=None, y=None, kind="osnovno",
@@ -543,10 +537,6 @@ def shema_html():
 </section>'''
 
 
-def izjava_html():
-    return '''<section class="band band-yellow" aria-label="Sporočilo"><div class="wrap"><p class="izjava rz">Napoved ne pozna vašega polja. <span>Postaja ga pozna.</span></p></div></section>'''
-
-
 def first_year(p):
     """Enkratna cena + 12 mesečnih naročnin (brez DDV, povezava WiFi). Sim pribitek doda JS."""
     return p["once"] + 12 * p["month"]
@@ -575,7 +565,6 @@ def package_card(p):
     return f'''      <article class="{cls}" id="paket-{p["id"]}">
         {flag}<h3>{e(p["name"])}</h3>
         <p class="for">{e(p["who"])}</p>
-        <div class="conn" data-conn>Povezava: WiFi</div>
         <ul>{items}</ul>
         {price_block(p)}
         <a class="btn {"" if p["id"] == "pro" else "btn-ghost"}" href="#povprasevanje" data-paket="{p["id"]}" aria-label="Izberem paket {e(p["name"])}">Izberem paket {e(p["name"])}</a>
@@ -594,23 +583,13 @@ def case_card(c):
           <h3>{ic(CASE_ICON[c["id"]], "ic-t")}{e(c["title"])}</h3>
           <p>{e(c["text"])}</p>
           <ul class="tags" aria-label="Kaj spremljate">{tags}</ul>
-          <div class="case-links"><a class="link" href="{seg_url(SEG_BY_SLUG[c["page"]])}">Več za {e(SEG_BY_SLUG[c["page"]].get("za") or SEG_BY_SLUG[c["page"]]["nav"].lower())} {ARROW}</a>
-          <a class="link link-sec" href="#povprasevanje" data-segment="{c["id"]}">Pridobite ponudbo</a></div>
+          <a class="link" href="{seg_url(SEG_BY_SLUG[c["page"]])}" data-segment="{c["id"]}">Več za {e(SEG_BY_SLUG[c["page"]].get("za") or SEG_BY_SLUG[c["page"]]["nav"].lower())} {ARROW}</a>
         </div>
       </article>'''
 
 
 PLUS = ('<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M12 5v14" fill="none" stroke="currentColor" '
         'stroke-width="2.2" stroke-linecap="round"/></svg>')
-
-MARQUEE = ["Kmetije", "Sadovnjaki", "Vinogradi", "Hmeljarji", "Čebelarji", "Kampi", "Turizem", "Gostinstvo",
-           "Gradbeništvo", "Občine", "Komunala", "Zimska služba", "Prireditve", "Športni klubi"]
-
-
-def marquee_html():
-    """Statičen nabor dejavnosti (drseči trak je bil odstranjen: gibanje brez prodajne vrednosti, na telefonu moteče)."""
-    return "".join(f"<li>{e(m)}</li>" for m in MARQUEE)
-
 
 def faq_items(items=None):
     return "\n".join(
@@ -675,7 +654,7 @@ PHONE_HTML = f'''<div class="phone is-sample" id="phone" role="img" aria-label="
             <div class="ph-t t-dew"><span>Rosišče</span><b id="ph-dew">{SAMPLE["dew"]}</b></div>
             <div class="ph-t t-gust"><span>Sunki</span><b id="ph-gust">{SAMPLE["gust"]}</b></div>
           </div>
-          <div class="ph-alert" id="ph-alert"><span class="ph-tag">Primer opozorila</span><b id="ph-al-t">Pozeba ponoči</b><span id="ph-al-b">Temperatura bo padla pod vašo mejo. Ukrepajte pravočasno.</span></div>
+          <div class="ph-alert" id="ph-alert"><span class="ph-tag">Primer opozorila</span><b id="ph-al-t">Pozeba</b><span id="ph-al-b">Izmerjena temperatura je padla na vašo mejo, 2 °C.</span></div>
         </div>
       </div>'''
 
@@ -739,8 +718,8 @@ def vat_note():
 
 
 def packages_html(intro=None):
-    intro = intro or ("Najprej povezava: postaja potrebuje pot do interneta. Kjer imate WiFi, je preprosto. Kjer ga nimate, "
-                      "uporabimo mobilni internet. Spremembe se takoj vidijo v vseh paketih.")
+    intro = intro or ("Postaja potrebuje povezavo z internetom. Izberite, ali je na lokaciji WiFi, in cene se prilagodijo."
+                      "")
     return f'''  <section class="band"><div class="wrap sec" id="paketi" aria-labelledby="h-paketi">
     <h2 class="rz" id="h-paketi">Izberite paket ali ga sestavimo skupaj</h2>
     <p>{e(intro)}</p>
@@ -777,9 +756,6 @@ def faq_html(items=None):
     <div class="faq">
 {faq_items(items)}
     </div>
-    <div class="faq-cta rz"><h3>Še vedno niste prepričani, kateri paket potrebujete?</h3>
-      <p>Povejte nam, kaj potrebujete. Pomagali vam bomo izbrati pravo rešitev.</p>
-      <a class="btn" href="#povprasevanje" data-cta="faq">Pogovorimo se o vaši lokaciji</a></div>
   </div></section>
 
 '''
@@ -787,11 +763,11 @@ def faq_html(items=None):
 
 def proof_html():
     return f'''  <section class="band band-alt"><div class="wrap sec proof" id="dokaz" aria-labelledby="h-dokaz">
-    <h2 class="rz" id="h-dokaz">Zakaj nam zaupati</h2>
+    <h2 class="rz" id="h-dokaz">Svojo postajo imamo od leta 2019</h2>
     <div class="proof-grid">
       <div class="proof-text">
         <ul class="facts">
-          <li>{CHECK}<span>Od leta 2019 imamo lastno postajo IREICA1 v Rečici ob Savinji (366 m, 46,3258° N, 14,9211° E).</span></li>
+          <li>{CHECK}<span>Postaja IREICA1 stoji v Rečici ob Savinji. Novo meritev pošlje vsakih 5 minut.</span></li>
           <li>{CHECK}<span>Imamo več let meritev in sistem, ki napovedi ARSO, Open-Meteo in Yr.no primerja z izmerjenimi vrednostmi.</span></li>
           <li>{CHECK}<span>Isto delo, ki ga opravljamo za svojo postajo, opravimo za vašo: postavitev, nastavitev in spremljanje delovanja.</span></li>
         </ul>
@@ -874,7 +850,7 @@ def bottom_html(cfg):
 '''
 
 
-def hero_html(tag, old, words, lead, cta2, img, w, h, alt, crumb=None, seg=None):
+def hero_html(old, words, lead, img, w, h, alt, crumb=None, seg=None):
     """Hero. words = (navadni del, označeni del); H1 se animira po besedah, kot na glavni strani."""
     plain, marked = words
     i = 0
@@ -892,13 +868,11 @@ def hero_html(tag, old, words, lead, cta2, img, w, h, alt, crumb=None, seg=None)
   <div class="wrap hero-grid">
     <div class="hero-text">
       {f'<p class="crumbs"><a href="{URL}">Za podjetja</a> <span aria-hidden="true">/</span> {e(crumb)}</p>' if crumb else ""}
-      <p class="tag">{e(tag)}</p>
       <p class="old">{e(old)}</p>
       <h1 id="h1">{h1}</h1>
       <p class="lead">{e(lead)}</p>
       <div class="row">
         <a class="btn btn-hero" href="#povprasevanje" data-cta="hero">Pridobite ponudbo</a>
-        <a class="btn btn-line" href="{cta2[0]}" data-cta="hero-paketi">{e(cta2[1])}</a>
         <a class="btn btn-line" href="/podjetja/demo/{f"?segment={seg}" if seg else ""}" data-cta="hero-demo">Preizkusite demo</a>
       </div>
       <ul class="trust" aria-label="Zakaj Meteorec">{trust_html()}</ul>
@@ -906,8 +880,6 @@ def hero_html(tag, old, words, lead, cta2, img, w, h, alt, crumb=None, seg=None)
     <div class="hero-art" aria-hidden="false">
       <figure class="hero-ph"><img src="/podjetja/img/{img}.webp" alt="{e(alt)}" width="{w}" height="{h}" fetchpriority="high" decoding="async"><figcaption>Ilustracija</figcaption></figure>
       {PHONE_HTML}
-      <div class="chip chip-a" id="chip-live" aria-hidden="true"><span class="dot"></span><span id="chip-live-t">Primer prikaza</span></div>
-      <div class="chip chip-b" aria-hidden="true">Opozorila na telefon</div>
     </div>
   </div>
 </section>
@@ -921,37 +893,31 @@ def demo_teaser(seg=None):
 
 def build_main():
     cfg = cfg_json()
-    head = page_head(TITLE, DESC, URL, "index, follow, max-image-preview:large", og_title="Vreme na vašem polju",
+    head = page_head(TITLE, DESC, URL, "index, follow, max-image-preview:large", og_title="Vreme točno pri vas",
                      extra=schema_blocks())
     series, errs = load_data()
     c0 = CASES[0]
-    return head + "<body>\n" + top_html(
-        [("#primeri", "Primeri"), ("/podjetja/demo/", "Demo"), ("#pozeba", "Dokaz"), ("#paketi", "Paketi"), ("#faq", "Vprašanja")],
-        [("#primeri", "Primeri"), ("/podjetja/demo/", "Demo"), ("#paketi", "Paketi"), ("#kako", "Kako poteka"), ("#faq", "Vprašanja")]) + f'''<main id="vsebina">
-''' + hero_html("METEOREC ZA PODJETJA", "Vreme v sosednji dolini.", ("Vreme na", "vašem polju."),
-                  "Vaša lastna vremenska postaja z meritvami na vaši lokaciji in opozorili na telefon. Postavimo jo, nastavimo in predamo. Manj tveganja, boljše odločitve.",
-                  ("#paketi", "Oglejte si pakete"), c0["img"], c0["w"], c0["h"], c0["alt"]) + f'''<div class="stats"><ul class="wrap stats-list">{stats_html()}</ul></div>
-
-  <div class="dej"><div class="wrap"><p class="dej-lbl">Za koga</p><ul class="dej-list" aria-label="Za koga je postaja">{marquee_html()}</ul></div></div>
-
-  <section class="band"><div class="wrap sec" id="primeri" aria-labelledby="h-primeri">
+    nav = [("/podjetja/demo/", "Demo"), ("#primeri", "Dejavnosti"), ("#pozeba", "Dokaz"), ("#paketi", "Paketi"), ("#faq", "Vprašanja")]
+    return head + "<body>\n" + top_html(nav, nav) + '<main id="vsebina">\n' + hero_html(
+        "Vreme v sosednji dolini.", ("Vreme točno", "pri vas."),
+        "Na vaši lokaciji postavimo vremensko postajo in poskrbimo za njeno delovanje. Vi vidite meritve, v paketu Pro pa vas telefon opozori, ko vreme doseže vašo mejo.",
+        c0["img"], c0["w"], c0["h"], c0["alt"]) + demo_teaser() + f'''  <section class="band"><div class="wrap sec" id="primeri" aria-labelledby="h-primeri">
     <h2 class="rz" id="h-primeri">Kaj vam postaja pove v vaši dejavnosti</h2>
-    <p>Izberite dejavnost, ki je najbližja vaši. Postajo prilagodimo tistemu, kar morate spremljati, izbira pa gre v povpraševanje.</p>
     <div class="grid cases">
 {chr(10).join(case_card(c) for c in CASES)}
+      <article class="card case case-drugo rz"><div class="case-body"><h3>Druga dejavnost?</h3>
+        <p>Vinograd, čebelnjak, prireditev, športni klub: povejte, kaj morate spremljati, in postajo prilagodimo.</p>
+        <a class="link" href="#povprasevanje" data-cta="druga-dejavnost">Opišite svojo lokacijo {ARROW}</a></div></article>
     </div>
     <p class="fine illus-note">{e(ILLUS_NOTE)}</p>
   </div></section>
 
-{demo_teaser()}  {izjava_html()}
-
   {napoved_html(errs)}
 
-  <section class="band band-alt" id="prag-sekcija"><div class="wrap sec">{prag_html(series)}</div></section>
+  <section class="band band-alt" id="prag-sekcija"><div class="wrap sec">{prag_html(series)}
+    <p class="rz"><a class="link" href="/podjetja/kmetije/#noc">Poglejte, kako poteka noč s pozebo {ARROW}</a></p></div></section>
 
-  {noc_html()}
-
-''' + proof_html() + shema_html() + "\n" + packages_html() + steps_html() + faq_html() + form_html() + "</main>\n" + bottom_html(cfg)
+''' + packages_html() + shema_html() + "\n" + steps_html() + proof_html() + faq_html() + form_html() + "</main>\n" + bottom_html(cfg)
 
 
 # ── Podstrani po dejavnostih (/podjetja/kmetije/ …) ───────────────────────────────────────────
@@ -963,11 +929,11 @@ SEG_PAGES = [
          title="Vremenska postaja za kmetijo in sadovnjak",
          desc="Lastna vremenska postaja za kmetijo, sadovnjak in vinograd: pozeba, veter, dež in vlaga tal na vaši lokaciji, opozorilo na telefon.",
          audience="Kmetije, sadjarji, vinogradniki",
-         tag="METEOREC ZA KMETIJE IN SADOVNJAKE", old="Napoved za dolino.", words=("Vreme na", "vašem nasadu."),
+         old="Napoved za dolino.", words=("Vreme na", "vašem nasadu."),
          lead="Lastna vremenska postaja na njivi, v sadovnjaku ali vinogradu: pozeba, veter, dež in vlaga tal na vaši lokaciji, ne v sosednji dolini. Opozorilo na telefon, ko temperatura doseže vašo mejo.",
          h2="Kaj vam postaja pove na kmetiji",
          intro="Pozeba je lokalna: kotanja je lahko hladnejša od bližnjega pobočja. Zato odločitev o zaščiti temelji na meritvi pri vas.",
-         odl=[("snow", "Pozeba", "Opozorilo, ko temperatura na vašem nasadu pade na mejo, ki ste jo nastavili. Zaščito (škropljenje, ogrevanje, kritje) vklopite, dokler je še čas.", "Pro"),
+         odl=[("snow", "Pozeba", "Opozorilo, ko temperatura na vašem nasadu pade na mejo, ki ste jo nastavili. Zaščita (škropljenje, ogrevanje, kritje) potrebuje čas, zato mejo nastavite nekaj stopinj nad ničlo.", "Pro"),
               ("hail", "Nevihte in veter", "Opozorilo na telefon za veter in nevihto (Pro), senzor strel (Premium). Toče postaja ne zazna in je ne napove.", "Pro, Premium"),
               ("drop", "Vlaga tal", "Dva senzorja vlage tal sta del paketa Premium. Pomagata pri odločitvah o namakanju in vstopu na zemljišče.", "Premium"),
               ("wind", "Veter in dež pri delu", "Meteorološko okno za nanos sredstev, košnjo in obiranje: veter in padavine na vaši lokaciji. Etiketa sredstva in navodila ostajajo vaša odgovornost.", "Osnovni, Pro")],
@@ -985,7 +951,7 @@ SEG_PAGES = [
          title="Vremenska postaja za kamp, turizem in gostinstvo",
          desc="Vremenska postaja za kamp, glamping in gostinstvo: nevihta, veter, dež in višina vode na vaši lokaciji, opozorilo na telefon, vreme na spletni strani.",
          audience="Kampi, turistične kmetije, gostinstvo",
-         tag="METEOREC ZA TURIZEM IN GOSTINSTVO", old="Vreme po občutku.", words=("Vreme v", "vašem kampu."),
+         old="Vreme po občutku.", words=("Vreme v", "vašem kampu."),
          lead="Vremenska postaja v vašem kampu, na terasi ali ob prizorišču: veter, dež in nevihte na lokaciji, opozorilo na telefon in trenutno vreme na vaši spletni strani.",
          h2="Kaj vam postaja pove pri turizmu",
          intro="Za gosta ni pomembno vreme v dolini, ampak pri vas. Odločitev o terasi, izletu ali prireditvi temelji na meritvi na vaši lokaciji.",
@@ -1005,7 +971,7 @@ SEG_PAGES = [
          title="Vremenska postaja za gradbišče",
          desc="Vremenska postaja za gradbišče: veter, dež, temperatura in mraz na lokaciji, opozorilo na telefon, napajanje s sončno celico.",
          audience="Gradbena podjetja, izvajalci del",
-         tag="METEOREC ZA GRADBENIŠTVO", old="Vreme z druge strani doline.", words=("Vreme na", "vašem gradbišču."),
+         old="Vreme z druge strani doline.", words=("Vreme na", "vašem gradbišču."),
          lead="Vremenska postaja na gradbišču: veter, dež in temperatura tam, kjer delate, in opozorilo na telefon, ko dosežete mejo, ki jo določite. Beton ne čaka na napačno napoved.",
          h2="Kaj vam postaja pove na gradbišču",
          intro="Gradbišče je pogosto na izpostavljeni točki, kjer se vreme razlikuje od napovedi za mesto. Postaja pokaže, kaj se dogaja pri vas.",
@@ -1025,7 +991,7 @@ SEG_PAGES = [
          title="Vremenska postaja za občino in javne ustanove",
          desc="Vremenska postaja za občino in javne ustanove: neurja, veter in dež, opozorilo na telefon in vtičnik za občinsko spletno stran.",
          audience="Občine, javne ustanove, organizatorji prireditev",
-         tag="METEOREC ZA OBČINE IN PRIREDITVE", old="Vreme za celo regijo.", words=("Vreme v", "vaši občini."),
+         old="Vreme za celo regijo.", words=("Vreme v", "vaši občini."),
          lead="Vremenska postaja za občino ali javno ustanovo: neurja, veter in dež na vašem območju, opozorilo na telefon in vtičnik z vremenom za občinsko spletno stran.",
          h2="Kaj vam postaja pove v občini",
          intro="Prebivalci in služba, ki odloča o prireditvah in zaščiti, potrebujejo meritev za svoj kraj, ne za regijo. Uradna opozorila ostanejo pri ARSO in URSZR, postaja pa pokaže razmere pri vas.",
@@ -1045,7 +1011,7 @@ SEG_PAGES = [
          title="Vremenska postaja za hmeljišče",
          desc="Vremenska postaja za hmeljišče: pozeba, veter na žičnicah, dež, vlaga in nevihte na vaši lokaciji, opozorilo na telefon.",
          audience="Hmeljarji, pridelovalci hmelja",
-         tag="METEOREC ZA HMELJARJE", old="Napoved za dolino.", words=("Vreme na", "vašem hmeljišču."),
+         old="Napoved za dolino.", words=("Vreme na", "vašem hmeljišču."),
          lead="Lastna vremenska postaja na hmeljišču: pozeba, veter, dež in vlaga tam, kjer rastejo vaši hmeljevi nasadi, ne v sosednji dolini. Opozorilo na telefon, ko dosežete mejo, ki jo nastavite.",
          h2="Kaj vam postaja pove na hmeljišču",
          intro="Hmeljišče je visoko in razpotegnjeno, vreme pa se od parcele do parcele razlikuje. Odločitev o ukrepu temelji na meritvi pri vas.",
@@ -1068,7 +1034,7 @@ SEG_PAGES = [
          title="Vremenska postaja za komunalo in javne službe",
          desc="Vremenska postaja za komunalo in javne službe: neurja, veter, dež in mraz v kraju, opozorilo na telefon, vreme na spletni strani.",
          audience="Komunalna podjetja, javne službe, vzdrževalci",
-         tag="METEOREC ZA KOMUNALO IN JAVNE SLUŽBE", old="Vreme za celo regijo.", words=("Vreme v", "vašem kraju."),
+         old="Vreme za celo regijo.", words=("Vreme v", "vašem kraju."),
          lead="Vremenska postaja za komunalno podjetje ali javno službo: neurja, veter, dež in mraz v kraju, kjer delate, in opozorilo na telefon, ko dosežete mejo, ki jo določite.",
          h2="Kaj vam postaja pove v komunali",
          intro="Služba, ki odloča o odzivu, potrebuje meritev za svoj kraj, ne za regijo. Uradna opozorila ostanejo pri ARSO in URSZR, postaja pa pokaže razmere pri vas.",
@@ -1090,7 +1056,7 @@ SEG_PAGES = [
          title="Vremenska postaja za zimsko službo in ceste",
          desc="Vremenska postaja za zimsko službo in vzdrževanje cest: temperatura, rosišče, padavine in veter na odseku, opozorilo na telefon.",
          audience="Izvajalci zimske službe, vzdrževalci cest",
-         tag="METEOREC ZA ZIMSKO SLUŽBO", old="Poledica brez opozorila.", words=("Mraz in padavine na", "vašem odseku."),
+         old="Poledica brez opozorila.", words=("Mraz in padavine na", "vašem odseku."),
          lead="Vremenska postaja ob cesti, ki jo vzdržujete: temperatura, rosišče, padavine in veter na odseku in opozorilo na telefon, ko dosežete mejo, ki jo določite. Postaja meri zrak, ne cestišča.",
          h2="Kaj vam postaja pove pri zimski službi",
          intro="Razmere se z višino in lego odseka razlikujejo. Postaja pokaže, kaj meri na izbrani točki; odločitev o posipu in pluženju ostaja vaša.",
@@ -1129,7 +1095,7 @@ def decisions_html(sg):
     <p>{e(sg["intro"])}</p>
     <div class="grid decs">{cards}</div>
     {primer}
-    <p class="fine illus-note">Pri vsakem področju je navedeno, v katerem paketu je. Opozorila so pomoč pri odločanju, ne uradno opozorilo.</p>
+    <p class="fine illus-note">Pri vsakem področju je navedeno, v katerem paketu je. Opozorila so pomoč pri odločanju, ne uradno opozorilo. {e(ILLUS_NOTE)}</p>
   </div></section>
 
 '''
@@ -1169,12 +1135,11 @@ def build_segment(sg):
     nav = [(URL, "Za podjetja"), ("#odlocitve", "Kaj spremljate"), (f"/podjetja/demo/?segment={sg['seg']}", "Demo")] + ([("#pozeba", "Dokaz")] if sg.get("dokaz") else []) + \
         [("#paketi", "Paketi"), ("#faq", "Vprašanja")]
     body = ("<body>\n" + top_html(nav, nav) + '<main id="vsebina">\n'
-            + hero_html(sg["tag"], sg["old"], sg["words"], sg["lead"], ("#paketi", "Oglejte si pakete"),
+            + hero_html(sg["old"], sg["words"], sg["lead"],
                         *hero_img(case), crumb=sg["nav"], seg=sg["seg"])
             + decisions_html(sg) + demo_teaser(sg["seg"]) + dok
-            + proof_html() + (shema_html() + "\n" if sg.get("dokaz") else "")
-            + f'  <p class="wrap fine illus-note">{e(ILLUS_NOTE)}</p>\n\n'
-            + packages_html() + steps_html() + faq_html(faq) + others_html(sg) + form_html() + "</main>\n"
+            + packages_html() + (shema_html() + "\n" if sg.get("dokaz") else "") + steps_html() + proof_html()
+            + faq_html(faq) + others_html(sg) + form_html() + "</main>\n"
             + bottom_html(cfg_json(sg["seg"], case["dej"])))
     return head + body
 

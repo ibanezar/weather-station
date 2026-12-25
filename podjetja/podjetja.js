@@ -90,9 +90,9 @@
     }, { passive: true });
   }
 
-  var ALERTS = [['Pozeba ponoči', 'Temperatura bo padla pod vašo mejo. Ukrepajte pravočasno.'],
-    ['Veter nad mejo', 'Sunki presegajo vrednost, ki ste jo nastavili.'],
-    ['Nevihta se bliža', 'Opozorilo pred strelami in točo na vaši lokaciji.']];
+  var ALERTS = [['Pozeba', 'Izmerjena temperatura je padla na vašo mejo, 2\u00a0°C.'],
+    ['Veter nad mejo', 'Izmerjeni sunki presegajo vrednost, ki ste jo nastavili.'],
+    ['Strele v okolici', 'Senzor strel je zaznal nevihto v okolici.']];
   var al = $('#ph-alert'), ai = 0;
   if (al && !malo) setInterval(function () {
     if (!heroVisible || document.hidden) return;
@@ -116,10 +116,11 @@
   if (prag) {
     var bars = $$('#noci i[data-t]'), total = bars.length, prvic = true, shown = null, tw = 0;
     var znak = function (th) { return (th > 0 ? '+' : th < 0 ? '\u2212' : '') + Math.abs(th) + '\u00a0°C'; };
+    var dan = function (n) { return n % 100 === 1 ? 'dan' : n % 100 === 2 ? 'dneva' : 'dni'; };
     var HINT = function (th) {
       if (th >= 3) return 'Zgodnje opozorilo: ob jasni mirni noči je lahko pri tleh že slana, tudi ko zrak kaže nekaj stopinj nad ničlo.';
       if (th >= 1) return 'Meja tik nad ničlo: opozorilo, ko se zrak približuje zmrzali (okvirno, odvisno od vrste in faze rasti).';
-      if (th === 0) return 'Ničla: zmrzal. Osnovna meja za pozebo pri cvetju in mladih poganjkih (okvirno, odvisno od vrste in faze rasti).';
+      if (th === 0) return 'Ničla: zmrzal je že tu. Če potrebujete čas za zaščito, nastavite mejo nekaj stopinj višje.';
       if (th >= -2) return 'Zmrzal pod ničlo: poškodbe cvetov in mladih poganjkov so že mogoče, odvisno od vrste in faze rasti.';
       return 'Huda zmrzal: meja, pri kateri nastane škoda tudi na odpornejših rastlinah (okvirno).';
     };
@@ -131,10 +132,11 @@
       (function step(t) { var k = Math.min(1, (t - t0) / dur); el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))); if (k < 1) tw = requestAnimationFrame(step); })(t0);
     };
     var osvezi = function () {
-      var th = +prag.value, c = 0;
-      bars.forEach(function (b) { var on = +b.getAttribute('data-t') <= th; b.classList.toggle('on', on); if (on) c++; });
+      var th = +prag.value, c = 0, sp = 0;
+      bars.forEach(function (b) { var on = +b.getAttribute('data-t') <= th; b.classList.toggle('on', on); if (on) { c++; if (b.classList.contains('pom')) sp++; } });
+      $('#prag-s').textContent = sp; $('#prag-sd').textContent = dan(sp);
       $('#prag-v').textContent = znak(th); tween(c);
-      $('#prag-t').textContent = (c % 100 === 1 ? 'dan' : c % 100 === 2 ? 'dneva' : 'dni') + ' od ' + total + ' dni z meritvijo, ko je postaja izmerila ' + znak(th) + ' ali manj.';
+      $('#prag-t').textContent = dan(c) + ' od ' + total + ' dni z meritvijo, ko je postaja izmerila ' + znak(th) + ' ali manj';
       $('#prag-hint').textContent = HINT(th);
     };
     prag.addEventListener('input', function () { osvezi(); if (prvic) { prvic = false; track('use_calculator', { threshold: +prag.value }); } });
@@ -190,7 +192,6 @@
     var note = NOTES[v];
     if (v === 'sim' && CFG.showPrices && CFG.sim) note += ' Naš pribitek: ' + eur(CFG.sim.once) + ' enkratno in ' + eur(CFG.sim.month) + ' na mesec (brez podatkovnega paketa).';
     var cn = $('#conn-note'); if (cn) cn.textContent = note;   /* demo nima cenika */
-    $$('[data-conn]').forEach(function (el) { el.textContent = LABELS[v]; });
     $$('[data-sim-add]').forEach(function (el) { el.hidden = v !== 'sim'; });
     $('#h-povezava').value = v;
     renderYear();
@@ -225,7 +226,8 @@
 
   /* ── segment (?segment=kmetija ali #kmetija) ──────────────── */
   var SEG = {};
-  $$('.case').forEach(function (c) { SEG[c.id] = c; });
+  /* samo kartice z id-jem: »Druga dejavnost?« ga nima in bi se ob praznem # izbrala sama (prazno polje v obrazcu) */
+  $$('.case[id]').forEach(function (c) { SEG[c.id] = c; });
   function applySegment(id, scroll) {
     var c = SEG[id]; if (!c) return;
     $$('.case').forEach(function (x) { x.classList.toggle('is-active', x === c); var f = $('.case-flag', x); if (f) f.hidden = x !== c; });
@@ -282,13 +284,13 @@
         ph.classList.remove('is-sample'); ph.classList.add('is-live');
         ph.setAttribute('aria-label', 'Prikaz na telefonu: živa meritev postaje IREICA1 in primer opozorila');
       }
-      put('ph-stn', 'IREICA1 · Rečica'); put('chip-live-t', 'V živo z IREICA1');
-      var dot = $('#chip-live .dot'); if (dot) dot.classList.add('live-dot');
+      put('ph-stn', 'IREICA1 · Rečica');
       if (!t || isNaN(t)) { el.textContent = 'Čas meritve ni znan.'; put('ph-time', 'Čas meritve ni znan'); return; }
       var pad = function (n) { return (n < 10 ? '0' : '') + n; };
       put('ph-time', 'Zadnja meritev ob ' + t.getHours() + '.' + pad(t.getMinutes()));
       var age = (Date.now() - t.getTime()) / 60000;
-      if (age > 40) { put('chip-live-t', 'Zadnja meritev IREICA1'); if (dot) dot.classList.remove('live-dot'); }
+      /* »V živo« piše samo na telefonu, ne na ilustraciji: fotografija ni naša postaja */
+      if (age <= 40) put('ph-stn', 'V živo · IREICA1');
       el.textContent = 'Zadnje branje: ' + t.getDate() + '. ' + (t.getMonth() + 1) + '. ob ' + t.getHours() + '.' + pad(t.getMinutes()) +
         (age > 40 ? ' (podatek je star, postaja trenutno ne pošilja)' : '') + '.';
     }).catch(fail);
