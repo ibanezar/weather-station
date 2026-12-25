@@ -1,0 +1,42 @@
+<!doctype html><meta charset="utf-8"><title>Posnetek /medved/</title><link rel="stylesheet" href="/fonts/fonts.css"><style>body{margin:0;background:#000}</style>
+<canvas id="g"></canvas><canvas id="k"></canvas><canvas id="o"></canvas><canvas id="c"></canvas><script src="/snezak/model.js"></script><script src="/medved/prizor.js"></script><script src="/medved/medved.js"></script>
+<script>
+// Montaža posnetka: isti prizor in isti podatki kot na strani. Poganja jo tools/prvo_sonce_video.mjs --stran tools/medved_video.html.
+// Sličice medveda (000.jpg–158.jpg, tools/medved_izris/pakiraj.py) morajo biti med snemanjem v medved/_par/ (niso v repozitoriju).
+const $ = i => document.getElementById(i), M = window.Medved, P = window.MedvedPrizor, F = '"Space Grotesk",Inter,sans-serif', I = 'Inter,sans-serif', ss = M.ss, cl = M.cl, mix = (a, b, u) => a + (b - a) * u;
+const T0 = 2.4, T1 = 8.2, TU = 11, T2 = 15.2, T3 = 22, LETA = [2025, 2018, 2023, 2026], NL = 2.3, T4 = T3 + LETA.length * NL, T5 = T4 + 5.4, DUR = 42;      // T1: medved zagleda senco (vstop orkestra), T3: karta
+window.DUR = DUR; let Z, S, D, L, zdaj = null, medo; const im = u => new Promise((a, b) => { const i = new Image(); i.onload = () => a(i); i.onerror = () => b(new Error(u)); i.src = u; }), par = {};
+window.ready = (async () => { D = await (await fetch('/medved/leta.json')).json(); L = M.drzava(D); const q = await Promise.all(['/medved/sonce.webp', '/medved/oblak.webp', '/medved/medo.webp', '/prvo-sonce/relief.webp', '/prvo-sonce/visine.webp', '/prvo-sonce/barva.webp', '/medved/ikona-senca.webp', '/medved/ikona-brez.webp'].map(im)); medo = q[2];
+  Z = new P.Prizor($('g'), { sonce: q[0], oblak: q[1] }); S = new P.Karta($('k'), $('o'), D.kraji, { relief: q[3], visine: q[4], barva: q[5], sonceIkona: q[6], oblakIkona: q[7] }); await Promise.all(['700 90px "Space Grotesk"', '600 30px Inter', '500 30px Inter', '700 30px Inter'].map(f => document.fonts.load(f, 'Čž9'))); return 1; })();
+const sl = async n => { n = String(n).padStart(3, '0'); const k = Object.keys(par); if (k.length > 60) delete par[k[0]]; return par[n] ||= await im('/medved/_par/' + n + '.jpg'); };
+const mir = t => 96 + 2 * (Math.floor(((t % 2) + 2) % 2 * 16) % 32), hod = u => cl(Math.round(u * 95), 0, 95);
+const senca = (x, W, H, h, a, dol) => { const g = x.createLinearGradient(0, dol ? H : 0, 0, dol ? H - h : h); g.addColorStop(0, `rgba(10,28,64,${a})`); g.addColorStop(.5, `rgba(10,28,64,${a * .62})`); g.addColorStop(1, 'rgba(10,28,64,0)'); x.fillStyle = g; x.fillRect(0, dol ? H - h : 0, W, h); };
+const pisi = (x, t, X, Y, font, barva, a) => { if (a <= .004) return; x.globalAlpha = a; x.font = font; x.fillStyle = barva; x.textAlign = 'left'; x.fillText(t, X, Y); x.globalAlpha = 1; };
+const slika = c => c.toDataURL('image/jpeg', .95);
+window.risi = async (T, W, H) => {
+  const c = $('c'), x = c.getContext('2d'); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; } x.textBaseline = 'alphabetic'; const p = 64, bel = '#fff', zl = '#ffd766', vel = px => `700 ${px}px ${F}`, N = `600 44px ${I}`;
+  const karta = T >= T3 && T < T4;
+  if (!karta) {
+    let n = null, so, pr, sapa = 0, med = 1;
+    if (T < T2) { so = ss(T1 - .30, T1 + .35, T) * .96 + .02; pr = ss(T0, T1 + 1, T); if (T < T0) med = 0; else if (T < T0 + 4.4) n = hod((T - T0) / 4.4); else if (T < TU) { n = mir(T - T0 - 4.4); sapa = ss(0, 1, T - T0 - 4.4); } else if (T < TU + 3.7) n = hod(1 - (T - TU) / 3.7); else med = 0; }
+    else if (T < T3) { so = .98; pr = .5; const t = T - T2; if (t < .1) med = 0; else if (t < 3.6) n = hod(t / 3.6); else { n = mir(t - 3.6); sapa = 1; } }
+    else { so = T < T5 ? .5 + .48 * Math.sin((T - T4) * 2.1 + 1.4) : .98; pr = T < T5 ? 1 : 1 - .5 * ss(0, 5, T - T5); n = mir(T); sapa = 1; }
+    if (n !== null) Z.slicica(await sl(n)); Z.render({ w: W, h: H, t: T + 40, sonce: so, medved: med, sapa, pr }); x.drawImage(Z.o.cv, 0, 0, W, H); senca(x, W, H, 520, .86);
+  } else {
+    const i = cl(Math.floor((T - T3) / NL), 0, LETA.length - 1); if (zdaj !== i) { S.nastavi(M.polje(D, LETA[i]).map(h => M.senca(h) ? 1 : 0)); zdaj = i; }
+    const kw = W, kh = Math.round(W / P.KAS); S.render({ w: Math.round(kw * 1.0), h: kh, k: 1.9, vel: 52, moj: -1, t: T }); x.fillStyle = '#b7c8df'; x.fillRect(0, 0, W, H); const y = Math.round((H - kh) * .56); x.drawImage(S.o.cv, 0, y, W, kh); x.drawImage(S.ov, 0, y, W, kh);
+    for (const [a, b, d] of [[y, 0, 1], [y + kh, H, 0]]) { const g = x.createLinearGradient(0, d ? a - 1 : a - 90, 0, d ? a + 90 : a + 1); g.addColorStop(d ? 0 : 1, '#b7c8df'); g.addColorStop(d ? 1 : 0, 'rgba(183,200,223,0)'); x.fillStyle = g; x.fillRect(0, d ? a - 1 : a - 90, W, 92); }
+    const tm = '#10264a', v = ss(0, .2, T - T3 - i * NL), d = M.delez(M.polje(D, LETA[i])); pisi(x, 'Svečnica ' + LETA[i], p, 150, vel(96), tm, 1); pisi(x, d + ' %', p - 4, H - 150, vel(168), d >= 50 ? '#b45f00' : tm, v); pisi(x, 'krajev, kjer bi medved videl senco', p, H - 84, N, tm, 1);
+  }
+  const e = (a, b) => ss(a, a + .4, T) * (1 - ss(b - .3, b, T));
+  pisi(x, 'Na svečnico', p, 150, vel(100), bel, e(.1, T0 + 2.2)); pisi(x, 'medved pokuka iz brloga.', p, 236, vel(72), bel, e(.5, T0 + 2.2));
+  pisi(x, 'Bo videl svojo senco?', p, 150, vel(84), bel, e(T0 + 2.4, T1)); pisi(x, 'Vidi jo!', p - 4, 172, vel(140), zl, T < T1 ? 0 : 1 - ss(TU - .3, TU, T)); pisi(x, 'Nazaj v brlog.', p, 150, vel(92), bel, e(TU, T2)); pisi(x, 'Zime še ne bo konec.', p, 240, vel(76), zl, e(TU + .5, T2)); pisi(x, 'Tako pravijo v Mengšu.', p, 306, N, bel, e(TU + 1, T2));
+  pisi(x, 'Na Koroškem pravijo', p, 146, vel(84), bel, e(T2 + .1, T3)); pisi(x, 'nasprotno:', p, 236, vel(84), bel, e(T2 + .1, T3)); pisi(x, 'ob soncu ostane zunaj.', p, 324, vel(72), zl, e(T2 + 2.4, T3));
+  pisi(x, 'Kdo ima prav?', p, 146, vel(92), bel, e(T4, T5)); pisi(x, `Mengeš ${L.filter(z => z.senca === z.hladno).length}, Koroška ${L.filter(z => z.senca !== z.hladno).length}`, p, 240, vel(80), zl, e(T4 + .7, T5)); pisi(x, 'od 77 let. Kot met kovanca.', p, 308, N, bel, e(T4 + 1.4, T5));
+  pisi(x, 'Bi jo videl', p - 3, 158, vel(112), bel, e(T5, DUR + 9)); pisi(x, 'pri vas?', p - 3, 268, vel(112), zl, e(T5 + .2, DUR + 9)); pisi(x, 'meteorec.si/medved', p, 356, vel(66), bel, e(T5 + .7, DUR + 9));
+  const konec = T > T5 + .8; pisi(x, konec ? 'Glasba: W. A. Mozart, Figarova svatba, Češki narodni simfonični orkester (Musopen), javna last' : 'Senca: vsaj 4,5 ure sonca. Izračun ERA5, ne meritev.', p, H - 28, `500 ${konec ? 22 : 25}px ${I}`, '#10264a', konec ? ss(T5 + .8, T5 + 1.3, T) : T >= T3 ? 1 - ss(T5, T5 + .3, T) : 0); return slika(c);
+};
+window.og = async (W, H) => { const c = $('c'), x = c.getContext('2d'); c.width = W; c.height = H; Z.slicica(medo); Z.render({ w: W, h: H, t: 41.2, sonce: .98, medved: 1, sapa: 1, pr: 0 }); x.drawImage(Z.o.cv, 0, 0); const g = x.createRadialGradient(960, 190, 60, 960, 190, 620); g.addColorStop(0, 'rgba(10,28,64,.93)'); g.addColorStop(.55, 'rgba(10,28,64,.80)'); g.addColorStop(1, 'rgba(10,28,64,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H); x.textBaseline = 'alphabetic';
+  ['Bo medved', 'na svečnico', 'videl svojo', 'senco?'].forEach((t, i) => pisi(x, t, 640, 104 + i * 84, `700 84px ${F}`, i < 2 ? '#fff' : '#ffd766', 1)); pisi(x, 'meteorec.si/medved', 643, 418, `600 36px ${I}`, '#fff', 1); return slika(c); };
+window.kartica = async (ime, W, H) => { const c = $('c'), x = c.getContext('2d'); c.width = W; c.height = H; const k = M.najdi(D, ime); Z.slicica(medo); Z.render({ w: W, h: H, t: 41.2, sonce: .98, medved: 1, sapa: 1, pr: .3 }); x.drawImage(Z.o.cv, 0, 0); M.napisSlike(x, W, H, M.napisi(D, k, null)); return slika(c); };
+</script>

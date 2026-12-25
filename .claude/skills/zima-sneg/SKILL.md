@@ -179,3 +179,16 @@ Pregovor »Če na Vincenca sonce sije, se dobro vino v čaše vlije« na 60 letn
 - Relief in satelitska podlaga sta iz `/prvo-sonce/`; `OKVIR`, `HMAX`, `EX` so namerna podvojitev (test). `?cas=2027-02-07T12:00:00Z` pokaže stran ob izbranem času.
 - Glasba: Grieg, V dvorani gorskega kralja, Musopen, javna last (`tools/kurenti_glasba.sh`). Pravih zvoncev ni, ker prostega posnetka nismo našli; sintetičnih ne dodajaj. Video: `tools/kurenti_video.html`; `T2` je poravnan z vstopom orkestra.
 - Po spremembi `kurenti.js`, `prizor.js`, `kurenti.css` ali podatkov poženi `tools/generate_kurenti_page.py`. Test: `tools/test_kurenti.mjs` (v `parity.yml`), tri mutacije.
+
+## Medved na svečnico (`/medved/`, 25. 12. 2026)
+
+3D medved 2. februarja pokuka iz brloga in vidi senco ali pa ne; 292 krajev, vsa leta od 1950 in napoved.
+
+- **Izročili sta dve in si nasprotujeta**, stran vedno pokaže obe: Mengeš (senca → nazaj v brlog, zima še traja) in Koroška po Kuretu (toplo in jasno → ostane zunaj). Privzeta je mengeška. Ne piši, da je ena »prava«.
+- **Merilo:** senca = vsaj 4,5 ure sonca (`SENCA`, naša meja). Izid = povprečna temperatura naslednjih 40 dni proti sosednjim ±7 letom, zato segrevanje podnebja izida ne določa. Rezultat 42 : 35 od 77 let je naključje; generator ima `assert`, da besedilo »kot met kovanca« ne ostane ob drugačnih podatkih.
+- Podatki: `medved/leta.json` (`tools/medved_podatki.mjs`, enkratno, iz arhiva `/rojstnodnevno-vreme/`); vrstni red krajev mora biti kot v `snezak/kraji.json`, ker napoved bere stran sama iz `/snezak/vreme.bin` (`snezak-vreme.yml`, november–marec). Napoved za 2. 2. je na voljo od približno 18. 1.; prej stran kaže »danes«. **Leta 2028:** `LETOS` v `medved.js`, datumi v generatorju, leto 2027 dodaj v `leta.json`.
+- **Prizor sta dve sliki istega kadra** (sonce, oblaki), ki ju `prizor.js` zliva po napovedi. Medved je v posnetkih `izhod.mp4`, `mir.mp4` (zanka), `umik.mp4`: zgoraj sončna, spodaj oblačna različica izreza `IZ` (enake številke v `prizor.js` in `tools/medved_izris/pakiraj.py`). Če brskalnik predvajanja ne dovoli, stran pokaže sliko `medo.webp`.
+- Izris: `tools/medved_izris/` (Blender `bpy`; `scena.py` → `izris.py` → `pakiraj.py`, okoli 2 uri na 4 jedrih). Modeli (medved Grab3D CC0, gozd in skale Poly Haven CC0) niso v repozitoriju.
+- Karta: relief meče sence samo tam, kjer sije sonce; `OKVIR` je namerna podvojitev iz `/prvo-sonce/` (test).
+- Glasba: Mozart, Figarova svatba, uvertura, Češki narodni simfonični orkester (Musopen), javna last (`tools/medved_glasba.sh`). V videu je vstop orkestra (8,2 s) poravnan s trenutkom, ko medved zagleda senco (`T1` v `tools/medved_video.html`).
+- Po spremembi katere koli datoteke v `medved/` poženi `tools/generate_medved_page.py`. Test: `tools/test_medved.mjs` (v `parity.yml`), tri mutacije.

@@ -123,6 +123,8 @@ CORE = {
     "vincenc/":                  ("yearly",  "0.6"),
     # Kurenti preganjajo zimo: zima na pustni torek od 1950 in letos po krajih (tools/kurenti_podatki.mjs + generate_kurenti_page.py, ročno; stanje kurenti-zima.yml, december–marec).
     "kurenti/":                 ("yearly",  "0.7"),
+    # Medved na svečnico: senca 2. februarja od 1950 in napoved po krajih (tools/medved_podatki.mjs + generate_medved_page.py, ročno; napoved iz snezak/vreme.bin).
+    "medved/":                  ("yearly",  "0.7"),
     "zima/snezna-odeja/":        ("daily",   "0.7"),
     "zima/prevoznost-prelazov/": ("daily",   "0.7"),
     # crnivec/ tu NI namenoma: od 25. 9. 2026 stran živi na crnivec.si (svoj
