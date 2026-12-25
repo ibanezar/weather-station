@@ -6,8 +6,8 @@ tools/vincenc_podatki.py -- podatki za /vincenc/ -> vincenc/podatki.json. Ročno
 - Rastna doba (april–september) v Mariboru od 1966: isti vir.
 - Ocene letnikov: KGZS – Zavod Maribor, zbornik »Vinski letnik 2025«, preglednica 1 (šolska lestvica 2–5, vinorodna dežela Podravje).
 
-Odgovori se shranjujejo v mapo --predpomnilnik, zato prekinjen prenos nadaljuje. Ob porabljeni dnevni kvoti (429) se skript ustavi; poženi ga naslednji dan, ne drugje.
-Manjkajoča leta ostanejo null. Z --delno zapiše tudi nepopolno datoteko.
+Privzeto: --arhiv <mapa iz tools/era5_arhiv.py> (isti urni ERA5 brez dnevne kvote; vsa leta z istim izračunom). Sonce = ure z neposrednim sevanjem nad 120 W/m²
+(proti strežniku Open-Meteo: 154 parov, r = 0,98, povprečna razlika 0,5 h). Starejša pot prek strežnika: --predpomnilnik <mapa> [--delno]; virov ne mešaj.
 """
 import argparse
 import json
@@ -57,11 +57,56 @@ def dobi(ime, q, pred):
             time.sleep(10)
 
 
+def iz_arhiva(mapa):
+    """[(ime, sonce, tx, pad, sneg)] za 22. januarje in rastne dobe v Mariboru, vse iz tools/era5_arhiv.py."""
+    import numpy as np
+    import rojstni_podatki as rp
+    A = rp.Arhiv(mapa)
+    P = json.load(open(rp.POPR, encoding="utf-8"))
+    vis = {k[0]: k[4] for k in json.load(open(os.path.join(ROOT, "prvo-sonce", "kraji.json"), encoding="utf-8"))["kraji"]}
+    kd = {d: i for i, d in enumerate(A.dan)}
+    jan = [kd[type(A.dan[0])(y, 1, 22)] for y in range(OD, DO + 1)]
+    g, la0, _, lo0, _ = rp.OKNO["era5"]
+    out, rast = [], None
+    for n, x, y, _dz in KRAJI:
+        c = A.era(x, y)
+        rr, dr = np.nan_to_num(A.niz("rr", *c)), np.nan_to_num(A.niz("dr", *c)[2:])
+        mu = rp.cosz(la0 + g * c[0], lo0 + g * c[1], A.leta[0], len(dr))
+        so = A.vsota(np.concatenate([[0, 0], (np.where(mu > .035, dr / np.maximum(mu, .035), 0) > 120).astype(float)]))
+        t, z = A.temp(x, y, vis[n])
+        tn, tx = A.skrajni(t)
+        on, ox = rp.popravek(P, vis[n] - z, A.mes, x, y, vis[n])
+        sd = sum(w * np.nan_to_num(A.niz("sd", i, j)) for i, j, w, _ in A.celice(x, y)) * 100
+        d = A.vsota(rr)
+        out.append({"sonce": [int(round(so[i] * 10)) for i in jan], "tx": [round(float(tx[i] + ox[i]), 1) for i in jan], "pad": [int(round(d[i] * 10)) for i in jan], "sneg": [int(round(sd[A.g[i] + 12])) for i in jan]})
+        if rast is None:
+            q = {"t": [], "sonce": [], "pad": []}
+            for l in range(1966, 2026):
+                i, k = kd[type(A.dan[0])(l, 4, 1)], kd[type(A.dan[0])(l, 9, 30)] + 1
+                q["t"].append(round(float(np.nanmean(t[A.g[i]:A.g[k]])), 2)); q["sonce"].append(int(round(so[i:k].sum()))); q["pad"].append(int(round(d[i:k].sum())))
+            rast = q
+    return out, rast
+
+
+def zapisi(kraji, r):
+    out = {"opis": "22. januar po vinorodnih krajih (sonce v desetinkah ure, izračun ERA5) in ocene vinskih letnikov za Podravje (KGZS – Zavod Maribor, Vinski letnik 2025).", "od": OD,
+           "ocene": {str(k): list(v) for k, v in OCENE.items()}, "desetletja": DESETLETJA, "rast": r, "kraji": kraji}
+    json.dump(out, open(IZHOD, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+
+
 def main():
     a = argparse.ArgumentParser()
-    a.add_argument("--predpomnilnik", required=True)
+    a.add_argument("--predpomnilnik")
+    a.add_argument("--arhiv")
     a.add_argument("--delno", action="store_true", help="brez omrežja, samo iz predpomnilnika")
     a = a.parse_args()
+    if a.arhiv:
+        sys.path.insert(0, os.path.join(ROOT, "tools"))
+        K, r = iz_arhiva(a.arhiv)
+        imena = [k[0] for k in json.load(open(os.path.join(ROOT, "snezak", "kraji.json"), encoding="utf-8"))["kraji"]]
+        zapisi([{"ime": n, "dezela": dz, "i": imena.index(n), "lat": x, "lon": y, "dan": 8.4, **k} for (n, x, y, dz), k in zip(KRAJI, K)], r)
+        print(f"✓ {IZHOD}: vsa leta iz arhiva, {os.path.getsize(IZHOD) // 1024} kB")
+        return
     os.makedirs(a.predpomnilnik, exist_ok=True)
     la, lo = (",".join(str(k[i]) for k in KRAJI) for i in (1, 2))
     beri = lambda ime, q: dobi(ime, q, a.predpomnilnik) if not a.delno or os.path.exists(os.path.join(a.predpomnilnik, ime + ".json")) else None      # noqa: E731
@@ -79,9 +124,7 @@ def main():
     r = {"t": [None if d is None else round(sum(d["daily"]["temperature_2m_mean"]) / len(d["daily"]["time"]), 2) for d in rast],
          "sonce": [None if d is None else round(sum(d["daily"]["sunshine_duration"]) / 3600) for d in rast],
          "pad": [None if d is None else round(sum(d["daily"]["precipitation_sum"])) for d in rast]}
-    out = {"opis": "22. januar po vinorodnih krajih (sonce v desetinkah ure, izračun ERA5) in ocene vinskih letnikov za Podravje (KGZS – Zavod Maribor, Vinski letnik 2025).", "od": OD,
-           "ocene": {str(k): list(v) for k, v in OCENE.items()}, "desetletja": DESETLETJA, "rast": r, "kraji": kraji}
-    json.dump(out, open(IZHOD, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    zapisi(kraji, r)
     print(f"✓ {IZHOD}: manjka {sum(d is None for d in jan)} januarjev in {sum(d is None for d in rast)} rastnih dob, {os.path.getsize(IZHOD) // 1024} kB")
 
 

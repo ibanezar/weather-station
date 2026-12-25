@@ -89,7 +89,7 @@
   if (par.get('vdelava')) document.documentElement.classList.add('ro-vdelava');
   var D = null, Z = null, kr = null, vse = [], z = null, pripravljen = false, ura = 7, igra = null, raf = 0, zadnji = 0, vid = true, kak = mob ? .6 : .7, casi = [], ro = 0, rp = 0, vw = 0, vh = 0, t0 = performance.now(), izbran = null, li = 0, postaja = null, kaj = 'sonce', nal = 0;
   try { Z = new window.RojstniPrizor.Prizor($('ro-gl')); } catch (e) { app.classList.add('brez3d'); if (window.console) console.warn(e); }
-  function najdi(s) { s = goli(s || ''); for (var i = 0; i < K.length; i++) if (K[i].s === s) return K[i]; return null; }
+  function najdi(s) { s = goli(s || ''); for (var i = 0; i < K.length; i++) if (K[i].s === s) return K[i]; var z = s.length > 2 ? K.filter(function (k) { return k.s.indexOf(s) === 0; }) : []; return z.length === 1 ? z[0] : null; }
   /* začetek: znan dan, da prizor ni prazen */
   (function () { var a = /^(\d{4})-(\d\d)-(\d\d)$/.exec(par.get('datum') || ''), b = ds.datum.split('-').map(Number), q = najdi(par.get('kraj')) || najdi(ds.kraj); kr = q; $('ro-kraj').value = q.ime; var n = a ? [+a[1], +a[2], +a[3]] : b; if (a) { $('ro-d').value = n[2]; $('ro-m').value = n[1]; $('ro-l').value = n[0]; } odpriKraj(q).then(function () { izberi(n, !!a); velikost(); new ResizeObserver(velikost).observe($('ro-oder')); if (window.IntersectionObserver) new IntersectionObserver(function (e) { vid = e[0].isIntersecting; kick(); }).observe($('ro-oder')); pocakaj(); }).catch(napaka); })();
   function napaka(e) { app.classList.remove('nalaga'); $('ro-say').textContent = window.DecompressionStream ? 'Podatkov trenutno ni mogoče naložiti. Poskusite pozneje.' : 'Za ta izračun potrebujete novejšo različico brskalnika.'; if (window.console) console.warn(e); }
@@ -164,6 +164,7 @@
   $('ro-form').onsubmit = function (e) {
     e.preventDefault(); var d = +$('ro-d').value, m = +$('ro-m').value, l = +$('ro-l').value, q = najdi($('ro-kraj').value), s = $('ro-say'); s.textContent = '';
     if (!q) { s.textContent = 'Kraja ni na seznamu. Izberite najbližji večji kraj.'; $('ro-kraj').focus(); return; } if (!obstaja(l, m, d)) { s.textContent = l < 1000 ? 'Vpišite leto s štirimi števkami.' : 'Tega datuma ni v koledarju.'; return; } if (l < 1950) { s.textContent = 'Izračun se začne z letom 1950.'; return; }
+    $('ro-kraj').value = q.ime;
     var gre = function () { if (!izberi([l, m, d], true)) { s.textContent = 'Za ta dan podatkov še ni.'; return; } ura = 11; if (!still) igra = 'dan'; gumbi(); narisi(); document.activeElement && document.activeElement.blur(); $('ro-oder').scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' }); };
     if (q !== kr || !D) odpriKraj(q).then(gre).catch(napaka); else gre();
   };
