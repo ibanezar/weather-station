@@ -1,0 +1,111 @@
+/* /vincenc/ -- prizor je enak v obeh temah; kartica pod njim uporablja žetone strani. Osnova je brezsonca.css. */
+.vi{--zl:#ffd766;--or:#2457b8;--se:#4f86e8;margin:1rem 0}
+.vi [hidden]{display:none!important}
+.vi-oder{position:relative;overflow:hidden;border-radius:22px;background:radial-gradient(120% 90% at 50% 0,#4a3f63,#1b2547 55%,#0b1228);color:#fff;aspect-ratio:16/9.6;max-height:84vh;width:100%;box-shadow:0 24px 60px -24px rgba(20,12,40,.7);isolation:isolate}
+@media (min-width:761px){.vi-oder{width:min(1240px,calc(100vw - 3rem));margin-left:50%;transform:translateX(-50%)}.vi-kart{width:min(940px,calc(100vw - 3rem));margin-left:50%;transform:translateX(-50%)}}
+.vi-oder:fullscreen{transform:none;margin:0;width:100vw;border-radius:0;max-height:none;aspect-ratio:auto}
+.vi-oder canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.4s ease}
+.vi.gotovo .vi-oder canvas{opacity:1}
+#vi-ov{cursor:grab;touch-action:pan-y}#vi-ov:active{cursor:grabbing}
+.vi-zg{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding:1.15rem 1.4rem 3rem;background:linear-gradient(rgba(14,14,40,.50),transparent);pointer-events:none;text-shadow:0 1px 16px rgba(14,14,40,.75)}
+.vi-dat{font:700 clamp(2rem,5.2vw,3.7rem)/.95 "Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.vi-stanje{display:inline-flex;align-items:center;gap:.45rem;margin-top:.75rem;font-size:.88rem;font-weight:600;white-space:nowrap}
+.vi-st{text-align:right;font-size:.88rem;line-height:1.35;max-width:46%}
+.vi-st b{display:block;font:700 clamp(1.5rem,3.6vw,2.4rem)/1 "Space Grotesk",Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.vi-st strong{display:block;margin-top:.55rem;font-size:1rem}
+.vi-sp{position:absolute;inset:auto 0 0;padding:3.2rem 1.4rem 1.1rem;background:linear-gradient(transparent,rgba(12,12,34,.72) 62%)}
+.vi-cas{-webkit-appearance:none;appearance:none;display:block;width:100%;height:28px;margin:0;background:transparent;cursor:pointer;touch-action:pan-y}
+.vi-cas::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--zl) var(--p,0%),rgba(255,255,255,.30) var(--p,0%))}
+.vi-cas::-moz-range-track{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--zl) var(--p,0%),rgba(255,255,255,.30) var(--p,0%))}
+.vi-cas::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8.5px;border-radius:50%;background:#fff3cf;box-shadow:0 0 0 5px rgba(255,215,102,.36),0 0 22px 4px rgba(255,190,90,.75)}
+.vi-cas::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#fff3cf;box-shadow:0 0 0 5px rgba(255,215,102,.36),0 0 22px 4px rgba(255,190,90,.75)}
+.vi-gumbi{display:flex;gap:.5rem;align-items:center;margin-top:.55rem}
+.vi-gumbi button{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-width:44px;height:44px;padding:0 1rem;border-radius:12px;border:1px solid rgba(200,220,255,.30);background:rgba(16,26,58,.62);color:#fff;font:600 .9rem/1 Inter,system-ui,sans-serif;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.vi-gumbi button:hover{background:rgba(52,78,140,.72)}
+.vi-gumbi svg{width:20px;height:20px;fill:currentColor;flex:none}
+.vi-gumbi svg.c{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.vi-gumbi #vi-play{background:var(--zl);border-color:var(--zl);color:#2c1b02;min-width:8rem}
+.vi-gumbi #vi-play:hover{background:#ffe59a}
+.vi-gumbi .r{margin-left:auto}
+.vi :is(button,input,a):focus-visible{outline:3px solid var(--zl);outline-offset:2px}
+.vi-kart{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:1.5rem 2.2rem;margin-top:1.1rem;padding:1.5rem 1.6rem;border-radius:20px;background:var(--card-bg);border:1px solid var(--card-border);color:var(--text);box-shadow:var(--card-shadow)}
+.vi-kart h2{margin:0 0 .4rem;font-size:1.5rem;letter-spacing:-.02em;text-wrap:balance}
+.vi-kart p{margin:.35rem 0;line-height:1.55}
+.vi-form{display:flex;gap:.55rem;margin-top:.9rem}
+.vi-form input{flex:1;min-width:0;height:52px;padding:0 .9rem;font:600 1.08rem Inter,system-ui,sans-serif;color:var(--text);background:transparent;border:2px solid color-mix(in srgb,var(--text) 34%,transparent);border-radius:14px}
+.vi-form button,.vi-akc button,.vi-moja{height:52px;padding:0 1.15rem;border:0;border-radius:14px;font:700 .98rem Inter,system-ui,sans-serif;cursor:pointer;flex:none}
+.vi-form button,.vi-akc #vi-glej{background:var(--or);color:#fff}
+.vi-form button:hover,.vi-akc #vi-glej:hover{background:#1b4593}
+.vi-moja{display:inline-flex;align-items:center;gap:.5rem;height:44px;margin-top:.6rem;font-size:.92rem;background:color-mix(in srgb,var(--text) 10%,transparent);color:var(--text)}
+.vi-moja:hover,.vi-akc button:hover{background:color-mix(in srgb,var(--text) 18%,transparent)}
+.vi-moja svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.vi-res{border-left:1px solid var(--border);padding-left:2.2rem}
+.vi-r-kraj{font-size:1.25rem;font-weight:700;margin:0!important;line-height:1.2!important}
+.vi-akc{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1rem}
+.vi-akc button{height:46px;font-size:.92rem;background:color-mix(in srgb,var(--text) 10%,transparent);color:var(--text)}
+.vi-dve{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:0 2rem}
+.vi-vsi summary{cursor:pointer;font-weight:600;padding:.7rem 0;min-height:24px}
+.vi-koda{display:block;overflow-x:auto;padding:.8rem 1rem;border-radius:12px;background:color-mix(in srgb,var(--text) 7%,transparent);font-size:.85rem;white-space:pre}
+.vi.brez3d .vi-oder{aspect-ratio:auto;padding:1.2rem}.vi.brez3d .vi-oder>*{display:none}.vi.brez3d .vi-oder::after{content:"Ta naprava ne zmore 3D prikaza. Izračun za svoj kraj najdete spodaj."}
+@media (max-width:760px){
+  .vi-oder{aspect-ratio:4/5.4;max-height:none;border-radius:18px}.vi-zg{padding:.95rem 1rem 2.4rem}.vi-sp{padding:3rem 1rem .9rem}
+  .vi-gumbi button{padding:0 .8rem}
+  .vi-kart{grid-template-columns:minmax(0,1fr);padding:1.2rem 1.1rem}.vi-res{border-left:0;border-top:1px solid var(--border);padding:1.1rem 0 0}.vi-akc button{flex:1 1 auto}}
+@media (prefers-reduced-motion:reduce){.vi *{animation:none!important;transition:none!important}}
+/* ?vdelava=1: samo prizor in iskalnik (iframe pri medijih) */
+.vi-vdelava body>:not(.wrap):not(main),.vi-vdelava .wrap>:not(main),.vi-vdelava main>:not(.vi):not(.vi-podpis){display:none!important}
+.vi-podpis{display:none}.vi-vdelava .vi-podpis{display:block;text-align:right;font-size:.88rem;margin:.4rem 0}
+.vi-gumbi button{white-space:nowrap}
+@media (min-width:500px) and (max-width:760px){.vi-oder{aspect-ratio:1/1}}
+@media (max-width:760px){.vi-gumbi #vi-zvok span{display:none}.vi-gumbi #vi-zvok.on{background:var(--zl);color:#2c1b02}}
+
+.vi-stanje{margin-top:.5rem}
+.vi-st b{font-size:clamp(2rem,5.2vw,3.7rem);line-height:.95;color:#a9cbff}.vi-st strong{margin-top:.4rem}.vi-st small{display:block;font-size:.88rem;opacity:.85}
+.vi-tocka{position:absolute;left:50%;bottom:8.2rem;transform:translateX(-50%);padding:.5rem .85rem;border-radius:12px;background:rgba(10,18,42,.82);font-weight:600;font-size:.92rem;white-space:nowrap;pointer-events:none}
+.vi-nal{position:absolute;inset:0;display:none;place-items:center;font-weight:600;pointer-events:none;text-shadow:0 1px 10px #0b1228}.vi.nalaga .vi-nal,.vi:not(.gotovo):not(.brez3d) .vi-nal{display:grid}
+.vi-cas::-webkit-slider-runnable-track{background:linear-gradient(90deg,#cfe3ff,#9fc4ff var(--gl,60%),#ff9b54 var(--gl,60%),#c9572b)}.vi-cas::-moz-range-track{background:linear-gradient(90deg,#cfe3ff,#9fc4ff var(--gl,60%),#ff9b54 var(--gl,60%),#c9572b)}
+.vi-izbor{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 0;justify-content:center}
+.vi-izbor button{height:44px;padding:0 1rem;border-radius:22px;border:1px solid var(--card-border);background:var(--card-bg);color:var(--text);font:600 .92rem Inter,system-ui,sans-serif;cursor:pointer}
+.vi-izbor button:hover{border-color:var(--se)}.vi-izbor button[aria-pressed=true]{background:#2457b8;border-color:#2457b8;color:#fff}
+.vi-r-vel{font:700 clamp(2.5rem,7vw,4.1rem)/1 "Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.025em;font-variant-numeric:tabular-nums;margin:.3rem 0 .15rem}
+.vi-r-pod{font-weight:600;margin:0 0 .6rem!important}
+.vi-kriv{margin:1rem 0 0}.vi-kriv svg{display:block;width:100%;height:auto;overflow:visible}.vi-kriv figcaption{font-size:.86rem;color:var(--muted);margin-top:.35rem}
+.vi-k-p{fill:color-mix(in srgb,var(--se,#4f86e8) 26%,transparent)}.vi-k-c{fill:none;stroke:var(--se,#4f86e8);stroke-width:2.2}.vi-k-m{stroke:var(--muted);stroke-width:1}.vi-k-d{stroke:var(--text);stroke-width:1.4;stroke-dasharray:3 4}.vi-k-t{fill:#ffc53d;stroke:var(--card-bg);stroke-width:2}
+.vi-kriv text{font:600 13px Inter,system-ui,sans-serif;fill:var(--muted)}.vi-kriv .vi-k-n{fill:var(--text);font-size:15px;font-weight:700}
+.vi-zdaj{font-size:1.15rem;font-weight:700;line-height:1.4;text-wrap:balance}
+table.stats td.st,table.stats th.st{text-align:right;font-variant-numeric:tabular-nums}
+.vi-tab{overflow-x:auto}
+@media (max-width:760px){.vi-zg{gap:.5rem}.vi-dat,.vi-st b{font-size:1.7rem}.vi-dat{white-space:nowrap}.vi-gumbi{gap:.4rem}.vi-gumbi button{padding:0 .7rem}.vi-gumbi #vi-play{min-width:0;padding:0 .85rem 0 .7rem;gap:.35rem;flex:none}.vi-gumbi #vi-pog span{display:none}.vi-st{max-width:52%}.vi-tocka{bottom:8.6rem}.vi-izbor{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:.3rem;scrollbar-width:none}.vi-izbor button{flex:none}}
+.vi-tab .st{white-space:nowrap}.vi-tab table.stats :is(th,td){padding-left:.7rem;padding-right:.7rem}
+.vi-dve{margin-top:1.6rem}
+.vi-oder{background:linear-gradient(#5d8fc4,#dfe9f5 55%,#eef3fa)}
+.vi-zg{background:linear-gradient(rgba(14,24,54,.42),transparent)}
+.vi-st b{color:#fff}.vi-vr{display:block;margin-top:.45rem;font-weight:600}
+.vi-dog{position:absolute;left:50%;top:27%;transform:translate(-50%,8px);padding:.6rem 1.1rem;border-radius:14px;background:rgba(10,18,42,.80);font:700 1.05rem Inter,system-ui,sans-serif;white-space:nowrap;opacity:0;transition:opacity .35s,transform .35s;pointer-events:none}.vi-dog.on{opacity:1;transform:translate(-50%,0)}
+.vi-polja{display:grid;gap:1rem;margin-top:1.1rem}.vi-polja label,.vi-polja legend{display:block;font-weight:600;margin:0 0 .4rem;padding:0}.vi-polja fieldset{border:0;margin:0;padding:0;min-width:0}
+.vi-polja output{float:right;font-weight:700;font-variant-numeric:tabular-nums}
+.vi-vis{-webkit-appearance:none;appearance:none;width:100%;height:32px;margin:0;background:transparent;cursor:pointer}
+.vi-vis::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:color-mix(in srgb,var(--text) 22%,transparent)}.vi-vis::-moz-range-track{height:6px;border-radius:6px;background:color-mix(in srgb,var(--text) 22%,transparent)}
+.vi-vis::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:#2457b8;border:3px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.35)}.vi-vis::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#2457b8;border:3px solid #fff}
+.vi-seg{display:flex;gap:.4rem;flex-wrap:wrap}.vi-seg label{flex:1 1 auto;margin:0;font-weight:600;cursor:pointer}.vi-seg input{position:absolute;opacity:0;width:1px;height:1px}.vi-seg span{display:grid;place-items:center;height:44px;padding:0 .9rem;border-radius:12px;border:2px solid color-mix(in srgb,var(--text) 24%,transparent);white-space:nowrap}.vi-seg input:checked+span{background:#2457b8;border-color:#2457b8;color:#fff}.vi-seg input:focus-visible+span{outline:3px solid var(--zl);outline-offset:2px}
+.vi-polja select,.vi-polja input[type=text]{width:100%;height:48px;padding:0 .8rem;font:600 1rem Inter,system-ui,sans-serif;color:var(--text);background:var(--card-bg);border:2px solid color-mix(in srgb,var(--text) 34%,transparent);border-radius:12px}
+.vi-r-vel{font-size:clamp(2.1rem,5.6vw,3.3rem);text-wrap:balance}
+.vi-karta{margin:1rem 0 0}.vi-karta svg{display:block;width:100%;height:auto}.vi-karta .o{fill:color-mix(in srgb,var(--text) 7%,transparent);stroke:color-mix(in srgb,var(--text) 30%,transparent);stroke-width:1.2}.vi-karta circle{cursor:pointer;stroke:var(--card-bg);stroke-width:.8}.vi-karta circle.moj{stroke:var(--text);stroke-width:3}
+.vi-leg{display:flex;flex-wrap:wrap;gap:.35rem .9rem;margin:.5rem 0 0;font-size:.88rem;font-weight:600}.vi-leg i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:.35rem;vertical-align:-2px;border:1px solid color-mix(in srgb,var(--text) 35%,transparent)}
+.vi-k-t2{stroke:#e0703a;stroke-width:1.8;fill:none}.vi-k-0{stroke:var(--muted);stroke-width:1;stroke-dasharray:2 4}
+.vi>h2{margin-top:2.4rem}.vi-op{margin-top:1rem!important}
+/* vdelava: brez karte in lestvice */
+.vi-vdelava .vi>h2,.vi-vdelava .vi>.archive-intro,.vi-vdelava .vi-karta,.vi-vdelava .vi-dve{display:none}
+/* /vincenc/: razlike do /snezak/ */
+.vi-oder{background:linear-gradient(#8fa9c9,#e9c98c 55%,#5b3216)}
+.vi-zg{background:radial-gradient(34% 120% at 0 0,rgba(16,20,44,.62),transparent),radial-gradient(24% 110% at 100% 0,rgba(16,20,44,.55),transparent)}
+.vi-cas::-webkit-slider-runnable-track{background:linear-gradient(90deg,#ffd766 var(--p,0%),rgba(255,255,255,.34) var(--p,0%))}.vi-cas::-moz-range-track{background:linear-gradient(90deg,#ffd766 var(--p,0%),rgba(255,255,255,.34) var(--p,0%))}
+.vi-izid{position:absolute;left:1.4rem;bottom:7.6rem;padding:.5rem .9rem;border-radius:12px;font-weight:700;font-size:1rem;background:rgba(20,16,34,.82);pointer-events:none}.vi-izid:empty{display:none}.vi-izid.drzi{background:#ffd766;color:#2c1b02}.vi-izid.nedrzi{background:#8c1d3a}
+.vi-desno{display:grid;gap:1.3rem;align-content:start;border-left:1px solid var(--border);padding-left:2.2rem}.vi-res{border:0;padding:0}.vi-napoved h2{font-size:1.2rem}.vi-napoved p{font-size:1.05rem}
+.vi-tab table.stats :is(td,th):not(.st){text-align:left}
+.vi-izbor{justify-content:flex-start;margin-top:.7rem}
+.vi-graf{margin:1rem 0}.vi-graf svg{display:block;width:100%;height:auto}.vi-graf text{font:600 13px Inter,system-ui,sans-serif;fill:var(--muted)}.vi-graf .m{stroke:color-mix(in srgb,var(--text) 14%,transparent)}
+.vi-graf circle{stroke:var(--card-bg);stroke-width:1.2;cursor:pointer}.vi-graf .s{fill:#f0a800;background:#f0a800}.vi-graf .o{fill:#5f7fae;background:#5f7fae}.vi-graf .n{fill:none;stroke:var(--muted);stroke-width:1.6;border:2px solid var(--muted)}
+.vi-graf figcaption{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;font-size:.9rem;font-weight:600}.vi-graf i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:.4rem;vertical-align:-1px;box-sizing:border-box}
+.vi-vdelava .vi>h2{display:none}
+@media (max-width:760px){.vi-zg{background:radial-gradient(72% 120% at 0 0,rgba(16,20,44,.66),transparent),radial-gradient(40% 110% at 100% 0,rgba(16,20,44,.5),transparent)}.vi-izid{left:1rem;bottom:7.1rem;font-size:.92rem;max-width:62%}.vi-desno{border-left:0;border-top:1px solid var(--border);padding:1.1rem 0 0}.vi-graf{overflow-x:auto}.vi-graf svg{min-width:640px}}
