@@ -202,6 +202,8 @@ MUTACIJE = [
     ("advent: 24. 12. odpre zadnja vrata [18.11.]", "adventni-koledar/advent.js", "return Math.min(24, dt.d);", "return Math.min(23, dt.d);", "test_advent.mjs"),
     ("rojstni: manjkajoče polje odpade [25.12.]", "rojstnodnevno-vreme/rojstni.js", "|| isNaN(D.tn[i] + D.tx[i]) || D.v[i] === 255) return null;", "|| D.v[i] === 255) return null;", "test_rojstni.mjs"),
     ("rojstni: zgodovinski poletni čas [25.12.]", "rojstnodnevno-vreme/rojstni.js", "z = zamik(a - 36e5); return a - z * 36e5;", "z = 2; return a - z * 36e5;", "test_rojstni.mjs"),
+    ("vincenc: ocene veljajo samo za Podravje [25.12.]", "vincenc/vincenc.js", "|| !o || !z.podravje ? null", "|| !o ? null", "test_vincenc.mjs"),
+    ("vincenc: prag sončnega dne [25.12.]", "vincenc/vincenc.js", "SONCNO = 4.5,", "SONCNO = 3.5,", "test_vincenc.mjs"),
     ("zgrešitve: mesec z dovolj dnevi [18.11.]", "tools/generate_zgresitve_page.py", "if len(rows) >= MIN_DAYS:", "if len(rows) >= 1:", "test_zgresitve.py"),
     ("zgrešitve: največja napaka najprej [18.11.]", "tools/generate_zgresitve_page.py", "key=lambda r: (-r[0][0], r[1]))[:TOP]", "key=lambda r: (r[0][0], r[1]))[:TOP]", "test_zgresitve.py"),
     ("wrapped: zmrzal ≤ 0 [18.11.]", "tools/generate_wrapped_page.py", "frost=sum(1 for _, x in lows if x <= 0)", "frost=sum(1 for _, x in lows if x < 0)", "test_wrapped.py"),

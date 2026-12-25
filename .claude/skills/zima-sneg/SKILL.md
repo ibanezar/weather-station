@@ -156,3 +156,13 @@ Kraj, višina, lega in dan → kdaj snežaku po napovedi pade glava in kdaj se s
 - `prizor.js` je čista funkcija stanja (WebGL, brez knjižnic), `snezak.js` stran, slika za deljenje in padavine. Po spremembi poženi `generate_snezak_page.py` (`?v=`). Višina krajev in obzorje: `kraji.json` (`build_snezak_kraji.py`, enkratno).
 - **»Snežak iz novembrskega snega«** in video sta izračun iz izmerjenih zunanjih ur (`tools/snezak_video_vreme.json`), ne opazovanje. Ob spremembi modela popravi `snezak/preizkus.json` (test pade, če se ne ujema).
 - Test: `tools/test_snezak.mjs` (v `parity.yml`). Objave: `docs/fb-snezak.md`. Stran ne preverja, ali je pri bralcu sneg.
+
+## Vincenc (`/vincenc/`, 25. 12. 2026)
+
+Pregovor »Če na Vincenca sonce sije, se dobro vino v čaše vlije« na 60 letnikih; 3D kozarec, »Kakšen letnik ste?« s sliko za deljenje, napoved za 22. 1.
+
+- **Ocene letnikov veljajo samo za Podravje** (zbornik »Vinski letnik 2025«, KGZS – Zavod Maribor). Za Primorsko in Posavje stran pokaže samo sonce, brez sodbe. Drugih ocen ne izmišljaj. Primerjava je znotraj desetletja, ker so ocene s časom zrasle.
+- **Sonce je izračun ERA5** (`tools/vincenc_podatki.py --arhiv <mapa>`, mapo naredi `tools/era5_arhiv.py`; rabi `tools/rojstni_popravek.json`). Megle v dolini ne vidi. Sončen dan = vsaj 4,5 ure.
+- Izid (25. 12. 2026): 15 od 37 dobrih letnikov po sončnem, 12 od 23 po oblačnem Vincencu, p = 0,43: pregovora podatki ne potrdijo. Številke v besedilu izračuna `tools/vincenc_povzetek.mjs`; ročno jih ne vpisuj, tudi v `docs/fb-vincenc.md` in `llms.txt` jih po menjavi podatkov preveri.
+- Napoved bere `snezak/vreme.bin` (16 dni, zato od približno 7. januarja) in `snezak/model.js`; brez novembrsko-marčnega `snezak-vreme.yml` je ni.
+- Vsako leto: dodaj oceno novega letnika in leto v `vincenc_podatki.py`, poženi `generate_vincenc_page.py`. Test: `tools/test_vincenc.mjs` (v `parity.yml`), mutaciji v `mutation_check.py`.

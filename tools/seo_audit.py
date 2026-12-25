@@ -119,6 +119,8 @@ CORE = {
     "brez-sonca/":               ("yearly",  "0.7"),
     # Snežak: koliko časa stoji po napovedi (tools/snezak_vreme.py + generate_snezak_page.py, snezak-vreme.yml, november–marec).
     "snezak/":                   ("daily",   "0.7"),
+    # Vincenc (22. 1.): pregovor o soncu in 60 letnikov Podravja (tools/vincenc_podatki.py --arhiv, generate_vincenc_page.py, ročno).
+    "vincenc/":                  ("yearly",  "0.6"),
     "zima/snezna-odeja/":        ("daily",   "0.7"),
     "zima/prevoznost-prelazov/": ("daily",   "0.7"),
     # crnivec/ tu NI namenoma: od 25. 9. 2026 stran živi na crnivec.si (svoj
