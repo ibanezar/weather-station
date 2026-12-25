@@ -53,7 +53,7 @@ def main():
     leg = [f"manj kot {meje[0]} dan"] + [f"{a} do {b}" for a, b in zip(meje, meje[1:])] + [f"več kot {meje[-1]} dni"]
     legenda = "".join(f'<span><i style="background:{c}"></i>{t}</span>' for c, t in zip(P["barve"], leg))
     veliki = ", ".join(f'{po[s]["ime"]} {po[s]["kratko"]}' for s in ("ljubljana", "maribor", "celje", "kranj", "koper", "novo-mesto"))
-    vdelava = f'<iframe src="{seo.SITE}{URL}?vdelava=1" width="100%" height="1400" style="border:0" title="Koliko časa bo stal vaš snežak?" allow="geolocation; fullscreen; web-share" loading="lazy"></iframe>'
+    vdelava = f'<iframe src="{seo.SITE}{URL}?vdelava=1" width="100%" height="1750" style="border:0" title="Koliko časa bo stal vaš snežak?" allow="geolocation; fullscreen; web-share" loading="lazy"></iframe>'
     body = f'''{seo.crumbs_html([("Meteorec", "/"), ("Zima", "/zima/"), ("Snežak", None)])}
   <h1 class="page-title">Koliko časa bo stal vaš snežak?</h1>
   <p class="archive-intro">Izberite kraj in višino. Po vremenski napovedi izračunamo, kdaj snežaku pade glava in kdaj ostane samo še lužica z loncem.</p>
