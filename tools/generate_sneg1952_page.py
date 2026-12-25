@@ -73,7 +73,7 @@ def main():
   </section>
   <section class="sn-plosca" aria-label="Kraj in višina">
     <p class="sn-izid" id="sn-izid" role="status">Sneg bi vam segal do brade.</p>
-    <p class="sn-pod" id="sn-pod">Izmerjeno. 12. februarja ga je bilo 48 cm.</p>
+    <p class="sn-pod" id="sn-pod">Izmerjeno. 12. februarja ga je bilo 48&nbsp;cm.</p>
     <label class="sn-l" for="sn-visina">Vaša višina <b id="sn-vis">170 cm</b></label>
     <input class="sn-cas" id="sn-visina" type="range" min="60" max="210" value="170" step="1">
     <label class="sn-l" for="sn-kraj">Vaš kraj</label>

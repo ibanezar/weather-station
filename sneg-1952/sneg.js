@@ -47,7 +47,7 @@
   function stanje() {
     if (!Q) return; var kon = T >= TR; $('sn-kje').textContent = Q.ime; $('sn-kdaj').textContent = (!kon && Q.prej ? 'Od 12. do ' : '') + Q.dan + '. februarja 1952'; $('sn-n').textContent = kon || !Q.prej ? sneg(Q) : '+' + (Q.izm - Q.prej) + ' cm';
     $('sn-izid').textContent = segal(Q, visina); $('sn-vis').textContent = visina + ' cm'; $('sn-visina').style.setProperty('--p', (visina - 60) / 150 * 100 + '%');
-    $('sn-pod').textContent = Q.izm ? (Q.prej ? 'Izmerjeno. 12. februarja ga je bilo ' + Q.prej + ' cm.' : 'Izmerjeno.') : Q.razred === 0 ? 'Po karti ARSO. Marsikje drugje ga je bilo čez dva metra.' : 'Razpon po karti ARSO, meritve za ta kraj nimamo.';
+    $('sn-pod').textContent = Q.izm ? (Q.prej ? 'Izmerjeno. 12. februarja ga je bilo ' + Q.prej + '\u00a0cm.' : 'Izmerjeno.') : Q.razred === 0 ? 'Po karti ARSO. Marsikje drugje ga je bilo čez dva metra.' : 'Razpon po karti ARSO, meritve za ta kraj nimamo.';
   }
   function narisi() { if (!Z) return; var b = $('sn-oder').getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2), w = Math.round(b.width * d), h = Math.round(b.height * d), f = Math.min(1, 1600 / Math.max(w, h)); if (!w) return; Z.render({ w: Math.round(w * f), h: Math.round(h * f), cm: zdaj, visina: kaz, t: ura + 20, pada: still || !Q || Q.cm < 3 ? 0 : tece ? 1 : .55 }); }
   function kick() { if (!raf && vid && !document.hidden && Z && !still) { zad = 0; raf = requestAnimationFrame(okvir); } }
