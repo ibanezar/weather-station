@@ -18,7 +18,7 @@ from generate_kurenti_page import seo_id  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 URL, DIR = "/medved/", os.path.join(ROOT, "medved")
-PUBLISHED = MODIFIED = "2027-02-01"
+PUBLISHED = MODIFIED = "2026-12-25"
 esc = html.escape
 NODE = """const M=require('./medved/medved.js'),D=JSON.parse(require('fs').readFileSync('medved/leta.json'));
 console.log(JSON.stringify({leta:M.drzava(D),kraji:D.kraji.map((k,i)=>Object.assign({ime:k[0],m:k[3],preb:k[4]},M.povzetek(D,i)))}))"""

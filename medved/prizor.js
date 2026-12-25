@@ -2,7 +2,7 @@
    WebGL brez knjižnic, čista funkcija stanja: stran, slika za deljenje in video rišejo isto. Slike in posnetke medveda naredi tools/medved_izris/ (enkratno, Blender). */
 (function (root) {
   'use strict';
-  var SW = 1600, SH = 2000, IZ = { x: 144, y: 1072, w: 1296, h: 656 };      // SW × SH: ozadje (točke); IZ: izrez posnetka medveda v njem
+  var SW = 1600, SH = 2000, IZ = { x: 96, y: 1072, w: 1424, h: 656 };      // SW × SH: ozadje (točke); IZ: izrez posnetka medveda v njem
   var OKVIR = [12.9, 45.05, 17.1, 47.15], K = [13.28, 45.36, 16.72, 46.95];   // OKVIR: razpon slik iz /prvo-sonce/; K: prikazani del karte
   var VS = 'attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}', P = 'precision highp float;varying vec2 v;';
   var SUM = 'float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float n1(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1.,0.)),f.x),mix(h1(i+vec2(0.,1.)),h1(i+vec2(1.,1.)),f.x),f.y);}float fb(vec2 p){return n1(p)*.55+n1(p*2.1+7.)*.29+n1(p*4.3+3.)*.16;}';
