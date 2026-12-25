@@ -4,6 +4,8 @@ name: Snežak (osvežitev napovedi)
 # Datoteka je v gitu stisnjena ~90 kB na dan (okoli 13 MB na sezono), zato teče samo enkrat na dan.
 on:
   workflow_dispatch:
+  push:                       # sprememba zapisa napovedi: datoteka mora takoj ustrezati novi kodi (velja tudi na razvojni veji)
+    paths: ['tools/snezak_vreme.py', '.github/workflows/snezak-vreme.yml']
   schedule:
     - cron: '37 3 * 11,12,1,2,3 *'
 
