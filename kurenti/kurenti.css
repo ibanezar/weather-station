@@ -53,3 +53,4 @@
 /* ?vdelava=1: samo prizor in iskalnik (iframe pri medijih) */
 .ku-vdelava body>:not(.wrap):not(main),.ku-vdelava .wrap>:not(main),.ku-vdelava main>:not(.ku):not(.ku-podpis){display:none!important}
 .ku-podpis{display:none}.ku-vdelava .ku-podpis{display:block;text-align:right;font-size:.88rem;margin:.4rem 0}
+@media (max-width:400px){.ku-gumbi button{padding:0 .58rem}}

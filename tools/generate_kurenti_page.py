@@ -88,7 +88,7 @@ def main():
       <input class="ku-cas" id="ku-cas" type="range" min="1950" max="2026" value="2026" step="1" aria-label="Leto pustnega torka"><div class="ku-meje" aria-hidden="true"><span>1950</span><span>leto pusta</span></div>
       <div class="ku-gumbi"><button type="button" id="ku-play">{ic('<path d="M8 5l11 7-11 7z"/>')}<span>Poženi<span class="d"> kurente</span></span></button>
         <button type="button" id="ku-zivo" aria-pressed="false" hidden>V živo</button><button type="button" id="ku-danes" aria-pressed="false" hidden>Danes</button><button type="button" id="ku-letos" aria-pressed="false" hidden>Pust 2027</button>
-        <button type="button" id="ku-slo" hidden>Vsa Slovenija</button>
+        <button type="button" id="ku-slo" hidden><span><span class="d">Vsa </span>Slovenija</span></button>
         <button type="button" class="r" id="ku-zvok" aria-label="Glasba">{ic('<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>', line)}<span>Glasba</span></button>
         <button type="button" id="ku-cel" aria-label="Celozaslonski način">{ic('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', line)}</button></div></div>
   </section>
