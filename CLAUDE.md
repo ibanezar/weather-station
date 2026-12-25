@@ -234,7 +234,7 @@ Podrobna pravila so od 18. 12. 2026 razdeljena v skille (`.claude/skills/<ime>/S
 | `zima-sneg` | Zimske strani in sneg: /zima/*, meja sneženja, žled, poledica, snežna karta, vreme v gorah, zimska opozorila na telefon, dežemer in taljenje |
 | `nevihte-arso` | Nevihte, toča in opozorila ARSO: /nevihte/, nevihtna karta (WX-STORMMAP), poročila o neurjih, poročila in ugibalnik snega/zmrzali, kalkulato |
 | `crnivec` | Črnivec in Lipa (crnivec.si, DRSI postaja, vozišče/poledica, igra Čez Črnivec, push opozorila, zapore NAP). |
-| `sonce-dolina-varpolje` | Sonce v dolini, jutro v dolini (obzorje, DEM, prvi žarek) in sosednja postaja Varpolje IREICA7 (dolinski dvoboj, dolinski profil). |
+| `sonce-dolina-varpolje` | Sonce v dolini, jutro v dolini (obzorje, DEM, prvi žarek) in sosednja postaja Varpolje IREICA7 (dolinski dvoboj, dolinski profil), Prvo sonce leta (/prvo-sonce/), Kraji brez sonca (/brez-sonca/). |
 | `mtr-model` | Lasten napovedni model MTR (MOS), živa osvežitev, veter, MTR sneg, zmrzal, kartica MTR, Test napovedi (/test-napovedi/), /tocnost-napovedi/, |
 | `modelske-karte` | Modelske karte, primerjava modelov (/primerjava-modelov/), WeatherNext 3 (/weathernext/), sinoptika/stratosfera/indeksi/prah (atmos_*), last |
 | `gobe` | Gobarska napoved, model gob (gobe_model.py, species_rules.yaml), baza vrst, kalkulator valov, opažanja, gobji alarm, detektiv, MeteoGobar. |
