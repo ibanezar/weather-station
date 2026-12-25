@@ -43,6 +43,7 @@ Ob kateri uri 1. januarja 2027 sonce doseže 292 krajev (seznam `data/bozicek-kr
   Napačne lege iz `data/bozicek-kraji.json` so popravljene v `POPRAVKI` (Mojstrana, Kranjska Gora, Koroška Bela, Črnivec …); **pri vsaki novi strani po krajih uporabi popravljene lege iz `prvo-sonce/kraji.json`**.
 - Čas prvega žarka za vsako točko je v `relief.webp` (8 bitov, `koda()` ↔ `koda2min()`); iz njega so sence, ugašanje lučk in »moja lokacija« (ostane v brskalniku). Okvir, `HMAX`, `T0` in koda so podvojeni v Pythonu in JS (test).
 - Navpično pretiravanje je 2,2, sonce je enako raztegnjeno, da vzide za pravim grebenom. **Megla v kotlinah in zimske barve so risba**, stran in video to povesta.
+- **Zvok je obvezen na strani in v videu** (Filip, 25. 12. 2026: »Vedno bova tudi dodala zvok«). `tools/prvo_sonce_glasba.sh`: Grieg, Jutro (Musopen, javna last); na strani gumb »Glasba« (naloži se ob kliku), v videu je vstop orkestra poravnan s prvim soncem v Ljubljani (20,5 s). Ob spremembi odsekov `O` v `prvo_sonce_video.html` popravi tudi reze.
 - Napoved: `tools/prvo_sonce_vreme.py` + `prvo-sonce-vreme.yml`, samo 28. 12.–1. 1. opoldne; prej stran napovedi ne pokaže.
 - Po spremembi `prizor.js`/`sonce.js`/`sonce.css`: `python3 tools/generate_prvo_sonce_page.py` (pečat `?v=`, CSV). Video in slike: `tools/prvo_sonce_video.mjs`. Vdelava za medije: `?vdelava=1`.
 - Za leto 2028: datum v `build_prvo_sonce.py` (`DAN`), `POLNOC` v `sonce.js`, besedila, okno napovedi. Ure se med leti premaknejo za manj kot minuto.
