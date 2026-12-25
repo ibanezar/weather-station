@@ -158,8 +158,6 @@ if datetime.datetime.now(datetime.timezone.utc).strftime("%m-%d") >= "11-03" or 
     REGISTER.append(("Snežak (napoved za 292 krajev)", "snezak/danes.json", "ts", "generated_at", 48, "snezak-vreme.yml"))
 if datetime.datetime.now(datetime.timezone.utc).strftime("%m-%d") >= "12-03" or datetime.datetime.now(datetime.timezone.utc).month <= 3:   # kurenti-zima.yml, december–marec
     REGISTER.append(("Kurenti (stanje zime za 292 krajev)", "kurenti/zima.json", "ts", "generated_at", 48, "kurenti-zima.yml"))
-if "02-02" <= datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")[5:] <= "02-27" and datetime.datetime.now(datetime.timezone.utc).year == 2027:   # pocitnice-napoved.yml, samo februarja 2027
-    REGISTER.append(("Zimske počitnice (napoved za 292 krajev)", "zimske-pocitnice/napoved.json", "ts", "generated_at", 48, "pocitnice-napoved.yml"))
 
 
 def parse_ts(v):
