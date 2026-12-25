@@ -1,0 +1,42 @@
+name: Kurenti (osvežitev stanja zime)
+
+# /kurenti/: najvišja temperatura in sneg na tleh za 292 krajev, 16 dni (Open-Meteo) → kurenti/zima.json. Od decembra do marca, enkrat na dan (~15 kB).
+on:
+  workflow_dispatch:
+  push:                       # sprememba zapisa: datoteka mora takoj ustrezati novi kodi (velja tudi na razvojni veji)
+    paths: ['tools/kurenti_zima.py', '.github/workflows/kurenti-zima.yml']
+  schedule:
+    - cron: '11 4 * 12,1,2,3 *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kurenti-zima
+  cancel-in-progress: false
+
+jobs:
+  zima:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Osveži stanje zime
+        run: python3 tools/kurenti_zima.py
+      - name: Preveri
+        run: node tools/test_kurenti.mjs
+      - name: Shrani
+        run: |
+          git config user.name  "meteorec-bot"
+          git config user.email "bot@meteorec.si"
+          git add kurenti/zima.json
+          git diff --cached --quiet && echo "Ni sprememb." && exit 0
+          git commit -m "data: zima za kurente $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push && exit 0; sleep 5; done
+          exit 1
