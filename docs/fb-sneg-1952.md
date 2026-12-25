@@ -17,7 +17,7 @@ Videa ni v repozitoriju: `node tools/prvo_sonce_video.mjs --stran tools/sneg1952
 
 ❄️ Jutri bo 75 let, odkar je bilo v Ljubljani 146 cm snega.
 
-Februarja 1952 je snežilo tri dni. V Ribnici je bilo 12. februarja 5 cm snega, tri dni pozneje pa 128 cm. V Idriji so jih izmerili 201, na Obali snega skoraj ni bilo.
+Sredi februarja 1952 je snežilo tri dni. V Ribnici je bilo 12. februarja 5 cm snega, tri dni pozneje pa 128 cm. V Idriji so jih izmerili 201, na Obali snega skoraj ni bilo.
 
 Vpišite svojo višino in kraj in poglejte, do kod bi vam segal:
 

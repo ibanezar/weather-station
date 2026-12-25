@@ -45,7 +45,7 @@
     doCilja(od, Q.cm).then(function () { if (c !== Q) return; T = still ? TR : 0; tece = !still; zdaj = still ? Q.cm : od; stanje(); narisi(); kick(); });
   }
   function stanje() {
-    if (!Q) return; var kon = T >= TR; $('sn-kje').textContent = Q.ime; $('sn-kdaj').textContent = (!kon && Q.prej ? 'Od 12. do ' : '') + Q.dan + '. februarja 1952'; $('sn-n').textContent = kon || !Q.izm ? sneg(Q) : Math.round(zdaj) + ' cm';
+    if (!Q) return; var kon = T >= TR; $('sn-kje').textContent = Q.ime; $('sn-kdaj').textContent = (!kon && Q.prej ? 'Od 12. do ' : '') + Q.dan + '. februarja 1952'; $('sn-n').textContent = kon || !Q.prej ? sneg(Q) : '+' + (Q.izm - Q.prej) + ' cm';
     $('sn-izid').textContent = segal(Q, visina); $('sn-vis').textContent = visina + ' cm'; $('sn-visina').style.setProperty('--p', (visina - 60) / 150 * 100 + '%');
     $('sn-pod').textContent = Q.izm ? (Q.prej ? 'Izmerjeno. 12. februarja ga je bilo ' + Q.prej + ' cm.' : 'Izmerjeno.') : Q.razred === 0 ? 'Po karti ARSO. Marsikje drugje ga je bilo čez dva metra.' : 'Razpon po karti ARSO, meritve za ta kraj nimamo.';
   }

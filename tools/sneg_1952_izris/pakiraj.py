@@ -4,12 +4,15 @@ import json, re, sys
 from pathlib import Path
 import numpy as np
 from PIL import Image
+from scipy.ndimage import median_filter
 R = Path(__file__).resolve().parents[2]; V, IZ = Path(sys.argv[1]), R / "sneg-1952"; LIK = (1.20, -.72); PX, PY = -1.02, -.62
 def d_(X, Y):  # enako kot v scena.py
     v = .030 * np.sin(X * 1.3 + .6) * np.cos(Y * .9) + .022 * np.sin(X * 2.9 + Y * 1.7) + .012 * np.sin(X * 6.1 - Y * 4.3 + 1)
     return v + .05 * np.exp(np.minimum(Y, 0) / .35) - .05 * np.exp(-((X - LIK[0]) ** 2 + (Y - LIK[1]) ** 2) / .09) - .03 * np.exp(-((X - PX) ** 2 + (Y - PY) ** 2) / .01)
 q = np.load(V / "polozaj.npz"); p, M, (x0, x1, y0, y1, zz) = q["p"], q["M"], q["okvir"]
-T = p[..., 2] - d_(p[..., 0], p[..., 1]); T = np.where(p[..., 1] > 30, 9, T); Image.fromarray(np.clip((T * 100 + 10) / 320 * 255, 0, 255).round().astype("uint8")).convert("RGB").save(IZ / "prag.webp", lossless=True)
+T = p[..., 2] - d_(p[..., 0], p[..., 1]); T = median_filter(np.where(p[..., 1] > 30, 9, T), 3)
+r_ = np.clip((T * 100 + 10) / 320 * 255, 0, 255); g_ = r_.round(); f_ = (r_ - g_ + .5) * 255   # R grobo, G ostanek: vsota se linearno filtrira, sam R bi dal stopnice po 1,25 cm
+Image.fromarray(np.dstack([g_, f_.round(), 0 * g_]).astype("uint8")).save(IZ / "prag.webp", lossless=True, exact=True)
 Mi = np.linalg.inv(M); a, b = Mi @ np.array([*LIK, 0, 1]), Mi @ np.array([0, 0, 1, 0]); sx, sy = -zz / (x1 - x0), -zz / (y1 - y0)   # točka v prostoru kamere: x' = a + z·b, globina = −z'
 KAM = dict(d=-a[2], dz=-b[2], x=a[0] * sx, xz=b[0] * sx, y=a[1] * sy, yz=b[1] * sy, vdol=float(d_(*LIK)))
 LIKA = {}

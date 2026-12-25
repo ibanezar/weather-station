@@ -17,12 +17,12 @@
   var FS = 'precision highp float;varying vec2 v;uniform sampler2D uA,uB,uP,uL;uniform vec4 uV,uR,uE;uniform vec3 uH;uniform vec2 uN,uS;uniform float uT,uPa,uC;' +
     'float r2(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}' +
     'float sn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(r2(i),r2(i+vec2(1.,0.)),f.x),mix(r2(i+vec2(0.,1.)),r2(i+1.),f.x),f.y);}' +
-    'float kos(vec2 p,float g,float r){vec2 q=p*g,i=floor(q),f=fract(q)-.5;float k=r2(i+g);vec2 o=(vec2(k,fract(k*57.3))-.5)*.62;return step(k,.62)*smoothstep(r,r*.25,length(f-o));}' +
-    'void main(){vec2 u=vec2(mix(uV.x,uV.z,v.x),mix(uV.y,uV.w,v.y));float t=texture2D(uP,u).r*320.-10.,h=uH.x;vec3 A=texture2D(uA,u).rgb,B=texture2D(uB,u).rgb,M=mix(A,B,uH.z>uH.y?(h-uH.y)/(uH.z-uH.y):0.);float m=(h-uH.y)/(uH.z-uH.y);' +
-    'float z=t+(sn(u*vec2(90.,20.))-.5)*1.4;vec3 zid=mix(A,B,m*smoothstep(uH.z-1.,uH.z+2.,t)),sneg=mix(B,M,smoothstep(uH.y+2.,uH.y-1.,t));vec3 c=uH.y<1.?M:mix(sneg,zid,smoothstep(-1.1,1.1,z-h));float bs=smoothstep(1.1,-1.1,z-h)*(uH.y<1.?m:1.);c=mix(c,min(vec3(1.),pow(c,vec3(.80))*vec3(.985,1.02,1.085)),bs);' +
+    'float kos(vec2 p,float g,float r){vec2 q=p*g,i=floor(q),f=fract(q)-.5;float k=r2(i+g);vec2 o=(vec2(k,fract(k*57.3))-.5)*.62;return step(k,.62)*(1.-smoothstep(r*.25,r,length(f-o)));}' +
+    'void main(){vec2 u=vec2(mix(uV.x,uV.z,v.x),mix(uV.y,uV.w,v.y));vec2 pr=texture2D(uP,u).rg;float t=(pr.r+(pr.g-.5)/255.)*320.-10.,h=uH.x;vec3 A=texture2D(uA,u).rgb,B=texture2D(uB,u).rgb,M=mix(A,B,uH.z>uH.y?(h-uH.y)/(uH.z-uH.y):0.);float m=(h-uH.y)/(uH.z-uH.y);' +
+    'float z=t+(sn(u*vec2(90.,20.))-.5)*1.4;vec3 zid=mix(A,B,m*smoothstep(uH.z-1.,uH.z+2.,t)),sneg=mix(M,B,smoothstep(uH.y-7.,uH.y-2.,t));vec3 c=uH.y<1.?M:mix(sneg,zid,smoothstep(-1.1,1.1,z-h));float bs=(1.-smoothstep(-1.1,1.1,z-h))*(uH.y<1.?m:1.);c=mix(c,min(vec3(1.),pow(c,vec3(.80))*vec3(.985,1.02,1.085)),bs);' +
     // senca in vdolbina ob nogah, nato človek; pod snegom ostane komaj viden obris
     'vec2 q=(u-uR.xy)/(uR.zw-uR.xy);vec2 e=(u-uE.xy)/uE.zw;float vb=exp(-dot(e,e)*1.6)*smoothstep(-.9,.5,e.y);c*=1.-uC*.34*vb;' +
-    'if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.){vec4 l=texture2D(uL,q);float rob=uS.x+(sn(vec2(u.x*70.,3.))-.5)*.006+(sn(vec2(u.x*220.,7.))-.5)*.003;float nad=smoothstep(uS.y,-uS.y,u.y-rob);float bl=smoothstep(-.030,0.,u.y-rob);vec3 L=l.rgb/max(l.a,.004);L=mix(L,L*vec3(.80,.86,1.)+vec3(.03,.04,.07),bl*.55);' +
+    'if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.){vec4 l=texture2D(uL,q);float rob=uS.x+(sn(vec2(u.x*70.,3.))-.5)*.006+(sn(vec2(u.x*220.,7.))-.5)*.003;float nad=1.-smoothstep(-uS.y,uS.y,u.y-rob);float bl=smoothstep(-.030,0.,u.y-rob);vec3 L=l.rgb/max(l.a,.004);L=mix(L,L*vec3(.80,.86,1.)+vec3(.03,.04,.07),bl*.55);' +
     'c=mix(c,L,l.a*nad);float ob=l.a*(1.-nad);c=mix(c,c*vec3(.70,.77,.92),ob*uC*.62);}' +
     'if(uPa>0.){vec2 w=vec2(v.x*uN.x/uN.y,v.y);float a=0.;for(int j=0;j<5;j++){float k=float(j),g=26.-k*4.6;a+=kos(w+vec2(sin(uT*.5+k*2.1+v.y*2.6)*.022-uT*.035,-uT*(.16+.055*k)),g,.10+.035*k)*(.42+.11*k);}c=mix(c,vec3(.95,.97,1.),clamp(a*uPa,0.,.93));}' +
     'gl_FragColor=vec4(c,1.);}';
