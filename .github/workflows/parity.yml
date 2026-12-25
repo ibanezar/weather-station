@@ -37,6 +37,7 @@ on:
       - 'snezak/**'
       - 'vincenc/**'
       - 'kurenti/**'
+      - 'medved/**'
       - 'rojstnodnevno-vreme/**'
       - 'crnivec-igra/**'
       - 'cam-worker/**'
@@ -76,6 +77,7 @@ on:
       - 'snezak/**'
       - 'vincenc/**'
       - 'kurenti/**'
+      - 'medved/**'
       - 'rojstnodnevno-vreme/**'
       - 'crnivec-igra/**'
       - 'cam-worker/**'
@@ -177,6 +179,9 @@ jobs:
 
       - name: Kurenti (/kurenti/)
         run: node tools/test_kurenti.mjs
+
+      - name: Medved na svečnico (/medved/)
+        run: node tools/test_medved.mjs
 
       - name: Test »Snegofili« (točke, okna snega, vdelava kamer)
         run: python3 tools/test_snegofili.py
