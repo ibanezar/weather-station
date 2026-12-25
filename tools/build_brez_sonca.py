@@ -191,9 +191,12 @@ def izvoz(a):
     hi, hj = np.floor(h["lon"] / TLO + 1e-9).astype(int), np.floor(h["lat"] / TLA + 1e-9).astype(int)
     out = os.path.join(ROOT, "brez-sonca", "p")
     os.makedirs(out, exist_ok=True)
-    rng, vsota = np.random.default_rng(1), np.zeros(4, int)
+    vsota = np.zeros(4, int)
     BX, BY = 256, 261
     for n, (i, j) in enumerate(k["T"].tolist()):
+        if n % a.kosov != a.kos:                                          # vzporedno: --kosov 4 --kos 0…3
+            continue
+        rng = np.random.default_rng(n)
         lo0, la1 = i * TLO, (j + 1) * TLA
         lon, lat = lo0 + (np.arange(NX) + .5) / NX * TLO, la1 - (np.arange(NY) + .5) / NY * TLA
         y0, y1, x0, x1 = int((47 - la1) * PX) - 12, int((47 - la1 + TLA) * PX) + 12, int((lo0 - 13) * PX) - 12, int((lo0 + TLO - 13) * PX) + 12
@@ -231,7 +234,7 @@ def izvoz(a):
         t = t * (1 - u) + np.array([.16, .33, .36]) * u
         bar = Image.fromarray((np.clip(t, 0, 1) * 255).astype("uint8"))
         B1, B2 = io.BytesIO(), io.BytesIO()
-        Image.fromarray(rel).save(B1, "WEBP", lossless=True, method=6, quality=100)
+        Image.fromarray(rel).save(B1, "WEBP", lossless=True, method=6, quality=80)
         bar.save(B2, "WEBP", quality=72, method=6)
         q = np.flatnonzero((hi == i) & (hj == j))
         hx, hy = np.clip((h["lon"][q] - lo0) / TLO * 4096, 0, 4095).astype("uint32"), np.clip((la1 - h["lat"][q]) / TLA * 4096, 0, 4095).astype("uint32")
@@ -304,6 +307,8 @@ if __name__ == "__main__":
     p.add_argument("--naslovi")
     p.add_argument("--sat")
     p.add_argument("--gurs")
+    p.add_argument("--kosov", type=int, default=1)
+    p.add_argument("--kos", type=int, default=0)
     p.add_argument("--del", dest="del_", type=int, default=0, help="samo vsaka N-ta hiša (hiter preizkus)")
     p.add_argument("--okoli", help="lat,lon: samo okolica (preizkus)")
     a = p.parse_args()

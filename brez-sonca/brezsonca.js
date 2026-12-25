@@ -56,9 +56,10 @@
 
   /* pogled proti jugu čez naselje: prvi položaj, iz katerega ga hribi ne zakrivajo */
   function kamera(Z, x, y, as) {
-    var port = cl((1.25 - as) / .6, 0, 1), z = Z.Z(x, y), best = null, A = [195, 180, 212, 165, 228, 150], P = [-15, -18, -22, -27, -33, -42], D = [5600, 4300];
-    for (var i = 0; i < P.length && !best; i++) for (var d = 0; d < 2 && !best; d++) for (var o = 0; o < 6 && !best; o++) {
-      var a = A[o] * Math.PI / 180, p = P[i] * Math.PI / 180, ok = true; for (var n = 2; n <= 40 && ok; n++) { var s = D[d] * n / 40, X = x - Math.sin(a) * Math.cos(p) * s, Y = y - Math.cos(a) * Math.cos(p) * s, h = z - Math.sin(p) * s; if (Math.abs(X) < 4150 && Math.abs(Y) < 4150 && Z.Z(X, Y) > h - 60 - (n > 30 ? 90 : 0)) ok = false; }
+    var port = cl((1.25 - as) / .6, 0, 1), z = Z.Z(x, y), best = null, A = [195, 180, 212, 165, 228, 150], P = [-15, -18, -22, -27, -33, -42], D = [5600, 4300, 3400];
+    // najprej strogo: tudi pobočje pred krajem ne sme zakriti spodnjega dela kadra; če takega pogleda ni, zadošča prost pogled na kraj
+    for (var strogo = 1; strogo >= 0 && !best; strogo--) for (var i = 0; i < P.length && !best; i++) for (var d = 0; d < D.length && !best; d++) for (var o = 0; o < 6 && !best; o++) {
+      var a = A[o] * Math.PI / 180, p = P[i] * Math.PI / 180, ok = true; for (var n = 2; n <= 40 && ok; n++) { var u = n / 40, s = D[d] * u, X = x - Math.sin(a) * Math.cos(p) * s, Y = y - Math.cos(a) * Math.cos(p) * s, h = z - Math.sin(p) * s; if (Math.abs(X) < 4150 && Math.abs(Y) < 4150 && Z.Z(X, Y) > h - 60 - (n > 30 ? 90 : 0) - strogo * 420 * u) ok = false; }
       if (ok) best = { az: A[o], p: P[i], d: D[d] };
     }
     best = best || { az: 185, p: -50, d: 3600 }; return { x: x, y: y, az: best.az, p: best.p, d: best.d * mixn(1, 1.12, port), fov: mixn(33, 36, port), dvig: mixn(-.16, .04, port) };
@@ -83,7 +84,7 @@
     x.textBaseline = 'alphabetic'; x.textAlign = 'left'; x.fillStyle = '#fff'; x.font = '600 34px ' + I; x.fillText('Kraji brez sonca', p, 92); x.textAlign = 'right'; x.font = '500 30px ' + I; x.fillText('21. december', W - p, 92); x.textAlign = 'left';
     var s = 96; do { x.font = '700 ' + s + 'px ' + F; s -= 4; } while (x.measureText(q.ime).width > W - 2 * p); x.fillStyle = '#fff'; x.fillText(q.ime, p, H - 392);
     s = 170; do { x.font = '700 ' + s + 'px ' + F; s -= 4; } while (x.measureText(t.velika).width > W - 2 * p); x.fillStyle = '#ffd766'; x.fillText(t.velika, p - 6, H - 236); x.fillStyle = '#e6edf8'; x.font = '600 36px ' + I; x.fillText(q.brez ? (q.brez === q.his ? 'brez neposrednega sonca' : 'hiš brez neposrednega sonca') : 'sonca pri značilni hiši', p, H - 176);
-    x.fillStyle = '#c9d5ea'; x.font = '500 30px ' + I; x.fillText(q.brez ? 'Sonce se vrača do ' + datum(q.b[q.b.length - 1], 1) : 'Izračun iz reliefa', p, H - 78); x.textAlign = 'right'; x.fillStyle = '#ffe08a'; x.font = '600 32px ' + I; x.fillText('meteorec.si/brez-sonca', W - p, H - 78); x.textAlign = 'left';
+    x.fillStyle = '#c9d5ea'; x.font = '500 30px ' + I; x.fillText(q.brez ? 'Zadnja dobi sonce ' + datum(q.b[q.b.length - 1], 1) : 'Izračun iz reliefa', p, H - 78); x.textAlign = 'right'; x.fillStyle = '#ffe08a'; x.font = '600 32px ' + I; x.fillText('meteorec.si/brez-sonca', W - p, H - 78); x.textAlign = 'left';
   }
   if (typeof module !== 'undefined') { module.exports = api; return; }
   window.BrezSonca = api;
@@ -106,9 +107,9 @@
   /* ── izbira kraja ── */
   function izberi(k, pisi, prvic, t) {                       // t: {lat, lon} točka obiskovalca
     if (!k) return; q = k; tocka = null; $('bs-kraj').value = pisi ? k.oznaka : ''; $('bs-say').textContent = ''; kartica(); document.querySelectorAll('#bs-izbor button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.kraj === k.slug ? 'true' : 'false'); });
-    if (!Z) return; app.classList.add('nalaga'); var la = t ? t.lat : k.gla, lo = t ? t.lon : k.glo;
+    if (!Z) return; app.classList.add('nalaga'); $('bs-shrani').disabled = true; zDan = null; napisi(); var la = t ? t.lat : k.gla, lo = t ? t.lon : k.glo;
     return Z.nalozi(ds.ploscice, la, lo, ds.v).then(function (ok) {
-      if (!ok) return; app.classList.remove('nalaga'); app.classList.add('gotovo'); Z.kraji = sosedje(N, Z, k); if (t) pokaziTocko(0, 0, true);
+      if (!ok) return; app.classList.remove('nalaga'); $('bs-shrani').disabled = false; app.classList.add('gotovo'); Z.kraji = sosedje(N, Z, k); if (t) pokaziTocko(0, 0, true);
       blizu = true; ro = rp = 0; od = dalec(vw / vh); odT = still ? 1 : 0; if (prvic) { cilj = D0 === null ? 0 : D0; igra = !still; } else if (!igra) { dan = D0 === null ? 0 : D0; }
       gumbi(); zDan = null; narisi(0); kick();
     }).catch(function (e) { app.classList.remove('nalaga'); $('bs-say').textContent = 'Makete te doline ni bilo mogoče naložiti.'; if (window.console) console.warn(e); });

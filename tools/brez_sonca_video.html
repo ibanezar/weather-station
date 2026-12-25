@@ -14,7 +14,7 @@ const senca = (x, W, H, h, a, dol) => { const g = x.createLinearGradient(0, dol 
 window.risi = async (T, W, H) => {
   const c = $('c'), x = c.getContext('2d'); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
   let i = O.findIndex(o => T < o[1]); if (i < 0) i = O.length - 1; const o = O[i], u = Math.min(1, (T - o[0]) / (o[1] - o[0])), q = await nalozi(o[4]), as = W / H, dan = mix(o[2], o[3], ss(.08, .95, u));
-  const kam = S.vmes(S.dalec(as), S.kamera(Z, 0, 0, as), mix(o[5], o[6], ss(0, 1, u))); kam.az += mix(-7, 7, u); kam.dvig = (kam.dvig || 0) + .10;
+  const kam = S.vmes(S.dalec(as), S.kamera(Z, 0, 0, as), mix(o[5], o[6], ss(0, 1, u))); kam.az += mix(-7, 7, u); kam.dvig = (kam.dvig || 0) + mix(-.04, .10, mix(o[5], o[6], ss(0, 1, u)));
   const story = H > 1600, top = story ? 250 : 62, p = 64, uvod = 1 - ss(3, 3.6, T), kon = ss(KON, KON + .6, T), hud = ss(3.6, 4.2, T) * (1 - ss(KON - .5, KON, T));
   izris(x, { dan: Math.abs(dan), kam, k: 2, zgoraj: top + 300, spodaj: 90 }, W, H); senca(x, W, H, top + 380, .72); x.textBaseline = 'alphabetic'; x.textAlign = 'left';
   if (uvod > 0) { x.globalAlpha = uvod * ss(0, .5, T + .45); x.fillStyle = '#fff'; x.font = `700 136px ${F}`; x.fillText('Kraji', p, top + 118); x.fillText('brez sonca', p, top + 252); x.fillStyle = '#ffd766'; x.font = `600 42px ${I}`; x.fillText('Kje ga ni in kdaj se vrne?', p, top + 330); }
