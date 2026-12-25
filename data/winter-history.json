@@ -753,9 +753,9 @@
   },
   {
     "date": "2026-12-25",
-    "snow_line_m": 1290,
+    "snow_line_m": 1280,
     "snow_cm_at_station": 0.0,
-    "heating_level": "srednje",
+    "heating_level": "visoko",
     "black_ice_level": "visoko",
     "fog_top_m": 1477
   }
