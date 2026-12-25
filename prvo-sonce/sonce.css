@@ -67,3 +67,4 @@
 .ps-gumbi button{white-space:nowrap}
 @media (min-width:500px) and (max-width:760px){.ps-oder{aspect-ratio:1/1}}
 @media (max-width:420px){.ps-gumbi #ps-vsa svg{display:none}}
+@media (max-width:760px){.ps-gumbi #ps-zvok span{display:none}.ps-gumbi #ps-zvok.on{background:var(--zl);color:#2c1b02}}

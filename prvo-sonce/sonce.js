@@ -133,6 +133,17 @@
   $('ps-cel').onclick = function () { document.fullscreenElement ? document.exitFullscreen() : $('ps-oder').requestFullscreen(); };
   (function () { var c = $('ps-ov'), p = null; c.addEventListener('pointerdown', function (e) { p = [e.clientX, e.clientY, ro, rp]; c.setPointerCapture(e.pointerId); }); c.addEventListener('pointermove', function (e) { if (!p) return; ro = p[2] - (e.clientX - p[0]) * .18; if (e.pointerType === 'mouse') rp = cl(p[3] - (e.clientY - p[1]) * .10, -30, 24); if (!igra) narisi(0); }); c.addEventListener('pointerup', function () { p = null; }); c.addEventListener('pointercancel', function () { p = null; }); })();
 
+  /* glasba: posnetek (E. Grieg, Jutro; Musopen, javna last), naloži se šele ob kliku, v skritem zavihku utihne */
+  var glasba = null, glasbaPrej = false;
+  function gumbGlasbe() { var g = $('ps-zvok'), on = !!glasba && !glasba.paused, b = on ? 'Ustavi glasbo' : 'Glasba'; g.lastElementChild.textContent = b; g.setAttribute('aria-label', b); g.classList.toggle('on', on); }
+  function zvok() {
+    if (!glasba) { glasba = new Audio(ds.glasba); glasba.loop = true; glasba.onplay = glasba.onpause = gumbGlasbe; }
+    if (!glasba.paused) { glasba.pause(); return; }
+    var p = glasba.play(); if (p) p.catch(function () { glasba = null; gumbGlasbe(); });
+  }
+  if (ds.glasba) $('ps-zvok').onclick = zvok; else $('ps-zvok').hidden = true;
+  document.addEventListener('visibilitychange', function () { if (!glasba) return; if (document.hidden) { glasbaPrej = !glasba.paused; glasba.pause(); } else if (glasbaPrej) { glasbaPrej = false; zvok(); } });
+
   /* ── vaš kraj ── */
   function izberi(k, glej) { q = k; $('ps-kraj').value = k.tocka ? '' : k.ime; $('ps-say').textContent = ''; kartica(); if (!O) json(ds.obzorja).then(function (d) { O = d; pano(); }).catch(function () { $('ps-pano-o').hidden = true; }); else pano(); if (glej && Z) prelet(); }
   function kartica() {

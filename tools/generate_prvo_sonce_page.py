@@ -65,7 +65,8 @@ def main():
     ]
     ic = lambda p, c="": f'<svg viewBox="0 0 24 24" aria-hidden="true"{c}>{p}</svg>'                   # noqa: E731
     line = ' class="c"'
-    data = " ".join(f'data-{a}="{URL}{f}?v={ver(f)}"' for a, f in [("kraji", "kraji.json"), ("obzorja", "obzorja.json"), ("barva", "barva.webp"), ("barva-m", "barva-m.webp"), ("relief", "relief.webp"), ("relief-m", "relief-m.webp"), ("visine", "visine.webp"), ("luci", "luci.bin")])
+    data = " ".join(f'data-{a}="{URL}{f}?v={ver(f)}"' for a, f in [("kraji", "kraji.json"), ("obzorja", "obzorja.json"), ("barva", "barva.webp"), ("barva-m", "barva-m.webp"), ("relief", "relief.webp"), ("relief-m", "relief-m.webp"), ("visine", "visine.webp"), ("luci", "luci.bin"), ("glasba", "glasba.mp3")] if os.path.exists(os.path.join(DIR, f)))
+    glasba = ''' Glasba: Edvard Grieg, Jutro (Peer Gynt), izvedba Musopen Symphony Orchestra (Češki narodni simfonični orkester), <a href="https://commons.wikimedia.org/wiki/File:Musopen_-_Morning.ogg" rel="noopener">javna last</a>.''' if os.path.exists(os.path.join(DIR, "glasba.mp3")) else ""
     vdelava = f'<iframe src="{seo.SITE}{URL}?vdelava=1" width="100%" height="1150" style="border:0" title="Prvo sonce leta 2027" allow="geolocation; fullscreen; web-share" loading="lazy"></iframe>'
     body = f'''{seo.crumbs_html([("Meteorec", "/"), ("Zima", "/zima/"), ("Prvo sonce leta 2027", None)])}
   <h1 class="page-title">Prvo sonce leta 2027</h1>
@@ -78,7 +79,8 @@ def main():
     <div class="ps-sp"><input class="ps-cas" id="ps-cas" type="range" min="442" max="780" value="442" step="1" aria-label="Ura">
       <div class="ps-gumbi"><button type="button" id="ps-play">{ic('<path d="M8 5l11 7-11 7z"/>')}<span>Predvajaj</span></button><button type="button" id="ps-zivo" hidden>V živo</button>
         <button type="button" id="ps-vsa" hidden>{ic('<path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5zM9 4v13.5M15 6.5V20"/>', line)}<span>Vsa Slovenija</span></button>
-        <button type="button" class="r" id="ps-cel" aria-label="Celozaslonski način">{ic('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', line)}</button></div></div>
+        <button type="button" class="r" id="ps-zvok" aria-label="Glasba">{ic('<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>', line)}<span>Glasba</span></button>
+        <button type="button" id="ps-cel" aria-label="Celozaslonski način">{ic('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', line)}</button></div></div>
   </section>
   <section class="ps-kart">
     <div>
@@ -120,7 +122,7 @@ def main():
   <h2>Za medije</h2>
   <p class="archive-intro">Ure lahko objavite z navedbo »Meteorec« in povezavo na to stran. Vse so v <a href="{URL}ure-po-krajih.csv" download>preglednici CSV</a>. Animacijo z iskalnikom vdelate s to kodo:</p>
   <code class="ps-koda" tabindex="0">{esc(vdelava)}</code>
-  <p class="muted-note">Relief: Copernicus DEM GLO-30, © DLR e.V. 2010–2014 in © Airbus Defence and Space GmbH 2014–2018, zagotavljata EU in ESA; vse pravice pridržane. Pozidava in satelitska slika: © ESA WorldCover 2021, vsebuje spremenjene podatke Copernicus Sentinel (CC BY 4.0). Kraji: GeoNames (CC BY 4.0), nekaj leg je popravljenih. Napoved: <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a> (CC BY 4.0). Meja: Natural Earth. Višina snega: Vir: ARSO. Izračun in izris sta naša.</p>
+  <p class="muted-note">Relief: Copernicus DEM GLO-30, © DLR e.V. 2010–2014 in © Airbus Defence and Space GmbH 2014–2018, zagotavljata EU in ESA; vse pravice pridržane. Pozidava in satelitska slika: © ESA WorldCover 2021, vsebuje spremenjene podatke Copernicus Sentinel (CC BY 4.0). Kraji: GeoNames (CC BY 4.0), nekaj leg je popravljenih. Napoved: <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a> (CC BY 4.0). Meja: Natural Earth. Višina snega: Vir: ARSO.{glasba} Izračun in izris sta naša.</p>
   <div class="card" style="margin-bottom:1rem"><div class="clabel">Povezave</div>
     <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.65rem">
       <a href="/sonce-v-dolini/" class="mtn-avk-link">Koliko sonca dobi dolina? →</a>
