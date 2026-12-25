@@ -157,7 +157,7 @@ Kraj, višina, lega in dan → kdaj snežaku po napovedi pade glava in kdaj se s
 - **»Snežak iz novembrskega snega«** in video sta izračun iz izmerjenih zunanjih ur (`tools/snezak_video_vreme.json`), ne opazovanje. Ob spremembi modela popravi `snezak/preizkus.json` (test pade, če se ne ujema).
 - Test: `tools/test_snezak.mjs` (v `parity.yml`). Objave: `docs/fb-snezak.md`. Stran ne preverja, ali je pri bralcu sneg.
 
-## Vincenc (`/vincenc/`, stran za 22. januar)
+## Vincenc (`/vincenc/`, 25. 12. 2026)
 
 Pregovor »Če na Vincenca sonce sije, se dobro vino v čaše vlije« na 60 letnikih; 3D kozarec, »Kakšen letnik ste?« s sliko za deljenje, napoved za 22. 1.
 

@@ -1,4 +1,4 @@
-# FB/IG objave in sporočilo medijem: Bo na Vincenca sijalo sonce? (22. 1. 2027)
+# FB/IG objave in sporočilo medijem: Bo na Vincenca sijalo sonce? (22. 1. 2027; stran objavljena 25. 12. 2026)
 
 | Datoteka | Format | Vsebina |
 |---|---|---|

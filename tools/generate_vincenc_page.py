@@ -17,7 +17,7 @@ import generate_seo_pages as seo  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 URL, DIR = "/vincenc/", os.path.join(ROOT, "vincenc")
-PUBLISHED = MODIFIED = "2027-01-20"
+PUBLISHED = MODIFIED = "2026-12-25"
 ZBORNIK = "https://www.kmetijski-zavod.si/Portals/0/Zbornik%20Vinski%20letnik%202025%20vinorodne%20de%C5%BEele%20Podravje.pdf"
 esc = html.escape
 
