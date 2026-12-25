@@ -20,7 +20,7 @@ import generate_seo_pages as seo  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 M = os.path.join(ROOT, "rojstnodnevno-vreme")
 URL = "/rojstnodnevno-vreme/"
-PUBLISHED, MODIFIED = "2026-11-18", "2026-12-26"
+PUBLISHED, MODIFIED = "2026-11-18", "2026-12-25"
 PRIMER = ("1991-06-25", "ljubljana")
 MESR = "januarja februarja marca aprila maja junija julija avgusta septembra oktobra novembra decembra".split()
 esc = _html.escape

@@ -1,4 +1,4 @@
-# FB/IG objave in sporočilo medijem: Vreme na dan, ko ste se rodili (načrt: 27. 1. 2027)
+# FB/IG objave in sporočilo medijem: Vreme na dan, ko ste se rodili (stran objavljena 25. 12. 2026)
 
 | Datoteka | Format | Vsebina |
 |---|---|---|
