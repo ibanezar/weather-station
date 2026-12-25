@@ -1,0 +1,36 @@
+<!doctype html><meta charset="utf-8"><title>Posnetek /vincenc/</title><link rel="stylesheet" href="/fonts/fonts.css"><style>body{margin:0;background:#000}</style>
+<canvas id="g"></canvas><canvas id="c"></canvas><script src="/vincenc/prizor.js"></script><script src="/vincenc/vincenc.js"></script>
+<script>
+// Montaža posnetka: isti prizor in isti podatki kot na strani. Poganja jo tools/prvo_sonce_video.mjs --stran tools/vincenc_video.html.
+const $ = i => document.getElementById(i), V = window.Vincenc, F = '"Space Grotesk",Inter,sans-serif', I = 'Inter,sans-serif', ss = V.ss, mix = (a, b, u) => a + (b - a) * u, DUR = 40;
+const LETA = [1974, 1983, 1984, 1989], T0 = 5, NA = 5.4;                       // letniki v posnetku, začetek in trajanje vsakega
+window.DUR = DUR; let Z, D, S;
+window.ready = (async () => { D = await (await fetch('/vincenc/podatki.json')).json(); Z = new window.VincencPrizor.Prizor($('g')); await Promise.all(['700 90px "Space Grotesk"', '600 30px Inter', '500 30px Inter', '700 30px Inter'].map(f => document.fonts.load(f, 'Čž9')));
+  S = { sD: 0, s: 0, oD: 0, o: 0 }; for (let l = 1966; l <= 2025; l++) { const z = V.leto(D, 0, l); if (z.h === null) continue; if (z.soncno) { S.s++; if (z.dober) S.sD++; } else { S.o++; if (z.dober) S.oD++; } } return 1; })();
+const KONEC = T0 + LETA.length * NA, ZAC = { obl: .10, dni: 1, sneg: .30, vino: .06, tok: 0 }, KON = { obl: .08, dni: 1, sneg: .30, vino: .92, tok: 1 };
+const videz = l => V.videz(V.leto(D, 0, l));
+function stanje(T) { if (T < T0) { const u = ss(2.2, 4.6, T); return V.mesaj(ZAC, Object.assign({}, KON, { vino: .60 }), u); } if (T >= KONEC) return V.mesaj(videz(LETA[LETA.length - 1]), KON, ss(KONEC, KONEC + 2.2, T));
+  const i = Math.floor((T - T0) / NA), t = T - T0 - i * NA, a = i ? videz(LETA[i - 1]) : Object.assign({}, KON, { vino: .60 }), b = videz(LETA[i]), n = V.mesaj(a, b, ss(0, 1.1, t)); n.vino = t < .9 ? mix(a.vino, .05, ss(0, .9, t)) : mix(.05, b.vino, ss(.9, 3.1, t)); return n; }
+const kam = (T, W, H) => { const k = V.kamera(W / H), u = ss(0, DUR, T); k.az = mix(-7, 7, u) + 1.5 * Math.sin(T * .22); k.p = mix(3, 5.5, ss(0, 30, T)); k.d = mix(9.0, 9.6, u); if (H > W * 1.5) { k.fov = 54; k.y = 2.2; } return k; };
+const izris = (x, o, W, H, k) => { const g = window.GS * (k || 1); Z.render(Object.assign({ sonce: { v: 13, az: 203 }, w: Math.round(W * g), h: Math.round(H * g) }, o)); x.imageSmoothingQuality = 'high'; x.drawImage(Z.platno, 0, 0, W, H); };
+const senca = (x, W, H, h, a, dol) => { const g = x.createLinearGradient(0, dol ? H : 0, 0, dol ? H - h : h); g.addColorStop(0, `rgba(22,14,26,${a})`); g.addColorStop(.45, `rgba(22,14,26,${a * .72})`); g.addColorStop(1, 'rgba(22,14,26,0)'); x.fillStyle = g; x.fillRect(0, dol ? H - h : 0, W, h); };
+const pisi = (x, t, X, Y, font, barva, a) => { if (a <= .004) return; x.globalAlpha = a; x.font = font; x.fillStyle = barva; x.fillText(t, X, Y); x.globalAlpha = 1; };
+const slika = c => c.toDataURL('image/jpeg', .95);
+window.risi = async (T, W, H) => {
+  const c = $('c'), x = c.getContext('2d'); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; } x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+  izris(x, Object.assign(stanje(T), { t: T, kam: kam(T, W, H) }), W, H); const story = H > 1600, top = story ? 250 : 0, p = 64, dno = H - (story ? 330 : 0);
+  senca(x, W, H, 430 + top, .74); senca(x, W, H, 400 + H - dno, .80, true);
+  const a = 1 - ss(4.4, 5, T); pisi(x, 'Če na Vincenca sonce sije,', p, top + 128, `700 68px ${F}`, '#fff', a * ss(.1, .8, T)); pisi(x, 'se dobro vino v čaše vlije.', p, top + 212, `700 68px ${F}`, '#ffd766', a * ss(1.6, 2.4, T)); pisi(x, 'Pregovor smo preverili na 60 letnikih.', p, dno - 84, `600 42px ${I}`, '#fff', a * ss(2.8, 3.5, T));
+  if (T >= T0 && T < KONEC) { const i = Math.floor((T - T0) / NA), t = T - T0 - i * NA, z = V.leto(D, 0, LETA[i]), k = 1 - ss(NA - .4, NA, t), v = ss(0, .5, t) * k;
+    pisi(x, String(z.leto), p - 6, top + 186, `700 170px ${F}`, '#fff', v); const h = V.ur(z.h); pisi(x, h.charAt(0).toUpperCase() + h.slice(1) + ' na Vincenca', p, top + 252, `600 40px ${I}`, '#fff', v);
+    const w = ss(2.7, 3.2, t) * k, o = z.opis.charAt(0).toUpperCase() + z.opis.slice(1) + ' letnik'; pisi(x, o, p, dno - 138, `700 74px ${F}`, '#fff', w); pisi(x, { drzi: 'Pregovor drži.', nedrzi: 'Pregovor ne drži.', molci: 'Brez sonca. Pregovor ni obljubljal nič.' }[z.izid], p, dno - 74, `700 42px ${I}`, z.izid === 'drzi' ? '#ffd766' : '#ffb9a6', w); }
+  if (T >= KONEC) { const u = T - KONEC, A = ss(.2, .8, u) * (1 - ss(7.2, 7.7, u)); pisi(x, 'Boljši od povprečja je bil:', p, top + 110, `600 42px ${I}`, '#fff', A); pisi(x, `po sončnem Vincencu ${S.sD} od ${S.s}`, p, top + 190, `700 62px ${F}`, '#ffd766', A * ss(.8, 1.4, u)); pisi(x, `po oblačnem ${S.oD} od ${S.o}`, p, top + 266, `700 62px ${F}`, '#d5e2f5', A * ss(1.7, 2.3, u));
+    pisi(x, 'Primerjava znotraj desetletja, Podravje', p, top + 322, `500 30px ${I}`, '#fff', A * ss(1.7, 2.3, u)); const B = ss(7.8, 8.4, u); pisi(x, 'Kakšen letnik', p, top + 142, `700 104px ${F}`, '#fff', B); pisi(x, 'ste pa vi?', p, top + 252, `700 104px ${F}`, '#ffd766', B); pisi(x, 'meteorec.si/vincenc', p, dno - 84, `700 60px ${F}`, '#fff', B); }
+  if (T >= T0 && T < KONEC + 7.5) pisi(x, 'Ocene letnikov: KGZS – Zavod Maribor. Sonce v Mariboru: izračun ERA5.', p, dno - 26, `500 24px ${I}`, 'rgba(255,255,255,.86)', ss(T0, T0 + .5, T)); else if (T >= KONEC + 7.8) pisi(x, 'Glasba: G. Verdi, Napitnica, United States Air Force Band, javna last', p, dno - 26, `500 24px ${I}`, 'rgba(255,255,255,.86)', ss(KONEC + 7.8, KONEC + 8.4, T));
+  return slika(c);
+};
+window.og = async (W, H) => { const c = $('c'), x = c.getContext('2d'); c.width = W; c.height = H; x.textAlign = 'left'; const k = V.kamera(W / H); k.x = 2.55; k.y = 2.5; k.fov = 38; izris(x, Object.assign({}, KON, { vino: .72, t: 2, kam: k }), W, H, 1.5);
+  const g = x.createLinearGradient(0, 0, W * .62, 0); g.addColorStop(0, 'rgba(22,14,26,.0)'); g.addColorStop(1, 'rgba(22,14,26,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H); const d = x.createLinearGradient(W * .30, 0, W, 0); d.addColorStop(0, 'rgba(22,14,26,0)'); d.addColorStop(.55, 'rgba(22,14,26,.62)'); d.addColorStop(1, 'rgba(22,14,26,.80)'); x.fillStyle = d; x.fillRect(W * .30, 0, W * .70, H);
+  const X = W * .60; ['Bo na', 'Vincenca', 'sijalo sonce?'].forEach((t, i) => pisi(x, t, X, 190 + i * 86, `700 ${i === 2 ? 64 : 82}px ${F}`, i === 1 ? '#ffd766' : '#fff', 1)); pisi(x, 'Pregovor in 60 letnikov', X, 452, `600 34px ${I}`, '#fff', 1); pisi(x, 'meteorec.si/vincenc', X, 548, `600 28px ${I}`, 'rgba(255,255,255,.86)', 1); return slika(c); };
+window.kartica = async (l, W, H) => { const c = $('c'), x = c.getContext('2d'); c.width = W; c.height = H; const z = V.leto(D, 0, +l); izris(x, Object.assign(V.videz(z), { t: 1, kam: V.kamera(W / H) }), W, H, 1.5); V.napisRazglednice(x, W, H, { z, kraj: 'Maribor', ime: '' }); return slika(c); };
+</script>

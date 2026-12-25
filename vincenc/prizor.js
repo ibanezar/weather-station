@@ -30,12 +30,12 @@ float visH(vec2 p){float r=length(p-vec2(0.,8.));
     +smoothstep(6500.,13000.,r)*(700.+900.*n2(p*vec2(.00024,.00012)+7.)+260.*n2(p*.0009));}
 vec3 teren(vec3 ro,vec3 rd,out float T){
   float t=9.,pt=9.;T=-1.;if(rd.y>.30)return vec3(0.);
-  for(int i=0;i<110;i++){vec3 p=ro+rd*t;float h=p.y-visH(p.xz);if(h<.0008*t){T=t;break;}pt=t;t+=max(h*.70,.014*t);if(t>19000.)break;}
+  for(int i=0;i<130;i++){vec3 p=ro+rd*t;float h=p.y-visH(p.xz);if(h<.0008*t){T=t;break;}pt=t;t+=max(h*.70,.036*t);if(t>19000.)break;}
   if(T<0.)return vec3(0.);
   float a=pt,b=T;for(int i=0;i<7;i++){float m=(a+b)*.5;vec3 p=ro+rd*m;if(p.y-visH(p.xz)<0.)b=m;else a=m;}T=b;
   vec3 p=ro+rd*T;float e=2.+T*.004;vec3 n=normalize(vec3(visH(p.xz-vec2(e,0.))-visH(p.xz+vec2(e,0.)),2.*e,visH(p.xz-vec2(0.,e))-visH(p.xz+vec2(0.,e))));
-  float g=fb(p.xz*.012)*.6+.4*fb(p.xz*.11),bl=smoothstep(300.,30.,T),sn=smoothstep(.36,.50,uSn*1.08-.50*(fb(p.xz*mix(.0035,.045,bl)+3.)-.22)+.10*(n2(p.xz*.4)-.5)*bl);
-  vec3 tr=mix(vec3(.150,.185,.055),vec3(.34,.29,.13),g)*(.82+.45*n2(p.xz*.7)*bl);vec3 al=mix(tr,vec3(.86,.89,.94),sn);
+  float g=fb(p.xz*.012)*.6+.4*fb(p.xz*.11),bl=smoothstep(300.,30.,T),sn=smoothstep(.36,.50,uSn*1.08-.50*(fb(p.xz*mix(.011,.045,bl)+3.)-.22)+.10*(n2(p.xz*.4)-.5)*bl);
+  vec3 tr=mix(vec3(.165,.168,.070),vec3(.35,.29,.15),g)*(.82+.45*n2(p.xz*.7)*bl);vec3 al=mix(tr,mix(vec3(.50,.545,.63),vec3(.86,.89,.94),uObl),sn);
   float da=gric(p.xz,GA,1250.),db=gric(p.xz,GB,1650.),rob=.05*(n2(p.xz*.01)-.5);
   float A=smoothstep(.30,.315,da+rob),B=smoothstep(.36,.375,db+rob)*(1.-A);
   // terase po plastnicah (levi grič) in vrste po strmini (desni)
