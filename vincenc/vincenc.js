@@ -41,15 +41,21 @@
   var app = document.getElementById('vi'); if (!app) return;
   var $ = function (i) { return document.getElementById(i); }, ds = app.dataset, par = new URLSearchParams(location.search), still = window.matchMedia('(prefers-reduced-motion:reduce)').matches, mob = window.matchMedia('(max-width:760px)').matches;
   if (par.get('vdelava')) document.documentElement.classList.add('vi-vdelava');
-  var D = null, Z = null, k = 0, cas = 0, cilj = null, igra = false, raf = 0, zadnji = 0, vid = true, kak = mob ? .62 : .72, casi = [], ro = 0, rp = 0, vw = 0, vh = 0, t0 = performance.now(), izbran = null, A = 0, B = 0, nap = null;
+  var D = null, Z = null, k = 0, pripravljen = false, cas = 0, cilj = null, igra = false, raf = 0, zadnji = 0, vid = true, kak = mob ? .62 : .72, casi = [], ro = 0, rp = 0, vw = 0, vh = 0, t0 = performance.now(), izbran = null, A = 0, B = 0, nap = null;
   try { Z = new window.VincencPrizor.Prizor($('vi-gl')); } catch (e) { app.classList.add('brez3d'); if (window.console) console.warn(e); }
   fetch(ds.podatki).then(function (r) { if (!r.ok) throw new Error('podatki ' + r.status); return r.json(); }).then(function (d) {
     D = d; A = 1966; B = 2025; var c = $('vi-cas'); c.min = A; c.max = B; k = Math.max(0, najdi(D, par.get('kraj') || ds.kraj)); $('vi-kraj').value = k; var l = +par.get('letnik'); izbran = l >= D.od && l <= 2026 ? l : null; cas = izbran && izbran >= A && izbran <= B ? izbran : A; if (izbran) $('vi-leto').value = izbran;
     velikost(); new ResizeObserver(velikost).observe($('vi-oder')); if (window.IntersectionObserver) new IntersectionObserver(function (e) { vid = e[0].isIntersecting; kick(); }).observe($('vi-oder'));
-    app.classList.add('gotovo'); igra = !still && !izbran; gumbi(); izpis(); narisi(); kick(); prenesiNapoved();
+    gumbi(); izpis(); napisi(); prenesiNapoved(); pocakaj();
   }).catch(function (e) { $('vi-say').textContent = 'Podatkov trenutno ni mogoče naložiti. Poskusite pozneje.'; if (window.console) console.warn(e); });
+  /* prizor se prevaja v ozadju; besedilo, obrazec in napoved ne čakajo nanj */
+  function pocakaj() {
+    if (!Z) { app.classList.add('gotovo'); return; } if (!Z.nared()) { setTimeout(pocakaj, 80); return; }
+    try { Z.pripravi(); } catch (e) { Z = null; app.classList.add('brez3d', 'gotovo'); if (window.console) console.warn(e); return; }
+    pripravljen = true; narisi(); app.classList.add('gotovo'); igra = !still && !izbran && cilj === null; gumbi(); dejanje();
+  }
   function velikost() { var b = $('vi-oder').getBoundingClientRect(); vw = Math.round(b.width); vh = Math.round(b.height); if (D) narisi(); }
-  function kick() { if (!raf && vid && !document.hidden && D && !still) { zadnji = 0; raf = requestAnimationFrame(okvir); } }
+  function kick() { if (!raf && vid && !document.hidden && D && !still && pripravljen) { zadnji = 0; raf = requestAnimationFrame(okvir); } }
   function okvir(ts) {
     raf = 0; if (!vid || document.hidden) return; var d = zadnji ? Math.min(.12, (ts - zadnji) / 1000) : .016;
     if (zadnji) { casi.push(ts - zadnji); if (casi.length > 14) { casi.sort(function (a, b) { return a - b; }); var m = casi[7]; if (m > 46 && kak > .28) kak *= .82; else if (m < 19 && kak < (mob ? .85 : 1)) kak *= 1.08; casi = []; } } zadnji = ts;
@@ -61,7 +67,7 @@
   function vsebina() { var v = stanje(); return { sonce: { v: 13, az: 203 }, dni: v.dni, obl: v.obl, sneg: v.sneg, vino: v.vino, tok: v.tok, t: (performance.now() - t0) / 1000 }; }
   function narisi() {
     if (!D || !vw) return; var dp = Math.min(window.devicePixelRatio || 1, 2), giblje = !still && (igra || cilj !== null || performance.now() - nazadnje < 8800), f = Math.min(giblje ? dp * kak : dp, (giblje ? 1200 : 1900) / Math.max(vw, vh));
-    if (Z) Z.render(Object.assign(vsebina(), { kam: kamera(vw / vh, ro, rp), w: vw * f, h: vh * f })); napisi();
+    if (Z && pripravljen) Z.render(Object.assign(vsebina(), { kam: kamera(vw / vh, ro, rp), w: vw * f, h: vh * f })); napisi();
   }
   var zn = ''; function napisi() {
     var l = Math.min(B, Math.floor(cas + .19 + 1e-6)), z = leto(D, k, l), c = $('vi-cas'); c.value = cas; c.style.setProperty('--p', (cas - A) / (B - A) * 100 + '%'); if (zn === l + '|' + k) return; zn = l + '|' + k;

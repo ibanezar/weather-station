@@ -150,7 +150,7 @@ vec3 odsev(vec3 r){vec3 c=nebo(normalize(vec3(r.x,abs(r.y)*.9+.06,r.z)),1.);retu
 void main(){
   vec2 u=(gl_FragCoord.xy*2.-uRes)/uRes.y;vec3 rd=normalize(uM*vec3(u*uFov,-1.)),ro=uEye,col;
   // kaj je spredaj: noga/pecelj ali čaša ali nič
-  vec2 e=eli(ro,rd,1.);float gl=gladina(),tS=-1.;
+  vec3 so=ro,sd=rd,mul=vec3(1.),add=vec3(0.);float sk=1.;vec2 e=eli(ro,rd,1.);float gl=gladina(),tS=-1.;
   {vec3 o=ro;float b=dot(o.xz,rd.xz)/dot(rd.xz,rd.xz);float md=length(o.xz-rd.xz*b);if(md<1.1){float t=max(-b-1.3,.1);for(int i=0;i<64;i++){float h=noga(ro+rd*t);if(h<.0012){tS=t;break;}t+=h*.8;if(t>-b+1.3)break;}}}
   bool casa=e.y>0.&&ro.y+rd.y*e.x<ROB||e.y>0.&&ro.y+rd.y*e.y<ROB;
   if(casa&&e.y>0.){
@@ -165,21 +165,21 @@ void main(){
       vec2 k=eli(o,d,.985);float tk=max(k.y,.0),tv=d.y>1e-4?(gl-o.y)/d.y:1e4;bool vrh=tv<tk;float L=vrh?tv:tk;vec3 q=o+d*L;
       vec3 nn=vrh?vec3(0.,-1.,0.):-normalize((q-EC)/(ER*ER));vec3 d2=refract(d,nn,1.335);bool tir=dot(d2,d2)<.01;if(tir)d2=reflect(d,nn);
       if(vrh&&!tir){vec2 k2=eli(q,d2,1.);q+=d2*max(k2.y,0.);}
-      vec3 ozd=scena(q+d2*.03,d2,.25);vec3 tr=exp(-uVin*(L*.9+.10));
+      so=q+d2*.03;sd=d2;sk=.25;vec3 tr=exp(-uVin*(L*.9+.10));
       // sonce, zbrano v vinu: žarilna lisa na strani proti gledalcu
       vec3 m=(o+q)*.5;float gor=pow(max(dot(normalize(d2),uSun),0.),5.);float jd=pow(max(dot(d2,uSun),0.),60.);
-      vin=ozd*tr*(tir?.75:1.)+tr*uSunC*(gor*.20+jd*1.25+.05)+uSunC*exp(-uVin*1.1)*.07*(1.-exp(-L*.8));
+      mul=tr*(tir?.75:1.);vin=tr*uSunC*(gor*.20+jd*1.25+.05)+uSunC*exp(-uVin*1.1)*.07*(1.-exp(-L*.8));
       float me=n3(m*26.+vec3(0.,-uT*2.2,0.));vin+=uTok*tr*uSunC*smoothstep(.80,.93,me)*smoothstep(gl-1.4,gl,m.y)*.5;       // mehurčki pod curkom
-      float men=smoothstep(.030,.0,abs((spr?p.y:gl+1.)-gl));vin=mix(vin,vin*.55+uSunC*exp(-uVin*.5)*.32,men);
-    }else{vec3 q=ro+rd*t1;vec3 nn=normalize((q-EC)/(ER*ER));float c=abs(dot(nn,rd));vec3 dd=normalize(rd+nn*.05*pow(1.-c,3.));vin=scena(q+rd*.02,dd,1.);
+      float men=smoothstep(.030,.0,abs((spr?p.y:gl+1.)-gl));mul*=mix(1.,.55,men);vin=mix(vin,vin*.55+uSunC*exp(-uVin*.5)*.32,men);
+    }else{vec3 q=ro+rd*t1;vec3 nn=normalize((q-EC)/(ER*ER));float c=abs(dot(nn,rd));vec3 dd=normalize(rd+nn*.05*pow(1.-c,3.));so=q+rd*.02;sd=dd;
       if(q.y<ROB){bar*=mix(vec3(.66,.73,.75),vec3(.97,.98,.98),smoothstep(.0,.42,c));vec3 r=reflect(rd,-nn);lesk+=odsev(r)*(.03+.6*pow(1.-c,5.))*.6+uSunC*pow(max(dot(r,uSun),0.),200.)*1.4;}}
     if(!spr){vec3 q=ro+rd*t1;}
-    col=vin*bar*(1.-fr)+lesk;
+    mul*=bar*(1.-fr);add=vin*bar*(1.-fr)+lesk;
   }else if(tS>0.){vec3 p=ro+rd*tS;vec2 k=vec2(1.,-1.);float E=.004;vec3 n=normalize(k.xyy*noga(p+k.xyy*E)+k.yyx*noga(p+k.yyx*E)+k.yxy*noga(p+k.yxy*E)+k.xxx*noga(p+k.xxx*E));float c=max(-dot(n,rd),0.),f=.04+.96*pow(1.-c,5.);
     vec3 d=refract(rd,n,1./1.5);d=normalize(mix(d,rd,p.y<.12?.75:.0));if(p.y>.12){vec3 nn=normalize(vec3(d.x,0.,d.z));d=normalize(d+(d-nn*dot(d,nn))*.55);}
-    if(p.y<.12)f*=.35;col=scena(p+d*.2,d,.4)*mix(vec3(.60,.68,.70),vec3(.95,.97,.97),smoothstep(0.,.5,c))*(1.-f)+odsev(reflect(rd,n))*f+uSunC*pow(max(dot(reflect(rd,n),uSun),0.),200.)*3.;
-    float zl=smoothstep(1.0,1.7,p.y)*uNiv;col+=uSunC*exp(-uVin*.9)*zl*.28;}
-  else col=scena(ro,rd,1.);
+    if(p.y<.12)f*=.35;so=p+d*.2;sd=d;sk=.4;mul=mix(vec3(.60,.68,.70),vec3(.95,.97,.97),smoothstep(0.,.5,c))*(1.-f);add=odsev(reflect(rd,n))*f+uSunC*pow(max(dot(reflect(rd,n),uSun),0.),200.)*3.;
+    float zl=smoothstep(1.0,1.7,p.y)*uNiv;add+=uSunC*exp(-uVin*.9)*zl*.28;}
+  col=scena(so,sd,sk)*mul+add;
   // rob kozarca
   {float t=(ROB-ro.y)/rd.y;if(t>0.){vec3 p=ro+rd*t;float R=ER.x*sqrt(1.-pow((ROB-EC.y)/ER.y,2.)),r=length(p.xz),w=.0035*abs(t)/max(abs(rd.y)*4.,.35);float k=smoothstep(w+.022,.006,abs(r-R));float s=.5+.5*dot(normalize(p.xz),normalize(uSun.xz));col=mix(col,mix(vec3(.55,.60,.62)*uDan,uSunC*1.5+.4,pow(s,3.)),k*.62);}}
   // curek sonca: krivulja od sonca v čašo
@@ -197,9 +197,12 @@ void main(){
   function Prizor(platno) {
     var gl = platno.getContext('webgl', { antialias: false, alpha: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' }); if (!gl) throw new Error('WebGL');
     function sh(t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }
-    var p = gl.createProgram(), v = sh(gl.VERTEX_SHADER, VS), f = sh(gl.FRAGMENT_SHADER, FS); gl.attachShader(p, v); gl.attachShader(p, f); gl.linkProgram(p);
-    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getShaderInfoLog(f) || gl.getProgramInfoLog(p) || 'shader');
-    gl.useProgram(p); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(p, 0, 'a');
+    var p = gl.createProgram(), v = sh(gl.VERTEX_SHADER, VS), f = sh(gl.FRAGMENT_SHADER, FS); gl.attachShader(p, v); gl.attachShader(p, f); gl.bindAttribLocation(p, 0, 'a'); gl.linkProgram(p); this.gl = gl; this.platno = platno; this.p = p; this.f = f; this.vz = gl.getExtension('KHR_parallel_shader_compile');
+  }
+  Prizor.prototype.nared = function () { return !!this.L || !this.vz || this.gl.getProgramParameter(this.p, this.vz.COMPLETION_STATUS_KHR); };   // vprašanje ne ustavi strani
+  Prizor.prototype.pripravi = function () {
+    var gl = this.gl, p = this.p; if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getShaderInfoLog(this.f) || gl.getProgramInfoLog(p) || 'shader');
+    gl.useProgram(p); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0);
     var a = gl.getAttribLocation(p, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
     var L = {}; U.forEach(function (n) { L[n] = gl.getUniformLocation(p, n); }); 
     // šum: v kanalu y je isti šum, zamaknjen za eno plast (dvokanalni trik za 3D-šum iz ene teksture)
@@ -208,10 +211,11 @@ void main(){
     for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) { var k = (y * N + x) * 4; d[k] = r[y * N + x]; d[k + 1] = r[((y - 17 + N) % N) * N + (x - 37 + N) % N]; d[k + 3] = 255; }
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, N, N, 0, gl.RGBA, gl.UNSIGNED_BYTE, d);
     [[gl.TEXTURE_WRAP_S, gl.REPEAT], [gl.TEXTURE_WRAP_T, gl.REPEAT], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(function (q) { gl.texParameteri(gl.TEXTURE_2D, q[0], q[1]); });
-    this.gl = gl; this.L = L; this.platno = platno;
-  }
+    this.L = L;
+  };
   /* o: {sonce:{v,az}, dni 0–1 (neposredno sonce), obl 0–1, sneg 0–1, vino 0–1 (napolnjenost), tok 0–1 (curek), t, kam:{az,p,d,fov,x,y}, w, h} */
   Prizor.prototype.render = function (o) {
+    if (!this.L) this.pripravi();
     var gl = this.gl, L = this.L, c = this.platno, w = Math.round(o.w), h = Math.round(o.h); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
     gl.viewport(0, 0, w, h);
     var k = o.kam, A = k.az * Math.PI / 180, P = k.p * Math.PI / 180, D = k.d, cil = [k.x * Math.cos(A), k.y, -k.x * Math.sin(A)], n = [Math.sin(A) * Math.cos(P), Math.sin(P), Math.cos(A) * Math.cos(P)], oko = [cil[0] + n[0] * D, cil[1] + n[1] * D, cil[2] + n[2] * D];
