@@ -102,7 +102,7 @@ def main():
     <div>
       <h2>Kakšen letnik ste?</h2>
       <p>Vpišite leto rojstva, poroke ali steklenice iz kleti.</p>
-      <form class="vi-form" id="vi-form"><input id="vi-leto" type="number" inputmode="numeric" min="1950" max="2026" aria-label="Letnica" placeholder="npr. 1983"><button type="submit">Natoči</button></form>
+      <form class="vi-form" id="vi-form" novalidate><input id="vi-leto" type="number" inputmode="numeric" min="1950" max="2026" aria-label="Letnica" placeholder="npr. 1983"><button type="submit">Natoči</button></form>
       <div class="vi-izbor" role="group" aria-label="Znani letniki">{gumbi_let}</div>
       <p id="vi-say" role="status"></p>
       <div class="vi-polja">
