@@ -26,6 +26,7 @@ test('rast snega: začne pri prejšnji, konča pri končni višini', () => { ass
 test('iskanje: brez šumnikov in po začetku imena', () => { assert.equal(K('crnomelj').ime, 'Črnomelj'); assert.equal(K('recica').ime, 'Rečica ob Savinji'); assert.equal(S.najdi(D, 'xyz'), -1); assert.equal(D.kraji[S.najblizji(D, 46.05, 14.5).i][0], 'Ljubljana'); });
 test('prizor: človek je tako visok kot palica pri isti višini, sneg narašča navzgor', () => {
   let p = 9; for (let z = 0; z <= 2.8; z += .1) { const y = P.lega(z).y; assert.ok(y < p); p = y; }
+  assert.ok(P.lega(1).y - P.lega(2).y > P.lega(0).y - P.lega(1).y, 'kamera je nad snegom: višji deli so bliže in zato večji');
   for (const k of ['odrasel', 'otrok']) { const L = P.LIKA[k], g = P.lega(1.75); assert.ok(Math.abs(L.o[1] - g.y) < .02, k + ' vrh ' + L.o[1] + ' ' + g.y); assert.ok(Math.abs(L.n[1] - P.lega(0).y) < .001); }
   for (const [c, a] of [[0, 0], [10, 0], [15, 1], [146, 8], [280, 14], [400, 14]]) assert.equal(P.par(c).a, a, c); assert.equal(P.par(400).m, 1);
 });
