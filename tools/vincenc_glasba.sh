@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
-# Glasba za /vincenc/: G. Verdi, Napitnica (Libiamo) iz Traviate; Singing Sergeants in Concert Band, United States Air Force Band, javna last
-# (https://commons.wikimedia.org/wiki/File:"Brindisi"_from_La_Traviata_-_Singing_Sergeants_-_United_States_Air_Force_Band.mp3; izvirnika ni v repozitoriju).
+# Glasba za /vincenc/: A. Vivaldi, Jesen (Štirje letni časi), 1. stavek o trgatvi in vinu; priredba za godala Gregor Quendel, CC BY 4.0 (navedba obvezna)
+# (https://opengameart.org/content/vivaldi-the-four-seasons-arranged-for-strings, datoteka ..._autumn_...rv._293.mp3; izvirnika ni v repozitoriju).
+# Sprememba: skrajšano, tihi in glasni deli so zbližani (na telefonu bi bili odmevi sicer neslišni).
 # Raba: tools/vincenc_glasba.sh izvirnik.mp3 [nemi-video.mp4 izhod.mp4]; brez videa naredi vincenc/glasba.mp3
 set -euo pipefail
 cd "$(dirname "$0")/.."
-F="silenceremove=start_periods=1:start_threshold=-48dB,loudnorm=I=-18:TP=-1.5:LRA=11"
-OZN=(-metadata title="Napitnica (La traviata)" -metadata artist="United States Air Force Band" -metadata composer="Giuseppe Verdi" -metadata copyright="javna last")
+F="atrim=0:82.6,silenceremove=start_periods=1:start_threshold=-50dB,acompressor=threshold=-36dB:ratio=2.4:attack=30:release=500:knee=6,loudnorm=I=-18:TP=-1.5:LRA=7"
+AVT="Glasba: Antonio Vivaldi, Jesen, priredba Gregor Quendel, CC BY 4.0"
 if [ $# -eq 1 ]; then
-  ffmpeg -v error -y -i "$1" -af "$F" -ar 44100 -map_metadata -1 "${OZN[@]}" -b:a 112k vincenc/glasba.mp3
+  ffmpeg -v error -y -i "$1" -af "$F,aresample=44100,afade=t=out:st=79:d=2.8" -map_metadata -1 -metadata title="Jesen, 1. stavek (odlomek)" -metadata artist="Gregor Quendel" -metadata composer="Antonio Vivaldi" -metadata copyright="CC BY 4.0" -b:a 112k vincenc/glasba.mp3
 else
-  ffmpeg -v error -y -i "$2" -i "$1" -filter_complex "[1:a]$F,aresample=44100,afade=t=out:st=37.4:d=2.6,atrim=0:40[z]" -map 0:v -map '[z]' -c:v copy -c:a aac -b:a 192k -metadata comment="Glasba: G. Verdi, Napitnica; United States Air Force Band, javna last. Video: Meteorec" -movflags +faststart "$3"
+  ffmpeg -v error -y -i "$2" -i "$1" -filter_complex "[1:a]$F,aresample=44100,atrim=0:40,afade=t=out:st=37.4:d=2.6[z]" -map 0:v -map '[z]' -c:v copy -c:a aac -b:a 192k -metadata comment="$AVT. Video: Meteorec" -movflags +faststart "$3"
 fi

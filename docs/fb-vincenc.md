@@ -5,7 +5,9 @@
 | `/vincenc/` | stran | 3D kozarec s 60 letniki, »Kakšen letnik ste?«, napoved za 22. januar po vinorodnih krajih |
 | `og/vincenc.jpg` | OG 1200×630 | slika za objavo s povezavo (se potegne sama) |
 
-Videa ni v repozitoriju: `node tools/prvo_sonce_video.mjs --stran tools/vincenc_video.html izhod.mp4 1080 1350 [od] [do] [sličic/s]`, nato `tools/vincenc_glasba.sh`.
+Videa ni v repozitoriju: `node tools/prvo_sonce_video.mjs --stran tools/vincenc_video.html izhod.mp4 1080 1350 [od] [do] [sličic/s]`, nato `tools/vincenc_glasba.sh izvirnik.mp3 nemi.mp4 izhod.mp4`.
+
+**Navedba glasbe je obvezna v opisu videa:** »Glasba: Antonio Vivaldi, Jesen, priredba za godala Gregor Quendel, CC BY 4.0«. Prvi stavek Jeseni opisuje kmete, ki s plesom in vinom praznujejo trgatev.
 
 **Kdaj:** 20. januarja, napoved za petek, 22. januarja, je takrat že dovolj zanesljiva. Pred objavo na strani preberite napoved in jo dopišite, kjer je oglati oklepaj.
 
@@ -23,7 +25,7 @@ Vpišite leto rojstva in poglejte, kakšen letnik ste. Priznajte ga v komentarju
 
 👉 https://meteorec.si/vincenc/?utm_source=facebook&utm_medium=social&utm_campaign=vincenc-0120
 
-(Ocene letnikov: KGZS – Zavod Maribor, za Podravje. Sonce v Mariboru: izračun ERA5, ne meritev.)
+(Ocene letnikov: KGZS – Zavod Maribor, za Podravje. Sonce v Mariboru: izračun ERA5, ne meritev. Glasba: Antonio Vivaldi, Jesen, priredba Gregor Quendel, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/)
 
 ## Objava 2: zgodba
 

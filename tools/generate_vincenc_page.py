@@ -158,7 +158,7 @@ def main():
 <script src="/snezak/model.js?v={ver("snezak/model.js")}" defer></script>
 <script src="{URL}prizor.js?v={ver("vincenc/prizor.js")}" defer></script>
 <script src="{URL}vincenc.js?v={ver("vincenc/vincenc.js")}" defer></script>'''
-    body = body.replace("@@GLASBA@@", ' Glasba: Giuseppe Verdi, Napitnica iz opere Traviata, Singing Sergeants in Concert Band, United States Air Force Band, <a href="https://commons.wikimedia.org/wiki/File:%22Brindisi%22_from_La_Traviata_-_Singing_Sergeants_-_United_States_Air_Force_Band.mp3" rel="noopener">posnetek</a> v javni lasti, skrajšan.' if glasba else "")
+    body = body.replace("@@GLASBA@@", ' Glasba: Antonio Vivaldi, Jesen iz Štirih letnih časov, prvi stavek, priredba za godala <a href="https://opengameart.org/content/vivaldi-the-four-seasons-arranged-for-strings" rel="noopener">Gregor Quendel</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.sl" rel="noopener">CC BY 4.0</a>, skrajšano in glasnostno izravnano.' if glasba else "")
     img = f"{seo.SITE}/og/vincenc.jpg"
     head = "\n".join([
         seo.webpage_schema(URL, title, desc, date_published=PUBLISHED, date_modified=MODIFIED, image=img),
