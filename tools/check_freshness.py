@@ -156,6 +156,8 @@ REGISTER = [
 # Snežak se osvežuje samo od novembra do marca (snezak-vreme.yml); prvi in drugi november sta rezerva za zamujen cron.
 if datetime.datetime.now(datetime.timezone.utc).strftime("%m-%d") >= "11-03" or datetime.datetime.now(datetime.timezone.utc).month <= 3:
     REGISTER.append(("Snežak (napoved za 292 krajev)", "snezak/danes.json", "ts", "generated_at", 48, "snezak-vreme.yml"))
+if datetime.datetime.now(datetime.timezone.utc).strftime("%m-%d") >= "12-03" or datetime.datetime.now(datetime.timezone.utc).month <= 3:   # kurenti-zima.yml, december–marec
+    REGISTER.append(("Kurenti (stanje zime za 292 krajev)", "kurenti/zima.json", "ts", "generated_at", 48, "kurenti-zima.yml"))
 
 
 def parse_ts(v):
