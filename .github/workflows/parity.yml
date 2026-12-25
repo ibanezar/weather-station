@@ -34,6 +34,7 @@ on:
       - 'bozicek/**'
       - 'prvo-sonce/**'
       - 'brez-sonca/**'
+      - 'snezak/**'
       - 'crnivec-igra/**'
       - 'cam-worker/**'
       - 'cam/**'
@@ -69,6 +70,7 @@ on:
       - 'bozicek/**'
       - 'prvo-sonce/**'
       - 'brez-sonca/**'
+      - 'snezak/**'
       - 'crnivec-igra/**'
       - 'cam-worker/**'
       - 'cam/**'
@@ -160,6 +162,9 @@ jobs:
 
       - name: Test »Kraji brez sonca« (vsote, datumi, iskanje, ploščice, usklajenost s stranjo in CSV)
         run: node tools/test_brez_sonca.mjs
+
+      - name: Test »Snežak« (taljenje, zapis napovedi, besedila, usklajenost s stranjo)
+        run: node tools/test_snezak.mjs
 
       - name: Test »Snegofili« (točke, okna snega, vdelava kamer)
         run: python3 tools/test_snegofili.py

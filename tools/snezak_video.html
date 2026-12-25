@@ -1,0 +1,34 @@
+<!doctype html><meta charset="utf-8"><title>Posnetek /snezak/</title><link rel="stylesheet" href="/fonts/fonts.css"><style>body{margin:0;background:#000}</style>
+<canvas id="g"></canvas><canvas id="p"></canvas><canvas id="c"></canvas><script src="/snezak/model.js"></script><script src="/snezak/prizor.js"></script><script src="/snezak/snezak.js"></script>
+<script>
+// Montaža posnetka: isti prizor kot na strani, vreme pa so izmerjene ure v Rečici od 26. 11. 2026 (tools/snezak_video_vreme.json).
+// Poganja jo tools/prvo_sonce_video.mjs --stran tools/snezak_video.html.
+const $ = i => document.getElementById(i), S = window.Snezak, M = window.SnezakModel, F = '"Space Grotesk",Inter,sans-serif', I = 'Inter,sans-serif', ss = window.SnezakPrizor.ss, mix = (a, b, u) => a + (b - a) * u, KJE = { lat: 46.32, lon: 14.92 }, DUR = 38, DAN = 864e5;
+window.DUR = DUR; let Z, s, t0;
+window.ready = (async () => { const w = await (await fetch('/tools/snezak_video_vreme.json')).json(); t0 = w.t0; s = M.stopi(w, Object.assign({ vis: 1.5, start: t0 }, KJE)); Z = new window.SnezakPrizor.Prizor($('g')); await Promise.all(['700 90px "Space Grotesk"', '600 30px Inter', '500 30px Inter', '700 30px Inter'].map(f => document.fonts.load(f, 'Čž9'))); return 1; })();
+// dan po postavitvi glede na čas posnetka: uvod stoji, nato okoli dneva na sekundo, po padcu glave počasneje
+const K = [[0, .72], [3.6, .85], [23.5, 19.55], [27, 20.75], [33.3, 24.62], [38, 24.95]];
+// noč mine hitreje: med 7. in 17. uro je 58 % časa posnetka
+const dan = d => { const x = d + 15 / 24, i = Math.floor(x), f = x - i; return i - 15 / 24 + (f < .22 ? f / .22 * .29 : f < .80 ? .29 + (f - .22) / .58 * .42 : .71 + (f - .80) / .20 * .29); };
+const cas = T => { let i = 0; while (i < K.length - 2 && T > K[i + 1][0]) i++; return dan(mix(K[i][1], K[i + 1][1], Math.min(1, (T - K[i][0]) / (K[i + 1][0] - K[i][0])))); };
+const senca = (x, W, H, h, a, dol) => { const g = x.createLinearGradient(0, dol ? H : 0, 0, dol ? H - h : h); g.addColorStop(0, `rgba(10,20,50,${a})`); g.addColorStop(1, 'rgba(10,20,50,0)'); x.fillStyle = g; x.fillRect(0, dol ? H - h : 0, W, h); };
+const kam = T => { const u = ss(0, 38, T), f = ss(24, 33, T); return { az: mix(-20, 12, u), p: mix(3.2, 9, f), d: mix(mix(3.6, 3.15, ss(0, 6, T)), 2.0, f), fov: 38, y: mix(.70, .30, f) }; };
+const izris = (x, o, W, H, k) => { const g = window.GS * (k || 1); Z.render(Object.assign({ w: Math.round(W * g), h: Math.round(H * g) }, o)); x.imageSmoothingQuality = 'high'; x.drawImage(Z.platno, 0, 0, W, H); };
+window.risi = async (T, W, H) => {
+  const c = $('c'), x = c.getContext('2d'); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+  const d = cas(T), ms = t0 + d * DAN, q = S.stanje(s, t0, ms, KJE.lat, KJE.lon); if (T < 4) { const u = ss(2.6, 4, T); q.sonce = { v: mix(14, q.sonce.v, u), az: mix(200, q.sonce.az, u) }; q.obl *= u; q.dni = mix(1, q.dni, u); }
+  { const u = ss(32.2, 33.8, T); q.obl = mix(q.obl, .35, u); q.dni = mix(q.dni, .85, u); q.dez *= 1 - u; q.sneg *= 1 - u; }   // sklepni kader je lepše vreme, brez navedbe datuma
+  q.t = T * .8; izris(x, Object.assign(q, { kam: kam(T) }), W, H);
+  if (q.sneg > .02 || q.dez > .02) { const p = $('p'); if (p.width !== W || p.height !== H) { p.width = W; p.height = H; } S.padavine(p.getContext('2d'), W, H, q, T); x.drawImage(p, 0, 0); }
+  const story = H > 1600, top = story ? 250 : 62, p = 64, uvod = 1 - ss(3, 3.6, T), kon = ss(33.2, 33.8, T), hud = ss(3.6, 4.2, T) * (1 - ss(32.6, 33.2, T)), l = S.lok(ms);
+  senca(x, W, H, top + 330, .60); x.textBaseline = 'alphabetic'; x.textAlign = 'left';
+  if (uvod > 0) { x.globalAlpha = uvod * ss(0, .5, T + .45); x.fillStyle = '#fff'; x.font = `700 112px ${F}`; x.fillText('Koliko časa', p, top + 100); x.fillText('stoji snežak?', p, top + 218); x.fillStyle = '#ffd766'; x.font = `600 42px ${I}`; x.fillText('Rečica ob Savinji, 26. november', p, top + 292); }
+  if (hud > 0) { x.globalAlpha = hud; const g = ms >= s.glava, n = Math.floor(d) + 1; x.fillStyle = '#fff'; x.font = `700 104px ${F}`; x.fillText(l.getUTCDate() + '. ' + S.MES[l.getUTCMonth()], p - 4, top + 92); x.font = `600 42px ${I}`; x.fillText(n + '. dan', p, top + 160); x.textAlign = 'right'; x.font = `700 84px ${F}`; x.fillText(S.st(q.T, 0).replace('-0', '0').replace('-', '−') + ' °C', W - p, top + 84); x.font = `600 36px ${I}`; const v = S.visina(q.R); x.fillText(v > .05 ? S.st(v) + ' m' : 'samo še lužica', W - p, top + 152); x.textAlign = 'left';
+    if (g && T < 28.5) { x.globalAlpha = hud * ss(0, .4, T - 23.8); x.fillStyle = '#ffd766'; x.font = `700 58px ${F}`; x.fillText('Po 20 dneh pade glava.', p, top + 236); } }
+  if (kon > 0) { x.globalAlpha = kon; x.fillStyle = '#fff'; x.font = `700 112px ${F}`; x.fillText('Kako dolgo', p, top + 100); x.fillText('bi stal vaš?', p, top + 218); x.fillStyle = '#ffd766'; x.font = `700 54px ${I}`; x.fillText('meteorec.si/snezak', p, top + 306); }
+  senca(x, W, H, story ? 330 : 130, .62, true); x.globalAlpha = .92; x.fillStyle = '#fff'; x.font = `500 25px ${I}`; x.fillText('Izračun iz izmerjenega vremena, snežak je narisan.', p, H - (story ? 250 : 42)); x.globalAlpha = 1;
+  return c.toDataURL('image/jpeg', .94);
+};
+window.og = async (W, H) => { const c = $('c'), x = c.getContext('2d'); c.width = W; c.height = H; const q = S.stanje(s, t0, t0 + 36e5, KJE.lat, KJE.lon); Object.assign(q, { sonce: { v: 12, az: 200 }, obl: .10, dni: 1, R: s.R0, kritje: 1, luza: 0, kam: { az: -9, p: 3, d: 2.75, fov: 35, y: .55, x: -.52 } }); izris(x, q, W, H, 1.6);
+  const g = x.createLinearGradient(0, 0, W * .62, 0); g.addColorStop(0, 'rgba(14,28,66,.80)'); g.addColorStop(1, 'rgba(14,28,66,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H); x.textAlign = 'left'; x.fillStyle = '#fff'; x.font = `700 84px ${F}`; ['Koliko časa', 'bo stal vaš', 'snežak?'].forEach((v, i) => x.fillText(v, 56, 170 + i * 96)); x.fillStyle = '#ffd766'; x.font = `600 38px ${I}`; x.fillText('Izračun za vaš kraj', 60, 440); x.fillStyle = '#eaf1fb'; x.font = `500 30px ${I}`; x.fillText('meteorec.si/snezak', 60, 570); return c.toDataURL('image/jpeg', .9); };
+</script>

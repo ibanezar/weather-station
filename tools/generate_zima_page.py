@@ -806,6 +806,7 @@ def build_hub_body(data):
     <li><a href="/snegofili/">Koliko snega je zapadlo in kje je največ?</a> Snegofili: Alpe, kamere, izmerjena odeja ARSO.</li>
     <li><a href="/bozicni-casovni-stroj/">Kje je bil sneg na božič?</a> Božični časovni stroj: karte ARSO od leta 1961, po krajih.</li>
     <li><a href="/prvo-sonce/">Kdaj 1. januarja posije pri vas?</a> Prvo sonce leta 2027 za 292 krajev, z upoštevanimi hribi.</li>
+    <li><a href="/snezak/">Koliko časa bo stal vaš snežak?</a> Izračun po napovedi za vaš kraj in višino.</li>
     <li><a href="/brez-sonca/">Kje pozimi ni sonca?</a> Kraji brez sonca: maketa doline in dan, ko se sonce vrne.</li>
     <li><a href="/bozicek/">Kdaj pride Božiček?</a> Let nad Slovenijo na sveti večer: ura in napoved za vaš kraj.</li>
     <li><a href="/vreme-v-gorah/">Kakšno je vreme na Golteh?</a> Golte, Menina planina, Smrekovec, Raduha.</li>

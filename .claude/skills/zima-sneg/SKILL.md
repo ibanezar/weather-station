@@ -146,3 +146,13 @@ Osenčen relief doline (180 prerezov, Copernicus GLO-30), obarvan po modelski te
 - **Drugi kraji (22. 12. 2026, `?kraj=luce`):** Mozirje, Nazarje, Ljubno, Gornji Grad, Luče, Solčava. Smeri pogleda in vrhovi so v `tools/relief_kraji.py`, reliefi v `relief-<id>.json` (naložijo se šele ob izbiri), napoved v `napoved-kraji.json` (en klic Open-Meteo za vse, temperatura pri tleh na višini kraja; izpad ne ustavi Rečice). Polna točka = meritev samo v Rečici in Gornjem Gradu (DRSI), drugod votla = model. Arhivska primera sta samo za Rečico. Krajevne strani in `/vreme-recica-ob-savinji/` imajo povezavo na svoj kraj (`relief_link()` v `generate_seo_pages.py`). Canonical ostane `/zivi-relief/`; ločenih strani po krajih ni. Nov kraj ali druga smer = vnos v `POGLEDI` + ponoven `build_relief_lines.py`.
 - `relief*.json` so enkratni (`tools/build_relief_lines.py`, ročno; `imagecodecs` namesti s `pip install --only-binary :all:`). `primeri.json` sta resnična dneva. OG slika `og/zivi-relief.jpg` je ročni posnetek primera 3. 12. 2026 (osveži ga ob spremembi izrisa).
 - Barvna lestvica se prilagodi prikazanim 24 uram: iste barve ob različnih dneh ne pomenijo iste temperature.
+
+## Snežak (`/snezak/`, 25. 12. 2026)
+
+Kraj, višina, lega in dan → kdaj snežaku po napovedi pade glava in kdaj se stopi (povod: svetovni dan snežaka, 18. 1.).
+
+- **`snezak/model.js`** je edini izračun (stran, besedilo, test, video): energijska bilanca treh kep 4 : 3 : 2, 420 kg/m³ (sonce, nebo, topel zrak in veter, vlaga, dež, nočna hladna zaloga). `glava` = glava izgubi polovico premera, `vse` = spodnja kepa izgine. `razpon()`: ±0,8 °C prvi dan do ±3 °C na koncu, gostota, albedo, veter. **Ni umerjen na pravih snežakih**; stran to pove in prosi bralce za slike. Ko pridejo, umeri `RHO`, albedo in prag `glava`, ne besedila.
+- **Napoved:** `snezak/vreme.bin` (`tools/snezak_vreme.py`, Open-Meteo 16 dni po 3 h, vrednosti po poljih skupaj zaradi stiskanja v gitu), `snezak-vreme.yml` enkrat na dan od novembra do marca; sezona je vpisana v cronu in v `check_freshness.py`. Isti tek zgradi stran in `danes.json`. Zunaj sezone stran pove, da napovedi nima.
+- `prizor.js` je čista funkcija stanja (WebGL, brez knjižnic), `snezak.js` stran, slika za deljenje in padavine. Po spremembi poženi `generate_snezak_page.py` (`?v=`). Višina krajev in obzorje: `kraji.json` (`build_snezak_kraji.py`, enkratno).
+- **»Snežak iz novembrskega snega«** in video sta izračun iz izmerjenih zunanjih ur (`tools/snezak_video_vreme.json`), ne opazovanje. Ob spremembi modela popravi `snezak/preizkus.json` (test pade, če se ne ujema).
+- Test: `tools/test_snezak.mjs` (v `parity.yml`). Objave: `docs/fb-snezak.md`. Stran ne preverja, ali je pri bralcu sneg.
