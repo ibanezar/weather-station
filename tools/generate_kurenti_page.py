@@ -64,6 +64,7 @@ def main():
         ("Kaj na tej strani pomeni zima?", "Zima je v kraju, kjer je na tleh vsaj centimeter snega ali kjer se čez dan ne ogreje do 5 °C."),
         ("Kurent ali korant?", "V okolici Ptuja domačini večinoma rečejo korant, drugod po Sloveniji se je prijelo ime kurent. Na strani uporabljamo ime kurent, ker ga pozna več ljudi."),
     ]
+    faq = [(q, re.sub(r"(?<=\d) %", "\u00a0%", t)) for q, t in faq]                                  # enako kot v telesu strani, da se shema in vidno besedilo ujemata
     ic = lambda p, c="": f'<svg viewBox="0 0 24 24" aria-hidden="true"{c}>{p}</svg>'                   # noqa: E731
     line, glasba = ' class="c"', os.path.exists(os.path.join(DIR, "glasba.mp3"))
     vrstni = sorted(kraji, key=lambda k: k["f"])
