@@ -1,17 +1,17 @@
 {
 "opis": "Koliko dni bi 1,5 m visok snežak na soncu obdržal glavo, po napovedi (izračun, ne meritev). Vir: Meteorec, meteorec.si/snezak",
-"generated_at": "2026-12-25T10:51:00+00:00",
+"generated_at": "2026-12-25T11:02:00+00:00",
 "kraji": [
 {
 "kraj": "Ajdovščina",
 "visina_m": 96,
-"dni": "2,2",
+"dni": "2,3",
 "do": "27. 12."
 },
 {
 "kraj": "Ankaran",
 "visina_m": 1,
-"dni": "1,8",
+"dni": "1,9",
 "do": "27. 12."
 },
 {
@@ -23,7 +23,7 @@
 {
 "kraj": "Bakovci",
 "visina_m": 187,
-"dni": "5,2",
+"dni": "5,1",
 "do": "30. 12."
 },
 {
@@ -47,19 +47,19 @@
 {
 "kraj": "Bistrica ob Dravi",
 "visina_m": 322,
-"dni": "5,2",
+"dni": "5,1",
 "do": "30. 12."
 },
 {
 "kraj": "Bistrica ob Sotli",
 "visina_m": 208,
-"dni": "5,4",
+"dni": "5,3",
 "do": "30. 12."
 },
 {
 "kraj": "Bistrica pri Tržiču",
 "visina_m": 525,
-"dni": "8,5",
+"dni": "8,4",
 "do": "2. 1."
 },
 {
@@ -77,13 +77,13 @@
 {
 "kraj": "Borovnica",
 "visina_m": 295,
-"dni": "7,2",
+"dni": "7,1",
 "do": "1. 1."
 },
 {
 "kraj": "Bovec",
 "visina_m": 466,
-"dni": "2,3",
+"dni": "2,4",
 "do": "27. 12."
 },
 {
@@ -101,7 +101,7 @@
 {
 "kraj": "Brezovica pri Ljubljani",
 "visina_m": 325,
-"dni": "7,2",
+"dni": "7,1",
 "do": "1. 1."
 },
 {
@@ -113,7 +113,7 @@
 {
 "kraj": "Britof",
 "visina_m": 407,
-"dni": "8,7",
+"dni": "8,6",
 "do": "3. 1."
 },
 {
@@ -125,7 +125,7 @@
 {
 "kraj": "Celje",
 "visina_m": 238,
-"dni": "5,6",
+"dni": "5,5",
 "do": "31. 12."
 },
 {
@@ -143,19 +143,19 @@
 {
 "kraj": "Cerkno",
 "visina_m": 330,
-"dni": "2,7",
+"dni": "2,5",
 "do": "28. 12."
 },
 {
 "kraj": "Cerkvenjak",
 "visina_m": 317,
-"dni": "5,1",
+"dni": "5,0",
 "do": "30. 12."
 },
 {
 "kraj": "Cirkulane",
 "visina_m": 238,
-"dni": "5,0",
+"dni": "4,9",
 "do": "30. 12."
 },
 {
@@ -197,13 +197,13 @@
 {
 "kraj": "Dobrna",
 "visina_m": 359,
-"dni": "5,5",
+"dni": "5,4",
 "do": "30. 12."
 },
 {
 "kraj": "Dobrova",
 "visina_m": 307,
-"dni": "6,2",
+"dni": "6,1",
 "do": "31. 12."
 },
 {
@@ -215,7 +215,7 @@
 {
 "kraj": "Dobrovo",
 "visina_m": 93,
-"dni": "2,1",
+"dni": "2,2",
 "do": "27. 12."
 },
 {
@@ -227,7 +227,7 @@
 {
 "kraj": "Dol pri Ljubljani",
 "visina_m": 276,
-"dni": "8,1",
+"dni": "8,0",
 "do": "2. 1."
 },
 {
@@ -239,25 +239,25 @@
 {
 "kraj": "Domžale",
 "visina_m": 303,
-"dni": "8,2",
+"dni": "8,1",
 "do": "2. 1."
 },
 {
 "kraj": "Dornava",
 "visina_m": 216,
-"dni": "5,1",
+"dni": "5,0",
 "do": "30. 12."
 },
 {
 "kraj": "Dragomer",
 "visina_m": 299,
-"dni": "6,2",
+"dni": "6,1",
 "do": "31. 12."
 },
 {
 "kraj": "Dravograd",
 "visina_m": 340,
-"dni": "8,3",
+"dni": "8,4",
 "do": "2. 1."
 },
 {
@@ -269,7 +269,7 @@
 {
 "kraj": "Gančani",
 "visina_m": 179,
-"dni": "5,2",
+"dni": "5,1",
 "do": "30. 12."
 },
 {
@@ -287,13 +287,13 @@
 {
 "kraj": "Gorenja vas",
 "visina_m": 399,
-"dni": "5,2",
+"dni": "5,1",
 "do": "30. 12."
 },
 {
 "kraj": "Gorišnica",
 "visina_m": 210,
-"dni": "5,1",
+"dni": "5,0",
 "do": "30. 12."
 },
 {
@@ -311,7 +311,7 @@
 {
 "kraj": "Gornji Petrovci",
 "visina_m": 277,
-"dni": "5,1",
+"dni": "5,0",
 "do": "30. 12."
 },
 {
@@ -329,13 +329,13 @@
 {
 "kraj": "Grosuplje",
 "visina_m": 332,
-"dni": "7,2",
+"dni": "7,1",
 "do": "1. 1."
 },
 {
 "kraj": "Hodoš",
 "visina_m": 230,
-"dni": "5,1",
+"dni": "5,0",
 "do": "30. 12."
 },
 {
@@ -347,13 +347,13 @@
 {
 "kraj": "Hotinja vas",
 "visina_m": 264,
-"dni": "4,2",
+"dni": "4,1",
 "do": "29. 12."
 },
 {
 "kraj": "Hrastnik",
 "visina_m": 290,
-"dni": "4,9",
+"dni": "4,8",
 "do": "30. 12."
 },
 {
@@ -371,7 +371,7 @@
 {
 "kraj": "Idrija",
 "visina_m": 321,
-"dni": "5,1",
+"dni": "5,0",
 "do": "30. 12."
 },
 {
@@ -389,7 +389,7 @@
 {
 "kraj": "Ivančna Gorica",
 "visina_m": 329,
-"dni": "5,7",
+"dni": "5,6",
 "do": "31. 12."
 },
 {
@@ -425,13 +425,13 @@
 {
 "kraj": "Kamnica",
 "visina_m": 279,
-"dni": "5,2",
+"dni": "5,1",
 "do": "30. 12."
 },
 {
 "kraj": "Kamnik",
 "visina_m": 377,
-"dni": "8,4",
+"dni": "8,3",
 "do": "2. 1."
 },
 {
@@ -461,7 +461,7 @@
 {
 "kraj": "Kobarid",
 "visina_m": 225,
-"dni": "3,1",
+"dni": "3,2",
 "do": "28. 12."
 },
 {
@@ -473,13 +473,13 @@
 {
 "kraj": "Kokrica",
 "visina_m": 408,
-"dni": "8,5",
+"dni": "8,4",
 "do": "2. 1."
 },
 {
 "kraj": "Komen",
 "visina_m": 269,
-"dni": "2,6",
+"dni": "2,9",
 "do": "28. 12."
 },
 {
@@ -539,14 +539,14 @@
 {
 "kraj": "Kranj",
 "visina_m": 386,
-"dni": "8,6",
+"dni": "8,5",
 "do": "3. 1."
 },
 {
 "kraj": "Kranjska Gora",
 "visina_m": 803,
-"dni": "14,1",
-"do": "8. 1."
+"dni": "13,4",
+"do": "7. 1."
 },
 {
 "kraj": "Kredarica",
@@ -563,7 +563,7 @@
 {
 "kraj": "Krog",
 "visina_m": 189,
-"dni": "5,2",
+"dni": "5,1",
 "do": "30. 12."
 },
 {
@@ -581,7 +581,7 @@
 {
 "kraj": "Krško",
 "visina_m": 161,
-"dni": "5,4",
+"dni": "5,3",
 "do": "30. 12."
 },
 {
@@ -641,7 +641,7 @@
 {
 "kraj": "Litija",
 "visina_m": 245,
-"dni": "5,5",
+"dni": "5,4",
 "do": "30. 12."
 },
 {
@@ -677,7 +677,7 @@
 {
 "kraj": "Logarska dolina",
 "visina_m": 812,
-"dni": "8,2",
+"dni": "8,1",
 "do": "2. 1."
 },
 {
@@ -695,7 +695,7 @@
 {
 "kraj": "Lovrenc na Pohorju",
 "visina_m": 450,
-"dni": "5,1",
+"dni": "5,0",
 "do": "30. 12."
 },
 {
@@ -719,7 +719,7 @@
 {
 "kraj": "Luče",
 "visina_m": 515,
-"dni": "5,4",
+"dni": "5,3",
 "do": "30. 12."
 },
 {
@@ -743,7 +743,7 @@
 {
 "kraj": "Markovci",
 "visina_m": 221,
-"dni": "5,1",
+"dni": "5,0",
 "do": "30. 12."
 },
 {
@@ -755,7 +755,7 @@
 {
 "kraj": "Mekinje",
 "visina_m": 383,
-"dni": "8,5",
+"dni": "8,4",
 "do": "2. 1."
 },
 {
@@ -773,7 +773,7 @@
 {
 "kraj": "Metlika",
 "visina_m": 159,
-"dni": "5,6",
+"dni": "5,5",
 "do": "31. 12."
 },
 {
@@ -791,7 +791,7 @@
 {
 "kraj": "Miren",
 "visina_m": 46,
-"dni": "2,7",
+"dni": "2,8",
 "do": "28. 12."
 },
 {
@@ -809,19 +809,19 @@
 {
 "kraj": "Mislinja",
 "visina_m": 595,
-"dni": "5,9",
+"dni": "5,7",
 "do": "31. 12."
 },
 {
 "kraj": "Mojstrana",
 "visina_m": 651,
-"dni": "8,4",
-"do": "2. 1."
+"dni": "9,0",
+"do": "3. 1."
 },
 {
 "kraj": "Mokronog",
 "visina_m": 249,
-"dni": "5,7",
+"dni": "5,6",
 "do": "31. 12."
 },
 {
@@ -833,7 +833,7 @@
 {
 "kraj": "Moravče",
 "visina_m": 375,
-"dni": "8,2",
+"dni": "8,1",
 "do": "2. 1."
 },
 {
@@ -845,19 +845,19 @@
 {
 "kraj": "Murska Sobota",
 "visina_m": 190,
-"dni": "5,2",
+"dni": "5,1",
 "do": "30. 12."
 },
 {
 "kraj": "Muta",
 "visina_m": 381,
-"dni": "5,6",
+"dni": "5,5",
 "do": "31. 12."
 },
 {
 "kraj": "Naklo",
 "visina_m": 403,
-"dni": "8,5",
+"dni": "8,4",
 "do": "2. 1."
 },
 {
@@ -899,7 +899,7 @@
 {
 "kraj": "Oplotnica",
 "visina_m": 373,
-"dni": "4,9",
+"dni": "4,8",
 "do": "30. 12."
 },
 {
@@ -917,13 +917,13 @@
 {
 "kraj": "Pameče",
 "visina_m": 389,
-"dni": "5,7",
+"dni": "5,6",
 "do": "31. 12."
 },
 {
 "kraj": "Pesnica",
 "visina_m": 256,
-"dni": "5,4",
+"dni": "5,3",
 "do": "30. 12."
 },
 {
@@ -941,13 +941,13 @@
 {
 "kraj": "Podlehnik",
 "visina_m": 227,
-"dni": "4,9",
+"dni": "4,8",
 "do": "30. 12."
 },
 {
 "kraj": "Podvelka",
 "visina_m": 304,
-"dni": "5,1",
+"dni": "5,0",
 "do": "30. 12."
 },
 {
@@ -965,7 +965,7 @@
 {
 "kraj": "Poljčane",
 "visina_m": 261,
-"dni": "4,1",
+"dni": "4,0",
 "do": "29. 12."
 },
 {
@@ -977,7 +977,7 @@
 {
 "kraj": "Portorož",
 "visina_m": 62,
-"dni": "1,2",
+"dni": "1,3",
 "do": "26. 12."
 },
 {
@@ -989,13 +989,13 @@
 {
 "kraj": "Pragersko",
 "visina_m": 251,
-"dni": "4,3",
+"dni": "4,2",
 "do": "29. 12."
 },
 {
 "kraj": "Prebold",
 "visina_m": 279,
-"dni": "5,3",
+"dni": "5,2",
 "do": "30. 12."
 },
 {
@@ -1007,7 +1007,7 @@
 {
 "kraj": "Preserje pri Radomljah",
 "visina_m": 320,
-"dni": "8,3",
+"dni": "8,2",
 "do": "2. 1."
 },
 {
@@ -1025,13 +1025,13 @@
 {
 "kraj": "Ptuj",
 "visina_m": 224,
-"dni": "5,0",
+"dni": "4,9",
 "do": "30. 12."
 },
 {
 "kraj": "Puconci",
 "visina_m": 205,
-"dni": "5,2",
+"dni": "5,1",
 "do": "30. 12."
 },
 {
@@ -1049,19 +1049,19 @@
 {
 "kraj": "Radizel",
 "visina_m": 276,
-"dni": "4,3",
+"dni": "4,2",
 "do": "29. 12."
 },
 {
 "kraj": "Radlje ob Dravi",
 "visina_m": 360,
-"dni": "5,5",
+"dni": "5,4",
 "do": "30. 12."
 },
 {
 "kraj": "Radomlje",
 "visina_m": 323,
-"dni": "8,2",
+"dni": "8,1",
 "do": "2. 1."
 },
 {
@@ -1073,7 +1073,7 @@
 {
 "kraj": "Rakek",
 "visina_m": 522,
-"dni": "5,2",
+"dni": "5,1",
 "do": "30. 12."
 },
 {
@@ -1097,13 +1097,13 @@
 {
 "kraj": "Rače",
 "visina_m": 260,
-"dni": "4,2",
+"dni": "4,1",
 "do": "29. 12."
 },
 {
 "kraj": "Renče",
 "visina_m": 53,
-"dni": "2,6",
+"dni": "2,7",
 "do": "28. 12."
 },
 {
@@ -1121,7 +1121,7 @@
 {
 "kraj": "Ribnica na Pohorju",
 "visina_m": 714,
-"dni": "5,6",
+"dni": "5,5",
 "do": "31. 12."
 },
 {
@@ -1205,7 +1205,7 @@
 {
 "kraj": "Slovenske Konjice",
 "visina_m": 320,
-"dni": "5,0",
+"dni": "4,9",
 "do": "30. 12."
 },
 {
@@ -1247,7 +1247,7 @@
 {
 "kraj": "Spodnje Hoče",
 "visina_m": 276,
-"dni": "4,3",
+"dni": "4,2",
 "do": "29. 12."
 },
 {
@@ -1271,13 +1271,13 @@
 {
 "kraj": "Starše",
 "visina_m": 237,
-"dni": "5,0",
+"dni": "4,9",
 "do": "30. 12."
 },
 {
 "kraj": "Straža",
 "visina_m": 173,
-"dni": "5,2",
+"dni": "5,1",
 "do": "30. 12."
 },
 {
@@ -1301,7 +1301,7 @@
 {
 "kraj": "Sveti Duh",
 "visina_m": 362,
-"dni": "8,1",
+"dni": "8,0",
 "do": "2. 1."
 },
 {
@@ -1314,7 +1314,7 @@
 "kraj": "Tabor",
 "visina_m": 326,
 "dni": "5,5",
-"do": "31. 12."
+"do": "30. 12."
 },
 {
 "kraj": "Tišina",
@@ -1337,7 +1337,7 @@
 {
 "kraj": "Trbovlje",
 "visina_m": 309,
-"dni": "5,0",
+"dni": "4,9",
 "do": "30. 12."
 },
 {
@@ -1367,13 +1367,13 @@
 {
 "kraj": "Turnišče",
 "visina_m": 172,
-"dni": "5,2",
+"dni": "5,1",
 "do": "30. 12."
 },
 {
 "kraj": "Velenje",
 "visina_m": 386,
-"dni": "6,0",
+"dni": "5,9",
 "do": "31. 12."
 },
 {
@@ -1397,13 +1397,13 @@
 {
 "kraj": "Veržej",
 "visina_m": 182,
-"dni": "5,1",
+"dni": "5,0",
 "do": "30. 12."
 },
 {
 "kraj": "Videm pri Ptuju",
 "visina_m": 220,
-"dni": "5,0",
+"dni": "4,9",
 "do": "30. 12."
 },
 {
@@ -1421,19 +1421,19 @@
 {
 "kraj": "Vitomarci",
 "visina_m": 284,
-"dni": "5,1",
+"dni": "5,0",
 "do": "30. 12."
 },
 {
 "kraj": "Vnanje Gorice",
 "visina_m": 294,
-"dni": "7,1",
-"do": "1. 1."
+"dni": "6,2",
+"do": "31. 12."
 },
 {
 "kraj": "Vodice",
 "visina_m": 336,
-"dni": "8,2",
+"dni": "8,1",
 "do": "2. 1."
 },
 {
@@ -1451,7 +1451,7 @@
 {
 "kraj": "Volčja Draga",
 "visina_m": 55,
-"dni": "2,6",
+"dni": "2,8",
 "do": "28. 12."
 },
 {
@@ -1493,7 +1493,7 @@
 {
 "kraj": "Zagorje ob Savi",
 "visina_m": 239,
-"dni": "4,7",
+"dni": "4,6",
 "do": "30. 12."
 },
 {
@@ -1541,13 +1541,13 @@
 {
 "kraj": "Zgornje Pirniče",
 "visina_m": 335,
-"dni": "8,6",
+"dni": "8,5",
 "do": "3. 1."
 },
 {
 "kraj": "Zgornji Duplek",
 "visina_m": 280,
-"dni": "5,0",
+"dni": "4,9",
 "do": "30. 12."
 },
 {
@@ -1559,13 +1559,13 @@
 {
 "kraj": "Černelavci",
 "visina_m": 192,
-"dni": "5,2",
+"dni": "5,1",
 "do": "30. 12."
 },
 {
 "kraj": "Črenšovci",
 "visina_m": 168,
-"dni": "5,1",
+"dni": "5,0",
 "do": "30. 12."
 },
 {
@@ -1583,7 +1583,7 @@
 {
 "kraj": "Črnomelj",
 "visina_m": 154,
-"dni": "5,3",
+"dni": "5,2",
 "do": "30. 12."
 },
 {
@@ -1596,7 +1596,7 @@
 "kraj": "Šempas",
 "visina_m": 108,
 "dni": "2,5",
-"do": "27. 12."
+"do": "28. 12."
 },
 {
 "kraj": "Šempeter pri Gorici",
@@ -1643,7 +1643,7 @@
 {
 "kraj": "Šenčur",
 "visina_m": 410,
-"dni": "8,8",
+"dni": "8,7",
 "do": "3. 1."
 },
 {
@@ -1667,13 +1667,13 @@
 {
 "kraj": "Šmarca",
 "visina_m": 347,
-"dni": "8,4",
+"dni": "8,3",
 "do": "2. 1."
 },
 {
 "kraj": "Šmarje pri Jelšah",
 "visina_m": 245,
-"dni": "5,3",
+"dni": "5,2",
 "do": "30. 12."
 },
 {
@@ -1685,31 +1685,31 @@
 {
 "kraj": "Šmarjeta",
 "visina_m": 201,
-"dni": "5,3",
+"dni": "5,2",
 "do": "30. 12."
 },
 {
 "kraj": "Šmartno ob Paki",
 "visina_m": 313,
-"dni": "5,5",
+"dni": "5,4",
 "do": "30. 12."
 },
 {
 "kraj": "Šmartno pri Litiji",
 "visina_m": 245,
-"dni": "7,1",
+"dni": "7,0",
 "do": "1. 1."
 },
 {
 "kraj": "Šmartno pri Slovenj Gradcu",
 "visina_m": 438,
-"dni": "6,1",
+"dni": "6,2",
 "do": "31. 12."
 },
 {
 "kraj": "Šoštanj",
 "visina_m": 353,
-"dni": "6,2",
+"dni": "6,1",
 "do": "31. 12."
 },
 {
