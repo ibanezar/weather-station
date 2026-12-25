@@ -134,6 +134,11 @@ def popravek(P, dz, mes, lat=None, lon=None, h=None):
     return o[0][mes], o[1][mes]
 
 
+def rep(tn, h):
+    """Hud mraz model pretirava (na postajah pod 1500 m: pri -14 za 1,4, pri -18 za 2, pri -26 za 4 stopinje): dodatek k popravku najnižje."""
+    return np.interp(tn, [-32, -26, -22, -18, -14, -10, -6], [6., 4.2, 2.6, 2., 1.4, .7, 0]) if h < 1500 else np.zeros(len(tn))
+
+
 POLOVICI = (np.isin(np.arange(12), (3, 4, 5, 6, 7, 8)),)        # april-september proti ostalim
 
 
@@ -236,7 +241,7 @@ def preveri(A, pot):
     for i, v in V.items():
         if not np.isfinite(v["omin"]).any(): continue
         B = prilagodi(V, i); B["dez"] = preslikava(A, V, i); B["ostanek"] = ostanki(B, {k: q for k, q in V.items() if k != i})
-        on, ox = popravek(B, v["dz"], A.mes, *POSTAJE[i][1:3], v["h"]); M = v["M"]
+        on, ox = popravek(B, v["dz"], A.mes, *POSTAJE[i][1:3], v["h"]); on = on + rep(v["tn"] + on, v["h"]); M = v["M"]
         a, b = v["tn"] + on - M["tn"], v["tx"] + ox - M["tx"]
         E["min"].append(np.nanmean(abs(a))); E["max"].append(np.nanmean(abs(b)))
         rr = dez(v["rr"], A, B); t = popravi(A, v["t"], v["tn"], v["tx"], on, ox)
@@ -275,7 +280,7 @@ def zapisi(A, P, cilj):
             f = lambda x: np.where(velja, np.clip(np.round(x), 0, 254), 255)
             Q[c] = [f(16 * np.sqrt(np.nan_to_num(np.nansum(A.deli(rr), 1)))), f(4 * A.vsota(so)), f(sun / 3)] + [f(o[:, k] + 8 * p[:, k]) for k in range(4)]
             konec = int(np.nonzero(velja)[0][-1]) + 1; vir = konec if vir is None else min(vir, konec)
-        rr = V[c]; t, z = A.temp(q["lat"], q["lon"], q["m"]); tn, tx = A.skrajni(t); on, ox = popravek(P, q["m"] - z, A.mes, q["lat"], q["lon"], q["m"]); u = popravi(A, t, tn, tx, on, ox)
+        rr = V[c]; t, z = A.temp(q["lat"], q["lon"], q["m"]); tn, tx = A.skrajni(t); on, ox = popravek(P, q["m"] - z, A.mes, q["lat"], q["lon"], q["m"]); on = on + rep(tn + on, q["m"]); u = popravi(A, t, tn, tx, on, ox)
         sn = np.nan_to_num(rr) * delez_snega(np.nan_to_num(u, nan=9.)); sd4, pd4 = A.deli(sn), A.deli(rr); zast = ((sd4 > pd4 * .5) & (sd4 >= .1)) @ np.array([1, 2, 4, 8])
         vel = np.isfinite(tn) & np.isfinite(tx); f = lambda x: np.where(vel, np.clip(np.round(np.nan_to_num(x)), 0, 254), 255)
         ime = goli(q["ime"])
