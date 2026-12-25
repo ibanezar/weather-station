@@ -1,0 +1,67 @@
+<!doctype html><html lang="sl"><meta charset="utf-8"><title>Novoletno voščilo 2027</title><link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1350px;overflow:hidden;background:#0a0e1e;color:#fff;font-family:Inter,sans-serif;position:relative}
+#c,#f{position:absolute;inset:0;width:1080px;height:1350px;object-fit:cover}#g,#o,#p{position:absolute;left:-9999px}
+.k{position:absolute;inset:0;display:none}h1{font:700 176px/.94 "Space Grotesk",Inter,sans-serif;letter-spacing:-.035em}
+.p{font-weight:500;font-size:42px;line-height:1.32}.n{font-weight:700;font-size:42px;line-height:1.32;color:#ffd766}
+.z{position:absolute;display:flex;align-items:center;gap:16px;font:700 34px "Space Grotesk",sans-serif}.z img{width:58px;height:58px}
+.v{position:absolute;font-size:24px;font-weight:500;opacity:.88}
+</style>
+<canvas id="g"></canvas><canvas id="o"></canvas><canvas id="p"></canvas><canvas id="c" width="1080" height="1350"></canvas>
+
+<!-- 1 prvo sonce -->
+<div class="k" id="k1"><h1 style="position:absolute;left:64px;top:76px">Srečno<br>2027!</h1>
+<p class="p" style="position:absolute;left:70px;top:442px;width:880px">Želim vam čim več jasnih juter.</p>
+<p class="n" style="position:absolute;left:70px;bottom:156px;width:900px">V letu 2027 se obeta še več novega.</p>
+<div class="z" style="left:70px;bottom:62px"><img src="/logo.svg" alt="">meteorec.si</div></div>
+
+<!-- 2 fotografija nad meglo -->
+<div class="k" id="k2"><img id="f" src="/img/blog/mraz-in-inverzija-ta-teden-1201/foto-2.jpg" alt="" style="object-position:50% 0">
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,22,40,.30),rgba(28,22,40,0) 34%,rgba(18,18,36,0) 50%,rgba(18,18,36,.86) 82%,rgba(18,18,36,.94))"></div>
+<div style="position:absolute;left:64px;right:64px;bottom:150px"><h1 style="font-size:150px">Srečno 2027</h1>
+<p class="p" style="margin-top:30px">Naj vas nad vsako meglo čaka sonce.</p><p class="n">V novem letu se obeta še več novega.</p></div>
+<div class="z" style="left:64px;bottom:60px"><img src="/logo.svg" alt="">meteorec.si</div><div class="v" style="right:64px;bottom:74px">Foto: Filip Eremita</div></div>
+
+<!-- 3 snežakova napoved -->
+<div class="k" id="k3"><p style="position:absolute;left:68px;top:60px;font-weight:600;font-size:42px">Napoved za leto 2027</p>
+<h1 style="position:absolute;left:62px;top:120px;font-size:128px;line-height:.96">Pretežno<br>srečno.</h1>
+<p class="n" style="position:absolute;left:68px;top:384px;width:900px;font-size:46px">Obeta se še več novega.</p>
+<div class="z" style="left:68px;bottom:60px"><img src="/logo.svg" alt="">meteorec.si</div><div class="v" style="right:64px;bottom:74px;font-size:34px;font-weight:700;opacity:1">Srečno novo leto!</div></div>
+
+<!-- 4 leto v barvah -->
+<div class="k" id="k4"><div style="position:absolute;left:64px;right:64px;top:1034px"><p class="p" style="font-weight:700" id="t4"></p>
+<p class="n">Srečno! V letu 2027 se obeta še več novega.</p></div>
+<div class="z" style="left:64px;bottom:60px"><img src="/logo.svg" alt="">meteorec.si</div><div class="v" style="right:64px;bottom:74px" id="v4"></div></div>
+
+<script src="/prvo-sonce/prizor.js"></script><script src="/prvo-sonce/sonce.js"></script><script src="/snezak/model.js"></script><script src="/snezak/prizor.js"></script><script src="/snezak/snezak.js"></script>
+<script>
+// Štiri novoletna voščila 1080 × 1350. Slika tools/voscilo_2027.mjs; prizora sta ista kot na /prvo-sonce/ in /snezak/.
+const $ = i => document.getElementById(i), W = 1080, H = 1350, x = $('c').getContext('2d'), im = u => new Promise((r, n) => { const i = new Image(); i.onload = () => r(i); i.onerror = n; i.src = u; }), js = u => fetch(u).then(r => r.json());
+const senca = (b, h, a, dol) => { const g = x.createLinearGradient(0, dol ? H : 0, 0, dol ? H - h : h); g.addColorStop(0, `rgba(${b},${a})`); g.addColorStop(1, `rgba(${b},0)`); x.fillStyle = g; x.fillRect(0, dol ? H - h : 0, W, h); };
+const N = {
+  async 1() {
+    const P = window.PrvoSoncePrizor, S = window.PrvoSonce, D = await js('/prvo-sonce/kraji.json');
+    const Z = new P.Prizor($('g'), $('o'), { kraji: D.kraji.map(S.kraj) }, { barva: await im('/prvo-sonce/barva.webp'), relief: await im('/prvo-sonce/relief.webp'), visine: await im('/prvo-sonce/visine.webp') }, await (await fetch('/prvo-sonce/luci.bin')).arrayBuffer());
+    Z.render({ w: W, h: H, gs: 1, min: 455, t: 8, k: 2, moj: null, napisi: false, kam: window.KAM || { x: -15, y: -10, az: 124, p: -4, d: 54, fov: 62 } }); x.drawImage(Z.glc, 0, 0, W, H); x.drawImage(Z.ovc, 0, 0, W, H);
+    senca('16,14,42', 640, .62); senca('10,10,32', 420, .78, true);
+  },
+  async 2() { },
+  async 3() {
+    const S = window.Snezak, M = window.SnezakModel, w = await js('/tools/snezak_video_vreme.json'), K = { lat: 46.32, lon: 14.92 }, s = M.stopi(w, Object.assign({ vis: 1.5, start: w.t0 }, K)), Z = new window.SnezakPrizor.Prizor($('g')), q = S.stanje(s, w.t0, w.t0 + 36e5, K.lat, K.lon);
+    Object.assign(q, { sonce: { v: 12, az: 200 }, obl: .10, dni: 1, R: s.R0, kritje: 1, luza: 0, t: 3, kam: window.KAM || { az: -9, p: 3, d: 3.3, fov: 44, y: 1.06, x: 0 } });
+    Z.render(Object.assign({ w: W * 1.6, h: H * 1.6 }, q)); x.imageSmoothingQuality = 'high'; x.drawImage(Z.platno, 0, 0, W, H); senca('14,28,70', 620, .78); senca('14,28,70', 260, .62, true);
+  },
+  async 4() {   // vsaka navpična črta je en dan leta 2026 (povprečna zunanja temperatura postaje IREICA1), v obeh vrsticah od januarja do decembra
+    const h = await js('/history.json'), d = Object.keys(h).filter(k => k.startsWith('2026') && h[k].tempAvg != null).sort(), n = d.length, B = [[-10, [226, 240, 255]], [-3, [125, 180, 255]], [3, [59, 110, 235]], [8, [35, 160, 190]], [13, [80, 190, 120]], [18, [250, 204, 60]], [23, [248, 130, 40]], [28, [214, 40, 57]]];
+    const bar = t => { t = Math.max(-10, Math.min(28, t)); let i = 0; while (i < B.length - 2 && t > B[i + 1][0]) i++; const u = (t - B[i][0]) / (B[i + 1][0] - B[i][0]); return `rgb(${B[i][1].map((v, j) => Math.round(v + (B[i + 1][1][j] - v) * u))})`; };
+    const crte = (y, r) => d.forEach((k, i) => { x.fillStyle = bar(h[k].tempAvg); x.fillRect(i * W / n, y, W / n + .6, r); });
+    x.fillStyle = '#0a0e1e'; x.fillRect(0, 0, W, H); x.globalAlpha = .17; crte(0, H); x.globalAlpha = 1; senca('10,14,30', 420, 1, true);
+    const m = document.createElement('canvas'); m.width = W; m.height = H; const y = m.getContext('2d'); y.textAlign = 'center'; y.fillStyle = '#fff'; y.font = '700 640px "Space Grotesk"';
+    const vrsta = (t, b) => { const e = y.measureText(t), s = 952 / (e.actualBoundingBoxLeft + e.actualBoundingBoxRight); y.save(); y.translate(W / 2 + (e.actualBoundingBoxLeft - e.actualBoundingBoxRight) / 2 * s, b); y.scale(s, 1); y.fillText(t, 0, 0); y.restore(); }; vrsta('20', 518); vrsta('27', 990);
+    const l = document.createElement('canvas'); l.width = W; l.height = H; const z = l.getContext('2d'); d.forEach((k, i) => { z.fillStyle = bar(h[k].tempAvg); z.fillRect(i * W / n, 0, W / n + .6, H); }); z.globalCompositeOperation = 'destination-in'; z.drawImage(m, 0, 0); x.drawImage(l, 0, 0);
+    const z2 = d[n - 1].split('-'); if (Math.round((Date.parse(d[n - 1]) - Date.parse('2026-01-01')) / 864e5) + 1 !== n) throw new Error('v letu 2026 manjkajo dnevi');
+    $('t4').textContent = 'Vsaka črta je en dan leta 2026 v Rečici.'; $('v4').textContent = `Povprečna temperatura, 1. 1.–${+z2[2]}. ${+z2[1]}. 2026`;
+  },
+};
+window.pripravi = async v => { await Promise.all(['700 90px "Space Grotesk"', '500 30px Inter', '600 30px Inter', '700 30px Inter'].map(f => document.fonts.load(f, 'Čž9'))); await N[v](); $('k' + v).style.display = 'block'; await Promise.all([...document.images].map(i => i.decode())); };
+</script></html>
