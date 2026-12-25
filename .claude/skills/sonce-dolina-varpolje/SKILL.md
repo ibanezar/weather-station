@@ -1,6 +1,6 @@
 ---
 name: sonce-dolina-varpolje
-description: Sonce v dolini, jutro v dolini (obzorje, DEM, prvi žarek) in sosednja postaja Varpolje IREICA7 (dolinski dvoboj, dolinski profil), Prvo sonce leta (/prvo-sonce/). Uporabi pri prvo-sonce, sonce-v-dolini, jutro-v-dolini, horizons.json, varpolje*.
+description: Sonce v dolini, jutro v dolini (obzorje, DEM, prvi žarek) in sosednja postaja Varpolje IREICA7 (dolinski dvoboj, dolinski profil), Prvo sonce leta (/prvo-sonce/), Kraji brez sonca (/brez-sonca/). Uporabi pri prvo-sonce, brez-sonca, sonce-v-dolini, jutro-v-dolini, horizons.json, varpolje*.
 ---
 
 # sonce-dolina-varpolje
@@ -100,3 +100,14 @@ izpusti (kot povsod); pod dvema točkama se graf skrije. Varpolje ni na grafu: n
 višine in stoji na istem dnu doline kot Rečica. Klic `/crnivec-drsi` je omejen na enkrat/5 min
 (`_vpCache`). Logiko preverja `tools/test_valley_profile.py` (v `parity.yml`).
 
+## Kraji brez sonca (`/brez-sonca/`, 25. 12. 2026)
+
+Maketa doline (8,4 × 8,4 km, WebGL brez knjižnic, `maketa.js`) in iskalnik po vseh 6016 naseljih: katere hiše so 21. 12. brez neposrednega sonca in kdaj se vrne.
+
+- **Izračun je enkraten in ročen** (`tools/build_brez_sonca.py`, koraki `hise`, `karta`, `naselja`, `izvoz`; potrebuje DEM, WorldCover, Sentinel-2 in `NASLOVI_HS.csv` iz `stefanb/gurs-rpe`, ki niso v repozitoriju). `karta` traja ~20 min, za preizkus dodaj `--okoli lat,lon`.
+  Ploščice `brez-sonca/p/` imajo skupaj ~18 MB: ne gradi jih znova brez potrebe, ker vsaka nova različica ostane v git zgodovini.
+- **Dan** = dnevi od zimskega obrata (21. 12.). `b` = prvi dan po obratu s soncem, `a` = enako pred obratom; hiša je na dan `d` v senci, če `|d| < b` oziroma `< a`. Stran velja za vsako leto (razlika do enega dne), zunaj 1. 11.–10. 3. pokaže 21. december.
+- **Zasebnost:** objavimo samo vsote po naseljih in lege hiš brez naslova (javni register GURS, CC BY 4.0). Naslovov ne dodajaj ne v CSV ne v ploščice.
+- **Ni izmerjeno.** Povsod je razpon za ±1° obzorja. Zunanja primerjava: Čezsoča po Krajevnem leksikonu brez sonca od srede novembra do konca februarja; izračun da polovico hiš 9. 11.–2. 2., zadnja 23. 2. Solčava: `/sonce-v-dolini/` navaja 60 dni za eno točko, tu je mediana senčnih hiš 73 dni; oboje je na strani pojasnjeno.
+- Maketa: hribi 1,25-krat višji, hiše so večje, kot bi bile v merilu, drevesa so naključna v gozdnih celicah. Senca je izračunana (45 m), sončna svetloba na pobočjih je narisana.
+- Glasba: Vivaldi, Zima, Largo (John Harrison, **CC BY-SA 4.0**: navedba je obvezna, video z njo mora biti pod isto licenco). Test: `tools/test_brez_sonca.mjs`. Video: `node tools/prvo_sonce_video.mjs --stran tools/brez_sonca_video.html izhod.mp4 1080 1350`.

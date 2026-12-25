@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><title>Posnetek /brez-sonca/</title><link rel="stylesheet" href="/fonts/fonts.css"><style>body{margin:0;background:#000}</style>
+<canvas id="g"></canvas><canvas id="o"></canvas><canvas id="c"></canvas><script src="/brez-sonca/maketa.js"></script><script src="/brez-sonca/brezsonca.js"></script>
+<script>
+// Montaža posnetka: ista maketa in ista kamera kot na strani. Poganja jo tools/prvo_sonce_video.mjs --stran tools/brez_sonca_video.html.
+const $ = i => document.getElementById(i), S = window.BrezSonca, F = '"Space Grotesk",Inter,sans-serif', I = 'Inter,sans-serif', mix = S.mixn, ss = window.MaketaOrodja.sst;
+// odseki: [od s, do s, dan na začetku, dan na koncu, naselje, kamera od, kamera do] (0 = vsa dolina, 1 = naselje), neobvezno: približek
+const O = [[0, 8.5, -48, 0, 'cezsoca', 0, .35], [8.5, 19, 0, 50, 'cezsoca', .35, 1], [19, 26, 0, 58, 'jesenice', .8, 1], [26, 33, 0, 52, 'solcava', 1, 1, .62], [33, 40, 0, 45, 'ukanc', 1, .1]], DUR = 40, KON = 36.2;
+let N, Z, ima = null;
+window.DUR = DUR;
+window.ready = (async () => { N = S.pripravi(await (await fetch('/brez-sonca/naselja.json')).json()); Z = new window.Maketa($('g'), $('o')); await Promise.all(['700 90px "Space Grotesk"', '600 30px Inter', '500 30px Inter', '700 30px Inter'].map(f => document.fonts.load(f, 'Čž9'))); return N.length; })();
+const nalozi = async s => { const q = S.najdi(N, s); if (ima !== s) { await Z.nalozi('/brez-sonca/p/', q.gla, q.glo); Z.kraji = S.sosedje(N, Z, q); ima = s; } return q; };
+const izris = (x, o, W, H) => { Z.render(Object.assign({ w: W, h: H, pr: 1 }, o)); x.drawImage(Z.c, 0, 0, W, H); x.drawImage(Z.o, 0, 0, W, H); };
+const senca = (x, W, H, h, a, dol) => { const g = x.createLinearGradient(0, dol ? H : 0, 0, dol ? H - h : h); g.addColorStop(0, `rgba(6,11,30,${a})`); g.addColorStop(1, 'rgba(6,11,30,0)'); x.fillStyle = g; x.fillRect(0, dol ? H - h : 0, W, h); };
+window.risi = async (T, W, H) => {
+  const c = $('c'), x = c.getContext('2d'); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+  let i = O.findIndex(o => T < o[1]); if (i < 0) i = O.length - 1; const o = O[i], u = Math.min(1, (T - o[0]) / (o[1] - o[0])), q = await nalozi(o[4]), as = W / H, dan = mix(o[2], o[3], ss(.08, .95, u));
+  const kam = S.vmes(S.dalec(as), S.kamera(Z, 0, 0, as), mix(o[5], o[6], ss(0, 1, u))); kam.az += mix(-7, 7, u); kam.dvig = (kam.dvig || 0) + mix(-.04, .10, mix(o[5], o[6], ss(0, 1, u)));
+  if (o[7]) { kam.d *= o[7]; kam.dvig -= .06; }
+  const story = H > 1600, top = story ? 250 : 62, p = 64, uvod = 1 - ss(3, 3.6, T), kon = ss(KON, KON + .6, T), hud = ss(3.6, 4.2, T) * (1 - ss(KON - .5, KON, T));
+  izris(x, { dan: Math.abs(dan), kam, k: 2, zgoraj: top + 300, spodaj: 90 }, W, H); senca(x, W, H, top + 380, .72); x.textBaseline = 'alphabetic'; x.textAlign = 'left';
+  if (uvod > 0) { x.globalAlpha = uvod * ss(0, .5, T + .45); x.fillStyle = '#fff'; x.font = `700 136px ${F}`; x.fillText('Kraji', p, top + 118); x.fillText('brez sonca', p, top + 252); x.fillStyle = '#ffd766'; x.font = `600 42px ${I}`; x.fillText('Kje ga ni in kdaj se vrne?', p, top + 330); }
+  if (hud > 0) { const d = Math.round(dan), n = S.vSenci(q, d); x.globalAlpha = hud; x.fillStyle = '#fff'; x.font = `700 104px ${F}`; x.fillText(S.datum(d), p - 4, top + 92); x.font = `700 58px ${I}`; x.fillText(q.ime, p, top + 176); x.fillStyle = n ? '#a9cbff' : '#ffd766'; x.font = `600 40px ${I}`; x.fillText(n ? `${n} od ${q.his} hiš brez sonca` : 'Sonce je spet povsod.', p, top + 236); }
+  if (kon > 0) { x.globalAlpha = kon; x.fillStyle = '#fff'; x.font = `700 124px ${F}`; x.fillText('Kako je', p, top + 112); x.fillText('pri vas?', p, top + 236); x.fillStyle = '#ffd766'; x.font = `700 54px ${I}`; x.fillText('meteorec.si/brez-sonca', p, top + 328); }
+  senca(x, W, H, story ? 330 : 130, .6, true); x.globalAlpha = .9; x.fillStyle = '#fff'; x.font = `500 25px ${I}`; x.fillText('Izračun iz reliefa ob jasnem nebu. Drevesa so narisana.', p, H - (story ? 250 : 42)); x.globalAlpha = 1;
+  return c.toDataURL('image/jpeg', .94);
+};
+window.og = async (W, H) => { const c = $('c'), x = c.getContext('2d'); c.width = W; c.height = H; await nalozi('cezsoca'); const k = S.kamera(Z, 0, 0, W / H); k.dvig = -.28; izris(x, { dan: 44, kam: k, k: 1.5, napisi: false }, W, H); senca(x, W, H, 330, .62); x.textAlign = 'left'; x.fillStyle = '#fff'; x.font = `700 96px ${F}`; x.fillText('Kraji brez sonca', 54, 124); x.fillStyle = '#ffe08a'; x.font = `600 40px ${I}`; x.fillText('Kje ga pozimi ni in kdaj se vrne?', 58, 190); return c.toDataURL('image/jpeg', .9); };
+window.kartica = async (s, W, H) => { const c = $('c'), x = c.getContext('2d'); c.width = W; c.height = H; const q = await nalozi(s), k = S.kamera(Z, 0, 0, W / H); k.dvig = .30; k.d *= 1.05; izris(x, { dan: 0, kam: k, k: 1.9, zgoraj: 130, spodaj: 560 }, W, H); S.napisRazglednice(x, W, H, q); return c.toDataURL('image/jpeg', .93); };
+</script>

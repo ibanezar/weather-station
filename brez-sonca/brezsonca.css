@@ -1,0 +1,80 @@
+/* /brez-sonca/ — prizor je enak v obeh temah; kartica pod njim uporablja žetone strani. Osnova je sonce.css (/prvo-sonce/). */
+.bs{--zl:#ffd766;--or:#2457b8;--se:#4f86e8;margin:1rem 0}
+.bs [hidden]{display:none!important}
+.bs-oder{position:relative;overflow:hidden;border-radius:22px;background:radial-gradient(120% 90% at 50% 0,#4a3f63,#1b2547 55%,#0b1228);color:#fff;aspect-ratio:16/9.6;max-height:84vh;width:100%;box-shadow:0 24px 60px -24px rgba(20,12,40,.7);isolation:isolate}
+@media (min-width:761px){.bs-oder{width:min(1240px,calc(100vw - 3rem));margin-left:50%;transform:translateX(-50%)}.bs-kart{width:min(940px,calc(100vw - 3rem));margin-left:50%;transform:translateX(-50%)}}
+.bs-oder:fullscreen{transform:none;margin:0;width:100vw;border-radius:0;max-height:none;aspect-ratio:auto}
+.bs-oder canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.4s ease}
+.bs.gotovo .bs-oder canvas{opacity:1}
+#bs-ov{cursor:grab;touch-action:pan-y}#bs-ov:active{cursor:grabbing}
+.bs-zg{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding:1.15rem 1.4rem 3rem;background:linear-gradient(rgba(14,14,40,.50),transparent);pointer-events:none;text-shadow:0 1px 16px rgba(14,14,40,.75)}
+.bs-dat{font:700 clamp(2rem,5.2vw,3.7rem)/.95 "Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bs-stanje{display:inline-flex;align-items:center;gap:.45rem;margin-top:.75rem;font-size:.88rem;font-weight:600;white-space:nowrap}
+.bs-st{text-align:right;font-size:.88rem;line-height:1.35;max-width:46%}
+.bs-st b{display:block;font:700 clamp(1.5rem,3.6vw,2.4rem)/1 "Space Grotesk",Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.bs-st strong{display:block;margin-top:.55rem;font-size:1rem}
+.bs-sp{position:absolute;inset:auto 0 0;padding:3.2rem 1.4rem 1.1rem;background:linear-gradient(transparent,rgba(12,12,34,.72) 62%)}
+.bs-cas{-webkit-appearance:none;appearance:none;display:block;width:100%;height:28px;margin:0;background:transparent;cursor:pointer;touch-action:pan-y}
+.bs-cas::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--zl) var(--p,0%),rgba(255,255,255,.30) var(--p,0%))}
+.bs-cas::-moz-range-track{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--zl) var(--p,0%),rgba(255,255,255,.30) var(--p,0%))}
+.bs-cas::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8.5px;border-radius:50%;background:#fff3cf;box-shadow:0 0 0 5px rgba(255,215,102,.36),0 0 22px 4px rgba(255,190,90,.75)}
+.bs-cas::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#fff3cf;box-shadow:0 0 0 5px rgba(255,215,102,.36),0 0 22px 4px rgba(255,190,90,.75)}
+.bs-gumbi{display:flex;gap:.5rem;align-items:center;margin-top:.55rem}
+.bs-gumbi button{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-width:44px;height:44px;padding:0 1rem;border-radius:12px;border:1px solid rgba(200,220,255,.30);background:rgba(16,26,58,.62);color:#fff;font:600 .9rem/1 Inter,system-ui,sans-serif;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.bs-gumbi button:hover{background:rgba(52,78,140,.72)}
+.bs-gumbi svg{width:20px;height:20px;fill:currentColor;flex:none}
+.bs-gumbi svg.c{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bs-gumbi #bs-play{background:var(--zl);border-color:var(--zl);color:#2c1b02;min-width:8rem}
+.bs-gumbi #bs-play:hover{background:#ffe59a}
+.bs-gumbi .r{margin-left:auto}
+.bs :is(button,input,a):focus-visible{outline:3px solid var(--zl);outline-offset:2px}
+.bs-kart{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:1.5rem 2.2rem;margin-top:1.1rem;padding:1.5rem 1.6rem;border-radius:20px;background:var(--card-bg);border:1px solid var(--card-border);color:var(--text);box-shadow:var(--card-shadow)}
+.bs-kart h2{margin:0 0 .4rem;font-size:1.5rem;letter-spacing:-.02em;text-wrap:balance}
+.bs-kart p{margin:.35rem 0;line-height:1.55}
+.bs-form{display:flex;gap:.55rem;margin-top:.9rem}
+.bs-form input{flex:1;min-width:0;height:52px;padding:0 .9rem;font:600 1.08rem Inter,system-ui,sans-serif;color:var(--text);background:transparent;border:2px solid color-mix(in srgb,var(--text) 34%,transparent);border-radius:14px}
+.bs-form button,.bs-akc button,.bs-moja{height:52px;padding:0 1.15rem;border:0;border-radius:14px;font:700 .98rem Inter,system-ui,sans-serif;cursor:pointer;flex:none}
+.bs-form button,.bs-akc #bs-glej{background:var(--or);color:#fff}
+.bs-form button:hover,.bs-akc #bs-glej:hover{background:#1b4593}
+.bs-moja{display:inline-flex;align-items:center;gap:.5rem;height:44px;margin-top:.6rem;font-size:.92rem;background:color-mix(in srgb,var(--text) 10%,transparent);color:var(--text)}
+.bs-moja:hover,.bs-akc button:hover{background:color-mix(in srgb,var(--text) 18%,transparent)}
+.bs-moja svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.bs-res{border-left:1px solid var(--border);padding-left:2.2rem}
+.bs-r-kraj{font-size:1.25rem;font-weight:700;margin:0!important;line-height:1.2!important}
+.bs-akc{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1rem}
+.bs-akc button{height:46px;font-size:.92rem;background:color-mix(in srgb,var(--text) 10%,transparent);color:var(--text)}
+.bs-dve{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:0 2rem}
+.bs-vsi summary{cursor:pointer;font-weight:600;padding:.7rem 0;min-height:24px}
+.bs-koda{display:block;overflow-x:auto;padding:.8rem 1rem;border-radius:12px;background:color-mix(in srgb,var(--text) 7%,transparent);font-size:.85rem;white-space:pre}
+.bs.brez3d .bs-oder{aspect-ratio:auto;padding:1.2rem}.bs.brez3d .bs-oder>*{display:none}.bs.brez3d .bs-oder::after{content:"Ta naprava ne zmore 3D prikaza. Uro za svoj kraj najdete spodaj."}
+@media (max-width:760px){
+  .bs-oder{aspect-ratio:4/5.4;max-height:none;border-radius:18px}.bs-zg{padding:.95rem 1rem 2.4rem}.bs-sp{padding:3rem 1rem .9rem}
+  .bs-gumbi button{padding:0 .8rem}
+  .bs-kart{grid-template-columns:minmax(0,1fr);padding:1.2rem 1.1rem}.bs-res{border-left:0;border-top:1px solid var(--border);padding:1.1rem 0 0}.bs-akc button{flex:1 1 auto}}
+@media (prefers-reduced-motion:reduce){.bs *{animation:none!important;transition:none!important}}
+/* ?vdelava=1: samo prizor in iskalnik (iframe pri medijih) */
+.bs-vdelava body>:not(.wrap):not(main),.bs-vdelava .wrap>:not(main),.bs-vdelava main>:not(.bs):not(.bs-podpis){display:none!important}
+.bs-podpis{display:none}.bs-vdelava .bs-podpis{display:block;text-align:right;font-size:.88rem;margin:.4rem 0}
+.bs-gumbi button{white-space:nowrap}
+@media (min-width:500px) and (max-width:760px){.bs-oder{aspect-ratio:1/1}}
+@media (max-width:760px){.bs-gumbi #bs-zvok span{display:none}.bs-gumbi #bs-zvok.on{background:var(--zl);color:#2c1b02}}
+
+.bs-stanje{margin-top:.5rem}
+.bs-st b{font-size:clamp(2rem,5.2vw,3.7rem);line-height:.95;color:#a9cbff}.bs-st strong{margin-top:.4rem}.bs-st small{display:block;font-size:.88rem;opacity:.85}
+.bs-tocka{position:absolute;left:50%;bottom:8.2rem;transform:translateX(-50%);padding:.5rem .85rem;border-radius:12px;background:rgba(10,18,42,.82);font-weight:600;font-size:.92rem;white-space:nowrap;pointer-events:none}
+.bs-nal{position:absolute;inset:0;display:none;place-items:center;font-weight:600;pointer-events:none;text-shadow:0 1px 10px #0b1228}.bs.nalaga .bs-nal,.bs:not(.gotovo):not(.brez3d) .bs-nal{display:grid}
+.bs-cas::-webkit-slider-runnable-track{background:linear-gradient(90deg,#d9a441,#3f6fce 38%,#3f6fce 40%,#ffd766)}.bs-cas::-moz-range-track{background:linear-gradient(90deg,#d9a441,#3f6fce 38%,#3f6fce 40%,#ffd766)}
+.bs-izbor{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 0;justify-content:center}
+.bs-izbor button{height:44px;padding:0 1rem;border-radius:22px;border:1px solid var(--card-border);background:var(--card-bg);color:var(--text);font:600 .92rem Inter,system-ui,sans-serif;cursor:pointer}
+.bs-izbor button:hover{border-color:var(--se)}.bs-izbor button[aria-pressed=true]{background:#2457b8;border-color:#2457b8;color:#fff}
+.bs-r-vel{font:700 clamp(2.5rem,7vw,4.1rem)/1 "Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.025em;font-variant-numeric:tabular-nums;margin:.3rem 0 .15rem}
+.bs-r-pod{font-weight:600;margin:0 0 .6rem!important}
+.bs-kriv{margin:1rem 0 0}.bs-kriv svg{display:block;width:100%;height:auto;overflow:visible}.bs-kriv figcaption{font-size:.86rem;color:var(--muted);margin-top:.35rem}
+.bs-k-p{fill:color-mix(in srgb,var(--se,#4f86e8) 26%,transparent)}.bs-k-c{fill:none;stroke:var(--se,#4f86e8);stroke-width:2.2}.bs-k-m{stroke:var(--muted);stroke-width:1}.bs-k-d{stroke:var(--text);stroke-width:1.4;stroke-dasharray:3 4}.bs-k-t{fill:#ffc53d;stroke:var(--card-bg);stroke-width:2}
+.bs-kriv text{font:600 13px Inter,system-ui,sans-serif;fill:var(--muted)}.bs-kriv .bs-k-n{fill:var(--text);font-size:15px;font-weight:700}
+.bs-zdaj{font-size:1.15rem;font-weight:700;line-height:1.4;text-wrap:balance}
+table.stats td.st,table.stats th.st{text-align:right;font-variant-numeric:tabular-nums}
+.bs-tab{overflow-x:auto}
+@media (max-width:760px){.bs-zg{gap:.5rem}.bs-dat,.bs-st b{font-size:1.7rem}.bs-dat{white-space:nowrap}.bs-gumbi{gap:.4rem}.bs-gumbi button{padding:0 .7rem}.bs-gumbi #bs-play{min-width:0;padding:0 .85rem 0 .7rem;gap:.35rem;flex:none}.bs-gumbi #bs-pog span{display:none}.bs-st{max-width:52%}.bs-tocka{bottom:8.6rem}.bs-izbor{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:.3rem;scrollbar-width:none}.bs-izbor button{flex:none}}
+.bs-tab .st{white-space:nowrap}.bs-tab table.stats :is(th,td){padding-left:.7rem;padding-right:.7rem}
+.bs-dve{margin-top:1.6rem}

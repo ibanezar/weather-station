@@ -33,6 +33,7 @@ on:
       - 'bozicni-casovni-stroj/**'
       - 'bozicek/**'
       - 'prvo-sonce/**'
+      - 'brez-sonca/**'
       - 'crnivec-igra/**'
       - 'cam-worker/**'
       - 'cam/**'
@@ -67,6 +68,7 @@ on:
       - 'bozicni-casovni-stroj/**'
       - 'bozicek/**'
       - 'prvo-sonce/**'
+      - 'brez-sonca/**'
       - 'crnivec-igra/**'
       - 'cam-worker/**'
       - 'cam/**'
@@ -155,6 +157,9 @@ jobs:
 
       - name: Test »Prvo sonce« (ure, obzorja, logika, usklajenost s stranjo in CSV)
         run: node tools/test_prvo_sonce.mjs
+
+      - name: Test »Kraji brez sonca« (vsote, datumi, iskanje, ploščice, usklajenost s stranjo in CSV)
+        run: node tools/test_brez_sonca.mjs
 
       - name: Test »Snegofili« (točke, okna snega, vdelava kamer)
         run: python3 tools/test_snegofili.py
