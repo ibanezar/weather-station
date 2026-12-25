@@ -257,7 +257,7 @@ def naselja(a):
     ids, od = np.unique(h["nas"][vrsta], return_index=True)
     deli = dict(zip(ids.tolist(), np.split(vrsta, od[1:])))
     ob, out, tab = sorted(set(obc.values())), [], []
-    da = lambda b, n: (OBRAT + datetime.timedelta(int(n) if b else 1 - int(n))).isoformat()              # noqa: E731
+    da = lambda b, n: (OBRAT + datetime.timedelta(math.floor(n + .5) if b else 1 - math.floor(n + .5))).isoformat()              # noqa: E731
     for r in beri("NASELJA"):
         q = deli.get(int(r["EID_NASELJE"]))
         if q is None:

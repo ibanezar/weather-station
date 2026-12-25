@@ -3,8 +3,8 @@
 <script>
 // Montaža posnetka: ista maketa in ista kamera kot na strani. Poganja jo tools/prvo_sonce_video.mjs --stran tools/brez_sonca_video.html.
 const $ = i => document.getElementById(i), S = window.BrezSonca, F = '"Space Grotesk",Inter,sans-serif', I = 'Inter,sans-serif', mix = S.mixn, ss = window.MaketaOrodja.sst;
-// odseki: [od s, do s, dan na začetku, dan na koncu, naselje, kamera od, kamera do] (0 = vsa dolina, 1 = naselje)
-const O = [[0, 8.5, -48, 0, 'cezsoca', 0, .35], [8.5, 19, 0, 50, 'cezsoca', .35, 1], [19, 26, 0, 58, 'jesenice', .8, 1], [26, 33, 0, 52, 'solcava', .8, 1], [33, 40, 0, 45, 'ukanc', 1, .1]], DUR = 40, KON = 36.2;
+// odseki: [od s, do s, dan na začetku, dan na koncu, naselje, kamera od, kamera do] (0 = vsa dolina, 1 = naselje), neobvezno: približek
+const O = [[0, 8.5, -48, 0, 'cezsoca', 0, .35], [8.5, 19, 0, 50, 'cezsoca', .35, 1], [19, 26, 0, 58, 'jesenice', .8, 1], [26, 33, 0, 52, 'solcava', 1, 1, .62], [33, 40, 0, 45, 'ukanc', 1, .1]], DUR = 40, KON = 36.2;
 let N, Z, ima = null;
 window.DUR = DUR;
 window.ready = (async () => { N = S.pripravi(await (await fetch('/brez-sonca/naselja.json')).json()); Z = new window.Maketa($('g'), $('o')); await Promise.all(['700 90px "Space Grotesk"', '600 30px Inter', '500 30px Inter', '700 30px Inter'].map(f => document.fonts.load(f, 'Čž9'))); return N.length; })();
@@ -15,6 +15,7 @@ window.risi = async (T, W, H) => {
   const c = $('c'), x = c.getContext('2d'); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
   let i = O.findIndex(o => T < o[1]); if (i < 0) i = O.length - 1; const o = O[i], u = Math.min(1, (T - o[0]) / (o[1] - o[0])), q = await nalozi(o[4]), as = W / H, dan = mix(o[2], o[3], ss(.08, .95, u));
   const kam = S.vmes(S.dalec(as), S.kamera(Z, 0, 0, as), mix(o[5], o[6], ss(0, 1, u))); kam.az += mix(-7, 7, u); kam.dvig = (kam.dvig || 0) + mix(-.04, .10, mix(o[5], o[6], ss(0, 1, u)));
+  if (o[7]) { kam.d *= o[7]; kam.dvig -= .06; }
   const story = H > 1600, top = story ? 250 : 62, p = 64, uvod = 1 - ss(3, 3.6, T), kon = ss(KON, KON + .6, T), hud = ss(3.6, 4.2, T) * (1 - ss(KON - .5, KON, T));
   izris(x, { dan: Math.abs(dan), kam, k: 2, zgoraj: top + 300, spodaj: 90 }, W, H); senca(x, W, H, top + 380, .72); x.textBaseline = 'alphabetic'; x.textAlign = 'left';
   if (uvod > 0) { x.globalAlpha = uvod * ss(0, .5, T + .45); x.fillStyle = '#fff'; x.font = `700 136px ${F}`; x.fillText('Kraji', p, top + 118); x.fillText('brez sonca', p, top + 252); x.fillStyle = '#ffd766'; x.font = `600 42px ${I}`; x.fillText('Kje ga ni in kdaj se vrne?', p, top + 330); }

@@ -35,6 +35,7 @@ t('iskanje: oznake enolične, imena s strešicami in brez', () => {
 t('besedila brez praznin', () => { for (const q of N) { const p = B.povej(q), b = [p.velika, p.pod, ...p.opis].join(' '); assert.ok(!/undefined|NaN|null|  /.test(b), q.oznaka + ': ' + b); assert.ok(p.opis.length); } });
 t('Slovenija na strani se ujema s podatki', () => {
   assert.ok(html.includes(`brez neposrednega sonca ${P.brez} hiš`)); for (const m of html.matchAll(/data-kraj="([^"]+)"/g)) assert.ok(B.najdi(N, m[1]) && B.najdi(N, m[1]).slug === m[1], m[1]);
+  const c = B.najdi(N, 'cezsoca'), dat = (L, pred) => B.datum(pred ? 1 - Math.round(B.sredina(L)) : Math.round(B.sredina(L)), 1); assert.ok(html.includes(`izgubi okoli ${dat(c.a, 1)} in ga dobi nazaj okoli ${dat(c.b)}, zadnja pa šele okoli ${B.datum(c.b.at(-1), 1)}`), 'Čezsoča');
   const v = fs.readFileSync(path.join(D, 'kraji-brez-sonca.csv'), 'utf8').trim().split('\n').slice(1).map(r => r.split(';')); assert.equal(v.length, N.filter(q => q.brez).length); assert.equal(v.reduce((s, r) => s + +r[3], 0), P.brez);
   assert.ok(!/ulica|hisna_st|naslov/i.test(fs.readFileSync(path.join(D, 'kraji-brez-sonca.csv'), 'utf8').split('\n')[0]), 'samo vsote po naseljih, brez naslovov');
 });

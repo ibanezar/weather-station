@@ -9,6 +9,7 @@ import datetime
 import hashlib
 import html
 import json
+import math
 import os
 import re
 import sys
@@ -41,9 +42,9 @@ def goli(s):
     return re.sub(r"^-|-$", "", re.sub(r"[^a-z0-9]+", "-", s))
 
 
-def datum(d):
-    t = datetime.date(2026, 12, 21) + datetime.timedelta(int(d + .5))
-    return f"{t.day}. {MESR[t.month - 1]}"
+def datum(d, kratko=False):
+    t = datetime.date(2026, 12, 21) + datetime.timedelta(math.floor(d + .5))
+    return f"{t.day}. {t.month}." if kratko else f"{t.day}. {MESR[t.month - 1]}"
 
 
 def sredina(s):
@@ -72,7 +73,7 @@ def main():
         k["dvoj"] = st[goli(v[0])] > 1 and k["ime"] != k["obcina"]
         k["slug"] = goli(f"{v[0]} ({k['obcina']})") if k["dvoj"] else goli(v[0])
         if len(v) > 8 and v[8]:
-            k.update(brez=v[8], r0=v[9], r1=v[10], dni=v[11], maks=v[12], vrne=sredina(v[13]), zadnja=ord(v[13][-1]) - 35, gre=1 - sredina(v[14]))
+            k.update(brez=v[8], r0=v[9], r1=v[10], dni=v[11], maks=v[12], vrne=sredina(v[13]), zadnja=ord(v[13][-1]) - 35, gre=1 - math.floor(sredina(v[14]) + .5))
         N.append(k)
     S = [k for k in N if k["brez"]]
     po = {k["slug"]: k for k in N}
@@ -97,10 +98,10 @@ def main():
     glasba = os.path.exists(os.path.join(DIR, "glasba.mp3"))
     pl_v = hashlib.md5("".join(f"{n}{os.path.getsize(os.path.join(DIR, 'p', n))}" for n in sorted(os.listdir(os.path.join(DIR, "p")))).encode()).hexdigest()[:8]
     vdelava = f'<iframe src="{seo.SITE}{URL}?vdelava=1" width="100%" height="1250" style="border:0" title="Kraji brez sonca" allow="geolocation; fullscreen; web-share" loading="lazy"></iframe>'
-    vr1 = "".join(f'<tr><th>{link(k)}</th><td class="st">{k["dni"]}</td><td class="st">{datum(k["vrne"])}</td></tr>' for k in vsaj10[:15])
-    vr2 = "".join(f'<tr><th>{link(k)}</th><td class="st">{k["brez"]} od {k["his"]}</td><td class="st">{datum(k["zadnja"])}</td></tr>' for k in najvec[:15])
+    vr1 = "".join(f'<tr><th>{link(k)}</th><td class="st">{k["dni"]}</td><td class="st">{datum(k["vrne"], True)}</td></tr>' for k in vsaj10[:15])
+    vr2 = "".join(f'<tr><th>{link(k)}</th><td class="st">{k["brez"]} od {k["his"]}</td><td class="st">{datum(k["zadnja"], True)}</td></tr>' for k in najvec[:15])
     red = str.maketrans("ČŠŽčšž", "CSZcsz")
-    vse = "".join(f'<tr><th>{link(k)}</th><td class="st">{k["brez"]} od {k["his"]}</td><td class="st">{k["dni"]}</td><td class="st">{datum(k["zadnja"])}</td></tr>' for k in sorted(S, key=lambda k: k["ime"].translate(red)))
+    vse = "".join(f'<tr><th>{link(k)}</th><td class="st">{k["brez"]} od {k["his"]}</td><td class="st">{k["dni"]}</td><td class="st">{datum(k["zadnja"], True)}</td></tr>' for k in sorted(S, key=lambda k: k["ime"].translate(red)))
     izbor = "".join(f'<button type="button" data-kraj="{s}" aria-pressed="{"true" if s == PRIVZETO else "false"}">{ime(po[s])}</button>' for s in IZBOR)
     body = f'''{seo.crumbs_html([("Meteorec", "/"), ("Zima", "/zima/"), ("Kraji brez sonca", None)])}
   <h1 class="page-title">Kraji brez sonca</h1>
@@ -148,7 +149,7 @@ def main():
   <details class="bs-vsi"><summary>Vseh {len(S)} naselij po abecedi</summary><div class="bs-tab"><table class="stats"><tr><th>Naselje</th><th class="st">Hiš brez sonca</th><th class="st">Dni</th><th class="st">Zadnja hiša dobi sonce</th></tr>{vse}</table></div></details>
   <h2>Kako je izračunano</h2>
   <p class="archive-intro">Za vsako od {tis(P["his"])} hišnih številk smo iz modela višin izračunali obzorje do 60 kilometrov daleč in ga primerjali s potjo sonca za vsak dan zime. Hiša je brez sonca, če ta dan niti zgornji rob sonca ne pride nad hrib. Najbližjih 150 metrov je izpuščenih, zato sosednje hiše in posamezna drevesa niso upoštevani, gozd na pobočju pa je.</p>
-  <p class="archive-intro">Rezultatov nismo izmerili na terenu. Primerjali smo jih s tem, kar je že zapisano. Za Čezsočo Krajevni leksikon Slovenije navaja, da je <a href="https://en.wikipedia.org/wiki/%C4%8Cezso%C4%8Da" rel="noopener">brez sonca od srede novembra do konca februarja</a>. Po našem izračunu polovica senčnih hiš sonce izgubi do {datum(cz["gre"])} in ga dobi nazaj do {datum(cz["vrne"])}, zadnja pa šele {datum(cz["zadnja"])}. Naša stran <a href="/sonce-v-dolini/">Sonce v dolini</a> za Solčavo navaja 60 dni. Ta številka velja za eno točko v središču, tu pa štejemo vse hiše: brez sonca jih je {so["brez"]} od {so["his"]}, polovica teh {so["dni"]} dni ali več.</p>
+  <p class="archive-intro">Rezultatov nismo izmerili na terenu. Primerjali smo jih s tem, kar je že zapisano. Za Čezsočo Krajevni leksikon Slovenije navaja, da je <a href="https://en.wikipedia.org/wiki/%C4%8Cezso%C4%8Da" rel="noopener">brez sonca od srede novembra do konca februarja</a>. Po našem izračunu značilna senčna hiša sonce izgubi okoli {datum(cz["gre"])} in ga dobi nazaj okoli {datum(cz["vrne"])}, zadnja pa šele okoli {datum(cz["zadnja"])}. Naša stran <a href="/sonce-v-dolini/">Sonce v dolini</a> za Solčavo navaja 60 dni. Ta številka velja za eno točko v središču, tu pa štejemo vse hiše: brez sonca jih je {so["brez"]} od {so["his"]}, polovica teh {so["dni"]} dni ali več.</p>
   <p class="archive-intro">Hribi na maketi so za četrtino višji kot v resnici. Hiše stojijo na pravih mestih, njihova oblika in drevesa pa so narisani.</p>
   <h2>Pogosta vprašanja</h2>
   <div class="faq">

@@ -76,3 +76,5 @@
 table.stats td.st,table.stats th.st{text-align:right;font-variant-numeric:tabular-nums}
 .bs-tab{overflow-x:auto}
 @media (max-width:760px){.bs-zg{gap:.5rem}.bs-dat,.bs-st b{font-size:1.7rem}.bs-dat{white-space:nowrap}.bs-gumbi{gap:.4rem}.bs-gumbi button{padding:0 .7rem}.bs-gumbi #bs-play{min-width:0;padding:0 .85rem 0 .7rem;gap:.35rem;flex:none}.bs-gumbi #bs-pog span{display:none}.bs-st{max-width:52%}.bs-tocka{bottom:8.6rem}.bs-izbor{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:.3rem;scrollbar-width:none}.bs-izbor button{flex:none}}
+.bs-tab .st{white-space:nowrap}.bs-tab table.stats :is(th,td){padding-left:.7rem;padding-right:.7rem}
+.bs-dve{margin-top:1.6rem}

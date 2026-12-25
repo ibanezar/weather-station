@@ -6,7 +6,7 @@
 | `og/brez-sonca.jpg` | OG 1200×630 | slika za objavo s povezavo (se potegne sama) |
 | `brez-sonca/kraji-brez-sonca.csv` | preglednica | 656 naselij z vsaj eno hišo brez sonca, za medije |
 
-Videa ni v repozitoriju: `node tools/prvo_sonce_video.mjs --stran tools/brez_sonca_video.html izhod.mp4 1080 1350 [od] [do] [sličic/s]`. Glasba: Vivaldi, Zima, Largo (John Harrison, CC BY-SA 4.0). **Navedba izvajalca in licence mora biti v opisu videa**, video je zato pod isto licenco. Sliko posameznega naselja naredi `--stran … --kraj izhod.jpg 1080 1350 cezsoca`.
+Videa ni v repozitoriju: `node tools/prvo_sonce_video.mjs --stran tools/brez_sonca_video.html izhod.mp4 1080 1350 [od] [do] [sličic/s]`. Glasbo doda `tools/brez_sonca_glasba.sh izvirnik.ogg nemi.mp4 izhod.mp4` (Vivaldi, Zima, Largo, John Harrison, CC BY-SA 4.0). **Navedba izvajalca in licence mora biti v opisu videa**, video je zato pod isto licenco. Sliko posameznega naselja naredi `--stran … --kraj izhod.jpg 1080 1350 cezsoca`.
 
 ---
 

@@ -45,8 +45,8 @@
     var m = Math.round(sredina(q.b)), z = Math.round(sredina(q.a)), p = [], vse = q.brez === q.his;
     if (q.brez === 1) p.push('Sonce izgine okoli ' + datum(1 - z, 1) + ' in se vrne okoli ' + datum(m, 1) + '.');
     else {
-      p.push('Polovica teh hiš je brez sonca vsaj ' + dni(q.dniMed) + '. Značilna med njimi ga izgubi okoli ' + datum(1 - z, 1) + ' in ga dobi nazaj okoli ' + datum(m, 1) + '.');
-      p.push('Najdlje traja senca ' + dni(q.dniMaks) + ', zadnjo hišo sonce doseže okoli ' + datum(q.b[q.b.length - 1], 1) + '.');
+      if (q.brez >= 10) p.push('Polovica teh hiš je brez sonca vsaj ' + dni(q.dniMed) + '. Značilna med njimi ga izgubi okoli ' + datum(1 - z, 1) + ' in ga dobi nazaj okoli ' + datum(m, 1) + '.');
+      p.push((q.brez >= 10 ? 'Najdlje traja senca ' : 'Senca traja največ ') + dni(q.dniMaks) + ', zadnjo hišo sonce doseže okoli ' + datum(q.b[q.b.length - 1], 1) + '.');
     }
     if (!vse && odstotek(q) < .5) p.push('Značilna hiša v naselju ima 21. decembra ' + ur(q.med) + ' sonca.');
     if (q.r1 > q.r0) p.push('Če je obzorje za stopinjo nižje ali višje od izračunanega, je takih hiš od ' + q.r0 + ' do ' + q.r1 + '.');
