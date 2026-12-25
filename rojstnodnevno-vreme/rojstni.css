@@ -119,3 +119,5 @@ table.stats td.st,table.stats th.st{text-align:right;font-variant-numeric:tabula
 .ro-tab td{white-space:nowrap}
 .ro-sp{background:linear-gradient(transparent,rgba(30,16,8,.80) 70%)}
 @media (max-width:760px){.ro-gumbi #ro-vsi svg{display:none}}
+.ro-pod h2{margin-top:2.4rem}.ro-tab small{font-size:.82rem;font-weight:500;color:var(--muted)}
+.ro-akc #ro-shrani{background:var(--zl);color:#2c1b02}.ro-akc #ro-shrani:hover{background:#ffe59a}

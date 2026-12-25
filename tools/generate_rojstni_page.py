@@ -75,7 +75,7 @@ def main():
         ("Zakaj se podatki začnejo leta 1950?", "Toliko nazaj sega vir z urnimi vrednostmi za vso Slovenijo na mreži približno 9 kilometrov."),
         ("Ali se moj datum rojstva kam pošlje?", "Ne. Izračun poteka v vašem brskalniku, datuma ne shranimo in ga ne vidimo. Tudi ime na sliki ostane pri vas."),
     ]
-    vrst = "".join(f'<tr><th>{esc(k["ime"])}</th><td>{dat(k["sonce"][0])}</td><td>{dat(k["dez"][0])}</td><td>{dat(k["sneg"][0])}</td><td class="st">{st(k["mraz"][1])} °C, {dl(k["mraz"][0])}</td><td class="st">{st(k["vroc"][1])} °C, {dl(k["vroc"][0])}</td></tr>' for k in I["kraji"])
+    vrst = "".join(f'<tr><th>{esc(k["ime"])}</th><td>{dat(k["sonce"][0])}</td><td>{dat(k["dez"][0])}</td><td>{dat(k["sneg"][0])}</td><td class="st">{st(k["mraz"][1])} °C<br><small>{dl(k["mraz"][0])}</small></td><td class="st">{st(k["vroc"][1])} °C<br><small>{dl(k["vroc"][0])}</small></td></tr>' for k in I["kraji"])
     mes = "".join(f'<option value="{i + 1}">{m}</option>' for i, m in enumerate("januar februar marec april maj junij julij avgust september oktober november december".split()))
     pecat = hashlib.md5("".join(ver(os.path.join(a, f)) for a in "vt" for f in sorted(os.listdir(os.path.join(M, a)))).encode()).hexdigest()[:8]
     ic = lambda p, c="": f'<svg viewBox="0 0 24 24" aria-hidden="true"{c}>{p}</svg>'
@@ -129,7 +129,7 @@ def main():
   <div class="ro-kaj" id="ro-kaj" role="group" aria-label="Kaj pokaže koledar"><button type="button" data-kaj="sonce" aria-pressed="true">Sonce</button><button type="button" data-kaj="dez" aria-pressed="false">Dež ali sneg</button><button type="button" data-kaj="sneg" aria-pressed="false">Samo sneženje</button></div>
   <p class="archive-intro" id="ro-kol-t"></p>
   <div class="ro-sl"><svg id="ro-kol" viewBox="0 0 960 324" role="img" aria-label="Koledar: delež let z izbranim vremenom za vsak datum"></svg></div>
-  <p class="muted-note">Temnejši ko je dan, pogosteje je bilo na ta datum tako vreme. Dan je sončen, če je sonce sijalo vsaj 55 % časa, ko je nad obzorjem. Delež je zglajen čez teden dni.</p>
+  <p class="muted-note">Močnejša ko je barva, pogosteje je bilo na ta datum tako vreme. Dan je sončen, če je sonce sijalo vsaj 55 % časa, ko je nad obzorjem. Delež je zglajen čez teden dni.</p>
   </section>
 </div>
 <p class="ro-podpis"><a href="{seo.SITE}{URL}" target="_blank" rel="noopener">Vreme na dan, ko ste se rodili, Meteorec</a></p>

@@ -11,7 +11,7 @@ function kdaj(T) {
   if (T < T0) { const q = Q[4]; return { z: q.z, k: q.k, h: mix(4.2, 8.5, T / T0) }; }
   if (T < LET) { const i = Math.floor((T - T0) / NA), q = Q[i]; return { z: q.z, k: q.k, h: mix(q.a, q.b, (T - T0 - i * NA) / NA), i, t: T - T0 - i * NA }; }
   if (T < KON) { const u = (T - LET) / (KON - LET) * vse.length, i = Math.min(vse.length - 1, Math.floor(u)); return { z: vse[i], k: Q[4].k, h: 11 + (u % 1) * 2, leto: i }; }
-  return { z: Q[0].z, k: Q[0].k, h: mix(16.5, 20.6, (T - KON) / (DUR - KON)), kon: T - KON };
+  return { z: Q[4].z, k: Q[4].k, h: mix(19.6, 23.2, (T - KON) / (DUR - KON)), kon: T - KON };
 }
 const kam = (T, W, H) => { const u = T / DUR, k = R.kamera(W / H, 1.6 * Math.sin(T * .17 - .4)); k.z += mix(1.2, -.6, ss(0, 1, u)); if (H > W * 1.5) { k.fov = 54; k.cy = 6.4; } else { k.cy = 6.1; } return k; };
 const izris = (x, o, W, H, k) => { const g = window.GS * (k || 1); Z.render(Object.assign(o, { w: Math.round(W * g), h: Math.round(H * g) })); x.imageSmoothingQuality = 'high'; x.drawImage(Z.platno, 0, 0, W, H); };
@@ -22,7 +22,7 @@ window.risi = async (T, W, H) => {
   const q = kdaj(T), z = q.z, story = H > 1600, top = story ? 250 : 0, p = 60, dno = H - (story ? 330 : 0);
   izris(x, Object.assign(R.prizor(z, q.h, q.k), { kol: R.list(z), t: T, kam: kam(T, W, H) }), W, H); senca(x, W, H, 330 + H - dno, .88, true); if (T < T0 || q.kon !== undefined) senca(x, W, H, 420 + top, .80);
   if (T < T0) { const a = 1 - ss(T0 - .5, T0, T); pisi(x, 'Kakšno vreme je bilo', p, top + 126, `700 84px ${F}`, '#fff', a * ss(.1, .7, T)); pisi(x, 'na dan, ko ste se rodili?', p, top + 222, `700 84px ${F}`, '#ffd766', a * ss(1, 1.7, T)); pisi(x, '292 krajev, vsak dan od leta 1950', p, dno - 92, `600 42px ${I}`, '#fff', a * ss(2.1, 2.8, T)); }
-  if (q.i !== undefined) { const v = ss(.05, .5, q.t) * (1 - ss(NA - .3, NA, q.t)); pisi(x, `${q.k.ime}, ${R.datum(z.y, z.m, z.d)}`, p, dno - 186, `600 42px ${I}`, '#ffd766', v); pisi(x, q.i === 4 ? R.naslov(z, q.k.lat).replace('Ko ste se rodili', 'Ko se je rodila Slovenija') : R.brezVas(R.naslov(z, q.k.lat)).replace('Na dan rojstva ', 'Ta dan '), p, dno - 116, `700 68px ${F}`, '#fff', v); pisi(x, R.podatki(z), p, dno - 62, `600 38px ${I}`, '#fff', v); }
+  if (q.i !== undefined) { const v = ss(.05, .5, q.t) * (1 - ss(NA - .3, NA, q.t)); pisi(x, `${q.k.ime}, ${R.datum(z.y, z.m, z.d)}`, p, dno - 186, `600 42px ${I}`, '#ffd766', v); pisi(x, q.i === 4 ? R.naslov(z, q.k.lat).replace('Ko ste se rodili', 'Ko se je rodila Slovenija') : R.brezVas(R.naslov(z, q.k.lat)).replace('Na dan rojstva ', 'Ta dan ').replace('Ta dan je ves dan zmrzovalo', 'Ves dan je zmrzovalo'), p, dno - 116, `700 68px ${F}`, '#fff', v); pisi(x, R.podatki(z), p, dno - 62, `600 38px ${I}`, '#fff', v); }
   if (q.leto !== undefined) { const v = ss(LET, LET + .4, T) * (1 - ss(KON - .3, KON, T)); pisi(x, 'In vsak rojstni dan od takrat', p, dno - 180, `700 62px ${F}`, '#fff', v); pisi(x, `${z.y}: ${R.podatki(z)}`, p, dno - 112, `600 40px ${I}`, '#ffd766', v); }
   if (q.kon !== undefined) { const v = ss(.1, .7, q.kon); pisi(x, 'Vpišite svoj datum', p, top + 126, `700 88px ${F}`, '#fff', v); pisi(x, 'in shranite sliko.', p, top + 226, `700 88px ${F}`, '#ffd766', v); pisi(x, 'meteorec.si/rojstnodnevno-vreme', p, dno - 116, `700 56px ${F}`, '#fff', v); }
   pisi(x, q.kon !== undefined ? 'Glasba: J. Brahms, Uspavanka, priredba Gregor Quendel, CC BY 4.0' : 'Vreme je izračun ERA5, ne meritev.', p, dno - 22, `500 24px ${I}`, 'rgba(255,255,255,.88)', T < T0 ? 0 : 1); return c.toDataURL('image/jpeg', .95);

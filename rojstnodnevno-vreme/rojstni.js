@@ -44,7 +44,7 @@
     var v = vrsta(z, lat);
     if (v === 'sneg') return z.sn >= 10 ? 'Ko ste se rodili, je močno snežilo' : 'Ko ste se rodili, je snežilo';
     if (v === 'dez') return z.rr >= 25 ? 'Ko ste se rodili, je lilo' : z.rr < 4 ? 'Ko ste se rodili, je malo deževalo' : 'Ko ste se rodili, je deževalo';
-    if (z.tx >= 30) return 'Ko ste se rodili, je bila prava vročina'; if (z.tx < 0) return 'Ko ste se rodili, je zmrzovalo ves dan'; if (z.wg >= 80) return 'Ko ste se rodili, je pošteno pihalo';
+    if (z.tx >= 30) return 'Ko ste se rodili, je bila prava vročina'; if (z.tx < 0) return 'Ko ste se rodili, je ves dan zmrzovalo'; if (z.wg >= 80) return 'Ko ste se rodili, je pošteno pihalo';
     return v === 'sonce' ? 'Ko ste se rodili, je sijalo sonce' : v === 'delno' ? 'Ko ste se rodili, se je sonce skrivalo za oblaki' : 'Ko ste se rodili, je bilo oblačno';
   }
   function brezVas(t) { return t.replace('Ko ste se rodili, ', 'Na dan rojstva '); }
