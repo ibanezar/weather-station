@@ -808,6 +808,7 @@ def build_hub_body(data):
     <li><a href="/prvo-sonce/">Kdaj 1. januarja posije pri vas?</a> Prvo sonce leta 2027 za 292 krajev, z upoštevanimi hribi.</li>
     <li><a href="/kurenti/">Kurenti preganjajo zimo</a> Kdaj pridejo v vaš kraj in kolikokrat jih je na pustni torek tam čakala zima.</li>
     <li><a href="/medved/">Medved na svečnico</a> Bi 2. februarja pri vas videl svojo senco?</li>
+    <li><a href="/sneg-1952/">Sneg leta 1952</a> Do kod bi vam segal pred domačimi vrati?</li>
     <li><a href="/zimske-pocitnice/">Kdo bo zadel boljše počitnice?</a> Vzhod proti zahodu po urah sonca od leta 2013.</li>
     <li><a href="/snezak/">Koliko časa bo stal vaš snežak?</a> Izračun po napovedi za vaš kraj in višino.</li>
     <li><a href="/brez-sonca/">Kje pozimi ni sonca?</a> Kraji brez sonca: maketa doline in dan, ko se sonce vrne.</li>

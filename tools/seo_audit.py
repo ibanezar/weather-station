@@ -125,6 +125,8 @@ CORE = {
     "kurenti/":                 ("yearly",  "0.7"),
     # Medved na svečnico: senca 2. februarja od 1950 in napoved po krajih (tools/medved_podatki.mjs + generate_medved_page.py, ročno; napoved iz snezak/vreme.bin).
     "medved/":                  ("yearly",  "0.7"),
+    # Sneg leta 1952 pred vašimi vrati: višina snega 15. 2. 1952 po krajih (tools/build_sneg_1952.py + generate_sneg1952_page.py, ročno; vir ARSO).
+    "sneg-1952/":               ("yearly",  "0.7"),
     # Zimske počitnice: vzhod proti zahodu po urah sonca od 2013 (tools/pocitnice_podatki.mjs + generate_pocitnice_page.py, ročno; napoved pocitnice-napoved.yml, februarja).
     "zimske-pocitnice/":        ("yearly",  "0.7"),
     "zima/snezna-odeja/":        ("daily",   "0.7"),
