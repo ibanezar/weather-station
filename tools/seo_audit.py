@@ -117,6 +117,8 @@ CORE = {
     "prvo-sonce/":               ("yearly",  "0.6"),
     # Kraji brez sonca: hiše brez neposrednega sonca pozimi po naseljih (tools/build_brez_sonca.py + generate_brez_sonca_page.py, ročno).
     "brez-sonca/":               ("yearly",  "0.7"),
+    # Snežak: koliko časa stoji po napovedi (tools/snezak_vreme.py + generate_snezak_page.py, snezak-vreme.yml, november–marec).
+    "snezak/":                   ("daily",   "0.7"),
     "zima/snezna-odeja/":        ("daily",   "0.7"),
     "zima/prevoznost-prelazov/": ("daily",   "0.7"),
     # crnivec/ tu NI namenoma: od 25. 9. 2026 stran živi na crnivec.si (svoj
