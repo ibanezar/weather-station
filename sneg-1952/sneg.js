@@ -8,7 +8,7 @@
   function cl(x, a, b) { return x < a ? a : x > b ? b : x; }
   function goli(s) { return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
   function del(cm, visina) { var r = cm / visina, d = ''; for (var i = 0; i < DELI.length; i++) if (r >= DELI[i][0]) d = DELI[i][1]; return d; }      // '' = pod gležnji, null = čez glavo
-  function kraj(D, i) { var k = D.kraji[i], m = D.meje[k[4]]; return { ime: k[0], m: k[3], razred: k[4], lo: m[0], hi: m[1], izm: k[5], prej: k[6], cm: k[5] || PRIKAZ[k[4]] }; }
+  function kraj(D, i) { var k = D.kraji[i], m = D.meje[k[4]]; return { ime: k[0], m: k[3], razred: k[4], lo: m[0], hi: m[1], izm: k[5], prej: k[6], dan: k[7] || 15, cm: k[5] || PRIKAZ[k[4]] }; }
   function sneg(q) { return q.izm ? q.izm + ' cm' : q.razred === 0 ? 'manj kot 3 cm' : q.razred === 7 ? 'več kot 200 cm' : q.lo + '–' + q.hi + ' cm'; }
   /* stavek o človeku: ena vrednost ali razpon od–do */
   function segal(q, v) {
@@ -20,7 +20,7 @@
   function najblizji(D, lat, lon) { var b = -1, m = 1e9; D.kraji.forEach(function (k, i) { var x = (k[2] - lon) * 77.2, y = (k[1] - lat) * 111.3, d = x * x + y * y; if (d < m) { m = d; b = i; } }); return { i: b, km: Math.sqrt(m) }; }
   /* rast snega: sekunde od začetka → cm; zadnjo tretjino se upočasni */
   function rast(T, od, d, tr) { var x = cl(T / tr, 0, 1); x = 1 - Math.pow(1 - x, 2.2); return od + (d - od) * x; }
-  function napisi(D, i, v) { var q = kraj(D, i); return { kraj: q.ime, dan: '15. februarja 1952', vel: sneg(q), pod: segal(q, v), oseba: 'pri višini ' + v + ' cm', klic: 'Kaj pa vam? meteorec.si/sneg-1952', vir: (q.izm ? 'Meritev' : 'Karta') + ': ARSO. Prizor je ponazorjen.' }; }
+  function napisi(D, i, v) { var q = kraj(D, i); return { kraj: q.ime, dan: q.dan + '. februarja 1952', vel: sneg(q), pod: segal(q, v), oseba: 'pri višini ' + v + ' cm', klic: 'Kaj pa vam? meteorec.si/sneg-1952', vir: (q.izm ? 'Meritev' : 'Karta') + ': ARSO. Prizor je ponazorjen.' }; }
   function skrci(x, t, font, px, w) { x.font = font.replace('$', px); while (x.measureText(t).width > w && px > 10) { px *= .95; x.font = font.replace('$', px); } return px; }
   function napisSlike(x, W, H, o) {
     var m = W / 1080, F = '700 $px "Space Grotesk",Inter,system-ui,sans-serif', I = '600 $px Inter,system-ui,sans-serif', l = 60 * m, w = W - 120 * m, g = x.createLinearGradient(0, 0, 0, H * .36); g.addColorStop(0, 'rgba(10,20,44,.94)'); g.addColorStop(.66, 'rgba(10,20,44,.84)'); g.addColorStop(1, 'rgba(10,20,44,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H * .36);
@@ -45,11 +45,11 @@
     doCilja(od, Q.cm).then(function () { if (c !== Q) return; T = still ? TR : 0; tece = !still; zdaj = still ? Q.cm : od; stanje(); narisi(); kick(); });
   }
   function stanje() {
-    if (!Q) return; var kon = T >= TR; $('sn-kje').textContent = Q.ime; $('sn-kdaj').textContent = !kon && Q.prej ? 'Od 12. do 15. februarja 1952' : '15. februarja 1952'; $('sn-n').textContent = kon || !Q.izm ? sneg(Q) : Math.round(zdaj) + ' cm';
+    if (!Q) return; var kon = T >= TR; $('sn-kje').textContent = Q.ime; $('sn-kdaj').textContent = (!kon && Q.prej ? 'Od 12. do ' : '') + Q.dan + '. februarja 1952'; $('sn-n').textContent = kon || !Q.izm ? sneg(Q) : Math.round(zdaj) + ' cm';
     $('sn-izid').textContent = segal(Q, visina); $('sn-vis').textContent = visina + ' cm'; $('sn-visina').style.setProperty('--p', (visina - 60) / 150 * 100 + '%');
-    $('sn-pod').textContent = Q.izm ? (Q.prej ? 'Izmerjeno. Tri dni prej je bilo snega ' + Q.prej + ' cm.' : 'Izmerjeno.') : Q.razred === 0 ? 'Po karti ARSO. Marsikje drugje ga je bilo čez dva metra.' : 'Razpon po karti ARSO, meritve za ta kraj nimamo.';
+    $('sn-pod').textContent = Q.izm ? (Q.prej ? 'Izmerjeno. 12. februarja ga je bilo ' + Q.prej + ' cm.' : 'Izmerjeno.') : Q.razred === 0 ? 'Po karti ARSO. Marsikje drugje ga je bilo čez dva metra.' : 'Razpon po karti ARSO, meritve za ta kraj nimamo.';
   }
-  function narisi() { if (!Z) return; var b = $('sn-oder').getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2), w = Math.round(b.width * d), h = Math.round(b.height * d), f = Math.min(1, 1600 / Math.max(w, h)); if (!w) return; Z.render({ w: Math.round(w * f), h: Math.round(h * f), cm: zdaj, visina: kaz, t: ura + 20, pada: still ? 0 : tece ? 1 : .55 }); }
+  function narisi() { if (!Z) return; var b = $('sn-oder').getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2), w = Math.round(b.width * d), h = Math.round(b.height * d), f = Math.min(1, 1600 / Math.max(w, h)); if (!w) return; Z.render({ w: Math.round(w * f), h: Math.round(h * f), cm: zdaj, visina: kaz, t: ura + 20, pada: still || !Q || Q.cm < 3 ? 0 : tece ? 1 : .55 }); }
   function kick() { if (!raf && vid && !document.hidden && Z && !still) { zad = 0; raf = requestAnimationFrame(okvir); } }
   function okvir(ts) {
     raf = 0; if (!vid || document.hidden) return; var d = zad ? Math.min(.1, (ts - zad) / 1000) : .016; zad = ts; ura += d; kaz += (visina - kaz) * Math.min(1, d * 9);
@@ -76,8 +76,8 @@
   function gumbGlasbe() { var g = $('sn-zvok'), on = !!glasba && !glasba.paused, b = on ? 'Ustavi glasbo' : 'Glasba'; g.lastElementChild.textContent = b; g.setAttribute('aria-label', b); g.classList.toggle('on', on); }
   function zvok() { if (!glasba) { glasba = new Audio(ds.glasba); glasba.loop = true; glasba.onplay = glasba.onpause = gumbGlasbe; } if (!glasba.paused) { glasba.pause(); return; } var p = glasba.play(); if (p) p.catch(function () { glasba = null; gumbGlasbe(); }); }
   if (ds.glasba) $('sn-zvok').onclick = zvok; else $('sn-zvok').hidden = true; document.addEventListener('visibilitychange', function () { if (!glasba) return; if (document.hidden) { prej = !glasba.paused; glasba.pause(); } else if (prej) { prej = false; zvok(); } });
-  $('sn-deli').onclick = function () { if (!Q) return; var u = location.origin + location.pathname + '?kraj=' + goli(Q.ime), b = Q.ime + ', 15. februarja 1952: ' + sneg(Q) + (Q.razred || Q.izm ? ' snega. Kako visoko bi segal vam?' : ' snega. Kako je bilo pri vas?'); if (navigator.share) navigator.share({ title: 'Sneg leta 1952 pred vašimi vrati', text: b, url: u }).catch(function () { /* preklic */ }); else navigator.clipboard.writeText(b + ' ' + u).then(function () { $('sn-say').textContent = 'Besedilo in povezava sta kopirana.'; }, function () { $('sn-say').textContent = u; }); };
-  function kartica(w, h) { var c = document.createElement('canvas'), x = c.getContext('2d'); c.width = w; c.height = h; if (Z) { Z.render({ w: w, h: h, cm: Q.cm, visina: visina, t: 24.6, pada: .5 }); x.drawImage(Z.cv, 0, 0); narisi(); } else { x.fillStyle = '#1b2a4a'; x.fillRect(0, 0, w, h); } napisSlike(x, w, h, napisi(D, moj, visina)); return c; }
+  $('sn-deli').onclick = function () { if (!Q) return; var u = location.origin + location.pathname + '?kraj=' + goli(Q.ime), b = Q.ime + ', ' + Q.dan + '. februarja 1952: ' + sneg(Q) + (Q.razred || Q.izm ? ' snega. Kako visoko bi segal vam?' : ' snega. Kako je bilo pri vas?'); if (navigator.share) navigator.share({ title: 'Sneg leta 1952 pred vašimi vrati', text: b, url: u }).catch(function () { /* preklic */ }); else navigator.clipboard.writeText(b + ' ' + u).then(function () { $('sn-say').textContent = 'Besedilo in povezava sta kopirana.'; }, function () { $('sn-say').textContent = u; }); };
+  function kartica(w, h) { var c = document.createElement('canvas'), x = c.getContext('2d'); c.width = w; c.height = h; if (Z) { Z.render({ w: w, h: h, cm: Q.cm, visina: visina, t: 26.2, pada: Q.cm < 3 ? 0 : .5 }); x.drawImage(Z.cv, 0, 0); narisi(); } else { x.fillStyle = '#1b2a4a'; x.fillRect(0, 0, w, h); } napisSlike(x, w, h, napisi(D, moj, visina)); return c; }
   $('sn-shrani').onclick = function () { if (!Q) return; doCilja(Q.cm, Q.cm).then(function () { kartica(1080, 1350).toBlob(function (b) { var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'sneg-1952-' + goli(Q.ime) + '.jpg'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); }, 'image/jpeg', .92); }); };
   api.kartica = kartica; api.stanje = function () { return { kraj: Q && Q.ime, cm: zdaj, T: T, tece: tece, visina: visina }; };
 })();

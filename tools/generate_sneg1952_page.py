@@ -73,7 +73,7 @@ def main():
   </section>
   <section class="sn-plosca" aria-label="Kraj in višina">
     <p class="sn-izid" id="sn-izid" role="status">Sneg bi vam segal do brade.</p>
-    <p class="sn-pod" id="sn-pod">Izmerjeno. Tri dni prej je bilo snega 48 cm.</p>
+    <p class="sn-pod" id="sn-pod">Izmerjeno. 12. februarja ga je bilo 48 cm.</p>
     <label class="sn-l" for="sn-visina">Vaša višina <b id="sn-vis">170 cm</b></label>
     <input class="sn-cas" id="sn-visina" type="range" min="60" max="210" value="170" step="1">
     <label class="sn-l" for="sn-kraj">Vaš kraj</label>
@@ -111,7 +111,7 @@ def main():
 {chr(10).join(f"    <details><summary>{esc(q)}</summary><p>{esc(t)}</p></details>" for q, t in faq)}
   </div>
   <h2>Kako smo to naredili</h2>
-  <p class="archive-intro">Višine snega so iz poročila ARSO o vremenskih skrajnostih v letih 1948–2018. Kjer je merila postaja, pokažemo meritev. Za druge kraje smo razpon prebrali s karte in ga preverili na osemnajstih postajah. Pri sedemnajstih se je ujemal, v Bovcu je karta kazala več kot 200 cm, izmerili pa so jih 188.</p>
+  <p class="archive-intro">Višine snega so iz poročila ARSO o vremenskih skrajnostih v letih 1948–2018. Kjer je merila postaja, pokažemo meritev. V Celju, Mariboru in Slovenj Gradcu je bila odeja najvišja dan pozneje, 16. februarja. Za druge kraje smo razpon prebrali s karte in ga preverili na osemnajstih postajah. Pri sedemnajstih se je ujemal, v Bovcu je karta kazala več kot 200 cm, izmerili pa so jih 188.</p>
   <p class="archive-intro">Kjer poznamo samo razpon, je sneg v prizoru narisan približno na sredini. Hiša in človek sta ponazorjena, merilna palica pa je v pravem razmerju. Zameti, sneg s streh in zasneženo dvorišče so lahko segali precej višje.</p>
   <h2>Za medije</h2>
   <p class="archive-intro">Slike lahko objavite z navedbo »Meteorec« in povezavo na to stran, podatke z navedbo »Vir: ARSO«. Prizor vdelate s to kodo:</p>

@@ -11,6 +11,7 @@ test('podatki: 292 krajev, vsak ima razred, 15 meritev je v razredu s karte ali 
   const m = D.kraji.filter(k => k[5]); assert.equal(m.length, 15); for (const k of m) { const [a, b] = D.meje[k[4]]; assert.ok(k[5] >= a - 13 && k[5] <= b + 13, k[0] + ' ' + k[5]); assert.ok(k[6] === null || k[6] < k[5]); }
 });
 test('meritve iz poročila ARSO', () => { for (const [i, a, b] of [['Ljubljana', 48, 146], ['Kočevje', 39, 141], ['Bovec', 66, 188], ['Bled', 58, 180], ['Postojna', 10, 94], ['Ribnica', 5, 128], ['Gornji Grad', 49, 130], ['Idrija', 72, 201]]) { const q = K(i); assert.deepEqual([q.prej, q.izm, q.cm], [a, b, b], i); } });
+test('Celje, Maribor in Slovenj Gradec imajo najvišjo odejo 16. februarja', () => { assert.deepEqual(D.kraji.filter(k => k[7]).map(k => k[0]).sort(), ['Celje', 'Maribor', 'Slovenj Gradec']); assert.equal(K('Maribor').dan, 16); assert.equal(K('Ljubljana').dan, 15); assert.equal(S.napisi(D, S.najdi(D, 'Celje'), 170).dan, '16. februarja 1952'); });
 test('razredi s karte: Pomurje 40–80, Rečica 80–120, Koper skoraj nič', () => { assert.equal(S.sneg(K('Murska Sobota')), '40–80 cm'); assert.equal(S.sneg(K('Rečica ob Savinji')), '80–120 cm'); assert.equal(S.sneg(K('Koper')), 'manj kot 3 cm'); assert.equal(S.sneg(K('Kranjska Gora')), 'več kot 200 cm'); assert.equal(S.sneg(K('Ljubljana')), '146 cm'); });
 test('prikazana višina je znotraj razreda', () => { S.PRIKAZ.forEach((c, i) => assert.ok(c > D.meje[i][0] && c < D.meje[i][1], i)); });
 test('del telesa narašča s snegom', () => {

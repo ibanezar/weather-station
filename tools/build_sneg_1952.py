@@ -24,6 +24,7 @@ POSTAJE = [
 ]
 
 
+DAN16 = ("Celje", "Maribor", "Slovenj Gradec")          # tu je v preglednici 4 najvišja odeja izmerjena 16. 2., ne 15. 2.
 KONTROLA = {"Murska Sobota": (1181, 141), "Maribor": (966.7, 207.5), "Ravne na Koroškem": (683, 213.5), "Kranjska Gora": (190, 245.5), "Ptuj": (1061.5, 286.8), "Bled": (327, 317.5), "Kranj": (428.5, 395.9),
             "Celje": (807.5, 402.3), "Kamnik": (534.3, 406.5), "Tolmin": (166.8, 427.5), "Ljubljana": (488.2, 510), "Idrija": (287.5, 538), "Nova Gorica": (128, 565.5), "Krško": (905.3, 566.5), "Grosuplje": (553, 569),
             "Novo mesto": (766.7, 663.5), "Postojna": (365.2, 677.5), "Kočevje": (638.5, 758.3), "Črnomelj": (779, 798.5), "Ilirska Bistrica": (376.5, 802.3), "Koper": (158.5, 810.8)}
@@ -55,7 +56,7 @@ def main(pot):
         r = razred(la, lo); o = MEJE[r]; print(f"  {n:15s} {b:4d} cm  karta {o}  {'✓' if o[0] <= b <= o[1] else '✗'}")
     izm = {p[0]: p for p in POSTAJE}; out = []
     for k in K:
-        r = razred(k[1], k[2]); m = izm.get(k[0]); out.append([k[0], k[1], k[2], k[3], r, m[4] if m else None, m[3] if m else None])
+        r = razred(k[1], k[2]); m = izm.get(k[0]); out.append([k[0], k[1], k[2], k[3], r, m[4] if m else None, m[3] if m else None] + ([16] if k[0] in DAN16 else []))
     print("brez razreda:", [o[0] for o in out if o[4] is None]); print("razredi:", np.bincount([o[4] for o in out if o[4] is not None]).tolist())
     (R / "sneg-1952").mkdir(exist_ok=True); (R / "sneg-1952/kraji.json").write_text(json.dumps({"dan": "1952-02-15", "meje": MEJE, "kraji": out}, ensure_ascii=False, separators=(",", ":")))
 
