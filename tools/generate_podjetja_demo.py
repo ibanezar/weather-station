@@ -147,12 +147,19 @@ def module_html(m):
 </section>'''
 
 
+PREDOGLED_DATUM = "25. 12. 2026"   # datum posnetka v podjetja/demo/predogled*.webp; ob novem posnetku popravi
+
+
 def teaser_html(seg=None):
-    """Vabilo na demo za glavno stran in podstrani dejavnosti."""
+    """Vabilo na demo za glavno stran in podstrani dejavnosti: posnetek prave demo plošče, označen z datumom."""
     q = f"?segment={seg}" if seg else ""
     return f'''  <section class="band band-alt"><div class="wrap sec" id="demo" aria-labelledby="h-demo">
     <h2 class="rz" id="h-demo">Preizkusite nadzorno ploščo, preden se odločite</h2>
-    <p>Odprite predogled plošče: meritve naše postaje v živo, grafi, opozorila z mejo, ki jo premikate sami, in dodatni senzorji. Preklopite paket in poglejte, kaj vsebuje.</p>
+    <p>V demu so meritve naše postaje v živo. Premaknite mejo in poglejte, kdaj bi vas opozorila.</p>
+    <figure class="demo-fig rz"><a href="{URL}{q}" data-cta="demo-slika" aria-label="Odprite demo nadzorne plošče"><picture>
+      <source media="(max-width:640px)" srcset="/podjetja/demo/predogled-m.webp" width="764" height="996">
+      <img src="/podjetja/demo/predogled.webp" alt="Demo nadzorne plošče: trenutne meritve, potek temperature v zadnjih 24 urah in nastavitev opozoril" width="1758" height="1394" loading="lazy" decoding="async"></picture></a>
+      <figcaption>Posnetek dema s podatki postaje IREICA1, {PREDOGLED_DATUM}</figcaption></figure>
     <div class="row"><a class="btn" href="{URL}{q}" data-cta="demo">Odprite demo {G.ARROW}</a></div>
   </div></section>
 
