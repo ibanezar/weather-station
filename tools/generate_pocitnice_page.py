@@ -19,7 +19,7 @@ import generate_seo_pages as seo  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 URL, DIR = "/zimske-pocitnice/", os.path.join(ROOT, "zimske-pocitnice")
-PUBLISHED = MODIFIED = "2027-02-10"                       # ob objavi popravi na dan objave
+PUBLISHED = MODIFIED = "2026-12-25"
 esc = html.escape
 
 
@@ -59,7 +59,7 @@ def main():
     faq = [
         ("Kdaj so zimske počitnice leta 2027?", f"Vzhod ima počitnice od {letos[0].replace('–', '. do ')}, zahod od {letos[1].replace('–', '. do ')} 2027."),
         ("Kdo spada v vzhod in kdo v zahod?", "V zahodu so gorenjska, goriška, primorsko-notranjska, obalno-kraška, osrednjeslovenska in zasavska regija ter občine Ribnica, Sodražica, Loški Potok, Kočevje, Osilnica in Kostel. V vzhodu so koroška, podravska, pomurska, savinjska, posavska in preostala jugovzhodna Slovenija."),
-        ("Kdo ima letos več sonca?", "Prva napoved za ponedeljek, 15. februarja, je mogoča 31. januarja, za cel drugi teden pa šele 11. februarja. Napoved za več kot teden naprej je negotova in se še spreminja."),
+        ("Kdo bo imel leta 2027 več sonca?", "Prva napoved za ponedeljek, 15. februarja, je mogoča 31. januarja, za cel drugi teden pa šele 11. februarja. Napoved za več kot teden naprej je negotova in se še spreminja."),
         ("Kdo je do zdaj zmagal večkrat?", f"Izenačeno je. V {n} letih od 2013 do 2026 je imel vzhod več sonca {rez[0]}-krat in zahod {rez[1]}-krat."),
         ("Je bolje imeti prvi ali drugi teden?", f"Od leta 2013 je bil drugi teden bolj sončen {drugi}-krat od {n}. Na daljši rok razlike skoraj ni: če gledamo ista tedna od leta 1950, je bil drugi bolj sončen {P['drugi'][0]}-krat od {P['drugi'][1]}."),
         ("Zakaj zimske počitnice niso povsod isti teden?", "Prvi teden ima eno leto vzhod, drugo leto zahod. V letih 2011 in 2012 so bile počitnice enotne za vso državo. Družine so to podpirale, turistični kraji pa so nasprotovali, ker se jim je sezona z dveh tednov skrčila na enega."),
@@ -77,7 +77,7 @@ def main():
     vdelava = f'<iframe src="{seo.SITE}{URL}?vdelava=1" width="100%" height="1200" style="border:0" title="Kdo je zadel boljše počitnice?" allow="fullscreen; web-share; geolocation" loading="lazy"></iframe>'
     body = f'''{seo.crumbs_html([("Meteorec", "/"), ("Zimske počitnice", None)])}
   <h1 class="page-title">Kdo bo zadel boljše počitnice?</h1>
-  <p class="archive-intro">Zimske počitnice ima Slovenija v dveh delih. Vsako leto ima zato en del države več sonca kot drugi. Od leta 2013 je izid {rez[0]} : {rez[1]}, letos pade odločitev.</p>
+  <p class="archive-intro">Zimske počitnice ima Slovenija v dveh delih. Vsako leto ima zato en del države več sonca kot drugi. Od leta 2013 je izid {rez[0]} : {rez[1]}, leta 2027 pade odločitev.</p>
 <div class="zp" id="zp" data-leta="{URL}leta.json?v={ver("zimske-pocitnice/leta.json")}" data-napoved="{URL}napoved.json" data-barva="/prvo-sonce/barva$.webp" data-relief="/prvo-sonce/relief$.webp" data-visine="/prvo-sonce/visine.webp" data-strani="{URL}strani.webp?v={ver("zimske-pocitnice/strani.webp")}" data-rob="{URL}rob.json?v={ver("zimske-pocitnice/rob.json")}"{f' data-glasba="{URL}glasba.mp3?v={ver("zimske-pocitnice/glasba.mp3")}"' if glasba else ""}>
   <section class="zp-oder" id="zp-oder" aria-label="Slovenija, prelomljena na vzhod in zahod, z vremenom med zimskimi počitnicami">
     <canvas id="zp-gl" aria-hidden="true"></canvas><canvas id="zp-ov" role="img" aria-label="Vzhodna in zahodna Slovenija lebdita vsaka s svojim vremenom, bolj sončna je višje"></canvas>
@@ -112,7 +112,7 @@ def main():
 </div>
 <p class="zp-podpis"><a href="{seo.SITE}{URL}" target="_blank" rel="noopener">Kdo bo zadel boljše počitnice? Meteorec</a></p>
 
-  <h2>Letos: vzhod prvi, zahod drugi</h2>
+  <h2>Leta 2027: vzhod prvi, zahod drugi</h2>
   <div class="zp-vir"><div><h3>Vzhod, {letos[0]} 2027</h3><p>Koroška, podravska, pomurska, savinjska, posavska in jugovzhodna Slovenija brez šestih občin na Kočevskem in Ribniškem.</p></div>
   <div><h3>Zahod, {letos[1]} 2027</h3><p>Gorenjska, goriška, obalno-kraška, primorsko-notranjska, osrednjeslovenska in zasavska regija ter občine Ribnica, Sodražica, Loški Potok, Kočevje, Osilnica in Kostel.</p></div></div>
   <h2>Izid po letih</h2>
@@ -132,7 +132,7 @@ def main():
   <h2>Kako računamo</h2>
   <p class="archive-intro">Za vsakega od 292 krajev seštejemo ure sonca od ponedeljka do petka v njegovem tednu počitnic in izračunamo povprečje za vsako stran. Izid ostane {rez[0]} : {rez[1]} tudi, če kraje utežimo po številu prebivalcev.</p>
   <p class="archive-intro">Vreme za pretekla leta je izračun iz arhiva ERA5, ne meritev. Jutranjo meglo v kotlinah lahko zgreši. V letih {", ".join(str(o["leto"]) for o in L if abs(o["u"][0] - o["u"][1]) < 1) or "—"} je bila razlika manjša od ene ure, zato bi po meritvah lahko zmagal tudi drugi.</p>
-  <p class="archive-intro">Termine določa <a href="https://pisrs.si/pregledPredpisa?id=PRAV11347" rel="noopener">pravilnik o šolskem koledarju</a>, letošnje objavlja <a href="https://www.gov.si/teme/solski-koledar-za-osnovne-sole/" rel="noopener">ministrstvo</a>. Dvoboj se začne leta 2013, ko je začela veljati današnja delitev.</p>
+  <p class="archive-intro">Termine določa <a href="https://pisrs.si/pregledPredpisa?id=PRAV11347" rel="noopener">pravilnik o šolskem koledarju</a>, datume za posamezno leto objavlja <a href="https://www.gov.si/teme/solski-koledar-za-osnovne-sole/" rel="noopener">ministrstvo</a>. Dvoboj se začne leta 2013, ko je začela veljati današnja delitev.</p>
   <h2>Za medije</h2>
   <p class="archive-intro">Številke in slike lahko objavite z navedbo »Meteorec« in povezavo na to stran. Dvoboj vdelate s to kodo:</p>
   <code class="zp-koda" tabindex="0">{esc(vdelava)}</code>
