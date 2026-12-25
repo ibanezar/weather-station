@@ -121,6 +121,8 @@ CORE = {
     "snezak/":                   ("daily",   "0.7"),
     # Vincenc (22. 1.): pregovor o soncu in 60 letnikov Podravja (tools/vincenc_podatki.py --arhiv, generate_vincenc_page.py, ročno).
     "vincenc/":                  ("yearly",  "0.6"),
+    # Kurenti preganjajo zimo: zima na pustni torek od 1950 in letos po krajih (tools/kurenti_podatki.mjs + generate_kurenti_page.py, ročno; stanje kurenti-zima.yml, december–marec).
+    "kurenti/":                 ("yearly",  "0.7"),
     "zima/snezna-odeja/":        ("daily",   "0.7"),
     "zima/prevoznost-prelazov/": ("daily",   "0.7"),
     # crnivec/ tu NI namenoma: od 25. 9. 2026 stran živi na crnivec.si (svoj

@@ -34,8 +34,8 @@
   function najblizji(D, lat, lon) { var b = -1, m = 1e9; D.kraji.forEach(function (k, i) { var x = (k[2] - lon) * 77.2, y = (k[1] - lat) * 111.3, d = x * x + y * y; if (d < m) { m = d; b = i; } }); return { i: b, km: Math.sqrt(m) }; }
   /* kamera: p = 0 nizko ob vodji, 1 pregled Slovenije; as = širina/višina */
   function pregled(as) { var o = as < 1.15; return { x: o ? -2 : -1, y: o ? -4 : -5, az: 0, p: o ? -58 : -50, d: Math.max(238, 432 / Math.max(.72, as)), fov: 36 }; }
-  function kamera(as, p, vodja, ro, rp) { var a = pregled(as), b = { x: vodja[0] - 9, y: vodja[1] - 5, az: 62, p: -12, d: as < 1 ? 74 : 60, fov: as < 1 ? 50 : 42 }, e = ss(0, 1, p), r = {}; ['x', 'y', 'p', 'fov', 'az'].forEach(function (k) { r[k] = mix(b[k], a[k], e); }); r.d = Math.exp(mix(Math.log(b.d), Math.log(a.d), e)); r.az += ro || 0; r.p = cl(r.p + (rp || 0), -80, -8); return r; }
-  function vKraj(as, x, y) { return { x: x, y: y, az: 28, p: -20, d: as < 1 ? 56 : 46, fov: as < 1 ? 48 : 42 }; }
+  function kamera(as, p, vodja, ro, rp) { var a = pregled(as), b = { x: vodja[0] - 5, y: vodja[1] - 2, az: 62, p: -11, d: as < 1 ? 56 : 44, fov: as < 1 ? 50 : 42 }, e = ss(0, 1, p), r = {}; ['x', 'y', 'p', 'fov', 'az'].forEach(function (k) { r[k] = mix(b[k], a[k], e); }); r.d = Math.exp(mix(Math.log(b.d), Math.log(a.d), e)); r.az += ro || 0; r.p = cl(r.p + (rp || 0), -80, -8); return r; }
+  function vKraj(as, x, y) { return { x: x + 3, y: y + (as < 1 ? 5 : 3), az: 28, p: -17, d: as < 1 ? 50 : 44, fov: as < 1 ? 48 : 42 }; }
   function mesaj(a, b, t) { var r = {}; ['x', 'y', 'az', 'p', 'd', 'fov'].forEach(function (k) { r[k] = k === 'd' ? Math.exp(mix(Math.log(a.d), Math.log(b.d), t)) : mix(a[k], b[k], t); }); return r; }
   function skrci(x, t, font, px, w) { x.font = font.replace('$', px); while (x.measureText(t).width > w && px > 10) { px *= .95; x.font = font.replace('$', px); } return px; }
   function napisSlike(x, W, H, o) {                     // o: {kraj, zg, vel, pod, mera}
@@ -87,16 +87,16 @@
   function napoved() { var e = $('ku-izid'); e.textContent = faza === 'mir' ? izid() : faza === 'zivo' ? 'Kurenti tečejo do pustnega torka, 9. februarja, zvečer.' : 'Bela pokrajina še čaka kurente.'; }
   function tik(d) {
     if (faza === 'vraca') { T += d; vrni = ss(0, .8, T); cp = 1 - ss(.1, 1.5, T); if (T >= 1.5) { faza = 'tek'; T = 0; F = 0; vrni = 0; } }
-    else if (faza === 'tek') { T += d; var u = T / TEK; F = 1.12 * (u < .25 ? u * .72 : .18 + (u - .25) * 1.0934); cp = ss(.16, .62, u); if (u >= 1) { ustavi(); } }
+    else if (faza === 'tek') { T += d; var u = T / TEK; F = .03 + 1.09 * (u < .25 ? u * .72 : .18 + (u - .25) * 1.0934); cp = ss(.16, .62, u); if (u >= 1) { ustavi(); } }
     else if (faza === 'zivo') F = lega(LETOS, now()); if (kamT < 1) kamT = Math.min(1, kamT + d / 1.6);
   }
   function giblje() { return faza === 'vraca' || faza === 'tek' || kamT < 1 || performance.now() - nazadnje < 6000 || faza === 'zivo'; }
   function vodja() { var a = 196 * Math.PI / 180, R = D.doseg[98], P = window.KurentiPrizor.PTUJ, k = Math.max(.02, F) * R; return [P[0] + Math.cos(a) * k, P[1] + Math.sin(a) * k]; }
   function kamZdaj() { var as = vw / vh, c = moj >= 0 && (faza === 'mir' || faza === 'zivo') ? vKraj(as, Z.K[moj][0], Z.K[moj][1]) : kamera(as, faza === 'zivo' ? 1 : cp, vodja(), 0, 0); if (kamOd && kamT < 1) c = mesaj(kamOd, c, ss(0, 1, kamT)); kam = Object.assign({}, c); c.az += ro; c.p = cl(c.p + rp, -80, -8); return c; }
   function premik() { kamOd = kam; kamT = still ? 1 : 0; ro = rp = 0; }
-  function gost() { if (moj < 0 || faza !== 'mir') return null; var X = Z.K[moj][0] + 3.6, Y = Z.K[moj][1] - 1.5; return { x: X, y: Y, z: Z.hz(X, Y), sx: -.9, sy: -.35, rog: moj % 2, faza: 0, v: 13, spredaj: true }; }
+  function gost() { if (moj < 0 || faza !== 'mir') return null; var X = Z.K[moj][0] + 5.2, Y = Z.K[moj][1] + .6; return { x: X, y: Y, z: Z.hz(X, Y), sx: -.9, sy: -.35, rog: moj % 2, faza: 0, v: 17, spredaj: true }; }
   function stanje() { return { F: F, vrni: vrni, t: (performance.now() - t0) / 1000, tece: still ? 0 : 1, kam: kamZdaj(), moj: moj, gost: gost(), kur: faza === 'mir' ? 0 : faza === 'tek' ? 1 - ss(1.0, 1.10, F) : 1 }; }
-  function narisi() { if (!Z || !vw) return; var dp = Math.min(window.devicePixelRatio || 1, 2), f = giblje() && !still ? dp * kak : dp; f = Math.min(f, 1900 / Math.max(vw, vh)); Z.render(Object.assign(stanje(), { w: Math.round(vw * dp), h: Math.round(vh * dp), gs: f / dp, k: dp })); }
+  function narisi() { if (!Z || !vw) return; var dp = Math.min(window.devicePixelRatio || 1, 2), f = giblje() && !still ? dp * kak : dp; f = Math.min(f, 1900 / Math.max(vw, vh)); Z.render(Object.assign(stanje(), { w: Math.round(vw * dp), h: Math.round(vh * dp), gs: f / dp, k: dp, vrh: 74, dno: vw < 760 ? 168 : 138 })); }
   function kick() { if (!raf && vid && !document.hidden && Z && !still) { zadnji = 0; raf = requestAnimationFrame(okvir); } }
   function okvir(ts) {
     raf = 0; if (!vid || document.hidden) return; var d = zadnji ? Math.min(.12, (ts - zadnji) / 1000) : .016; if (zadnji) { casi.push(ts - zadnji); if (casi.length > 14) { casi.sort(function (a, b) { return a - b; }); var m = casi[7]; if (m > 46 && kak > .28) kak *= .82; else if (m < 19 && kak < (mob ? .85 : 1)) kak *= 1.08; casi = []; } } zadnji = ts;
@@ -104,7 +104,7 @@
   }
   function dejanje() { nazadnje = performance.now(); if (still) narisi(); else kick(); }
   function velikost() { var b = $('ku-oder').getBoundingClientRect(); vw = Math.round(b.width); vh = Math.round(b.height); narisi(); }
-  function gumbi() { var t = faza === 'tek' || faza === 'vraca'; $('ku-play').innerHTML = t ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg><span>Na izid</span>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Poženi kurente</span>'; app.classList.toggle('tece', t); }
+  function gumbi() { var t = faza === 'tek' || faza === 'vraca'; $('ku-play').innerHTML = t ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg><span>Na izid</span>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Poženi<span class="d"> kurente</span></span>'; app.classList.toggle('tece', t); }
   $('ku-play').onclick = function () { if (!D) return; if (faza === 'tek' || faza === 'vraca') ustavi(); else if (still || !Z) ustavi(); else pozeni(false); };
   $('ku-cas').oninput = function () { if (!D) return; if (faza !== 'mir') { faza = 'mir'; cp = 1; vrni = 0; gumbi(); } nastavi({ v: 'leto', l: +this.value }); napoved(); izpis(); dejanje(); };
   [['danes', { v: 'danes' }], ['letos', { v: 'leto', l: LETOS }], ['zivo', { v: 'zivo' }]].forEach(function (q) { $('ku-' + q[0]).onclick = function () { if (!D) return; faza = 'mir'; cp = 1; vrni = 0; nastavi(Object.assign({}, q[1])); gumbi(); napoved(); izpis(); dejanje(); }; });
@@ -133,7 +133,7 @@
     var tr = ''; for (var l = D.od; l <= D.do; l++) { var z = leto(D, moj, l); tr += '<button type="button" tabindex="-1" data-leto="' + l + '" class="' + (z.zima ? 'z' : '') + (nacin.v === 'leto' && nacin.l === l ? ' on' : '') + '" title="' + l + ': ' + opisZime(z) + '"></button>'; } $('ku-trak').innerHTML = tr;
   }
   $('ku-deli').onclick = function () { var n = napisi(D, moj), u = location.origin + location.pathname + '?kraj=' + goli(D.kraji[moj][0]), b = n.kraj + ': kurenti pridejo v ' + kdaj(LETOS, D.kraji[moj][7]).dan + ' ob ' + kdaj(LETOS, D.kraji[moj][7]).ura + '. Od leta ' + D.od + ' jih je na pustni torek zima čakala ' + letaZime(D, moj).length + '-krat. Kaj pa pri vas?'; if (navigator.share) navigator.share({ title: 'Kurenti preganjajo zimo', text: b, url: u }).catch(function () { /* preklic */ }); else navigator.clipboard.writeText(b + ' ' + u).then(function () { $('ku-say').textContent = 'Besedilo in povezava sta kopirana.'; }, function () { $('ku-say').textContent = u; }); };
-  function slika(w, h) { var c = document.createElement('canvas'), x = c.getContext('2d'), f = faza; c.width = w; c.height = h; if (Z) { faza = 'mir'; var s = { F: 1.12, t: 1.32, tece: 1, kam: vKraj(w / h, Z.K[moj][0], Z.K[moj][1]), moj: moj, gost: gost(), w: w, h: h, k: 2, gs: 1.4 }; s.kam.p = -15; s.kam.y -= 1; Z.render(s); x.imageSmoothingQuality = 'high'; x.drawImage(Z.glc, 0, 0, w, h); x.drawImage(Z.ovc, 0, 0); faza = f; narisi(); } else { x.fillStyle = '#17335f'; x.fillRect(0, 0, w, h); } napisSlike(x, w, h, napisi(D, moj)); return c; }
+  function slika(w, h) { var c = document.createElement('canvas'), x = c.getContext('2d'), f = faza; c.width = w; c.height = h; if (Z) { faza = 'mir'; var s = { F: 1.12, t: 1.32, tece: 1, kam: vKraj(w / h, Z.K[moj][0], Z.K[moj][1]), moj: moj, gost: gost(), w: w, h: h, k: 2, gs: 1.4 }; s.kam.p = -14; s.kam.d = 44; s.kam.y += 3; s.vrh = 330; s.dno = 210; Z.render(s); x.imageSmoothingQuality = 'high'; x.drawImage(Z.glc, 0, 0, w, h); x.drawImage(Z.ovc, 0, 0); faza = f; narisi(); } else { x.fillStyle = '#17335f'; x.fillRect(0, 0, w, h); } napisSlike(x, w, h, napisi(D, moj)); return c; }
   $('ku-shrani').onclick = function () { slika(1080, 1350).toBlob(function (b) { var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'kurenti-' + goli(D.kraji[moj][0]) + '.jpg'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); }, 'image/jpeg', .92); };
   api.slika = slika;
 })();

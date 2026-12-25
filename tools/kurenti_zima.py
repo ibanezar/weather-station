@@ -2,7 +2,7 @@
 """
 tools/kurenti_zima.py -- dnevno stanje zime za 292 krajev strani /kurenti/ -> kurenti/zima.json (Open-Meteo, brez ključa; poganja kurenti-zima.yml).
 
-Zapis: osvezeno (minuta od 1970), dnevi (krajevni datumi), t (najvišja temperatura po krajih, znak s kodo 300 + pol stopinje na dan, navzdol), s (višina snega ob 12. uri v cm, znak s kodo 48 + cm, največ 60).
+Zapis: generated_at (za check_freshness.py), osvezeno (minuta od 1970), dnevi (krajevni datumi), t (najvišja temperatura po krajih, znak s kodo 300 + pol stopinje na dan, navzdol), s (višina snega ob 12. uri v cm, znak s kodo 48 + cm, največ 60).
 Vrstni red krajev je iz kurenti/leta.json. Merilo za zimo (pod 5 °C ali vsaj 1 cm snega) uporabi zima() v kurenti/kurenti.js. Ob izpadu vira ostane stara datoteka in izhod je 1.
 """
 import json
@@ -58,7 +58,7 @@ def main():
     n = min(len(x[0]) for x in v)
     if n < 5:
         raise SystemExit(f"✗ napoved sega samo {n} dni")
-    d = {"osvezeno": int(time.time() // 60), "dnevi": v[0][0][:n], "t": [x[1][:n] for x in v], "s": [x[2][:n] for x in v]}
+    d = {"generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "osvezeno": int(time.time() // 60), "dnevi": v[0][0][:n], "t": [x[1][:n] for x in v], "s": [x[2][:n] for x in v]}
     if PUST in d["dnevi"]:
         i = d["dnevi"].index(PUST)
         d["pust"] = {"dan": PUST, "t": [t[i] for t in d["t"]], "s": [s[i] for s in d["s"]]}

@@ -166,3 +166,16 @@ Pregovor »Če na Vincenca sonce sije, se dobro vino v čaše vlije« na 60 letn
 - Izid (25. 12. 2026): 15 od 37 dobrih letnikov po sončnem, 12 od 23 po oblačnem Vincencu, p = 0,43: pregovora podatki ne potrdijo. Številke v besedilu izračuna `tools/vincenc_povzetek.mjs`; ročno jih ne vpisuj, tudi v `docs/fb-vincenc.md` in `llms.txt` jih po menjavi podatkov preveri.
 - Napoved bere `snezak/vreme.bin` (16 dni, zato od približno 7. januarja) in `snezak/model.js`; brez novembrsko-marčnega `snezak-vreme.yml` je ni.
 - Vsako leto: dodaj oceno novega letnika in leto v `vincenc_podatki.py`, poženi `generate_vincenc_page.py`. Test: `tools/test_vincenc.mjs` (v `parity.yml`), mutaciji v `mutation_check.py`.
+
+## Kurenti preganjajo zimo (`/kurenti/`, 25. 12. 2026)
+
+3D tek kurentov s Ptuja čez Slovenijo (6.–9. 2. 2027) in zima na pustni torek po krajih od 1950.
+
+- **Belo pred črto kurentov ni podatek**, pomeni samo »še čakajo«. Za črto je pravo stanje: `nastavi(zime)` v `prizor.js` interpolira 292 krajev z upoštevanjem višine. To mora na strani ostati povedano.
+- **Merilo za zimo** (`zima()` v `kurenti.js`): sneg na tleh ≥ 1 cm ali najvišja < 5 °C. Zgodovina `leta.json` (`tools/kurenti_podatki.mjs`, enkratno, iz arhiva `/rojstnodnevno-vreme/`) sneg iz ERA5-Land dopolni z računom iz padavin in temperature, ker ga ERA5-Land v alpskih dolinah zgreši (Rateče: ujemanje 77 → 92 %; Postojna pa 88 → 84 %). Temperatura je v zapisu na pol stopinje **navzdol**: zaokroževanje na celo stopinjo je leto 2021 s 24 % znižalo na 9 %.
+- **Ure prihoda so igra** (pravi obhodi imajo svoj urnik) in so po objavi zamrznjene: ljudje jih delijo. Odvisne so od `doseg()` v `prizor.js` in `START_H`/`UR` v `kurenti.js`; test primerja prizor in `leta.json`.
+- Letošnje stanje: `kurenti/zima.json` (`tools/kurenti_zima.py`, `kurenti-zima.yml`, december–marec, vsak dan). Pustni torek se ob prazniku shrani v polje `pust`. **Leta 2028:** `LETOS` v `kurenti.js`, `PUST` v `kurenti_zima.py`, datumi v generatorju, leto 2027 dodaj v `leta.json`.
+- Lik: `tools/kurent_lik.py` (geometrija v Blenderju, `bpy`), `kurent_tek.py` (10 sličic teka × 2 smeri × 2 vrsti), `kurenti_atlas.py` (atlas 8 × 5). Sličic ne zrcali: ježevka je v levi roki. Oprava sledi opisom Slovenskega etnografskega muzeja in ptujske knjižnice; Filip je lika potrdil.
+- Relief in satelitska podlaga sta iz `/prvo-sonce/`; `OKVIR`, `HMAX`, `EX` so namerna podvojitev (test). `?cas=2027-02-07T12:00:00Z` pokaže stran ob izbranem času.
+- Glasba: Grieg, V dvorani gorskega kralja, Musopen, javna last (`tools/kurenti_glasba.sh`). Pravih zvoncev ni, ker prostega posnetka nismo našli; sintetičnih ne dodajaj. Video: `tools/kurenti_video.html`; `T2` je poravnan z vstopom orkestra.
+- Po spremembi `kurenti.js`, `prizor.js`, `kurenti.css` ali podatkov poženi `tools/generate_kurenti_page.py`. Test: `tools/test_kurenti.mjs` (v `parity.yml`), tri mutacije.

@@ -1,0 +1,55 @@
+/* /kurenti/ -- prizor je enak v obeh temah; kartica pod njim uporablja žetone strani. */
+.ku,.ku-graf{--zl:#ffd766;--mo:#2457b8;--zi:#5b93e6;--po:#6f9d2c;margin:1rem 0}
+.ku [hidden]{display:none!important}
+.ku-oder{position:relative;overflow:hidden;border-radius:22px;background:linear-gradient(#5d86bd,#c9d9ee 48%,#8fb0dc);color:#fff;aspect-ratio:16/9.4;max-height:84vh;width:100%;box-shadow:0 24px 60px -24px rgba(12,30,66,.75);isolation:isolate}
+@media (min-width:761px){.ku-oder{width:min(1240px,calc(100vw - 3rem));margin-left:50%;transform:translateX(-50%)}.ku-kart{width:min(940px,calc(100vw - 3rem));margin-left:50%;transform:translateX(-50%)}}
+.ku-oder:fullscreen{transform:none;margin:0;width:100vw;border-radius:0;max-height:none;aspect-ratio:auto}
+.ku-oder canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s ease}
+.ku.gotovo .ku-oder canvas{opacity:1}
+#ku-ov{cursor:grab;touch-action:pan-y}#ku-ov:active{cursor:grabbing}
+.ku-zg{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding:1.15rem 1.4rem 3rem;background:linear-gradient(rgba(9,24,56,.62),transparent);pointer-events:none;text-shadow:0 1px 14px rgba(9,24,56,.8)}
+.ku-dat,.ku-st b{display:block;font:700 clamp(2rem,5.2vw,3.7rem)/.95 "Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ku-dan,.ku-st small{display:block;margin-top:.5rem;font-size:.95rem;font-weight:600;line-height:1.3}
+.ku-st{text-align:right}
+.ku-nal{position:absolute;inset:0;display:grid;place-items:center;font-weight:600;pointer-events:none;text-shadow:0 1px 10px #0b1f45}.ku:is(.gotovo,.brez3d) .ku-nal{display:none}
+.ku-sp{position:absolute;inset:auto 0 0;padding:3.4rem 1.4rem 1.1rem;background:linear-gradient(transparent,rgba(9,24,56,.80) 58%)}
+.ku-izid{margin:0 0 .55rem;font-weight:700;font-size:1.05rem;line-height:1.35;text-shadow:0 1px 10px rgba(9,24,56,.9)}
+.ku-cas{-webkit-appearance:none;appearance:none;display:block;width:100%;height:28px;margin:0;background:transparent;cursor:pointer;touch-action:pan-y}
+.ku-cas::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--zl) var(--p,0%),rgba(255,255,255,.34) var(--p,0%))}
+.ku-cas::-moz-range-track{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--zl) var(--p,0%),rgba(255,255,255,.34) var(--p,0%))}
+.ku-cas::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8.5px;border-radius:50%;background:#fff3cf;border:0;box-shadow:0 0 0 5px rgba(255,215,102,.36)}
+.ku-cas::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#fff3cf;box-shadow:0 0 0 5px rgba(255,215,102,.36)}
+.brez-leta .ku-cas::-webkit-slider-runnable-track{background:rgba(255,255,255,.34)}.brez-leta .ku-cas::-moz-range-track{background:rgba(255,255,255,.34)}.brez-leta .ku-cas::-webkit-slider-thumb{opacity:.55}.brez-leta .ku-cas::-moz-range-thumb{opacity:.55}
+.ku-meje{display:flex;justify-content:space-between;font-size:.8rem;font-weight:600;opacity:.86;margin-top:-.2rem}
+.ku-gumbi{display:flex;gap:.5rem;align-items:center;margin-top:.55rem}
+.ku-gumbi button{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-width:44px;height:44px;padding:0 1rem;border-radius:12px;border:1px solid rgba(200,220,255,.34);background:rgba(14,32,70,.66);color:#fff;font:600 .9rem/1 Inter,system-ui,sans-serif;white-space:nowrap;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.ku-gumbi button:hover{background:rgba(50,84,150,.76)}.ku-gumbi button[aria-pressed=true]{background:#fff;color:#10264f;border-color:#fff}
+.ku-gumbi svg,.ku-moja svg{width:20px;height:20px;fill:currentColor;flex:none}.ku :is(.ku-gumbi,.ku-moja) svg.c{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ku-gumbi #ku-play{background:var(--zl);border-color:var(--zl);color:#2c1b02}.ku-gumbi #ku-play:hover{background:#ffe59a}.ku-gumbi .r{margin-left:auto}
+.ku :is(button,input,a,summary):focus-visible{outline:3px solid var(--zl);outline-offset:2px}
+.ku-kart{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:1.5rem 2.2rem;margin-top:1.1rem;padding:1.5rem 1.6rem;border-radius:20px;background:var(--card-bg);border:1px solid var(--card-border);color:var(--text);box-shadow:var(--card-shadow)}
+.ku-kart h2{margin:0 0 .4rem;font-size:1.5rem;letter-spacing:-.02em;text-wrap:balance}.ku-kart p{margin:.4rem 0;line-height:1.55}
+.ku-form{display:flex;gap:.55rem;margin-top:.9rem}
+.ku-form input{flex:1;min-width:0;height:52px;padding:0 .9rem;font:600 1.08rem Inter,system-ui,sans-serif;color:var(--text);background:transparent;border:2px solid color-mix(in srgb,var(--text) 34%,transparent);border-radius:14px}
+.ku-form button,.ku-akc button,.ku-moja{height:52px;padding:0 1.15rem;border:0;border-radius:14px;font:700 .98rem Inter,system-ui,sans-serif;cursor:pointer;flex:none}
+.ku-form button{background:var(--mo);color:#fff}.ku-form button:hover{background:#1b4593}
+.ku-moja{display:inline-flex;align-items:center;gap:.5rem;margin-top:.6rem}.ku-moja,.ku-akc button{height:46px;font-size:.92rem;background:color-mix(in srgb,var(--text) 10%,transparent);color:var(--text)}:is(.ku-moja,.ku-akc button):hover{background:color-mix(in srgb,var(--text) 18%,transparent)}
+.ku-desno{border-left:1px solid var(--border);padding-left:2.2rem}.ku-r-kraj{font-size:1.25rem;font-weight:700;margin:0!important;line-height:1.2!important}
+.ku-r-vel{font:700 clamp(1.7rem,4.4vw,2.55rem)/1.08 "Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.022em;font-variant-numeric:tabular-nums;margin:.35rem 0 .2rem;text-wrap:balance}.ku-r-pod{font-weight:600;margin:0 0 .6rem!important}
+.ku-trak{display:flex;gap:1px;margin:.9rem 0 0}.ku-trak button{flex:1 1 0;min-width:0;height:44px;padding:0;border:0;border-radius:2px;background:color-mix(in srgb,var(--po) 46%,transparent);cursor:pointer}.ku-trak button.z{background:var(--zi)}.ku-trak button.on{box-shadow:0 0 0 2px var(--card-bg),0 0 0 4px var(--text);z-index:1;position:relative}
+.ku-leg{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;font-size:.88rem;font-weight:600;margin-top:.45rem}.ku-leg i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:.4rem;vertical-align:-1px;background:color-mix(in srgb,var(--po) 46%,transparent)}.ku-leg i.z{background:var(--zi)}.ku-leg .d{margin-left:auto;opacity:.75}
+.ku-akc{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1rem}
+.ku-graf{margin:1rem 0}.ku-graf svg{display:block;width:100%;height:auto}.ku-graf text{font:600 13px Inter,system-ui,sans-serif;fill:var(--muted)}.ku-graf .m{stroke:color-mix(in srgb,var(--text) 14%,transparent)}.ku-graf rect{fill:var(--zi)}.ku-graf .p{fill:transparent}.ku-graf a:is(:hover,:focus-visible) .b{fill:var(--mo)}.ku-graf figcaption{font-size:.9rem;color:var(--muted);margin-top:.35rem}
+.ku-dve{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:0 2rem;margin-top:1rem}.ku-dve h3{margin:.8rem 0 .3rem}
+.ku-tab{overflow-x:auto}.ku-tab table.stats :is(td,th){text-align:left;padding-left:.7rem;padding-right:.7rem}.ku-tab table.stats .st{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ku-vsi summary{cursor:pointer;font-weight:600;padding:.7rem 0;min-height:24px}
+.ku-koda{display:block;overflow-x:auto;padding:.8rem 1rem;border-radius:12px;background:color-mix(in srgb,var(--text) 7%,transparent);font-size:.85rem;white-space:pre}
+.ku.brez3d .ku-oder{aspect-ratio:auto;min-height:260px}.ku.brez3d .ku-oder canvas,.ku.brez3d #ku-play{display:none}
+@media (min-width:500px) and (max-width:760px){.ku-oder{aspect-ratio:1/1}}
+@media (max-width:499px){.ku-oder{aspect-ratio:4/5.5;max-height:none}}
+@media (max-width:760px){.ku-oder{border-radius:18px;max-height:none}.ku-zg{padding:.95rem 1rem 2.4rem;gap:.6rem}.ku-dat,.ku-st b{font-size:1.9rem}.ku-dan,.ku-st small{font-size:.86rem;margin-top:.35rem}.ku-sp{padding:3rem 1rem .9rem}.ku-izid{font-size:.98rem}.ku-gumbi{gap:.4rem;flex-wrap:wrap}.ku-gumbi button{padding:0 .8rem}.ku-gumbi .d{display:none}.ku-gumbi #ku-zvok span{display:none}.ku-gumbi #ku-zvok.on{background:var(--zl);color:#2c1b02}
+  .ku-kart{grid-template-columns:minmax(0,1fr);padding:1.2rem 1.1rem}.ku-desno{border-left:0;border-top:1px solid var(--border);padding:1.1rem 0 0}.ku-akc button{flex:1 1 auto}.ku-graf{overflow-x:auto}.ku-graf svg{min-width:640px}.ku-trak{gap:0}}
+@media (prefers-reduced-motion:reduce){.ku *{animation:none!important;transition:none!important}}
+/* ?vdelava=1: samo prizor in iskalnik (iframe pri medijih) */
+.ku-vdelava body>:not(.wrap):not(main),.ku-vdelava .wrap>:not(main),.ku-vdelava main>:not(.ku):not(.ku-podpis){display:none!important}
+.ku-podpis{display:none}.ku-vdelava .ku-podpis{display:block;text-align:right;font-size:.88rem;margin:.4rem 0}
