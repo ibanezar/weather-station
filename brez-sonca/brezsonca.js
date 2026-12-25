@@ -84,7 +84,7 @@
     x.textBaseline = 'alphabetic'; x.textAlign = 'left'; x.fillStyle = '#fff'; x.font = '600 34px ' + I; x.fillText('Kraji brez sonca', p, 92); x.textAlign = 'right'; x.font = '500 30px ' + I; x.fillText('21. december', W - p, 92); x.textAlign = 'left';
     var s = 96; do { x.font = '700 ' + s + 'px ' + F; s -= 4; } while (x.measureText(q.ime).width > W - 2 * p); x.fillStyle = '#fff'; x.fillText(q.ime, p, H - 392);
     s = 170; do { x.font = '700 ' + s + 'px ' + F; s -= 4; } while (x.measureText(t.velika).width > W - 2 * p); x.fillStyle = '#ffd766'; x.fillText(t.velika, p - 6, H - 236); x.fillStyle = '#e6edf8'; x.font = '600 36px ' + I; x.fillText(q.brez ? (q.brez === q.his ? 'brez neposrednega sonca' : 'hiš brez neposrednega sonca') : 'sonca pri značilni hiši', p, H - 176);
-    x.fillStyle = '#c9d5ea'; x.font = '500 30px ' + I; x.fillText(q.brez ? 'Zadnja dobi sonce ' + datum(q.b[q.b.length - 1], 1) : 'Izračun iz reliefa', p, H - 78); x.textAlign = 'right'; x.fillStyle = '#ffe08a'; x.font = '600 32px ' + I; x.fillText('meteorec.si/brez-sonca', W - p, H - 78); x.textAlign = 'left';
+    x.fillStyle = '#c9d5ea'; x.font = '500 30px ' + I; x.fillText(q.brez ? 'Zadnja dobi sonce ' + datum(q.b[q.b.length - 1], 1) : 'Izračun na podlagi reliefa', p, H - 78); x.textAlign = 'right'; x.fillStyle = '#ffe08a'; x.font = '600 32px ' + I; x.fillText('meteorec.si/brez-sonca', W - p, H - 78); x.textAlign = 'left';
   }
   if (typeof module !== 'undefined') { module.exports = api; return; }
   window.BrezSonca = api;

@@ -126,7 +126,7 @@ def main():
       <form class="bs-form" id="bs-form"><input id="bs-kraj" list="bs-list" autocomplete="off" enterkeyhint="search" aria-label="Vaše naselje" placeholder="npr. Kropa"><datalist id="bs-list"></datalist><button type="submit">Poišči</button></form>
       <button type="button" class="bs-moja" id="bs-moja" hidden>{ic('<circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>')}Uporabi mojo lokacijo</button>
       <p id="bs-say" role="status"></p>
-      <p class="bs-op">Izračun iz reliefa ob jasnem nebu, ni meritev. Datumi so lahko pod strmim hribom napačni za nekaj dni.</p>
+      <p class="bs-op">Izračun na podlagi reliefa ob jasnem nebu, ni meritev. Datumi so lahko pod strmim hribom napačni za nekaj dni.</p>
     </div>
     <div class="bs-res" id="bs-res" aria-live="polite" hidden>
       <p class="bs-r-kraj" id="bs-r-kraj"></p><div class="bs-r-vel" id="bs-r-vel"></div><p class="bs-r-pod" id="bs-r-pod"></p><div id="bs-r-opis"></div>
@@ -150,7 +150,7 @@ def main():
   <h2>Kako je izračunano</h2>
   <p class="archive-intro">Za vsako od {tis(P["his"])} hišnih številk smo iz modela višin izračunali obzorje do 60 kilometrov daleč in ga primerjali s potjo sonca za vsak dan zime. Hiša je brez sonca, če ta dan niti zgornji rob sonca ne pride nad hrib. Najbližjih 150 metrov je izpuščenih, zato sosednje hiše in posamezna drevesa niso upoštevani, gozd na pobočju pa je.</p>
   <p class="archive-intro">Rezultatov nismo izmerili na terenu. Primerjali smo jih s tem, kar je že zapisano. Za Čezsočo Krajevni leksikon Slovenije navaja, da je <a href="https://en.wikipedia.org/wiki/%C4%8Cezso%C4%8Da" rel="noopener">brez sonca od srede novembra do konca februarja</a>. Po našem izračunu značilna senčna hiša sonce izgubi okoli {datum(cz["gre"])} in ga dobi nazaj okoli {datum(cz["vrne"])}, zadnja pa šele okoli {datum(cz["zadnja"])}. Naša stran <a href="/sonce-v-dolini/">Sonce v dolini</a> za Solčavo navaja 60 dni. Ta številka velja za eno točko v središču, tu pa štejemo vse hiše: brez sonca jih je {so["brez"]} od {so["his"]}, polovica teh {so["dni"]} dni ali več.</p>
-  <p class="archive-intro">Hribi na maketi so za četrtino višji kot v resnici. Hiše stojijo na pravih mestih, njihova oblika in drevesa pa so narisani.</p>
+  <p class="archive-intro">Hribi na maketi so za četrtino višji kot v resnici. Hiše stojijo na pravih mestih, njihova oblika in drevesa pa so ponazorjeni.</p>
   <h2>Pogosta vprašanja</h2>
   <div class="faq">
 {chr(10).join(f"    <details><summary>{esc(q)}</summary><p>{esc(t)}</p></details>" for q, t in faq)}

@@ -22,7 +22,7 @@ window.risi = (T, W, H) => {
     if (k) { const je = min >= k.med; x.font = `700 58px ${I}`; x.fillText(k.ime, p, top + 212); x.fillStyle = je ? '#ffd766' : '#d5deef'; x.font = `600 38px ${I}`; x.fillText(je ? 'prvo sonce ob ' + S.ura(k.med) : 'še v senci', p, top + 270); }
     else { x.font = `700 54px ${I}`; x.fillText(`${n} od ${K.length}`, p, top + 212); x.fillStyle = '#d5deef'; x.font = `500 36px ${I}`; x.fillText('krajev že ima sonce', p, top + 266); } }
   if (kon > 0) { x.globalAlpha = kon; x.fillStyle = '#fff'; x.font = `700 124px ${F}`; x.fillText('Kdaj posije', p, top + 112); x.fillText('pri vas?', p, top + 236); x.fillStyle = '#ffd766'; x.font = `700 54px ${I}`; x.fillText('meteorec.si/prvo-sonce', p, top + 328); }
-  x.globalAlpha = .85; x.fillStyle = '#fff'; x.font = `500 25px ${I}`; senca(x, W, H, story ? 330 : 120, .5, true); x.globalAlpha = .9; x.fillStyle = '#fff'; x.fillText('Izračun iz reliefa ob jasnem nebu. Megla je narisana.', p, H - (story ? 250 : 42)); x.globalAlpha = 1;
+  x.globalAlpha = .85; x.fillStyle = '#fff'; x.font = `500 25px ${I}`; senca(x, W, H, story ? 330 : 120, .5, true); x.globalAlpha = .9; x.fillStyle = '#fff'; x.fillText('Izračun na podlagi reliefa ob jasnem nebu. Megla je ponazorjena.', p, H - (story ? 250 : 42)); x.globalAlpha = 1;
   return c.toDataURL('image/jpeg', .94);
 };
 window.og = (W, H) => { const c = $('c'), x = c.getContext('2d'); c.width = W; c.height = H; risiPrizor(x, { min: 453.5, t: 8, k: 1.5, kam: { x: -15, y: -10, az: 124, p: -7, d: 54, fov: 44 }, napisi: false }, W, H); senca(x, W, H, 330, .5);

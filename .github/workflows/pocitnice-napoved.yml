@@ -1,0 +1,48 @@
+name: Zimske počitnice (napoved)
+
+# /zimske-pocitnice/: ure sonca, padavine in sneg med počitnicami 2027 za 292 krajev (Open-Meteo) → zimske-pocitnice/napoved.json. Od 31. januarja do 1. marca, dvakrat na dan (~3 kB).
+on:
+  workflow_dispatch:
+  push:                       # sprememba zapisa: datoteka mora ustrezati novi kodi; ob potisku se preizkusi tudi živ vir
+    paths: ['tools/pocitnice_napoved.py', '.github/workflows/pocitnice-napoved.yml']
+  schedule:
+    - cron: '23 4,15 31 1 *'
+    - cron: '23 4,15 * 2 *'
+    - cron: '23 4 1 3 *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pocitnice-napoved
+  cancel-in-progress: false
+
+jobs:
+  napoved:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Preizkus živega vira (samo ob potisku, brez zapisa)
+        if: github.event_name == 'push'
+        run: python3 tools/pocitnice_napoved.py --od "$(date -u +%F)" --do "$(date -u -d '+6 days' +%F)" | cut -c1-400
+      - name: Osveži napoved
+        run: python3 tools/pocitnice_napoved.py
+      - name: Preveri
+        run: node tools/test_pocitnice.mjs
+      - name: Shrani
+        run: |
+          [ -f zimske-pocitnice/napoved.json ] || { echo "Napovedi še ni."; exit 0; }
+          git config user.name  "meteorec-bot"
+          git config user.email "bot@meteorec.si"
+          git add zimske-pocitnice/napoved.json
+          git diff --cached --quiet && echo "Ni sprememb." && exit 0
+          git commit -m "data: napoved za zimske počitnice $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push && exit 0; sleep 5; done
+          exit 1

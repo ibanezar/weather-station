@@ -44,7 +44,7 @@
     x.textAlign = 'left'; x.textBaseline = 'alphabetic'; x.fillStyle = '#fff'; skrci(x, o.kraj, F, 118 * m, w); x.fillText(o.kraj, l - 4 * m, 142 * m); skrci(x, o.zg, I, 42 * m, w); x.fillText(o.zg, l, 206 * m);
     var y = H - 232 * m; skrci(x, o.vel, F, 80 * m, w); x.fillText(o.vel, l - 2 * m, y); skrci(x, o.pod, I, 38 * m, w); x.fillText(o.pod, l, y + 62 * m); x.fillStyle = '#ffd766'; skrci(x, o.klic, I, 38 * m, w); x.fillText(o.klic, l, y + 124 * m); x.fillStyle = 'rgba(255,255,255,.84)'; x.font = '500 ' + 24 * m + 'px Inter,system-ui,sans-serif'; x.fillText(o.vir, l, y + 174 * m);
   }
-  var VIR = 'Zima: sneg na tleh ali čez dan pod 5 °C. Izračun, ne meritev.';
+  var VIR = 'Zima: sneg na tleh ali temperatura čez dan pod 5 °C. Izračun, ne meritev.';
   function napisi(D, k) { var n = letaZime(D, k).length, v = D.do - D.od + 1, q = kdaj(LETOS, D.kraji[k][7]); return { kraj: D.kraji[k][0], zg: 'Kurenti pridejo v ' + q.dan + ' ob ' + q.ura, vel: n + '-krat jih je čakala zima', pod: 'v ' + v + ' pustnih torkih od leta ' + D.od, klic: 'Kaj pa pri vas? meteorec.si/kurenti', vir: VIR }; }
   var api = { pust: pust, zima: zima, leto: leto, polje: polje, delez: delez, stevilo: stevilo, letaZime: letaZime, dan: dan, cas: cas, lega: lega, vZivo: vZivo, kdaj: kdaj, zacetek: zacetek, opisZime: opisZime, najdi: najdi, najblizji: najblizji, kamera: kamera, pregled: pregled, vKraj: vKraj, mesaj: mesaj, datum: datum, iso: iso, ss: ss, goli: goli, napisi: napisi, napisSlike: napisSlike, LETOS: LETOS };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; if (typeof window === 'undefined') return; window.Kurenti = api;

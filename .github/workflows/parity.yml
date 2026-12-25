@@ -38,6 +38,7 @@ on:
       - 'vincenc/**'
       - 'kurenti/**'
       - 'medved/**'
+      - 'zimske-pocitnice/**'
       - 'rojstnodnevno-vreme/**'
       - 'crnivec-igra/**'
       - 'cam-worker/**'
@@ -78,6 +79,7 @@ on:
       - 'vincenc/**'
       - 'kurenti/**'
       - 'medved/**'
+      - 'zimske-pocitnice/**'
       - 'rojstnodnevno-vreme/**'
       - 'crnivec-igra/**'
       - 'cam-worker/**'
@@ -182,6 +184,8 @@ jobs:
 
       - name: Medved na svečnico (/medved/)
         run: node tools/test_medved.mjs
+      - name: Zimske počitnice (/zimske-pocitnice/)
+        run: node tools/test_pocitnice.mjs
 
       - name: Test »Snegofili« (točke, okna snega, vdelava kamer)
         run: python3 tools/test_snegofili.py

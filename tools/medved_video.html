@@ -26,7 +26,7 @@ window.risi = async (T, W, H) => {
     const i = cl(Math.floor((T - T3) / NL), 0, LETA.length - 1); if (zdaj !== i) { S.nastavi(M.polje(D, LETA[i]).map(h => M.senca(h) ? 1 : 0)); zdaj = i; }
     const kw = W, kh = Math.round(W / P.KAS); S.render({ w: Math.round(kw * 1.0), h: kh, k: 1.9, vel: 52, moj: -1, t: T }); x.fillStyle = '#b7c8df'; x.fillRect(0, 0, W, H); const y = Math.round((H - kh) * .56); x.drawImage(S.o.cv, 0, y, W, kh); x.drawImage(S.ov, 0, y, W, kh);
     for (const [a, b, d] of [[y, 0, 1], [y + kh, H, 0]]) { const g = x.createLinearGradient(0, d ? a - 1 : a - 90, 0, d ? a + 90 : a + 1); g.addColorStop(d ? 0 : 1, '#b7c8df'); g.addColorStop(d ? 1 : 0, 'rgba(183,200,223,0)'); x.fillStyle = g; x.fillRect(0, d ? a - 1 : a - 90, W, 92); }
-    const tm = '#10264a', v = ss(0, .2, T - T3 - i * NL), d = M.delez(M.polje(D, LETA[i])); pisi(x, 'Svečnica ' + LETA[i], p, 150, vel(96), tm, 1); pisi(x, d + ' %', p - 4, H - 150, vel(168), d >= 50 ? '#b45f00' : tm, v); pisi(x, 'krajev, kjer bi medved videl senco', p, H - 84, N, tm, 1);
+    const tm = '#10264a', v = ss(0, .2, T - T3 - i * NL), d = M.delez(M.polje(D, LETA[i])); pisi(x, 'Svečnica ' + LETA[i], p, 150, vel(96), tm, 1); pisi(x, d + ' %', p - 4, H - 150, vel(168), d >= 50 ? '#b45f00' : tm, v); pisi(x, 'krajev, v katerih bi medved videl svojo senco', p, H - 84, N, tm, 1);
   }
   const e = (a, b) => ss(a, a + .4, T) * (1 - ss(b - .3, b, T));
   pisi(x, 'Na svečnico', p, 150, vel(100), bel, e(.1, T0 + 2.2)); pisi(x, 'medved pokuka iz brloga.', p, 236, vel(72), bel, e(.5, T0 + 2.2));
