@@ -3,7 +3,7 @@
 <script>
 // Montaža posnetka: isti prizor in isti podatki kot na strani. Poganja jo tools/prvo_sonce_video.mjs --stran tools/vincenc_video.html.
 const $ = i => document.getElementById(i), V = window.Vincenc, F = '"Space Grotesk",Inter,sans-serif', I = 'Inter,sans-serif', ss = V.ss, mix = (a, b, u) => a + (b - a) * u, DUR = 40;
-const LETA = [1974, 1983, 1984, 1989], T0 = 5, NA = 5.4;                       // letniki v posnetku, začetek in trajanje vsakega
+const LETA = [1983, 1980, 1997, 2014], T0 = 5, NA = 5.4;                       // letniki v posnetku, začetek in trajanje vsakega
 window.DUR = DUR; let Z, D, S;
 window.ready = (async () => { D = await (await fetch('/vincenc/podatki.json')).json(); Z = new window.VincencPrizor.Prizor($('g')); await Promise.all(['700 90px "Space Grotesk"', '600 30px Inter', '500 30px Inter', '700 30px Inter'].map(f => document.fonts.load(f, 'Čž9')));
   S = { sD: 0, s: 0, oD: 0, o: 0 }; for (let l = 1966; l <= 2025; l++) { const z = V.leto(D, 0, l); if (z.h === null) continue; if (z.soncno) { S.s++; if (z.dober) S.sD++; } else { S.o++; if (z.dober) S.oD++; } } return 1; })();
