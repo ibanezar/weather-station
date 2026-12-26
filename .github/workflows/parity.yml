@@ -38,6 +38,7 @@ on:
       - 'vincenc/**'
       - 'kurenti/**'
       - 'medved/**'
+      - 'sneg-1952/**'
       - 'zimske-pocitnice/**'
       - 'rojstnodnevno-vreme/**'
       - 'crnivec-igra/**'
@@ -79,6 +80,7 @@ on:
       - 'vincenc/**'
       - 'kurenti/**'
       - 'medved/**'
+      - 'sneg-1952/**'
       - 'zimske-pocitnice/**'
       - 'rojstnodnevno-vreme/**'
       - 'crnivec-igra/**'
@@ -184,6 +186,8 @@ jobs:
 
       - name: Medved na svečnico (/medved/)
         run: node tools/test_medved.mjs
+      - name: Sneg leta 1952 (/sneg-1952/)
+        run: node tools/test_sneg1952.mjs
       - name: Zimske počitnice (/zimske-pocitnice/)
         run: node tools/test_pocitnice.mjs
 

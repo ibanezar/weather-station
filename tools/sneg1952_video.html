@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8"><title>Posnetek /sneg-1952/</title><link rel="stylesheet" href="/fonts/fonts.css"><style>body{margin:0;background:#000}</style>
+<canvas id="g"></canvas><canvas id="c"></canvas><script src="/sneg-1952/prizor.js"></script><script src="/sneg-1952/sneg.js"></script>
+<script>
+// Montaža posnetka: isti prizor in isti podatki kot na strani. Poganja jo tools/prvo_sonce_video.mjs --stran tools/sneg1952_video.html (glasba: tools/sneg1952_glasba.sh).
+const $ = i => document.getElementById(i), M = window.Sneg1952, P = window.SnegPrizor, F = '"Space Grotesk",Inter,sans-serif', I = 'Inter,sans-serif', cl = (x, a, b) => x < a ? a : x > b ? b : x, ss = (a, b, x) => { x = cl((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
+const T1 = 3.4, T2 = 11.4, T3 = 15.6, KR = ['Maribor', 'Kočevje', 'Idrija', 'Koper'], KD = 3.3, T4 = T3 + KR.length * KD, T5 = T4 + 5, DUR = 40;      // T1–T2 raste sneg v Ljubljani, T3 drugi kraji, T4 karta, T5 vabilo
+window.DUR = DUR; let Z, D, karta; const im = u => new Promise((a, b) => { const i = new Image(); i.onload = () => a(i); i.onerror = () => b(new Error(u)); i.src = u; });
+window.ready = (async () => {
+  D = await (await fetch('/sneg-1952/kraji.json')).json(); Z = new P.Prizor($('g')); await Promise.all(P.VIS.map(async (cm, i) => Z.dodaj(i, await im(`/sneg-1952/s-${cm}.webp`)))); for (const k of ['prag', 'odrasel', 'otrok']) Z.dodaj(k, await im(`/sneg-1952/${k}.webp`)); karta = await im('/sneg-1952/karta.webp');
+  await Promise.all(['700 90px "Space Grotesk"', '600 30px Inter', '500 30px Inter'].map(f => document.fonts.load(f, 'Čž9'))); return 1; })();
+const pisi = (x, t, X, Y, font, barva, a, por) => { if (a <= .004) return; x.globalAlpha = a; x.font = font; x.fillStyle = barva; x.textAlign = por || 'left'; x.fillText(t, X, Y); x.globalAlpha = 1; };
+const senca = (x, W, H, h, a, dol) => { const g = x.createLinearGradient(0, dol ? H : 0, 0, dol ? H - h : h); g.addColorStop(0, `rgba(10,20,44,${a})`); g.addColorStop(.64, `rgba(10,20,44,${a * .88})`); g.addColorStop(1, 'rgba(10,20,44,0)'); x.fillStyle = g; x.fillRect(0, dol ? H - h : 0, W, h); };
+const K = n => M.kraj(D, M.najdi(D, n)), slika = c => c.toDataURL('image/jpeg', .95);
+const cm = T => { const L = K('Ljubljana'); if (T < T3) return M.rast(T - T1 - 1.6, L.prej, L.izm, T2 - T1 - 1.6); if (T >= T4) return T < T5 ? L.izm : M.rast(T - T5 + 1.2, 20, 146, 6); const i = cl(Math.floor((T - T3) / KD), 0, KR.length - 1), a = i ? K(KR[i - 1]).cm : L.izm, u = ss(0, 1, T - T3 - i * KD); return a + (K(KR[i]).cm - a) * u; };
+window.risi = async (T, W, H) => {
+  const c = $('c'), x = c.getContext('2d'); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; } x.textBaseline = 'alphabetic'; const p = 64, bel = '#fff', zl = '#ffd766', vel = px => `700 ${px}px ${F}`, N = `600 44px ${I}`, L = K('Ljubljana'), zem = T >= T4 && T < T5;
+  const e = (a, b) => ss(a, a + .4, T) * (1 - ss(b - .3, b, T));
+  if (!zem) { Z.render({ w: W, h: H, cm: cm(T), visina: 170, t: T + 20, pada: .5 + .5 * ss(T1 - 1, T1 + 1, T) * (1 - ss(T2 - 1, T2 + 1, T)) - .5 * ss(T4 - KD, T4 - KD + 1.2, T) * (T < T4) }); x.drawImage(Z.cv, 0, 0, W, H); senca(x, W, H, 540, .93); { const g = x.createLinearGradient(0, H, 0, H - 300); for (let i = 0; i <= 8; i++) g.addColorStop(i / 8, `rgba(10,20,44,${.8 * Math.pow(1 - i / 8, 1.6)})`); x.fillStyle = g; x.fillRect(0, H - 300, W, 300); }; }
+  else {
+    x.fillStyle = '#e9eff7'; x.fillRect(0, 0, W, H); const w = W * 1.02, h = w * karta.height / karta.width; x.drawImage(karta, (W - w) / 2, 330, w, h); const tm = '#10264a';
+    pisi(x, 'Približno polovica Slovenije', p, 146, vel(68), tm, 1); pisi(x, 'je imela vsaj meter snega.', p, 232, vel(68), '#24529e', ss(T4 + .6, T4 + 1, T));
+    const B = ['#c4bb96', '#dee9f3', '#bcd7ee', '#92bfe5', '#629ed7', '#3a77be', '#24529e', '#162c6c'], R = ['0', '3', '10', '20', '40', '80', '120', '200'], bw = (W - 2 * p) / 8; B.forEach((b, i) => { x.fillStyle = b; x.fillRect(p + i * bw, H - 230, bw + 1, 44); pisi(x, R[i], p + i * bw, H - 142, `600 34px ${I}`, tm, 1); }); pisi(x, 'Višina snega 15. februarja 1952 (cm)', p, H - 256, `600 36px ${I}`, tm, 1);
+  }
+  pisi(x, 'Sredi februarja 1952', p, 150, vel(84), bel, e(.1, T1)); pisi(x, 'je snežilo tri dni.', p, 256, vel(84), zl, e(.7, T1));
+  if (T >= T1 && T < T3) { pisi(x, 'Ljubljana', p, 130, vel(88), bel, e(T1, T3)); const g = T1 + 1.9, h = T2 - .3;   // izmerjena sta samo 12. in 15. 2.: vmesnih dni in višin ne pišemo
+    pisi(x, '12. februarja', p, 188, N, bel, e(T1, g)); pisi(x, L.prej + ' cm', p - 3, 306, vel(124), zl, e(T1, g)); pisi(x, 'V treh dneh', p, 188, N, bel, e(g, h)); pisi(x, '+' + (L.izm - L.prej) + ' cm', p - 3, 306, vel(124), zl, e(g, h));
+    pisi(x, L.dan + '. februarja', p, 188, N, bel, e(h, T3)); pisi(x, L.izm + ' cm', p - 3, 306, vel(124), zl, e(h, T3)); pisi(x, 'Sneg bi vam segal do brade.', p, 372, `600 46px ${I}`, bel, e(T2, T3)); }
+  if (T >= T3 && T < T4) { const i = cl(Math.floor((T - T3) / KD), 0, 3), q = K(KR[i]), a = T3 + i * KD, v = e(a + .05, a + KD); pisi(x, q.ime, p, 130, vel(88), bel, v); pisi(x, q.dan + '. februarja', p, 188, N, bel, v); pisi(x, M.sneg(q), p - 3, 306, vel(q.izm ? 124 : 88), zl, e(a + .8, a + KD)); pisi(x, q.izm ? M.segal(q, 170) : 'Tam snega skoraj ni bilo.', p, 372, `600 46px ${I}`, bel, e(a + 1.2, a + KD)); }
+  pisi(x, 'Do kod bi segal', p - 3, 158, vel(112), bel, e(T5, DUR + 9)); pisi(x, 'vam?', p - 3, 272, vel(112), zl, e(T5 + .2, DUR + 9)); pisi(x, 'meteorec.si/sneg-1952', p, 358, vel(62), bel, e(T5 + .7, DUR + 9));
+  const konec = T > T5 + .8; pisi(x, konec ? 'Glasba: J. Brahms, 3. simfonija, Češki narodni simfonični orkester (Musopen), javna last' : zem ? 'Vir: ARSO.' : T < T1 ? 'Vir: ARSO. Prizor je ponazorjen.' : 'Višina človeka: 170 cm. Vir: ARSO. Prizor je ponazorjen.', p, H - 34, `500 ${konec ? 24 : 27}px ${I}`, zem ? '#10264a' : bel, konec ? ss(T5 + .8, T5 + 1.3, T) : 1); return slika(c);
+};
+window.og = async (W, H) => { const c = $('c'), x = c.getContext('2d'); c.width = W; c.height = H; x.fillStyle = '#141c33'; x.fillRect(0, 0, W, H); Z.render({ w: 756, h: H, cm: 146, visina: 170, t: 26.2, pada: .5 }); x.drawImage(Z.cv, W - 756, 0); const g = x.createLinearGradient(W - 760, 0, W - 560, 0); g.addColorStop(0, '#141c33'); g.addColorStop(1, 'rgba(20,28,51,0)'); x.fillStyle = g; x.fillRect(W - 760, 0, 210, H); x.textBaseline = 'alphabetic';
+  ['Do kod', 'bi vam segal', 'sneg leta 1952?'].forEach((t, i) => pisi(x, t, 56, 190 + i * 82, `700 ${i === 2 ? 70 : 76}px ${F}`, i < 2 ? '#fff' : '#ffd766', 1)); pisi(x, 'meteorec.si/sneg-1952', 58, 440, `600 34px ${I}`, '#fff', 1); return slika(c); };
+window.kartica = async (ime, W, H) => { const c = $('c'), x = c.getContext('2d'); c.width = W; c.height = H; const k = M.najdi(D, ime); Z.render({ w: W, h: H, cm: M.kraj(D, k).cm, visina: 170, t: 26.2, pada: M.kraj(D, k).cm < 3 ? 0 : .5 }); x.drawImage(Z.cv, 0, 0); M.napisSlike(x, W, H, M.napisi(D, k, 170)); return slika(c); };
+</script>
