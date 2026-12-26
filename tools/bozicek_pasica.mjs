@@ -1,4 +1,5 @@
-// Vprega za pasico na naslovnici: 12 sličic galopa pod seboj (bozicek/vprega.webp). Rabi zagnan strežnik v korenu:
+// Vprega za božično pasico na naslovnici: 12 sličic galopa pod seboj. Pasica in njena vprega.webp sta bili odstranjeni 26. 12. 2026,
+// skripta ostaja za naslednji december. Rabi zagnan strežnik v korenu:
 //   python3 -m http.server 8123 &  node tools/bozicek_pasica.mjs <izhod.png>
 // Riše jo ista koda kot stran (Prizor.team), samo pot je ravna in počasno zibanje miruje, da se zanka sklene.
 import { createRequire } from "node:module";

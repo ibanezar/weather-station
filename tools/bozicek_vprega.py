@@ -9,7 +9,7 @@ Enkratno, ročno (rabi pip install bpy numpy pillow, Python 3.13; Cycles na proc
     python3 tools/bozicek_vprega.py zlozi        # iz korena; zapiše obe sliki in konstanti JEL/SANI v bozicek/prizor.js
 
 Jelen v modelu nima okostja, zato galop računa pose() (utežen zasuk sklepov, 12 sličic). Po zlaganju poženi generate_bozicek_page.py (?v=)
-in tools/bozicek_pasica.mjs (vprega na naslovnici).
+in, če je na naslovnici božična pasica, tools/bozicek_pasica.mjs.
 """
 import json, math, os, re, sys
 KAJ = sys.argv.pop(1); W = os.path.join(os.environ["MAPA"], "")
