@@ -685,18 +685,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="hero-top hb-tile">
       <canvas id="hero-canvas"></canvas>
       <div class="hero-left">
-        <div class="temp-huge"><span id="temp-val">4,3</span><span class="temp-unit-sup"> °C</span></div>
+        <div class="temp-huge"><span id="temp-val">3,9</span><span class="temp-unit-sup"> °C</span></div>
         <div class="hero-chips">
           <!-- Ročna meritev snega (lastnik, data/snegofili-recica.json): čip je viden samo, ko je zadnja meritev mlajša od 72 h in > 0. Piše ga tools/inject_current_weather.py (statično) in renderHeroSnow() v app.js. -->
           <div class="hero-snow" id="hero-snow" title="Ročna meritev lastnika postaje. Postaja IREICA1 snega ne meri." hidden></div>
-          <div class="yesterday-delta" id="yesterday-delta"><span class="dv" style="color:var(--red)">↑ 1,5 °C</span> <span style="color:var(--muted)">topleje kot včeraj ob tem času</span></div>
+          <div class="yesterday-delta" id="yesterday-delta"><span class="dv" style="color:var(--red)">↑ 4,5 °C</span> <span style="color:var(--muted)">topleje kot včeraj ob tem času</span></div>
           <!-- »Občutek« se pokaže samo, kadar se od temperature razlikuje za ≥ 1 °C (applyObs). -->
           <div class="feels" hidden>
             <span id="feels-pill" class="feels-pill"></span>
-            <span>Občutek <strong id="feels-val">4,3</strong>°C</span>
+            <span>Občutek <strong id="feels-val">3,9</strong>°C</span>
           </div>
           <!-- Rosišče je v ploščici vlage; ta element ostane zaradi tools/inject_current_weather.py (dewpt-hero). -->
-          <div class="dew-line" id="dew-line">Rosišče <strong id="dewpt-hero">4,1</strong>°C<span id="dew-desc"></span></div>
+          <div class="dew-line" id="dew-line">Rosišče <strong id="dewpt-hero">3,7</strong>°C<span id="dew-desc"></span></div>
         </div>
       </div>
       <div class="hero-right">
@@ -759,8 +759,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <svg class="hm-spark" id="hsp-rain" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"></svg><span class="hm-spark-cap" aria-hidden="true">padavine po urah, zadnjih 24 h</span>
       </div>
       <div class="hm hm-pres" id="hm-pressure">
-        <span class="hm-val" id="hs-pressure">1027,2<span style="font-size:.7rem;color:var(--muted)"> hPa</span></span>
-        <span class="hm-scale hm-scale-pres" id="hsc-pres" aria-hidden="true" style="--p:78.7%" data-on="1"><i></i></span>
+        <span class="hm-val" id="hs-pressure">1024,5<span style="font-size:.7rem;color:var(--muted)"> hPa</span></span>
+        <span class="hm-scale hm-scale-pres" id="hsc-pres" aria-hidden="true" style="--p:74.2%" data-on="1"><i></i></span>
         <span class="hm-lbl"><span class="hm-ic" aria-hidden="true"><svg class="ic"><use href="#i-waves"/></svg></span><span>Zračni tlak</span></span>
         <span class="hm-sub" id="hs-pressure-trend" hidden></span>
         <svg class="hm-spark" id="hsp-pres" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"></svg><span class="hm-spark-cap" aria-hidden="true">zadnjih 24 h</span>
@@ -780,7 +780,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="hero-metrics hero-metrics-2">
       <div class="hm hm-range hm-secondary" id="hm-range">
         <span class="hm-val" id="hs-range"><span id="hs-range-min">—</span>–<span id="hs-range-max">—</span><span style="font-size:.7rem;color:var(--muted)">°C</span></span>
-        <span class="hm-scale hm-scale-range" id="hsc-range" aria-hidden="true" style="--p:79.7%" data-on="1"><i></i></span>
+        <span class="hm-scale hm-scale-range" id="hsc-range" aria-hidden="true" style="--p:73.4%" data-on="1"><i></i></span>
         <span class="hm-lbl"><span class="hm-ic" aria-hidden="true"><svg class="ic"><use href="#i-thermometer"/></svg></span><span>Danes min–maks</span></span>
       </div>
       <div class="hm hm-uv hm-secondary" id="hm-uv">
@@ -882,7 +882,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 
   <!-- WX-STATIC:START (auto: tools/inject_current_weather.py) -->
-  <p class="wx-static" id="wx-static">Trenutno vreme na Rečici ob Savinji (meritev postaje IREICA1 ob <time datetime="2026-12-26T19:58">19:58</time>, 26. decembra 2026): temperatura 4,3 °C, rosišče 4,1 °C, relativna vlažnost 99 %, veter 0,0 km/h (sunki 0,0 km/h), zračni tlak 1027 hPa, padavine danes 0,0 mm. Vrednosti v živo se posodabljajo zgoraj; pretekli dnevi so v <a href="/vreme/">vremenskem arhivu</a>, <a href="/vreme-recica-ob-savinji/#napoved">napoved za prihodnje dni</a> pa na strani Vreme Rečica ob Savinji.</p>
+  <p class="wx-static" id="wx-static">Trenutno vreme na Rečici ob Savinji (meritev postaje IREICA1 ob <time datetime="2026-12-26T23:53">23:53</time>, 26. decembra 2026): temperatura 3,9 °C, rosišče 3,7 °C, relativna vlažnost 99 %, veter 0,0 km/h (sunki 0,0 km/h), zračni tlak 1024 hPa, padavine danes 0,0 mm. Vrednosti v živo se posodabljajo zgoraj; pretekli dnevi so v <a href="/vreme/">vremenskem arhivu</a>, <a href="/vreme-recica-ob-savinji/#napoved">napoved za prihodnje dni</a> pa na strani Vreme Rečica ob Savinji.</p>
   <!-- WX-STATIC:END -->
 
   <!-- WX-RECORD-WATCH:START (auto: tools/inject_record_watch.py) -->
@@ -894,7 +894,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="ds-item ds-high"><span class="ds-arrow"><span class="hm-ic" aria-hidden="true"><svg class="ic"><use href="#i-thermometer"/></svg></span>Najvišja</span><span class="ds-temp"><span id="day-high">5,6</span><span class="ds-unit"> °C</span></span><span class="ds-lbl">ob <span class="ds-time" id="day-hi-time">14:59</span></span><span class="ds-percentile" id="day-high-percentile"></span><span class="hm-scale ds-scale ds-scale-t" id="ds-sc-high" aria-hidden="true"><i></i></span><span class="ds-cmp" id="ds-cmp-high"></span></div>
     <div class="ds-item ds-low"><span class="ds-arrow"><span class="hm-ic" aria-hidden="true"><svg class="ic"><use href="#i-thermometer-snowflake"/></svg></span>Najnižja</span><span class="ds-temp"><span id="day-low">-0,8</span><span class="ds-unit"> °C</span></span><span class="ds-lbl">ob <span class="ds-time" id="day-lo-time">00:59</span></span><span class="hm-scale ds-scale ds-scale-t" id="ds-sc-low" aria-hidden="true"><i></i></span><span class="ds-cmp" id="ds-cmp-low"></span></div>
     <div class="ds-item ds-rain"><span class="ds-arrow"><span class="hm-ic" aria-hidden="true"><svg class="ic"><use href="#i-cloud-rain"/></svg></span>Dež danes</span><span class="ds-temp"><span id="day-rain" class="skel-shimmer">—</span><span class="ds-unit"> mm</span></span><span class="ds-lbl">skupaj</span><span class="hm-scale ds-scale hm-scale-rain" id="ds-sc-rain" aria-hidden="true"><i></i></span><span class="ds-cmp" id="ds-cmp-rain"></span></div>
-    <div class="ds-item ds-avg"><span class="ds-arrow"><span class="hm-ic" aria-hidden="true"><svg class="ic"><use href="#i-chart-column"/></svg></span>Povprečje</span><span class="ds-temp"><span id="day-avg">2,5</span><span class="ds-unit"> °C</span></span><span class="ds-lbl"></span><span class="hm-scale ds-scale ds-scale-t" id="ds-sc-avg" aria-hidden="true"><i></i></span><span class="ds-cmp" id="ds-cmp-avg"></span></div>
+    <div class="ds-item ds-avg"><span class="ds-arrow"><span class="hm-ic" aria-hidden="true"><svg class="ic"><use href="#i-chart-column"/></svg></span>Povprečje</span><span class="ds-temp"><span id="day-avg">2,8</span><span class="ds-unit"> °C</span></span><span class="ds-lbl"></span><span class="hm-scale ds-scale ds-scale-t" id="ds-sc-avg" aria-hidden="true"><i></i></span><span class="ds-cmp" id="ds-cmp-avg"></span></div>
   </div>
 
   <!-- Živi relief (22. 12. 2026): osenčena dolina, obarvana po modelski temperaturi na višini; polna stran /zivi-relief/.
@@ -1711,7 +1711,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </tr>
           </thead>
           <tbody id="history-tbody">
-<tr><td>26. dec. 2026</td><td class="td-high">5,6<span style="font-size:.74rem;color:var(--muted);margin-left:1px">°C</span></td><td class="td-low">-0,9<span style="font-size:.74rem;color:var(--muted);margin-left:1px">°C</span></td><td>2,5<span style="font-size:.74rem;color:var(--muted);margin-left:1px">°C</span></td><td class="td-rain">0,0<span style="font-size:.74rem;color:var(--muted);margin-left:1px">mm</span></td><td>0,5<span style="font-size:.74rem;color:var(--muted);margin-left:1px">km/h</span></td><td style="color:var(--purple)">1,9<span style="font-size:.74rem;color:var(--muted);margin-left:1px">km/h</span></td><td>98<span style="font-size:.74rem;color:var(--muted);margin-left:1px">%</span></td></tr>
+<tr><td>26. dec. 2026</td><td class="td-high">5,6<span style="font-size:.74rem;color:var(--muted);margin-left:1px">°C</span></td><td class="td-low">-0,9<span style="font-size:.74rem;color:var(--muted);margin-left:1px">°C</span></td><td>2,8<span style="font-size:.74rem;color:var(--muted);margin-left:1px">°C</span></td><td class="td-rain">0,0<span style="font-size:.74rem;color:var(--muted);margin-left:1px">mm</span></td><td>0,5<span style="font-size:.74rem;color:var(--muted);margin-left:1px">km/h</span></td><td style="color:var(--purple)">1,9<span style="font-size:.74rem;color:var(--muted);margin-left:1px">km/h</span></td><td>98<span style="font-size:.74rem;color:var(--muted);margin-left:1px">%</span></td></tr>
 <tr><td>25. dec. 2026</td><td class="td-high">5,2<span style="font-size:.74rem;color:var(--muted);margin-left:1px">°C</span></td><td class="td-low">-0,6<span style="font-size:.74rem;color:var(--muted);margin-left:1px">°C</span></td><td>2,3<span style="font-size:.74rem;color:var(--muted);margin-left:1px">°C</span></td><td class="td-rain">1,0<span style="font-size:.74rem;color:var(--muted);margin-left:1px">mm</span></td><td>1,0<span style="font-size:.74rem;color:var(--muted);margin-left:1px">km/h</span></td><td style="color:var(--purple)">3,0<span style="font-size:.74rem;color:var(--muted);margin-left:1px">km/h</span></td><td>99<span style="font-size:.74rem;color:var(--muted);margin-left:1px">%</span></td></tr>
 <tr><td>24. dec. 2026</td><td class="td-high">3,8<span style="font-size:.74rem;color:var(--muted);margin-left:1px">°C</span></td><td class="td-low">0,2<span style="font-size:.74rem;color:var(--muted);margin-left:1px">°C</span></td><td>1,4<span style="font-size:.74rem;color:var(--muted);margin-left:1px">°C</span></td><td class="td-rain">0,0<span style="font-size:.74rem;color:var(--muted);margin-left:1px">mm</span></td><td>0,9<span style="font-size:.74rem;color:var(--muted);margin-left:1px">km/h</span></td><td style="color:var(--purple)">3,4<span style="font-size:.74rem;color:var(--muted);margin-left:1px">km/h</span></td><td>99<span style="font-size:.74rem;color:var(--muted);margin-left:1px">%</span></td></tr>
 <tr><td>23. dec. 2026</td><td class="td-high">4,5<span style="font-size:.74rem;color:var(--muted);margin-left:1px">°C</span></td><td class="td-low">1,7<span style="font-size:.74rem;color:var(--muted);margin-left:1px">°C</span></td><td>3,2<span style="font-size:.74rem;color:var(--muted);margin-left:1px">°C</span></td><td class="td-rain">0,0<span style="font-size:.74rem;color:var(--muted);margin-left:1px">mm</span></td><td>1,9<span style="font-size:.74rem;color:var(--muted);margin-left:1px">km/h</span></td><td style="color:var(--purple)">4,4<span style="font-size:.74rem;color:var(--muted);margin-left:1px">km/h</span></td><td>99<span style="font-size:.74rem;color:var(--muted);margin-left:1px">%</span></td></tr>
