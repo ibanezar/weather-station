@@ -74,9 +74,9 @@ print("vrstni red na strani")
 html = read("index.html")
 hero = html.index('class="hero hero-b')
 tab = html.index('id="tab-current"')
-for name, needle in (("WeatherNext", 'class="wn-promo'), ("Božiček", "<!-- BOZIC-PASICA:START")):
-    if needle in html:   # Božična pasica odpade 26. 12.
-        check(html.index(needle) > hero > tab, f"{name} je pod hero kartico")
+if 'class="wn-promo' in html:
+    check(html.index('class="wn-promo') > hero > tab, "WeatherNext je pod hero kartico")
+check("BOZIC-" not in html and "bz-kapa" not in html, "božična kapa in pasica sta odstranjeni (26. 12. 2026)")
 promo = re.search(r'<a class="wn-promo[^"]*"', html)
 check(promo is None or "simple-keep" in promo.group(0), "WeatherNext ostane viden v preprostem pogledu")
 
