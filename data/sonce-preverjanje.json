@@ -1,19 +1,19 @@
 {
- "generated": "2026-12-26",
- "dni_v_zapisu": 116,
+ "generated": "2026-12-27",
+ "dni_v_zapisu": 115,
  "jutro": {
-  "n": 70,
+  "n": 69,
   "mediana_min": 138.5,
-  "mad_min": 34.5,
+  "mad_min": 34.0,
   "min_min": 50.5,
   "max_min": 278.5
  },
  "vecer": {
-  "n": 68,
-  "mediana_min": -66.0,
+  "n": 67,
+  "mediana_min": -66.5,
   "mad_min": 35.0,
   "min_min": -172.5,
-  "max_min": -9.5
+  "max_min": -23.5
  },
  "min_dni": 15,
  "opomba": "izmerjeno − model; pozitivno = sonce pride pozneje, kot pravi model"
