@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-26",
-  "issued": "26.12.2026 7:00 CET",
-  "issued_at": "2026-12-26T07:30:47.366267+01:00",
-  "top_station": "Črnomelj - Dobliče",
-  "top_mm": 2,
-  "n_stations": 20,
-  "station_mm": 0.8,
+  "date": "2026-12-27",
+  "issued": "27.12.2026 7:00 CET",
+  "issued_at": "2026-12-27T07:30:42.794522+01:00",
+  "top_station": "Bilje",
+  "top_mm": 0,
+  "n_stations": 19,
+  "station_mm": 0.0,
   "should_post": false,
-  "image": "https://meteorec.si/og/precip-map/2026-12-26.jpg",
-  "image_story": "https://meteorec.si/og/precip-map/2026-12-26-story.jpg"
+  "image": "https://meteorec.si/og/precip-map/2026-12-27.jpg",
+  "image_story": "https://meteorec.si/og/precip-map/2026-12-27-story.jpg"
 }
