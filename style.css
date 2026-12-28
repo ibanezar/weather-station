@@ -192,9 +192,10 @@ body{background:var(--bg);color:var(--text);font-family:'Inter','Inter Fallback'
   transition:opacity .5s;
   max-width:300px;line-height:1.4;
 }
-/* --ticker-h nastavlja _syncAlertBarHeight() v app.js; brez tega gumb sedi
+/* Gumb je del glave in se odpelje z njo: fiksen je med drsenjem prekril gumbe v vrstici stanja (28. 12. 2026).
+   --ticker-h nastavlja _syncAlertBarHeight() v app.js; brez tega gumb sedi
    čez gumb za zapiranje ARSO traku (.alerts-wrap ima nižji z-index). */
-.theme-btn{position:fixed;top:calc(1rem + var(--ticker-h,0px));right:1rem;z-index:200;width:40px;height:40px;border-radius:50%;border:1px solid var(--card-border);background:var(--card-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;box-shadow:var(--card-shadow);transition:box-shadow .2s,background .2s,transform .15s,top .2s;line-height:1}
+.theme-btn{position:absolute;color:var(--text);top:calc(1rem + var(--ticker-h,0px));right:1rem;z-index:140;width:40px;height:40px;border-radius:50%;border:1px solid var(--card-border);background:var(--card-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;box-shadow:var(--card-shadow);transition:box-shadow .2s,background .2s,transform .15s,top .2s;line-height:1}
 .theme-btn:hover{box-shadow:var(--card-shadow-h);transform:scale(1.08)}
 .theme-btn:active{transform:scale(.93)}
 
@@ -333,7 +334,7 @@ header:has(.qn-drop[open]){z-index:110}
 
 /* Alerts – ticker bar */
 .alerts-wrap{position:fixed;top:0;left:0;right:0;z-index:150;background:none}.alerts-wrap:empty{display:none}
-.alert-ticker{display:flex;align-items:stretch;height:40px;overflow:hidden;background:var(--card-bg);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid var(--border);box-shadow:0 2px 16px rgba(0,0,0,.22)}
+.alert-ticker{display:flex;align-items:stretch;height:40px;overflow:hidden;background:linear-gradient(var(--card-bg),var(--card-bg)),var(--bg);border-bottom:1px solid var(--border);box-shadow:0 2px 16px rgba(0,0,0,.22)}
 .ticker-label{flex-shrink:0;display:flex;align-items:center;gap:.4rem;padding:0 .85rem;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-right:1px solid rgba(128,128,128,.2)}
 .ticker-track{flex:1;overflow:hidden;display:flex;align-items:center;-webkit-mask-image:linear-gradient(to right,transparent,black 3%,black 97%,transparent);mask-image:linear-gradient(to right,transparent,black 3%,black 97%,transparent)}
 .ticker-text{display:inline-block;white-space:nowrap;font-size:.75rem;animation:ticker-scroll linear infinite}
@@ -3284,7 +3285,7 @@ html.cookie-need #cookie-banner{display:flex}
      scrolls horizontally instead of squeezing every label unreadably thin. */
   .app-bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:150;
     overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
-    background:var(--card-bg);backdrop-filter:blur(14px) saturate(180%);-webkit-backdrop-filter:blur(14px) saturate(180%);
+    background:linear-gradient(var(--card-bg),var(--card-bg)),var(--bg);   /* neprosojno: besedilo pod vrstico je prosevalo */
     border-top:1px solid var(--card-border);padding:.3rem .2rem calc(.3rem + env(safe-area-inset-bottom))}
   .app-bottomnav::-webkit-scrollbar{display:none}
   .app-bottomnav a{flex:0 0 auto;width:4.2rem;min-height:2.75rem;display:flex;flex-direction:column;align-items:center;
@@ -4895,6 +4896,7 @@ main .subscribe-box .sub-desc{font-size:var(--fs-sm);line-height:1.5}
   .status{min-height:40px;flex-wrap:nowrap;justify-content:flex-start;align-content:center;gap:.35rem;padding:.1rem 0 .5rem;font-size:.75rem}
   .status .st-upd,.status #local-time{display:none}
   .status>.live-pill{order:1;margin-right:auto;min-width:0;overflow:hidden}
+  .status>.live-pill,.status>.live-pill #status-text{min-width:0;font-family:'Inter','Inter Fallback',sans-serif;font-weight:600}
   .status #status-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}  /* dolgo stanje (»Meritev stara …«) ne sme prelomiti vrstice: skok vsega pod njo */
   .status>.share-btn{order:2}
   .status>.status-actions{order:3;flex:0 0 auto;justify-content:flex-end;gap:.35rem}

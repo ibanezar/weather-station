@@ -213,6 +213,7 @@ Filip je izbral predlog »čez vso širino«: nebo se začne na vrhu strani, gre
 - **Lego platen spreminjaj s `transform`, ne s `top`** (sicer se ob prihodu nowcasta šteje v CLS). Pri lokalnem preizkusu proti živi strani `razgled.webp` streži lokalno: 404 bi se na robu predpomnil za leto dni.
 - Od 1280 px je stavek dneva desno na nebu (`#nb-say`), hitri odgovori so pod »Danes« (`"qa met cam"`).
 - Test: `tools/test_hod_sonca.mjs` (v `parity.yml`).
+- **Prizor je vezan na lego glavne ploščice v strani.** Pasica ARSO jo premakne prek `padding-top` na `.wrap`, česar navaden `ResizeObserver` ne vidi: opazujemo `.wrap` z `box:'border-box'`. Novo stvar nad herom preveri s posnetkom telefona, ko se pokaže šele po podatkih. Gumb za temo je del glave (`absolute`, ne `fixed`), pasica in spodnja vrstica sta neprosojni.
 
 ## Podrobnosti v treh stolpcih (28. 12. 2026)
 

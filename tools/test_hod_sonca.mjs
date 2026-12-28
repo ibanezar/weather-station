@@ -47,4 +47,9 @@ const html = read('index.html'), m = /<!-- HOD-SONCA:START[^>]*-->([\s\S]*?)<!--
 ok(m && m[1].includes('razgled.webp?v=' + h8), 'slika razgleda v index.html ima staro različico (npm run minify)');
 ok(m && m[1].includes(JSON.stringify(D).slice(0, -1)), 'podatki v index.html niso isti kot greben.json (npm run minify)');
 ok(html.indexOf('HodSonca.zacni()') > html.indexOf('id="nb-say"'), 'klic zacni() mora stati za glavno ploščico');
+// pasica ARSO spusti stran z odmikom .wrap (velikosti elementov ostanejo iste): prizor se mora takrat narisati znova; vrstici nad vsebino sta neprosojni
+const css = read('style.css'), rule = q => (css.split('\n' + q + '{')[1] || '').split('}')[0];
+ok(/observe\(wr, \{ box: 'border-box' \}\)/.test(read('hod-sonca.js')) && /querySelector\('\.wrap'\)/.test(read('hod-sonca.js')), 'hod-sonca.js mora spremljati odmik .wrap (box: border-box)');
+ok(rule('.theme-btn').startsWith('position:absolute') && rule('.theme-btn').includes('color:var(--text)'), 'gumb za temo ne sme biti fiksen in mora imeti barvo besedila');
+ok(rule('.alert-ticker').includes('),var(--bg)') && rule('  .app-bottomnav').includes('),var(--bg)'), 'pasica opozoril in spodnja vrstica morata biti neprosojni');
 console.log(bad ? `${bad} napak od ${n}` : `Vse v redu (${n} preverjanj).`); process.exit(bad ? 1 : 0);

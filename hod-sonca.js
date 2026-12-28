@@ -145,7 +145,7 @@
       if (b[0] < 6 || b[2] > G.W - 6 || pts.some(p => over(p[0], p[1]) || over(p[0], p[1] + 20)) || (up && over(clamp(sx, b[0], b[2]), sy) && Math.abs(sx - x) < half + 30) || used.some(u => b[0] < u[2] + 10 && b[2] > u[0] - 10) || G.rects.some(q => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1])) return;
       used.push(b); sunS.append(el('path', { d: 'M' + x.toFixed(1) + ' ' + (y - 1).toFixed(1) + 'v-9', stroke: ink, 'stroke-width': 1, opacity: 0.6 }), el('text', Object.assign({}, font, { x, y: y - 15, fill: ink, 'font-size': 12, 'font-weight': 500, opacity: 0.88 }), label));
     });
-    if (sd) [[sd.from, 'prvo sonce '], [sd.to, 'zadnje sonce ']].forEach(q => { const x = clamp(X(sun(q[0]).az), 62, G.W - 66); txt.append(el('text', Object.assign({ x, y: G.y0 + (G.wide ? 45 : 36), fill: '#f0f6f2' }, font), q[1] + clock(q[0]))); });
+    if (sd) [[sd.from, 'prvo sonce '], [sd.to, 'zadnje sonce ']].forEach(q => { const x = clamp(X(sun(q[0]).az), 62, G.W - 72); txt.append(el('text', Object.assign({ x, y: G.y0 + (G.wide ? 45 : 36), fill: '#f0f6f2' }, font), q[1] + clock(q[0]))); });
   }
   function luna(G, S, X, Y, defs) {
     const m = moon(S.t); if (m.alt < at(HZ, m.az) || S.s.alt > -4) return; const r = G.wide ? 17 : 11, x = X(m.az), y = Math.max(Y(m.alt), G.top + 26); if (x < r || x > G.W - r || hits(G, x, y, r * 2)) return;
@@ -216,7 +216,8 @@
     risi(); const obs = new MutationObserver(soon), w = (q, o) => { const e = document.querySelector(q); if (e) obs.observe(e, o); };
     w('#hero-icon', { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] }); w('#tab-current', { attributes: true, attributeFilter: ['class'] }); w('#hero-snow', { attributes: true, attributeFilter: ['hidden'] });
     const say = $('nb-say'), src = $('hb-text'); if (say && src) { const copy = () => { if (src.innerHTML.trim()) say.innerHTML = src.innerHTML; }; copy(); new MutationObserver(() => { copy(); soon(); }).observe(src, { childList: true, characterData: true, subtree: true }); }
-    const ro = new ResizeObserver(soon); ['.hero-top', '#main-content', 'header'].forEach(q => { const e = document.querySelector(q); if (e) ro.observe(e); });
+    const ro = new ResizeObserver(soon), wr = document.querySelector('.wrap'); if (wr) ro.observe(wr, { box: 'border-box' });   // pasica opozoril spusti stran z odmikom .wrap: velikost elementov ostane ista
+    ['.hero-top', '#main-content', 'header'].forEach(q => { const e = document.querySelector(q); if (e) ro.observe(e); });
     document.addEventListener('input', e => { if (e.target.id === 'fc-slider') soon(); }); addEventListener('resize', soon); document.addEventListener('visibilitychange', () => { if (!document.hidden) soon(); }); setInterval(() => { if (!document.hidden) soon(); }, 6e4);
   }
   api.zacni = start;
