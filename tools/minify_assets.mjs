@@ -24,6 +24,10 @@ import { dirname, join } from 'path';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
+// Povečaj, če je rob Cloudflara pod novim `?v=` shranil staro app.min.js (nekdo jo je zahteval pred koncem objave; velja eno leto).
+// Zgodilo se je 28. 12. 2026 pri lokalnem preizkusu proti živi strani.
+const PREDPOMNILNIK = '2';
+
 function hash8(content) {
   return createHash('sha256').update(content).digest('hex').slice(0, 8);
 }
@@ -128,7 +132,7 @@ async function minifyJs() {
   }
   writeFileSync(join(ROOT, 'app.min.js'), code);
   console.log(`app.js ${src.length} B → app.min.js ${code.length} B`);
-  return hash8(code);
+  return hash8(PREDPOMNILNIK + code);
 }
 
 function minifyCss() {

@@ -35,6 +35,9 @@ ok(Math.abs(S.moon(Date.parse('2026-12-24T01:28Z')).faza - 0.5) < 0.01, 'polna l
 // berljivost besedila na vsakem nebu
 const icons = ['clear-day', 'clear-night', 'partly-cloudy-day', 'overcast-day', 'overcast-night', 'fog-day', 'fog-night', 'rain', 'snow', 'thunderstorms-day-rain', 'sleet', ''];
 for (const ic of icons) for (let alt = -30; alt <= 67; alt++) { const q = S.skyColors(alt, S.weather(ic)), w = Math.min(S.contrast(q.ink, q.c[0]), S.contrast(q.ink, q.c[1])); ok(w >= 4.5, `kontrast ${w.toFixed(2)} pri ${ic || 'brez ikone'}, sonce ${alt}°`); }
+// sonce in prehojena pot morata biti vidna na vsakem dnevnem nebu (Filip, 28. 12. 2026: »sonce je slabo kontrastno«);
+// pot leži na spodnjih dveh barvah neba, pod ~4° pa sonce skrije greben
+for (const ic of icons.filter(q => !/night/.test(q))) for (let alt = 4; alt <= 67; alt++) { const q = S.skyColors(alt, S.weather(ic)), e = S.sunEdge(q), two = e[2] > 100, w = Math.min(...q.c.slice(1).map(c => Math.max(S.contrast(e, c), two ? S.contrast(S.UMBER, c) : 0))); ok(w >= 3, `sonce ${w.toFixed(2)} : 1 pri ${ic || 'brez ikone'}, višina ${alt}°`); }
 ok(S.weather('rain').rain && !S.weather('snow').rain && S.weather('overcast-snow').snow && S.weather('fog-day').fog && S.weather('clear-night').cover === 0, 'vreme iz imena ikone');
 for (let e = -1; e < 70; e += 0.7) ok(S.lift(e + 0.1) > S.lift(e) && Math.abs(S.unlift(S.lift(e)) - e) < 1e-6, 'stisnjena višina mora biti naraščajoča in obrnljiva');
 // vrhovi: samo preverjeni na DEM (build_razgled.py), na grebenu ali tik pod njim

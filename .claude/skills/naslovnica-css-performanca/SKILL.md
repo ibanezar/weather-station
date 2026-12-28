@@ -165,6 +165,10 @@ oznako pobriše. CLS na telefonu: 0,06. **Nov element nad vsebino, ki ga odkrije
 dobi isto obravnavo** (odločitev v `<head>` ali rezerviran prostor), ne `hidden=false` po
 nalaganju.
 
+## Preizkus lokalne kode proti živi strani (28. 12. 2026)
+
+Kadar Playwright odpre `https://meteorec.si/` z lokalnim `index.html`, mora lokalno streči **vse** datoteke z `?v=` (`app.min.js`, `app-lazy.min.js`, `style.min.css`, `razgled.webp`). Sicer brskalnik novo oznako zahteva pred objavo in rob Cloudflara pod njo za leto dni shrani staro datoteko. Rešitev je `PREDPOMNILNIK` v `tools/minify_assets.mjs` (nova oznaka). Po objavi primerjaj sha256 žive datoteke z datoteko v `main`.
+
 ## Fotografije na podstraneh: velikost in GPS (22. 12. 2026)
 
 - **Ročno dodana fotografija gre skozi `python3 tools/shrink_photos.py`** (`--check` samo preveri): `img/blog` do 1600 px brez metapodatkov, drugje odstrani samo GPS. Fotografije s telefona nosijo koordinate; pet jih je bilo javno objavljenih (odstranjeno 22. 12. 2026, v git zgodovini ostanejo). V CI ni.
