@@ -32,6 +32,7 @@ on:
       - 'snegofili/**'
       - 'bozicni-casovni-stroj/**'
       - 'bozicek/**'
+      - 'lab/dolina/**'
       - 'prvo-sonce/**'
       - 'brez-sonca/**'
       - 'snezak/**'
@@ -74,6 +75,7 @@ on:
       - 'snegofili/**'
       - 'bozicni-casovni-stroj/**'
       - 'bozicek/**'
+      - 'lab/dolina/**'
       - 'prvo-sonce/**'
       - 'brez-sonca/**'
       - 'snezak/**'
@@ -472,6 +474,9 @@ jobs:
 
       - name: Test workerja vremenske kamere (cam-worker/worker.js, lažen R2)
         run: node tools/test_cam_worker.mjs
+
+      - name: Test poskusa /lab/dolina/ (sonce proti sonce_horizont.py, kontrast neba, krivulja, stavek, povezave)
+        run: node tools/test_lab_dolina.mjs
 
       - name: Test nočnega skrivanja kamere (cam/cam.js, višina sonca proti sonce_horizont.py)
         run: python3 tools/test_cam_night.py

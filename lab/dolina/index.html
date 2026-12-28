@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Dolina, poskus naslovnice | Meteorec</title>
+<link rel="preload" href="/lab/dolina/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/cam/cam.css">
+<link rel="stylesheet" href="/lab/dolina/dolina.css">
+<script src="/lab/dolina/model.js" defer></script>
+<script src="/lab/dolina/dolina.js" defer></script>
+<script src="/cam/cam.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main-content">Preskoči na vsebino</a>
+<div class="scene" id="scene">
+  <svg class="sky" id="sky" aria-hidden="true"></svg>
+  <header class="top">
+    <a class="wm" href="/lab/dolina/">Meteorec</a>
+    <nav class="nav" aria-label="Glavna navigacija">
+      <a href="/lab/dolina/" aria-current="page">Zdaj</a>
+      <a href="/vreme-recica-ob-savinji/">Napoved</a>
+      <a href="/sonce-v-dolini/">Dolina</a>
+      <a href="/podatki/">Arhiv</a>
+      <a href="/blog/">Zapisi</a>
+    </nav>
+    <button type="button" class="find" data-open-all>Iskanje</button>
+  </header>
+  <main id="main-content">
+    <h1 class="vh">Vreme v Rečici ob Savinji v živo</h1>
+    <div class="intro">
+      <div>
+        <p class="where" id="where" role="status">Rečica ob Savinji, berem meritev</p>
+        <p class="temp"><span id="temp">–</span><span class="u">°C</span></p>
+      </div>
+      <p class="say" id="say">&nbsp;</p>
+    </div>
+    <div class="low" id="low">
+      <dl class="ms">
+        <div><dt>Veter</dt><dd id="wind">–</dd><dd class="s" id="wind-s">&nbsp;</dd></div>
+        <div><dt>Vlaga</dt><dd id="hum">–</dd><dd class="s" id="hum-s">&nbsp;</dd></div>
+        <div><dt>Dež danes</dt><dd id="rain">–</dd><dd class="s" id="rain-s">&nbsp;</dd></div>
+        <div><dt>Zračni tlak</dt><dd id="pres">–</dd><dd class="s" id="pres-s">&nbsp;</dd></div>
+        <div><dt>Savinja</dt><dd id="river">–</dd><dd class="s" id="river-s">&nbsp;</dd></div>
+        <div><dt>Sonce</dt><dd id="sun">–</dd><dd class="s" id="sun-s">&nbsp;</dd></div>
+      </dl>
+      <figure class="curve">
+        <figcaption><span id="curve-t">Temperatura po urah</span><span class="key"><b>izmerjeno</b><b class="f">napoved</b><b class="r">dež</b></span></figcaption>
+        <svg id="curve" role="img" aria-label="Temperatura po urah"></svg>
+      </figure>
+    </div>
+  </main>
+</div>
+<div class="ground">
+  <section class="know" aria-labelledby="know-h">
+    <h2 id="know-h">Vredno vedeti</h2>
+    <ul id="know"><li class="wait">Berem opozorila in razmere.</li></ul>
+  </section>
+  <div class="pair">
+    <section class="wxcam cam" data-wxcam aria-labelledby="cam-h">
+      <h2 class="vh" id="cam-h">Kamera v Rečici</h2>
+      <div data-wxcam-frame></div>
+      <p class="cap">Kamera v Rečici <span data-wxcam-time></span></p>
+    </section>
+    <section class="posts" aria-labelledby="posts-h">
+      <h2 id="posts-h">Zapisi</h2>
+      <div id="posts"></div>
+      <a class="more" href="/blog/">Vsi zapisi</a>
+    </section>
+  </div>
+  <footer>
+    <p>Meritve: postaja IREICA1, Rečica ob Savinji, 366 m. Napoved: Open-Meteo po urah, prilagojena meritvi in modelu MTR. Opozorila in pretok: ARSO. Črnivec: DRSI.</p>
+    <p>Obris grebenov in pot sonca sta izračunana iz višinskega modela Copernicus. Višina je za pregled povečana, oblačnost neba je po napovedi.</p>
+    <div class="lab"><span>Poskus v <a href="/lab/">laboratoriju</a>. Nebo za primer:</span>
+      <span class="states" role="group" aria-label="Primer neba"><button type="button" data-sky="" aria-pressed="true">Zdaj</button><button type="button" data-sky="vecer" aria-pressed="false">Večer</button><button type="button" data-sky="noc" aria-pressed="false">Noč</button><button type="button" data-sky="dez" aria-pressed="false">Dež</button><button type="button" data-sky="sneg" aria-pressed="false">Sneg</button><button type="button" data-sky="poletje" aria-pressed="false">Poletje</button></span></div>
+  </footer>
+</div>
+<nav class="tabs" aria-label="Navigacija na telefonu">
+  <a href="/lab/dolina/" aria-current="page">Zdaj</a><a href="/vreme-recica-ob-savinji/">Napoved</a><a href="/sonce-v-dolini/">Dolina</a><a href="/podatki/">Arhiv</a><button type="button" data-open-all>Vse</button>
+</nav>
+<dialog id="all" aria-labelledby="all-h">
+  <div class="all-top"><h2 id="all-h">Kaj vas zanima?</h2><button type="button" id="all-x">Zapri</button></div>
+  <label class="vh" for="q">Poišči stran</label>
+  <input id="q" type="search" placeholder="Kraj, pojav ali stran" autocomplete="off">
+  <div id="topics"></div>
+  <p id="none" role="status" hidden>Ni zadetkov. Poskusite s krajšo besedo.</p>
+</dialog>
+<noscript><p class="ns">Za žive meritve vključite JavaScript.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,60 @@
+/* Poskus naslovnice »Dolina« (28. 12. 2026). Samostojen slog: ne uporablja style.css. */
+@font-face{font-family:"Instrument Sans";src:url(instrument-sans-latin.woff2) format("woff2");font-weight:400 700;font-stretch:75% 100%;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+@font-face{font-family:"Instrument Sans";src:url(instrument-sans-latin-ext.woff2) format("woff2");font-weight:400 700;font-stretch:75% 100%;font-display:swap;unicode-range:U+0100-02FF}
+:root{--ink:#0f2723;--deep:#0c211e;--fog:#e8eeed;--soft:#4b6259;--pale:#a9c2ba;--line:#c3d0cc;--field:#fff;--sun:#ffd25e;--fc:#ff9a63;--rain:#8cc4f2;--pad:56px;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--fog:#101f1d;--soft:#a3b8b1;--line:#2f4540;--field:#182c29}.ground,dialog{--ink:#e6efec}}
+*{box-sizing:border-box;margin:0}
+body{font:400 17px/1.4 "Instrument Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--fog);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--fc);outline-offset:3px;border-radius:3px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:16px;top:-80px;z-index:20;background:#fff;color:#0f2723;padding:10px 16px}.skip:focus{top:12px}
+h2{font-size:40px;font-weight:600;letter-spacing:-.022em;line-height:1.08}
+
+.scene{position:relative;background:var(--deep);color:var(--sky-ink,#0f2723);overflow:hidden}
+.sky{position:absolute;left:0;top:0;display:block}
+.top,.intro,.low{position:relative;padding-inline:var(--pad)}
+.top{display:flex;align-items:center;height:84px}
+.wm{font-size:25px;font-weight:700;letter-spacing:-.02em;text-decoration:none;width:240px;padding:8px 0}
+.nav{display:flex;gap:36px}.nav a{text-decoration:none;padding:9px 0}.nav a:hover{text-decoration:underline;text-underline-offset:6px}.nav [aria-current]{font-weight:650;box-shadow:0 2px 0 currentColor}.nav [aria-current]:hover{text-decoration:none}
+.find{margin-left:auto;padding:10px 0;min-height:44px}
+.intro{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;padding-top:64px;min-height:592px}
+.where{font-size:19px}
+.temp{font-size:268px;font-weight:500;font-stretch:88%;letter-spacing:-.055em;line-height:.8;margin:34px 0 0 -14px;white-space:nowrap}.temp .u{font-size:.36em;letter-spacing:-.03em;vertical-align:.98em;margin-left:.06em}
+.say{font-size:34px;font-weight:550;line-height:1.14;letter-spacing:-.018em;width:430px;text-wrap:balance}
+.low{color:#e9f1ee;padding-top:14px;padding-bottom:22px}
+.ms{display:grid;grid-template-columns:1.1fr 1fr 1fr 1.25fr 1.2fr 1.1fr;gap:28px}
+.ms dt,.ms .s{color:var(--pale)}.ms dd{font-size:35px;font-weight:550;font-stretch:92%;letter-spacing:-.025em;line-height:1.35;white-space:nowrap}.ms dd small{font-size:18px;font-weight:450;letter-spacing:0;margin-left:5px}.ms .s{font-size:16px;font-weight:400;font-stretch:100%;letter-spacing:0;white-space:normal}
+.curve{margin-top:40px}.curve figcaption{display:flex;justify-content:space-between;color:var(--pale)}.key b{font-weight:450;margin-left:16px;color:#fff}.key .f{color:var(--fc)}.key .r{color:var(--rain)}
+.curve svg{display:block;width:100%;height:200px;overflow:visible;touch-action:pan-y}.curve text{font-family:inherit}
+
+.ground{color:var(--ink);background:var(--fog);padding:72px var(--pad) 56px}
+.know{display:grid;grid-template-columns:392px 1fr;column-gap:80px}.know ul{list-style:none;padding:0;min-height:282px}
+.know li{display:grid;grid-template-columns:200px 1fr 190px;gap:28px;padding:20px 0;border-top:1px solid var(--line);font-size:19px;align-items:baseline}.know li:first-child{border:0;padding-top:4px}.know li.wait{display:block;color:var(--soft)}.know b{font-weight:650}.know i{font-style:normal;font-size:17px;color:var(--soft);text-align:right}.know a{text-underline-offset:4px;text-decoration-thickness:1px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) 500px;gap:72px;margin-top:64px;align-items:start}
+.cam{--muted:var(--soft);--wxcam-ar:16/9;--r-md:4px}.cap{margin-top:8px;font-size:16px;color:var(--soft)}.cam[data-wxcam-night]+.posts{grid-column:1/-1}
+.posts h2{margin-bottom:12px}.post{display:block;text-decoration:none;padding:12px 0}.post strong{display:block;font-size:25px;font-weight:600;line-height:1.2;letter-spacing:-.012em}.post:hover strong{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}.post span{color:var(--soft);font-size:16px}.more{display:inline-block;padding:12px 0;text-underline-offset:4px}
+footer{margin-top:72px;color:var(--soft);font-size:16px}footer p{max-width:86ch;margin-bottom:8px}
+.lab{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:24px}.states{display:flex;flex-wrap:wrap;gap:4px 18px}.states button{min-height:44px;padding:0;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}.states [aria-pressed=true]{font-weight:700;color:var(--ink);text-decoration:none}
+.tabs{display:none}.ns{padding:20px}
+
+dialog{color:var(--ink);background:var(--fog);border:0;padding:32px 40px 44px;width:min(1040px,100vw);max-width:none;max-height:min(840px,100dvh);margin:auto;border-radius:12px;overflow:auto}dialog::backdrop{background:#0c211ecc}
+.all-top{display:flex;justify-content:space-between;align-items:center;gap:20px}.all-top button{min-height:44px;text-decoration:underline;text-underline-offset:4px}
+#q{width:100%;margin-top:18px;font:inherit;font-size:18px;color:var(--ink);background:var(--field);border:1px solid #7f968e;border-radius:10px;padding:13px 16px}#q::placeholder{color:var(--soft);opacity:1}
+#topics{columns:3;column-gap:36px;margin-top:26px}.topic{break-inside:avoid;margin-bottom:22px}.topic h3{font-size:18px;font-weight:650}.topic a{display:block;padding:5px 0;color:var(--soft);text-decoration:none}.topic a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}#none{margin-top:24px}
+
+.drop{animation:drop linear infinite}.flake{animation:flake linear infinite}
+@keyframes drop{from{transform:translate(0,-40px)}to{transform:translate(calc(var(--fall)*-.32),var(--fall))}}
+@keyframes flake{from{transform:translate(0,-20px)}to{transform:translate(28px,var(--fall))}}
+@media (prefers-reduced-motion:reduce){.drop,.flake{animation:none}}
+
+@media (max-width:1180px){:root{--pad:36px}.temp{font-size:210px}.say{font-size:28px;width:340px}.ms{grid-template-columns:repeat(3,1fr)}.wm{width:190px}.intro{min-height:520px}.know{grid-template-columns:1fr;row-gap:24px}.know ul{min-height:0}.pair{grid-template-columns:1fr;gap:48px}}
+@media (max-width:760px){:root{--pad:24px}body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+ .nav{display:none}.top{height:72px}.wm{font-size:22px;width:auto}
+ .intro{display:block;padding-top:4px;min-height:412px}.where{font-size:16px}.temp{font-size:min(150px,38vw);margin:20px 0 0 -8px}.say{font-size:23px;line-height:1.18;width:auto;margin-top:24px;min-height:2.36em}
+ .low{padding-top:4px}.ms{grid-template-columns:1fr 1fr 1.12fr;gap:18px 14px}.ms dt,.ms .s{font-size:15px}.ms dd{font-size:25px}.ms dd small{font-size:15px;margin-left:3px}.ms .s{line-height:1.25}
+ .curve{margin-top:30px}.curve figcaption{font-size:15px}.key b{margin-left:11px}.curve svg{height:160px}
+ h2{font-size:31px}.ground{padding:48px var(--pad) 40px}.know li{grid-template-columns:1fr;gap:3px;font-size:17px;padding:16px 0}.know i{text-align:left;font-size:16px}.post strong{font-size:21px}footer{margin-top:48px}
+ .tabs{position:fixed;inset:auto 0 0;z-index:10;display:grid;grid-template-columns:repeat(5,1fr);background:var(--deep);color:var(--pale);padding-bottom:env(safe-area-inset-bottom);font-size:15px;text-align:center}.tabs a,.tabs button{height:66px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none}.tabs [aria-current]{color:#fff;font-weight:650}.tabs [aria-current]:after{content:"";width:26px;height:3px;border-radius:2px;background:var(--sun);margin-top:6px}
+ dialog{width:100vw;height:100dvh;max-height:none;border-radius:0;padding:22px 24px 40px}#topics{columns:1}.topic a{padding:9px 0}}
+@media (max-width:350px){:root{--pad:18px}.tabs{font-size:14px}.ms dd{font-size:21px}.ms{gap:16px 10px}}
