@@ -468,7 +468,8 @@ function updateSunArc(lat,lon){
   const sd=document.getElementById('sun-dot'),sh=document.getElementById('sun-halo'),sp=document.getElementById('sun-progress');
   if(sd){sd.setAttribute('cx',sx);sd.setAttribute('cy',sy);sd.setAttribute('opacity',t>0&&t<1?'1':'0.3');}
   if(sh){sh.setAttribute('cx',sx);sh.setAttribute('cy',sy);sh.setAttribute('opacity','0.5');}
-  if(sp){const lg=t>0.5?1:0;sp.setAttribute('d',t>=0.99?'M 15 125 A 115 115 0 0 1 245 125':t<=0.01?'M 15 125':'M 15 125 A 115 115 0 '+lg+' 1 '+sx.toFixed(1)+' '+sy.toFixed(1));}
+  // Pot je največ polkrog, zato je zastavica velikega loka vedno 0 (z 1 je po poldnevu narisala napačni, odrezani krog).
+  if(sp){sp.setAttribute('d',t>=0.99?'M 15 125 A 115 115 0 0 1 245 125':t<=0.01?'M 15 125':'M 15 125 A 115 115 0 0 1 '+sx.toFixed(1)+' '+sy.toFixed(1));}
   const sr=document.getElementById('sr-label'),ss=document.getElementById('ss-label');
   if(sr)sr.textContent=fmtTime(st.sunrise);if(ss)ss.textContent=fmtTime(st.sunset);
 }
@@ -511,10 +512,18 @@ let _sliderActive=false,_liveTemp=null,_liveTempColor='',_liveIconHtml='';
 let _lastComfortLabel=null,_lastDewLabel=null,_lastDeltaPhrase=null;
 // Radar ARSO nad postajo kaže padavine (iz nowcasta; samo za Rečico). Dežemer snega slabo zazna, zato to potrdi sneženje v oznaki in ikoni (getCondition).
 let _ncPrecipNow=false;
+// Graf se nariše v dejanski širini kartice (1 enota = 1 px), da so napisi berljivi in ni praznih robov; ob spremembi širine se nariše znova.
+// Na telefonu CSS drži 880 px (graf se vleče vstran), zato ostane tam vse po starem.
+function _chartW(svg,vh,redraw){
+  const w=Math.max(280,Math.round(svg.getBoundingClientRect().width)||880);
+  svg.setAttribute('viewBox','0 0 '+w+' '+vh);svg._cw=w;svg._cr=redraw;
+  if(!svg._co&&'ResizeObserver' in window){svg._co=new ResizeObserver(()=>{const n=Math.round(svg.getBoundingClientRect().width);if(n>=280&&Math.abs(n-svg._cw)>8)svg._cr();});svg._co.observe(svg);}
+  return w;
+}
 function drawTempChart(data){
   const svg=document.getElementById('temp-svg');if(!svg||!data.length)return;
   svg.innerHTML='';_tempData=data;
-  const VW=880,VH=200,pad={t:25,r:20,b:42,l:46},cw=VW-pad.l-pad.r,ch=VH-pad.t-pad.b;
+  const VW=_chartW(svg,200,()=>drawTempChart(_tempData)),VH=200,pad={t:25,r:20,b:42,l:46},cw=VW-pad.l-pad.r,ch=VH-pad.t-pad.b;
   const temps=data.map(d=>d.temp),mn=Math.min(...temps),mx=Math.max(...temps),yMin=mn-1,yMax=mx+1;
   const xS=i=>pad.l+i/(data.length-1)*cw,yS=v=>pad.t+(1-(v-yMin)/(yMax-yMin))*ch;
 
@@ -572,13 +581,13 @@ function drawTempChart(data){
   const tipLine=mkSVG(svg,'line',{x1:0,x2:0,y1:pad.t,y2:VH-pad.b,stroke:CC.now,'stroke-width':'1','stroke-dasharray':'3,2',opacity:'0',style:'pointer-events:none'});
   mkSVG(svg,'rect',{x:pad.l,y:pad.t,width:cw,height:ch,fill:'transparent'});
   const tip=document.getElementById('chart-tip');
-  attachScrub(svg,(sx,clientX,clientY)=>{if(!_tempData.length)return;const idx=Math.max(0,Math.min(_tempData.length-1,Math.round((sx-pad.l)/cw*(_tempData.length-1))));const d=_tempData[idx];if(!d)return;const px=xS(idx),py=yS(d.temp);tipDot.setAttribute('cx',px);tipDot.setAttribute('cy',py);tipDot.setAttribute('opacity','1');tipDot.setAttribute('fill',tempColor(d.temp));tipLine.setAttribute('x1',px);tipLine.setAttribute('x2',px);tipLine.setAttribute('opacity','1');tip.innerHTML='<span style="color:'+tempColor(d.temp)+';font-weight:600">'+d.temp.toFixed(1)+'°C</span>&ensp;'+d.time.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});tip.style.opacity='1';tip.style.left=Math.min(clientX+14,window.innerWidth-120)+'px';tip.style.top=Math.max(8,clientY-28)+'px';},()=>{tipDot.setAttribute('opacity','0');tipLine.setAttribute('opacity','0');tip.style.opacity='0';});
+  attachScrub(svg,(sx,clientX,clientY)=>{if(!_tempData.length)return;const idx=Math.max(0,Math.min(_tempData.length-1,Math.round((sx-pad.l)/cw*(_tempData.length-1))));const d=_tempData[idx];if(!d)return;const px=xS(idx),py=yS(d.temp);tipDot.setAttribute('cx',px);tipDot.setAttribute('cy',py);tipDot.setAttribute('opacity','1');tipDot.setAttribute('fill',tempColor(d.temp));tipLine.setAttribute('x1',px);tipLine.setAttribute('x2',px);tipLine.setAttribute('opacity','1');tip.innerHTML='<span style="color:'+tempColor(d.temp)+';font-weight:600">'+fmt(d.temp,1)+'\u00A0°C</span>&ensp;'+d.time.toLocaleTimeString('sl',{hour:'2-digit',minute:'2-digit'});tip.style.opacity='1';tip.style.left=Math.min(clientX+14,window.innerWidth-120)+'px';tip.style.top=Math.max(8,clientY-28)+'px';},()=>{tipDot.setAttribute('opacity','0');tipLine.setAttribute('opacity','0');tip.style.opacity='0';});
   set('temp-range',fmt(mn,1)+'° – '+fmt(mx,1)+'°C');
 }
 function drawRainChart(data){
   const svg=document.getElementById('rain-svg');if(!svg||!data.length)return;
   svg.innerHTML='';_rainData=data;
-  const VW=880,VH=150,pad={t:15,r:20,b:42,l:46},cw=VW-pad.l-pad.r,ch=VH-pad.t-pad.b;
+  const VW=_chartW(svg,150,()=>drawRainChart(_rainData)),VH=150,pad={t:15,r:20,b:42,l:46},cw=VW-pad.l-pad.r,ch=VH-pad.t-pad.b;
   const maxR=Math.max(...data.map(d=>d.rain),.5),total=data.reduce((a,b)=>a+b.rain,0);
   const defs=mkSVG(svg,'defs',{});
   defs.innerHTML=
@@ -603,7 +612,7 @@ function drawRainChart(data){
   if(total<.1){const t=mkSVG(svg,'text',{x:VW/2,y:VH/2,'text-anchor':'middle','font-size':'12',fill:CC.noData,'font-family':'Inter,sans-serif'});t.textContent='Ni padavin v zadnjih 24 urah';}
   mkSVG(svg,'rect',{x:pad.l,y:pad.t,width:cw,height:ch,fill:'transparent'});
   const tip=document.getElementById('chart-tip');
-  attachScrub(svg,(sx,clientX,clientY)=>{if(!_rainData.length)return;const idx=Math.max(0,Math.min(_rainData.length-1,Math.round((sx-pad.l)/cw*(_rainData.length-1))));const d=_rainData[idx];if(!d)return;const px=xS(idx),py=pad.t+ch-(d.rain/maxR)*ch;tipDot.setAttribute('cx',px);tipDot.setAttribute('cy',Math.max(pad.t+4,py));tipDot.setAttribute('opacity','1');tipLine.setAttribute('x1',px);tipLine.setAttribute('x2',px);tipLine.setAttribute('opacity','1');tip.innerHTML='<span style="color:'+CC.rainBar+';font-weight:600">'+d.rain.toFixed(2)+' mm</span>&ensp;'+d.time.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});tip.style.opacity='1';tip.style.left=Math.min(clientX+14,window.innerWidth-120)+'px';tip.style.top=Math.max(8,clientY-28)+'px';},()=>{tipDot.setAttribute('opacity','0');tipLine.setAttribute('opacity','0');tip.style.opacity='0';});
+  attachScrub(svg,(sx,clientX,clientY)=>{if(!_rainData.length)return;const idx=Math.max(0,Math.min(_rainData.length-1,Math.round((sx-pad.l)/cw*(_rainData.length-1))));const d=_rainData[idx];if(!d)return;const px=xS(idx),py=pad.t+ch-(d.rain/maxR)*ch;tipDot.setAttribute('cx',px);tipDot.setAttribute('cy',Math.max(pad.t+4,py));tipDot.setAttribute('opacity','1');tipLine.setAttribute('x1',px);tipLine.setAttribute('x2',px);tipLine.setAttribute('opacity','1');tip.innerHTML='<span style="color:'+CC.rainBar+';font-weight:600">'+fmt(d.rain,2)+'\u00A0mm</span>&ensp;'+d.time.toLocaleTimeString('sl',{hour:'2-digit',minute:'2-digit'});tip.style.opacity='1';tip.style.left=Math.min(clientX+14,window.innerWidth-120)+'px';tip.style.top=Math.max(8,clientY-28)+'px';},()=>{tipDot.setAttribute('opacity','0');tipLine.setAttribute('opacity','0');tip.style.opacity='0';});
   set('rain-range','Skupaj: '+fmt(total,1)+'\u00A0mm');
 }
 
@@ -960,9 +969,11 @@ function renderStationMood(){
   const cutoff=Date.now()-48*3600*1000;
   const recent=obs.filter(o=>{const t=new Date(o.obsTimeLocal||o.time||0).getTime();return t>=cutoff;});
   if(recent.length<12){body.innerHTML='<div class="mood-sub">Za oceno značaja potrebujem ~12+ urnih meritev zadnjih 48h.</div>';badge.textContent='—';return;}
-  const temps=recent.map(o=>o.metric?.temp??o.temp).filter(v=>v!=null);
-  const press=recent.map(o=>o.metric?.pressure??o.pressure).filter(v=>v!=null);
-  const gusts=recent.map(o=>o.metric?.windGust??o.metric?.windSpeed??o.windGust??0).filter(v=>v!=null);
+  // Imena polj urnih meritev (/hourly) so tempAvg, pressureMax, windgustHigh; z imeni trenutne meritve je kartica vedno kazala 0,0 in »Umirjeno«.
+  const temps=recent.map(o=>o.metric?.tempAvg??o.metric?.temp??o.temp).filter(v=>v!=null);
+  const press=recent.map(o=>o.metric?.pressureMax??o.metric?.pressure??o.pressure).filter(v=>v!=null);
+  const gusts=recent.map(o=>o.metric?.windgustHigh??o.metric?.windGust??o.metric?.windSpeed??o.windGust??0).filter(v=>v!=null);
+  if(!temps.length){body.innerHTML='<div class="mood-sub">Za oceno značaja ni urnih meritev temperature.</div>';badge.textContent='—';return;}
   const range=temps.length?Math.max(...temps)-Math.min(...temps):0;
   const pSwing=press.length?Math.max(...press)-Math.min(...press):0;
   const maxGust=gusts.length?Math.max(...gusts):0;
@@ -3270,7 +3281,7 @@ function applyObs(obs){
   else{pEl.className='p-trend t-flat';pEl.textContent='→ Blizu povprečja';}
   set('pressure-label',m.pressure>1020?'Visok tlak — stabilno':m.pressure<1005?'Nizek tlak — nestabilno':'Zmerni tlak');
   updatePressureArc(m.pressure);
-  const rr=m.precipRate??0;set('rain-rate',fmt(rr,2));
+  const rr=m.precipRate??0;set('rain-rate',fmt(rr,2));document.getElementById('rain-rate')?.insertAdjacentHTML('beforeend','<span class="unit"> mm/h</span>');
   const rrEl=document.getElementById('hs-rain-rate');if(rrEl){rrEl.textContent='trenutno '+rr.toFixed(1).replace('.',',')+' mm/h';rrEl.style.color=rr>=0.1?'var(--blue)':'var(--muted)';}
   renderHeroRainOutlook();
   document.getElementById('rain-bar').style.width=Math.min(100,(rr/10)*100)+'%';
@@ -9496,7 +9507,7 @@ function calcPhotoTimes(){
     return Math.abs(c)<=1?Math.acos(c)*180/Math.PI/15:null;
   };
   const toLocal=h=>((h+tz)%24+24)%24;
-  const fmt=h=>{if(h==null)return'—';const l=toLocal(h);return String(Math.floor(l)).padStart(2,'0')+':'+String(Math.round((l%1)*60)).padStart(2,'0');};
+  const fmt=h=>{if(h==null)return'—';const m=Math.round(toLocal(h)*60)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');};   // zaokroži minute skupaj, sicer nastane »05:60«
   const toH=h=>h==null?null:toLocal(h);
 
   const hh=ha(0);   if(hh==null)return null;  // no sunrise — polar day/night
@@ -9804,7 +9815,7 @@ function drawHourlyProfile(observations){
     return{h:i,avg:prev?.avg??next?.avg??15};
   });
   svg.innerHTML='';
-  const VW=880,VH=160,pad={t:20,r:20,b:30,l:40};
+  const VW=_chartW(svg,160,()=>drawHourlyProfile(observations)),VH=160,pad={t:20,r:20,b:30,l:40};
   const cw=VW-pad.l-pad.r,ch=VH-pad.t-pad.b;
   const temps=filled.map(a=>a.avg);
   const mn=Math.min(...temps)-1,mx=Math.max(...temps)+1;
@@ -9812,7 +9823,7 @@ function drawHourlyProfile(observations){
   const mk=(tag,attrs,txt)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(txt)e.textContent=txt;svg.appendChild(e);return e;};
   // Grid
   for(let i=0;i<=4;i++){const y=pad.t+i/4*ch,v=mx-(i/4*(mx-mn));mk('line',{x1:pad.l,x2:VW-pad.r,y1:y,y2:y,stroke:CC.grid,'stroke-width':'1'});mk('text',{x:pad.l-5,y:y+4,'text-anchor':'end','font-size':'9',fill:CC.label,'font-family':'JetBrains Mono,monospace'},v.toFixed(0)+'°');}
-  [0,3,6,9,12,15,18,21].forEach(h=>mk('text',{x:xS(h),y:VH-4,'text-anchor':'middle','font-size':'9',fill:CC.label,'font-family':'JetBrains Mono,monospace'},(h<10?'0':'')+h+':00'));
+  (VW<460?[0,6,12,18]:[0,3,6,9,12,15,18,21]).forEach(h=>mk('text',{x:xS(h),y:VH-4,'text-anchor':'middle','font-size':'9',fill:CC.label,'font-family':'JetBrains Mono,monospace'},(h<10?'0':'')+h+':00'));
   const defs=mk('defs',{});
   defs.innerHTML='<linearGradient id="hpg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="'+CC.tempLine+'" stop-opacity="0.2"/><stop offset="100%" stop-color="'+CC.tempLine+'" stop-opacity="0"/></linearGradient>';
   const pts=filled.map(a=>({x:xS(a.h),y:yS(a.avg)}));
@@ -11757,6 +11768,7 @@ async function buildSunshineNormals(){
     const vals=data.daily?.sunshine_duration||[];
     const hoursByDate={};
     days.forEach((d,i)=>{ if(vals[i]!=null) hoursByDate[d]=vals[i]/3600; });
+    if(!Object.keys(hoursByDate).length)throw new Error('ni podatkov');   // izpad vira ni »0 h sonca«
     const sumWhere=pred=>Object.entries(hoursByDate).filter(([d])=>pred(d)).reduce((s,[,v])=>s+v,0);
 
     const curMonTotal=sumWhere(d=>+d.slice(0,4)===curYear&&+d.slice(5,7)===curMonth);

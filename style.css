@@ -5367,3 +5367,48 @@ html[data-nebo] .hero-b .yesterday-delta span,html[data-nebo] .hero-b .hero-snow
   html[data-nebo]:not([data-mode="simple"]) .hero-b .nb-say strong{font-weight:700}
   html[data-nebo]:not([data-mode="simple"]) .hero-b .hero-briefing,html[data-nebo]:not([data-mode="simple"]) .hero-b .hero-right{display:none}
 }
+
+/* ── Podrobnosti v treh stolpcih po temah (28. 12. 2026, Filip: »preveč prostora praznega«) ──
+   Kartice so prej stale v parih .g2, raztegnjenih na isto višino, grafi pa so bili sredi 1820 px široke kartice.
+   Zdaj ima vsak stolpec svoj tok: nova kartica gre v .more-col, nikoli v par. Pod 760 px en stolpec, do 1280 px
+   dva (CSS columns), nad tem trije stolpci drug ob drugem. */
+.more-h{margin:0 0 .8rem;font-size:1.15rem;line-height:1.3;font-weight:700;letter-spacing:-.01em;color:var(--text)}
+.more-col{margin-top:1.4rem;min-width:0}
+.more-col>*{min-width:0}
+.more-col>*:not(.more-h){margin:0 0 var(--sp-4,1rem)!important}
+@media (min-width:760px) and (max-width:1279.98px){
+  .more-col{columns:2;column-gap:var(--sp-4,1rem)}
+  .more-col>.more-h{column-span:all}
+  .more-col>*:not(.more-h){break-inside:avoid}
+}
+/* Stolpec je širok 350–600 px, čeprav je okno široko: postavitve znotraj kartic so zato kot na telefonu, ne kot na namizju. */
+@media (min-width:760px){
+  #tab-current .more-col .omx-grid,.more-col #yr-grid,#tab-current .more-col #month-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .more-col .omx-head{flex-wrap:wrap}
+  .more-col .otd-cu{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.45rem;overflow:visible;padding-right:0;-webkit-mask-image:none;mask-image:none}
+  .more-col .otd-cu .cu-day{min-width:0;padding-left:.35rem;padding-right:.35rem}
+  .more-col>.card,.more-col>.insight-card{container-type:inline-size}
+  .more-col .mcf-hero{grid-template-columns:minmax(0,1fr)}
+  .more-col .mcf-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .more-col .chart-svg text{font-size:12px}
+  .more-col .chart-scroll-hint{display:none}
+  .more-col #ltg-history svg{max-width:none!important}
+}
+@container (max-width:480px){
+  .more-col .otd-cu{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+  .more-col .otd-cu .cu-day{grid-column:span 2}
+  .more-col .otd-cu .cu-day:nth-child(n+4){grid-column:span 3}
+  .more-col .pn-caption{display:none}   /* isto že pove vrstica »56 % norme (107 mm)« */
+  .more-col .pn-item{padding:.7rem .6rem}
+  .more-col .pn-val{font-size:1.02rem;white-space:nowrap}
+  #tab-current .more-col .wind-rose-body,.more-col .pheno-chart-grid{grid-template-columns:minmax(0,1fr)}
+  .more-col .pheno-chart-grid{gap:.5rem!important}
+  #tab-current .more-col .photo-macro-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .more-col .twh-cell{width:26px}
+  .more-col .twh-grid th{padding:.2rem .1rem;letter-spacing:-.03em}
+}
+.more-col .fog-timeline:empty,.more-col .fog-labels:empty{display:none}
+.more-col #biovreme-card a{color:var(--cyan)}
+@media (min-width:1280px){
+  .more-inner{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-4,1rem);align-items:start}
+}
