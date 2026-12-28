@@ -176,6 +176,8 @@ MUTACIJE = [
     ("zasebnost: zmrzal", "tools/calculate_frost_risk.py", 'current["data"].pop("indoor", None)', "pass", "test_privacy.py"),
     ("zasebnost: korenska kopija članka", "generate_daily_post.py", 'current["data"].pop("indoor", None)', "pass", "test_privacy.py"),
     # ── varovalke javnih vnosov in zimski cevovod (29. 10. 2026) ──────────────
+    ("napoved-om: kopija ob izpadu vira [28.12.]", "worker.js", "if (age < OM_KOPIJA_MAX_MS) return send(", "if (false) return send(", "test_napoved_om.mjs"),
+    ("napoved-om: največja starost kopije [28.12.]", "worker.js", "const OM_KOPIJA_MAX_MS = 3 * 60", "const OM_KOPIJA_MAX_MS = 30 * 60", "test_napoved_om.mjs"),
     ("push: dovoljeni naslovi [29.10.]", "worker.js", 'return u.protocol === "https:" && !u.port && PUSH_HOST_OK.some(r => r.test(u.hostname));', 'return u.protocol === "https:";', "test_worker_abuse.mjs"),
     ("push: omejitev prijav [29.10.]", "worker.js", '"push_sub_rl", 30, 3600', '"push_sub_rl", 3000, 3600', "test_worker_abuse.mjs"),
     ("push: telo ni objekt [29.10.]", "worker.js", 'if (!body || typeof body !== "object") return pj({ error: "Napačni podatki" }, 400);', "", "test_worker_abuse.mjs"),
