@@ -56,10 +56,12 @@
     for (let n = 0; n < 40 && worst(ink) < 5; n++) c = c.map((x, j) => j < 2 ? mix(x, to, 0.04) : x);
     return { c, ink, dark: ink === INK, day };
   }
+  // rob sonca in prehojena pot: na svetlem nebu temen jantar (≥ 3 : 1 proti nebu, test_hod_sonca.mjs), na temnem topla bela
+  const AMBER = hex('#8c4200'), UMBER = hex('#6b3000'), CREAM = hex('#fff0c4'), sunEdge = C => { const w = q => Math.min(contrast(q, C.c[1]), contrast(q, C.c[2])); return w(AMBER) >= w(CREAM) ? AMBER : CREAM; };   // ob CREAM je pod njo še UMBER: na srednje sivem nebu se eden od njiju vedno loči
   // stisnjena višina: nizko sonce in grebeni ostanejo v pravem razmerju, poletno opoldne pa ne splošči planin
   const lift = e => e > 0 ? 40 * Math.log(1 + e / 40) : e, unlift = y => y > 0 ? 40 * (Math.exp(y / 40) - 1) : y;
 
-  const api = g.HodSonca = { sun, moon, visible, sunDay, weather, skyColors, contrast, lift, unlift, dayKey, clock, midnight, at };
+  const api = g.HodSonca = { sun, moon, visible, sunDay, weather, skyColors, sunEdge, UMBER, contrast, lift, unlift, dayKey, clock, midnight, at };
   if (typeof document === 'undefined') return;
 
   // ── izris ──
@@ -120,22 +122,22 @@
     const s = S.s, defs = el('defs'), ink = css(S.C.ink), up = s.alt > -1, pts = []; sunS.append(defs);
     for (let m = 0; m <= 1440; m += 4) { const q = sun(d0 + m * 6e4); if (q.alt > -1) pts.push([X(q.az), Y(q.alt), d0 + m * 6e4]); }
     const seg = (a, attr) => { let d = '', on = false; a.forEach(p => { if (hits(G, p[0], p[1])) { on = false; return; } d += (on ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); on = true; }); if (d) sunS.append(el('path', Object.assign({ d, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, attr))); };
-    const sx = X(s.az), sy = Y(s.alt), done = pts.filter(p => p[2] <= S.t), rest = pts.filter(p => p[2] >= S.t), pale = S.C.dark ? '#fffaf0' : '#dbe8f2';
+    const sx = X(s.az), sy = Y(s.alt), done = pts.filter(p => p[2] <= S.t), rest = pts.filter(p => p[2] >= S.t), rim = sunEdge(S.C), edge = css(rim), lit = rim === AMBER, pale = S.C.dark ? ink : '#dbe8f2';
     if (up && done.length > 1) {
-      done.push([sx, sy]); const x0 = done[0][0], gr = el('linearGradient', { id: 'nb-p', gradientUnits: 'userSpaceOnUse', x1: x0, x2: Math.max(sx, x0 + 1), y1: 0, y2: 0 }); [[0, 0.1], [0.5, 0.55], [1, 1]].forEach(k => gr.append(el('stop', { offset: k[0], 'stop-color': '#fff4d2', 'stop-opacity': k[1] }))); defs.append(gr);
-      seg(done, { stroke: 'url(#nb-p)', 'stroke-width': G.wide ? 9 : 6, opacity: 0.28 }); seg(done, { stroke: 'url(#nb-p)', 'stroke-width': G.wide ? 3 : 2.4 });
+      done.push([sx, sy]); const x0 = done[0][0], gr = el('linearGradient', { id: 'nb-p', gradientUnits: 'userSpaceOnUse', x1: x0, x2: Math.max(sx, x0 + 1), y1: 0, y2: 0 }); (lit ? [[0, 0.45], [0.4, 0.85], [1, 1]] : [[0, 0.1], [0.5, 0.55], [1, 1]]).forEach(k => gr.append(el('stop', { offset: k[0], 'stop-color': edge, 'stop-opacity': k[1] }))); defs.append(gr);
+      seg(done, { stroke: lit ? '#ffd873' : css(UMBER), 'stroke-width': lit ? (G.wide ? 10 : 7) : G.wide ? 6 : 5, opacity: lit ? 0.5 : 0.85 }); seg(done, { stroke: 'url(#nb-p)', 'stroke-width': G.wide ? 3 : 2.4 });
     }
-    seg(up ? rest : pts, { stroke: pale, 'stroke-width': G.wide ? 2.4 : 2, 'stroke-dasharray': G.wide ? '.1 9' : '.1 7', opacity: up ? 0.95 : 0.42 });
+    seg(up ? rest : pts, { stroke: pale, 'stroke-width': G.wide ? 2.4 : 2, 'stroke-dasharray': G.wide ? '.1 9' : '.1 7', opacity: up ? (S.C.dark ? 0.62 : 0.95) : 0.42 });
     const font = { 'font-family': "Inter,'Inter Fallback',sans-serif", 'font-size': G.wide ? 13 : 12, 'font-weight': 600, 'text-anchor': 'middle' }, hrs = sd ? (sd.to - sd.from) / H : 0, every = G.wide ? (hrs > 9 ? 2 : 1) : hrs > 9 ? 4 : 2;
     if (sd) for (let h = 0; h < 24; h += every) {
       const q = sun(d0 + h * H), x = X(q.az), y = Y(q.alt); if (!visible(q, HZ) || Y(at(RIDGE, q.az)) - y < 30 || hits(G, x, y, 6) || hits(G, x, y + 20, 8) || (up && Math.hypot(x - sx, y - sy) < (G.wide ? 46 : 34))) continue;
-      sunS.append(el('circle', { cx: x, cy: y, r: G.wide ? 3.6 : 3, fill: pale, opacity: up ? 1 : 0.6 }), el('text', Object.assign({ x, y: y + 21, fill: ink, opacity: up ? 0.86 : 0.7 }, font), h));
+      sunS.append(el('circle', { cx: x, cy: y, r: G.wide ? 3.6 : 3, fill: up && d0 + h * H <= S.t ? edge : pale, opacity: up ? (S.C.dark && d0 + h * H > S.t ? 0.7 : 1) : 0.6 }), el('text', Object.assign({ x, y: y + 21, fill: ink, opacity: up ? 0.86 : 0.7 }, font), h));
     }
     if (up) {
       const r = G.wide ? 21 : 13, low = step(14, 0, s.alt), a = 1 - 0.72 * S.w.cover * (S.w.rain || S.w.snow || S.w.cover > 0.8 ? 1 : 0.4), halo = el('radialGradient', { id: 'nb-h' }), disc = el('radialGradient', { id: 'nb-d', cx: 0.5, cy: 0.42 });
-      [[0, 0.95], [0.16, 0.7], [0.34, 0.3], [0.62, 0.09], [1, 0]].forEach(k => halo.append(el('stop', { offset: k[0], 'stop-color': css(mix([255, 245, 205], [255, 196, 128], low)), 'stop-opacity': k[1] * a })));
-      [[0, '#fffef8'], [0.7, css(mix([255, 250, 226], [255, 226, 168], low))], [1, css(mix([255, 238, 184], [255, 196, 120], low))]].forEach(k => disc.append(el('stop', { offset: k[0], 'stop-color': k[1] }))); defs.append(halo, disc);
-      sunS.append(el('circle', { cx: sx, cy: sy, r: r * 5.6, fill: 'url(#nb-h)', class: 'nb-halo' }), el('circle', { cx: sx, cy: sy, r, fill: 'url(#nb-d)', opacity: S.w.rain || S.w.snow ? 0.42 : 0.45 + 0.55 * a }));
+      [[0, 0.95], [0.16, 0.7], [0.34, 0.3], [0.62, 0.09], [1, 0]].forEach(k => halo.append(el('stop', { offset: k[0], 'stop-color': css(mix(lit ? [255, 222, 130] : [255, 245, 205], [255, 188, 110], low)), 'stop-opacity': k[1] * a })));
+      [[0, '#fff3b8'], [0.45, css(mix([255, 212, 74], [255, 190, 70], low))], [1, css(mix([247, 158, 11], [240, 122, 24], low))]].forEach(k => disc.append(el('stop', { offset: k[0], 'stop-color': k[1] }))); defs.append(halo, disc);
+      sunS.append(el('circle', { cx: sx, cy: sy, r: r * 5.6, fill: 'url(#nb-h)', class: 'nb-halo' }), el('circle', { cx: sx, cy: sy, r, fill: 'url(#nb-d)', stroke: css(lit ? AMBER : UMBER), 'stroke-width': 1.8, opacity: S.w.rain || S.w.snow ? 0.92 : 1 }));
     } else luna(G, S, X, Y, defs);
     // vrhovi, ki se s postaje res vidijo; ime odpade, kjer bi prekrilo besedilo, sončno pot ali sosednje ime
     const used = []; (data.v || []).forEach(([name, m, az]) => {
