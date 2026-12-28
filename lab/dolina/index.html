@@ -8,8 +8,10 @@
 <link rel="preload" href="/lab/dolina/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/cam/cam.css">
 <link rel="stylesheet" href="/lab/dolina/dolina.css">
+<link rel="stylesheet" href="/lab/dolina/kartice.css">
 <script src="/lab/dolina/model.js" defer></script>
 <script src="/lab/dolina/dolina.js" defer></script>
+<script src="/lab/dolina/kartice.js" defer></script>
 <script src="/cam/cam.js" defer></script>
 </head>
 <body>
@@ -53,24 +55,44 @@
   </main>
 </div>
 <div class="ground">
-  <section class="know" aria-labelledby="know-h">
-    <h2 id="know-h">Vredno vedeti</h2>
-    <ul id="know"><li class="wait">Berem opozorila in razmere.</li></ul>
+  <section class="card" aria-labelledby="know-h"><h2 id="know-h">Vredno vedeti</h2><ul class="know" id="know"><li class="wait">Berem opozorila in razmere.</li></ul></section>
+  <section class="quick" id="quick" aria-label="Hitri odgovori za naslednjih 24 ur"><div class="card q"></div><div class="card q"></div><div class="card q"></div></section>
+  <section class="card" aria-labelledby="fc-h">
+    <div class="hd"><h2 id="fc-h">Vremenski obeti</h2><a href="/vreme-recica-ob-savinji/">Podrobna napoved</a></div>
+    <h3>Naslednjih 24 ur</h3><div class="hours" id="hours" tabindex="0" role="region" aria-label="Napoved po urah"></div>
+    <h3>Naslednjih 7 dni</h3><div class="days" id="days"></div>
+    <p class="src">Prvi trije dnevi: temperatura in možnost dežja po modelu MTR. Količina dežja in ostali dnevi: Open-Meteo.</p>
   </section>
-  <div class="pair">
-    <section class="wxcam cam" data-wxcam aria-labelledby="cam-h">
-      <h2 class="vh" id="cam-h">Kamera v Rečici</h2>
-      <div data-wxcam-frame></div>
-      <p class="cap">Kamera v Rečici <span data-wxcam-time></span></p>
+  <section aria-labelledby="st-h"><h2 class="out" id="st-h">Postaja v zadnjih 24 urah</h2><div class="tiles" id="tiles"></div></section>
+  <div class="two">
+    <section class="card radar" aria-labelledby="ra-h">
+      <div class="hd"><h2 id="ra-h">Radar</h2><span class="seg" role="group" aria-label="Območje"><button type="button" data-view="sirok" aria-pressed="true">Slovenija</button><button type="button" data-view="savinja" aria-pressed="false">Dolina</button></span></div>
+      <div class="map" id="map"></div>
+      <div class="play"><button type="button" id="ra-play">Predvajaj zadnjo uro</button><input type="range" id="ra-t" min="0" max="0" value="0" aria-label="Čas radarske slike"><output id="ra-c">–</output></div>
+      <p class="legend" id="ra-l" aria-hidden="true"></p>
+      <p class="src">Padavine: ARSO, EUMETNET OPERA (CC BY 4.0).</p>
     </section>
-    <section class="posts" aria-labelledby="posts-h">
-      <h2 id="posts-h">Zapisi</h2>
-      <div id="posts"></div>
-      <a class="more" href="/blog/">Vsi zapisi</a>
-    </section>
+    <div class="stack">
+      <section class="card wxcam cam" data-wxcam aria-labelledby="cam-h"><div class="hd"><h2 id="cam-h">Kamera v Rečici</h2><span data-wxcam-time></span></div><div data-wxcam-frame></div></section>
+      <section class="card" aria-labelledby="va-h"><div class="hd"><h2 id="va-h">Dolina zdaj</h2><a href="/vodostaj-savinje/">Vodostaj</a></div><div class="valley" id="valley"></div></section>
+    </div>
   </div>
+  <div class="two wide">
+    <section class="card" aria-labelledby="pw-h"><div class="hd"><h2 id="pw-h">Zadnjih 7 dni</h2><a href="/podatki/">Arhiv</a></div><div class="days past" id="past"></div></section>
+    <section class="card" aria-labelledby="mo-h"><h2 id="mo-h">Ta mesec</h2><div id="month"></div></section>
+  </div>
+  <div class="two wide">
+    <section class="card" aria-labelledby="mt-h">
+      <div class="hd"><h2 id="mt-h">Model MTR</h2><span class="seg" role="group" aria-label="Količina"><button type="button" data-q="tmax" aria-pressed="true">Najvišja</button><button type="button" data-q="tmin" aria-pressed="false">Najnižja</button></span></div>
+      <svg id="mtr" role="img" aria-label="Izmerjene temperature in napoved MTR"></svg>
+      <p class="key"><b>izmerjeno</b><b class="f">MTR</b><b class="o">Open-Meteo</b></p><p class="src" id="mtr-s"></p>
+    </section>
+    <section class="card" id="snow-card" aria-labelledby="sn-h"><div class="hd"><h2 id="sn-h">Sneg v dolini</h2><a href="/zima/">MeteoZima</a></div><div id="snow"></div></section>
+  </div>
+  <section class="card" id="cams-card" aria-labelledby="ca-h"><h2 id="ca-h">Pogled po okolici</h2><div class="cams" id="cams"></div><p class="src">Kamere: ARSO.</p></section>
+  <section class="card" aria-labelledby="posts-h"><div class="hd"><h2 id="posts-h">Zapisi</h2><a href="/blog/">Vsi zapisi</a></div><div class="posts" id="posts"></div></section>
   <footer>
-    <p>Meritve: postaja IREICA1, Rečica ob Savinji, 366 m. Napoved: Open-Meteo po urah, prilagojena meritvi in modelu MTR. Opozorila in pretok: ARSO. Črnivec: DRSI.</p>
+    <p>Meritve: postaja IREICA1, Rečica ob Savinji, 366 m. Napoved: Open-Meteo po urah, prilagojena meritvi in modelu MTR. Opozorila, pretok, radar in kamere: ARSO. Črnivec in Gornji Grad: DRSI. Varpolje: sosednja postaja IREICA7.</p>
     <p>Obris grebenov in pot sonca sta izračunana iz višinskega modela Copernicus. Višina je za pregled povečana, oblačnost neba je po napovedi.</p>
     <div class="lab"><span>Poskus v <a href="/lab/">laboratoriju</a>. Nebo za primer:</span>
       <span class="states" role="group" aria-label="Primer neba"><button type="button" data-sky="" aria-pressed="true">Zdaj</button><button type="button" data-sky="vecer" aria-pressed="false">Večer</button><button type="button" data-sky="noc" aria-pressed="false">Noč</button><button type="button" data-sky="dez" aria-pressed="false">Dež</button><button type="button" data-sky="sneg" aria-pressed="false">Sneg</button><button type="button" data-sky="poletje" aria-pressed="false">Poletje</button></span></div>

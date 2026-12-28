@@ -116,11 +116,13 @@
     if (c && c.temp_c != null && now() - ct < 3 * H) add('Črnivec', num(c.temp_c, 1) + NB + '°C na prelazu' + (c.sunki_kmh != null ? ', sunki do ' + num(c.sunki_kmh, 0) + NB + 'km/h' : '') + '. ' + (c.padavine_danes_mm > 0 ? 'Danes je padlo ' + num(c.padavine_danes_mm, 1) + NB + 'mm.' : 'Danes brez padavin.'), 'DRSI, ' + M.clock(ct), '/crnivec/');
     const b = S.obs && age() < 90 && back(24 * H); if (b) { const d = S.obs.metric.temp - b.metric.tempAvg; if (Math.abs(d) >= 2) add((d > 0 ? 'Topleje' : 'Hladneje') + ' kot včeraj', 'Za ' + num(Math.abs(d), 0) + NB + '°C ob istem času. Včeraj je bilo ' + num(b.metric.tempAvg, 1) + NB + '°C.', 'naša postaja', '/podatki/'); }
     const ul = $('know'); if (!L.length) { ul.replaceChildren(h('li', 'wait', S.warn ? 'Ta čas ni opozoril in nič posebnega.' : 'Opozoril ni bilo mogoče prebrati.')); return; }
-    ul.replaceChildren(...L.slice(0, 5).map(r => { const li = h('li'), B = h('b'), a = h('a', '', r[0]); a.href = r[3]; B.append(a); li.append(B, h('span', '', r[1]), h('i', '', r[2])); return li; }));
+    ul.replaceChildren(...L.slice(0, 5).map(r => { const lv = Object.keys(LV).find(k => LV[k] === r[2]), li = h('li', lv ? 'warn ' + lv : ''), B = h('b'), a = h('a', '', r[0]); a.href = r[3]; B.append(a); li.append(B, h('span', '', r[1]), h('i', '', r[2])); return li; }));
     if (!S.warn && S.warnTried) ul.append(h('li', 'wait', 'Opozoril ARSO ni bilo mogoče prebrati.'));
   }
 
-  function draw() { rebuild(); numbers(); sunText(); say(); scene(); curve(); know(); }
+  // skupno stanje za kartice.js (kartice pod prizorom)
+  const X = window.DolinaApp = { S, M, n, h, num, NB, H, API, jget, spline, back, age, dayWord, measured, hrs: () => hrs, draw: null };
+  function draw() { rebuild(); numbers(); sunText(); say(); scene(); curve(); know(); if (X.draw) X.draw(); }
   const quiet = p => p.catch(() => null);
   let lastTry = 0;
   async function loadObs() {
@@ -134,15 +136,16 @@
       later(API + '/hourly', d => { if (d && d.observations) S.hourly = d.observations; }), later(API + '/napoved-om', d => { if (d && d.hourly) S.om = d; }),
       later('/napoved-modela-live.json', d => { if (d && d.days) S.mtr = d.days; }), later(API + '/arso-warning', d => { S.warnTried = 1; if (d && Array.isArray(d.alerts)) S.warn = d; }),
       later(API + '/nowcast?vas=recica', d => { S.near = d; }), later(API + '/crnivec-drsi', d => { if (d) S.pass = d; }),
-      later(API + '/arso-water', d => { const s = (d && d.stations || []).map(x => x.properties || {}).find(x => x.merilno_mesto === 'Nazarje' && x.reka === 'Savinja'); if (s) val('river', num(s.pretok, s.pretok < 100 ? 1 : 0), 'm³/s', /običajni|^$/.test(s.znacilni || '') ? 'v Nazarjah, ' + s.vodostaj + NB + 'cm' : s.znacilni + ', ' + s.vodostaj + NB + 'cm'); else if ($('river').textContent === '–') $('river-s').textContent = 'ni podatka'; }),
+      later(API + '/varpolje-current', d => { if (d && d.current) S.varp = d; }), later(API + '/arso-water', d => { if (d && d.stations) S.water = d.stations.map(x => x.properties || {}); const s = (d && d.stations || []).map(x => x.properties || {}).find(x => x.merilno_mesto === 'Nazarje' && x.reka === 'Savinja'); if (s) val('river', num(s.pretok, s.pretok < 100 ? 1 : 0), 'm³/s', /običajni|^$/.test(s.znacilni || '') ? 'v Nazarjah, ' + s.vodostaj + NB + 'cm' : s.znacilni + ', ' + s.vodostaj + NB + 'cm'); else if ($('river').textContent === '–') $('river-s').textContent = 'ni podatka'; }),
     ]);
+    S.done = 1; draw();
   }
   quiet(jget('/data/horizons.json')).then(d => { S.place = d && d.places.find(p => p.id === 'recica') || null; draw(); });
   quiet(jget('/blog.json')).then(d => { const k = M.dayKey(now()), L = (d || []).filter(p => p.date <= k).sort((a, b) => a.date < b.date ? 1 : -1).slice(0, 3); $('posts').replaceChildren(...(L.length ? L.map(p => { const a = h('a', 'post'); a.href = p.url; const [, m, q] = p.date.split('-').map(Number); a.append(h('strong', '', p.title.replace(/(\d) (°C|h|min|mm|cm|km\/h)(?![a-zčšž])/g, '$1' + NB + '$2').replace(/ –(?=\d)/g, ' −')), h('span', '', q + '. ' + ['januar', 'februar', 'marec', 'april', 'maj', 'junij', 'julij', 'avgust', 'september', 'oktober', 'november', 'december'][m - 1])); return a; }) : [h('p', '', 'Zapisov ni bilo mogoče prebrati.')])); });
   loadObs(); loadSlow();
   setInterval(() => { if (document.hidden) return; loadObs(); }, 6e4); setInterval(() => { if (!document.hidden) loadSlow(); }, 6e5);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && now() - lastTry > 6e4) { loadObs(); loadSlow(); } });
-  let w0 = innerWidth, rz; addEventListener('resize', () => { if (innerWidth === w0) return; w0 = innerWidth; clearTimeout(rz); rz = setTimeout(() => { scene(); curve(); }, 120); });
+  let w0 = innerWidth, rz; addEventListener('resize', () => { if (innerWidth === w0) return; w0 = innerWidth; clearTimeout(rz); rz = setTimeout(() => { scene(); curve(); if (X.draw) X.draw(); }, 120); });
   if (document.fonts) document.fonts.ready.then(() => { scene(); curve(); });
   document.querySelectorAll('[data-sky]').forEach(b => b.addEventListener('click', () => { S.sky = b.dataset.sky; document.querySelectorAll('[data-sky]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); scene(); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }));
 
