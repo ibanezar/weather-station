@@ -1279,7 +1279,7 @@ async function _cronCheckOcene(env) {
 // SG_MAX_AGE_H ne sprožijo nič. Ponoči (SG_TIHO_OD–SG_TIHO_DO) se ne pošilja. Prag-izbire ↔ `step()` v snegofili/snegofili.js (5/15/30 cm).
 // Poleg pravil je izbirna kljukica »sneži kjerkoli v Sloveniji« (`slo: true` na naročnini, lahko brez pravil): obvestilo ob PREHODU iz »nikjer«
 // v »sneži«. Vir je snežna karta ICON-D2 (_snegKarta(), mreža 0,1°, ista kot /zima/snezna-karta/), ne Snegofilov seznam točk: seznam je
-// dnevni posnetek (zima-forecast.yml teče enkrat na dan), karta se obnovi vsakih 30 min. Šteje samo mreža NOTRI v Sloveniji (SG_SLO_MASK) in
+// dnevni posnetek (zima-forecast.yml teče enkrat na dan), karta se obnovi vsake 3 ure. Šteje samo mreža NOTRI v Sloveniji (SG_SLO_MASK) in
 // sneži šele, ko ima vsaj SG_SLO_MIN_CELLS celic vsaj 0,1 cm/h v kateri od naslednjih SG_SLO_HOURS ur (ena celica je lahko šum modela).
 // SG_SLO_MASK je namerna podvojitev obrisa SLO_POLY iz app.js (celice, katerih središče je v obrisu): preverja tools/test_snegofili_alarm.mjs.
 const SG_PUSH_KEY = "push/snegofili-subs.json";
@@ -1295,7 +1295,7 @@ const SG_RESET_FRAC = 0.5;
 const SG_TIHO_OD = 22, SG_TIHO_DO = 7;
 const SG_SLO_MIN_CELLS = 3;            // celic z ≥ 0,1 cm/h v isti uri
 const SG_SLO_HOURS = 3;                // gleda ure, ki pokrijejo naslednje 3 ure
-const SG_SLO_MAX_AGE_MS = 2 * 3600 * 1000;   // karta starejša od tega ne sproži nič
+const SG_SLO_MAX_AGE_MS = 4 * 3600 * 1000;   // karta starejša od tega ne sproži nič (rok karte SK_TTL_MS + ura rezerve)
 const SG_SLO_COOLDOWN_MS = 12 * 3600 * 1000;
 const SG_SLO_CELL_KM2 = 85;            // 0,1° × 0,1° pri 46° N
 const SG_SLO_URL = "https://meteorec.si/zima/snezna-karta/";
@@ -4492,13 +4492,26 @@ async function _cronScoreNapovej(env) {
 // Podatki nosijo svojo geometrijo (lat0, lon0, d, nx, ny), zato je stran ne podvaja.
 const MK_LAT0 = 45.4, MK_LON0 = 13.3, MK_D = 0.1, MK_NY = 16, MK_NX = 35;
 const MK_STEPS = 16, MK_STEP_H = 3;
-const MK_TTL_MS = 30 * 60 * 1000;
+// Vse tri karte (tudi SK_TTL_MS in MK2_TTL_MS) se izdelajo največ na 3 ure (28. 12. 2026): toliko pogosto pride nov tek ICON-D2, Open-Meteo pa
+// šteje vsako točko mreže za svoj klic (560 + 560 + 1008 na izdelavo vseh treh; kvota je 10.000 na dan in 5000 na uro). Prej na 30–60 min: do 78.000 na dan.
+const MK_TTL_MS = 3 * 3600 * 1000;
 // v2: ključ modela je `claef` (do 4. 11. 2026 `arome`); stari predpomnjeni odgovori ga nimajo.
 const MK_KEY = "modeli_karta_v2";
 // Izdelava, pri kateri je kak vir odpovedal (`failed`), ne sme obstati ves TTL: nepopolna karta
-// (npr. samo C-LAEF ob 429 pri Open-Meteo) bi se sicer pol ure postregla vsem.
+// (npr. samo C-LAEF ob 429 pri Open-Meteo) bi se sicer 3 ure postregla vsem.
 const MK_PARTIAL_TTL_MS = 5 * 60 * 1000;
-function _mkFresh(d, ttl) { return !!d && Date.now() - d.generated < ((d.failed && d.failed.length) ? MK_PARTIAL_TTL_MS : ttl); }
+function _mkFresh(d, ttl) {
+  if (!d || !(Date.now() - d.generated < ttl)) return false;
+  return !(d.failed && d.failed.length) || Date.now() - (d.tried || d.generated) < MK_PARTIAL_TTL_MS;
+}
+// Nepopolna izdelava, pri kateri manjka SAMO GeoSphere: polja Open-Meteo se obdržijo do izteka roka in ponovi se le GeoSphere.
+// Prej je vsak ponovni poskus (na 5 min) znova prenesel tudi vso mrežo Open-Meteo.
+function _mkKeep(prev, ttl) {
+  return prev && prev.failed && prev.failed.length === 1 && prev.failed[0] === "geosphere" && Date.now() - prev.generated < ttl ? prev : null;
+}
+// Začetek kart je na skupni 3-urni mreži (0., 3., 6. … ura UTC), da se koraki vseh treh kart ujemajo tudi, če niso izdelane hkrati.
+// Prvi koraki so zato lahko že mimo: odjemalci jih ob nalaganju odrežejo (_mmTrim v app.js, trimPast na straneh).
+function _mkT0(now) { return Math.floor(now / (MK_STEP_H * 3600000)) * MK_STEP_H * 3600000; }
 let _mkInflight = null;
 
 function _mkPoints() {
@@ -4531,6 +4544,10 @@ async function _mkFetchOM(u) {
   let r = null;
   for (let a = 0; a < 3; a++) {
     try { r = await fetch(u, { headers: { "User-Agent": "meteorec-modeli-karta" } }); if (r.ok) return r; } catch (_) { r = null; }
+    if (r && r.status === 429) {   // porabljena urna ali dnevna kvota: čakanje do minute ne pomaga, obiskovalec pa čaka
+      let why = ""; try { why = String((await r.clone().json()).reason || ""); } catch (_) {}
+      if (/hourly|daily|monthly/i.test(why)) throw new Error("open-meteo 429 " + why.slice(0, 80));
+    }
     if (a < 2) await new Promise(res => setTimeout(res, r && r.status === 429 ? _omWaitMs(r.headers, 20000 * (a + 1)) : 1500 * (a + 1)));
   }
   throw new Error("open-meteo " + (r ? r.status : "povezava"));
@@ -4631,12 +4648,14 @@ async function _claefFetch(pts, params, t0, conv, reduce) {
 }
 function _mkClaef(t0, pts) { return _claefFetch(pts, "tp,2t,10fg", t0, _claefP1, _mkReduce); }
 
-async function _mkBuild() {
-  const t0 = Math.ceil(Date.now() / 3600000) * 3600000;
+async function _mkBuild(prev) {
+  const keep = _mkKeep(prev, MK_TTL_MS);
+  const t0 = keep ? keep.t0 : _mkT0(Date.now());
   const pts = _mkPoints();
-  const out = { generated: Date.now(), t0, steps: MK_STEPS, stepH: MK_STEP_H, lat0: MK_LAT0, lon0: MK_LON0, d: MK_D, nx: MK_NX, ny: MK_NY, models: {} };
+  const out = { generated: keep ? keep.generated : Date.now(), tried: Date.now(), t0, steps: MK_STEPS, stepH: MK_STEP_H, lat0: MK_LAT0, lon0: MK_LON0, d: MK_D, nx: MK_NX, ny: MK_NY, models: {} };
   const labels = { icon_d2: "ICON-D2", icon_eu: "ICON-EU", ecmwf_ifs025: "ECMWF IFS", claef: "C-LAEF 1 km" };
-  const [om, ar] = await Promise.allSettled([_mkOpenMeteo(t0, pts), _mkClaef(t0, pts)]);
+  if (keep) Object.assign(out.models, keep.models);
+  const [om, ar] = await Promise.allSettled([keep ? {} : _mkOpenMeteo(t0, pts), _mkClaef(t0, pts)]);
   function pack(label, cells, run) {
     const m = { label, run: run || null, p: [], t: [], g: [] };
     for (let k = 0; k < MK_STEPS; k++) {
@@ -4659,15 +4678,14 @@ async function _modeliKarta(env, ctx) {
   try { cached = await env.COUNTER_KV.get(MK_KEY, "json"); } catch (_) {}
   if (_mkFresh(cached, MK_TTL_MS)) return cached;
   if (!_mkInflight) {
-    _mkInflight = _mkBuild().then(async d => {
+    _mkInflight = _mkBuild(cached).then(async d => {
       try { await env.COUNTER_KV.put(MK_KEY, JSON.stringify(d), { expirationTtl: 6 * 3600 }); } catch (_) {}
       return d;
     }).finally(() => { _mkInflight = null; });
   }
-  // Popolna, a potekla karta se postreže takoj, osvežitev teče v ozadju (prej je obiskovalec ob vsakem
-  // preteku čakal celo izdelavo 560 točk in zavihek je obstal na »Nalagam«). Blokira samo prvi obisk
-  // ali nepopolna karta.
-  if (cached && !(cached.failed && cached.failed.length) && ctx && ctx.waitUntil) {
+  // Shranjena karta se postreže takoj, tudi potekla ali nepopolna, osvežitev teče v ozadju. Blokira samo obisk
+  // brez shranjene karte (do 28. 12. 2026 tudi nepopolna: ob izpadu vira je vsak obiskovalec čakal več minut).
+  if (cached && ctx && ctx.waitUntil) {
     ctx.waitUntil(_mkInflight.catch(() => {}));
     return Object.assign({}, cached, { refreshing: true });
   }
@@ -4683,13 +4701,13 @@ async function _modeliKarta(env, ctx) {
 // Meja sneženja = ničta izoterma − SK_SNOW_LINE_OFFSET_M (namerna podvojitev
 // SNOW_LEVEL_OFFSET_M iz tools/winter_engine.py; preverja test_parity).
 const SK_HOURS = 48;
-const SK_TTL_MS = 30 * 60 * 1000;
+const SK_TTL_MS = MK_TTL_MS;
 const SK_KEY = "sneg_karta_v1";
 const SK_SNOW_LINE_OFFSET_M = 250;
 let _skInflight = null;
 
 async function _skBuild() {
-  const t0 = Math.ceil(Date.now() / 3600000) * 3600000;
+  const t0 = _mkT0(Date.now());
   const pts = _mkPoints();
   const sn = Array.from({ length: SK_HOURS }, () => new Array(pts.length).fill(null));
   const ln = Array.from({ length: SK_HOURS }, () => new Array(pts.length).fill(null));
@@ -4745,8 +4763,8 @@ async function _snegKarta(env, ctx) {
 // izoterma (m). Vse ostalo je trenutna vrednost ob koncu koraka. Model, ki spremenljivke nima
 // (C-LAEF nima ničte izoterme, IFS je nima), vrne null v
 // polju — odjemalec ga za to spremenljivko izklopi in ne izmišlja vrednosti.
-// Ločen KV ključ in daljši rok (MK2_TTL_MS) kot pri osnovni karti: teki modelov se menjajo na 1–3 ure.
-const MK2_TTL_MS = 60 * 60 * 1000;
+// Ločen KV ključ, isti rok kot osnovna karta.
+const MK2_TTL_MS = MK_TTL_MS;
 const MK2_KEY = "modeli_karta2_v2";
 const MK2_VARS = ["w", "d", "c", "m", "e", "z"];
 let _mk2Inflight = null;
@@ -4796,12 +4814,14 @@ async function _mk2OpenMeteo(t0, pts) {
 // Ničte izoterme C-LAEF nima (`snowlmt` je meja sneženja, druga količina): `z` ostane null.
 function _mk2Claef(t0, pts) { return _claefFetch(pts, "10u,10v,tcc,cape,msl", t0, _claefP2, _mk2Reduce); }
 
-async function _mk2Build(t0Hint) {
-  const t0 = t0Hint || Math.ceil(Date.now() / 3600000) * 3600000;
+async function _mk2Build(prev) {
+  const keep = _mkKeep(prev, MK2_TTL_MS);
+  const t0 = keep ? keep.t0 : _mkT0(Date.now());
   const pts = _mkPoints();
-  const out = { generated: Date.now(), t0, steps: MK_STEPS, stepH: MK_STEP_H, lat0: MK_LAT0, lon0: MK_LON0, d: MK_D, nx: MK_NX, ny: MK_NY, models: {} };
+  const out = { generated: keep ? keep.generated : Date.now(), tried: Date.now(), t0, steps: MK_STEPS, stepH: MK_STEP_H, lat0: MK_LAT0, lon0: MK_LON0, d: MK_D, nx: MK_NX, ny: MK_NY, models: {} };
   const labels = { icon_d2: "ICON-D2", icon_eu: "ICON-EU", ecmwf_ifs025: "ECMWF IFS", claef: "C-LAEF 1 km" };
-  const [om, ar] = await Promise.allSettled([_mk2OpenMeteo(t0, pts), _mk2Claef(t0, pts)]);
+  if (keep) Object.assign(out.models, keep.models);
+  const [om, ar] = await Promise.allSettled([keep ? {} : _mk2OpenMeteo(t0, pts), _mk2Claef(t0, pts)]);
   function pack(label, cells, run) {
     const m = { label, run: run || null };
     MK2_VARS.forEach(v => {
@@ -4820,17 +4840,10 @@ async function _mk2Build(t0Hint) {
   return out;
 }
 
-function _mk2Refresh(env) {
+function _mk2Refresh(env, prev) {
   if (!_mk2Inflight) {
     _mk2Inflight = (async () => {
-      // Koraki morajo sovpadati s karto padavin/temperature/sunkov, sicer se ob istem drsniku
-      // prikazujeta dva različna trenutka: prevzemi t0 njene zadnje izdelave (če ni starejša od 5 ur).
-      let t0Hint = null;
-      try {
-        const base = await env.COUNTER_KV.get(MK_KEY, "json");
-        if (base && base.t0 && Date.now() - base.generated < 5 * 3600000) t0Hint = base.t0;
-      } catch (_) {}
-      const d = await _mk2Build(t0Hint);
+      const d = await _mk2Build(prev);   // koraki sovpadajo s karto padavin/temperature/sunkov: obe začneta na mreži _mkT0()
       try { await env.COUNTER_KV.put(MK2_KEY, JSON.stringify(d), { expirationTtl: 6 * 3600 }); } catch (_) {}
       return d;
     })().finally(() => { _mk2Inflight = null; });
@@ -4842,13 +4855,13 @@ async function _modeliKarta2(env, ctx) {
   let cached = null;
   try { cached = await env.COUNTER_KV.get(MK2_KEY, "json"); } catch (_) {}
   if (_mkFresh(cached, MK2_TTL_MS)) return cached;
-  // Izdelava traja 15–60 s (560 točk, ob 429 s čakanjem): popolno, a potekla karto postrežemo takoj
-  // in osvežimo v ozadju; blokira samo prvi obisk ali nepopolna karta.
-  if (cached && !(cached.failed && cached.failed.length) && ctx && ctx.waitUntil) {
-    ctx.waitUntil(_mk2Refresh(env).catch(() => {}));
+  // Izdelava traja 15–60 s (560 točk, ob 429 s čakanjem): shranjeno karto postrežemo takoj
+  // in osvežimo v ozadju; blokira samo obisk brez shranjene karte.
+  if (cached && ctx && ctx.waitUntil) {
+    ctx.waitUntil(_mk2Refresh(env, cached).catch(() => {}));
     return Object.assign({}, cached, { refreshing: true });
   }
-  try { return await _mk2Refresh(env); }
+  try { return await _mk2Refresh(env, cached); }
   catch (e) { if (cached) return Object.assign({}, cached, { stale: true }); throw e; }
 }
 

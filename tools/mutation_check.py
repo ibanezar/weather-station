@@ -178,6 +178,9 @@ MUTACIJE = [
     # ── varovalke javnih vnosov in zimski cevovod (29. 10. 2026) ──────────────
     ("napoved-om: kopija ob izpadu vira [28.12.]", "worker.js", "if (age < OM_KOPIJA_MAX_MS) return send(", "if (false) return send(", "test_napoved_om.mjs"),
     ("napoved-om: največja starost kopije [28.12.]", "worker.js", "const OM_KOPIJA_MAX_MS = 3 * 60", "const OM_KOPIJA_MAX_MS = 30 * 60", "test_napoved_om.mjs"),
+    ("karte: rok 3 ure [28.12.]", "worker.js", "const MK_TTL_MS = 3 * 3600 * 1000;", "const MK_TTL_MS = 30 * 60 * 1000;", "test_karte_kvota.mjs"),
+    ("karte: izpad GeoSphere ne prenese Open-Meteo [28.12.]", "worker.js", 'prev.failed[0] === "geosphere"', 'prev.failed[0] === "x"', "test_karte_kvota.mjs"),
+    ("karte: pretekli koraki odpadejo [28.12.]", "app.js", "const base=f==='p'?m.p[n-1]:null;", "const base=null;", "test_parity.py"),
     ("push: dovoljeni naslovi [29.10.]", "worker.js", 'return u.protocol === "https:" && !u.port && PUSH_HOST_OK.some(r => r.test(u.hostname));', 'return u.protocol === "https:";', "test_worker_abuse.mjs"),
     ("push: omejitev prijav [29.10.]", "worker.js", '"push_sub_rl", 30, 3600', '"push_sub_rl", 3000, 3600', "test_worker_abuse.mjs"),
     ("push: telo ni objekt [29.10.]", "worker.js", 'if (!body || typeof body !== "object") return pj({ error: "Napačni podatki" }, 400);', "", "test_worker_abuse.mjs"),

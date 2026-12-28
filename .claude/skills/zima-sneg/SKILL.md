@@ -100,7 +100,7 @@ pisala »model nikjer ne napoveduje sneženja« -- zdaj »za izbrano uro model n
 
 Ideja po Neurje.si »Snow Map« (sneženje po urah, meja sneženja, skupni novi sneg na eni karti). Izvedba je naša, po vzorcu `/primerjava-modelov/`:
 
-- `worker.js` `/sneg-karta.json` (`_snegKarta()`): mreža 0,1° (ista geometrija kot `MK_*`), **ICON-D2** prek Open-Meteo, urno do +48 h: `sn` (sneženje, enota 0,1 cm), `ln` (meja sneženja, enota 10 m), `z` (višina modelske celice). KV `sneg_karta_v1`, 30 min; endpoint ob klicu ne dela zapisa.
+- `worker.js` `/sneg-karta.json` (`_snegKarta()`): mreža 0,1° (ista geometrija kot `MK_*`), **ICON-D2** prek Open-Meteo, urno do +48 h: `sn` (sneženje, enota 0,1 cm), `ln` (meja sneženja, enota 10 m), `z` (višina modelske celice). KV `sneg_karta_v1`, 3 ure (skupni rok kart, glej skill `modelske-karte`; obvestilo »sneži« zato sprejme karto do 4 ur, `SG_SLO_MAX_AGE_MS`); endpoint ob klicu ne dela zapisa.
 - Meja sneženja = `freezing_level_height` − `SK_SNOW_LINE_OFFSET_M` (250 m) — namerna podvojitev `SNOW_LEVEL_OFFSET_M` iz `winter_engine.py`, preverja `test_parity.konstante_workerja`.
 - `tools/generate_snezna_karta_page.py` piše samo besedilo/FAQ in JS; vse številke se računajo v brskalniku (skupno = vsota ur od zdaj do izbrane ure). Od 21. 12. 2026 ga poganja `zima-forecast.yml` (prej ni bil v nobenem workflowu in prenova z 25. 11. ni bila nikoli objavljena).
 - **Ni uradna napoved in ni višina snežne odeje**; mreža 0,1° ne razloči dolin in pobočij — stran to pove. Brez podlage z imeni krajev in brez zooma (Neurje.si ima C-LAEF 1 km + MapTiler); nadgradnja bi bila Leaflet kot na `/meteogasilec/karta/`.
