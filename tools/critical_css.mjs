@@ -136,6 +136,8 @@ for (const vp of VIEWPORTS) for (const theme of THEMES) for (const mode of MODES
   const page = await ctx.newPage();
   await page.goto(origin + '/', { waitUntil: 'load' });
   await page.waitForTimeout(1500);
+  // Pasico opozoril izriše JS po podatkih, lahko pred celotnim CSS: brez pravil v kritičnem delu je visoka 61 namesto 40 px (CLS 0,066).
+  await page.evaluate(() => { document.getElementById('alerts-wrap').innerHTML = '<div class="alert-ticker"><div class="ticker-label"><svg width="13" height="13"></svg><span>ARSO</span><span class="alert-official">uradno</span></div><div class="ticker-track"><span class="ticker-text">Opozorilo</span></div><button class="ticker-close">×</button></div>'; });
   const keys = await page.evaluate(collect, REACH);
   if (!keys) { console.error('critical_css: style.min.css ni naložen — prekinjeno.'); await browser.close(); server.close(); process.exit(1); }
   keys.forEach(k => needed.add(k));
