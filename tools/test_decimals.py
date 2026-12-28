@@ -76,7 +76,13 @@ def main():
     if set(norm) & set(dot):
         fails += 1
         print("  ✗ emoji je hkrati ikona in krog")
-    print(f"{len(CASES) * 2 + len(norm) + len(dot)} preverjanj, {fails} napak")
+    # velika temperatura ob vlečenju po grafu »Danes«: naslovnica nima osrednje normalizacije, zato mora iti skozi fmt()
+    src = open(os.path.join(ROOT, "app.js"), encoding="utf-8").read()
+    body = src[src.index("function _fcSliderUpdate(){"):src.index("function _fcSliderInit(){")]
+    if body.count("tv.textContent=fmt(") != 3 or body.count("tv.textContent=") != 3:
+        fails += 1
+        print("  ✗ _fcSliderUpdate: velika temperatura ne gre skozi fmt() (decimalna vejica)")
+    print(f"{len(CASES) * 2 + len(norm) + len(dot) + 1} preverjanj, {fails} napak")
     return 1 if fails else 0
 
 

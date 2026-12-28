@@ -2696,7 +2696,7 @@ function _fcSliderUpdate(){
   if(v===0){
     _sliderActive=false;
     if(lbl){lbl.textContent='zdaj';lbl.classList.add('vis');}
-    if(tv&&_liveTemp!==null){tv.textContent=(+_liveTemp).toFixed(1);tv.style.color=_liveTempColor;}
+    if(tv&&_liveTemp!==null){tv.textContent=fmt(_liveTemp);tv.style.color=_liveTempColor;}
     if(iconEl&&_liveIconHtml)iconEl.innerHTML=_liveIconHtml;
   }else if(v>0){
     _sliderActive=true;
@@ -2707,7 +2707,7 @@ function _fcSliderUpdate(){
     const timeStr=(hr<10?'0':'')+hr+':00';
     if(lbl){lbl.textContent=timeStr+' · +'+v+'h';lbl.classList.add('vis');}
     const ht=_anchoredTemps()[idx]??h.temp;
-    if(tv){tv.textContent=ht.toFixed(1);tv.style.color=tempColor(ht);}
+    if(tv){tv.textContent=fmt(ht);tv.style.color=tempColor(ht);}
     if(iconEl)iconEl.innerHTML=_wmoImg(h.wmo,h.isDay,108);
   }else{
     _sliderActive=true;
@@ -2719,7 +2719,7 @@ function _fcSliderUpdate(){
     const timeStr=(hr<10?'0':'')+hr+':00';
     if(lbl){lbl.textContent=timeStr+' · −'+hoursAgo+'h';lbl.classList.add('vis');}
     const temp=obs.metric.tempAvg??obs.metric.temp??null;
-    if(tv){tv.textContent=temp!=null?(+temp).toFixed(1):'—';tv.style.color=temp!=null?tempColor(temp):'var(--muted)';}
+    if(tv){tv.textContent=fmt(temp);tv.style.color=temp!=null?tempColor(temp):'var(--muted)';}
     const condLabel=_getConditionLabelFromObs(obs);
     if(iconEl)iconEl.innerHTML=_condImg(condLabel,108,true);
   }
