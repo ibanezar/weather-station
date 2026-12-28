@@ -17,11 +17,11 @@ fs.writeFileSync(file, src);
 const mod = await import(pathToFileURL(file).href);
 
 const H = 3600000, MIN = 60000, start = Date.UTC(2026, 11, 28, 13, 20), T0 = Date.UTC(2026, 11, 28, 12);
-let now = start, napak = 0, klici = 0, tocke = 0, geo = 0, om = 200, gs = 200, kv = new Map(), ozadje = [];
+let now = start, napak = 0, brezRoka = 0, klici = 0, tocke = 0, geo = 0, om = 200, gs = 200, kv = new Map(), ozadje = [];
 Date.now = () => now;
 const ok = (c, m) => { if (!c) { napak++; console.error('✗ ' + m); } };
 const ure = () => Array.from({ length: 72 }, (_, i) => new Date(Math.floor(now / (24 * H)) * 24 * H + i * H).toISOString().slice(0, 16));
-globalThis.fetch = async x => {
+globalThis.fetch = async (x, init) => {
   const u = String(x), T = ure();
   if (u.includes('api.open-meteo.com')) {
     const q = new URL(u).searchParams, n = q.get('latitude').split(',').length, vars = q.get('hourly').split(','), modeli = q.get('models').split(',');
@@ -32,7 +32,7 @@ globalThis.fetch = async x => {
     vars.forEach(v => (modeli.length > 1 ? modeli.map(m => v + '_' + m) : [v]).forEach(k => { hourly[k] = T.map(() => 1); }));
     return new Response(JSON.stringify(Array.from({ length: n }, () => ({ elevation: 400, hourly }))), { status: 200 });
   }
-  geo++;
+  geo++; if (!(init && init.signal)) brezRoka++;
   if (gs !== 200) return new Response('x', { status: gs });
   const n = u.split('lat_lon=').length - 1, p = {};
   u.match(/parameters=([^&]+)/)[1].split(',').forEach(k => { p[k] = { data: T.map(() => 1) }; });
@@ -83,6 +83,7 @@ now += 6 * MIN; r = await get('/modeli-karta.json'); ok(r.j.refreshing && r.j.mo
 om = 200; now += 6 * MIN; await get('/modeli-karta.json'); r = await get('/modeli-karta.json');
 ok(r.j.models.icon_d2 && !r.j.failed.length, 'po vrnitvi vira je karta popolna');
 
+ok(brezRoka === 0, 'klic GeoSphere ima časovni rok');
 ok(/const SG_SLO_MAX_AGE_MS = 4 \* 3600 \* 1000;/.test(src), 'obvestilo »sneži« sprejme karto do konca njenega roka');
 console.log(napak ? napak + ' napak' : 'Karte in kvota: vse v redu.');
 process.exit(napak ? 1 : 0);
