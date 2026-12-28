@@ -11696,33 +11696,43 @@ async function fetchARSOComparison(){
 // ══════════════════════════════════════════════════════════
 // ── 3. Tekoča vsota padavin glede na normale ───────────────────
 // ══════════════════════════════════════════════════════════
+// Tekoči letni čas: decembra je to zima, ki se je pravkar začela (do 28. 12. 2026 sta kartici decembra kazali prejšnjo).
+function _seasonNow(year,month){
+  const k=(y,m)=>y+'-'+String(m).padStart(2,'0');
+  if(month===12||month<=2){const s=month===12?year:year-1;return{lbl:'Zima '+s+'/'+String(s+1).slice(2),keys:[k(s,12),k(s+1,1),k(s+1,2)]};}
+  const i=Math.floor(month/3)-1,m0=3+3*i;
+  return{lbl:['Pomlad','Poletje','Jesen'][i],keys:[k(year,m0),k(year,m0+1),k(year,m0+2)]};
+}
+// Vsote padavin za mesec, letni čas in leto do danes ter povprečje ISTIH obdobij v prejšnjih letih. V povprečje gre obdobje z vsaj 90 %
+// izmerjenih dni: postaja meri od 7. 11. 2019 in leto 2019 je prej kot »celo« leto zniževalo normo.
+function _precipPeriods(store,now){
+  const Y=now.getFullYear(),M=now.getMonth()+1,p2=n=>String(n).padStart(2,'0'),md=p2(M)+'-'+p2(now.getDate());
+  const mes={},leta={};
+  for(const d in store){const r=store[d]&&store[d].precipTotal;if(r==null)continue;
+    const a=mes[d.slice(0,7)]||(mes[d.slice(0,7)]={s:0,n:0});a.s+=r;a.n++;
+    if(d.slice(5)<=md){const b=leta[d.slice(0,4)]||(leta[d.slice(0,4)]={s:0,n:0});b.s+=r;b.n++;}}
+  const dni=k=>new Date(+k.slice(0,4),+k.slice(5,7),0).getDate();
+  const vsota=keys=>keys.reduce((o,k)=>{const m=mes[k];if(m){o.s+=m.s;o.n+=m.n;}o.d+=dni(k);return o;},{s:0,n:0,d:0});
+  const norma=keys=>{const v=[];for(let i=1;i<=40;i++){const o=vsota(keys.map(k=>(+k.slice(0,4)-i)+k.slice(4)));if(o.n>=.9*o.d)v.push(o.s);}
+    return{norm:v.length?v.reduce((a,b)=>a+b,0)/v.length:null,n:v.length};};
+  const dneh=Math.round((Date.UTC(Y,M-1,now.getDate())-Date.UTC(Y,0,1))/864e5)+1;
+  const pol=Object.keys(leta).filter(y=>+y<Y&&leta[y].n>=.9*dneh).map(y=>leta[y].s);
+  const mk=[Y+'-'+p2(M)],s=_seasonNow(Y,M);
+  return[
+    {lbl:['Jan','Feb','Mar','Apr','Maj','Jun','Jul','Avg','Sep','Okt','Nov','Dec'][M-1],val:vsota(mk).s,...norma(mk)},
+    {lbl:s.lbl,val:vsota(s.keys).s,...norma(s.keys)},
+    {lbl:'Letos (do danes)',val:leta[Y]?leta[Y].s:0,norm:pol.length?pol.reduce((a,b)=>a+b,0)/pol.length:null,n:pol.length},
+  ];
+}
 function buildPrecipNormals(){
   const grid=document.getElementById('pn-grid');
   const upd=document.getElementById('pn-updated');
   if(!grid)return;
   const stored=JSON.parse(localStorage.getItem(LS_KEY)||'{}');
-  const entries=Object.entries(stored).map(([d,v])=>({d,year:+d.slice(0,4),month:+d.slice(5,7),v}));
-  if(entries.length<60){grid.innerHTML='<div style="color:var(--muted);font-size:.78rem">Premalo podatkov za izračun norm.</div>';return;}
-  const now=new Date(),curYear=now.getFullYear(),curMonth=now.getMonth()+1;
-  const dayOfYear=Math.floor((now-new Date(curYear,0,0))/864e5);
-  const season=curMonth<=2||curMonth===12?'Zima':curMonth<=5?'Pomlad':curMonth<=8?'Poletje':'Jesen';
-  const seasonMonths={Zima:[12,1,2],Pomlad:[3,4,5],Poletje:[6,7,8],Jesen:[9,10,11]};
-  const curSM=seasonMonths[season];
-  const years=[...new Set(entries.map(e=>e.year))].filter(y=>y<curYear).sort();
-  const sum=arr=>arr.reduce((s,e)=>s+(e.v.precipTotal||0),0);
-  const curMonTotal=sum(entries.filter(e=>e.year===curYear&&e.month===curMonth));
-  // Use XLSX climatological normals as fallback (better than computed)
-  const xlsxNorm=(typeof XLSX_KLIMA!=='undefined'?XLSX_KLIMA:[]).find(k=>k.m===curMonth);
-  const histMon=years.length>=3?years.map(y=>sum(entries.filter(e=>e.year===y&&e.month===curMonth))).reduce((a,b)=>a+b,0)/years.length:(xlsxNorm?.rain||null);
-  const curSeaTotal=sum(entries.filter(e=>season==='Zima'?((e.year===curYear&&[1,2].includes(e.month))||(e.year===curYear-1&&e.month===12)):(e.year===curYear&&curSM.includes(e.month))));
-  const histSea=years.length?years.map(y=>sum(entries.filter(e=>season==='Zima'?((e.year===y&&[1,2].includes(e.month))||(e.year===y-1&&e.month===12)):(e.year===y&&curSM.includes(e.month))))).reduce((a,b)=>a+b,0)/years.length:null;
-  const curYtd=sum(entries.filter(e=>e.year===curYear));
-  const histYtd=years.length?years.map(y=>sum(entries.filter(e=>e.year===y&&Math.floor((new Date(e.d+'T12:00:00')-new Date(y,0,0))/864e5)<=dayOfYear))).reduce((a,b)=>a+b,0)/years.length:null;
-  const periods=[
-    {lbl:['Jan','Feb','Mar','Apr','Maj','Jun','Jul','Avg','Sep','Okt','Nov','Dec'][curMonth-1],val:curMonTotal,norm:histMon},
-    {lbl:season,val:curSeaTotal,norm:histSea},
-    {lbl:'Letos (do danes)',val:curYtd,norm:histYtd},
-  ];
+  if(Object.keys(stored).length<60){grid.innerHTML='<div style="color:var(--muted);font-size:.78rem">Premalo podatkov za izračun norm.</div>';return;}
+  const now=new Date(),periods=_precipPeriods(stored,now);
+  // Manj kot 3 popolni meseci iste vrste: klimatološka vrednost je boljša od povprečja
+  if(periods[0].n<3)periods[0].norm=(typeof XLSX_KLIMA!=='undefined'?XLSX_KLIMA:[]).find(k=>k.m===now.getMonth()+1)?.rain||null;
   grid.innerHTML='';
   periods.forEach(p=>{
     const pct=p.norm&&p.norm>0?Math.round(p.val/p.norm*100):null;
@@ -11732,7 +11742,7 @@ function buildPrecipNormals(){
     div.innerHTML=`<div class="pn-label">${p.lbl}</div><div class="pn-val ${cls}">${Math.round(p.val)} mm</div><div class="pn-norm">${pct!=null?pct+' % norme ('+Math.round(p.norm)+' mm)':p.norm?'norm. '+Math.round(p.norm)+' mm':'—'}</div><div class="pn-bar-wrap"><div class="pn-bar" style="width:${Math.min(100,pct||0)}%;background:${barCol}"></div></div><div class="pn-caption">${_goalCaption(p,pct,'mm padavin')}</div>`;
     grid.appendChild(div);
   });
-  if(upd)upd.textContent=years.length?years[0]+'–'+(curYear-1)+' ('+years.length+' let)':'—';
+  if(upd)upd.textContent='Povprečje postaje od nov. 2019, samo popolna obdobja';
 }
 
 // Human-readable "goal tracker" caption shared by precip + sunshine accumulators
@@ -11754,8 +11764,7 @@ async function buildSunshineNormals(){
   try{
     const now=new Date(),curYear=now.getFullYear(),curMonth=now.getMonth()+1;
     const pad=n=>String(n).padStart(2,'0');
-    const season=curMonth<=2||curMonth===12?'Zima':curMonth<=5?'Pomlad':curMonth<=8?'Poletje':'Jesen';
-    const seasonMonths={Zima:[12,1,2],Pomlad:[3,4,5],Poletje:[6,7,8],Jesen:[9,10,11]}[season];
+    const season=_seasonNow(curYear,curMonth);
     // Fetch range covers season start (may reach into previous year for winter) through today
     const fetchStartYear=curMonth<=2?curYear-1:curYear;
     const fetchStart=fetchStartYear+'-'+(curMonth<=2?'12-01':'01-01');
@@ -11772,21 +11781,19 @@ async function buildSunshineNormals(){
     const sumWhere=pred=>Object.entries(hoursByDate).filter(([d])=>pred(d)).reduce((s,[,v])=>s+v,0);
 
     const curMonTotal=sumWhere(d=>+d.slice(0,4)===curYear&&+d.slice(5,7)===curMonth);
-    const curSeaTotal=season==='Zima'
-      ?sumWhere(d=>(+d.slice(0,4)===curYear&&[1,2].includes(+d.slice(5,7)))||(+d.slice(0,4)===curYear-1&&+d.slice(5,7)===12))
-      :sumWhere(d=>+d.slice(0,4)===curYear&&seasonMonths.includes(+d.slice(5,7)));
+    const curSeaTotal=sumWhere(d=>season.keys.includes(d.slice(0,7)));
     const curYtd=sumWhere(d=>+d.slice(0,4)===curYear);
 
     const N=OM_SUN_NORMAL; // index 0=jan … 11=dec — Open-Meteo normala (ista metoda kot tekoči podatki, glej definicijo)
     const histMon=N[curMonth-1];
-    const histSea=seasonMonths.reduce((s,m)=>s+N[m-1],0);
+    const histSea=season.keys.reduce((s,k)=>s+N[+k.slice(5)-1],0);
     const daysInCurMonth=new Date(curYear,curMonth,0).getDate();
     const monthsBefore=Array.from({length:curMonth-1},(_,i)=>i);
     const histYtd=monthsBefore.reduce((s,i)=>s+N[i],0)+N[curMonth-1]*(now.getDate()/daysInCurMonth);
 
     const periods=[
       {lbl:['Jan','Feb','Mar','Apr','Maj','Jun','Jul','Avg','Sep','Okt','Nov','Dec'][curMonth-1],val:curMonTotal,norm:histMon},
-      {lbl:season,val:curSeaTotal,norm:histSea},
+      {lbl:season.lbl,val:curSeaTotal,norm:histSea},
       {lbl:'Letos (do danes)',val:curYtd,norm:histYtd},
     ];
     grid.innerHTML='';

@@ -38,6 +38,7 @@ on:
       - 'data/horizons.json'
       - 'tools/test_hod_sonca.mjs'
       - 'tools/test_podrobnosti.py'
+      - 'tools/test_sezonske_vsote.mjs'
       - 'tools/minify_assets.mjs'
       - 'prvo-sonce/**'
       - 'brez-sonca/**'
@@ -87,6 +88,7 @@ on:
       - 'data/horizons.json'
       - 'tools/test_hod_sonca.mjs'
       - 'tools/test_podrobnosti.py'
+      - 'tools/test_sezonske_vsote.mjs'
       - 'tools/minify_assets.mjs'
       - 'prvo-sonce/**'
       - 'brez-sonca/**'
@@ -493,6 +495,8 @@ jobs:
         run: node tools/test_hod_sonca.mjs
       - name: Podrobnosti na naslovnici (trije stolpci, širina grafov, napake kartic)
         run: python3 tools/test_podrobnosti.py
+      - name: Kartici padavin in sončnih ur (tekoča zima, norma samo iz popolnih obdobij)
+        run: node tools/test_sezonske_vsote.mjs
 
       - name: Test nočnega skrivanja kamere (cam/cam.js, višina sonca proti sonce_horizont.py)
         run: python3 tools/test_cam_night.py
