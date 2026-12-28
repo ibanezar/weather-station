@@ -59,6 +59,7 @@ Osnutek, 10. 10. 2026. Pravila z oznako **[potrdi]** sem sklepal iz Filipovih po
 
 **Napake, ki sem jih že naredil (naj se ne ponovijo):**
 
+- »če začne dežiti« → **deževati** (glagola *dežiti* ni).
 - »dež se seštevka« → **sešteva** (glagol *seštevati*).
 - »A zdaj že velika goba je začela …« → »A goba, ki je zdaj velika, je začela …« (red stavkov, brez nepotrebnega »že«).
 - Mešanje ednine in množine pri avtorju (»pripravil sem« in »pripravili smo« v istem odstavku).

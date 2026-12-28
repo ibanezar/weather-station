@@ -7453,7 +7453,7 @@ function _ncRender(){
     // Radar kaže odmeve, dežemer pa nič (in je zrak sorazmerno suh): padavine se verjetno izparijo, preden dosežejo tla (virga), ali pa gre za šibek odmev.
     // Ne trdimo »dežuje«; hero (jasna noč) in plošča si ne smeta nasprotovati. Dežemer je prekucni, zato ob začetku dežja malo zaostaja: besedilo to pove.
     _ncSetBadge('rain','cloud-rain','Radar kaže padavine v zraku'); zdajMm();
-    sub.textContent='Radar ARSO kaže padavine nad vasjo (~'+fm(v.zdajMmh)+' mm/h), a dežemer postaje ne meri nič: v suhem zraku se lahko izparijo, preden dosežejo tla. Če začne dežiti, postaja zaostaja nekaj minut.'+
+    sub.textContent='Radar ARSO kaže padavine nad vasjo (~'+fm(v.zdajMmh)+' mm/h), a dežemer postaje ne meri nič: v suhem zraku se lahko izparijo, preden dosežejo tla. Če začne deževati, postaja zaostaja nekaj minut.'+
       (endI>=0?' Po radarju odmev poneha čez ~'+potek[endI].t+' min.':'');
   }else{
     _ncSetBadge('rain','cloud-rain','Dež nad vasjo'); zdajMm();
