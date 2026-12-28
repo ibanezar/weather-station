@@ -140,6 +140,18 @@ function minifyCss() {
   return hash8(result.styles);
 }
 
+// hod-sonca.js je vpisan neposredno v index.html (med HOD-SONCA:START/END), ker mora biti nebo že v prvem izrisu.
+async function inlineSun() {
+  const min = await minify(readFileSync(join(ROOT, 'hod-sonca.js'), 'utf8'), { compress: { passes: 2 }, mangle: true, format: { comments: false } });
+  const data = JSON.parse(readFileSync(join(ROOT, 'hod-sonca', 'greben.json'), 'utf8'));
+  data.slika = '/hod-sonca/razgled.webp?v=' + hash8(readFileSync(join(ROOT, 'hod-sonca', 'razgled.webp')));
+  const file = join(ROOT, 'index.html'), html = readFileSync(file, 'utf8'), re = /(<!-- HOD-SONCA:START[^>]*-->)[\s\S]*?(<!-- HOD-SONCA:END -->)/;
+  if (!re.test(html)) throw new Error('index.html: manjkata oznaki HOD-SONCA:START/END');
+  const out = html.replace(re, (_, a, b) => `${a}<script>window.HOD_PODATKI=${JSON.stringify(data)};${min.code}</script>${b}`);
+  if (out !== html) writeFileSync(file, out);
+  console.log(`hod-sonca.js → index.html ${min.code.length} B + podatki ${JSON.stringify(data).length} B`);
+}
+
 function patchIndexHtml(jsHash, cssHash) {
   const file = join(ROOT, 'index.html');
   let html = readFileSync(file, 'utf8');
@@ -158,6 +170,7 @@ function patchIndexHtml(jsHash, cssHash) {
   }
 }
 
+await inlineSun();
 const jsHash = await minifyJs();
 const cssHash = minifyCss();
 patchIndexHtml(jsHash, cssHash);
