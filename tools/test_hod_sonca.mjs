@@ -68,4 +68,6 @@ const cam = read('cam/cam.js'), meja = i => +(cam.match(new RegExp(i + ' = (-?\\
 ok(src.includes('> a ? ' + meja('DAWN_ALT_DEG') + ' : ' + meja('DUSK_ALT_DEG') + ')'), 'HodSonca.kamera() in cam/cam.js imata različni meji noči');
 ok(/data-wxcam-frame><\/div>\s*<\/div>\s*<script>window\.HodSonca&&HodSonca\.kamera/.test(htm), 'noč kamere ni določena takoj za kartico kamere');
 ok(htm.indexOf("classList.add('pasica')") > 0 && htm.indexOf("classList.add('pasica')") < htm.indexOf('<body') && /html\.pasica \.wrap\{padding-top:40px\}/.test(htm) && /\.alert-ticker\{[^}]*height:40px/.test(read('style.min.css')), 'prostor za pasico ni rezerviran pred prvim izrisom ali ni enako visok kot pasica');
+ok(/CRITICAL-CSS:START[\s\S]*\.alert-ticker\{[^}]*height:40px[\s\S]*CRITICAL-CSS:END/.test(htm), 'pasica opozoril nima pravil v kritičnem CSS (pred celotnim CSS bi bila višja od rezerviranega prostora)');
+ok(/<footer style="content-visibility:auto/.test(htm), 'noga nima content-visibility: ikoni v njej ob prihodu CSS povečata premik strani');
 console.log(bad ? `${bad} napak od ${n}` : `Vse v redu (${n} preverjanj).`); process.exit(bad ? 1 : 0);
