@@ -63,4 +63,9 @@ ok(/' · napoved'/.test(src) && /' · izmerjeno'/.test(src), 'ura v prizoru mora
 for (const i of ['play', 'pause', 'rotate-cw']) ok(htm.includes('id="i-' + i + '"'), 'v skladu manjka ikona ' + i);
 ok(/html \.hero\.hero-b\.card:hover\{background:(none|0 0)/.test(read('style.min.css')), 'pod miško ovoj hero kartice spet prekrije prizor (.card:hover)');
 ok(/dataset\.t0=_forecastHours\[0\]\.t\.getTime\(\)/.test(read('app.js')) && /dataset\.t0 \+ \(v - 1\) \* H/.test(src), 'sonce in oznaka ure ne bereta iste ure (fc-slider dataset.t0)');
+// premik strani med nalaganjem: noč kamere in prostor za pasico sta znana pred prvim izrisom
+const cam = read('cam/cam.js'), meja = i => +(cam.match(new RegExp(i + ' = (-?\\d+)')) || [])[1];
+ok(src.includes('> a ? ' + meja('DAWN_ALT_DEG') + ' : ' + meja('DUSK_ALT_DEG') + ')'), 'HodSonca.kamera() in cam/cam.js imata različni meji noči');
+ok(/data-wxcam-frame><\/div>\s*<\/div>\s*<script>window\.HodSonca&&HodSonca\.kamera/.test(htm), 'noč kamere ni določena takoj za kartico kamere');
+ok(htm.indexOf("classList.add('pasica')") > 0 && htm.indexOf("classList.add('pasica')") < htm.indexOf('<body') && /html\.pasica \.wrap\{padding-top:40px\}/.test(htm) && /\.alert-ticker\{[^}]*height:40px/.test(read('style.min.css')), 'prostor za pasico ni rezerviran pred prvim izrisom ali ni enako visok kot pasica');
 console.log(bad ? `${bad} napak od ${n}` : `Vse v redu (${n} preverjanj).`); process.exit(bad ? 1 : 0);

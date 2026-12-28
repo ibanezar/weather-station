@@ -474,6 +474,37 @@ def hero_snow_chip_html(meritve, now_utc):
             f'<span class="hs-meta"> · ročna meritev, {dan} ob\u00A0{lt.hour}:{lt.minute:02d}{nov}</span></span>')
 
 
+PASICA_VELJA_MIN = 150     # urni tek (GitHub cron zamuja), nato velja kot brez podatka
+
+
+def pasica_postaja(obs):
+    """Ali bo app.js iz te meritve pokazal pasico: isti pragovi kot checkAlerts() (varuje test_parity)."""
+    m = (obs or {}).get("metric") or {}
+    t, uv, wind = m.get("temp"), (obs or {}).get("uv") or 0, m.get("windSpeed") or 0
+    return (t is not None and (t <= 3 or t >= 35)) or uv >= 8 or wind >= 50
+
+
+def fetch_arso_aktivna():
+    """True, če /arso-warning vrne kakšno opozorilo; ob napaki False (brez rezervacije, kot prej)."""
+    try:
+        req = urllib.request.Request("https://api.meteorec.si/arso-warning?region=SLOVENIA_NORTH-EAST",
+                                     headers={"User-Agent": "meteorec-prerender/1.0"})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            return bool(json.loads(r.read()).get("alerts"))
+    except Exception as e:
+        print(f"ARSO opozorila niso dosegljiva ({e}).", file=sys.stderr)
+        return False
+
+
+def patch_pasica(html, bo, now_utc=None):
+    """Na <html> zapiše, do kdaj (s) naj stran pred prvim izrisom rezervira prostor za pasico opozoril (CLS)."""
+    html = re.sub(r'(<html\b[^>]*?) data-pasica="\d+"', r"\1", html, count=1)
+    if not bo:
+        return html
+    do = int(((now_utc or datetime.now(timezone.utc)) + timedelta(minutes=PASICA_VELJA_MIN)).timestamp())
+    return re.sub(r"<html\b[^>]*", lambda mo: f'{mo.group(0)} data-pasica="{do}"', html, count=1)
+
+
 def patch_hero_snow(html, now_utc=None):
     """Zapiše čip meritve snega v statični HTML (ali ga skrije), da ga JS ne odkrije šele po nalaganju (CLS)."""
     try:
@@ -728,6 +759,8 @@ def main():
 
         if path == INDEX:
             new = patch_hero_snow(new)
+            if live:
+                new = patch_pasica(new, pasica_postaja(obs) or fetch_arso_aktivna())
             stats = build_day_stats(hourly) if hourly else None
             if obs:
                 new = patch_hero(new, obs)

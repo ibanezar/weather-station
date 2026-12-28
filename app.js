@@ -1466,10 +1466,17 @@ function renderStormAutopsy(){
     '<div class="intel-kpis"><div class="intel-kpi"><b>'+recent.rain.toFixed(1)+' mm</b><span>dež 6h</span></div><div class="intel-kpi"><b>'+Math.round(maxGust)+' km/h</b><span>sunek</span></div><div class="intel-kpi"><b>'+Math.round(cape)+'</b><span>CAPE</span></div><div class="intel-kpi"><b>'+(lightning||0)+(lightningDist!=null?' / '+Math.round(lightningDist)+' km':'')+'</b><span>strele</span></div></div>';
 }
 
+// Prostor za pasico je lahko rezerviran že pred prvim izrisom (html.pasica, skripta v <head>). Sprostimo ga šele, ko sta
+// odgovorila oba vira (1 = meritev postaje, 2 = ARSO) in opozoril ni: sicer bi stran skočila gor in spet dol.
+let _pasicaViri=0;
+function _pasicaOdgovor(vir){_pasicaViri|=vir;if(_pasicaViri===3)requestAnimationFrame(_syncAlertBarHeight);}
+setTimeout(()=>_pasicaOdgovor(3),12000);
 function _syncAlertBarHeight(){
   const wrap=document.querySelector('.wrap');
   if(!wrap)return;
   const h=document.getElementById('alerts-wrap')?.offsetHeight||0;
+  if(!h&&_pasicaViri!==3&&document.documentElement.classList.contains('pasica'))return;
+  document.documentElement.classList.remove('pasica');
   // Also exposed as a custom property so other fixed elements can position
   // themselves below the ARSO ticker instead of underneath it.
   document.documentElement.style.setProperty('--ticker-h',h+'px');
@@ -1513,6 +1520,7 @@ function renderAllAlerts(){
   const all=[..._meteoalarmAlerts,..._liveAlerts];
   const seen=new Set();const uniq=all.filter(a=>{if(seen.has(a.title))return false;seen.add(a.title);return true;});
   wrap.innerHTML='';
+  if(uniq.length||_pasicaViri===3)try{localStorage.setItem('wx-pasica',JSON.stringify({t:Date.now(),on:uniq.length>0}));}catch(_){}
   if(!uniq.length){requestAnimationFrame(_syncAlertBarHeight);return;}
   const sevOrder=['a-ma-red','a-ma-orange','a-ma-yellow'];
   const topCls=sevOrder.find(c=>uniq.some(a=>a.cls===c))||uniq[0].cls;
@@ -1750,6 +1758,7 @@ function checkAlerts(obs){
   if(wind>=50)       base.push({cls:'a-wind',icon:'💨',title:'Močan veter — '+wind.toFixed(1)+' km/h',desc:'Zavarujte predmete na prostem.'});
   // Preserve special-tagged alerts (nowcast, user thresholds)
   _liveAlerts=[..._liveAlerts.filter(a=>a._precipNowcast||a._threshold),...base];
+  _pasicaOdgovor(1);
   checkThresholdAlerts(obs);
 }
 
@@ -2278,11 +2287,13 @@ async function fetchMeteoalarm(){
         });
         _meteoalarmAlerts.sort((a,b)=>(b.severe?1:0)-(a.severe?1:0));
       }
+      _pasicaOdgovor(2);
       renderAllAlerts();
       if(_lastBriefObs)evaluateLiveEvent(_lastBriefObs);
       return; // ARSO source succeeded
     }
   }catch(e){console.warn('ARSO warning:',e.name==='AbortError'?'timeout':e.message);}
+  _pasicaOdgovor(2);
 
   // Fallback: MeteoAlarm atom feed via proxy
   try{
