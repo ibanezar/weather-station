@@ -179,3 +179,11 @@ Po referenci IMSS (časovni trak s predvajanjem, klik na točko) in pilulah »Li
 - **Pilula `#live-pill` v vrstici stanja**: zelena do 20 min od zadnje meritve (`_lastObsTime`), jantarna do 90 min (»Zamuda N min«), nato rdeča (»Meritev stara …«); osvežuje se na 30 s. Med nalaganjem in ob napaki je časovnik ne prepiše (`data-fresh="loading|error"`). Prej je vrstica ne glede na starost pisala »V živo«.
 - Preizkus je bil v brskalniku z lažnim odgovorom workerja in Open-Meteo; **živega odgovora Open-Meteo za `past_hours` + `forecast_hours` ni bilo mogoče preveriti** (peskovnik), po deployu preveri klik na karto.
 
+## Poskus »Dolina« v /lab/dolina/ (28. 12. 2026, osnutek)
+
+Predlog popolne prenove: brez kartic, na vrhu pravo obzorje Rečice (`data/horizons.json`) s potjo sonca, pod njim šest meritev, ena krivulja za danes in jutri, »Vredno vedeti«, kamera in zapisi; zavihke nadomesti okno »Vse« z iskanjem. Produkcija je nedotaknjena, stran je `noindex`.
+
+- **Izračuni so v `model.js`** (brez DOM-a), izris in podatki v `dolina.js`, slog je samostojen (`dolina.css`, Instrument Sans, OFL). Test: `tools/test_lab_dolina.mjs` (v `parity.yml`): sonce se s `tools/sonce_horizont.py` ujema na 3 minute, besedilo na nebu ima ob vsaki višini sonca in vremenski kodi vsaj 4,5 : 1.
+- **Krivulja po urah** je Open-Meteo, prilagojen meritvi in dnevnim skrajnostim MTR (`correct()`), da je ista ura povsod enaka. **Točnost te prilagoditve še ni izmerjena**; pred prenosom na naslovnico jo primerjaj s surovim Open-Meteo.
+- Merilo grebenov je povečano (do 15,5 px na stopinjo) in se poleti samodejno zmanjša, da pot sonca ne gre skozi stavek. Nebo je risba po napovedani oblačnosti, ne meritev.
+- Kamera dela samo na `meteorec.si` (CORS), na `localhost` pokaže, da ni na voljo.
