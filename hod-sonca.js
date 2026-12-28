@@ -57,8 +57,11 @@
     c[2] = mix(c[2], [74, 98, 128], 0.5 * clamp(1 - day * 2.5, 0, 1));   // ponoči je nebo ob grebenu malo svetlejše, da se planine ločijo
     return { c, ink, dark: ink === INK, day };
   }
-  // rob sonca in prehojena pot: na svetlem nebu temen jantar (≥ 3 : 1 proti nebu, test_hod_sonca.mjs), na temnem topla bela
-  const AMBER = hex('#8c4200'), UMBER = hex('#6b3000'), CREAM = hex('#fff0c4'), sunEdge = C => { const w = q => Math.min(contrast(q, C.c[1]), contrast(q, C.c[2])); return w(AMBER) >= w(CREAM) ? AMBER : CREAM; };   // ob CREAM je pod njo še UMBER: na srednje sivem nebu se eden od njiju vedno loči
+  // rob sonca in prehojena pot: na svetlem nebu medeno zlata (Filip: »manj saturirano«), na temnejšem se potemni do 3,2 : 1 (test_hod_sonca.mjs), na temnem topla bela
+  const HONEY = hex('#86602f'), UMBER = hex('#4f3716'), CREAM = hex('#fff0c4'), sunEdge = C => {
+    const w = q => Math.min(contrast(q, C.c[1]), contrast(q, C.c[2])); if (w(UMBER) < 3.2 || w(CREAM) > w(UMBER)) return CREAM;   // ob CREAM je pod njo še UMBER: na srednje sivem nebu se eden od njiju vedno loči
+    let q = HONEY; for (let n = 0; n < 30 && w(q) < 3.2; n++) q = mix(q, UMBER, 0.12); return q;
+  };
   // stisnjena višina: nizko sonce in grebeni ostanejo v pravem razmerju, poletno opoldne pa ne splošči planin
   const lift = e => e > 0 ? 40 * Math.log(1 + e / 40) : e, unlift = y => y > 0 ? 40 * (Math.exp(y / 40) - 1) : y;
 
@@ -125,10 +128,10 @@
     const s = S.s, defs = el('defs'), ink = css(S.C.ink), up = s.alt > -1, pts = []; sunS.append(defs);
     for (let m = 0; m <= 1440; m += 4) { const q = sun(d0 + m * 6e4); if (q.alt > -1) pts.push([X(q.az), Y(q.alt), d0 + m * 6e4]); }
     const seg = (a, attr) => { let d = '', on = false; a.forEach(p => { if (hits(G, p[0], p[1])) { on = false; return; } d += (on ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); on = true; }); if (d) sunS.append(el('path', Object.assign({ d, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, attr))); };
-    const sx = X(s.az), sy = Y(s.alt), done = pts.filter(p => p[2] <= S.t), rest = pts.filter(p => p[2] >= S.t), rim = sunEdge(S.C), edge = css(rim), lit = rim === AMBER, pale = S.C.dark ? ink : '#dbe8f2';
+    const sx = X(s.az), sy = Y(s.alt), done = pts.filter(p => p[2] <= S.t), rest = pts.filter(p => p[2] >= S.t), rim = sunEdge(S.C), edge = css(rim), lit = rim !== CREAM, pale = S.C.dark ? ink : '#dbe8f2';
     if (up && done.length > 1) {
       done.push([sx, sy]); const x0 = done[0][0], gr = el('linearGradient', { id: 'nb-p', gradientUnits: 'userSpaceOnUse', x1: x0, x2: Math.max(sx, x0 + 1), y1: 0, y2: 0 }); (lit ? [[0, 0.45], [0.4, 0.85], [1, 1]] : [[0, 0.1], [0.5, 0.55], [1, 1]]).forEach(k => gr.append(el('stop', { offset: k[0], 'stop-color': edge, 'stop-opacity': k[1] }))); defs.append(gr);
-      seg(done, { stroke: lit ? '#ffd873' : css(UMBER), 'stroke-width': lit ? (G.wide ? 10 : 7) : G.wide ? 6 : 5, opacity: lit ? 0.5 : 0.85 }); seg(done, { stroke: 'url(#nb-p)', 'stroke-width': G.wide ? 3 : 2.4 });
+      seg(done, { stroke: lit ? '#ecd6a4' : css(UMBER), 'stroke-width': lit ? (G.wide ? 11 : 8) : G.wide ? 5 : 4, opacity: lit ? 0.5 : 0.85 }); seg(done, { stroke: 'url(#nb-p)', 'stroke-width': G.wide ? 2.6 : 2.2 });
     }
     seg(up ? rest : pts, { stroke: pale, 'stroke-width': G.wide ? 2.4 : 2, 'stroke-dasharray': G.wide ? '.1 9' : '.1 7', opacity: up ? (S.C.dark ? 0.62 : 0.95) : 0.42 });
     const font = { 'font-family': "Inter,'Inter Fallback',sans-serif", 'font-size': G.wide ? 13 : 12, 'font-weight': 600, 'text-anchor': 'middle' }, hrs = sd ? (sd.to - sd.from) / H : 0, every = G.wide ? (hrs > 9 ? 2 : 1) : hrs > 9 ? 4 : 2;
@@ -139,9 +142,9 @@
     }
     if (up) {
       const r = G.wide ? 21 : 13, low = step(14, 0, s.alt), a = 1 - 0.72 * S.w.cover * (S.w.rain || S.w.snow || S.w.cover > 0.8 ? 1 : 0.4), halo = el('radialGradient', { id: 'nb-h' }), disc = el('radialGradient', { id: 'nb-d', cx: 0.5, cy: 0.42 });
-      [[0, 0.95], [0.16, 0.7], [0.34, 0.3], [0.62, 0.09], [1, 0]].forEach(k => halo.append(el('stop', { offset: k[0], 'stop-color': css(mix(lit ? [255, 222, 130] : [255, 245, 205], [255, 188, 110], low)), 'stop-opacity': k[1] * a })));
-      [[0, '#fff3b8'], [0.45, css(mix([255, 212, 74], [255, 190, 70], low))], [1, css(mix([247, 158, 11], [240, 122, 24], low))]].forEach(k => disc.append(el('stop', { offset: k[0], 'stop-color': k[1] }))); defs.append(halo, disc);
-      sunS.append(el('circle', { cx: sx, cy: sy, r: r * 5.6, fill: 'url(#nb-h)', class: 'nb-halo' }), el('circle', { cx: sx, cy: sy, r, fill: 'url(#nb-d)', stroke: css(lit ? AMBER : UMBER), 'stroke-width': 1.8, opacity: S.w.rain || S.w.snow ? 0.92 : 1 }));
+      [[0, 0.95], [0.16, 0.7], [0.34, 0.3], [0.62, 0.09], [1, 0]].forEach(k => halo.append(el('stop', { offset: k[0], 'stop-color': css(mix([250, 230, 178], [246, 204, 152], low)), 'stop-opacity': k[1] * a * 0.85 })));
+      [[0, '#fff6da'], [0.45, css(mix([250, 222, 146], [250, 208, 138], low))], [1, css(mix([238, 192, 104], [236, 168, 98], low))]].forEach(k => disc.append(el('stop', { offset: k[0], 'stop-color': k[1] }))); defs.append(halo, disc);
+      sunS.append(el('circle', { cx: sx, cy: sy, r: r * 5.6, fill: 'url(#nb-h)', class: 'nb-halo' }), el('circle', { cx: sx, cy: sy, r, fill: 'url(#nb-d)', stroke: css(lit ? rim : UMBER), 'stroke-width': 1.2, 'stroke-opacity': 0.8, opacity: S.w.rain || S.w.snow ? 0.92 : 1 }));
     } else luna(G, S, X, Y, defs);
     // vrhovi, ki se s postaje res vidijo; ime odpade, kjer bi prekrilo besedilo, sončno pot ali sosednje ime
     const used = []; (data.v || []).forEach(([name, m, az]) => {
