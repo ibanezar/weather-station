@@ -17,7 +17,7 @@ import generate_seo_pages as seo  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 URL, DIR = "/sneg-1952/", os.path.join(ROOT, "sneg-1952")
-PUBLISHED = MODIFIED = "2026-12-25"
+PUBLISHED = MODIFIED = "2026-12-28"
 OKVIR = (13.33, 45.38, 16.65, 46.92)          # isti kot KARTA_OKVIR v build_sneg_1952_karta.py
 PALETA = ["#c4bb96", "#dee9f3", "#bcd7ee", "#92bfe5", "#629ed7", "#3a77be", "#24529e", "#162c6c"]
 PORO = "https://meteo.arso.gov.si/uploads/probase/www/climate/text/sl/weather_events/vremenske-skrajnosti-slovenija-10dni-nekaj-mesecev.pdf"
