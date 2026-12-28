@@ -214,6 +214,7 @@ Filip je izbral predlog »čez vso širino«: nebo se začne na vrhu strani, gre
 - Od 1280 px je stavek dneva desno na nebu (`#nb-say`), hitri odgovori so pod »Danes« (`"qa met cam"`).
 - Test: `tools/test_hod_sonca.mjs` (v `parity.yml`).
 - **Prizor je vezan na lego glavne ploščice v strani.** Pasica ARSO jo premakne prek `padding-top` na `.wrap`, česar navaden `ResizeObserver` ne vidi: opazujemo `.wrap` z `box:'border-box'`. Novo stvar nad herom preveri s posnetkom telefona, ko se pokaže šele po podatkih. Gumb za temo je del glave (`absolute`, ne `fixed`), pasica in spodnja vrstica sta neprosojni.
+- **Odzivnost:** zapis `--nb-*` na koren preračuna slog vseh ~4400 elementov, risanje platen traja ~200–300 ms pri CPU 4×. Zato `colors()` piše samo ob spremembi, `soon()` riše po izrisu, slika pa ob menjavi zavihka ostane (28. 12. 2026: vrnitev na »Zdaj« 870 → ~450–630 ms, pred hodom sonca ~440). `#alerts-wrap` stoji pred `.wrap`, sicer ga gumb za temo prekrije.
 
 ## Podrobnosti v treh stolpcih (28. 12. 2026)
 

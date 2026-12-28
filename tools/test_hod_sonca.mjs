@@ -52,4 +52,8 @@ const css = read('style.css'), rule = q => (css.split('\n' + q + '{')[1] || '').
 ok(/observe\(wr, \{ box: 'border-box' \}\)/.test(read('hod-sonca.js')) && /querySelector\('\.wrap'\)/.test(read('hod-sonca.js')), 'hod-sonca.js mora spremljati odmik .wrap (box: border-box)');
 ok(rule('.theme-btn').startsWith('position:absolute') && rule('.theme-btn').includes('color:var(--text)'), 'gumb za temo ne sme biti fiksen in mora imeti barvo besedila');
 ok(rule('.alert-ticker').includes('),var(--bg)') && rule('  .app-bottomnav').includes('),var(--bg)'), 'pasica opozoril in spodnja vrstica morata biti neprosojni');
+ok(html.indexOf('id="alerts-wrap"') > 0 && html.indexOf('id="alerts-wrap"') < html.indexOf('<div class="wrap'), 'pasica opozoril mora stati pred .wrap, sicer jo gumb za temo prekrije');
+// odzivnost zavihkov: barve samo ob spremembi, risanje šele po izrisu, slika ostane ob menjavi zavihka
+const src = read('hod-sonca.js');
+ok(/if \(st\.getPropertyValue\('--nb-' \+ k\) !== v\)/.test(src) && /requestAnimationFrame\(\(\) => \{ setTimeout\(/.test(src) && !/last = '';\s*\}/.test(src), 'hod-sonca.js spet zadržuje klik na zavihek (barve na korenu, risanje pred izrisom)');
 console.log(bad ? `${bad} napak od ${n}` : `Vse v redu (${n} preverjanj).`); process.exit(bad ? 1 : 0);
