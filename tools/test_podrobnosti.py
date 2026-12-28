@@ -39,6 +39,7 @@ for css, ime in ((CSS, "style.css"), (MIN, "style.min.css")):
 for ime in ("drawTempChart", "drawRainChart", "drawHourlyProfile"):
     telo = JS[JS.index(f"function {ime}("):][:2600]
     zahtevaj("VW=_chartW(svg," in telo, f"{ime}: graf mora uporabiti širino kartice")
+zahtevaj("d.temp.toFixed(1)+'°C" not in JS and "d.rain.toFixed(2)+' mm" not in JS, "oblaček grafa 24 h: decimalna vejica")
 telo = JS[JS.index("function updateSunArc("):][:1800]
 zahtevaj("A 115 115 0 0 1 '" in telo and "lg" not in re.findall(r"setAttribute\('d'.*", telo)[0], "lok sonca: zastavica velikega loka mora biti 0")
 telo = JS[JS.index("function renderStationMood("):][:1500]
