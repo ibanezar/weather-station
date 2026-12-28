@@ -1,5 +1,35 @@
 [
  {
+  "week_start": "2026-12-21",
+  "week_end": "2026-12-27",
+  "n_days": 7,
+  "headline": "Običajen teden: povprečno 3,7 °C, padavin 12,0 mm.",
+  "lines": [
+   "Najvišja temperatura 8,1 °C (21. decembra), najnižja –1,0 °C (25. decembra).",
+   "Povprečna temperatura 3,7 °C (običajno za ta teden 2,8 °C).",
+   "Padavine 12,0 mm v 4 dneh z dežjem ali snegom (vsaj 0,2 mm), najbolj moker dan 21. decembra (5,9 mm); običajno 21,6 mm.",
+   "2 noči z najnižjo temperaturo ≤ 0 °C.",
+   "Najmočnejši sunek vetra 9 km/h (22. decembra)."
+  ],
+  "novosti": [],
+  "blog": [],
+  "napoved": [
+   "29. decembra: najvišja okoli 10 °C, najnižja okoli –0 °C, zmrzal 60 %",
+   "30. decembra: najvišja okoli 8 °C, najnižja okoli –2 °C, zmrzal 80 %",
+   "31. decembra: najvišja okoli 11 °C, najnižja okoli 10 °C"
+  ],
+  "subject": "Dolina v tednu 21.–27. 12. 2026: običajen teden",
+  "stat": {
+   "tmax": 8.1,
+   "tmin": -1.0,
+   "rain_mm": 12.0,
+   "frost_nights": 2,
+   "t_avg": 3.7,
+   "t_norm": 2.79,
+   "rain_norm_mm": 21.6
+  }
+ },
+ {
   "week_start": "2026-12-14",
   "week_end": "2026-12-20",
   "n_days": 7,
