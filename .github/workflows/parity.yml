@@ -37,6 +37,7 @@ on:
       - 'hod-sonca/**'
       - 'data/horizons.json'
       - 'tools/test_hod_sonca.mjs'
+      - 'tools/test_podrobnosti.py'
       - 'tools/minify_assets.mjs'
       - 'prvo-sonce/**'
       - 'brez-sonca/**'
@@ -85,6 +86,7 @@ on:
       - 'hod-sonca/**'
       - 'data/horizons.json'
       - 'tools/test_hod_sonca.mjs'
+      - 'tools/test_podrobnosti.py'
       - 'tools/minify_assets.mjs'
       - 'prvo-sonce/**'
       - 'brez-sonca/**'
@@ -489,6 +491,8 @@ jobs:
         run: node tools/test_lab_dolina.mjs
       - name: Hod sonca v glavi naslovnice (sonce, luna, berljivost, vpisana koda)
         run: node tools/test_hod_sonca.mjs
+      - name: Podrobnosti na naslovnici (trije stolpci, širina grafov, napake kartic)
+        run: python3 tools/test_podrobnosti.py
 
       - name: Test nočnega skrivanja kamere (cam/cam.js, višina sonca proti sonce_horizont.py)
         run: python3 tools/test_cam_night.py

@@ -213,3 +213,14 @@ Filip je izbral predlog »čez vso širino«: nebo se začne na vrhu strani, gre
 - **Lego platen spreminjaj s `transform`, ne s `top`** (sicer se ob prihodu nowcasta šteje v CLS). Pri lokalnem preizkusu proti živi strani `razgled.webp` streži lokalno: 404 bi se na robu predpomnil za leto dni.
 - Od 1280 px je stavek dneva desno na nebu (`#nb-say`), hitri odgovori so pod »Danes« (`"qa met cam"`).
 - Test: `tools/test_hod_sonca.mjs` (v `parity.yml`).
+
+## Podrobnosti v treh stolpcih (28. 12. 2026)
+
+Filip: »spodaj preveč prostora praznega«. `#more-wrap` ni več niz parov `.g2`/`.insights-row` (raztegnjeni na isto višino) in kartic čez 1820 px, ampak trije stolpci po temah: `#more-zrak`, `#more-podnebje`, `#more-narava` (`.more-col`). Pod 760 px en stolpec, 760–1279 px dva (CSS `columns` znotraj teme), od 1280 px trije drug ob drugem. Višina pri 1920 px: 8203 → ~3700 px.
+
+- **Nova kartica gre v ustrezen `.more-col`, nikoli v par**; ob dodajanju poglej, ali so stolpci približno enako visoki (pri 1280 in 1920 px).
+- Stolpec je širok 350–600 px, čeprav je okno široko: postavitev v kartici naj sledi kartici (`@container (max-width:480px)`, kartice so kontejnerji), ne `@media`.
+- **Grafi 24 h in urni profil** se rišejo v dejanski širini (`_chartW()`), 1 enota = 1 px. Na telefonu ostane 880 px z vlečenjem vstran.
+- Okrasna »vremenska umetnost« je `hidden` (velik prazen okvir brez podatka); vrnitev: odstrani atribut.
+- Popravljeno spotoma: lok Sončnega dneva po poldnevu, ura »05:60«, »Značaj postaje« (napačna imena polj, vedno »Umirjeno«), »0 h« sončnih ur ob izpadu vira, enota pri intenziteti. Vse zaklene `tools/test_podrobnosti.py`.
+- **Ni narejeno:** kartici »Tekoča vsota padavin« in »Tekoči seštevek sončnih ur« decembra pod »Zima« kažeta PREJŠNJO zimo (dec. lani, jan. in feb. letos), ne tekoče; pri sončnih urah lanski december še manjka (prenos se začne 1. 1.), zato je odstotek prenizek.
