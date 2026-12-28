@@ -60,3 +60,8 @@ Pregled `worker.js` je našel javne POST-e brez zaščite; popravljeno, preizkus
 - **Ni narejeno:** časovno neodvisna primerjava skrivnosti (`===` pri Bearer), preverjanje `ts` pri Paddle webhooku (ponovitev ujetega zahtevka;
   Paddle ob ponovnih poskusih morda podpiše znova, zato brez dokaza ne spreminjam), nov atomaren števec (Durable Object).
 
+## `/napoved-om`: shranjena kopija in kvota Open-Meteo (28. 12. 2026)
+
+- **Ugotovljeno:** zahteve prek ameriških vozlišč (DFW, CMH) so dobivale 502, ker worker od Open-Meteo ni dobil napovedi (koda napake prej ni bila vidna; domneva: 429, porabljena kvota); v isti uri sta cron (ICON) in snežna karta podatke dobila. Izpad je torej odvisen od vozlišča: **preizkus iz peskovnika ali GitHub Actions ni dokaz, da napoved ne deluje obiskovalcu v Sloveniji** (in obratno).
+- **Popravek:** `_cronNapovedOm()` na ~15 min shrani odgovor v R2 (`cache/napoved-om.json`), `/napoved-om` ga vrne (do 25 min brez živega klica, ob izpadu vira do 3 h). Glavi `X-Napoved-Vir` (`kopija`, `zivo`, `stara-kopija`) in `X-Napoved-Starost-Min`; ob 502 je razlog v `detail`, `/health` ima `napoved_om` (napaka šele, ko je kopija starejša od ene ure). Test: `tools/test_napoved_om.mjs`.
+- **Kvota brezplačnega Open-Meteo** (docs/api-rate-limiting.md v njihovem repozitoriju): 600 na minuto, 5000 na uro, 10.000 na dan; za Cloudflare Workers se praviloma šteje po workerju, ne po IP. **Teža zahteve = vsota po točkah `max(1, spremenljivke × modeli / 10)`**, zato ena izdelava `/sneg-karta.json` ali `/modeli-karta.json` stane 560, `/modeli-karta2.json` pa 1008. Pri stalnem obisku (TTL 30, 30 in 60 min) je to do ~78.000 na dan: karte lahko same porabijo dnevno kvoto. Nov klic po mreži točk najprej preračunaj po tej formuli.

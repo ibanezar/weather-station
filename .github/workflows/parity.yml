@@ -486,6 +486,9 @@ jobs:
       - name: Test poti meteorec.si/tv-api/ za stran /tv/ (pravi worker.js, lažen fetch)
         run: node tools/test_tv_api.mjs
 
+      - name: Napoved prek strežnika (shranjena kopija ob izpadu Open-Meteo)
+        run: node tools/test_napoved_om.mjs
+
       - name: Test workerja vremenske kamere (cam-worker/worker.js, lažen R2)
         run: node tools/test_cam_worker.mjs
 

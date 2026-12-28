@@ -1211,6 +1211,49 @@ async function _cronVarpoljeSolar(env) {
   if (next) await r2.put(VPS_KEY, JSON.stringify(next), { httpMetadata: { contentType: "application/json" } });
 }
 
+// ── Kopija napovedi za /napoved-om ─────────────────────────
+// Naslovnica in /tv/ bereta napoved prek /napoved-om. Živ klic je odvisen od izhoda vozlišča, zato cron zadnji uspešen
+// odgovor hrani v R2 (en zapis na ~15 min, teža ~1,2 klica); točka ga vrne takoj, ob izpadu vira pa še do 3 h.
+const OM_NAPOVED_URL = "https://api.open-meteo.com/v1/forecast?latitude=46.325779&longitude=14.921137"
+  + "&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,is_day"
+  + "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,uv_index_max,wind_speed_10m_max"
+  + "&timezone=Europe%2FLjubljana&forecast_days=8";
+const OM_KOPIJA_KEY = "cache/napoved-om.json";
+const OM_KOPIJA_OSVEZI_MS = 14 * 60 * 1000;
+const OM_KOPIJA_SVEZA_MS = 25 * 60 * 1000;     // do sem brez živega klica
+const OM_KOPIJA_MAX_MS = 3 * 60 * 60 * 1000;   // ista meja kot shramba v brskalniku (app.js, wx-cu-v1)
+const OM_KOPIJA_JAVI_MS = 60 * 60 * 1000;      // /health javi napako šele, ko kopija zares zastari
+async function _omNapoved(init) {
+  const r = await fetch(OM_NAPOVED_URL, init || {});
+  if (!r.ok) {
+    let why = ""; try { why = String((await r.json()).reason || ""); } catch (_) {}
+    throw new Error("HTTP " + r.status + (why ? ": " + why.slice(0, 120) : ""));
+  }
+  const j = await r.json();
+  if (!j || !j.hourly || !j.daily) throw new Error("neznana oblika");
+  return j;
+}
+async function _omKopija(env) {
+  try {
+    const o = await env?.PHOTOS_R2?.get(OM_KOPIJA_KEY);
+    const k = o ? JSON.parse(await o.text()) : null;
+    return k && k.ts && k.data && k.data.hourly && k.data.daily ? k : null;
+  } catch (_) { return null; }
+}
+async function _cronNapovedOm(env) {
+  const r2 = env?.PHOTOS_R2; if (!r2) return { ok: false, reason: "ni shrambe" };
+  const now = Date.now(), prej = await _omKopija(env), age = prej ? now - prej.ts : Infinity;
+  if (age < OM_KOPIJA_OSVEZI_MS) return true;
+  try {
+    const ctrl = new AbortController(); const tid = setTimeout(() => ctrl.abort(), 15000);
+    const data = await _omNapoved({ signal: ctrl.signal }).finally(() => clearTimeout(tid));
+    await r2.put(OM_KOPIJA_KEY, JSON.stringify({ ts: now, data }), { httpMetadata: { contentType: "application/json" } });
+    return true;
+  } catch (e) {
+    return age < OM_KOPIJA_JAVI_MS ? true : { ok: false, reason: "Open-Meteo " + String((e && e.message) || e) };
+  }
+}
+
 async function _cronCheckOcene(env) {
   const r2 = env?.PHOTOS_R2; if (!r2 || !env.VAPID_PRIVATE) return;
   const hourSI = Number(new Date().toLocaleString("en-GB", { timeZone: "Europe/Ljubljana", hour: "2-digit", hour12: false })) % 24;
@@ -4015,7 +4058,7 @@ async function _cronDispatchGithubWorkflow(env, workflowFile, inputs) {
 // 15 min (ne ob vsakem tiku): ~900 zapisov/dan.
 const CRON_JOBS = {           // ime → največja dovoljena starost zadnjega teka (min)
   thresholds: 20, nowcast: 20, rain_start_stop: 20, fc_thresholds: 20, aurora: 20, crnivec: 20, migrena: 20, nebo: 20, snegofili: 20, ocene: 20,
-  lightning: 20, radar_composite: 20, radar_vrh: 20, icon_cells: 20, varpolje_solar: 20,
+  lightning: 20, radar_composite: 20, radar_vrh: 20, icon_cells: 20, varpolje_solar: 20, napoved_om: 20,
   score_napovej: 30 * 60, dispatch: 30 * 60, rr24h_snapshot: 30 * 60, dispatch_precip: 30 * 60,
 };
 const CRON_BEAT_WRITE_MS = 15 * 60000;
@@ -4858,6 +4901,7 @@ export default {
     ctx.waitUntil(_cronBeat(env, "nebo", () => _cronCheckNebo(env)));          // sam se omeji na večer in enkrat na uro
     ctx.waitUntil(_cronBeat(env, "snegofili", () => _cronCheckSnegofili(env)));   // sam se omeji na dan in enkrat na uro
     ctx.waitUntil(_cronBeat(env, "varpolje_solar", () => _cronVarpoljeSolar(env)));
+    ctx.waitUntil(_cronBeat(env, "napoved_om", () => _cronNapovedOm(env)));    // sam se omeji na ~15 min
     ctx.waitUntil(_cronBeat(env, "ocene", () => _cronCheckOcene(env)));        // sam se omeji na enkrat na uro   // sam se omeji na enkrat na uro
     // Prebujanje LightningLoggerja gre PRED kompozit radarja: je najcenejše od
     // teh opravil (en klic v Durable Object) in edino, katerega izpad pomeni
@@ -4967,23 +5011,23 @@ export default {
 
       // ── /napoved-om ────────────────────────────────────────
       // Rezerva za klic Open-Meteo iz brskalnika (app.js fetchComingUp): ob 429 zaradi omejitve po IP
-      // ostanejo graf na heroju, 7 dni in obeti prazni. URL je STALEN (brez parametrov obiskovalca),
-      // rob ga drži 10 min; odgovor z napako se ne predpomni.
+      // ostanejo graf na heroju, 7 dni in obeti prazni. URL je STALEN (OM_NAPOVED_URL, brez parametrov obiskovalca),
+      // rob živ odgovor drži 10 min; odgovor z napako se ne predpomni.
       if (path === "/napoved-om") {
-        const u = "https://api.open-meteo.com/v1/forecast?latitude=46.325779&longitude=14.921137"
-          + "&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,is_day"
-          + "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,uv_index_max,wind_speed_10m_max"
-          + "&timezone=Europe%2FLjubljana&forecast_days=8";
+        const send = (j, src, ageMin) => new Response(JSON.stringify(j), {
+          headers: { ...CORS_ALLOWED, "Content-Type": "application/json", "Cache-Control": "max-age=300",
+                     "X-Napoved-Vir": src, "X-Napoved-Starost-Min": String(ageMin) }
+        });
+        // Najprej kopija, ki jo osvežuje cron (_cronNapovedOm), šele nato živ klic: ta je odvisen od vozlišča,
+        // prek katerega pride obiskovalec (28. 12. 2026: iz ZDA 502, cron je isti čas delal).
+        const kopija = await _omKopija(env);
+        const age = kopija ? Date.now() - kopija.ts : Infinity;
+        if (age < OM_KOPIJA_SVEZA_MS) return send(kopija.data, "kopija", Math.round(age / 60000));
         try {
-          const r = await fetch(u, { cf: { cacheEverything: true, cacheTtlByStatus: { "200-299": 600, "400-599": 0 } } });
-          if (!r.ok) throw new Error("HTTP " + r.status);
-          const j = await r.json();
-          if (!j || !j.hourly || !j.daily) throw new Error("neznana oblika");
-          return new Response(JSON.stringify(j), {
-            headers: { ...CORS_ALLOWED, "Content-Type": "application/json", "Cache-Control": "max-age=300" }
-          });
+          return send(await _omNapoved({ cf: { cacheEverything: true, cacheTtlByStatus: { "200-299": 600, "400-599": 0 } } }), "zivo", 0);
         } catch (e) {
-          return new Response(JSON.stringify({ error: true, reason: "open_meteo_unreachable" }), {
+          if (age < OM_KOPIJA_MAX_MS) return send(kopija.data, "stara-kopija", Math.round(age / 60000));
+          return new Response(JSON.stringify({ error: true, reason: "open_meteo_unreachable", detail: String((e && e.message) || e).slice(0, 160) }), {
             status: 502, headers: { ...CORS_ALLOWED, "Content-Type": "application/json", "Cache-Control": "no-store" }
           });
         }
