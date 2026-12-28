@@ -1371,6 +1371,25 @@ def hero_lestvice():
 
 
 @test
+def pasica_rezervacija():
+    """Rezerviran prostor za pasico: pragovi pasica_postaja() (Python) ↔ checkAlerts() v app.js; zapis na <html>."""
+    import inject_current_weather as ic
+    src = open(os.path.join(ROOT, "app.js"), encoding="utf-8").read()
+    body = src[src.index("function checkAlerts(obs){"):]
+    body = body[:body.index("\n}\n")]
+    cond = re.findall(r"if\(([^{]*?)\)\s*base\.push", body)
+    assert cond == ["m.temp!=null&&m.temp<=0", "m.temp!=null&&m.temp<=3", "uv>=11", "uv>=8",
+                    "m.temp!=null&&m.temp>=35", "wind>=50"], cond
+    for t, uv, w, bo in [(3, 0, 0, 1), (3.1, 0, 0, 0), (-5, 0, 0, 1), (35, 0, 0, 1), (34.9, 7.9, 49.9, 0),
+                         (20, 8, 0, 1), (20, 0, 50, 1), (None, 0, 0, 0)]:
+        assert bool(ic.pasica_postaja({"metric": {"temp": t, "windSpeed": w}, "uv": uv})) == bool(bo), (t, uv, w)
+    h = '<!DOCTYPE html>\n<html lang="sl" data-theme="dark">\n<head>'
+    on = ic.patch_pasica(h, True)
+    assert re.search(r'<html lang="sl" data-theme="dark" data-pasica="\d{10}">', on), on
+    assert ic.patch_pasica(ic.patch_pasica(on, True), False) == h
+
+
+@test
 def hero_vceraj():
     """Čip »od včeraj« pod temperaturo: predizris (inject_current_weather.py) ↔ besedila in pragovi iz applyYesterdayDelta() v app.js."""
     import inject_current_weather as ic

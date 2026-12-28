@@ -63,6 +63,8 @@ function collect(reach) {
     // po izpeljavi ujemanje po [hidden] ne bi našlo elementa in pravilo, ki ga pokaže, bi manjkalo v kritičnem
     // delu — celoten CSS ga je potem pokazal šele ob prihodu (CLS 0,64 pri počasnem omrežju).
     .replace(/\[hidden\]/g, '')
+    // noč kamere je stanje po uri: kritični CSS mora biti enak, naj nastane podnevi ali ponoči
+    .replace(/:not\(\[data-wxcam-night\]\)/g, '').replace(/\[data-wxcam-night\]/g, '')
     .trim();
   const splitSel = text => { // loči po vejicah zunaj oklepajev
     const out = []; let d = 0, cur = '';

@@ -239,6 +239,8 @@
     igra.id = setTimeout(korak, 60);
   }
   api.predvajaj = predvajaj;
+  // ponoči kamere ni: povej pred prvim izrisom, sicer se mreža ploščic preuredi šele s cam.js (meji sta iz cam/cam.js)
+  api.kamera = () => { const k = document.querySelector('.hb-cam'), n = Date.now(), a = sun(n).alt; if (k && a < (sun(n + 3e5).alt > a ? -3 : -12)) k.dataset.wxcamNight = '1'; };
   const takoj = () => { if (igra) return; if (active()) colors(state()); else delete root.dataset.nebo; soon(); };
   function hook() {
     risi(); const obs = new MutationObserver(takoj), w = (q, o) => { const e = document.querySelector(q); if (e) obs.observe(e, o); };
