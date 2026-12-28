@@ -640,7 +640,7 @@ def build_daily_summaries(observations):
     return out
 
 
-def build_day_stats(observations):
+def build_day_stats(observations, obs=None):
     """Today's high/low/avg temperature + times — Python equivalent of
     applyDayStats() in app.js. "Today" is taken as the most recent
     observation's own local date rather than the build machine's date, so a
@@ -658,15 +658,25 @@ def build_day_stats(observations):
             continue
         local = o.get("obsTimeLocal", "")
         hhmm = local[11:16] if len(local) >= 16 else ""
-        if max_t is None or t > max_t:
-            max_t, max_time = t, hhmm
-        if min_t is None or t < min_t:
-            min_t, min_time = t, hhmm
+        # skrajnosti ure, ne urno povprečje (28. 12. 2026: 8,1 namesto izmerjenih 8,6 °C); isto kot history.json
+        hi = m["tempHigh"] if m.get("tempHigh") is not None else t
+        lo = m["tempLow"] if m.get("tempLow") is not None else t
+        if max_t is None or hi > max_t:
+            max_t, max_time = hi, hhmm
+        if min_t is None or lo < min_t:
+            min_t, min_time = lo, hhmm
         temp_sum += t
         count += 1
         total_rain = max(total_rain, _strip_rain_test_offset(m.get("precipTotal") or 0, today))
     if count == 0:
         return None
+    # trenutna meritev je lahko že zunaj razpona zaključenih ur (kopija _dayExtremes() v app.js)
+    cur, when = ((obs or {}).get("metric") or {}).get("temp"), (obs or {}).get("obsTimeLocal") or ""
+    if cur is not None and when.startswith(today):
+        if cur > max_t:
+            max_t, max_time = cur, when[11:16]
+        if cur < min_t:
+            min_t, min_time = cur, when[11:16]
     return {"high": max_t, "low": min_t, "avg": temp_sum / count,
             "hiTime": max_time, "loTime": min_time, "rain": total_rain}
 
@@ -761,7 +771,7 @@ def main():
             new = patch_hero_snow(new)
             if live:
                 new = patch_pasica(new, pasica_postaja(obs) or fetch_arso_aktivna())
-            stats = build_day_stats(hourly) if hourly else None
+            stats = build_day_stats(hourly, obs) if hourly else None
             if obs:
                 new = patch_hero(new, obs)
                 if obs.get("metric", {}).get("temp") is not None:
