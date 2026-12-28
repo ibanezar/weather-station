@@ -68,6 +68,15 @@ Pregled: temperatura se je na namizju (1440 × 900) začela pri 917 px (ob prvem
 - **Megla**: kadar glavna kartica pravi »Možna megla«, ploščica ne sme reči »Ne« (`_qaFogNow()`), in nikjer ne trdimo »vidljivost dobra«: vidljivosti nihče ne meri.
 - V predizrisanem HTML ni zapečenih meritev brez skripte, ki jih osvežuje (razpon dneva je kazal poletnih 18,2–28,0 °C, dokler se podatki niso naložili): vrednost je »—«.
 
+### Naslovnica čez vso širino (28. 12. 2026)
+
+Filip: »najbolj mi je všeč full width«. Od 1280 px (`html:not([data-mode="simple"])`, konec `style.css`) vsebina ni več omejena na 1160 px, `#tab-current` je mreža 12 stolpcev. Telefon, tablica in preprosti pogled so nespremenjeni.
+
+- **En sam prag, 1280 px**: kritični CSS se gradi pri 1280 px; dodaten prag (npr. 1600) bi manjkal v njem in bi stran skočila.
+- Hero: glavna + Danes | štiri meritve | kamera, ki zapolni višino. Ponoči (`data-wxcam-night`, kamere ni) dva stolpca. Spodaj: relief 7 + (povzetek dneva, Dolina zdaj) 5; radar 6 + radar 3D 6; MTR (`.mtr-home`) 7 + (kamere ARSO, sneg) 5. Mreža je `dense`: **nova kartica brez pravila gre čez vso širino**.
+- Višina reliefa sledi sosednjima karticama (`relief.js` na naslovnici ob spremembi višine riše znova). Razmerje prereza doline ima isti prag 620 px kot izris v `app.js` (`@container`).
+- Drugi zavihki so omejeni na 1440 px (grafi se sicer preveč povečajo).
+
 ### Hero B: ploščice namesto ene škatle (1. 11. 2026)
 
 Filip je hero kartico imel za »veliko zmedo« (pred prvo meritvijo devet blokov petih slogov, podvojene informacije). Izbral je varianto B iz štirih predlogov. Samo videz in razporeditev, id-ji so ostali:
