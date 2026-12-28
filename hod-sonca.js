@@ -80,15 +80,16 @@
     return { t, s, w, C, m, snow: w.snow || !!($('hero-snow') && !$('hero-snow').hidden) };
   }
   function colors(S) {
-    const C = S.C, st = root.style, set = (k, v) => st.setProperty('--nb-' + k, v);
-    root.dataset.nebo = '1'; set('ink', css(C.ink)); set('pill', C.dark ? 'rgb(255 255 255 / .62)' : 'rgb(8 18 28 / .5)'); set('sky', 'linear-gradient(' + css(C.c[0]) + ',' + css(C.c[1]) + ' 60%,' + css(C.c[2]) + ')');
+    const C = S.C, st = root.style, set = (k, v) => { if (st.getPropertyValue('--nb-' + k) !== v) st.setProperty('--nb-' + k, v); };   // vsak zapis na koren preračuna slog cele strani
+    if (!root.dataset.nebo) root.dataset.nebo = '1'; set('ink', css(C.ink)); set('pill', C.dark ? 'rgb(255 255 255 / .62)' : 'rgb(8 18 28 / .5)'); set('sky', 'linear-gradient(' + css(C.c[0]) + ',' + css(C.c[1]) + ' 60%,' + css(C.c[2]) + ')');
   }
 
   function measure() {
     const top = document.querySelector('.hero-top'); if (!top) return null;
     const r = top.getBoundingClientRect(), Y = window.scrollY, W = root.clientWidth, wide = W >= 760, b = r.bottom + Y;
     const rects = [...top.querySelectorAll('#temp-val,.temp-unit-sup,.hero-chips>*,.nb-say,.hero-icon,.condition-badge')].map(e => e.getBoundingClientRect()).filter(q => q.width).map(q => [q.left - 10, q.top + Y - 8, q.right + 10, q.bottom + Y + 6]);
-    return { W, wide, top: r.top + Y, y0: b - (wide ? 62 : 50), HH: Math.round(b + (wide ? 620 : 460)), rects };
+    const c = v => Math.round(v);   // cele pike: drsenje premakne zaokroževanje in po nepotrebnem sproži novo risanje
+    return { W, wide, top: c(r.top + Y), y0: c(b) - (wide ? 62 : 50), HH: c(b) + (wide ? 620 : 460), rects: rects.map(q => q.map(c)) };
   }
   const hits = (G, x, y, p = 0) => G.rects.some(q => x > q[0] - p && x < q[2] + p && y > q[1] - p && y < q[3] + p);
 
@@ -196,7 +197,7 @@
   }
 
   function risi(force) {
-    if (!active()) { if (root.dataset.nebo) { delete root.dataset.nebo; last = ''; } return; }
+    if (!active()) { delete root.dataset.nebo; return; }   // slika ostane na platnu: ob vrnitvi na zavihek je ni treba risati znova
     const S = state(); colors(S); const G = measure(); if (!G) return;
     const key = dayKey(S.t), d0 = midnight(key), sd = sunDay(key, HZ), noon = Math.max(sun(d0 + 12 * H).alt, sun(d0 + 13 * H).alt), a0 = sd ? sun(sd.from).az : 125, a1 = sd ? sun(sd.to).az : 235;
     const k = JSON.stringify([G, Math.floor(S.t / 6e4), S.w, S.snow, !!img, g.devicePixelRatio]); if (!force && k === last) return; last = k;
@@ -205,15 +206,17 @@
     box.style.height = G.HH + 'px'; sky(G, S, X, Y); track(G, S, X, Y, sd, d0); hills(G, S, X, Y, inv); precip(G, S); geo = G;
     const o = $('nb-opis'); if (o) o.textContent = sd ? 'Sonce je danes nad grebenom od ' + clock(sd.from) + ' do ' + clock(sd.to) + '.' : 'Danes sonce ne pride nad greben.';
   }
-  let wait = 0; const soon = () => { if (!wait) wait = requestAnimationFrame(() => { wait = 0; risi(); }); };
+  // barve in vklop takoj, risanje platen šele po izrisu zavihka: sicer klik čaka nanje (28. 12. 2026: vrnitev na »Zdaj« 870 namesto 440 ms pri CPU 4×)
+  let wait = 0; const soon = () => { if (!wait) wait = requestAnimationFrame(() => { setTimeout(() => { wait = 0; risi(); }, 0); }); };
   api.risi = risi; colors(state());
 
   function start() {
     risi(); const I = new Image(); I.decoding = 'async'; I.onload = () => { const c = document.createElement('canvas'); c.width = I.naturalWidth; c.height = I.naturalHeight; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(I, 0, 0); const p = x.getImageData(0, 0, c.width, c.height).data, d = new Uint8Array(c.width * c.height); for (let i = 0; i < d.length; i++) d[i] = p[i * 4]; img = { d, w: c.width, h: c.height }; risi(); }; I.src = data.slika || '/hod-sonca/razgled.webp';
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hook); else hook();
   }
+  const takoj = () => { if (active()) colors(state()); else delete root.dataset.nebo; soon(); };
   function hook() {
-    risi(); const obs = new MutationObserver(soon), w = (q, o) => { const e = document.querySelector(q); if (e) obs.observe(e, o); };
+    risi(); const obs = new MutationObserver(takoj), w = (q, o) => { const e = document.querySelector(q); if (e) obs.observe(e, o); };
     w('#hero-icon', { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] }); w('#tab-current', { attributes: true, attributeFilter: ['class'] }); w('#hero-snow', { attributes: true, attributeFilter: ['hidden'] });
     const say = $('nb-say'), src = $('hb-text'); if (say && src) { const copy = () => { if (src.innerHTML.trim()) say.innerHTML = src.innerHTML; }; copy(); new MutationObserver(() => { copy(); soon(); }).observe(src, { childList: true, characterData: true, subtree: true }); }
     const ro = new ResizeObserver(soon), wr = document.querySelector('.wrap'); if (wr) ro.observe(wr, { box: 'border-box' });   // pasica opozoril spusti stran z odmikom .wrap: velikost elementov ostane ista
