@@ -216,7 +216,7 @@ Filip je izbral predlog »čez vso širino«: nebo se začne na vrhu strani, gre
 - **Sonce in luna** sta na pravem mestu; prvo in zadnje sonce sta geometrija proti `data/horizons.json` (glej skill `sonce-dolina-varpolje`: s postajo ni potrjena). Navpična lestvica je stisnjena (`lift()`), da poletno sonce ostane na nebu.
 - **Imena vrhov samo, če se s postaje res vidijo**: `VRHOVI` v `build_razgled.py`, skript zakrit vrh zavrne. Preval Lipa, Črnivec, Vivodnik, Boskovec in Veliki Rogatec se NE vidijo. Ime odpade tudi, če bi prekrilo pot, uro ali besedilo.
 - **Barva besedila** (`--nb-ink`, `--nb-pill`) je izračunana iz neba (≥ 4,5 : 1, test čez vse ikone in višine sonca). Nov element na nebu uporabi `--nb-ink` ali neprosojno podlago.
-- **Sonce in prehojena pot** imata na svetlem nebu jantarno sredino in temen rob (`sunEdge()`, ≥ 3 : 1 proti nebu za njima; Filip: »sonce je slabo kontrastno«), preostala pot je pikčasta v barvi besedila. Bledo rumena na svetlem nebu ni dovoljena.
+- **Sonce in prehojena pot** sta od 28. 12. 2026 medeno zlata (Filip: »malo preveč saturirano«; prej jantar). Rob `sunEdge()` je na jasnem nebu meden (`HONEY`), na temnejšem se sam potemni do 3,2 : 1 (prej: »sonce je slabo kontrastno«; meja v testu 3 : 1). Preostala pot je pikčasta v barvi besedila. Bledo rumena brez roba na svetlem nebu ni dovoljena.
 - **Lego platen spreminjaj s `transform`, ne s `top`** (sicer se ob prihodu nowcasta šteje v CLS). Pri lokalnem preizkusu proti živi strani `razgled.webp` streži lokalno: 404 bi se na robu predpomnil za leto dni.
 - Od 1280 px je stavek dneva desno na nebu (`#nb-say`), hitri odgovori so pod »Danes« (`"qa met cam"`).
 - Test: `tools/test_hod_sonca.mjs` (v `parity.yml`).
