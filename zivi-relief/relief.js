@@ -376,7 +376,7 @@ else setInterval(() => { if (!document.hidden) measure(); }, 5 * 60e3);
   const g = F && F.pravila;
   if (g) $('rules').textContent = `Megla je sklep iz modela, ne meritev. Narišem jo, kadar je razlika do rosišča pri tleh največ ${g.rosisce_c}\u00a0°C, veter do ${g.veter_kmh}\u00a0km/h in inverzija vsaj ${String(g.inverzija_c).replace('.', ',')}\u00a0°C. Sega do prve modelske plasti, ki je toplejša od dna, zato je narisana meja zgornja ocena. Pragovi še niso preverjeni z opazovanji.`;
   let w = view.w;
-  new ResizeObserver(() => { if (stage.clientWidth && stage.clientWidth !== w) { w = stage.clientWidth; layout(); if (rows.length) paint(true); else choose(mode); } }).observe(stage);
+  new ResizeObserver(() => { if (stage.clientWidth && (stage.clientWidth !== w || compact && Math.abs(stage.clientHeight - view.h) > 2)) { w = stage.clientWidth; layout(); if (rows.length) paint(true); else choose(mode); } }).observe(stage);
   const par = new URLSearchParams(location.search), q = par.get('dan'), k = par.get('kraj');
   if (compact) return measure();
   if (k && k !== 'recica' && document.querySelector(`[data-kraj="${CSS.escape(k)}"]`)) await krajNa(k);

@@ -5286,3 +5286,39 @@ main .subscribe-box .sub-desc{font-size:var(--fs-sm);line-height:1.5}
   .qa-chip .ic{width:.9rem;height:.9rem}
   .qa-pill{letter-spacing:0;padding:2px 4px}
 }
+
+/* ── Naslovnica čez vso širino (28. 12. 2026, Filip) ─────────────────────
+   Od 1280 px vsebina sega od roba do roba, kartice pa se zložijo v 12 stolpcev (en sam prag, ker ga pokrije
+   kritični CSS pri 1280 px). Preprosti pogled, tablica in telefon so nespremenjeni. Meja 2200 px je samo za
+   zelo široke zaslone. */
+@media (min-width:1280px){
+  html:not([data-mode="simple"]) .wrap{max-width:2200px;padding-left:clamp(2rem,2.6vw,4rem);padding-right:clamp(2rem,2.6vw,4rem)}
+  html:not([data-mode="simple"]) header{padding-right:2.6rem}
+  html:not([data-mode="simple"]) .tab-pane:not(#tab-current){max-width:1440px;margin-inline:auto}   /* grafi se sicer preveč povečajo, vrstice so predolge */
+  html:not([data-mode="simple"]) .hero.hero-b{grid-template-columns:minmax(0,1.12fr) minmax(0,.94fr) minmax(0,1.1fr);
+    grid-template-areas:"main met cam" "day met cam" "qa qa qa" "more more more" "foot foot foot" "sc sc sc"}
+  html:not([data-mode="simple"]) .hero.hero-b:has(.hb-cam[data-wxcam-night]){grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);
+    grid-template-areas:"main met" "day met" "qa qa" "more more" "foot foot" "sc sc"}
+  html:not([data-mode="simple"]) .hero-b .hb-cam:not([data-wxcam-night]){display:flex;flex-direction:column}
+  html:not([data-mode="simple"]) .hero-b .hb-cam [data-wxcam-frame]{flex:1;display:flex;flex-direction:column;min-height:0}
+  html:not([data-mode="simple"]) .hero-b .hb-cam .wxcam-frame{flex:1;aspect-ratio:auto;min-height:260px}
+  html:not([data-mode="simple"]) .hero-b .hb-foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(30rem,1fr))}
+  html:not([data-mode="simple"]) .hero-b .sc-bar{justify-content:flex-start;gap:.6rem}
+  html:not([data-mode="simple"]) header .sskj-entry{max-width:none}
+  html:not([data-mode="simple"]) .tab-nav{justify-content:space-between}
+  html:not([data-mode="simple"]) #tab-current.active{grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-flow:row dense}
+  html:not([data-mode="simple"]) #tab-current.active>.day-summary{grid-column:8/13;grid-template-columns:repeat(2,minmax(0,1fr))}
+  html:not([data-mode="simple"]) #tab-current.active>#relief-card{grid-column:1/8;grid-row:span 2}
+  html:not([data-mode="simple"]) #tab-current.active>#valley-card{grid-column:8/13}
+  html:not([data-mode="simple"]) #relief-card{display:flex;flex-direction:column}
+  html:not([data-mode="simple"]) #relief-card .zr-stage{flex:1 0 400px;height:auto;min-height:0}
+  html:not([data-mode="simple"]) .valley-card{container-type:inline-size}
+  @container (max-width:619.98px){html:not([data-mode="simple"]) .hv-body{aspect-ratio:640/190}}   /* isti prag kot pri izrisu prereza v JS (620 px) */
+  html:not([data-mode="simple"]) #tab-current.active>.radar-card,
+  html:not([data-mode="simple"]) #tab-current.active>#radar3d-card{grid-column:span 6}
+  html:not([data-mode="simple"]) .r3-card .relief-foot{grid-template-columns:minmax(0,1fr) auto}
+  html:not([data-mode="simple"]) .r3-card .r3-ctl{grid-column:1/-1}
+  html:not([data-mode="simple"]) #tab-current.active>.mtr-home{grid-column:1/8;grid-row:span 2}
+  html:not([data-mode="simple"]) #tab-current.active>#valcam-card,
+  html:not([data-mode="simple"]) #tab-current.active>#snow-card{grid-column:8/13}
+}
