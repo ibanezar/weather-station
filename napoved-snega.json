@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T02:25:09Z",
+  "generated_at": "2026-12-28T13:43:23Z",
   "model_version": "0.5",
   "trained_at": "2026-11-25T09:18:01Z",
   "in_season": true,
@@ -44,65 +44,65 @@
     {
       "date": "2026-12-30",
       "lead": 2,
-      "p_snow": 0.002,
-      "p_proxy": 0.07,
+      "p_snow": 0.001,
+      "p_proxy": 0.04,
       "basis": "observed",
       "stations": {
-        "Gornji Grad": 0.002,
-        "Luče": 0.007,
-        "Radegunda": 0.015,
-        "Solčava": 0.007
+        "Gornji Grad": 0.001,
+        "Luče": 0.004,
+        "Radegunda": 0.01,
+        "Solčava": 0.004
       },
-      "tavg": 4.7,
+      "tavg": 5.2,
       "prec_mm": 0.1,
       "n_models": 4
     },
     {
       "date": "2026-12-31",
       "lead": 3,
-      "p_snow": 0.009,
-      "p_proxy": 0.02,
+      "p_snow": 0.007,
+      "p_proxy": 0.01,
       "basis": "observed",
       "stations": {
-        "Gornji Grad": 0.009,
-        "Luče": 0.02,
-        "Radegunda": 0.035,
-        "Solčava": 0.022
+        "Gornji Grad": 0.007,
+        "Luče": 0.015,
+        "Radegunda": 0.028,
+        "Solčava": 0.018
       },
-      "tavg": 8.8,
-      "prec_mm": 21.4,
+      "tavg": 8.9,
+      "prec_mm": 18.5,
       "n_models": 4
     },
     {
       "date": "2027-01-01",
       "lead": 4,
-      "p_snow": 0.073,
+      "p_snow": 0.058,
       "p_proxy": 0.12,
       "basis": "observed",
       "stations": {
-        "Gornji Grad": 0.073,
-        "Luče": 0.121,
-        "Radegunda": 0.18,
-        "Solčava": 0.123
+        "Gornji Grad": 0.058,
+        "Luče": 0.099,
+        "Radegunda": 0.152,
+        "Solčava": 0.101
       },
       "tavg": 4.1,
-      "prec_mm": 13.7,
+      "prec_mm": 11.8,
       "n_models": 4
     },
     {
       "date": "2027-01-02",
       "lead": 5,
-      "p_snow": 0.04,
-      "p_proxy": 0.1,
+      "p_snow": 0.042,
+      "p_proxy": 0.11,
       "basis": "observed",
       "stations": {
-        "Gornji Grad": 0.04,
-        "Luče": 0.067,
-        "Radegunda": 0.104,
-        "Solčava": 0.068
+        "Gornji Grad": 0.042,
+        "Luče": 0.07,
+        "Radegunda": 0.11,
+        "Solčava": 0.071
       },
-      "tavg": 4.0,
-      "prec_mm": 8.1,
+      "tavg": 3.4,
+      "prec_mm": 6.8,
       "n_models": 4
     }
   ]
