@@ -201,3 +201,14 @@ Dvoboj vzhoda in zahoda po urah sonca med zimskimi počitnicami (2013–2026 izi
 - **Podatki:** `tools/pocitnice_podatki.mjs` (iz arhiva `/rojstnodnevno-vreme/`, brez omrežja) → `leta.json`; `tools/build_pocitnice_plosci.py` → `strani.webp`, `rob.json` (meja po naseljih, zglajena, na nekaj km natančna). Vreme je ERA5, ne meritev.
 - **Letos:** `tools/pocitnice_napoved.py` (`pocitnice-napoved.yml`, 31. 1.–1. 3.) → `napoved.json`. Dokler ni znanih vseh deset dni, stran zmagovalca ne razglasi. Za novo leto popravi `LETOS` (`pocitnice.js`), `OD`/`DO` (skript), `YEAR` v `check_freshness.py` in po koncu počitnic dodaj sezono v `leta.json` (`DO`, ko arhiv ERA5 seže čez februar).
 - `prizor.js` je čista funkcija stanja (stran, kartica, OG, video). Video: `tools/pocitnice_video.html` + `tools/pocitnice_glasba.sh` (Mendelssohn, Italijanska, Musopen, javna last). Test: `tools/test_pocitnice.mjs` (3 mutacije).
+
+## Sneg leta 1952 (`/sneg-1952/`, 25. 12. 2026)
+
+Hiša, merilna palica in človek izbrane višine v snegu 15. 2. 1952; 292 krajev. Obletnica (75 let) je 15. 2. 2027.
+
+- **Podatki so iz enega vira:** ARSO, Vremenske skrajnosti 1948–2018, 3. del (`tools/build_sneg_1952.py`): 15 krajev ima meritev postaje, drugi samo razpon razreda s karte (umeritev na 21 mestih, 17 od 18 postaj v pravem razredu). Kjer je samo razpon, ga tako tudi napiši; ena številka zanj je izmišljena. Prizor takrat pokaže `PRIKAZ` (približna sredina).
+- `del()` v `sneg.js` prevede delež telesne višine v del telesa; pragovi so naši.
+- **Prizor** (`prizor.js`): 16 sličic hiše pri višinah `VIS`, vmes rob snega določa `prag.webp` (višina snega, ki zakrije točko slike). `KAM` in `LIKA` zapiše `tools/sneg_1952_izris/pakiraj.py`, ročno ju ne popravljaj. Izris: `scena.py` (Blender `bpy`, okoli 40 minut), modela Grab3D in teksture Poly Haven (CC0) niso v repozitoriju.
+- Karta (`karta.webp`, `tools/build_sneg_1952_karta.py`) ima `KARTA_OKVIR`, ki mora biti enak `OKVIR` v generatorju (test).
+- Glasba: Brahms, 3. simfonija, 3. stavek, Češki narodni simfonični orkester (Musopen), javna last (`tools/sneg1952_glasba.sh`). Video: `tools/sneg1952_video.html`.
+- Po spremembi v `sneg-1952/` poženi `tools/generate_sneg1952_page.py`. Test: `tools/test_sneg1952.mjs` (v `parity.yml`), tri mutacije.
