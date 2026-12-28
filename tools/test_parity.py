@@ -1371,6 +1371,29 @@ def hero_lestvice():
 
 
 @test
+def dnevni_razpon():
+    """Najvišja/najnižja danes: _dayExtremes() v app.js ↔ build_day_stats() (skrajnosti ur + trenutna meritev, ne povprečja)."""
+    import inject_current_weather as ic
+    d = "2026-12-28"
+    def ura(h, lo, av, hi):
+        return {"obsTimeLocal": f"{d} {h:02d}:59:00", "metric": {"tempLow": lo, "tempAvg": av, "tempHigh": hi}}
+    base = [ura(8, 1.6, 1.6, 1.6), ura(14, 7.5, 8.1, 8.6), ura(19, 0.7, 0.8, 0.9)]
+    def cur(t, dan=d):
+        return {"obsTimeUtc": f"{dan}T20:49:00", "obsTimeLocal": f"{dan} 20:49:00", "metric": {"temp": t}}
+    cases = [(base, cur(0.4), (8.6, 0.4, "14:59", "20:49")), (base, cur(9.0), (9.0, 0.7, "20:49", "19:59")),
+             (base, cur(3.0), (8.6, 0.7, "14:59", "19:59")), (base, None, (8.6, 0.7, "14:59", "19:59")),
+             (base, cur(-5, "2026-12-27"), (8.6, 0.7, "14:59", "19:59")),
+             (base + [ura(12, None, None, None), ura(16, None, 9.5, None)], None, (9.5, 0.7, "16:59", "19:59"))]
+    f = "[r.maxT,r.minT,...[r.maxTime,r.minTime].map(t=>String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0'))]"
+    got = js("app.js", ["_dayExtremes"], [{"expr": f"(r=>{f})(_dayExtremes({json.dumps(o)},{json.dumps(c)},new Date('{d}T21:00:00')))"}
+                                          for o, c, _ in cases])
+    for (o, c, want), g in zip(cases, got):
+        st = ic.build_day_stats(o, c)
+        check(tuple(g) == want, "dnevni razpon: app.js", f"{g} {want}")
+        check((st["high"], st["low"], st["hiTime"], st["loTime"]) == want, "dnevni razpon: Python", f"{st} {want}")
+
+
+@test
 def pasica_rezervacija():
     """Rezerviran prostor za pasico: pragovi pasica_postaja() (Python) ↔ checkAlerts() v app.js; zapis na <html>."""
     import inject_current_weather as ic

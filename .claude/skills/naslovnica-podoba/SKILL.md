@@ -77,6 +77,13 @@ Filip: »najbolj mi je všeč full width«. Od 1280 px (`html:not([data-mode="si
 - Višina reliefa sledi sosednjima karticama (`relief.js` na naslovnici ob spremembi višine riše znova). Razmerje prereza doline ima isti prag 620 px kot izris v `app.js` (`@container`).
 - Drugi zavihki so omejeni na 1440 px (grafi se sicer preveč povečajo).
 
+### Popravki s telefona ponoči (28. 12. 2026)
+
+- **Dnevni razpon** (hero, povzetek dneva, ploščice) so skrajnosti ur (`tempHigh`/`tempLow`) in trenutna meritev, ne urna povprečja: `_dayExtremes()` ↔ `build_day_stats()`, test `dnevni_razpon`.
+- **Ponoči** je nebo ob grebenu svetlejše (`skyColors`), meglica na planinah temnejša (`hazeC`): brez tega se obris na telefonu ni videl.
+- **Ime vrha** se umakne poti in dejanskim številkam ur (`ure`), ne pasu pod celo potjo: pri 360 px je »Tolsti vrh« sicer odpadel. Preverjaj tudi pri 360 px.
+- **Spodnja vrstica nima maske** (`mask-image` bi naredil prosojno tudi podlago); zabrisan rob je `::after`.
+
 ### Hero B: ploščice namesto ene škatle (1. 11. 2026)
 
 Filip je hero kartico imel za »veliko zmedo« (pred prvo meritvijo devet blokov petih slogov, podvojene informacije). Izbral je varianto B iz štirih predlogov. Samo videz in razporeditev, id-ji so ostali:

@@ -2371,14 +2371,25 @@ async function fetchGoogleAlerts(){
 }
 
 // ── Day stats ─────────────────────────────────────────────
+// Najvišja in najnižja danes: skrajnosti ur (tempHigh/tempLow, kot v zgodovini) in trenutna meritev, ne urna povprečja
+// (28. 12. 2026: »od 0,8 do 8,1 °C« ob izmerjenih 0,4 in 8,6). Python kopija: build_day_stats() (test_parity).
+function _dayExtremes(todayObs,cur,now){
+  const r={maxT:-Infinity,minT:Infinity,maxTime:null,minTime:null};
+  const add=(hi,lo,t)=>{if(t>now)t=now;if(hi>r.maxT){r.maxT=hi;r.maxTime=t;}if(lo<r.minT){r.minT=lo;r.minTime=t;}};
+  todayObs.forEach(o=>{const m=o.metric,av=m.tempAvg??m.temp;if(av!=null)add(m.tempHigh??av,m.tempLow??av,new Date(o.obsTimeLocal.replace(' ','T')));});
+  const ct=cur?.metric?.temp,cd=cur&&new Date(cur.obsTimeUtc);
+  if(ct!=null&&cd&&cd.toDateString()===now.toDateString())add(ct,ct,cd);
+  return r;
+}
 function applyDayStats(observations){
   const today=new Date().toDateString(),todayObs=observations.filter(o=>new Date(o.obsTimeLocal.replace(' ','T')).toDateString()===today);
   if(!todayObs.length)return;
-  let maxT=-Infinity,minT=Infinity,maxTime=null,minTime=null,tempSum=0,tempCount=0;
+  const {maxT,minT,maxTime,minTime}=_dayExtremes(todayObs,_lastBriefObs,new Date());
+  let tempSum=0,tempCount=0;
   // Postaja občasno vrne uro brez meritve (vsa temperaturna polja null, npr.
   // kratek izpad senzorja) — taka ura se izpusti, sicer bi privzeta vrednost
   // 0 postala dnevni minimum poleti.
-  todayObs.forEach(o=>{const temp=o.metric.tempAvg??o.metric.temp;if(temp==null)return;const t=new Date(o.obsTimeLocal.replace(' ','T'));if(temp>maxT){maxT=temp;maxTime=t;}if(temp<minT){minT=temp;minTime=t;}tempSum+=temp;tempCount++;});
+  todayObs.forEach(o=>{const temp=o.metric.tempAvg??o.metric.temp;if(temp==null)return;tempSum+=temp;tempCount++;});
   if(!tempCount)return;
   const totalRain=todayObs.reduce((mx,o)=>Math.max(mx,o.metric.precipTotal??0),0);
   set('day-high',fmt(maxT,1));set('day-low',fmt(minT,1));set('day-rain',fmt(totalRain,1));set('day-avg',fmt(tempSum/tempCount,1));
@@ -3314,6 +3325,7 @@ function applyObs(obs){
   generateWhyWeather(obs);
   fetchDailyMicroclimateFingerprint(obs);
   _lastBriefObs=obs;
+  if(_hourlyObs?.length&&m.temp!=null&&(m.temp<_hsc.tmin||m.temp>_hsc.tmax))applyDayStats(_hourlyObs);
   buildTicker();
   checkAIPredAccuracy(m.temp);
   renderDailyAlmanac(obs);

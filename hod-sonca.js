@@ -54,6 +54,7 @@
     // besedilo leži na zgornjih dveh tretjinah: izberi boljšo barvo besedila, nato nebo premakni do kontrasta 5 : 1
     const worst = ink => Math.min(contrast(ink, c[0]), contrast(ink, c[1])), ink = worst(INK) >= worst(WHITE) ? INK : WHITE, to = ink === INK ? WHITE : [0, 0, 0];
     for (let n = 0; n < 40 && worst(ink) < 5; n++) c = c.map((x, j) => j < 2 ? mix(x, to, 0.04) : x);
+    c[2] = mix(c[2], [74, 98, 128], 0.5 * clamp(1 - day * 2.5, 0, 1));   // ponoči je nebo ob grebenu malo svetlejše, da se planine ločijo
     return { c, ink, dark: ink === INK, day };
   }
   // rob sonca in prehojena pot: na svetlem nebu temen jantar (≥ 3 : 1 proti nebu, test_hod_sonca.mjs), na temnem topla bela
@@ -131,9 +132,10 @@
     }
     seg(up ? rest : pts, { stroke: pale, 'stroke-width': G.wide ? 2.4 : 2, 'stroke-dasharray': G.wide ? '.1 9' : '.1 7', opacity: up ? (S.C.dark ? 0.62 : 0.95) : 0.42 });
     const font = { 'font-family': "Inter,'Inter Fallback',sans-serif", 'font-size': G.wide ? 13 : 12, 'font-weight': 600, 'text-anchor': 'middle' }, hrs = sd ? (sd.to - sd.from) / H : 0, every = G.wide ? (hrs > 9 ? 2 : 1) : hrs > 9 ? 4 : 2;
+    const ure = [];
     if (sd) for (let h = 0; h < 24; h += every) {
       const q = sun(d0 + h * H), x = X(q.az), y = Y(q.alt); if (!visible(q, HZ) || Y(at(RIDGE, q.az)) - y < 30 || hits(G, x, y, 6) || hits(G, x, y + 20, 8) || (up && Math.hypot(x - sx, y - sy) < (G.wide ? 46 : 34))) continue;
-      sunS.append(el('circle', { cx: x, cy: y, r: G.wide ? 3.6 : 3, fill: up && d0 + h * H <= S.t ? edge : pale, opacity: up ? (S.C.dark && d0 + h * H > S.t ? 0.7 : 1) : 0.6 }), el('text', Object.assign({ x, y: y + 21, fill: ink, opacity: up ? 0.86 : 0.7 }, font), h));
+      ure.push([x, y]); sunS.append(el('circle', { cx: x, cy: y, r: G.wide ? 3.6 : 3, fill: up && d0 + h * H <= S.t ? edge : pale, opacity: up ? (S.C.dark && d0 + h * H > S.t ? 0.7 : 1) : 0.6 }), el('text', Object.assign({ x, y: y + 21, fill: ink, opacity: up ? 0.86 : 0.7 }, font), h));
     }
     if (up) {
       const r = G.wide ? 21 : 13, low = step(14, 0, s.alt), a = 1 - 0.72 * S.w.cover * (S.w.rain || S.w.snow || S.w.cover > 0.8 ? 1 : 0.4), halo = el('radialGradient', { id: 'nb-h' }), disc = el('radialGradient', { id: 'nb-d', cx: 0.5, cy: 0.42 });
@@ -144,7 +146,7 @@
     // vrhovi, ki se s postaje res vidijo; ime odpade, kjer bi prekrilo besedilo, sončno pot ali sosednje ime
     const used = []; (data.v || []).forEach(([name, m, az]) => {
       const x = X(az), y = Y(at(RIDGE, az)), label = name + ' ' + m + ' m', half = label.length * 3.1 + 6, b = [x - half, y - 32, x + half, y - 8], over = (px, py) => px > b[0] - 6 && px < b[2] + 6 && py > b[1] - 8 && py < b[3] + 8;
-      if (b[0] < 6 || b[2] > G.W - 6 || pts.some(p => over(p[0], p[1]) || over(p[0], p[1] + 20)) || (up && over(clamp(sx, b[0], b[2]), sy) && Math.abs(sx - x) < half + 30) || used.some(u => b[0] < u[2] + 10 && b[2] > u[0] - 10) || G.rects.some(q => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1])) return;
+      if (b[0] < 6 || b[2] > G.W - 6 || pts.some(p => over(p[0], p[1])) || ure.some(p => b[0] < p[0] + 12 && b[2] > p[0] - 12 && b[1] < p[1] + 23 && b[3] > p[1]) || (up && over(clamp(sx, b[0], b[2]), sy) && Math.abs(sx - x) < half + 30) || used.some(u => b[0] < u[2] + 10 && b[2] > u[0] - 10) || G.rects.some(q => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1])) return;
       used.push(b); sunS.append(el('path', { d: 'M' + x.toFixed(1) + ' ' + (y - 1).toFixed(1) + 'v-9', stroke: ink, 'stroke-width': 1, opacity: 0.6 }), el('text', Object.assign({}, font, { x, y: y - 15, fill: ink, 'font-size': 12, 'font-weight': 500, opacity: 0.88 }), label));
     });
     if (sd) [[sd.from, 'prvo sonce '], [sd.to, 'zadnje sonce ']].forEach(q => { const x = clamp(X(sun(q[0]).az), G.wide ? 72 : 42, G.W - (G.wide ? 72 : 46)), t = el('text', Object.assign({ x, y: G.y0 + (G.wide ? 45 : 22), fill: '#f0f6f2' }, font), G.wide ? q[1] + clock(q[0]) : q[1]); if (!G.wide) t.append(el('tspan', { x, dy: 16 }, clock(q[0]))); txt.append(t); });   // na telefonu v dveh vrsticah: vmes stoji gumb
@@ -161,7 +163,7 @@
     const dpr = Math.min(2, g.devicePixelRatio || 1), hh = Math.ceil(G.k * lift(14.2)) + 8, low = Math.ceil(G.k * 1.5), h = hh + low, W = G.W, c = hillC, y1 = G.y0 - hh, s = S.s, C = S.C, day = clamp((s.alt + 7) / 13, 0, 1), clear = 1 - 0.8 * S.w.cover * S.w.cover - (S.w.fog ? 0.35 : 0);
     c.width = W * dpr; c.height = h * dpr; c.style.cssText = 'transform:translateY(' + y1 + 'px);width:' + W + 'px;height:' + h + 'px'; const x = c.getContext('2d'); x.scale(dpr, dpr);
     const P = new Path2D(), line = new Path2D(), sx0 = G.wide ? 2 : 1.5; for (let i = -2; i <= W + 2; i += sx0) { const y = Y(at(RIDGE, inv(i))) - y1; i < 0 && i < -1 ? (P.moveTo(i, y), line.moveTo(i, y)) : (P.lineTo(i, y), line.lineTo(i, y)); } P.lineTo(W + 4, h); P.lineTo(-4, h); P.closePath();
-    const summer = 0.5 - 0.5 * Math.cos((S.m - 0.5) / 6 * Math.PI), warm = mix([255, 244, 222], [255, 178, 112], step(16, 0, s.alt)), sunI = 1.5 * clear * step(-2, 5, s.alt), hazeC = mix(C.c[2], C.c[1], 0.35), hazeS = mix(hazeC, warm, 0.6 * clear * step(-6, 2, s.alt)), dist = S.w.fog ? 2.6 : S.w.rain || S.w.snow ? 5 : 11;
+    const summer = 0.5 - 0.5 * Math.cos((S.m - 0.5) / 6 * Math.PI), warm = mix([255, 244, 222], [255, 178, 112], step(16, 0, s.alt)), sunI = 1.5 * clear * step(-2, 5, s.alt), hazeC = mix(mix(C.c[2], C.c[1], 0.35), [6, 11, 18], 0.62 * clamp(1 - C.day * 2.5, 0, 1)), hazeS = mix(hazeC, warm, 0.6 * clear * step(-6, 2, s.alt)), dist = S.w.fog ? 2.6 : S.w.rain || S.w.snow ? 5 : 11;
     const amb = mix([0.17, 0.24, 0.36], [0.62, 0.7, 0.78], day), woods = mix([62, 80, 62], [50, 92, 54], summer), field = mix([140, 138, 96], [122, 152, 80], summer), snowC = [226, 234, 244];
     let foot = mix(woods.map((v, i) => v * (amb[i] + 0.3 * sunI)), hazeC, 0.08);
     if (img) {

@@ -70,4 +70,5 @@ ok(/data-wxcam-frame><\/div>\s*<\/div>\s*<script>window\.HodSonca&&HodSonca\.kam
 ok(htm.indexOf("classList.add('pasica')") > 0 && htm.indexOf("classList.add('pasica')") < htm.indexOf('<body') && /html\.pasica \.wrap\{padding-top:40px\}/.test(htm) && /\.alert-ticker\{[^}]*height:40px/.test(read('style.min.css')), 'prostor za pasico ni rezerviran pred prvim izrisom ali ni enako visok kot pasica');
 ok(/CRITICAL-CSS:START[\s\S]*\.alert-ticker\{[^}]*height:40px[\s\S]*CRITICAL-CSS:END/.test(htm), 'pasica opozoril nima pravil v kritičnem CSS (pred celotnim CSS bi bila višja od rezerviranega prostora)');
 ok(/<footer style="content-visibility:auto/.test(htm), 'noga nima content-visibility: ikoni v njej ob prihodu CSS povečata premik strani');
+ok(!/\.app-bottomnav\{[^}]*mask-image/.test(read('style.css')), 'maska cele spodnje vrstice: skoznjo proseva kartica');
 console.log(bad ? `${bad} napak od ${n}` : `Vse v redu (${n} preverjanj).`); process.exit(bad ? 1 : 0);
