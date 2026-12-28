@@ -1,5 +1,5 @@
 // Poskus /lab/dolina/: sonce proti tools/sonce_horizont.py, kontrast neba, krivulja, stavek in povezave.
-import fs from 'node:fs'; import path from 'node:path'; import { execFileSync } from 'node:child_process'; import assert from 'node:assert/strict'; import { fileURLToPath } from 'node:url';
+import fs from 'node:fs'; import { createHash } from 'node:crypto'; import path from 'node:path'; import { execFileSync } from 'node:child_process'; import assert from 'node:assert/strict'; import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'); process.chdir(root);
 await import('../lab/dolina/model.js'); const M = globalThis.Dolina;
 const places = JSON.parse(fs.readFileSync('data/horizons.json', 'utf8')).places, recica = places.find(p => p.id === 'recica');
@@ -43,4 +43,7 @@ for (const c of [0, 1, 2, 3, 45, 48, 51, 55, 57, 61, 63, 65, 66, 67, 71, 73, 75,
 const html = fs.readFileSync('lab/dolina/index.html', 'utf8'), js = ['dolina', 'kartice', 'model'].map(f => fs.readFileSync(`lab/dolina/${f}.js`, 'utf8')).join('\n'); assert.match(html, /noindex/); assert(!/indoor|tempinf/i.test(html + js)); assert(!/workers\.dev/.test(html + js));
 const links = new Set([...html.matchAll(/href="(\/[^"#?]*)"/g), ...js.matchAll(/'(\/[a-z0-9-]+(?:\/[a-z0-9-]+)*\/?(?:\.html)?)'/g)].map(m => m[1])); links.delete('/'); links.delete('/icons/weather/'); let ok = 0;
 for (const u of links) { if (/^\/(current|hourly|napoved-om|arso-warning|arso-water|crnivec-drsi|varpolje-current|radar-composite\.json)$/.test(u)) continue; assert(fs.existsSync('.' + u + (u.endsWith('/') ? 'index.html' : '')), 'mrtva povezava ' + u); ok++; }
+// 7. strežnik predpomni .js in .css eno leto, zato mora ?v= ustrezati vsebini; popravi: node tools/test_lab_dolina.mjs --write
+const stamp = html.replace(/((?:href|src)="(\/[^"?]+\.(?:css|js)))(?:\?v=[0-9a-f]+)?"/g, (_, a, f) => `${a}?v=${createHash('sha256').update(fs.readFileSync('.' + f)).digest('hex').slice(0, 8)}"`);
+if (process.argv.includes('--write')) fs.writeFileSync('lab/dolina/index.html', stamp); else assert.equal(html, stamp, 'zastarel ?v= v lab/dolina/index.html, poženi z --write');
 console.log(`OK: sonce ${cmp} dni, kontrast ≥ ${worst.toFixed(2)}, krivulja, stavek, ${ok} povezav`);
