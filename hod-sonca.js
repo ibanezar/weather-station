@@ -70,18 +70,19 @@
   const el = (t, a, x) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (x != null) e.textContent = x; return e; };
   const box = $('nebo'); if (!box || !RIDGE.length) return;
   const [skyC, sunS, hillC, land, fall, txt] = box.children, rnd = r => () => (r = r * 16807 % 2147483647) / 2147483647;
-  let img = null, geo = null, last = '', samples = null, sig = '';
+  let img = null, geo = null, last = '', nocK = '', samples = null, sig = '';
   const iconName = () => { const i = document.querySelector('#hero-icon img'); return i ? (i.getAttribute('src') || '').split('/').pop().replace('.svg', '') : ''; };
-  const shift = () => { const s = $('fc-slider'); return s ? +s.value || 0 : 0; };   // graf »Danes« premika tudi sonce
+  let igra = null;   // predvajanje dneva: { h: zamik v urah, zvezno, c: oblačnost, ki se mehko preliva }
+  const shift = () => { if (igra) return igra.h; const s = $('fc-slider'), v = s ? +s.value || 0 : 0, n = Date.now(); return v ? ((v > 0 && +s.dataset.t0 ? +s.dataset.t0 + (v - 1) * H : Math.round((n + v * H) / H) * H) - n) / H : 0; };   // graf »Danes« premika tudi sonce
   const active = () => { const p = $('tab-current'); return !p || p.classList.contains('active'); };
 
   function state() {
-    const t = Date.now() + shift() * H, s = sun(t), w = weather(iconName()), C = skyColors(s.alt, w), m = +dayKey(t).slice(5, 7);
+    const t = Date.now() + shift() * H, s = sun(t), w = weather(iconName()); if (igra) w.cover = igra.c += (w.cover - igra.c) * 0.25; const C = skyColors(s.alt, w), m = +dayKey(t).slice(5, 7);
     return { t, s, w, C, m, snow: w.snow || !!($('hero-snow') && !$('hero-snow').hidden) };
   }
   function colors(S) {
     const C = S.C, st = root.style, set = (k, v) => { if (st.getPropertyValue('--nb-' + k) !== v) st.setProperty('--nb-' + k, v); };   // vsak zapis na koren preračuna slog cele strani
-    if (!root.dataset.nebo) root.dataset.nebo = '1'; set('ink', css(C.ink)); set('pill', C.dark ? 'rgb(255 255 255 / .62)' : 'rgb(8 18 28 / .5)'); set('sky', 'linear-gradient(' + css(C.c[0]) + ',' + css(C.c[1]) + ' 60%,' + css(C.c[2]) + ')');
+    if (!root.dataset.nebo) root.dataset.nebo = '1'; set('ink', css(C.ink)); set('pill', C.dark ? 'rgb(255 255 255 / .62)' : 'rgb(8 18 28 / .5)'); if (!igra) set('sky', 'linear-gradient(' + css(C.c[0]) + ',' + css(C.c[1]) + ' 60%,' + css(C.c[2]) + ')');
   }
 
   function measure() {
@@ -146,7 +147,7 @@
       if (b[0] < 6 || b[2] > G.W - 6 || pts.some(p => over(p[0], p[1]) || over(p[0], p[1] + 20)) || (up && over(clamp(sx, b[0], b[2]), sy) && Math.abs(sx - x) < half + 30) || used.some(u => b[0] < u[2] + 10 && b[2] > u[0] - 10) || G.rects.some(q => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1])) return;
       used.push(b); sunS.append(el('path', { d: 'M' + x.toFixed(1) + ' ' + (y - 1).toFixed(1) + 'v-9', stroke: ink, 'stroke-width': 1, opacity: 0.6 }), el('text', Object.assign({}, font, { x, y: y - 15, fill: ink, 'font-size': 12, 'font-weight': 500, opacity: 0.88 }), label));
     });
-    if (sd) [[sd.from, 'prvo sonce '], [sd.to, 'zadnje sonce ']].forEach(q => { const x = clamp(X(sun(q[0]).az), 62, G.W - 72); txt.append(el('text', Object.assign({ x, y: G.y0 + (G.wide ? 45 : 36), fill: '#f0f6f2' }, font), q[1] + clock(q[0]))); });
+    if (sd) [[sd.from, 'prvo sonce '], [sd.to, 'zadnje sonce ']].forEach(q => { const x = clamp(X(sun(q[0]).az), G.wide ? 72 : 42, G.W - (G.wide ? 72 : 46)), t = el('text', Object.assign({ x, y: G.y0 + (G.wide ? 45 : 22), fill: '#f0f6f2' }, font), G.wide ? q[1] + clock(q[0]) : q[1]); if (!G.wide) t.append(el('tspan', { x, dy: 16 }, clock(q[0]))); txt.append(t); });   // na telefonu v dveh vrsticah: vmes stoji gumb
   }
   function luna(G, S, X, Y, defs) {
     const m = moon(S.t); if (m.alt < at(HZ, m.az) || S.s.alt > -4) return; const r = G.wide ? 17 : 11, x = X(m.az), y = Math.max(Y(m.alt), G.top + 26); if (x < r || x > G.W - r || hits(G, x, y, r * 2)) return;
@@ -169,18 +170,18 @@
         for (let j = 0; j < h; j++) { const e = unlift((hh - j) / G.k), v = clamp((14.5 - e) / 0.05, 0, ih - 1.01), v0 = v | 0, fv = v - v0; for (let i = 0; i < W; i++) { const top = at(RIDGE, inv(i)), vv = e > top - 0.05 ? clamp((14.55 - top) / 0.05, 0, ih - 1.01) : v, a = vv | 0, f = vv === v ? fv : vv - a, u = ((inv(i) % 360 + 360) % 360) / 360 * iw, b = u | 0, fu = u - b, b1 = (b + 1) % iw, k = j * W + i; [D, E, N, T].forEach((A, l) => { const o = (l * ih + a) * iw, o1 = o + iw; A[k] = (px[o + b % iw] * (1 - fu) + px[o + b1] * fu) * (1 - f) + (px[o1 + b % iw] * (1 - fu) + px[o1 + b1] * fu) * f; }); } }
         for (let k = 0; k < n; k++) { D[k] = 0.15 * Math.exp(D[k] / 255 * Math.log(200)); E[k] = (E[k] - 127.5) / 127.5; N[k] = (N[k] - 127.5) / 127.5; } samples = { key: G.key, D, E, N, T };
       }
-      const { D, E, N, T } = samples, gr = rnd(31), grain = Float32Array.from({ length: 4096 }, () => gr() - 0.5), off = document.createElement('canvas'); off.width = W; off.height = h; const o = off.getContext('2d'), im = o.createImageData(W, h), p = im.data, al = Math.max(s.alt, 1.5) * R, lx = Math.sin(s.az * R) * Math.cos(al), ly = Math.cos(s.az * R) * Math.cos(al), lz = Math.sin(al); let fs = [0, 0, 0], fn = 0;
-      for (let i = 0; i < W; i++) {
-        const da = Math.abs((inv(i) - s.az + 540) % 360 - 180), tow = Math.exp(-da * da / 1100), hz = mix(hazeC, hazeS, tow);
-        for (let j = 0; j < h; j++) {
-          const k = j * W + i, e = E[k], n = N[k], z = Math.sqrt(Math.max(0.05, 1 - e * e - n * n)), d = D[k], ex = d > 1.5 ? 1.75 : 1.35, q = 1 / Math.sqrt((e * e + n * n) * ex * ex + z * z), L = Math.max(0, (e * ex * lx + n * ex * ly + z * lz) * q) * sunI, tree = T[k] / 255, flat = 1 - tree, speck = 1 + grain[(i * 37 + j * 1013) & 4095] * 0.3 * tree * Math.exp(-d / 3), wh = S.snow ? 0.78 : 0, t = 1 - Math.exp(-d / dist) * (1 - 0.18 * tow * clear), sky = 0.72 + 0.28 * z, m = k * 4;
+      const { D, E, N, T } = samples, gr = rnd(31), grain = Float32Array.from({ length: 4096 }, () => gr() - 0.5), Q = igra ? 2 : 1, w1 = Math.floor(W / Q), h1 = Math.floor(h / Q), off = document.createElement('canvas'); off.width = w1; off.height = h1; const o = off.getContext('2d'), im = o.createImageData(w1, h1), p = im.data, al = Math.max(s.alt, 1.5) * R, lx = Math.sin(s.az * R) * Math.cos(al), ly = Math.cos(s.az * R) * Math.cos(al), lz = Math.sin(al); let fs = [0, 0, 0], fn = 0;
+      for (let i1 = 0; i1 < w1; i1++) {
+        const i = i1 * Q, da = Math.abs((inv(i) - s.az + 540) % 360 - 180), tow = Math.exp(-da * da / 1100), hz = mix(hazeC, hazeS, tow);
+        for (let j1 = 0; j1 < h1; j1++) {
+          const j = j1 * Q, k = j * W + i, e = E[k], n = N[k], z = Math.sqrt(Math.max(0.05, 1 - e * e - n * n)), d = D[k], ex = d > 1.5 ? 1.75 : 1.35, q = 1 / Math.sqrt((e * e + n * n) * ex * ex + z * z), L = Math.max(0, (e * ex * lx + n * ex * ly + z * lz) * q) * sunI, tree = T[k] / 255, flat = 1 - tree, speck = 1 + grain[(i * 37 + j * 1013) & 4095] * 0.3 * tree * Math.exp(-d / 3), wh = S.snow ? 0.78 : 0, t = 1 - Math.exp(-d / dist) * (1 - 0.18 * tow * clear), sky = 0.72 + 0.28 * z, m = (j1 * w1 + i1) * 4;
           for (let b = 0; b < 3; b++) { let base = woods[b] + (field[b] - woods[b]) * flat; if (wh) base += (snowC[b] - base) * wh * (0.45 + 0.55 * flat); const v = base * speck * (amb[b] * sky + L * warm[b] / 255); p[m + b] = v + (hz[b] - v) * t; }
-          p[m + 3] = 255; if (j === h - 2 && i % 7 === 0) { fs = [fs[0] + p[m], fs[1] + p[m + 1], fs[2] + p[m + 2]]; fn++; }
+          p[m + 3] = 255; if (j1 === h1 - 2 && i1 % 7 === 0) { fs = [fs[0] + p[m], fs[1] + p[m + 1], fs[2] + p[m + 2]]; fn++; }
         }
       }
       const q0 = p.slice();   // rob bližnjega hriba: vmesne točke med blizu in daleč so v sliki temne, zato vzame povprečje sosed
-      for (let j = 4; j < h - 4; j++) for (let i = 0; i < W; i++) { const k = j * W + i; if (D[k - 3 * W] > 1.35 * D[k + 3 * W]) for (let b = 0; b < 3; b++) p[k * 4 + b] = (q0[(k - 4 * W) * 4 + b] + q0[(k + 4 * W) * 4 + b]) / 2; }
-      if (fn) foot = fs.map(v => v / fn); o.putImageData(im, 0, 0); x.save(); x.clip(P); x.imageSmoothingQuality = 'high'; x.drawImage(off, 0, 0); x.restore();
+      const o4 = 4 / Q * w1; for (let j = 4 / Q; j < h1 - 4 / Q; j++) for (let i = 0; i < w1; i++) { const k = j * Q * W + i * Q, n = j * w1 + i; if (D[k - 3 * W] > 1.35 * D[k + 3 * W]) for (let b = 0; b < 3; b++) p[n * 4 + b] = (q0[(n - o4) * 4 + b] + q0[(n + o4) * 4 + b]) / 2; }
+      if (fn) foot = fs.map(v => v / fn); o.putImageData(im, 0, 0); x.save(); x.clip(P); x.imageSmoothingQuality = 'high'; x.drawImage(off, 0, 0, w1, h1, 0, 0, W, h); x.restore();
     } else { const far = mix(foot, hazeC, 0.42), q = x.createLinearGradient(0, h * 0.35, 0, h); q.addColorStop(0, css(far)); q.addColorStop(1, css(foot)); x.fillStyle = q; x.fill(P); }
     if (s.alt > -3 && clear > 0.3) { const q = x.createRadialGradient(X(s.az), Y(s.alt) - y1, 0, X(s.az), Y(s.alt) - y1, G.wide ? 340 : 150); q.addColorStop(0, css(mix([255, 252, 232], warm, 0.4), 0.85 * clear)); q.addColorStop(1, css(warm, 0)); x.strokeStyle = q; x.lineWidth = 1.6; x.stroke(line); }
     if (S.w.fog) { const q = x.createLinearGradient(0, h * 0.4, 0, h); q.addColorStop(0, css(hazeC, 0)); q.addColorStop(0.75, css(hazeC, 0.75)); q.addColorStop(1, css(hazeC, 0.5)); x.fillStyle = q; x.save(); x.clip(P); x.fillRect(0, 0, W, h); x.restore(); foot = mix(foot, hazeC, 0.4); }
@@ -200,28 +201,54 @@
     if (!active()) { delete root.dataset.nebo; return; }   // slika ostane na platnu: ob vrnitvi na zavihek je ni treba risati znova
     const S = state(); colors(S); const G = measure(); if (!G) return;
     const key = dayKey(S.t), d0 = midnight(key), sd = sunDay(key, HZ), noon = Math.max(sun(d0 + 12 * H).alt, sun(d0 + 13 * H).alt), a0 = sd ? sun(sd.from).az : 125, a1 = sd ? sun(sd.to).az : 235;
-    const k = JSON.stringify([G, Math.floor(S.t / 6e4), S.w, S.snow, !!img, g.devicePixelRatio]); if (!force && k === last) return; last = k;
+    const k = JSON.stringify([G, igra ? S.t : Math.floor(S.t / 6e4), S.w, S.snow, !!img, g.devicePixelRatio]); if (!force && k === last) return; last = k;
     const span = Math.min(360, (a1 - a0) / (G.wide ? 0.5 : 0.8)), left = (a0 + a1) / 2 - span * (G.wide ? 0.555 : 0.5), X = a => (a - left) / span * G.W, inv = x => left + x / G.W * span, top = lift(noon);
     G.k = Math.min(G.wide ? 330 : 170, top * (G.wide ? 15.5 : 8.4)) / top; G.key = [G.W, G.k.toFixed(3), left.toFixed(2), span.toFixed(2)].join(); const Y = e => G.y0 - G.k * lift(e);
-    box.style.height = G.HH + 'px'; sky(G, S, X, Y); track(G, S, X, Y, sd, d0); hills(G, S, X, Y, inv); precip(G, S); geo = G;
+    box.style.height = G.HH + 'px'; sky(G, S, X, Y); track(G, S, X, Y, sd, d0); const hk = igra && S.s.alt < -9 ? JSON.stringify([G.key, G.y0, S.w.fog, S.snow, Math.round(S.w.cover * 8), S.m]) : ''; if (!hk || hk !== nocK) hills(G, S, X, Y, inv); nocK = hk; precip(G, S); geo = G;
     const o = $('nb-opis'); if (o) o.textContent = sd ? 'Sonce je danes nad grebenom od ' + clock(sd.from) + ' do ' + clock(sd.to) + '.' : 'Danes sonce ne pride nad greben.';
   }
   // barve in vklop takoj, risanje platen šele po izrisu zavihka: sicer klik čaka nanje (28. 12. 2026: vrnitev na »Zdaj« 870 namesto 440 ms pri CPU 4×)
-  let wait = 0; const soon = () => { if (!wait) wait = requestAnimationFrame(() => { setTimeout(() => { wait = 0; risi(); }, 0); }); };
+  let wait = 0; const soon = () => { if (!wait && !igra) wait = requestAnimationFrame(() => { setTimeout(() => { wait = 0; risi(); }, 0); }); };
   api.risi = risi; colors(state());
 
   function start() {
     risi(); const I = new Image(); I.decoding = 'async'; I.onload = () => { const c = document.createElement('canvas'); c.width = I.naturalWidth; c.height = I.naturalHeight; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(I, 0, 0); const p = x.getImageData(0, 0, c.width, c.height).data, d = new Uint8Array(c.width * c.height); for (let i = 0; i < d.length; i++) d[i] = p[i * 4]; img = { d, w: c.width, h: c.height }; risi(); }; I.src = data.slika || '/hod-sonca/razgled.webp';
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hook); else hook();
   }
-  const takoj = () => { if (active()) colors(state()); else delete root.dataset.nebo; soon(); };
+
+  // ── predvajanje dneva: gumb v prizoru požene isti drsnik kot vlečenje po grafu »Danes« ──
+  const drsnik = () => $('fc-slider'), brez = g.matchMedia && matchMedia('(prefers-reduced-motion:reduce)');
+  function nastavi(v) { const d = drsnik(); if (!d || +d.value === v) return; d.value = v; if (igra) igra.moj = true; d.dispatchEvent(new Event('input', { bubbles: true })); if (igra) igra.moj = false; }
+  function oznaka() {
+    const b = $('nb-dan'), u = $('nb-ura'), d = drsnik(), graf = $('hero-spark-wrap'); if (!b || !u || !d) return;
+    const v = +d.value, now = $('hero-spark-now'); b.hidden = !graf || graf.hidden; root.toggleAttribute('data-ura', v !== 0);
+    u.hidden = v === 0; if (v) u.textContent = (now ? now.textContent.split(' · ')[0] : clock(Date.now() + v * H)) + (v > 0 ? ' · napoved' : ' · izmerjeno');
+    const st = igra ? 'ustavi' : v ? 'zdaj' : 'dan'; if (b.dataset.st === st) return; b.dataset.st = st;
+    b.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-' + { ustavi: 'pause', zdaj: 'rotate-cw', dan: 'play' }[st] + '"/></svg><span>' + { ustavi: 'Ustavi', zdaj: 'Nazaj na zdaj', dan: 'Predvajaj dan' }[st] + '</span>';
+  }
+  function konec(nazaj) { if (!igra) return; clearTimeout(igra.id); igra = null; if (nazaj) nastavi(0); oznaka(); soon(); }
+  function predvajaj() {
+    const d = drsnik(), t0 = +d.dataset.t0 || Date.now() + H, vUri = h => clamp(Math.round((Date.now() + h * H - t0) / H) + 1, 1, +d.max || 24), max = Math.min(24, (t0 - Date.now()) / H + (+d.max || 24) - 1); let prej = performance.now(); igra = { h: 0, c: state().w.cover, id: 0 }; oznaka();
+    const korak = () => {
+      if (!igra) return; if (document.hidden || !active()) return konec(true);
+      const z = performance.now(), dt = Math.min(0.25, (z - prej) / 1000); prej = z;
+      igra.h += dt * (state().s.alt < -9 ? 4 : 1.7); if (igra.h >= max) return konec(true);   // noč teče hitreje
+      const v = vUri(igra.h); nastavi(v); if (brez && brez.matches) { const f = igra.h; igra.h = (t0 + (v - 1) * H - Date.now()) / H; risi(); igra.h = f; } else risi();
+      igra.id = setTimeout(() => requestAnimationFrame(korak), 16);
+    };
+    igra.id = setTimeout(korak, 60);
+  }
+  api.predvajaj = predvajaj;
+  const takoj = () => { if (igra) return; if (active()) colors(state()); else delete root.dataset.nebo; soon(); };
   function hook() {
     risi(); const obs = new MutationObserver(takoj), w = (q, o) => { const e = document.querySelector(q); if (e) obs.observe(e, o); };
     w('#hero-icon', { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] }); w('#tab-current', { attributes: true, attributeFilter: ['class'] }); w('#hero-snow', { attributes: true, attributeFilter: ['hidden'] });
     const say = $('nb-say'), src = $('hb-text'); if (say && src) { const copy = () => { if (src.innerHTML.trim()) say.innerHTML = src.innerHTML; }; copy(); new MutationObserver(() => { copy(); soon(); }).observe(src, { childList: true, characterData: true, subtree: true }); }
     const ro = new ResizeObserver(soon), wr = document.querySelector('.wrap'); if (wr) ro.observe(wr, { box: 'border-box' });   // pasica opozoril spusti stran z odmikom .wrap: velikost elementov ostane ista
     ['.hero-top', '#main-content', 'header'].forEach(q => { const e = document.querySelector(q); if (e) ro.observe(e); });
-    document.addEventListener('input', e => { if (e.target.id === 'fc-slider') soon(); }); addEventListener('resize', soon); document.addEventListener('visibilitychange', () => { if (!document.hidden) soon(); }); setInterval(() => { if (!document.hidden) soon(); }, 6e4);
+    document.addEventListener('input', e => { if (e.target.id !== 'fc-slider') return; if (igra && !igra.moj) konec(); oznaka(); soon(); });
+    const b = $('nb-dan'), graf = $('hero-spark-wrap'); if (b) b.addEventListener('click', () => igra ? konec() : +drsnik().value ? nastavi(0) : predvajaj()); if (graf) new MutationObserver(oznaka).observe(graf, { attributes: true, attributeFilter: ['hidden'] }); oznaka();
+     addEventListener('resize', soon); document.addEventListener('visibilitychange', () => { if (!document.hidden) soon(); }); setInterval(() => { if (!document.hidden) soon(); }, 6e4);
   }
   api.zacni = start;
 })(typeof window === 'undefined' ? globalThis : window);

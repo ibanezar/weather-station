@@ -56,4 +56,11 @@ ok(html.indexOf('id="alerts-wrap"') > 0 && html.indexOf('id="alerts-wrap"') < ht
 // odzivnost zavihkov: barve samo ob spremembi, risanje šele po izrisu, slika ostane ob menjavi zavihka
 const src = read('hod-sonca.js');
 ok(/if \(st\.getPropertyValue\('--nb-' \+ k\) !== v\)/.test(src) && /requestAnimationFrame\(\(\) => \{ setTimeout\(/.test(src) && !/last = '';\s*\}/.test(src), 'hod-sonca.js spet zadržuje klik na zavihek (barve na korenu, risanje pred izrisom)');
+// dan se da premikati in obiskovalec to vidi: gumb, puščici, napis, ura pod številko
+const htm = read('index.html');
+ok(/id="nb-dan" hidden/.test(htm) && /id="nb-ura" hidden/.test(htm) && /class="hb-namig"/.test(htm), 'index.html: manjka gumb, ura ali napis za premikanje dneva');
+ok(/' · napoved'/.test(src) && /' · izmerjeno'/.test(src), 'ura v prizoru mora povedati, ali je napoved ali meritev');
+for (const i of ['play', 'pause', 'rotate-cw']) ok(htm.includes('id="i-' + i + '"'), 'v skladu manjka ikona ' + i);
+ok(/html \.hero\.hero-b\.card:hover\{background:(none|0 0)/.test(read('style.min.css')), 'pod miško ovoj hero kartice spet prekrije prizor (.card:hover)');
+ok(/dataset\.t0=_forecastHours\[0\]\.t\.getTime\(\)/.test(read('app.js')) && /dataset\.t0 \+ \(v - 1\) \* H/.test(src), 'sonce in oznaka ure ne bereta iste ure (fc-slider dataset.t0)');
 console.log(bad ? `${bad} napak od ${n}` : `Vse v redu (${n} preverjanj).`); process.exit(bad ? 1 : 0);

@@ -2866,7 +2866,9 @@ function drawHeroSparkline(){
   // na svg-ju vrnil 0 in padel nazaj na privzetih 320. #fc-slider-wrap nima `hidden`.
   const W=Math.round(wrap.parentElement?.getBoundingClientRect().width||svg.getBoundingClientRect().width)||320,H=SPARK_H,minH=pts[0].h,maxH=pts[pts.length-1].h;
   // Brez urnih meritev (še niso naložene ali jih ni) graf začne pri »zdaj«, ne pusti praznega pasu levo; drsnik mora imeti isto skalo.
-  {const sl=document.getElementById('fc-slider');if(sl&&+sl.min!==minH){sl.min=minH;if(+sl.value<minH)sl.value=minH;}}
+  {const sl=document.getElementById('fc-slider');if(sl&&+sl.min!==minH){sl.min=minH;if(+sl.value<minH)sl.value=minH;}
+    // čas pri vrednosti 1: prva ura napovedi je najbližja polna ura, ne »zdaj + 1 h« (bere hod-sonca.js za lego sonca)
+    if(sl)sl.dataset.t0=_forecastHours[0].t.getTime();}
   svg.setAttribute('viewBox','0 0 '+W+' '+H);
   const temps=pts.map(p=>p.t),tMin=Math.min(...temps),tMax=Math.max(...temps);
   const pad=Math.max(1,(tMax-tMin)*.15),lo=tMin-pad,hi=tMax+pad;
