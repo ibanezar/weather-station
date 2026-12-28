@@ -108,6 +108,11 @@
     var cur=dayKey(S.data.t0+(S.k+1)*3600000);
     Array.prototype.forEach.call(document.querySelectorAll("#sk-days button"),function(b){ b.setAttribute("aria-pressed",String(b.dataset.key===cur)); });
   }
+  function trimPast(d,now){ // karta je lahko stara nekaj ur: pretekle ure odpadejo, prva ura je vedno tekoča
+    var n=Math.max(0,Math.min(d.hours-1,Math.floor((now-d.t0)/3600000)));
+    if(n){ d.sn=d.sn.slice(n); d.ln=d.ln.slice(n); d.t0+=n*3600000; d.hours-=n; }
+    return d;
+  }
   function firstSnow(){ // prva ura z vsaj enim 0,1 cm sneženja kjerkoli na mreži
     var D=S.data, k, i; for(k=0;k<D.hours;k++) for(i=0;i<D.sn[k].length;i++) if(D.sn[k][i]>=1) return k;
     return -1;
@@ -119,8 +124,8 @@
     if(has){ el.hidden=true; return; }
     if(!arr.some(function(x){ return x!=null; })){ // model te ure nima (ICON-D2 sega 48 ur od svojega teka): to ni »ni sneženja«
       el.textContent="Za izbrano uro model nima podatkov (ICON-D2 sega 48 ur od svojega zadnjega teka). Izberi zgodnejšo uro."; el.hidden=false; return; }
-    var fs=firstSnow(), msg=S.v==="s"?"V izbranem obdobju model nikjer na karti ne napoveduje sneženja.":"V tej uri model nikjer na karti ne napoveduje sneženja.";
-    msg+=fs<0?" V naslednjih 48 urah sneženja ni.":" Prvo sneženje v naslednjih 48 urah: "+when(fs)+".";
+    var fs=firstSnow(), H=S.data.hours, msg=S.v==="s"?"V izbranem obdobju model nikjer na karti ne napoveduje sneženja.":"V tej uri model nikjer na karti ne napoveduje sneženja.";
+    msg+=fs<0?" V naslednjih "+H+" urah sneženja ni.":" Prvo sneženje v naslednjih "+H+" urah: "+when(fs)+".";
     el.textContent=msg; el.hidden=false;
   }
   // ───── izris ─────
@@ -315,6 +320,6 @@
   var rel=new Image(); rel.onload=function(){ S.rel=rel; S.relOk=true; if(S.data&&S.cv) frame(); }; rel.src=RELIEF_SRC;
   root.textContent="Nalagam snežno karto …";
   fetch(PROXY+"/sneg-karta.json").then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function(d){ if(!d.sn||!d.sn.length) throw new Error("prazno"); S.data=d; build(); })
+    .then(function(d){ if(!d.sn||!d.sn.length) throw new Error("prazno"); S.data=trimPast(d,Date.now()); build(); })
     .catch(function(){ root.textContent="Snežna karta trenutno ni dosegljiva. Poskusi znova čez nekaj minut ali poglej Mejo sneženja za Rečico."; });
 })();

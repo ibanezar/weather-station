@@ -1331,6 +1331,27 @@ def modelske_karte():
 
 
 @test
+def karta_odreze_preteklost():
+    """_mmTrim (app.js) ↔ trimPast (/primerjava-modelov/): ista karta, isti preostanek; snežna karta odreže po urah."""
+    H = 3600000
+    t0 = 1_000_000 * H
+    d = {"t0": t0, "steps": 5, "stepH": 3, "models": {"m": {"label": "M", "run": None,
+         "p": [[1, 0], [2.5, 0.2], [2.5, None], [4, 1], [9.1, 1]], "t": [[k, 10 + k] for k in range(5)]}}}
+    for mins, n in [(-30, 0), (0, 0), (179, 0), (180, 1), (500, 2), (6000, 4)]:
+        args = "%s,%d" % (json.dumps(d), t0 + mins * 60000)
+        a = js("app.js", ["_mmTrim"], [{"expr": "_mmTrim(%s)" % args}])[0]
+        b = js("primerjava-modelov/index.html", ["trimPast"], [{"expr": "trimPast(%s)" % args}])[0]
+        check(a == b, f"karta stara {mins} min: app.js = primerjava", (a, b))
+        check(a["t0"] == t0 + n * 3 * H and a["steps"] == 5 - n == len(a["models"]["m"]["t"]), f"karta stara {mins} min: odpade {n} korakov", a)
+        check(a["models"]["m"]["t"][0] == [n, 10 + n], f"karta stara {mins} min: temperatura", a)
+    a = js("app.js", ["_mmTrim"], [{"expr": "_mmTrim(%s,%d)" % (json.dumps(d), t0 + 200 * 60000)}])[0]
+    check(a["models"]["m"]["p"] == [[1.5, 0.2], [1.5, None], [3, 1], [8.1, 1]], "padavine od novega začetka", a)
+    s = {"t0": t0, "hours": 4, "sn": [[1], [2], [3], [4]], "ln": [[9], [8], [7], [6]]}
+    r = js("zima/snezna-karta/karta.js", ["trimPast"], [{"expr": "trimPast(%s,%d)" % (json.dumps(s), t0 + 130 * 60000)}])[0]
+    check(r == {"t0": t0 + 2 * H, "hours": 2, "sn": [[3], [4]], "ln": [[7], [6]]}, "snežna karta: prva ura je tekoča", r)
+
+
+@test
 def hero_lestvice():
     """Položaji oznak na lestvicah hero ploščic: heroScalePos() v app.js ↔ hero_scale_positions() v inject_current_weather.py."""
     import inject_current_weather as ic

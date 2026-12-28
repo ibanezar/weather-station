@@ -24,7 +24,7 @@
   /* Okno »Sneži v Sloveniji« in push »Sneži kjerkoli v Sloveniji« (worker.js: _sgSloSummary) gledata ISTO karto: ICON-D2 iz /sneg-karta.json
      (mreža 0,1°, ista kot na /zima/snezna-karta/). Izračun in konstante so namerna podvojitev worker.js ↔ tu; preverja jo tools/test_snegofili_alarm.mjs.
      SLO_MASK: 1 = središče celice je v obrisu Slovenije (vrstice od juga proti severu, stolpci od zahoda proti vzhodu). */
-  var SLO_MIN_CELLS = 3, SLO_HOURS = 3, SLO_MAX_AGE_MS = 2 * 3600 * 1000, SLO_CELL_KM2 = 85;
+  var SLO_MIN_CELLS = 3, SLO_HOURS = 3, SLO_MAX_AGE_MS = 4 * 3600 * 1000, SLO_CELL_KM2 = 85;
   var SLO_MASK = [
     "00000000000000000000000000000000000",
     "00011110111000011111100000000000000",
@@ -669,7 +669,7 @@
 
   /* ══ okno »Sneži v Sloveniji« ══
      Vir: /sneg-karta.json (ICON-D2, enak kot push in snežna karta), ne seznam točk Snegofilov. Skrito, dokler po modelu ne sneži; × ga zapre,
-     dokler se stanje ne spremeni (neha in spet začne). Klic ob nalaganju in nato največ na 10 min, samo ko je zavihek viden (worker karto drži 30 min). */
+     dokler se stanje ne spremeni (neha in spet začne). Klic ob nalaganju in nato največ na 10 min, samo ko je zavihek viden (worker karto drži 3 ure). */
   var sloClosed = false;
   var SVGNS = 'http://www.w3.org/2000/svg';
   function svgEl(tag, attrs, parent) {

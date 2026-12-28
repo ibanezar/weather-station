@@ -31,9 +31,15 @@ drug ob drugem ali razlika A − B (diverging lestvica); dotik karte pokaže vre
   (`MK_PARTIAL_TTL_MS`, velja tudi za `/modeli-karta.json`), popolna a potekla karta2 se postreže takoj in osveži v ozadju
   (`ctx.waitUntil`, polje `refreshing`), ob 429 se čaka 20/40 s. Zavihek se pokaže s prvim virom, ki prispe, drugi se vgradi naknadno;
   spremenljivka brez vira je izklopljena.
-- **Obremenitev Open-Meteo**: ena izdelava karte2 je 560 točk × 3 modeli (+ 6 kosov GeoSphere); gradi se samo ob obisku, največ
-  enkrat na uro. Skupaj s `/modeli-karta.json` in `/sneg-karta.json` je to že blizu brezplačne dnevne kvote Open-Meteo — če se pojavi
-  429, podaljšaj `MK2_TTL_MS`, ne dodajaj poskusov.
+- **Obremenitev Open-Meteo (28. 12. 2026)**: vse tri karte se gradijo samo ob obisku in največ na 3 ure (`MK_TTL_MS`, isti rok za `SK_TTL_MS` in
+  `MK2_TTL_MS`; prej 30–60 min, do ~78.000 uteženih klicev na dan ob kvoti 10.000). Utež izdelave: 560 + 1008 + 560. Zgornja meja ob obisku v vsakem
+  3-urnem oknu je še vedno ~17.000, torej **nad kvoto**. Naslednji korak, če se 429 ponovi: ICON-D2 za vse tri karte v enem klicu (10 spremenljivk = 560),
+  ICON-EU in IFS na 6 ur (skupaj ~8.500). Test: `tools/test_karte_kvota.mjs` (šteje klice v pravem workerju).
+- **Izpad GeoSphere ne prenese znova Open-Meteo** (`_mkKeep()`; prej na 5 min cela mreža). Ob porabljeni urni ali dnevni kvoti se ne čaka in ne ponavlja.
+  Shranjena karta se postreže takoj, tudi nepopolna.
+- **Začetek vseh kart je na 3-urni mreži UTC** (`_mkT0()`), zato se koraki ujemajo. Karta je lahko nekaj ur stara: odjemalci pretekle korake odrežejo in
+  padavine štejejo od novega začetka (`_mmTrim` v app.js ↔ `trimPast` v `/primerjava-modelov/`, po urah v `karta.js`; `test_parity.karta_odreze_preteklost`).
+  Nov odjemalec kart mora narediti enako. V preizkusu s Playwrightom izklopi servisnega delavca (`serviceWorkers:'block'`), sicer `route()` klicev ne prestreže.
 - **7. 11. 2026: zavihek je kazal prazne karte, ker je GeoSphere (AROME) vrnil `timestamps: []` (`reference_time` star 3 dni, vir zastal).** Worker je to sprejel kot veljaven model s samimi `null`, `/modeli-karta.json` je imel samo ta prazen AROME (`failed:["open-meteo"]`), odjemalec ga je štel za vir in zgradil prazno ogrodje; `/modeli-karta2.json` je medtem visel >120 s (429 + čakanje). Popravek: prazen tek GeoSphere je napaka, model brez ene vrednosti se ne vrne (`_mkHasData`), prvi klic Open-Meteo ima ponovitve kot karta2 (`_mkFetchOM`), odgovor nosi `errors` z razlogom, odjemalec zavrže modele brez vrednosti in ima rok 70 s. Razlog napake Open-Meteo pri `/modeli-karta.json` (verjetno 429: vse tri karte delijo kvoto) se vidi šele v `errors` po deployu.
 - Živega Open-Meteo odgovora za celotno mrežo ob pisanju ni bilo mogoče preizkusiti do konca (429 iz skupnega izhoda peskovnika):
   oblika odgovora je preverjena na 140 točkah in AROME na vseh. Po deployu workerja preveri `/modeli-karta2.json`.

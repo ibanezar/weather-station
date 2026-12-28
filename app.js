@@ -22984,7 +22984,7 @@ const MM_CITIES=[['Ljubljana',14.506,46.056],['Maribor',15.646,46.554],['Celje',
 const MM_DIVERGE=['#2166ac','#92c5de','#f7f7f7','#f4a582','#b2182b'];
 const MM_PRECIP=[[0.1,'#d9f0ff'],[1,'#9ecae1'],[5,'#4292c6'],[10,'#2171b5'],[20,'#08519c'],[40,'#6a51a3'],[70,'#54278f'],[100,'#3f007d']];
 const MM_VARS=[
-  {k:'p',grp:'Padavine',lbl:'Od zdaj',title:'Skupne padavine od začetka karte',unit:'mm',d:1,f:'p',st:MM_PRECIP,step:true,floor:0.1,diff:20,
+  {k:'p',grp:'Padavine',lbl:'Skupno',title:'Skupne padavine od začetka karte',unit:'mm',d:1,f:'p',st:MM_PRECIP,step:true,floor:0.1,diff:20,
    note:'Skupna količina padavin (dež in sneg, vodna vrednost) od prve ure karte do izbrane ure.'},
   {k:'p3',grp:'Padavine',lbl:'V 3 urah',title:'Padavine v 3 urah',unit:'mm/3 h',d:1,f:'p',st:MM_PRECIP.slice(0,7).map((s,i)=>[[0.1,0.5,1,2,5,10,20][i],s[1]]),step:true,floor:0.1,diff:10,
    note:'Padavine v 3-urnem koraku, ki se konča ob izbrani uri.'},
@@ -23052,6 +23052,21 @@ function _mmLegend(V,diff){
 function _mmTime(k){ return _mm.M.t0+(k+1)*_mm.M.stepH*MM_H; }
 function _mmFmtT(ms,long){
   return new Date(ms).toLocaleString('sl-SI',long?{timeZone:MM_TZ,weekday:'short',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}:{timeZone:MM_TZ,hour:'2-digit',minute:'2-digit'});
+}
+// Karta je lahko stara nekaj ur (worker jo izdela na 3 ure): pretekli koraki odpadejo, skupne padavine se štejejo od novega začetka.
+// Kopija: trimPast() v generate_primerjava_modelov_page.py (preverja test_parity.karta_odreze_preteklost).
+function _mmTrim(d,now){
+  const n=Math.max(0,Math.min(d.steps-1,Math.floor((now-d.t0)/(d.stepH*3600000))));
+  if(!n) return d;
+  const models={};
+  Object.keys(d.models).forEach(id=>{
+    const m=d.models[id], o=models[id]=Object.assign({},m);
+    Object.keys(m).forEach(f=>{ if(!Array.isArray(m[f])) return;
+      const base=f==='p'?m.p[n-1]:null;
+      o[f]=m[f].slice(n).map(row=>base&&row?row.map((v,i)=>v==null||base[i]==null?null:Math.max(0,+(v-base[i]).toFixed(1))):row);
+    });
+  });
+  return Object.assign({},d,{t0:d.t0+n*d.stepH*3600000,steps:d.steps-n,models});
 }
 // korak vira S, ki je najbližje koraku k skupnega drsnika (-1: ni podatka)
 function _mmIdx(S,k){
@@ -23416,7 +23431,7 @@ async function initModelMaps(){
   // zgradil iz samih null in bi izgledal, kot da nič ne dela. Rok 70 s: prva izdelava karte2 traja do minute.
   const hasVals=m=>Object.keys(m).some(f=>Array.isArray(m[f])&&Array.isArray(m[f][0])&&m[f].some(row=>row.some(v=>v!=null)));
   const get=(u,kind)=>fetch(PROXY+u,{signal:AbortSignal.timeout?AbortSignal.timeout(70000):undefined}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })
-    .then(d=>{ if(!d||!d.models) return null; Object.keys(d.models).forEach(k=>{ if(!hasVals(d.models[k])) delete d.models[k]; }); return Object.keys(d.models).length?d:null; })
+    .then(d=>{ if(!d||!d.models) return null; d=_mmTrim(d,Date.now()); Object.keys(d.models).forEach(k=>{ if(!hasVals(d.models[k])) delete d.models[k]; }); return Object.keys(d.models).length?d:null; })
     .catch(e=>{ console.warn('modelske karte: vir ni dosegljiv',u,e); return null; });
   // Vsak vir se vgradi, ko prispe: zavihek se pokaže že s prvim, drugi se doda naknadno (stran ne čaka na počasnejšega).
   const take=(kind,d)=>{
