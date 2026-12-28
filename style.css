@@ -5370,6 +5370,28 @@ html[data-nebo] .hero-b .yesterday-delta span,html[data-nebo] .hero-b .hero-snow
   html[data-nebo]:not([data-mode="simple"]) .hero-b .hero-briefing,html[data-nebo]:not([data-mode="simple"]) .hero-b .hero-right{display:none}
 }
 
+/* Skupno pravilo .card:hover je ovoj hero kartice pod miško pobelilo in zakrilo prizor (svetla tema, 28. 12. 2026). */
+html .hero.hero-b.card:hover{background:none;border-color:transparent;box-shadow:none}
+/* ── Dan se da premikati (28. 12. 2026, Filip: »zdaj verjetno sploh ne bodo vedeli«) ──
+   Gumb v prizoru, puščici na oznaki ure in napis ob »Danes«. Kadar prizor ne kaže »zdaj«, čip pod številko pove uro in ali je
+   napoved ali meritev; čip »od včeraj« in oznaka stanja veljata samo za zdaj, zato se takrat umakneta. */
+.nb-dan,.nb-ura,.hb-namig{display:none}
+html[data-nebo]:not([data-mode="simple"]) .hero-b .nb-dan:not([hidden]){display:inline-flex;align-items:center;justify-content:center;gap:.45rem;position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);z-index:2;
+  min-height:44px;padding:0 1.05rem 0 .9rem;border:1px solid rgba(255,255,255,.3);border-radius:var(--r-pill);background:rgba(10,26,30,.86);color:#f2f7f4;font:600 var(--fs-sm)/1 'Inter','Inter Fallback',sans-serif;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+.hero-b .nb-dan .ic{width:15px;height:15px}
+.hero-b .nb-dan[data-st="dan"] .ic{fill:currentColor}
+.hero-b .nb-dan[data-st="zdaj"] .ic{transform:scaleX(-1)}
+.hero-b .nb-dan:hover{background:rgba(20,44,48,.95)}
+.hero-b .nb-dan:focus-visible{outline:2px solid #fff;outline-offset:2px}
+html[data-nebo] .hero-b .nb-ura:not([hidden]){display:inline-flex;align-items:center;padding:.42rem .75rem;border-radius:var(--r-pill);background:var(--nb-pill);color:var(--nb-ink);font-size:var(--fs-sm);font-weight:600;font-variant-numeric:tabular-nums}
+html[data-ura] .hero-b .hero-chips>:not(.nb-ura){display:none!important}
+html[data-ura] .hero-b .condition-badge{visibility:hidden}
+.hero-b .hero-spark-now{display:inline-flex;align-items:center;gap:.4rem}
+.hero-b .hero-spark-now::before,.hero-b .hero-spark-now::after{content:"";display:block;position:static;transform:rotate(-45deg);width:5px;height:5px;border:solid currentColor;border-width:1.6px 0 0 1.6px;opacity:.75}
+.hero-b .hero-spark-now::after{transform:rotate(135deg)}
+html:not([data-mode="simple"]) .hero-b .hb-namig{display:inline;margin-right:auto;font-size:var(--fs-xs)}
+@media (max-width:359.98px){html:not([data-mode="simple"]) .hero-b .hb-namig{display:none}}
+
 /* ── Podrobnosti v treh stolpcih po temah (28. 12. 2026, Filip: »preveč prostora praznega«) ──
    Kartice so prej stale v parih .g2, raztegnjenih na isto višino, grafi pa so bili sredi 1820 px široke kartice.
    Zdaj ima vsak stolpec svoj tok: nova kartica gre v .more-col, nikoli v par. Pod 760 px en stolpec, do 1280 px
