@@ -29,8 +29,18 @@ assert.equal(say('2026-12-30T20:00:00+01:00', 0, 3), 'Do polnoči suho. Jutri de
 assert.match(say('2026-12-28T13:00:00+01:00', 1.2, 7), /^Dež/); assert.match(say('2026-12-28T13:00:00+01:00', 1.2, 0.4), /^Padavine/);
 assert.match(say('2026-12-28T08:00:00+01:00', 0, 1, hrs.map(h => h.t === Date.parse('2026-12-28T17:00:00+01:00') ? { ...h, mm: 1, pp: 80, code: 73 } : h)), /^Suho do približno 16\.00, nato sneg\./);
 assert.equal(M.sentence([], mtr, now, 0, 7), ''); assert.equal(M.num(-0.04, 1), '0,0'); assert.equal(M.num(null, 1), '–');
-// 5. povezave obstajajo, stran je noindex, notranjih meritev ne omenja
-const html = fs.readFileSync('lab/dolina/index.html', 'utf8'), js = fs.readFileSync('lab/dolina/dolina.js', 'utf8'); assert.match(html, /noindex/); assert(!/indoor|tempinf/i.test(html + js)); assert(!/workers\.dev/.test(html + js));
-const links = new Set([...html.matchAll(/href="(\/[^"#?]*)"/g), ...js.matchAll(/'(\/[a-z0-9-]+(?:\/[a-z0-9-]+)*\/?(?:\.html)?)'/g)].map(m => m[1])); links.delete('/'); let ok = 0;
-for (const u of links) { if (/^\/(current|hourly|napoved-om|arso-warning|arso-water|crnivec-drsi)$/.test(u)) continue; assert(fs.existsSync('.' + u + (u.endsWith('/') ? 'index.html' : '')), 'mrtva povezava ' + u); ok++; }
+// 5. kartice: hitri odgovori, dnevi, luna, mesec, ikone
+const Q = (H, r = 0, t = now) => Object.fromEntries(M.quick(H, [{ ...mtr[0], p_frost: 0.64 }], t, r).map(q => [q.id, q]));
+let q = Q(hrs); assert.equal(q.zmrzal.big, '−1\u00a0°C'); assert(q.zmrzal.hot && /^jutri ob \d+\.00$/.test(q.zmrzal.when) && /64/.test(q.zmrzal.note)); assert.equal(q.dez.big, 'Ne kaže'); assert(!q.megla.hot);
+q = Q(hrs.map(h => { const k = Math.round((h.t - now) / 36e5); return k >= 4 && k <= 6 ? { ...h, mm: 1.5, pp: 80, code: 61 } : h; })); assert.equal(q.dez.big, 'danes ob 16.00'); assert.equal(q.dez.when, 'do približno 19.00'); assert.match(q.dez.note, /4,5/); assert.equal(Q(hrs, 1.2).dez.big, 'Zdaj dežuje');
+const om2 = { daily: { time: ['2026-12-28', '2026-12-29', '2027-01-01'], weather_code: [61, 3, 63], temperature_2m_max: [6, 8, 8.4], temperature_2m_min: [1, 1.2, 1.7], precipitation_sum: [0, 0, 16.4], precipitation_probability_max: [3, 0, 93] } }, G = M.days(om2, [{ ...mtr[0], pop: 0.35 }], now);
+assert.deepEqual(G.map(d => [d.key, d.hi, d.lo, Math.round(d.pp), d.mtr]), [['2026-12-29', 10.4, -1.4, 35, true], ['2027-01-01', 8.4, 1.7, 93, false]]);
+// znani luni: polna 24. 12. 2026 ob 1.28 UTC, mlaj 7. 1. 2027 ob 20.24 UTC
+let m = M.moon(Date.parse('2026-12-20T12:00:00Z')); assert(Math.abs(m.full - Date.parse('2026-12-24T01:28:00Z')) < 3 * 36e5, new Date(m.full).toISOString()); assert(Math.abs(m.fresh - Date.parse('2027-01-07T20:24:00Z')) < 3 * 36e5, new Date(m.fresh).toISOString()); assert.equal(m.name, 'Rastoča luna'); assert.equal(M.moon(now).name, 'Pojemajoča luna');
+const hist = JSON.parse(fs.readFileSync('history.json', 'utf8')), mo = M.month(hist, '2026-12-28'), days = Array.from({ length: 27 }, (_, i) => hist[`2026-12-${String(i + 1).padStart(2, '0')}`]); assert.equal(mo.prev.length, 7); assert(Math.abs(mo.cur.avg - days.reduce((s, d) => s + d.tempAvg, 0) / 27) < 1e-9); assert.equal(mo.cur.lo, Math.min(...days.map(d => d.tempLow))); assert.equal(M.month(hist, '2026-12-02'), null);
+for (const c of [0, 1, 2, 3, 45, 48, 51, 55, 57, 61, 63, 65, 66, 67, 71, 73, 75, 77, 80, 82, 85, 86, 95, 96, 99]) for (const n of [false, true]) { const [f, l] = M.wx(c, n); assert(l && fs.existsSync(`icons/weather/${f}.svg`), 'ikona ' + c + ' ' + f); }
+// 6. povezave obstajajo, stran je noindex, notranjih meritev ne omenja
+const html = fs.readFileSync('lab/dolina/index.html', 'utf8'), js = ['dolina', 'kartice', 'model'].map(f => fs.readFileSync(`lab/dolina/${f}.js`, 'utf8')).join('\n'); assert.match(html, /noindex/); assert(!/indoor|tempinf/i.test(html + js)); assert(!/workers\.dev/.test(html + js));
+const links = new Set([...html.matchAll(/href="(\/[^"#?]*)"/g), ...js.matchAll(/'(\/[a-z0-9-]+(?:\/[a-z0-9-]+)*\/?(?:\.html)?)'/g)].map(m => m[1])); links.delete('/'); links.delete('/icons/weather/'); let ok = 0;
+for (const u of links) { if (/^\/(current|hourly|napoved-om|arso-warning|arso-water|crnivec-drsi|varpolje-current|radar-composite\.json)$/.test(u)) continue; assert(fs.existsSync('.' + u + (u.endsWith('/') ? 'index.html' : '')), 'mrtva povezava ' + u); ok++; }
 console.log(`OK: sonce ${cmp} dni, kontrast ≥ ${worst.toFixed(2)}, krivulja, stavek, ${ok} povezav`);
