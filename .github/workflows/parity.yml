@@ -477,6 +477,8 @@ jobs:
 
       - name: Test poskusa /lab/dolina/ (sonce proti sonce_horizont.py, kontrast neba, krivulja, stavek, povezave)
         run: node tools/test_lab_dolina.mjs
+      - name: Hod sonca v glavi naslovnice (sonce, luna, berljivost, vpisana koda)
+        run: node tools/test_hod_sonca.mjs
 
       - name: Test nočnega skrivanja kamere (cam/cam.js, višina sonca proti sonce_horizont.py)
         run: python3 tools/test_cam_night.py

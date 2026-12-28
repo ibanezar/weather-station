@@ -1,0 +1,47 @@
+// Test za hod sonca v glavi naslovnice (hod-sonca.js): sonce in pravilo »je vidno« morata biti ista kot v tools/sonce_horizont.py
+// in v poskusu lab/dolina/model.js, besedilo berljivo na vsakem nebu, vpisana koda in podatki pa sveži.
+import { readFileSync } from 'fs';
+import { createRequire } from 'module';
+import { execFileSync } from 'child_process';
+import { createHash } from 'crypto';
+const R = new URL('..', import.meta.url).pathname, req = createRequire(import.meta.url), read = f => readFileSync(R + f, 'utf8');
+req(R + 'hod-sonca.js'); req(R + 'lab/dolina/model.js');
+const S = globalThis.HodSonca, L = globalThis.Dolina; let bad = 0, n = 0;
+const ok = (c, m) => { n++; if (!c) { bad++; console.error('✗ ' + m); } };
+const place = JSON.parse(read('data/horizons.json')).places.find(p => p.id === 'recica'), D = JSON.parse(read('hod-sonca/greben.json')), HZ = D.h.map(v => v / 10);
+
+ok(HZ.length === 360 && HZ.every((v, i) => Math.abs(v - place.horizon[i]) < 1e-9), 'obzorje v greben.json ni isto kot data/horizons.json');
+ok(read('hod-sonca.js').includes(`LAT = ${place.lat}, LON = ${place.lon}`), 'koordinati postaje se razlikujeta od data/horizons.json');
+// prvo in zadnje sonce: proti Pythonu in proti labu, čez vse leto
+const dates = ['2026-12-28', '2027-01-20', '2027-03-21', '2027-06-21', '2027-09-05', '2027-10-31', '2027-12-21'];
+const py = JSON.parse(execFileSync('python3', ['-c', `
+import sys, json, datetime as dt
+sys.path.insert(0, 'tools')
+import sonce_horizont as s
+o = []
+for d in ${JSON.stringify(dates)}:
+    t = dt.datetime.fromisoformat(d + 'T11:00:00+00:00')
+    o.append([float(x) for x in s.sun_position(${place.lat}, ${place.lon}, t.timestamp())])
+print(json.dumps(o))`], { cwd: R, encoding: 'utf8' }));
+dates.forEach((d, i) => {
+  const q = S.sun(Date.parse(d + 'T11:00:00Z')), p = py[i], alt = Math.min(Math.abs(p[0] - q.alt), Math.abs(p[1] - q.alt)), az = Math.min(Math.abs(p[0] - q.az), Math.abs(p[1] - q.az));
+  ok(alt < 0.1 && az < 0.15, `${d}: lega sonca se razlikuje od sonce_horizont.py (${p} / ${q.alt.toFixed(2)}, ${q.az.toFixed(2)})`);
+  const a = S.sunDay(d, HZ), b = L.sunDay(d, place); ok(a && b && a.from === b.from && a.to === b.to, `${d}: prvo ali zadnje sonce ni isto kot v labu`);
+});
+ok(S.sunDay('2026-12-28', Array(360).fill(80)) === null, 'dan brez sonca mora vrniti null');
+// luna: polna 24. 12. 2026 ob 01.28 UTC, mlaj 9. 12. 2026 ob 00.52 UTC (efemeride)
+ok(Math.abs(S.moon(Date.parse('2026-12-24T01:28Z')).faza - 0.5) < 0.01, 'polna luna 24. 12. 2026');
+{ const f = S.moon(Date.parse('2026-12-09T00:52Z')).faza; ok(Math.min(f, 1 - f) < 0.01, 'mlaj 9. 12. 2026'); }
+// berljivost besedila na vsakem nebu
+const icons = ['clear-day', 'clear-night', 'partly-cloudy-day', 'overcast-day', 'overcast-night', 'fog-day', 'fog-night', 'rain', 'snow', 'thunderstorms-day-rain', 'sleet', ''];
+for (const ic of icons) for (let alt = -30; alt <= 67; alt++) { const q = S.skyColors(alt, S.weather(ic)), w = Math.min(S.contrast(q.ink, q.c[0]), S.contrast(q.ink, q.c[1])); ok(w >= 4.5, `kontrast ${w.toFixed(2)} pri ${ic || 'brez ikone'}, sonce ${alt}°`); }
+ok(S.weather('rain').rain && !S.weather('snow').rain && S.weather('overcast-snow').snow && S.weather('fog-day').fog && S.weather('clear-night').cover === 0, 'vreme iz imena ikone');
+for (let e = -1; e < 70; e += 0.7) ok(S.lift(e + 0.1) > S.lift(e) && Math.abs(S.unlift(S.lift(e)) - e) < 1e-6, 'stisnjena višina mora biti naraščajoča in obrnljiva');
+// vrhovi: samo preverjeni na DEM (build_razgled.py), na grebenu ali tik pod njim
+ok(D.g.length === 1440 && D.v.length === 3 && D.v.every(v => v[1] > 1000 && v[2] > 90 && v[2] < 270), 'seznam vrhov ali greben');
+// vpis v index.html je svež
+const html = read('index.html'), m = /<!-- HOD-SONCA:START[^>]*-->([\s\S]*?)<!-- HOD-SONCA:END -->/.exec(html), h8 = createHash('sha256').update(readFileSync(R + 'hod-sonca/razgled.webp')).digest('hex').slice(0, 8);
+ok(m && m[1].includes('razgled.webp?v=' + h8), 'slika razgleda v index.html ima staro različico (npm run minify)');
+ok(m && m[1].includes(JSON.stringify(D).slice(0, -1)), 'podatki v index.html niso isti kot greben.json (npm run minify)');
+ok(html.indexOf('HodSonca.zacni()') > html.indexOf('id="nb-say"'), 'klic zacni() mora stati za glavno ploščico');
+console.log(bad ? `${bad} napak od ${n}` : `Vse v redu (${n} preverjanj).`); process.exit(bad ? 1 : 0);

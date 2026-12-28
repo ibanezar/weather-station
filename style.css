@@ -5322,3 +5322,48 @@ main .subscribe-box .sub-desc{font-size:var(--fs-sm);line-height:1.5}
   html:not([data-mode="simple"]) #tab-current.active>#valcam-card,
   html:not([data-mode="simple"]) #tab-current.active>#snow-card{grid-column:8/13}
 }
+
+/* ── Hod sonca za glavo naslovnice (28. 12. 2026, Filip) ─────────────────
+   Nebo, sonce in planine riše hod-sonca.js v #nebo za `.wrap`. Vse velja samo ob html[data-nebo], ki ga postavi skripta (brez JS in na
+   drugih zavihkih ostane prejšnja podoba). Barva besedila --nb-ink je izračunana iz neba (kontrast ≥ 5 : 1). */
+#nebo{display:none;position:absolute;left:0;top:0;width:100%;height:100vh;overflow:hidden;pointer-events:none;z-index:0;contain:strict;
+  -webkit-mask-image:linear-gradient(#000 calc(100% - 300px),transparent);mask-image:linear-gradient(#000 calc(100% - 300px),transparent)}
+html[data-nebo] #nebo{display:block;background:var(--nb-sky)}
+#nebo>*{position:absolute;left:0;top:0;display:block}
+#nebo .nb-tla{width:100%}
+#nebo .nb-pad{width:100%;overflow:hidden}
+#nebo .nb-pad i{position:absolute;inset:-320px 0 0;display:none;will-change:transform}
+#nebo .nb-pad[data-kind="dez"] i{display:block;animation:nb-pada .75s linear infinite}
+#nebo .nb-pad[data-kind="sneg"] i{display:block;animation:nb-pada 9s linear infinite}
+@keyframes nb-pada{to{transform:translateY(320px)}}
+@media (prefers-reduced-motion:reduce){#nebo .nb-pad i{animation:none!important}}
+.nb-say{display:none}
+html[data-nebo] .sskj-toggle{color:var(--nb-ink);opacity:.75}
+html[data-nebo] .status .live-pill,html[data-nebo] .status button{background:rgba(12,28,30,.82);border-color:rgba(255,255,255,.14);color:#eaf3ef;opacity:1}
+html[data-nebo] .status .live-pill *{color:#eaf3ef}
+html[data-nebo] .hero-b .hero-chips{margin-top:.55rem}
+html[data-nebo] h1,html[data-nebo] h1 em,html[data-nebo] main>.hero-station:not(.is-stale),html[data-nebo] .status{color:var(--nb-ink);text-shadow:none;-webkit-text-fill-color:currentColor;background-image:none}
+html[data-nebo] .hero-b .hero-top.hb-tile{background:none;border-color:transparent;box-shadow:none;overflow:visible;min-height:392px;padding:.6rem .3rem 0;align-content:start}
+html[data-nebo] .hero-b .hero-top::before,html[data-nebo] #hero-canvas{display:none}
+html[data-nebo] .hero-b .temp-huge{font-size:clamp(5.4rem,27vw,7rem);letter-spacing:-.05em}
+html[data-nebo] #temp-val,html[data-nebo] .hero-b .temp-unit-sup,html[data-nebo] .hero-b .condition-badge,html[data-nebo] .hero-b .condition-badge span{color:var(--nb-ink)!important;text-shadow:none}
+html[data-nebo] .hero-b .yesterday-delta,html[data-nebo] .hero-b .feels,html[data-nebo] .hero-b .hero-snow{background:var(--nb-pill);color:var(--nb-ink);border-color:transparent}
+html[data-nebo] .hero-b .yesterday-delta span,html[data-nebo] .hero-b .hero-snow .hs-meta{color:var(--nb-ink)!important}
+@media (min-width:760px){
+  html[data-nebo] .hero-b .hero-top.hb-tile{min-height:430px;padding:1.4rem .3rem 0}
+  html[data-nebo] .hero-b .temp-huge{font-size:clamp(9rem,12.4vw,15rem)}
+  html[data-nebo] .hero.hero-b{grid-template-areas:"main main" "day met" "cam cam" "more more" "foot foot" "sc sc" "qa qa"}
+  html[data-nebo] .hero.hero-b:has(.hb-cam[data-wxcam-night]){grid-template-areas:"main main" "day met" "more more" "foot foot" "sc sc" "qa qa"}
+}
+@media (min-width:1280px){
+  html[data-nebo]:not([data-mode="simple"]) .hero.hero-b{grid-template-areas:"main main main" "day met cam" "qa met cam" "more more more" "foot foot foot" "sc sc sc";grid-template-rows:auto auto 1fr}
+  html[data-nebo]:not([data-mode="simple"]) .hero.hero-b:has(.hb-cam[data-wxcam-night]){grid-template-areas:"main main" "day met" "qa met" "more more" "foot foot" "sc sc"}
+  html[data-nebo] .nowcast{max-width:none}
+  /* hitri odgovori so ožji stolpec pod »Danes«: pokončne ploščice (brez @container qa), ki zapolnijo višino */
+  html[data-nebo]:not([data-mode="simple"]) .hero-b .qa-bar{container-name:none;margin-top:0;display:flex;flex-direction:column}
+  html[data-nebo]:not([data-mode="simple"]) .hero-b .qa-tiles{flex:1 1 auto}
+  /* stavek dneva je velik desno na nebu; v kartici »Danes« bi se ponovil */
+  html[data-nebo]:not([data-mode="simple"]) .hero-b .nb-say{display:block;position:absolute;right:.3rem;top:1.6rem;margin:0;width:25rem;text-align:right;color:var(--nb-ink);font-size:var(--fs-val-wide);font-weight:500;line-height:1.2;letter-spacing:-.015em;text-wrap:balance}
+  html[data-nebo]:not([data-mode="simple"]) .hero-b .nb-say strong{font-weight:700}
+  html[data-nebo]:not([data-mode="simple"]) .hero-b .hero-briefing,html[data-nebo]:not([data-mode="simple"]) .hero-b .hero-right{display:none}
+}

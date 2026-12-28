@@ -199,3 +199,16 @@ Predlog popolne prenove: na vrhu pravo obzorje Rečice (`data/horizons.json`) s 
 - **Temperatura prvih treh dni je MTR, količina dežja vedno Open-Meteo.** Radar, kamere in `history.json` se naložijo šele, ko se bralec približa; kartica brez podatka to napiše.
 - **Po vsaki spremembi `.js`/`.css` poženi `node tools/test_lab_dolina.mjs --write`** (zapiše `?v=<hash>` v `index.html`): strežnik ju predpomni eno leto, brez tega bralec dobi nov HTML s staro kodo (28. 12. 2026). Nove datoteke na živi strani ne preverjaj brez parametra, dokler objava ni končana: predpomni se tudi 404.
 - Kamera dela samo na `meteorec.si` (CORS), na `localhost` pokaže, da ni na voljo.
+
+## Hod sonca v glavi naslovnice (28. 12. 2026)
+
+Filip je izbral predlog »čez vso širino«: nebo se začne na vrhu strani, greben gre od roba do roba, kartice stojijo na hribu.
+
+- **`hod-sonca.js`** (izvor) riše v `#nebo`; `npm run minify` ga skupaj s `hod-sonca/greben.json` **vpiše v `index.html`** med `HOD-SONCA:START/END` (nebo mora biti v prvem izrisu). Vpisanega dela ne urejaj ročno. Ves slog je pod `html[data-nebo]` na koncu `style.css`; atribut skripta odstrani na drugih zavihkih.
+- **Greben je pravi razgled s postaje** (Copernicus GLO-30, gozd ESA WorldCover 2021): enkraten `tools/build_razgled.py --dem-dir … --gozd …` naredi `razgled.webp` (štiri plasti: razdalja, dve normali, gozd) in `greben.json`. Osvetlitev, meglica in sneg se računajo v brskalniku. Barve, oblaki in padavine so risba, ne meritev.
+- **Sonce in luna** sta na pravem mestu; prvo in zadnje sonce sta geometrija proti `data/horizons.json` (glej skill `sonce-dolina-varpolje`: s postajo ni potrjena). Navpična lestvica je stisnjena (`lift()`), da poletno sonce ostane na nebu.
+- **Imena vrhov samo, če se s postaje res vidijo**: `VRHOVI` v `build_razgled.py`, skript zakrit vrh zavrne. Preval Lipa, Črnivec, Vivodnik, Boskovec in Veliki Rogatec se NE vidijo. Ime odpade tudi, če bi prekrilo pot, uro ali besedilo.
+- **Barva besedila** (`--nb-ink`, `--nb-pill`) je izračunana iz neba (≥ 4,5 : 1, test čez vse ikone in višine sonca). Nov element na nebu uporabi `--nb-ink` ali neprosojno podlago.
+- **Lego platen spreminjaj s `transform`, ne s `top`** (sicer se ob prihodu nowcasta šteje v CLS). Pri lokalnem preizkusu proti živi strani `razgled.webp` streži lokalno: 404 bi se na robu predpomnil za leto dni.
+- Od 1280 px je stavek dneva desno na nebu (`#nb-say`), hitri odgovori so pod »Danes« (`"qa met cam"`).
+- Test: `tools/test_hod_sonca.mjs` (v `parity.yml`).

@@ -6,6 +6,8 @@ on:
     paths:
       - app.js
       - style.css
+      - hod-sonca.js
+      - 'hod-sonca/**'
   workflow_dispatch:
 
 jobs:
