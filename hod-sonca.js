@@ -147,7 +147,7 @@
       if (b[0] < 6 || b[2] > G.W - 6 || pts.some(p => over(p[0], p[1]) || over(p[0], p[1] + 20)) || (up && over(clamp(sx, b[0], b[2]), sy) && Math.abs(sx - x) < half + 30) || used.some(u => b[0] < u[2] + 10 && b[2] > u[0] - 10) || G.rects.some(q => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1])) return;
       used.push(b); sunS.append(el('path', { d: 'M' + x.toFixed(1) + ' ' + (y - 1).toFixed(1) + 'v-9', stroke: ink, 'stroke-width': 1, opacity: 0.6 }), el('text', Object.assign({}, font, { x, y: y - 15, fill: ink, 'font-size': 12, 'font-weight': 500, opacity: 0.88 }), label));
     });
-    if (sd) [[sd.from, 'prvo sonce '], [sd.to, 'zadnje sonce ']].forEach(q => { const w = G.wide ? 72 : 40, x = clamp(X(sun(q[0]).az), w, G.W - w), t = el('text', Object.assign({ x, y: G.y0 + (G.wide ? 45 : 22), fill: '#f0f6f2' }, font), G.wide ? q[1] + clock(q[0]) : q[1]); if (!G.wide) t.append(el('tspan', { x, dy: 16 }, clock(q[0]))); txt.append(t); });   // na telefonu v dveh vrsticah: vmes stoji gumb
+    if (sd) [[sd.from, 'prvo sonce '], [sd.to, 'zadnje sonce ']].forEach(q => { const x = clamp(X(sun(q[0]).az), G.wide ? 72 : 42, G.W - (G.wide ? 72 : 46)), t = el('text', Object.assign({ x, y: G.y0 + (G.wide ? 45 : 22), fill: '#f0f6f2' }, font), G.wide ? q[1] + clock(q[0]) : q[1]); if (!G.wide) t.append(el('tspan', { x, dy: 16 }, clock(q[0]))); txt.append(t); });   // na telefonu v dveh vrsticah: vmes stoji gumb
   }
   function luna(G, S, X, Y, defs) {
     const m = moon(S.t); if (m.alt < at(HZ, m.az) || S.s.alt > -4) return; const r = G.wide ? 17 : 11, x = X(m.az), y = Math.max(Y(m.alt), G.top + 26); if (x < r || x > G.W - r || hits(G, x, y, r * 2)) return;
