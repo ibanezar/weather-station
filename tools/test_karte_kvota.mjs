@@ -19,6 +19,7 @@ const mod = await import(pathToFileURL(file).href);
 const H = 3600000, MIN = 60000, start = Date.UTC(2026, 11, 28, 13, 20), T0 = Date.UTC(2026, 11, 28, 12);
 let now = start, napak = 0, brezRoka = 0, klici = 0, tocke = 0, geo = 0, om = 200, gs = 200, kv = new Map(), ozadje = [];
 Date.now = () => now;
+const roki = []; AbortSignal.timeout = ms => { roki.push(ms); return new AbortController().signal; };
 const ok = (c, m) => { if (!c) { napak++; console.error('✗ ' + m); } };
 const ure = () => Array.from({ length: 72 }, (_, i) => new Date(Math.floor(now / (24 * H)) * 24 * H + i * H).toISOString().slice(0, 16));
 globalThis.fetch = async (x, init) => {
@@ -83,7 +84,18 @@ now += 6 * MIN; r = await get('/modeli-karta.json'); ok(r.j.refreshing && r.j.mo
 om = 200; now += 6 * MIN; await get('/modeli-karta.json'); r = await get('/modeli-karta.json');
 ok(r.j.models.icon_d2 && !r.j.failed.length, 'po vrnitvi vira je karta popolna');
 
-ok(brezRoka === 0, 'klic GeoSphere ima časovni rok');
+// Cloudflare delo v ozadju prekine 30 s po odgovoru: osvežitev, ki se ne shrani, se ne sme ponoviti ob vsakem obisku
+for (const p of KARTE) {
+  kv = new Map(); now = start; await get(p);
+  const shrani = env.COUNTER_KV.put; env.COUNTER_KV.put = async (k, v) => { if (/_poskus$/.test(k)) kv.set(k, v); };
+  now = start + 3 * H + MIN; r = await get(p); ok(r.klici === 4, p + ': potekla karta sproži osvežitev');
+  now += MIN; r = await get(p); ok(r.klici === 0 && r.geo === 0 && r.j.refreshing && r.s === 200, p + ': prekinjena osvežitev se ne ponovi takoj');
+  now += 5 * MIN; r = await get(p); ok(r.klici === 4, p + ': po 5 min se poskusi znova');
+  env.COUNTER_KV.put = shrani;
+}
+roki.length = 0; kv = new Map(); now = start; await get('/modeli-karta.json');
+ok(roki.length === 1 && roki[0] <= 20000, 'en rok za ves prenos GeoSphere, s časom za shranjevanje pred prekinitvijo po 30 s (' + roki + ')');
+ok(brezRoka === 0,'klic GeoSphere ima časovni rok');
 ok(/const SG_SLO_MAX_AGE_MS = 4 \* 3600 \* 1000;/.test(src), 'obvestilo »sneži« sprejme karto do konca njenega roka');
 console.log(napak ? napak + ' napak' : 'Karte in kvota: vse v redu.');
 process.exit(napak ? 1 : 0);

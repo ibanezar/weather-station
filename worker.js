@@ -4512,6 +4512,16 @@ function _mkKeep(prev, ttl) {
 // Začetek kart je na skupni 3-urni mreži (0., 3., 6. … ura UTC), da se koraki vseh treh kart ujemajo tudi, če niso izdelane hkrati.
 // Prvi koraki so zato lahko že mimo: odjemalci jih ob nalaganju odrežejo (_mmTrim v app.js, trimPast na straneh).
 function _mkT0(now) { return Math.floor(now / (MK_STEP_H * 3600000)) * MK_STEP_H * 3600000; }
+// Delo v ozadju (ctx.waitUntil) Cloudflare prekine 30 s po odgovoru. Prekinjena osvežitev ne shrani ničesar, zato bi vsak obisk
+// potekle karte znova prenesel vso mrežo. Poskus se zato zapiše PRED začetkom: naslednji je mogoč šele po MK_PARTIAL_TTL_MS, za vse obiskovalce.
+async function _mkClaim(env, key) {
+  const k = key + "_poskus";
+  try {
+    if (Date.now() - Number(await env.COUNTER_KV.get(k, "json")) < MK_PARTIAL_TTL_MS) return false;
+    await env.COUNTER_KV.put(k, String(Date.now()), { expirationTtl: 600 });
+  } catch (_) {}
+  return true;
+}
 let _mkInflight = null;
 
 function _mkPoints() {
@@ -4627,7 +4637,11 @@ function _claefP2(P) {
 }
 // Skupni prenos: točke po kosih (URL do ~2 KB, 5 zahtevkov/s in 240/uro pri GeoSphere), `conv` pretvori
 // parametre ene točke, `reduce` jih zloži v korake karte.
+// En rok za VES prenos (vsi kosi), krajši od 30 s za delo v ozadju: ostati mora čas za shranjevanje karte. Vir je 28. 12. 2026 odgovarjal
+// šele po 125 s z napako 524; rok 30 s na kos (28.–29. 12.) je osvežitev v ozadju prekinil pred shranjevanjem.
+const CLAEF_ROK_MS = 20000;
 async function _claefFetch(pts, params, t0, conv, reduce) {
+  const signal = AbortSignal.timeout(CLAEF_ROK_MS);
   const res = new Array(pts.length).fill(null);
   let runIso = null;
   const chunks = _mkChunks(pts.map((p, i) => [p, i]), 100);
@@ -4635,8 +4649,7 @@ async function _claefFetch(pts, params, t0, conv, reduce) {
     await Promise.all(chunks.slice(c, c + 3).map(async ch => {
       const u = CLAEF_URL + "?parameters=" + params + "&output_format=geojson&"
         + ch.map(x => "lat_lon=" + x[0][0] + "," + x[0][1]).join("&");
-      // rok 30 s: 28. 12. 2026 je vir odgovarjal šele po 125 s z napako 524, toliko je čakal tudi obiskovalec brez shranjene karte
-      const r = await fetch(u, { headers: { "User-Agent": "meteorec-modeli-karta" }, signal: AbortSignal.timeout(30000) });
+      const r = await fetch(u, { headers: { "User-Agent": "meteorec-modeli-karta" }, signal });
       if (!r.ok) throw new Error("geosphere " + r.status);
       const j = await r.json();
       runIso = j.reference_time;
@@ -4678,6 +4691,7 @@ async function _modeliKarta(env, ctx) {
   let cached = null;
   try { cached = await env.COUNTER_KV.get(MK_KEY, "json"); } catch (_) {}
   if (_mkFresh(cached, MK_TTL_MS)) return cached;
+  if (cached && !(await _mkClaim(env, MK_KEY))) return Object.assign({}, cached, { refreshing: true });
   if (!_mkInflight) {
     _mkInflight = _mkBuild(cached).then(async d => {
       try { await env.COUNTER_KV.put(MK_KEY, JSON.stringify(d), { expirationTtl: 6 * 3600 }); } catch (_) {}
@@ -4743,6 +4757,7 @@ async function _snegKarta(env, ctx) {
   let cached = null;
   try { cached = await env.COUNTER_KV.get(SK_KEY, "json"); } catch (_) {}
   if (cached && Date.now() - cached.generated < SK_TTL_MS) return cached;
+  if (cached && !(await _mkClaim(env, SK_KEY))) return Object.assign({}, cached, { refreshing: true });
   if (!_skInflight) {
     _skInflight = _skBuild().then(async d => {
       try { await env.COUNTER_KV.put(SK_KEY, JSON.stringify(d), { expirationTtl: 6 * 3600 }); } catch (_) {}
@@ -4856,6 +4871,7 @@ async function _modeliKarta2(env, ctx) {
   let cached = null;
   try { cached = await env.COUNTER_KV.get(MK2_KEY, "json"); } catch (_) {}
   if (_mkFresh(cached, MK2_TTL_MS)) return cached;
+  if (cached && !(await _mkClaim(env, MK2_KEY))) return Object.assign({}, cached, { refreshing: true });
   // Izdelava traja 15–60 s (560 točk, ob 429 s čakanjem): shranjeno karto postrežemo takoj
   // in osvežimo v ozadju; blokira samo obisk brez shranjene karte.
   if (cached && ctx && ctx.waitUntil) {
