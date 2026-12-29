@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-28",
-  "issued": "28.12.2026 7:00 CET",
-  "issued_at": "2026-12-28T07:30:45.711748+01:00",
-  "top_station": "Rateče - Planica",
-  "top_mm": 3,
-  "n_stations": 19,
-  "station_mm": 1.8,
+  "date": "2026-12-29",
+  "issued": "29.12.2026 7:00 CET",
+  "issued_at": "2026-12-29T07:30:49.077675+01:00",
+  "top_station": "Bilje",
+  "top_mm": 0,
+  "n_stations": 20,
+  "station_mm": 0.2,
   "should_post": false,
-  "image": "https://meteorec.si/og/precip-map/2026-12-28.jpg",
-  "image_story": "https://meteorec.si/og/precip-map/2026-12-28-story.jpg"
+  "image": "https://meteorec.si/og/precip-map/2026-12-29.jpg",
+  "image_story": "https://meteorec.si/og/precip-map/2026-12-29-story.jpg"
 }
