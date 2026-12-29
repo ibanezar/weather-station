@@ -51,6 +51,8 @@ MUTACIJE = [
     ("nebo.js: okno Kp +24 h", "nebo-nocoj/nebo.js", "ts <= now + 24 * 3600e3 && (mx == null || k > mx)) mx = k;", "ts <= now + 48 * 3600e3 && (mx == null || k > mx)) mx = k;", "test_nebo.mjs"),
     ("dispatch: padalci brez force false", "worker.js", '"padalci-forecast.yml", { force: "false" })', '"padalci-forecast.yml")', "test_dispatch_force.py"),
     ("dispatch: zima brez force false", "worker.js", '"zima-forecast.yml", { force: "false" })', '"zima-forecast.yml")', "test_dispatch_force.py"),
+    ("dispatch: urnik naslovnice brez veje [29.12.]", "worker.js", 'if (event.cron === "18 * * * *") {', 'if (event.cron === "19 * * * *") {', "test_dispatch_force.py"),
+    ("dispatch: pasica preživi izpadel tek [29.12.]", "tools/inject_current_weather.py", "PASICA_VELJA_MIN = 150", "PASICA_VELJA_MIN = 60", "test_dispatch_force.py"),
     ("zima vrata: UTC namesto lokalnega datuma", "tools/zima_gate.py", "gen_local.date() == now.astimezone(TZ).date()", "generated.date() == now.date()", "test_zima_gate.py"),
     ("zima vrata: današnja osvežitev ne preskoči", "tools/zima_gate.py", 'return False, f"podatki so bili danes', 'return True, f"podatki so bili danes', "test_zima_gate.py"),
     ("zima svežina: meja 30 h", "tools/zima_gate.py", "if age_h > max_h:", "if age_h > max_h + 24:", "test_zima_gate.py"),

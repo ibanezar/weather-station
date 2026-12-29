@@ -75,6 +75,8 @@ potrebuje boljšo ločljivost (opozorila, jutranje karte), mora teči na Cloudfl
 to meri vsak dan; vzroka (obremenitev repozitorija ali politika GitHuba) ni mogoče ločiti,
 zato redčenje urnikov ni bilo izvedeno brez dokaza, da pomaga — primerjaj tabelo čez čas.
 
+**`prerender-current.yml` sproži worker vsako uro ob :18** (29. 12. 2026, cron `18 * * * *`, beat `dispatch_prerender`): GitHub ga je zaganjal na 4–8 ur, zato je bila meritev v HTML stara, `data-pasica` (velja 150 min) pa potekla in se je stran ob prihodu pasice opozoril premaknila (CLS telefon 0,05, namizje 0,07). GitHubov urnik ostane kot rezerva; workflow nima vrat, dvojni tek je neškodljiv. **Vsak urnik v `wrangler.toml` rabi svojo vejo z `return` v `scheduled()`**, sicer požene vsa petminutna opravila (`test_dispatch_force.py`).
+
 ### Zima in crnivec.si: vrata, ponovni poskus in rdeč tek ob starih podatkih (26. 11. 2026)
 
 crnivec.si je bil 26. 11. dopoldne star dva dni: `zima-forecast.yml` ima en GitHubov cron (`50 5 * * *`), ki je zamujal 8–11 ur (tek 24. 11. ob 16:29, 25. 11. ob 16:08 UTC), in 25. 11. je Open-Meteo odpovedal

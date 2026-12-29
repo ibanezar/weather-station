@@ -49,5 +49,23 @@ for wf, opts in calls:
     if has_force_input is False and opts:
         check(False, f"{wf} nima vhoda force, a dispatch ga pošilja", opts)
 
-print(f"{len(calls)} dispatchev preverjenih, {len(FAILS)} napak")
+# Urniki in urna osvežitev naslovnice (29. 12. 2026): urnik brez svoje veje v scheduled() bi pognal vsa petminutna opravila.
+toml = open(os.path.join(ROOT, "wrangler.toml"), encoding="utf-8").read()
+crons = re.findall(r'"([^"]+)"', re.search(r"^crons = \[(.*)\]", toml, re.M).group(1))
+s0 = worker.index("async scheduled(event, env, ctx) {")
+sched = worker[s0:worker.index("async fetch(request, env, ctx)", s0)]
+branches = dict(re.findall(r'if \(event\.cron === "([^"]+)"\) \{(.*?)\n    \}', sched, re.S))
+expected = set(branches) | {"*/5 * * * *"}
+check(set(crons) == expected, "vsak urnik v wrangler.toml ima vejo v scheduled() in obratno", str(set(crons) ^ expected))
+for c, b in branches.items():
+    check(b.rstrip().endswith("return;"), f"veja »{c}« se mora končati z return")
+hourly = [c for c, b in branches.items() if '"prerender-current.yml"' in b]
+check(len(hourly) == 1 and re.fullmatch(r"\d+ \* \* \* \*", hourly[0]) is not None, "prerender-current.yml se sproži vsako uro", str(hourly))
+m = re.search(r"dispatch_prerender: (\d+)", worker)
+check(m is not None and 60 < int(m.group(1)) <= 180, "dispatch_prerender je v CRON_JOBS (/health)")
+inject = open(os.path.join(ROOT, "tools", "inject_current_weather.py"), encoding="utf-8").read()
+velja = int(re.search(r"^PASICA_VELJA_MIN = (\d+)", inject, re.M).group(1))
+check(velja >= 130, "prostor za pasico mora preživeti en izpadel urni tek", str(velja))
+
+print(f"{len(calls)} dispatchev in {len(crons)} urnikov preverjenih, {len(FAILS)} napak")
 sys.exit(1 if FAILS else 0)

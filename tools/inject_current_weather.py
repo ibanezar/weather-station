@@ -474,7 +474,7 @@ def hero_snow_chip_html(meritve, now_utc):
             f'<span class="hs-meta"> · ročna meritev, {dan} ob\u00A0{lt.hour}:{lt.minute:02d}{nov}</span></span>')
 
 
-PASICA_VELJA_MIN = 150     # urni tek (GitHub cron zamuja), nato velja kot brez podatka
+PASICA_VELJA_MIN = 150     # urni tek sproži Cloudflare ob :18; en izpadel tek še prenese, nato velja kot brez podatka
 
 
 def pasica_postaja(obs):

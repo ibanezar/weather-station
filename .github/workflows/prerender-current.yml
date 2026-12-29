@@ -2,7 +2,7 @@ name: Pre-render trenutne meritve
 
 on:
   schedule:
-    - cron: '30 * * * *'   # vsako uro ob :30 (zamaknjeno od station-monitor)
+    - cron: '30 * * * *'   # samo rezerva: GitHub ga zažene na 4–8 ur; redno ga vsako uro ob :18 sproži Cloudflare (wrangler.toml)
   workflow_dispatch:
 
 # Prepreči prekrivanje zagonov
