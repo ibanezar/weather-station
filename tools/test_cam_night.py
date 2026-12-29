@@ -52,6 +52,11 @@ LAT, LON, DAWN, DUSK = lat_lon
 check(abs(LAT - 46.3258) < 0.01 and abs(LON - 14.9211) < 0.01, f"koordinate postaje v cam.js so Rečica ({LAT}, {LON})")
 check(DAWN == -3 and DUSK == -12, f"meja zjutraj −3°, zvečer −12° (je {DAWN}, {DUSK})")
 
+# Brskalniški test (test_cam_ui.mjs) ne teče v CI: prazen predvajalnik po zaprtju zdrsa ne sme ostati nad sliko.
+koda = (ROOT / "cam" / "cam.js").read_text(encoding="utf-8")
+zapri = koda[koda.index("function closeVideo()"):]
+check("video.remove(); video = null;" in zapri[:zapri.index("\n    }\n")], "zaprtje časovnega zdrsa odstrani <video> (sicer siva ploskev čez sliko)")
+
 js_alt = node_json(
     "const c=require('./cam/cam.js');const t=%s;console.log(JSON.stringify(t.map(ms=>c.sunAltitudeDeg(c.LAT,c.LON,ms))))"
     % json.dumps(times)

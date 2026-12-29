@@ -429,10 +429,11 @@ try {
     // nazaj
     await page.click('.wxcam-tl-close');
     await settle(page, 200);
-    const after = await page.evaluate(() => { const r = document.querySelector('[data-wxcam]'); const v = document.querySelector('video');
-      return { mode: r.dataset.wxcamVideo, vsrc: v.getAttribute('src'), link: getComputedStyle(document.querySelector('.wxcam-link')).display !== 'none',
+    const after = await page.evaluate(() => { const r = document.querySelector('[data-wxcam]'); const q = document.querySelector('.wxcam-frame').getBoundingClientRect();
+      return { mode: r.dataset.wxcamVideo, video: !!document.querySelector('video'), vrh: document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2)?.className, link: getComputedStyle(document.querySelector('.wxcam-link')).display !== 'none',
         open: getComputedStyle(document.querySelector('.wxcam-tl-open')).display !== 'none', focus: document.activeElement.className, barHidden: document.querySelector('.wxcam-tl-bar').hidden }; });
-    check(!after.mode && after.vsrc === null && after.link && after.open && after.barHidden, 'nazaj: živa slika in gumb sta spet tu, video je sproščen');
+    check(!after.mode && !after.video && after.link && after.open && after.barHidden, 'nazaj: živa slika in gumb sta spet tu, video je odstranjen');
+    check(after.vrh === 'wxcam-img', 'nazaj: slika je res vidna, nič je ne prekriva (' + after.vrh + ')');
     check(/wxcam-tl-open/.test(after.focus), 'fokus se vrne na gumb »Časovni zdrs«');
     const box = await frameBox(page);
     check(Math.abs(box.h - before.h) < 1, 'višina okvirja po vrnitvi je enaka kot prej (' + before.h.toFixed(0) + ' → ' + box.h.toFixed(0) + ')');
@@ -520,7 +521,7 @@ try {
     await page.waitForSelector('[data-wxcam-video]');
     await page.clock.runFor(40 * 60 * 1000); await settle(page);
     check(await page.evaluate(() => getComputedStyle(document.querySelector('[data-wxcam]')).display === 'none' && !document.querySelector('[data-wxcam]').dataset.wxcamVideo
-      && document.querySelector('video').paused && !document.querySelector('video').getAttribute('src')), 'ko se stemni, se video zapre (ustavljen, brez vira) in kartica izgine');
+      && !document.querySelector('video')), 'ko se stemni, se video zapre (odstranjen) in kartica izgine');
     await ctx.close();
   }
 
