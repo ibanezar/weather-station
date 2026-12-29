@@ -64,7 +64,7 @@
       }
       w.btn.classList.toggle("is-liked", liked);
       w.btn.setAttribute("aria-pressed", liked ? "true" : "false");
-      w.hint.textContent = liked ? "Hvala! ☀️" : "";
+      w.hint.textContent = liked ? "Hvala!" : "";
     });
   }
 
@@ -103,11 +103,13 @@
   // Zgoraj: takoj za .post-meta (nad uvodnim odstavkom), v skupnem
   // vrstičnem ovoju, kamor comments.js dopiše še povprečno oceno.
   var topAnchor = article.querySelector(".post-meta") || article.querySelector(".lead");
-  var topWrap = document.createElement("div");
+  var ovoj = document.getElementById("top-engage");   // okvir ga ima v HTML, da ima vrstica višino že pred skripto
+  var topWrap = ovoj || document.createElement("div");
   topWrap.className = "top-engage";
   topWrap.id = "top-engage";
   topWrap.appendChild(makeWidget("top"));
-  if (topAnchor && topAnchor.parentNode) {
+  if (ovoj) { /* že na mestu */ }
+  else if (topAnchor && topAnchor.parentNode) {
     topAnchor.parentNode.insertBefore(topWrap, topAnchor.nextSibling);
   } else {
     article.insertBefore(topWrap, article.firstChild);

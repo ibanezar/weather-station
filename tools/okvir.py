@@ -46,11 +46,11 @@ def html_tag(znamka=None):
     return HTML_TAG.replace('"okvir"', f'"okvir {znamka}"') if znamka else HTML_TAG
 
 
-def v_glavi(znamka=None):
+def v_glavi(znamka=None, slogi=("fonts/fonts.css", "blog/blog.css", "vreme/vreme.css", "okvir/okvir.css")):
     """Vrstice za <head>: tema in nebo pred prvim izrisom, nato slogi. Skripta namenoma ni `defer` (sicer stran utripne)."""
     # pisavi kot na naslovnici: brez prednaložitve se gumbi in stavek ob njenem prihodu prelomijo na novo (CLS do 0,10 pri 1280 px)
     pisavi = "".join(f'<link rel="preload" href="/fonts/Inter-{x}-normal-400.woff2" as="font" type="font/woff2" crossorigin>\n' for x in ("latin", "sl"))
-    return f'<script src="{asset_href("okvir/zacni.js")}"></script>\n' + pisavi + css_links("fonts/fonts.css", "blog/blog.css", "vreme/vreme.css", "okvir/okvir.css", *([ZNAMKE[znamka][4]] if znamka and ZNAMKE[znamka][4] else []))
+    return f'<script src="{asset_href("okvir/zacni.js")}"></script>\n' + pisavi + css_links(*slogi, *([ZNAMKE[znamka][4]] if znamka and ZNAMKE[znamka][4] else []))
 
 
 def skripta():

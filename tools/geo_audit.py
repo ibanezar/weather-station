@@ -246,8 +246,10 @@ def content_text(html):
 
 
 def changed_chars(a, b):
+    # po besedah: po znakih je primerjava celega članka trajala več sekund
+    a, b = a.split(), b.split()
     sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
-    return sum(max(i2 - i1, j2 - j1) for op, i1, i2, j1, j2 in sm.get_opcodes() if op != "equal")
+    return sum(max(len(" ".join(a[i1:i2])), len(" ".join(b[j1:j2]))) for op, i1, i2, j1, j2 in sm.get_opcodes() if op != "equal")
 
 
 def last_content_change(rel):
@@ -298,7 +300,7 @@ def main_content_text(html):
     """Besedilo med <h1> in footerjem -- izloči skupno glavo/nogo, ki bi
     podobnost med KATERIMA KOLI dvema stranema strani napihnila umetno."""
     start = html.find("<h1")
-    end = html.find('<footer class="site-foot">')
+    end = html.find('<footer class="site-foot"')   # v skupnem okviru ima še id="noga"
     if start == -1 or end == -1 or end <= start:
         return None
     body = html[start:end]

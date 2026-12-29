@@ -10,7 +10,7 @@
   var box = document.createElement("section");
   box.className = "subscribe-box";
   box.innerHTML =
-    '<h2 class="sub-title">📬 Prijava na novičke</h2>' +
+    '<h2 class="sub-title">Prijava na novičke</h2>' +
     '<p class="sub-desc">Prijavi se in ob vsakem novem članku (vremenski povzetki, rekordi, analize) dobiš e-obvestilo. Brez spama, odjava z enim klikom.</p>' +
     '<form class="sub-form" id="sub-form" autocomplete="off">' +
       '<input class="sub-input" id="sub-email" type="email" required maxlength="120" placeholder="tvoj@email.si" aria-label="E-naslov" autocomplete="email" autocapitalize="off" enterkeyhint="done">' +
@@ -18,7 +18,7 @@
       '<button class="sub-btn" id="sub-btn" type="submit">Prijava</button>' +
     '</form>' +
     '<p class="sub-msg" id="sub-msg" aria-live="polite"></p>' +
-    '<p class="sub-desc sub-more" style="margin:.6rem 0 0;font-size:.85rem">Enkrat na teden tudi <a href="/dolina-v-tednu/" style="color:var(--cyan,#67e8f9);text-decoration:underline">povzetek tedna v dolini</a>: skrajne vrednosti, padavine in primerjava z običajnim.</p>';
+    '<p class="sub-desc sub-more" style="margin:.6rem 0 0;font-size:.85rem">Enkrat na teden tudi <a href="/dolina-v-tednu/" style="color:var(--blue);text-decoration:underline">povzetek tedna v dolini</a>: skrajne vrednosti, padavine in primerjava z običajnim.</p>';
 
   var foot = document.querySelector(".site-foot");
   if (foot && foot.parentNode) foot.parentNode.insertBefore(box, foot);

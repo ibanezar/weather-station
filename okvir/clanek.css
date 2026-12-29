@@ -1,0 +1,191 @@
+/* Blog v skupnem okviru: članek, seznam člankov in strani tem. Naloži se za blog.css in okvir.css (tools/blog_okvir.py). */
+/* nadomestna pisava z merami Interja pri velikosti besedila (fonts.css jo ima za vse velikosti skupaj, brez krepke): ob prihodu Interja se vrstice ne prelomijo drugače */
+@font-face{font-family:'Inter Clanek';font-weight:400 500;src:local('Arial'),local('Liberation Sans'),local('Helvetica Neue'),local('Roboto');size-adjust:102.9%;ascent-override:94.16%;descent-override:23.47%;line-gap-override:0%}
+@font-face{font-family:'Inter Clanek';font-weight:600 900;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold'),local('LiberationSans-Bold'),local('Helvetica Neue Bold'),local('Roboto Bold');size-adjust:100.5%;ascent-override:96.4%;descent-override:24.03%;line-gap-override:0%}
+html.okvir{--pisava:'Inter','Inter Clanek','Inter Fallback',sans-serif;--cl:min(100%,72rem);--cl-b:46rem;--cl-s:18.5rem}
+
+html.okvir body{font-family:var(--pisava)}
+
+/* ── članek: nebo z naslovom čez vso širino, besedilo v ozkem stolpcu, ob njem kazalo ── */
+.ok-blog>:not(.ok-glava,.site-foot){width:var(--cl);margin-inline:auto}
+.ok-blog>article{display:flow-root}
+.ok-blog>article>:not(.ok-vrh,.blog-sidebar){max-width:var(--cl-b)}
+.ok-zd{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ok-vrsta{margin:.75rem 0 -.35rem;font-size:.875rem;font-weight:600;line-height:1.4}
+.okvir .ok-blog .ok-vrh.sam{padding-bottom:.6rem}
+.okvir .ok-blog .ok-vrh.sam h1{max-width:22em;font-size:clamp(1.65rem,7vw,2.6rem);line-height:1.13}
+.okvir .ok-vrh .post-meta{margin:.8rem 0 0;padding:0;border:0;color:inherit;font-size:.9375rem;line-height:1.5}
+.okvir .ok-vrh .post-meta a{color:inherit}
+/* gumb všeč mi je, ogledi in ocena pridejo iz skript: vrstica ima višino že prej, sicer se besedilo premakne */
+.okvir .top-engage{display:flex;flex-wrap:wrap;gap:.4rem;min-height:44px;margin:.9rem 0 0}
+.okvir .top-engage :is(.like-btn,.view-chip,.top-rating){min-height:44px;margin:0;padding:0 .9rem;border:0;border-radius:var(--r-pill);background:var(--nb-pill);box-shadow:none;color:var(--nb-ink);font-size:.875rem;font-weight:500}
+.okvir .top-engage :is(.like-count,.vc-num,.pr-avg){color:inherit}
+.okvir .top-engage :is(.pr-count,.vc-label,.like-hint){color:inherit;font-size:.8125rem}
+.okvir .top-engage .like-hint:empty{display:none}
+.okvir .top-engage .pr-stars{display:none}
+@media (max-width:480px){.okvir .top-engage :is(.like-btn,.view-chip,.top-rating){padding:0 .75rem;white-space:nowrap}.okvir .top-engage :is(.vc-label,.pr-count,.like-hint){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media (max-width:480px) and (min-width:21em){.okvir .top-engage{flex-wrap:nowrap}}
+.okvir .top-engage .top-rating::before{content:"★";color:#ffcf70}
+.okvir .top-engage .like-btn.is-liked svg{fill:#ffcf70;stroke:#ffcf70}
+.okvir .top-engage .like-btn:hover{transform:none;outline:1px solid currentColor}
+
+.okvir article{font-size:1.0625rem;line-height:1.72}
+.okvir .ok-blog .ok-vrh.sam{margin-bottom:3.9rem}
+.okvir article>p:not(.lead),.okvir article>:is(ul,ol)>li{text-wrap:pretty}
+.okvir article .lead{font-size:1.1875rem;line-height:1.6}
+.okvir article h2{margin:2.6rem 0 .7rem;font-size:1.5rem;font-weight:700;line-height:1.25;letter-spacing:-.018em;color:var(--text);text-wrap:balance}
+.okvir article h3{line-height:1.35}
+.okvir article>:is(ul,ol){margin:0 0 1.2rem;padding-left:1.3rem}.okvir article>:is(ul,ol)>li{margin:.45rem 0}
+.okvir article .section-label{display:block;margin:2.8rem 0 .8rem;font-family:var(--pisava)!important;font-size:.8125rem!important;font-weight:600;letter-spacing:0!important;text-transform:none!important;color:var(--muted)!important;opacity:1!important}
+.okvir article .section-label:has(+h2){margin-bottom:-2.1rem}
+.okvir article a:not([class]){text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);color:var(--blue)}
+.okvir article a:not([class]):hover{text-decoration-color:currentColor}
+.okvir article .hl{color:inherit;font-weight:700}
+.okvir article .callout strong{color:var(--strong)}
+.okvir article>figure,.okvir .post-photo{margin:1.7rem 0}
+.okvir .post-photo :is(img,video){border:0;border-radius:var(--r-lg)}
+.okvir article figcaption{opacity:1!important;text-align:left;font-size:.875rem;line-height:1.5;color:var(--muted)}
+/* tabele: brez okvirja, z enakim razmikom; široka se pomika v svojem ovoju */
+.okvir article .stats{border:0;border-top:1px solid var(--card-border);border-bottom:1px solid var(--card-border);border-radius:0;background:none}
+.okvir article .stats :is(td,th){padding:.65rem .3rem;font-size:.9375rem}
+.okvir article :is(.ok-tab,.table-scroll,.table-wrap){overflow-x:auto;margin:1.2rem 0;border-radius:0}
+.okvir article .ok-tab>table{margin:0}
+.okvir article :is(table) :is(th,td){font-variant-numeric:tabular-nums}
+.okvir .stat-card,.okvir .mini-stat{border-radius:var(--r-lg)!important}
+.okvir .sc-val{font-weight:700;letter-spacing:-.03em}
+.okvir :is(.chart-card,.vs-fig){border-radius:var(--r-lg)!important}
+.okvir .chart-card h3{font-size:.9375rem;font-weight:700;color:var(--text)}
+.okvir .author-avatar{font-family:var(--pisava);color:#fff;background:var(--c-accent)}
+html.okvir[data-theme=dark] .author-avatar{color:#08130d}
+.okvir .post-topics{margin:2.4rem 0 0}
+.okvir .pt-tag{display:inline-flex;align-items:center;min-height:32px;padding:0 .8rem;border:1px solid var(--card-border);background:var(--card-bg);color:var(--text);font-size:.8125rem;font-weight:500}
+.okvir .pt-tag:hover{border-color:currentColor;background:var(--card-bg)}
+.okvir .author-box,.okvir .share-bar,.okvir .donate-box,.okvir .cmt-form,.okvir .subscribe-box,.okvir .related-card,.okvir .post-toc{border-radius:var(--r-lg);box-shadow:none}
+.okvir :is(.like-box .like-btn,.back-link){min-height:44px}
+.okvir .back-link{display:inline-flex;align-items:center;color:var(--blue)}
+.okvir .post-toc{padding:.3rem 1.1rem}
+.okvir .post-toc summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;font-family:var(--pisava);font-size:.9375rem;letter-spacing:0;text-transform:none;color:var(--text)}
+.okvir .post-toc summary::before,.okvir .post-toc[open] summary::before{content:none}
+.okvir .post-toc summary::after{content:"";width:.5rem;height:.5rem;margin-right:.3rem;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.okvir .post-toc[open] summary::after{transform:rotate(225deg)}
+.okvir .post-toc ul{list-style:none;padding:0}
+/* kazalo pride iz skripte: prostor zanj je rezerviran, da se besedilo ne premakne */
+@media not all and (min-width:1080px){.okvir article[data-kazalo]:not(:has(.post-toc))>.lead{margin-bottom:calc(var(--toc-h,54px) + 3.2rem)}}
+.okvir .post-toc a{display:block;padding:.35rem 0;color:var(--blue);font-size:.9375rem}
+.okvir .to-top{background:var(--gumb);color:var(--gumb-t)}
+.okvir .read-progress-fill{background:var(--c-accent);box-shadow:none}
+
+/* posamezni članki */
+.okvir .mpill{color:var(--text)!important}.okvir :is(.hl-note,.ja-cap){opacity:1!important}
+.okvir .gauge-row{flex-wrap:wrap}
+.okvir .cc-btn[aria-pressed=true]{background:color-mix(in srgb,currentColor 7%,transparent)}
+.okvir .dt-chip{color:var(--text)}
+html.okvir:not([data-theme=dark]) :is(.phase-tag.r-high,.badge-rec){color:#8a2f33}
+.okvir .cal-cell.d1{color:var(--text)}
+.okvir .cal-cell.d2{background:#3173b8;color:#fff}.okvir .cal-cell.d3{background:#0f4f91;color:#fff}
+html.okvir[data-theme=dark] .cal-cell.d2{background:#2d6299}html.okvir[data-theme=dark] .cal-cell.d3{background:#2470c9}
+.okvir .tdrop-fill{color:#fff}html.okvir[data-theme=dark] .tdrop-fill{color:#0a1020}
+
+/* stolpec ob članku: plava desno in ostane na zaslonu, besedila ne premakne */
+.okvir .blog-sidebar{display:none}
+@media (min-width:1080px) and (min-width:67em){
+  .okvir .blog-sidebar{display:flex;flex-direction:column;gap:.55rem;float:right;position:sticky;top:1rem;width:var(--cl-s);max-height:calc(100vh - 2rem);overflow-y:auto;overscroll-behavior:contain;margin:0 0 1rem 2rem!important;scrollbar-width:thin}
+  .ok-blog>article>:not(.ok-vrh,.blog-sidebar){max-width:min(var(--cl-b),100% - var(--cl-s) - 3rem)}
+  .okvir body.has-blog-sidebar .post-toc{display:none}
+}
+.okvir body.has-blog-sidebar .wrap{display:block;max-width:2200px}
+.okvir body.has-blog-sidebar .wrap>:is(article,.related-posts,.cmt-section,.subscribe-box){width:var(--cl);max-width:none}
+.okvir :is(.sub-hp,.cmt-hp){left:0;clip-path:inset(50%);pointer-events:none}
+.okvir .share-label{font-family:var(--pisava);font-size:.875rem;letter-spacing:0;text-transform:none}
+.okvir .share-bar>a:not([class*=" sb-"]){background:none!important;border:1px solid var(--proga);color:var(--text)!important}
+.okvir article canvas{max-width:100%}.okvir article :is(.chart-card,.chart-box,.hist-grid>*){min-width:0}
+.okvir :is(.mini-stat,.stat-card){min-width:0;overflow-wrap:anywhere}
+@media (max-width:22.49em){.okvir article .mini-stat-grid{grid-template-columns:1fr}}
+.okvir .side-block{padding:.9rem 1rem;border-radius:var(--r-lg)}
+.okvir .side-title{font-size:.875rem;font-weight:700;color:var(--text)}
+.okvir .side-toc a{padding:.35rem .6rem;border-left:0;border-radius:var(--r-sm);font-size:.875rem;color:var(--muted)}
+.okvir .side-toc a:hover{background:color-mix(in srgb,var(--text) 6%,transparent)}
+.okvir .side-toc a.active{color:var(--text);background:color-mix(in srgb,var(--c-accent) 14%,transparent)}
+.okvir :is(.side-post,.side-post-t){color:var(--text)}
+.okvir article .side-toc a:not([class]),.okvir article .side-toc a.active{color:var(--muted);text-decoration:none}.okvir article .side-toc a:hover,.okvir article .side-toc a.active{color:var(--text)}
+.okvir .side-post-d,.okvir .side-live *{font-family:var(--pisava)}
+.okvir .side-live-temp{font-family:var(--pisava);font-weight:700;letter-spacing:-.03em}
+.okvir .side-live-temp span{color:var(--muted)}
+.okvir :is(.side-sub,.sub-btn,.cmt-submit){min-height:44px;border-radius:var(--r-pill);background:var(--c-accent);color:#fff;font-weight:600}
+html.okvir[data-theme=dark] :is(.side-sub,.sub-btn,.cmt-submit){color:#08130d}
+.okvir :is(.side-sub-input,.sub-input,.cmt-input){min-height:44px;border:1px solid var(--proga);border-radius:var(--r-md);background:var(--polje);font-size:1rem}
+
+/* sorodni članki, komentarji, prijava */
+.okvir :is(.related-title,.cmt-title){margin:0 0 .9rem;padding:0;border:0;font-size:1.3125rem}
+.okvir .related-posts{margin-block:2.8rem 0}
+.okvir .related-posts-data .related-card{padding:.8rem 1rem}
+.okvir .related-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.55rem}
+.okvir .related-date{font-family:var(--pisava);font-size:.8125rem}
+.okvir .related-card:hover,.okvir .post-card:hover{transform:none;border-color:var(--c-accent)}
+.okvir .cmt-section{margin-block:2.8rem 0}
+.okvir .cmt-section>*{max-width:var(--cl-b)}
+.okvir .subscribe-box{margin-block:2.4rem 0;background:var(--card-bg)}
+.okvir .subscribe-box .sub-form{max-width:34rem}
+.okvir .sub-more a{color:var(--blue)!important}
+.okvir .cmt-star-btn{min-width:32px;min-height:44px}
+
+/* ── seznam člankov ── */
+.okvir .ok-vrh .page-intro{margin-top:.6rem;color:inherit;font-size:1.125rem;font-weight:400;line-height:1.5}
+.okvir .blog-filter{display:flex;flex-wrap:wrap;gap:.55rem;margin:0 0 .7rem}
+.okvir .bf-search{flex:1 1 16rem;max-width:34rem;margin:0}
+.okvir .bf-search input{width:100%;min-height:46px;border:1px solid var(--proga);border-radius:var(--r-pill);background:var(--card-bg);box-shadow:none;font-size:1rem}
+.okvir .bf-search .ok-ic{position:absolute;left:1rem;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.okvir .bf-sort{min-height:46px;color:var(--muted)}
+.okvir .bf-sort select{min-height:46px;padding:0 .9rem;border:1px solid var(--proga);border-radius:var(--r-pill);background:var(--card-bg);color:var(--text);font-size:.9375rem}
+.okvir .bf-tags{display:flex;flex-wrap:nowrap;gap:.4rem;margin:0 calc(-1*var(--ok-odmik)) 1rem;padding:2px var(--ok-odmik) .35rem;overflow-x:auto;scrollbar-width:none}
+.okvir .bf-tags::-webkit-scrollbar{display:none}
+.okvir .bf-tag{display:inline-flex;align-items:center;gap:.4rem;flex:none;min-height:44px;padding:0 1rem;border:1px solid var(--card-border);border-radius:var(--r-pill);background:var(--card-bg);color:var(--text);font-size:.875rem;font-weight:500;text-decoration:none;cursor:pointer}
+.okvir .bf-tag:hover{border-color:currentColor;color:var(--text)}
+.okvir .bf-count{font-family:var(--pisava);font-size:.8125rem;color:var(--muted);opacity:1}
+.okvir .bf-vse{margin-top:2.6rem}.okvir .bf-vse h2{margin-top:0}
+.okvir .bf-vse p{display:flex;flex-wrap:wrap;gap:.4rem;margin:.8rem 0 0}
+.okvir :is(.bf-sort select,.bf-search input,.cmt-input,.sub-input,.side-sub-input):focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.okvir .bf-empty{text-align:left;padding:1rem 0}
+.okvir .post-list{max-width:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,23rem),1fr));gap:.55rem;margin:0}
+.okvir main .post-list>li{margin:0;display:flex}.okvir main .post-list>li[hidden]{display:none}
+.okvir .post-list .post-card{display:flex;flex:1;flex-direction:row;gap:.9rem;align-items:flex-start;min-width:0;min-height:0;margin:0;padding:.75rem;border-radius:var(--r-lg);line-height:1.5}
+.okvir .post-list .post-thumb{width:6.4rem;height:auto;aspect-ratio:4/3;flex:none;object-fit:cover;border-radius:var(--r-md)}
+.okvir .post-list .post-thumb.ikona{display:grid;place-items:center;color:var(--a);background:color-mix(in srgb,var(--a) 13%,transparent)}
+.okvir .post-thumb.ikona .ok-ic{width:2rem;height:2rem;stroke-width:1.6}
+.okvir .post-card .date{margin:0 0 .2rem;font-size:.8125rem;line-height:1.4;color:var(--muted)}
+.okvir .post-card .post-updated{margin:0;font-size:inherit;cursor:inherit}
+.okvir main .post-card h2{margin:0;font-size:1.0625rem;font-weight:700;line-height:1.3;letter-spacing:-.01em;color:var(--text);text-wrap:pretty}
+.okvir .post-card p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:.3rem 0 0;font-size:.875rem;line-height:1.5;color:var(--muted)}
+.okvir .post-new{margin:0 .45rem 0 0;padding:.05rem .5rem;border:0;background:var(--c-accent);color:#fff;font-size:.75rem;font-weight:600;letter-spacing:0;text-transform:none;vertical-align:baseline}
+html.okvir[data-theme=dark] .post-new{color:#08130d}
+.okvir .post-odziv{white-space:nowrap}
+.bf-se.bf-se{display:flex;max-width:none;justify-content:center;margin:1.2rem 0 0}
+@media (max-width:520px){.okvir .post-list .post-thumb{width:5.4rem}.okvir .post-list .post-card{gap:.8rem}}
+/* najnovejši članek je dvakrat širši; na telefonu enak ostalim, le z večjim naslovom */
+.okvir main .post-list:not(.isce)>li:first-child h2{font-size:1.25rem}
+@media (min-width:820px) and (min-width:51em){
+  .okvir .bf-tags{flex-wrap:wrap;margin-inline:0;padding-inline:0;overflow:visible}
+  .okvir .post-list:not(.isce)>li:first-child{grid-column:span 2;grid-row:span 2}
+  .okvir .post-list:not(.isce)>li:first-child .post-card{align-items:stretch;gap:1.3rem;padding:1.2rem;background:var(--k1-bg);border-color:var(--k1-bd);box-shadow:var(--k1-sh)}
+  .okvir .post-list:not(.isce)>li:first-child .post-thumb{width:42%;aspect-ratio:auto}
+  .okvir .post-list:not(.isce)>li:first-child .post-thumb.ikona{width:28%}
+  .okvir .post-list:not(.isce)>li:first-child .post-thumb.ikona .ok-ic{width:4.2rem;height:4.2rem;stroke-width:1.3}
+  .okvir main .post-list:not(.isce)>li:first-child h2{margin-top:.2rem;font-size:1.75rem;line-height:1.18;letter-spacing:-.022em}
+  .okvir .post-list:not(.isce)>li:first-child p{-webkit-line-clamp:6;margin-top:.6rem;font-size:1.0625rem;line-height:1.55}
+}
+@media (max-width:22.49em){.okvir .top-engage .like-text{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.okvir .post-list .post-card{flex-direction:column}.okvir .post-list .post-thumb{width:100%}.okvir .bf-search{flex-basis:100%}}
+@media (prefers-reduced-motion:reduce){.okvir .post-card,.okvir .related-card{transition:none}}
+.okvir .site-foot .social-link{width:auto;min-width:24px;gap:.35rem}
+.okvir .site-foot{flex-wrap:wrap}.okvir .site-foot>*{min-width:0}
+.okvir article .fact-list li{min-width:0;overflow-wrap:anywhere}
+.okvir :is(.ms-val,.sc-val).dolga{font-size:1.1rem;line-height:1.3}
+/* graf, katerega opis omenja belo ali svetlejšo barvo: temen v obeh temah (tools/blog_okvir.py, _temni_otoki) */
+html.okvir:not([data-theme=dark]) .ok-temno{--bg:#0a0f1c;--text:#e8edf8;--strong:#fff;--muted:#a3b1c6;--card-bg:#0f1727;--card-border:rgba(255,255,255,.1);--border:rgba(255,255,255,.1);--blue:#6fb1fa;--cyan:#22d3ee;--green:#34d399;--amber:#fbbf24;--red:#f87171;--purple:#a78bfa;color:var(--text);background:var(--card-bg);color-scheme:dark}
+html.okvir:not([data-theme=dark]) figure.ok-temno:not(.vs-fig){padding:1rem 1.1rem;border-radius:var(--r-lg)}
+.okvir article .ok-temno :is(figcaption,h3){color:inherit}
+.okvir :is(.bf-sort,.cmt-rate-row,.cmt-stars-input){flex-wrap:wrap;min-width:0}.okvir .bf-sort select{max-width:100%}
+.okvir :is(.ei-srow,.ei-stack){min-width:0;max-width:100%}
+.okvir .bf-se .bf-tag{flex:0 1 auto;min-width:0;text-align:center}
+.okvir .ei-srow{grid-template-columns:minmax(0,7.2rem) minmax(0,1fr)}
+.okvir .bf-vse .bf-tag{flex:0 1 auto;max-width:100%}
+.okvir .ei-tiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr))}.okvir .ei-tile{min-width:0;overflow-wrap:anywhere}

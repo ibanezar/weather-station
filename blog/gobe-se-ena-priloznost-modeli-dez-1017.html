@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sl">
+<html lang="sl" class="okvir" data-theme="dark">
 <head>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -58,9 +58,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 }
 </script>
 <link rel="alternate" type="application/rss+xml" title="Meteorec — blog" href="/blog/rss.xml">
+<script src="/okvir/zacni.js?v=bc06e2f9"></script>
+<link rel="preload" href="/fonts/Inter-latin-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Inter-sl-normal-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css?v=c490d62a">
 <link rel="stylesheet" href="/blog/blog.css?v=38d95cf0">
-<style>.section-label{font-family:'JetBrains Mono',monospace;font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--cyan);opacity:.75}</style>
+<link rel="stylesheet" href="/okvir/okvir.css?v=de94dd5a">
+<link rel="stylesheet" href="/okvir/clanek.css?v=b32b77ef">
+<style>.section-label{font-family:var(--pisava,Inter,sans-serif);font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--cyan);opacity:.75}</style>
+<style id="barve">html.okvir:not([data-theme=dark]){--x-0369a1:#06669c;--x-04140e:#eefff7;--x-0a0f1c:#f8faff;--x-0a0f1c-940:rgba(248,250,255,0.94);--x-0b1222:#f8faff;--x-0ea5e9:#056895;--x-164e63:#164e63;--x-199e70:#0a6f4d;--x-34d399:#006f4d;--x-38bdf8:#05698f;--x-3b82f6:#115bcc;--x-7dd3fc:#0a698c;--x-7dd3fc-70:rgba(10,105,140,0.07);--x-808ca0-220:rgba(28,42,34,0.253);--x-8e6fd8:#6f4eb4;--x-adc0d8:#516277;--x-d95926:#ac3c04;--x-e0a63a:#825b07;--x-e8ecef:#1c2a22;--x-eaf0f7:#1c2a22;--x-ef4444-60:rgba(197,8,31,0.06);--x-ffffff:#0f1b15;--x-ffffff-110:rgba(28,42,34,0.127);--x-ffffff-180:rgba(28,42,34,0.207);--x-ffffff-20:rgba(28,42,34,0.023);--x-ffffff-60:rgba(28,42,34,0.069);--x-ffffff-70:rgba(28,42,34,0.081)}</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Preskoči na vsebino</a>
@@ -68,26 +74,27 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N2B38HHG"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-<div id="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="blob b5"></div></div>
-<div class="wrap">
+<div class="wrap ok-blog">
 
-  <header class="site-head">
-    <a class="brand" href="/">
-      <img class="brand-logo" src="/logo.svg" alt="" width="42" height="42">
-      <span class="brand-name">Meteo<em>rec</em></span>
-    </a>
-    <nav class="site-nav"><a href="/">Vreme v živo</a><a href="/blog/">Blog</a><a href="/o-postaji.html">O postaji</a></nav>
+  <header class="ok-glava">
+    <div class="ok-gl1">
+      <a class="ok-znak" href="/"><img src="/logo.svg" alt="" width="46" height="46"><span>Meteorec</span></a>
+      <details class="ok-meni"><summary><svg class="ok-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg><span>Meni</span></summary><div class="ok-meni-s"><a href="/blog/">Blog</a><a href="/vreme/">Arhiv</a><a href="/o-postaji.html">O postaji</a></div></details>
+      <a class="ok-gumb o ok-izd" href="/gobarska-napoved/" title="MeteoGobar: gobarska napoved" aria-label="MeteoGobar: gobarska napoved"><img src="/gobarska-napoved/logo-gobar.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="https://crnivec.si/" title="Črnivec: razmere na prelazu" aria-label="Črnivec: razmere na prelazu"><img src="/crnivec-brand/favicon.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="/zima/" title="MeteoZima: zimsko vreme" aria-label="MeteoZima: zimsko vreme"><img src="/zima/logo-zima.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="/snegofili/" title="Snegofili: sneg po Alpah" aria-label="Snegofili: sneg po Alpah"><img src="/snegofili/brand/favicon.svg" alt="" width="24" height="24"></a>
+      <button type="button" class="ok-gumb o" id="theme-btn" title="Preklopi temo" aria-label="Preklopi temo"><svg class="ok-ic ok-sonce" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="ok-ic ok-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+    <nav class="tab-nav-wrap" aria-label="Razdelki strani" data-razdelek=""><div class="tab-cap"><a href="/">Zdaj</a><a href="/#tab-forecast2">Napoved</a><a href="/#tab-storm">Nevihte</a><a id="tab-vse" class="active" href="#noga">Vse<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a></div><div class="tab-nav" id="tab-nav"><a class="tab-btn" href="/">Zdaj</a><a class="tab-btn" href="/#tab-forecast2">Napoved<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/#tab-mtr">MTR</a><a class="tab-btn" href="/nevihte/">Nevihte<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/vreme-zgornja-savinjska-dolina/">Kraji<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/sezona/">Okolje<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/podatki/">Podatki<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/sola/">Skupnost<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a></div></nav>
   </header>
 
-  <nav class="crumbs" aria-label="Drobtine">
-    <a href="/">Meteorec</a> › <a href="/blog/">Blog</a> › Še ena priložnost za gobe? Modeli se ne strinjajo
-  </nav>
-
-  <article id="main-content" role="main">
-    <div class="stn-badge"><span></span> Gobarski model</div>
-    <h1>Še ena priložnost za gobe? Modeli se ne strinjajo</h1>
-    <p class="post-meta">17. oktobra 2026 · Filip Eremita · gobarski model</p>
-
+  <article data-kazalo id="main-content" role="main">
+<div class="ok-vrh sam">
+<nav class="crumbs" aria-label="Drobtine">
+    <a href="/">Meteorec</a> › <a href="/blog/">Blog</a> <span class="ok-zd">› Še ena priložnost za gobe? Modeli se ne strinjajo</span>
+</nav>
+<h1>Še ena priložnost za gobe? Modeli se ne strinjajo</h1>
+<p class="post-meta">17. oktobra 2026 · Filip Eremita · gobarski model<span class="post-readtime"> · 10 min branja</span></p>
+<div class="top-engage" id="top-engage"></div>
+</div>
     <p class="lead">Dež bo prihodnji teden skoraj zagotovo padel: 127 od 133 članov vremenskih ansamblov do sobote napoveduje vsaj 9 mm padavin. Koliko dežja bo v resnici padlo, pa še ni jasno. Modeli za Rečico od torka do sobote napovedujejo od 14 do 49 mm padavin (razpon P10–P90). Petek in sobota bosta po večini napovedi suha, odločilna pa bosta sreda in četrtek. Za gobe to pomeni novo priložnost, vendar ne za vse vrste enako: prag za marelo, štorovko in rumenega ježka bo po naših izračunih presegla več kot polovica napovedi, za jurčka približno tretjina, za lisičko pa le desetina.</p>
     <span class="section-label">01 — odgovor</span>
     <h2 id="odgovor">Dež bo, vprašanje je, koliko</h2>
@@ -95,7 +102,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p>Jurček in lisička bosta torej dobila dovolj dežja le, če se uresniči mokrejši del napovedi. Vsi ansambli glavnino padavin napovedujejo za sredo in četrtek, razlikujejo pa se v količini in v tem, kateri od teh dveh dni bo bolj moker. Ansambel ICON-EU-EPS sega le do četrtka zjutraj, zato njegovih podatkov za preostanek tedna ni.</p>
 <div class="mini-stat-grid"><div class="mini-stat"><div class="ms-label">Dež 20.–24. 10.</div><div class="ms-val">27 mm</div><div class="ms-sub">mediana 133 članov do sobote</div></div><div class="mini-stat"><div class="ms-label">Razpon P10–P90</div><div class="ms-val">14–49</div><div class="ms-sub">mm, ansambli do sobote</div></div><div class="mini-stat"><div class="ms-label">Posamezni izračuni</div><div class="ms-val">33–43</div><div class="ms-sub">mm, 4 modeli do sobote</div></div><div class="mini-stat"><div class="ms-label">Petek in sobota</div><div class="ms-val">13 od 133</div><div class="ms-sub">članov z vsaj 10 mm</div></div></div>
 <div class="mz"><h3 class="mz-h">Dež po dnevih: kdaj in koliko</h3><p class="mz-s">Izberite vir. Stolpec je mediana članov, črta razpon od 10. do 90. percentila. Dotaknite se stolpca za številke.</p><div class="mz-chips" id="mz-a-chips" role="group" aria-label="Izbira ansambla"></div><div class="mz-fig" id="mz-a"><div id="mz-a-fig"></div></div><p class="mz-s" id="mz-a-note" style="margin:.5rem 0 0"></p></div>
-    <p><details class="mz-det"><summary>Tabela: dež po dnevih (mediana in razpon P10–P90, mm; pomišljaj pomeni, da napoved za ta dan ni na voljo)</summary><div class="table-scroll" tabindex="0"><table class="data-table"><thead><tr><th>Dan</th><th>ECMWF IFS ENS</th><th>ECMWF AIFS ENS</th><th>ICON-EU-EPS</th><th>GEFS</th></tr></thead><tbody><tr><td>torek, 20. 10.</td><td>0 (0–3)</td><td>0 (0–4)</td><td>0 (0–3)</td><td>0 (0–1)</td></tr><tr><td>sreda, 21. 10.</td><td>14 (6–29)</td><td>9 (1–20)</td><td>11 (4–24)</td><td>3 (1–13)</td></tr><tr><td>četrtek, 22. 10.</td><td>10 (1–27)</td><td>8 (1–26)</td><td>–</td><td>14 (6–35)</td></tr><tr><td>petek, 23. 10.</td><td>1 (0–6)</td><td>0 (0–3)</td><td>–</td><td>0 (0–9)</td></tr><tr><td>sobota, 24. 10.</td><td>0 (0–2)</td><td>0 (0–8)</td><td>–</td><td>0 (0–4)</td></tr></tbody></table></div></details></p>
+    <p><details class="mz-det"><summary>Tabela: dež po dnevih (mediana in razpon P10–P90, mm; pomišljaj pomeni, da napoved za ta dan ni na voljo)</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Tabela: Dež po dnevih: kdaj in koliko"><table class="data-table"><thead><tr><th>Dan</th><th>ECMWF IFS ENS</th><th>ECMWF AIFS ENS</th><th>ICON-EU-EPS</th><th>GEFS</th></tr></thead><tbody><tr><td>torek, 20. 10.</td><td>0 (0–3)</td><td>0 (0–4)</td><td>0 (0–3)</td><td>0 (0–1)</td></tr><tr><td>sreda, 21. 10.</td><td>14 (6–29)</td><td>9 (1–20)</td><td>11 (4–24)</td><td>3 (1–13)</td></tr><tr><td>četrtek, 22. 10.</td><td>10 (1–27)</td><td>8 (1–26)</td><td>–</td><td>14 (6–35)</td></tr><tr><td>petek, 23. 10.</td><td>1 (0–6)</td><td>0 (0–3)</td><td>–</td><td>0 (0–9)</td></tr><tr><td>sobota, 24. 10.</td><td>0 (0–2)</td><td>0 (0–8)</td><td>–</td><td>0 (0–4)</td></tr></tbody></table></div></details></p>
     <p>Petek in sobota bosta po vseh treh ansamblih, ki segajo do konca tedna, skoraj suha. Najvišja mediana skupnih padavin za ta dva dneva znaša le 1 mm. Vsaj 10 mm padavin v petek in soboto skupaj napoveduje 13 od 133 članov ansamblov (GEFS, ECMWF IFS ENS, ECMWF AIFS ENS).</p>
     <p>Za gobe pa petek in sobota nista več odločilna. Glavnina dežja, ki bi lahko spodbudil rast, naj bi padla že prej.</p>
 
@@ -103,8 +110,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h2 id="modeli">Kje se modeli razhajajo</h2>
     <p>Najprej poglejmo posamezne izračune modelov. Vsak model lahko pripravi več izračunov, ki se nekoliko razlikujejo. V spodnjem grafu je prikazan po en izračun vsakega modela, brez razpona možnih izidov.</p>
     <p>Črtkana črta pomeni, da napoved tam preneha oziroma ne pokriva celotnega dne. Zato prazen prostor za njo ne pomeni napovedi suhega vremena.</p>
-<div class="mz"><h3 class="mz-h">Posamezni izračuni: skupaj in po dnevih</h3><p class="mz-s">En izračun vsakega modela. Barvni odseki so dnevi, številka je vsota do sobote. Črtkana črta pomeni, da napoved tam preneha: naprej dnevi niso suhi, ampak prazni.</p><div class="mz-fig" id="mz-c"><div id="mz-c-fig"></div></div><div class="mz-leg" aria-hidden="true"><span><i style="background:#7dd3fc"></i>torek</span><span><i style="background:#38bdf8"></i>sreda</span><span><i style="background:#0ea5e9"></i>četrtek</span><span><i style="background:#0369a1"></i>petek</span><span><i style="background:#164e63"></i>sobota</span></div></div>
-    <p><details class="mz-det"><summary>Tabela: posamezni izračuni po dnevih (mm)</summary><div class="table-scroll" tabindex="0"><table class="data-table"><thead><tr><th>Model</th><th>tor. 20. 10.</th><th>sre. 21. 10.</th><th>čet. 22. 10.</th><th>pet. 23. 10.</th><th>sob. 24. 10.</th><th>Skupaj</th><th>Opomba</th></tr></thead><tbody><tr><td>ICON-D2 (2 km)</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>Napoved sega do 19. 10. ob 8. uri</td></tr><tr><td>ICON-EU (7 km)</td><td>1</td><td>61</td><td>–</td><td>–</td><td>–</td><td>–</td><td>Napoved sega do 22. 10. ob 8. uri</td></tr><tr><td>ECMWF IFS</td><td>0</td><td>20</td><td>11</td><td>0</td><td>1</td><td><strong>33</strong></td><td></td></tr><tr><td>ECMWF AIFS (umetna inteligenca)</td><td>1</td><td>9</td><td>28</td><td>0</td><td>0</td><td><strong>37</strong></td><td></td></tr><tr><td>GFS</td><td>0</td><td>17</td><td>19</td><td>0</td><td>0</td><td><strong>37</strong></td><td></td></tr><tr><td>GEM (Kanada)</td><td>0</td><td>23</td><td>20</td><td>0</td><td>0</td><td><strong>43</strong></td><td></td></tr><tr><td>UKMO</td><td>9</td><td>22</td><td>8</td><td>5</td><td>–</td><td>–</td><td>Napoved sega do 24. 10. ob 2. uri</td></tr><tr><td>ARPEGE</td><td>0</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>Napoved sega do 21. 10. ob 8. uri</td></tr></tbody></table></div></details></p>
+<div class="mz"><h3 class="mz-h">Posamezni izračuni: skupaj in po dnevih</h3><p class="mz-s">En izračun vsakega modela. Barvni odseki so dnevi, številka je vsota do sobote. Črtkana črta pomeni, da napoved tam preneha: naprej dnevi niso suhi, ampak prazni.</p><div class="mz-fig" id="mz-c"><div id="mz-c-fig"></div></div><div class="mz-leg" aria-hidden="true"><span><i style="background:var(--x-7dd3fc,#7dd3fc)"></i>torek</span><span><i style="background:var(--x-38bdf8,#38bdf8)"></i>sreda</span><span><i style="background:var(--x-0ea5e9,#0ea5e9)"></i>četrtek</span><span><i style="background:var(--x-0369a1,#0369a1)"></i>petek</span><span><i style="background:var(--x-164e63,#164e63)"></i>sobota</span></div></div>
+    <p><details class="mz-det"><summary>Tabela: posamezni izračuni po dnevih (mm)</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Tabela: Posamezni izračuni: skupaj in po dnevih"><table class="data-table"><thead><tr><th>Model</th><th>tor. 20. 10.</th><th>sre. 21. 10.</th><th>čet. 22. 10.</th><th>pet. 23. 10.</th><th>sob. 24. 10.</th><th>Skupaj</th><th>Opomba</th></tr></thead><tbody><tr><td>ICON-D2 (2 km)</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>Napoved sega do 19. 10. ob 8. uri</td></tr><tr><td>ICON-EU (7 km)</td><td>1</td><td>61</td><td>–</td><td>–</td><td>–</td><td>–</td><td>Napoved sega do 22. 10. ob 8. uri</td></tr><tr><td>ECMWF IFS</td><td>0</td><td>20</td><td>11</td><td>0</td><td>1</td><td><strong>33</strong></td><td></td></tr><tr><td>ECMWF AIFS (umetna inteligenca)</td><td>1</td><td>9</td><td>28</td><td>0</td><td>0</td><td><strong>37</strong></td><td></td></tr><tr><td>GFS</td><td>0</td><td>17</td><td>19</td><td>0</td><td>0</td><td><strong>37</strong></td><td></td></tr><tr><td>GEM (Kanada)</td><td>0</td><td>23</td><td>20</td><td>0</td><td>0</td><td><strong>43</strong></td><td></td></tr><tr><td>UKMO</td><td>9</td><td>22</td><td>8</td><td>5</td><td>–</td><td>–</td><td>Napoved sega do 24. 10. ob 2. uri</td></tr><tr><td>ARPEGE</td><td>0</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>Napoved sega do 21. 10. ob 8. uri</td></tr></tbody></table></div></details></p>
     <p>Štirje modeli, ki napovedujejo do sobote, se glede skupne količine padavin ne razlikujejo veliko: napovedujejo od 33 do 43 mm. Razlikujejo pa se v tem, kdaj bo dež najmočnejši. Dva največ padavin napovedujeta za sredo, druga dva za četrtek.</p>
     <p>Posebej izstopa ICON-EU, ki za sredo, 21. oktobra, napoveduje kar 61 mm dežja v enem dnevu. Drugi modeli za isti dan napovedujejo od 9 do 23 mm. ICON-EU za torek in sredo skupaj napoveduje 62 mm, medtem ko njegov ansambel ICON-EU-EPS kaže precej manj: mediana znaša 11 mm, najmokrejši član pa napoveduje 48 mm.</p>
     <p>Pri vseh treh modelih, katerih ansambli segajo do sobote, je posamezni izračun bolj moker od mediane ansambla. To opozarja, da lahko posamezen izračun količino dežja tudi preceni.</p>
@@ -117,43 +124,43 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h2 id="prag">Katere gobe bodo dobile dovolj dežja?</h2>
     <p>Gobarski model ne upošteva le skupne količine dežja, temveč tudi čas, ki preteče od padavin do pričakovanega pojava gob. Za vsako vrsto šteje dež, ki je padel v določenem časovnem oknu pred napovedanim dnem. Več o tem je v članku <a href="/blog/koliko-dni-po-dezju-rastejo-gobe.html" style="color:var(--blue)">Koliko dni po dežju rastejo gobe?</a></p>
     <p>Če glavnina dežja pade od torka do četrtka, 20.–22. oktobra, se za posamezne vrste odprejo naslednja časovna okna:</p>
-<div class="mz"><h3 class="mz-h">Katera vrsta pri kateri količini</h3><p class="mz-s">Kartice sledijo istemu drsniku. Pod pragom model dež šteje sorazmerno, nad njim je ocena polna. To je samo sprožilni dež, ne indeks vrste.</p><div class="mz-slide"><label for="mz-r2">Če pade skupaj</label><input class="mz-range" id="mz-r2" type="range" min="0" max="70" step="1" value="27" aria-label="Količina dežja v milimetrih"><span class="mz-val" aria-live="polite"></span></div><div class="mz-pre"></div><p class="mz-sum mz-sum-x"></p><div class="mz-cards" id="mz-sp-cards"></div></div><script type="application/json" id="mz-data">{"days": [{"d": "2026-10-20", "lab": "tor 20. 10.", "long": "torek, 20. 10.", "dry": true}, {"d": "2026-10-21", "lab": "sre 21. 10.", "long": "sreda, 21. 10.", "dry": false}, {"d": "2026-10-22", "lab": "čet 22. 10.", "long": "četrtek, 22. 10.", "dry": false}, {"d": "2026-10-23", "lab": "pet 23. 10.", "long": "petek, 23. 10.", "dry": true}, {"d": "2026-10-24", "lab": "sob 24. 10.", "long": "sobota, 24. 10.", "dry": true}], "pool": [{"med": 0.0, "p10": 0.0, "p90": 3.3}, {"med": 9.6, "p10": 0.9, "p90": 24.0}, {"med": 10.5, "p10": 1.38, "p90": 27.84}, {"med": 0.3, "p10": 0.0, "p90": 6.0}, {"med": 0.0, "p10": 0.0, "p90": 4.02}], "poolCol": "#34d399", "ens": [{"id": "ecmwf_ifs025", "lab": "ECMWF IFS ENS", "col": "#199e70", "perday": [{"med": 0.0, "p10": 0.0, "p90": 2.7}, {"med": 14.4, "p10": 6.3, "p90": 29.4}, {"med": 10.5, "p10": 1.2, "p90": 27.3}, {"med": 0.9, "p10": 0.0, "p90": 6.0}, {"med": 0.0, "p10": 0.0, "p90": 1.5}]}, {"id": "ecmwf_aifs025", "lab": "ECMWF AIFS ENS", "col": "#8e6fd8", "perday": [{"med": 0.0, "p10": 0.0, "p90": 3.6}, {"med": 9.0, "p10": 0.6, "p90": 19.8}, {"med": 8.1, "p10": 0.6, "p90": 25.5}, {"med": 0.3, "p10": 0.0, "p90": 3.3}, {"med": 0.0, "p10": 0.0, "p90": 7.8}]}, {"id": "icon_eu", "lab": "ICON-EU-EPS", "col": "#d95926", "perday": [{"med": 0.0, "p10": 0.0, "p90": 3.33}, {"med": 10.65, "p10": 3.51, "p90": 24.09}, null, null, null]}, {"id": "gfs025", "lab": "GEFS", "col": "#3b82f6", "perday": [{"med": 0.0, "p10": 0.0, "p90": 1.2}, {"med": 3.3, "p10": 0.6, "p90": 12.6}, {"med": 13.5, "p10": 6.0, "p90": 34.8}, {"med": 0.0, "p10": 0.0, "p90": 9.3}, {"med": 0.0, "p10": 0.0, "p90": 4.2}]}], "dots": [{"lab": "ECMWF IFS ENS", "short": "IFS", "col": "#199e70", "tot": [13.2, 13.8, 14.7, 14.7, 15.3, 16.2, 16.8, 17.7, 17.7, 18.3, 18.3, 19.8, 20.1, 20.4, 20.7, 22.5, 22.5, 23.1, 24.9, 25.8, 26.1, 26.7, 27.9, 27.9, 29.7, 30.0, 30.6, 30.9, 31.2, 31.5, 31.8, 32.7, 33.3, 36.9, 38.7, 39.9, 41.1, 42.0, 42.0, 42.0, 42.9, 44.7, 45.3, 45.9, 46.8, 53.7, 60.0, 61.2, 64.8, 66.3, 68.4]}, {"lab": "ECMWF AIFS ENS", "short": "AIFS", "col": "#8e6fd8", "tot": [0.0, 1.2, 2.1, 3.6, 4.8, 5.4, 9.6, 9.6, 10.2, 11.4, 12.9, 13.8, 13.8, 13.8, 15.0, 16.8, 17.4, 18.0, 18.6, 19.2, 19.5, 19.8, 22.2, 24.0, 24.6, 25.2, 25.8, 25.8, 27.0, 27.0, 27.6, 28.8, 28.8, 29.4, 30.0, 31.2, 31.2, 32.1, 33.0, 34.8, 34.8, 36.9, 37.8, 39.9, 40.8, 43.8, 44.4, 49.2, 55.2, 66.6, 91.2]}, {"lab": "GEFS", "short": "GEFS", "col": "#3b82f6", "tot": [11.1, 14.7, 15.0, 16.2, 16.8, 17.1, 17.4, 18.0, 18.0, 18.6, 18.9, 20.7, 20.7, 22.5, 24.3, 24.9, 25.5, 28.5, 28.8, 30.6, 31.8, 33.6, 34.5, 36.6, 38.4, 38.4, 47.1, 50.1, 51.3, 68.7, 90.9]}], "dotMax": 100, "det": [{"id": "gem_seamless", "lab": "GEM (Kanada)", "short": "GEM", "days": [0.3, 22.8, 19.8, 0.0, 0.0], "full": true, "last": null, "lastLong": null}, {"id": "ecmwf_aifs025_single", "lab": "ECMWF AIFS (AI)", "short": "AIFS", "days": [0.6, 9.0, 27.6, 0.0, 0.0], "full": true, "last": null, "lastLong": null}, {"id": "gfs_seamless", "lab": "GFS", "short": "GFS", "days": [0.0, 17.4, 19.2, 0.0, 0.3], "full": true, "last": null, "lastLong": null}, {"id": "ecmwf_ifs025", "lab": "ECMWF IFS", "short": "IFS", "days": [0.0, 20.4, 11.4, 0.0, 1.2], "full": true, "last": null, "lastLong": null}, {"id": "icon_eu", "lab": "ICON-EU (7 km)", "short": "ICON-EU", "days": [0.6, 60.9, null, null, null], "full": false, "last": "22. 10. ob 8. uri", "lastLong": "22. 10. ob 8. uri"}, {"id": "ukmo_seamless", "lab": "UKMO", "short": "UKMO", "days": [8.7, 22.5, 7.8, 5.1, null], "full": false, "last": "24. 10. ob 2. uri", "lastLong": "24. 10. ob 2. uri"}, {"id": "meteofrance_arpege_europe", "lab": "ARPEGE", "short": "ARPEGE", "days": [0.2, null, null, null, null], "full": false, "last": "21. 10. ob 8. uri", "lastLong": "21. 10. ob 8. uri"}, {"id": "icon_d2", "lab": "ICON-D2 (2 km)", "short": "ICON-D2", "days": [null, null, null, null, null], "full": false, "last": "19. 10. ob 8. uri", "lastLong": "19. 10. ob 8. uri"}], "detMax": 70, "dayCol": ["#7dd3fc", "#38bdf8", "#0ea5e9", "#0369a1", "#164e63"], "species": [{"id": "macrolepiota_procera", "name": "Marela", "lag": [2, 8], "win": "22. 10.–30. 10.", "thr": 20.0}, {"id": "armillaria_mellea", "name": "Štorovka", "lag": [3, 10], "win": "23. 10.–1. 11.", "thr": 22.9}, {"id": "cantharellus_cibarius", "name": "Lisička", "lag": [4, 14], "win": "24. 10.–5. 11.", "thr": 47.1}, {"id": "hydnum_repandum", "name": "Rumeni ježek", "lag": [8, 16], "win": "28. 10.–7. 11.", "thr": 25.7}, {"id": "boletus_edulis", "name": "Jurček", "lag": [8, 16], "win": "28. 10.–7. 11.", "thr": 32.1}], "med": 27, "sliderMax": 70, "presets": [{"lab": "P10 · 14 mm", "v": 14}, {"lab": "mediana · 27 mm", "v": 27}, {"lab": "P90 · 49 mm", "v": 49}]}</script><style>
-.mz{margin:1.4rem 0 1.8rem;background:var(--card-bg,rgba(10,15,28,.94));border:1px solid var(--card-border,rgba(255,255,255,.11));border-radius:16px;padding:1rem 1rem .9rem}
-.mz-h{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.02rem;margin:0 0 .15rem;color:var(--text,#e8ecef)}
-.mz-s{font-size:.82rem;color:var(--muted,#adc0d8);margin:0 0 .8rem;line-height:1.5}
+<div class="mz"><h3 class="mz-h">Katera vrsta pri kateri količini</h3><p class="mz-s">Kartice sledijo istemu drsniku. Pod pragom model dež šteje sorazmerno, nad njim je ocena polna. To je samo sprožilni dež, ne indeks vrste.</p><div class="mz-slide"><label for="mz-r2">Če pade skupaj</label><input class="mz-range" id="mz-r2" type="range" min="0" max="70" step="1" value="27" aria-label="Količina dežja v milimetrih"><span class="mz-val" aria-live="polite"></span></div><div class="mz-pre"></div><p class="mz-sum mz-sum-x"></p><div class="mz-cards" id="mz-sp-cards"></div></div><script type="application/json" id="mz-data">{"days": [{"d": "2026-10-20", "lab": "tor 20. 10.", "long": "torek, 20. 10.", "dry": true}, {"d": "2026-10-21", "lab": "sre 21. 10.", "long": "sreda, 21. 10.", "dry": false}, {"d": "2026-10-22", "lab": "čet 22. 10.", "long": "četrtek, 22. 10.", "dry": false}, {"d": "2026-10-23", "lab": "pet 23. 10.", "long": "petek, 23. 10.", "dry": true}, {"d": "2026-10-24", "lab": "sob 24. 10.", "long": "sobota, 24. 10.", "dry": true}], "pool": [{"med": 0.0, "p10": 0.0, "p90": 3.3}, {"med": 9.6, "p10": 0.9, "p90": 24.0}, {"med": 10.5, "p10": 1.38, "p90": 27.84}, {"med": 0.3, "p10": 0.0, "p90": 6.0}, {"med": 0.0, "p10": 0.0, "p90": 4.02}], "poolCol": "var(--x-34d399,#34d399)", "ens": [{"id": "ecmwf_ifs025", "lab": "ECMWF IFS ENS", "col": "var(--x-199e70,#199e70)", "perday": [{"med": 0.0, "p10": 0.0, "p90": 2.7}, {"med": 14.4, "p10": 6.3, "p90": 29.4}, {"med": 10.5, "p10": 1.2, "p90": 27.3}, {"med": 0.9, "p10": 0.0, "p90": 6.0}, {"med": 0.0, "p10": 0.0, "p90": 1.5}]}, {"id": "ecmwf_aifs025", "lab": "ECMWF AIFS ENS", "col": "var(--x-8e6fd8,#8e6fd8)", "perday": [{"med": 0.0, "p10": 0.0, "p90": 3.6}, {"med": 9.0, "p10": 0.6, "p90": 19.8}, {"med": 8.1, "p10": 0.6, "p90": 25.5}, {"med": 0.3, "p10": 0.0, "p90": 3.3}, {"med": 0.0, "p10": 0.0, "p90": 7.8}]}, {"id": "icon_eu", "lab": "ICON-EU-EPS", "col": "var(--x-d95926,#d95926)", "perday": [{"med": 0.0, "p10": 0.0, "p90": 3.33}, {"med": 10.65, "p10": 3.51, "p90": 24.09}, null, null, null]}, {"id": "gfs025", "lab": "GEFS", "col": "var(--x-3b82f6,#3b82f6)", "perday": [{"med": 0.0, "p10": 0.0, "p90": 1.2}, {"med": 3.3, "p10": 0.6, "p90": 12.6}, {"med": 13.5, "p10": 6.0, "p90": 34.8}, {"med": 0.0, "p10": 0.0, "p90": 9.3}, {"med": 0.0, "p10": 0.0, "p90": 4.2}]}], "dots": [{"lab": "ECMWF IFS ENS", "short": "IFS", "col": "var(--x-199e70,#199e70)", "tot": [13.2, 13.8, 14.7, 14.7, 15.3, 16.2, 16.8, 17.7, 17.7, 18.3, 18.3, 19.8, 20.1, 20.4, 20.7, 22.5, 22.5, 23.1, 24.9, 25.8, 26.1, 26.7, 27.9, 27.9, 29.7, 30.0, 30.6, 30.9, 31.2, 31.5, 31.8, 32.7, 33.3, 36.9, 38.7, 39.9, 41.1, 42.0, 42.0, 42.0, 42.9, 44.7, 45.3, 45.9, 46.8, 53.7, 60.0, 61.2, 64.8, 66.3, 68.4]}, {"lab": "ECMWF AIFS ENS", "short": "AIFS", "col": "var(--x-8e6fd8,#8e6fd8)", "tot": [0.0, 1.2, 2.1, 3.6, 4.8, 5.4, 9.6, 9.6, 10.2, 11.4, 12.9, 13.8, 13.8, 13.8, 15.0, 16.8, 17.4, 18.0, 18.6, 19.2, 19.5, 19.8, 22.2, 24.0, 24.6, 25.2, 25.8, 25.8, 27.0, 27.0, 27.6, 28.8, 28.8, 29.4, 30.0, 31.2, 31.2, 32.1, 33.0, 34.8, 34.8, 36.9, 37.8, 39.9, 40.8, 43.8, 44.4, 49.2, 55.2, 66.6, 91.2]}, {"lab": "GEFS", "short": "GEFS", "col": "var(--x-3b82f6,#3b82f6)", "tot": [11.1, 14.7, 15.0, 16.2, 16.8, 17.1, 17.4, 18.0, 18.0, 18.6, 18.9, 20.7, 20.7, 22.5, 24.3, 24.9, 25.5, 28.5, 28.8, 30.6, 31.8, 33.6, 34.5, 36.6, 38.4, 38.4, 47.1, 50.1, 51.3, 68.7, 90.9]}], "dotMax": 100, "det": [{"id": "gem_seamless", "lab": "GEM (Kanada)", "short": "GEM", "days": [0.3, 22.8, 19.8, 0.0, 0.0], "full": true, "last": null, "lastLong": null}, {"id": "ecmwf_aifs025_single", "lab": "ECMWF AIFS (AI)", "short": "AIFS", "days": [0.6, 9.0, 27.6, 0.0, 0.0], "full": true, "last": null, "lastLong": null}, {"id": "gfs_seamless", "lab": "GFS", "short": "GFS", "days": [0.0, 17.4, 19.2, 0.0, 0.3], "full": true, "last": null, "lastLong": null}, {"id": "ecmwf_ifs025", "lab": "ECMWF IFS", "short": "IFS", "days": [0.0, 20.4, 11.4, 0.0, 1.2], "full": true, "last": null, "lastLong": null}, {"id": "icon_eu", "lab": "ICON-EU (7 km)", "short": "ICON-EU", "days": [0.6, 60.9, null, null, null], "full": false, "last": "22. 10. ob 8. uri", "lastLong": "22. 10. ob 8. uri"}, {"id": "ukmo_seamless", "lab": "UKMO", "short": "UKMO", "days": [8.7, 22.5, 7.8, 5.1, null], "full": false, "last": "24. 10. ob 2. uri", "lastLong": "24. 10. ob 2. uri"}, {"id": "meteofrance_arpege_europe", "lab": "ARPEGE", "short": "ARPEGE", "days": [0.2, null, null, null, null], "full": false, "last": "21. 10. ob 8. uri", "lastLong": "21. 10. ob 8. uri"}, {"id": "icon_d2", "lab": "ICON-D2 (2 km)", "short": "ICON-D2", "days": [null, null, null, null, null], "full": false, "last": "19. 10. ob 8. uri", "lastLong": "19. 10. ob 8. uri"}], "detMax": 70, "dayCol": ["var(--x-7dd3fc,#7dd3fc)", "var(--x-38bdf8,#38bdf8)", "var(--x-0ea5e9,#0ea5e9)", "var(--x-0369a1,#0369a1)", "var(--x-164e63,#164e63)"], "species": [{"id": "macrolepiota_procera", "name": "Marela", "lag": [2, 8], "win": "22. 10.–30. 10.", "thr": 20.0}, {"id": "armillaria_mellea", "name": "Štorovka", "lag": [3, 10], "win": "23. 10.–1. 11.", "thr": 22.9}, {"id": "cantharellus_cibarius", "name": "Lisička", "lag": [4, 14], "win": "24. 10.–5. 11.", "thr": 47.1}, {"id": "hydnum_repandum", "name": "Rumeni ježek", "lag": [8, 16], "win": "28. 10.–7. 11.", "thr": 25.7}, {"id": "boletus_edulis", "name": "Jurček", "lag": [8, 16], "win": "28. 10.–7. 11.", "thr": 32.1}], "med": 27, "sliderMax": 70, "presets": [{"lab": "P10 · 14 mm", "v": 14}, {"lab": "mediana · 27 mm", "v": 27}, {"lab": "P90 · 49 mm", "v": 49}]}</script><style>
+.mz{margin:1.4rem 0 1.8rem;background:var(--card-bg,var(--x-0a0f1c-940,rgba(10,15,28,.94)));border:1px solid var(--card-border,var(--x-ffffff-110,rgba(255,255,255,.11)));border-radius:16px;padding:1rem 1rem .9rem}
+.mz-h{font-family:var(--pisava,Inter,sans-serif);font-weight:700;font-size:1.02rem;margin:0 0 .15rem;color:var(--text,var(--x-e8ecef,#e8ecef))}
+.mz-s{font-size:.82rem;color:var(--muted,var(--x-adc0d8,#adc0d8));margin:0 0 .8rem;line-height:1.5}
 .mz-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .7rem}
-.mz-chip{font:600 .78rem 'Inter',system-ui,sans-serif;color:var(--muted,#adc0d8);background:transparent;border:1px solid var(--card-border,rgba(255,255,255,.11));border-radius:999px;padding:.38rem .8rem;cursor:pointer;min-height:36px}
-.mz-chip[aria-pressed="true"]{color:#04140e;background:#34d399;border-color:#34d399}
-.mz-chip:focus-visible,.mz-range:focus-visible{outline:2px solid #34d399;outline-offset:2px}
+.mz-chip{font:600 .78rem 'Inter',system-ui,sans-serif;color:var(--muted,var(--x-adc0d8,#adc0d8));background:transparent;border:1px solid var(--card-border,var(--x-ffffff-110,rgba(255,255,255,.11)));border-radius:999px;padding:.38rem .8rem;cursor:pointer;min-height:36px}
+.mz-chip[aria-pressed="true"]{color:var(--x-04140e,#04140e);background:var(--x-34d399,#34d399);border-color:var(--x-34d399,#34d399)}
+.mz-chip:focus-visible,.mz-range:focus-visible{outline:2px solid var(--x-34d399,#34d399);outline-offset:2px}
 .mz-fig{position:relative}
 .mz-fig svg{display:block;width:100%;height:auto;overflow:visible}
-.mz-fig text{font-family:'Inter',system-ui,sans-serif;fill:var(--muted,#adc0d8)}
-.mz-fig .mz-v{fill:var(--text,#e8ecef);font-weight:700}
-.mz-fig .mz-grid{stroke:rgba(128,140,160,.22)}
+.mz-fig text{font-family:'Inter',system-ui,sans-serif;fill:var(--muted,var(--x-adc0d8,#adc0d8))}
+.mz-fig .mz-v{fill:var(--text,var(--x-e8ecef,#e8ecef));font-weight:700}
+.mz-fig .mz-grid{stroke:var(--x-808ca0-220,rgba(128,140,160,.22))}
 .mz-fig [data-tip]{cursor:pointer}
-.mz-tip{position:absolute;pointer-events:none;z-index:3;background:#0b1222;color:#eaf0f7;border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:.45rem .65rem;font-size:.78rem;line-height:1.4;max-width:240px;opacity:0;transition:opacity .12s;box-shadow:0 6px 20px rgba(0,0,0,.35)}
-.mz-tip b{color:#fff}
-.mz-leg{display:flex;flex-wrap:wrap;gap:.3rem .9rem;font-size:.76rem;color:var(--muted,#adc0d8);margin:.5rem 0 0}
+.mz-tip{position:absolute;pointer-events:none;z-index:3;background:var(--x-0b1222,#0b1222);color:var(--x-eaf0f7,#eaf0f7);border:1px solid var(--x-ffffff-180,rgba(255,255,255,.18));border-radius:10px;padding:.45rem .65rem;font-size:.78rem;line-height:1.4;max-width:240px;opacity:0;transition:opacity .12s;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.mz-tip b{color:var(--x-ffffff,#fff)}
+.mz-leg{display:flex;flex-wrap:wrap;gap:.3rem .9rem;font-size:.76rem;color:var(--muted,var(--x-adc0d8,#adc0d8));margin:.5rem 0 0}
 .mz-leg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:.35rem;vertical-align:-1px}
 .mz-slide{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin:0 0 .5rem}
-.mz-slide label{font-size:.85rem;font-weight:600;color:var(--text,#e8ecef)}
-.mz-range{flex:1 1 220px;min-width:180px;accent-color:#34d399;height:34px}
-.mz-val{font:800 1.5rem 'Space Grotesk',sans-serif;color:#34d399;min-width:4.6ch;text-align:right}
-.mz-sum{font-size:.88rem;color:var(--text,#e8ecef);margin:.2rem 0 .6rem}
-.mz-sum b{color:#34d399}
+.mz-slide label{font-size:.85rem;font-weight:600;color:var(--text,var(--x-e8ecef,#e8ecef))}
+.mz-range{flex:1 1 220px;min-width:180px;accent-color:var(--x-34d399,#34d399);height:34px}
+.mz-val{font:800 1.5rem var(--pisava,Inter,sans-serif);color:var(--x-34d399,#34d399);min-width:4.6ch;text-align:right}
+.mz-sum{font-size:.88rem;color:var(--text,var(--x-e8ecef,#e8ecef));margin:.2rem 0 .6rem}
+.mz-sum b{color:var(--x-34d399,#34d399)}
 .mz-pre{display:flex;gap:.4rem;flex-wrap:wrap;margin:0 0 .6rem}
 .mz-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:.7rem;margin:.4rem 0 0}
-.mz-card{border:1px solid var(--card-border,rgba(255,255,255,.11));border-radius:14px;padding:.8rem .85rem;background:rgba(255,255,255,.02);transition:border-color .2s}
-.mz-card[data-on="1"]{border-color:#34d399}
-.mz-card .n{font:700 1rem 'Space Grotesk',sans-serif;color:var(--text,#e8ecef)}
-.mz-card .w{font-size:.78rem;color:var(--muted,#adc0d8);margin:.1rem 0 .55rem}
-.mz-bar{height:10px;border-radius:6px;background:rgba(128,140,160,.22);overflow:hidden}
-.mz-bar>span{display:block;height:100%;border-radius:6px;background:#e0a63a;transition:width .25s,background .25s}
-.mz-card[data-on="1"] .mz-bar>span{background:#34d399}
-.mz-card .t{font-size:.78rem;color:var(--muted,#adc0d8);margin-top:.45rem;line-height:1.45}
-.mz-card .t b{color:var(--text,#e8ecef)}
+.mz-card{border:1px solid var(--card-border,var(--x-ffffff-110,rgba(255,255,255,.11)));border-radius:14px;padding:.8rem .85rem;background:var(--x-ffffff-20,rgba(255,255,255,.02));transition:border-color .2s}
+.mz-card[data-on="1"]{border-color:var(--x-34d399,#34d399)}
+.mz-card .n{font:700 1rem var(--pisava,Inter,sans-serif);color:var(--text,var(--x-e8ecef,#e8ecef))}
+.mz-card .w{font-size:.78rem;color:var(--muted,var(--x-adc0d8,#adc0d8));margin:.1rem 0 .55rem}
+.mz-bar{height:10px;border-radius:6px;background:var(--x-808ca0-220,rgba(128,140,160,.22));overflow:hidden}
+.mz-bar>span{display:block;height:100%;border-radius:6px;background:var(--x-e0a63a,#e0a63a);transition:width .25s,background .25s}
+.mz-card[data-on="1"] .mz-bar>span{background:var(--x-34d399,#34d399)}
+.mz-card .t{font-size:.78rem;color:var(--muted,var(--x-adc0d8,#adc0d8));margin-top:.45rem;line-height:1.45}
+.mz-card .t b{color:var(--text,var(--x-e8ecef,#e8ecef))}
 .mz-det{margin:.7rem 0 0;font-size:.85rem}
-.mz-det summary{cursor:pointer;color:var(--muted,#adc0d8);padding:.3rem 0}
+.mz-det summary{cursor:pointer;color:var(--muted,var(--x-adc0d8,#adc0d8));padding:.3rem 0}
 @media(max-width:560px){.mz{padding:.8rem .7rem}.mz-val{font-size:1.25rem}}
 </style><script>
 (function(){
@@ -191,14 +198,14 @@ function drawA(){
   o+='<text x="'+m.l+'" y="14" font-size="'+fs+'">mm na dan</text>';
   D.days.forEach(function(d,i){
     var cx=m.l+sl*(i+.5),p=s.pd[i],bw=Math.min(58,sl*.52);
-    if(d.dry){o+='<rect x="'+(m.l+sl*i+3)+'" y="'+m.t+'" width="'+(sl-6)+'" height="'+ph+'" rx="10" fill="rgba(125,211,252,.07)"/><text x="'+cx+'" y="'+(m.t+14)+'" text-anchor="middle" font-size="'+(fs-1)+'">skoraj suho</text>';}
+    if(d.dry){o+='<rect x="'+(m.l+sl*i+3)+'" y="'+m.t+'" width="'+(sl-6)+'" height="'+ph+'" rx="10" fill="var(--x-7dd3fc-70,rgba(125,211,252,.07))"/><text x="'+cx+'" y="'+(m.t+14)+'" text-anchor="middle" font-size="'+(fs-1)+'">skoraj suho</text>';}
     o+='<text x="'+cx+'" y="'+(h-m.b+20)+'" text-anchor="middle" font-size="'+fs+'">'+d.lab+'</text>';
     if(!p){o+='<text x="'+cx+'" y="'+(Y(0)-8)+'" text-anchor="middle" font-size="'+(fs-1)+'">ni napovedi</text><rect x="'+(cx-bw/2)+'" y="'+m.t+'" width="'+bw+'" height="'+ph+'" fill="transparent" data-tip="<b>'+d.long+'</b><br>'+s.lab+' do tja ne sega."/>';return;}
     var tip='<b>'+d.long+'</b><br>'+s.lab+'<br>mediana <b>'+mmf(p.med)+' mm</b><br>P10–P90: '+mmf(p.p10)+'–'+mmf(p.p90)+' mm';
     var bh=Math.max(2,Y(0)-Y(p.med));
     o+='<g data-tip="'+tip+'"><rect x="'+(cx-bw/2)+'" y="'+Y(p.med)+'" width="'+bw+'" height="'+bh+'" rx="7" fill="'+s.col+'" fill-opacity="'+(d.dry?.55:.95)+'"/>'
-      +'<line x1="'+cx+'" x2="'+cx+'" y1="'+Y(p.p90)+'" y2="'+Y(p.p10)+'" stroke="var(--text,#e8ecef)" stroke-width="2.4" stroke-linecap="round"/>'
-      +'<line x1="'+(cx-9)+'" x2="'+(cx+9)+'" y1="'+Y(p.p90)+'" y2="'+Y(p.p90)+'" stroke="var(--text,#e8ecef)" stroke-width="2.4" stroke-linecap="round"/>'
+      +'<line x1="'+cx+'" x2="'+cx+'" y1="'+Y(p.p90)+'" y2="'+Y(p.p10)+'" stroke="var(--text,var(--x-e8ecef,#e8ecef))" stroke-width="2.4" stroke-linecap="round"/>'
+      +'<line x1="'+(cx-9)+'" x2="'+(cx+9)+'" y1="'+Y(p.p90)+'" y2="'+Y(p.p90)+'" stroke="var(--text,var(--x-e8ecef,#e8ecef))" stroke-width="2.4" stroke-linecap="round"/>'
       +'<text class="mz-v" x="'+cx+'" y="'+(Y(Math.max(p.med,p.p90))-8)+'" text-anchor="middle" font-size="'+(narrow?13:15)+'">'+mmf(p.med)+'</text>'
       +'<rect x="'+(cx-sl/2+4)+'" y="'+m.t+'" width="'+(sl-8)+'" height="'+ph+'" fill="transparent"/></g>';
   });
@@ -221,18 +228,18 @@ function drawC(){
   ticks(mx,20).forEach(function(v){o+='<line class="mz-grid" x1="'+X0(v)+'" x2="'+X0(v)+'" y1="'+m.t+'" y2="'+(h-m.b)+'"/><text x="'+X0(v)+'" y="'+(h-m.b+18)+'" text-anchor="middle" font-size="'+fs+'">'+v+' mm</text>';});
   rows.forEach(function(r,i){
     var y=m.t+i*(rh+gap),acc=0;
-    o+='<text x="'+(m.l-8)+'" y="'+(y+rh/2+4)+'" text-anchor="end" font-size="'+fs+'" style="fill:var(--text,#e8ecef)">'+(narrow?r.short:r.lab)+'</text>';
+    o+='<text x="'+(m.l-8)+'" y="'+(y+rh/2+4)+'" text-anchor="end" font-size="'+fs+'" style="fill:var(--text,var(--x-e8ecef,#e8ecef))">'+(narrow?r.short:r.lab)+'</text>';
     var any=false;
     r.days.forEach(function(v,k){
       if(v===null||v<=0){return;}
       any=true;var x=X0(acc),wd=X0(acc+v)-x;
-      o+='<rect data-tip="<b>'+r.lab+'</b><br>'+D.days[k].long+': <b>'+mmf(v)+' mm</b>" x="'+x+'" y="'+y+'" width="'+Math.max(wd,1.5)+'" height="'+rh+'" fill="'+D.dayCol[k]+'" stroke="var(--card-bg,rgba(10,15,28,.94))" stroke-width="1.5" rx="3"/>';
+      o+='<rect data-tip="<b>'+r.lab+'</b><br>'+D.days[k].long+': <b>'+mmf(v)+' mm</b>" x="'+x+'" y="'+y+'" width="'+Math.max(wd,1.5)+'" height="'+rh+'" fill="'+D.dayCol[k]+'" stroke="var(--card-bg,var(--x-0a0f1c-940,rgba(10,15,28,.94)))" stroke-width="1.5" rx="3"/>';
       acc+=v;
     });
     if(r.full){o+='<text class="mz-v" x="'+(X0(acc)+7)+'" y="'+(y+rh/2+5)+'" font-size="'+(fs+1)+'">'+mmf(acc)+'</text>';}
     else{
       var txt=any?'do '+r.last:(r.last?'do '+r.last:'ni podatkov');
-      o+='<g data-tip="<b>'+r.lab+'</b><br>Napoved sega do '+r.lastLong+'.<br>Dnevi po tem so prazni, ne suhi."><line x1="'+(X0(acc)+4)+'" x2="'+(X0(acc)+4)+'" y1="'+(y+3)+'" y2="'+(y+rh-3)+'" stroke="var(--muted,#adc0d8)" stroke-width="2" stroke-dasharray="3 3"/>'
+      o+='<g data-tip="<b>'+r.lab+'</b><br>Napoved sega do '+r.lastLong+'.<br>Dnevi po tem so prazni, ne suhi."><line x1="'+(X0(acc)+4)+'" x2="'+(X0(acc)+4)+'" y1="'+(y+3)+'" y2="'+(y+rh-3)+'" stroke="var(--muted,var(--x-adc0d8,#adc0d8))" stroke-width="2" stroke-dasharray="3 3"/>'
         +'<text x="'+(X0(acc)+10)+'" y="'+(y+rh/2+4)+'" font-size="'+(fs-1)+'">'+txt+'</text></g>';
     }
   });
@@ -247,10 +254,10 @@ function drawB(){
   var Xs=function(v){return m.l+pw*Math.min(v,mx)/mx;};
   var o='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Skupna količina dežja 20. do 24. oktobra, ena pika je en član ansambla">';
   ticks(mx,20).forEach(function(v){o+='<line class="mz-grid" x1="'+Xs(v)+'" x2="'+Xs(v)+'" y1="'+m.t+'" y2="'+(h-m.b)+'"/><text x="'+Xs(v)+'" y="'+(h-m.b+18)+'" text-anchor="middle" font-size="'+fs+'">'+v+' mm</text>';});
-  D.species.forEach(function(s){o+='<path d="M'+Xs(s.thr)+','+(m.t-2)+' l-5,-9 l10,0 z" fill="#e0a63a" data-tip="<b>'+s.name+'</b><br>sprožilni prag '+mmf(s.thr)+' mm"/>';});
+  D.species.forEach(function(s){o+='<path d="M'+Xs(s.thr)+','+(m.t-2)+' l-5,-9 l10,0 z" fill="var(--x-e0a63a,#e0a63a)" data-tip="<b>'+s.name+'</b><br>sprožilni prag '+mmf(s.thr)+' mm"/>';});
   D.dots.forEach(function(e,i){
     var cy=m.t+rh*(i+.5),placed=[];
-    o+='<text x="'+(m.l-8)+'" y="'+(cy+4)+'" text-anchor="end" font-size="'+fs+'" style="fill:var(--text,#e8ecef)">'+(narrow?e.short:e.lab)+'</text>';
+    o+='<text x="'+(m.l-8)+'" y="'+(cy+4)+'" text-anchor="end" font-size="'+fs+'" style="fill:var(--text,var(--x-e8ecef,#e8ecef))">'+(narrow?e.short:e.lab)+'</text>';
     e.tot.forEach(function(v){
       var x=Xs(v),k=0,y=cy,ok=false;
       while(!ok&&k<60){var off=((k+1)>>1)*(2*r+.6)*(k%2?1:-1);y=cy+(k===0?0:off);ok=placed.every(function(p){var dx=p[0]-x,dy=p[1]-y;return dx*dx+dy*dy>=(2*r+.4)*(2*r+.4);});k++;}
@@ -259,7 +266,7 @@ function drawB(){
       o+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+e.col+'" fill-opacity="'+(on?.95:.22)+'" data-tip="'+e.lab+': <b>'+mmf(v)+' mm</b>"/>';
     });
   });
-  o+='<line x1="'+Xs(X)+'" x2="'+Xs(X)+'" y1="'+(m.t-2)+'" y2="'+(h-m.b)+'" stroke="#34d399" stroke-width="2.5"/><text class="mz-v" x="'+Math.min(w-m.r-30,Math.max(m.l+20,Xs(X)))+'" y="'+(h-m.b+18+13)+'" text-anchor="middle" font-size="'+(fs+1)+'" style="fill:#34d399">'+mmf(X)+' mm</text>';
+  o+='<line x1="'+Xs(X)+'" x2="'+Xs(X)+'" y1="'+(m.t-2)+'" y2="'+(h-m.b)+'" stroke="var(--x-34d399,#34d399)" stroke-width="2.5"/><text class="mz-v" x="'+Math.min(w-m.r-30,Math.max(m.l+20,Xs(X)))+'" y="'+(h-m.b+18+13)+'" text-anchor="middle" font-size="'+(fs+1)+'" style="fill:var(--x-34d399,#34d399)">'+mmf(X)+' mm</text>';
   o+='</svg>';
   document.getElementById('mz-b-fig').innerHTML=o;
 }
@@ -294,7 +301,7 @@ chipsA();wireSliders();sums();all();
 var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){drawA();drawC();drawB();},120);});
 })();
 </script>
-    <p><details class="mz-det"><summary>Tabela: sprožilni pragi po vrstah</summary><div class="table-scroll" tabindex="0"><table class="data-table"><thead><tr><th>Vrsta</th><th>Zamik</th><th>Okno po dežju</th><th>Sprožilni prag</th><th>Mediana dežja glede na prag</th><th>Članov, ki presežejo prag*</th></tr></thead><tbody><tr><td>Štorovka</td><td>3–10 dni</td><td>23. 10.–1. 11.</td><td>23 mm</td><td>100 %</td><td>79 od 133 (59 %)</td></tr><tr><td>Marela</td><td>2–8 dni</td><td>22. 10.–30. 10.</td><td>20 mm</td><td>100 %</td><td>88 od 133 (66 %)</td></tr><tr><td>Rumeni ježek</td><td>8–16 dni</td><td>28. 10.–7. 11.</td><td>26 mm</td><td>100 %</td><td>71 od 133 (53 %)</td></tr><tr><td>Jurček</td><td>8–16 dni</td><td>28. 10.–7. 11.</td><td>32 mm</td><td>83 %</td><td>43 od 133 (32 %)</td></tr><tr><td>Lisička</td><td>4–14 dni</td><td>24. 10.–5. 11.</td><td>47 mm</td><td>57 %</td><td>14 od 133 (11 %)</td></tr></tbody></table></div></details></p>
+    <p><details class="mz-det"><summary>Tabela: sprožilni pragi po vrstah</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Tabela: Katera vrsta pri kateri količini"><table class="data-table"><thead><tr><th>Vrsta</th><th>Zamik</th><th>Okno po dežju</th><th>Sprožilni prag</th><th>Mediana dežja glede na prag</th><th>Članov, ki presežejo prag*</th></tr></thead><tbody><tr><td>Štorovka</td><td>3–10 dni</td><td>23. 10.–1. 11.</td><td>23 mm</td><td>100 %</td><td>79 od 133 (59 %)</td></tr><tr><td>Marela</td><td>2–8 dni</td><td>22. 10.–30. 10.</td><td>20 mm</td><td>100 %</td><td>88 od 133 (66 %)</td></tr><tr><td>Rumeni ježek</td><td>8–16 dni</td><td>28. 10.–7. 11.</td><td>26 mm</td><td>100 %</td><td>71 od 133 (53 %)</td></tr><tr><td>Jurček</td><td>8–16 dni</td><td>28. 10.–7. 11.</td><td>32 mm</td><td>83 %</td><td>43 od 133 (32 %)</td></tr><tr><td>Lisička</td><td>4–14 dni</td><td>24. 10.–5. 11.</td><td>47 mm</td><td>57 %</td><td>14 od 133 (11 %)</td></tr></tbody></table></div></details></p>
 <p class="sg-cap">* Primerjava skupne količine padavin od 20. do 24. oktobra s pragom, ki ga model uporablja za posamezno vrsto in dolžino njenega časovnega okna (<code>rain_7d_min</code> × dolžina okna / 7). Pod pragom model oceno dežja zmanjšuje sorazmerno: polovica praga pomeni polovico ocene. Ko je prag dosežen, je ocena za dež polna.</p>
     <p>Upoštevani so člani treh ansamblov, katerih napovedi segajo do sobote: ECMWF IFS ENS, ECMWF AIFS ENS in GEFS. Gre samo za sprožilni dež. Končni indeks za posamezno vrsto upošteva tudi temperaturo tal, vlago, zalogo vode in teren. Člani različnih ansamblov niso med seboj neodvisni, zato prikazani deleži niso dejanske verjetnosti, temveč ocena na podlagi razpoložljivih napovedi.</p>
     <p>Pri vrstah z nižjim pragom — mareli (20 mm), štorovki (23 mm) in rumenem ježku (26 mm) — prag preseže od 53 do 66 % članov. Pri jurčku, ki potrebuje 32 mm, ga preseže 32 % članov, pri lisički s pragom 47 mm pa le 11 %.</p>
@@ -319,24 +326,24 @@ var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeou
 <p class="sg-cap" style="margin-top:1.5rem"><strong>Uporaba vsebine:</strong> Besedilo, grafe in podatke lahko povzemate le z navedbo avtorja (Filip Eremita, Meteorec) in neposredno povezavo na ta članek. Za prepis ali vdelavo grafov, izračunov in modelskih parametrov se predhodno dogovorite z avtorjem.</p>
     <p style="color:var(--muted);font-size:.9rem;margin-top:2rem"><style>
 .data-table{width:100%;border-collapse:collapse;font-size:.92rem;margin:.2rem 0}
-.data-table th{text-align:left;font-weight:600;font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:.5rem .7rem;border-bottom:1px solid var(--card-border);white-space:nowrap}
-.data-table td{padding:.62rem .7rem;border-bottom:1px solid rgba(255,255,255,.06)}
+.data-table th{text-align:left;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:.5rem .7rem;border-bottom:1px solid var(--card-border);white-space:nowrap}
+.data-table td{padding:.62rem .7rem;border-bottom:1px solid var(--x-ffffff-60,rgba(255,255,255,.06))}
 .data-table tr:last-child td{border-bottom:0}
 .table-scroll{overflow-x:auto;margin:1.2rem 0 1.6rem;border:1px solid var(--card-border);border-radius:12px;background:var(--card-bg)}
 .mini-stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;margin:1.4rem 0 2rem}
 .mini-stat{background:var(--card-bg);border:1px solid var(--card-border);border-radius:12px;padding:.9rem .8rem;text-align:center}
-.ms-label{font-size:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-family:'JetBrains Mono',monospace}
-.ms-val{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:1.4rem;line-height:1.1;margin:.18rem 0 .1rem;color:var(--cyan)}
-.ms-sub{font-size:.72rem;color:var(--muted)}
+.ms-label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-family:var(--pisava,Inter,sans-serif)}
+.ms-val{font-family:var(--pisava,Inter,sans-serif);font-weight:800;font-size:1.4rem;line-height:1.1;margin:.18rem 0 .1rem;color:var(--cyan)}
+.ms-sub{font-size:12px;color:var(--muted)}
 @media(max-width:640px){.mini-stat-grid{grid-template-columns:repeat(2,1fr)}}
 .sg-fig{position:relative;margin:1.4rem 0 .4rem}
 .sg-fig svg{width:100%;height:auto;display:block}
 .sg-fig text{font-family:'Inter',system-ui,sans-serif;font-size:13px;fill:var(--muted)}
-.sg-fig .sg-t{font-size:15px;font-weight:700;fill:var(--text,#e8ecef)}
-.sg-fig .sg-v{font-size:13px;font-weight:700;fill:var(--text,#e8ecef);paint-order:stroke;stroke:var(--bg,#0a0f1c);stroke-width:4px;stroke-linejoin:round}
+.sg-fig .sg-t{font-size:15px;font-weight:700;fill:var(--text,var(--x-e8ecef,#e8ecef))}
+.sg-fig .sg-v{font-size:13px;font-weight:700;fill:var(--text,var(--x-e8ecef,#e8ecef));paint-order:stroke;stroke:var(--bg,var(--x-0a0f1c,#0a0f1c));stroke-width:4px;stroke-linejoin:round}
 .sg-cap{font-size:.8rem;color:var(--muted);margin:.2rem 0 1.4rem}
-.disclaimer{background:rgba(239,68,68,.06);border:1px solid var(--card-border);border-radius:10px;padding:.8rem 1rem;margin:1.2rem 0;font-size:.85rem;color:var(--muted)}
-.sources{font-size:.82rem;color:var(--muted);border-top:1px solid rgba(255,255,255,.07);margin-top:2.2rem;padding-top:1rem;line-height:1.7}
+.disclaimer{background:var(--x-ef4444-60,rgba(239,68,68,.06));border:1px solid var(--card-border);border-radius:10px;padding:.8rem 1rem;margin:1.2rem 0;font-size:.85rem;color:var(--muted)}
+.sources{font-size:.82rem;color:var(--muted);border-top:1px solid var(--x-ffffff-70,rgba(255,255,255,.07));margin-top:2.2rem;padding-top:1rem;line-height:1.7}
 </style><div class="sources"><strong>Viri:</strong> napoved dežja za mrežno celico Rečice (46,33° N, 14,92° E): Open-Meteo (forecast API: ICON-D2, ICON-EU, ECMWF IFS in AIFS, GFS, GEM, UKMO, ARPEGE; ensemble API: ECMWF IFS ENS, ECMWF AIFS ENS, ICON-EU-EPS, GEFS), zajem 17. oktobra 2026. Sprožilni pragovi: gobarski model Meteorec (<code>species_rules.yaml</code>, različica 1.3); pretekle padavine in temperature: postaja IREICA1 (<code>history.json</code>). Posnetek podatkov: <code>data/gobe-modeli-dez-2026-10-17.json</code>.<br><em>Vse prihodnje količine padavin so modelske napovedi, ne meritve. Gobarski indeks je ocena ugodnosti razmer za rast gob in ne zagotavlja, da boste gobe našli.</em></div></p>
 
     <!-- teme:start — samodejno, wire_all(); ne urejaj ročno -->
@@ -359,17 +366,19 @@ var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeou
   </section>
   <!-- podatki:end -->
 
-  <footer class="site-foot">
+  <footer class="site-foot" id="noga">
     <span>© 2026 Meteorec · Rečica ob Savinji</span>
     <span><a href="/">Vreme v živo</a> · <a href="/blog/">Blog</a> · <a class="social-link" href="https://www.facebook.com/meteorec.si" target="_blank" rel="noopener" aria-label="Meteorec na Facebooku"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="14" height="14"><path d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46H15.2c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0022 12z"/></svg></a> · <a class="social-link" href="https://www.instagram.com/meteorec.si" target="_blank" rel="noopener" aria-label="Meteorec na Instagramu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" width="14" height="14"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></span>
   </footer>
 
 </div>
+<script src="/blog/article-enhance.js?v=eb1919f3" defer></script>
 <script src="/blog/likes.js?v=8720f471" defer></script>
 <script src="/blog/views.js?v=a778e8c7" defer></script>
 <script src="/blog/share-bar.js?v=4587b9e2" defer></script>
 <script src="/blog/comments.js?v=0f7efbd3" defer></script>
 <script src="/blog/subscribe.js?v=fcc61600" defer></script>
 <nav class="app-bottomnav" aria-label="Glavna navigacija"><a href="/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11 12 4l8 7v7a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-7Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>Domov</a><a href="/klima/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13 4.5a1.5 1.5 0 0 0-3 0v9.6a3.5 3.5 0 1 0 3 0V4.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="11.5" cy="17.5" r="1.3" fill="currentColor"/></svg></span>Klima</a><a href="/rekord/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 4h10v4a5 5 0 0 1-5 5 5 5 0 0 1-5-5V4Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M5 5H3v2a3 3 0 0 0 3 3M19 5h2v2a3 3 0 0 1-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M10 13.5v2.5h4v-2.5M8.5 20h7l-1-2.5h-5L8.5 20Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>Rekordi</a><a href="/trendi/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 16.5 10 10l3.5 3.5L20 6.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 6.5H20v5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Trendi</a><a href="/blog/" class="active"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H17a2 2 0 0 1 2 2v14.5a.5.5 0 0 1-.7.46L15 18.5H6.5A1.5 1.5 0 0 1 5 17V4.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="8" y1="8" x2="15" y2="8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><line x1="8" y1="11.5" x2="13" y2="11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>Blog</a><a href="/vreme/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3.5" y="5" width="17" height="4" rx="1" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 9.5V18a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V9.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="10" y1="13" x2="14" y2="13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>Arhiv</a><a href="/gobarska-napoved/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11.5C4 7.36 7.58 4 12 4s8 3.36 8 7.5c0 .83-.9 1.5-2 1.5H6c-1.1 0-2-.67-2-1.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 13v3.7a2.5 2.5 0 0 0 5 0V13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Gobe</a><a href="/o-postaji.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="8.25" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="8.3" r="1" fill="currentColor"/><line x1="12" y1="11" x2="12" y2="16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>O postaji</a></nav>
+<script src="/okvir/okvir.js?v=db84b6e0" defer></script>
 </body>
 </html>
