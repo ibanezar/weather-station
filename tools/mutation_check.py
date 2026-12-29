@@ -24,6 +24,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # `test` je skripta v tools/ (privzeto test_parity.py)
 MUTACIJE = [
     ("okvir: negativni stolpci na glavi [29.12.]", "tools/okvir.py", "*([0] if stolpci else []))", "*[])", "test_okvir.py"),
+    ("nevihte: 2 km/h spet 5. stopnja [29.12.]", "tools/generate_nevihte_page.py", "    if gust >= 1: return 1, \"lahek vetrič\"\n", "", "test_parity.py"),
     ("ARSO: izpad vira kot »ni opozoril« [29.12.]", "tools/generate_arso_newsjack_post.py", 'if data.get("error"):', 'if data.get("errorx"):', "test_stale_inputs.py"),
     ("višine: drug prag odboja kot v Pythonu [22.12.]", "worker.js", "const VRH_DBZ = 7,", "const VRH_DBZ = 9,", "test_radar_vrh.py"),
     ("višine: odboj nad vrzeljo šteje [22.12.]", "worker.js", "if (!Number.isNaN(top[i])) break; continue;", "continue;", "test_radar_vrh.py"),

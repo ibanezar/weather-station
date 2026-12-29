@@ -122,7 +122,7 @@ def dir_label(d):
     return dirs[round(d / 22.5) % 16]
 
 
-def beaufort(gust):
+def beaufort(gust):   # namerna podvojitev beaufortGust() v app.js (test_parity)
     if gust >= 118: return 12, "orkan"
     if gust >= 103: return 11, "silovit vihar"
     if gust >= 89: return 10, "vihar"
@@ -130,7 +130,12 @@ def beaufort(gust):
     if gust >= 62: return 8, "hud veter"
     if gust >= 50: return 7, "zelo močan veter"
     if gust >= 39: return 6, "močan veter"
-    return 5, "precej močan veter"
+    if gust >= 29: return 5, "precej močan veter"
+    if gust >= 20: return 4, "zmeren veter"
+    if gust >= 12: return 3, "slab veter"
+    if gust >= 6: return 2, "vetrič"
+    if gust >= 1: return 1, "lahek vetrič"
+    return 0, "brezvetrje"
 
 
 def storm_threat_score(cape, cin, li, tt, shear):
@@ -413,7 +418,7 @@ def build_body(data):
   <h2>Verjetnost toče — naslednjih {OUTLOOK_HOURS} ur</h2>
 {hail_table}
   <h2>Verjetnost močnejših sunkov vetra — naslednjih {OUTLOOK_HOURS} ur</h2>
-  <p class="archive-intro">Trenutni sunki vetra: {round(inp["gust"])} km/h ({bf_n}. stopnja Beauforta — {bf_name}).</p>
+  <p class="archive-intro">Trenutni sunki vetra: {round(inp["gust"])} km/h ({bf_n}. stopnja Beauforta — {bf_name}).</p>
 {wind_table}
 {stormverif_block}
   <h2>Indeksi nestabilnosti — trenutno</h2>

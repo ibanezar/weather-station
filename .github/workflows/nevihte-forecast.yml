@@ -37,6 +37,12 @@ jobs:
       - name: Vgradi preverjanje karte proti strelam
         run: python3 tools/verify_storm_map.py inject
 
+      # Isto velja za blok WX-ARSO: arso-newsjack.yml v praksi teče na nekaj ur, do takrat bi bila stran
+      # brez veljavnih uradnih opozoril. Izpad ARSO ne sme ustaviti objave (stran ima rezervno besedilo).
+      - name: Vgradi aktivna opozorila ARSO
+        continue-on-error: true
+        run: python3 tools/inject_arso_warnings.py
+
       - name: Commit & push if changed
         run: |
           git config user.name  "meteorec-bot"
