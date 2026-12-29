@@ -26,10 +26,10 @@
   var words = (article.textContent || "").trim().split(/\s+/).length;
   var mins = Math.max(1, Math.round(words / 200)); // ~200 besed/min
   var meta = article.querySelector(".post-meta");
-  if (meta) {
+  if (meta && !meta.querySelector(".post-readtime")) {   // v okviru ga ima že HTML (tools/blog_okvir.py)
     var rt = document.createElement("span");
     rt.className = "post-readtime";
-    rt.innerHTML = ' · <span aria-hidden="true">⏱</span> ' + mins + ' min branja';
+    rt.textContent = ' · ' + mins + '\u00a0min branja';
     meta.appendChild(rt);
   }
 
@@ -91,7 +91,7 @@
     });
     var toc = document.createElement("details");
     toc.className = "post-toc";
-    toc.open = true;
+    toc.open = !document.querySelector(".ok-vrh");   // v okviru je na telefonu zaprto: prvo je besedilo
     toc.innerHTML = '<summary>Kazalo</summary><ul>' + items.join("") + '</ul>';
     var anchor = article.querySelector(".lead") || article.querySelector(".post-meta");
     if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(toc, anchor.nextSibling);
@@ -134,14 +134,16 @@
         '<form class="side-sub-form" id="side-sub-form" autocomplete="off">' +
           '<input class="side-sub-input" id="side-sub-email" type="email" required maxlength="120" placeholder="tvoj@email.si" aria-label="E-naslov" autocomplete="email" autocapitalize="off" enterkeyhint="done">' +
           '<input class="sub-hp" type="text" name="website" id="side-sub-hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
-          '<button class="side-sub" id="side-sub-btn" type="submit">📬 Prijava</button>' +
+          '<button class="side-sub" id="side-sub-btn" type="submit">Prijava</button>' +
         '</form>' +
         '<p class="side-sub-msg" id="side-sub-msg" aria-live="polite"></p>' +
         '<a class="side-back" href="/blog/">← Vsi članki</a>' +
-        '<a class="side-back" href="/blog/rss.xml">📡 RSS</a>' +
+        '<a class="side-back" href="/blog/rss.xml">RSS</a>' +
       '</div>';
     var wrap = document.querySelector(".wrap");
-    if (wrap) wrap.insertBefore(aside, article.nextSibling);
+    var vrh = article.querySelector(".ok-vrh");
+    if (vrh) vrh.insertAdjacentElement("afterend", aside);   // okvir: stolpec plava ob besedilu (okvir/clanek.css)
+    else if (wrap) wrap.insertBefore(aside, article.nextSibling);
     else document.body.appendChild(aside);
     document.body.classList.add("has-blog-sidebar");
 
@@ -177,11 +179,11 @@
           .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
           .then(function (res) {
             if (!res.ok || res.j.error) { setMsg(res.j.error || "Napaka pri prijavi.", true); return; }
-            if (res.j.already) { setMsg("Ta e-naslov je že naročen. 🙂"); }
+            if (res.j.already) { setMsg("Ta e-naslov je že naročen."); }
             else { setMsg("Skoraj gotovo! Preveri e-pošto in potrdi naročnino."); form.reset(); }
           })
           .catch(function () { setMsg("Napaka v povezavi. Poskusi znova.", true); })
-          .then(function () { btn.disabled = false; btn.textContent = "📬 Prijava"; });
+          .then(function () { btn.disabled = false; btn.textContent = "Prijava"; });
       });
     })();
 
@@ -202,10 +204,10 @@
           body.innerHTML =
             '<div class="side-live-temp">' + num(m.temp, 1) + '<span>°C</span></div>' +
             '<div class="side-live-grid">' +
-              '<span>💧 ' + num(obs.humidity, 0) + ' %</span>' +
-              '<span>💨 ' + num(m.windSpeed, 0) + ' km/h</span>' +
-              (m.precipTotal != null ? '<span>🌧 ' + num(m.precipTotal, 1) + ' mm</span>' : '') +
-              (m.pressure != null ? '<span>⏱ ' + num(m.pressure, 0) + ' hPa</span>' : '') +
+              '<span>vlaga ' + num(obs.humidity, 0) + '\u00a0%</span>' +
+              '<span>veter ' + num(m.windSpeed, 0) + '\u00a0km/h</span>' +
+              (m.precipTotal != null ? '<span>dež danes ' + num(m.precipTotal, 1) + '\u00a0mm</span>' : '') +
+              (m.pressure != null ? '<span>tlak ' + num(m.pressure, 0) + '\u00a0hPa</span>' : '') +
             '</div>' +
             (hhmm ? '<div class="side-live-time">ob ' + hhmm + '</div>' : '');
           block.hidden = false;

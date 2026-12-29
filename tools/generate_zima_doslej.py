@@ -66,7 +66,7 @@ def build(hist):
         f"    <p><strong>Zima je doslej {word}.</strong> Od 1. decembra do {end.day}. {end.month}. {end.year} je bila povprečna temperatura "
         f"{num(now['t'])} °C, v istih dneh prejšnjih {len(prev)} zim pa {num(mt)} °C. To je {rank} od {len(prev) + 1} izmerjenih zim. "
         f"Padlo je {num(now['p'], 0)} mm (povprečje {num(mp, 0)} mm), pod ničlo pa se je ohladilo {now['frost']} {dni(now['frost'])}.</p>\n"
-        f'    <div class="zima-table-wrap"><table class="zima-table">\n'
+        f'    <div class="zima-table-wrap" tabindex="0" role="region" aria-label="Tabela: Zima 2026/27 doslej"><table class="zima-table">\n'
         f"      <tr><th>Prvih {now['n']} dni</th><th>Povp.</th><th>Padavine</th><th>Zmrzal</th></tr>\n"
         f"      {rows}\n    </table></div>\n"
         f"    <p><em>Meritve postaje IREICA1, osveženo vsak dan. Stolpec »Zmrzal« je število dni z najnižjo temperaturo pod 0 °C. Snežne odeje postaja ne meri.</em></p>\n"

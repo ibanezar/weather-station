@@ -16,6 +16,8 @@ on:
       - 'tools/okvir.py'
       - 'tools/okvir_build.mjs'
       - 'tools/test_okvir.py'
+      - 'tools/test_blog_okvir.py'
+      - 'tools/blog_okvir.py'
       - 'tools/generate_seo_pages.py'
       - 'style.css'
       - 'blog/blog.css'
@@ -77,6 +79,8 @@ on:
       - 'tools/okvir.py'
       - 'tools/okvir_build.mjs'
       - 'tools/test_okvir.py'
+      - 'tools/test_blog_okvir.py'
+      - 'tools/blog_okvir.py'
       - 'tools/generate_seo_pages.py'
       - 'app.js'
       - 'style.css'
@@ -166,6 +170,9 @@ jobs:
         run: python3 tools/test_glavni_meni.py
       - name: Skupni okvir podstrani (meni in nebo iz naslovnice, kontrast, glava)
         run: python3 tools/test_okvir.py
+
+      - name: Blog v skupnem okviru
+        run: python3 tools/test_blog_okvir.py
       - name: Megla na naslovnici (vlaga jo nakaže, podnevi odloči kamera)
         run: python3 tools/test_megla_kamera.py
       - name: Preverjanje povezav (hosti, ki zavračajo robote, niso mrtvi)

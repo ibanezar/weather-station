@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sl">
+<html lang="sl" class="okvir" data-theme="dark">
 <head>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -89,9 +89,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   ]
 }
 </script>
-<link rel="stylesheet" href="/fonts/fonts.css?v=c490d62a">
 <link rel="alternate" type="application/rss+xml" title="Meteorec — blog" href="/blog/rss.xml">
-<link rel="stylesheet" href="blog.css?v=38d95cf0">
+<script src="/okvir/zacni.js?v=bc06e2f9"></script>
+<link rel="preload" href="/fonts/Inter-latin-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Inter-sl-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css?v=c490d62a">
+<link rel="stylesheet" href="/blog/blog.css?v=38d95cf0">
+<link rel="stylesheet" href="/okvir/okvir.css?v=de94dd5a">
+<link rel="stylesheet" href="/okvir/clanek.css?v=b32b77ef">
 <style>
 .hodo-grid{display:grid;gap:1.1rem;margin:1.4rem 0 .6rem}
 @media(min-width:620px){.hodo-grid{grid-template-columns:minmax(0,286px) 1fr;align-items:start}}
@@ -100,13 +105,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .hodo-key{margin:.5rem 0 0;padding-top:.55rem;border-top:1px solid var(--card-border);
   font-size:.78rem;line-height:1.5;color:var(--muted)}
 .hodo-key strong{color:var(--text);font-weight:600;white-space:nowrap}
-.hk-dash{width:22px;height:0;border-top:2px dashed #f59e0b;display:inline-block;
+.hk-dash{width:22px;height:0;border-top:2px dashed var(--x-f59e0b,#f59e0b);display:inline-block;
   vertical-align:middle;margin-right:.35rem}
 .hodo-read{margin:0;font-size:.95rem}
 .hodo-read li{margin:.35rem 0}
-.hodo-verdict{font-family:'JetBrains Mono',monospace;font-size:.72rem;text-transform:uppercase;
+.hodo-verdict{font-family:var(--pisava,Inter,sans-serif);font-size:12px;text-transform:uppercase;
   letter-spacing:.08em;color:var(--muted);margin:.2rem 0 .5rem}
-.hodo-num{font-family:'JetBrains Mono',monospace;color:var(--cyan)}
+.hodo-num{font-family:var(--pisava,Inter,sans-serif);color:var(--cyan)}
 .hodo-grid + p, .schema-grid + p{margin-top:1rem}
 
 /* legenda višin — ista urejena modra lestvica kot na risbah */
@@ -131,13 +136,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .sum-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:14px;
   padding:.85rem .8rem;text-align:center}
 .sum-card svg{display:block;margin:0 auto .35rem}
-.sum-day{font-family:'JetBrains Mono',monospace;font-size:.7rem;text-transform:uppercase;
+.sum-day{font-family:var(--pisava,Inter,sans-serif);font-size:12px;text-transform:uppercase;
   letter-spacing:.07em;color:var(--muted)}
-.sum-val{font-family:'Space Grotesk',sans-serif;font-size:1.65rem;font-weight:700;line-height:1.15;margin:.1rem 0}
+.sum-val{font-family:var(--pisava,Inter,sans-serif);font-size:1.65rem;font-weight:700;line-height:1.15;margin:.1rem 0}
 .sum-card.dry .sum-val{color:var(--muted)}
-.sum-card.wet .sum-val{color:#60a5fa}
+.sum-card.wet .sum-val{color:var(--x-60a5fa,#60a5fa)}
 .sum-sub{font-size:.76rem;color:var(--muted);line-height:1.4}
 </style>
+<style id="barve">html.okvir:not([data-theme=dark]){--x-04070e:#f7faff;--x-22d3ee:#056a78;--x-2a78d6:#0961bd;--x-4d9ff8:#0861af;--x-5598e7:#1b61ab;--x-60a5fa:#1c63b2;--x-86b6ef:#356296;--x-cde2fb:#506278;--x-f59e0b:#895602}</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Preskoči na vsebino</a>
@@ -145,26 +151,28 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N2B38HHG"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-<div id="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="blob b5"></div></div>
-<div class="wrap">
+<div class="wrap ok-blog">
 
-  <header class="site-head">
-    <a class="brand" href="/">
-      <img class="brand-logo" src="/logo.svg" alt="" width="42" height="42">
-      <span class="brand-name">Meteo<em>rec</em></span>
-    </a>
-    <nav class="site-nav"><a href="/">Vreme v živo</a><a href="/blog/">Blog</a><a href="/o-postaji.html">O postaji</a></nav>
+  <header class="ok-glava">
+    <div class="ok-gl1">
+      <a class="ok-znak" href="/"><img src="/logo.svg" alt="" width="46" height="46"><span>Meteorec</span></a>
+      <details class="ok-meni"><summary><svg class="ok-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg><span>Meni</span></summary><div class="ok-meni-s"><a href="/blog/">Blog</a><a href="/vreme/">Arhiv</a><a href="/o-postaji.html">O postaji</a></div></details>
+      <a class="ok-gumb o ok-izd" href="/gobarska-napoved/" title="MeteoGobar: gobarska napoved" aria-label="MeteoGobar: gobarska napoved"><img src="/gobarska-napoved/logo-gobar.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="https://crnivec.si/" title="Črnivec: razmere na prelazu" aria-label="Črnivec: razmere na prelazu"><img src="/crnivec-brand/favicon.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="/zima/" title="MeteoZima: zimsko vreme" aria-label="MeteoZima: zimsko vreme"><img src="/zima/logo-zima.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="/snegofili/" title="Snegofili: sneg po Alpah" aria-label="Snegofili: sneg po Alpah"><img src="/snegofili/brand/favicon.svg" alt="" width="24" height="24"></a>
+      <button type="button" class="ok-gumb o" id="theme-btn" title="Preklopi temo" aria-label="Preklopi temo"><svg class="ok-ic ok-sonce" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="ok-ic ok-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+    <nav class="tab-nav-wrap" aria-label="Razdelki strani" data-razdelek=""><div class="tab-cap"><a href="/">Zdaj</a><a href="/#tab-forecast2">Napoved</a><a href="/#tab-storm">Nevihte</a><a id="tab-vse" class="active" href="#noga">Vse<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a></div><div class="tab-nav" id="tab-nav"><a class="tab-btn" href="/">Zdaj</a><a class="tab-btn" href="/#tab-forecast2">Napoved<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/#tab-mtr">MTR</a><a class="tab-btn" href="/nevihte/">Nevihte<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/vreme-zgornja-savinjska-dolina/">Kraji<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/sezona/">Okolje<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/podatki/">Podatki<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/sola/">Skupnost<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a></div></nav>
   </header>
 
-  <nav class="crumbs" aria-label="Drobtine">
-    <a href="/">Meteorec</a> › <a href="/blog/">Blog</a> › Hodograf
-  </nav>
-
-  <article id="main-content" role="main">
-    <div class="stn-badge"><span></span> IREICA1 · Rečica ob Savinji</div>
-    <h1>Hodograf: kaj krivulja vetra pove o nevihti</h1>
-    <p class="post-meta">12. avgust 2026 · Filip Eremita · Razlaga · Postaja IREICA1</p>
-
+  <article data-kazalo id="main-content" role="main">
+<div class="ok-vrh sam">
+<nav class="crumbs" aria-label="Drobtine">
+    <a href="/">Meteorec</a> › <a href="/blog/">Blog</a> <span class="ok-zd">› Hodograf</span>
+</nav>
+<p class="ok-vrsta">IREICA1 · Rečica ob Savinji</p>
+<h1>Hodograf: kaj krivulja vetra pove o nevihti</h1>
+<p class="post-meta">12. avgust 2026 · Filip Eremita · Razlaga · Postaja IREICA1<span class="post-readtime"> · 8 min branja</span></p>
+<div class="top-engage" id="top-engage"></div>
+</div>
     <p class="lead">Dva popoldneva sta lahko na papirju videti skoraj enaka: soparna, oblačna, z nekaj energije v ozračju. Iz prvega nastane ploha, ki mine, še preden posušite perilo. Iz drugega naliv, ki v dveh urah prinese <span class="hl">55 milimetrov dežja</span>. Razliko med njima pogosto vidimo v diagramu, ki ga na naši strani prikazuje zavihek <em>Storm chaser</em> – v hodografu.</p>
 
     <p><a href="/slovar/hodograf/">Hodograf</a> je na prvi pogled videti kot čačka: krivulja, ki se vije po tarči s koncentričnimi krogi. V resnici pove eno samo stvar, a zelo zgoščeno: <strong>kako se veter z višino spreminja</strong> – kako se obrača in kako se krepi. In prav to je eden od pomembnih dejavnikov, ki lahko iz kupa vlažnega in nestabilnega zraka naredi organizirano nevihto – ali pa ne.</p>
@@ -192,14 +200,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <circle cx="105.0" cy="105.0" r="74.7" fill="none" stroke="var(--card-border)" stroke-width="1"/>
 <line x1="17.9" x2="192.1" y1="105.0" y2="105.0" stroke="var(--card-border)" stroke-width="1"/>
 <line x1="105.0" x2="105.0" y1="17.9" y2="192.1" stroke="var(--card-border)" stroke-width="1"/>
-<line x1="92.6" y1="103.9" x2="91.5" y2="98.7" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" opacity=".95"/>
-<line x1="92.6" y1="103.9" x2="96.3" y2="89.9" stroke="#5598e7" stroke-width="3" stroke-linecap="round"/>
-<line x1="96.3" y1="89.9" x2="101.6" y2="114.4" stroke="#86b6ef" stroke-width="3" stroke-linecap="round"/>
-<line x1="101.6" y1="114.4" x2="91.5" y2="98.7" stroke="#cde2fb" stroke-width="3" stroke-linecap="round"/>
-<circle cx="92.6" cy="103.9" r="5" fill="#2a78d6" stroke="var(--card-bg)" stroke-width="2"/>
-<circle cx="96.3" cy="89.9" r="5" fill="#5598e7" stroke="var(--card-bg)" stroke-width="2"/>
-<circle cx="101.6" cy="114.4" r="5" fill="#86b6ef" stroke="var(--card-bg)" stroke-width="2"/>
-<circle cx="91.5" cy="98.7" r="5" fill="#cde2fb" stroke="var(--card-bg)" stroke-width="2"/>
+<line x1="92.6" y1="103.9" x2="91.5" y2="98.7" stroke="var(--x-f59e0b,#f59e0b)" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" opacity=".95"/>
+<line x1="92.6" y1="103.9" x2="96.3" y2="89.9" stroke="var(--x-5598e7,#5598e7)" stroke-width="3" stroke-linecap="round"/>
+<line x1="96.3" y1="89.9" x2="101.6" y2="114.4" stroke="var(--x-86b6ef,#86b6ef)" stroke-width="3" stroke-linecap="round"/>
+<line x1="101.6" y1="114.4" x2="91.5" y2="98.7" stroke="var(--x-cde2fb,#cde2fb)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="92.6" cy="103.9" r="5" fill="var(--x-2a78d6,#2a78d6)" stroke="var(--card-bg)" stroke-width="2"/>
+<circle cx="96.3" cy="89.9" r="5" fill="var(--x-5598e7,#5598e7)" stroke="var(--card-bg)" stroke-width="2"/>
+<circle cx="101.6" cy="114.4" r="5" fill="var(--x-86b6ef,#86b6ef)" stroke="var(--card-bg)" stroke-width="2"/>
+<circle cx="91.5" cy="98.7" r="5" fill="var(--x-cde2fb,#cde2fb)" stroke="var(--card-bg)" stroke-width="2"/>
 </svg>
         <h4>Kratka krivulja</h4>
         <p>Veter je na vseh višinah podoben. Nevihta si sama zapre dotok in hitro razpade – poletna ploha.</p>
@@ -211,14 +219,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <circle cx="105.0" cy="105.0" r="74.7" fill="none" stroke="var(--card-border)" stroke-width="1"/>
 <line x1="17.9" x2="192.1" y1="105.0" y2="105.0" stroke="var(--card-border)" stroke-width="1"/>
 <line x1="105.0" x2="105.0" y1="17.9" y2="192.1" stroke="var(--card-border)" stroke-width="1"/>
-<line x1="90.9" y1="90.9" x2="187.5" y2="124.0" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" opacity=".95"/>
-<line x1="90.9" y1="90.9" x2="123.9" y2="64.4" stroke="#5598e7" stroke-width="3" stroke-linecap="round"/>
-<line x1="123.9" y1="64.4" x2="168.2" y2="82.0" stroke="#86b6ef" stroke-width="3" stroke-linecap="round"/>
-<line x1="168.2" y1="82.0" x2="187.5" y2="124.0" stroke="#cde2fb" stroke-width="3" stroke-linecap="round"/>
-<circle cx="90.9" cy="90.9" r="5" fill="#2a78d6" stroke="var(--card-bg)" stroke-width="2"/>
-<circle cx="123.9" cy="64.4" r="5" fill="#5598e7" stroke="var(--card-bg)" stroke-width="2"/>
-<circle cx="168.2" cy="82.0" r="5" fill="#86b6ef" stroke="var(--card-bg)" stroke-width="2"/>
-<circle cx="187.5" cy="124.0" r="5" fill="#cde2fb" stroke="var(--card-bg)" stroke-width="2"/>
+<line x1="90.9" y1="90.9" x2="187.5" y2="124.0" stroke="var(--x-f59e0b,#f59e0b)" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" opacity=".95"/>
+<line x1="90.9" y1="90.9" x2="123.9" y2="64.4" stroke="var(--x-5598e7,#5598e7)" stroke-width="3" stroke-linecap="round"/>
+<line x1="123.9" y1="64.4" x2="168.2" y2="82.0" stroke="var(--x-86b6ef,#86b6ef)" stroke-width="3" stroke-linecap="round"/>
+<line x1="168.2" y1="82.0" x2="187.5" y2="124.0" stroke="var(--x-cde2fb,#cde2fb)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="90.9" cy="90.9" r="5" fill="var(--x-2a78d6,#2a78d6)" stroke="var(--card-bg)" stroke-width="2"/>
+<circle cx="123.9" cy="64.4" r="5" fill="var(--x-5598e7,#5598e7)" stroke="var(--card-bg)" stroke-width="2"/>
+<circle cx="168.2" cy="82.0" r="5" fill="var(--x-86b6ef,#86b6ef)" stroke="var(--card-bg)" stroke-width="2"/>
+<circle cx="187.5" cy="124.0" r="5" fill="var(--x-cde2fb,#cde2fb)" stroke="var(--card-bg)" stroke-width="2"/>
 </svg>
         <h4>Dolga, zavita krivulja</h4>
         <p>Veter se z višino krepi in obrača. Vzgornik in padavine se razmaknejo, nevihta zdrži dlje.</p>
@@ -236,10 +244,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p>Kaj je iz teh razmer dejansko nastalo, pa pove naša vremenska postaja.</p>
 
     <div class="hodo-legend">
-      <span class="hl-item"><span class="hl-dot" style="background:#2a78d6"></span> pri tleh</span>
-      <span class="hl-item"><span class="hl-dot" style="background:#5598e7"></span> 1,5 km</span>
-      <span class="hl-item"><span class="hl-dot" style="background:#86b6ef"></span> 3 km</span>
-      <span class="hl-item"><span class="hl-dot" style="background:#cde2fb"></span> 5,5 km</span>
+      <span class="hl-item"><span class="hl-dot" style="background:var(--x-2a78d6,#2a78d6)"></span> pri tleh</span>
+      <span class="hl-item"><span class="hl-dot" style="background:var(--x-5598e7,#5598e7)"></span> 1,5 km</span>
+      <span class="hl-item"><span class="hl-dot" style="background:var(--x-86b6ef,#86b6ef)"></span> 3 km</span>
+      <span class="hl-item"><span class="hl-dot" style="background:var(--x-cde2fb,#cde2fb)"></span> 5,5 km</span>
       <span class="hl-item"><span class="hk-dash"></span> strig</span>
       <span class="hl-note">Obroči so hitrosti vetra (10, 20, 30 km/h), črke ob robu strani neba, iz katerih piha.</span>
     </div>
@@ -258,14 +266,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <text x="150" y="288" text-anchor="middle" font-size="10" fill="var(--muted)" opacity=".55">J</text>
 <text x="284" y="154" text-anchor="middle" font-size="10" fill="var(--muted)" opacity=".55">V</text>
 <text x="16" y="154" text-anchor="middle" font-size="10" fill="var(--muted)" opacity=".55">Z</text>
-<line x1="121.9" y1="148.5" x2="115.8" y2="136.9" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" opacity=".95"/>
-<line x1="121.9" y1="148.5" x2="137.0" y2="120.8" stroke="#5598e7" stroke-width="3" stroke-linecap="round"/>
-<line x1="137.0" y1="120.8" x2="147.7" y2="154.4" stroke="#86b6ef" stroke-width="3" stroke-linecap="round"/>
-<line x1="147.7" y1="154.4" x2="115.8" y2="136.9" stroke="#cde2fb" stroke-width="3" stroke-linecap="round"/>
-<circle cx="121.9" cy="148.5" r="5" fill="#2a78d6" stroke="var(--card-bg)" stroke-width="2"/>
-<circle cx="137.0" cy="120.8" r="5" fill="#5598e7" stroke="var(--card-bg)" stroke-width="2"/>
-<circle cx="147.7" cy="154.4" r="5" fill="#86b6ef" stroke="var(--card-bg)" stroke-width="2"/>
-<circle cx="115.8" cy="136.9" r="5" fill="#cde2fb" stroke="var(--card-bg)" stroke-width="2"/>
+<line x1="121.9" y1="148.5" x2="115.8" y2="136.9" stroke="var(--x-f59e0b,#f59e0b)" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" opacity=".95"/>
+<line x1="121.9" y1="148.5" x2="137.0" y2="120.8" stroke="var(--x-5598e7,#5598e7)" stroke-width="3" stroke-linecap="round"/>
+<line x1="137.0" y1="120.8" x2="147.7" y2="154.4" stroke="var(--x-86b6ef,#86b6ef)" stroke-width="3" stroke-linecap="round"/>
+<line x1="147.7" y1="154.4" x2="115.8" y2="136.9" stroke="var(--x-cde2fb,#cde2fb)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="121.9" cy="148.5" r="5" fill="var(--x-2a78d6,#2a78d6)" stroke="var(--card-bg)" stroke-width="2"/>
+<circle cx="137.0" cy="120.8" r="5" fill="var(--x-5598e7,#5598e7)" stroke="var(--card-bg)" stroke-width="2"/>
+<circle cx="147.7" cy="154.4" r="5" fill="var(--x-86b6ef,#86b6ef)" stroke="var(--card-bg)" stroke-width="2"/>
+<circle cx="115.8" cy="136.9" r="5" fill="var(--x-cde2fb,#cde2fb)" stroke="var(--card-bg)" stroke-width="2"/>
 <text x="129.4" y="166.7" text-anchor="start" font-size="11.5" fill="var(--text)" font-weight="600" paint-order="stroke" stroke="var(--card-bg)" stroke-width="3.5" stroke-linejoin="round">pri tleh</text>
 <text x="108.3" y="126.7" text-anchor="end" font-size="11.5" fill="var(--text)" font-weight="600" paint-order="stroke" stroke="var(--card-bg)" stroke-width="3.5" stroke-linejoin="round">5,5 km</text>
 </svg>
@@ -295,14 +303,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <text x="150" y="288" text-anchor="middle" font-size="10" fill="var(--muted)" opacity=".55">J</text>
 <text x="284" y="154" text-anchor="middle" font-size="10" fill="var(--muted)" opacity=".55">V</text>
 <text x="16" y="154" text-anchor="middle" font-size="10" fill="var(--muted)" opacity=".55">Z</text>
-<line x1="134.5" y1="133.4" x2="256.6" y2="184.6" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" opacity=".95"/>
-<line x1="134.5" y1="133.4" x2="197.2" y2="130.9" stroke="#5598e7" stroke-width="3" stroke-linecap="round"/>
-<line x1="197.2" y1="130.9" x2="207.6" y2="187.4" stroke="#86b6ef" stroke-width="3" stroke-linecap="round"/>
-<line x1="207.6" y1="187.4" x2="256.6" y2="184.6" stroke="#cde2fb" stroke-width="3" stroke-linecap="round"/>
-<circle cx="134.5" cy="133.4" r="5" fill="#2a78d6" stroke="var(--card-bg)" stroke-width="2"/>
-<circle cx="197.2" cy="130.9" r="5" fill="#5598e7" stroke="var(--card-bg)" stroke-width="2"/>
-<circle cx="207.6" cy="187.4" r="5" fill="#86b6ef" stroke="var(--card-bg)" stroke-width="2"/>
-<circle cx="256.6" cy="184.6" r="5" fill="#cde2fb" stroke="var(--card-bg)" stroke-width="2"/>
+<line x1="134.5" y1="133.4" x2="256.6" y2="184.6" stroke="var(--x-f59e0b,#f59e0b)" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" opacity=".95"/>
+<line x1="134.5" y1="133.4" x2="197.2" y2="130.9" stroke="var(--x-5598e7,#5598e7)" stroke-width="3" stroke-linecap="round"/>
+<line x1="197.2" y1="130.9" x2="207.6" y2="187.4" stroke="var(--x-86b6ef,#86b6ef)" stroke-width="3" stroke-linecap="round"/>
+<line x1="207.6" y1="187.4" x2="256.6" y2="184.6" stroke="var(--x-cde2fb,#cde2fb)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="134.5" cy="133.4" r="5" fill="var(--x-2a78d6,#2a78d6)" stroke="var(--card-bg)" stroke-width="2"/>
+<circle cx="197.2" cy="130.9" r="5" fill="var(--x-5598e7,#5598e7)" stroke="var(--card-bg)" stroke-width="2"/>
+<circle cx="207.6" cy="187.4" r="5" fill="var(--x-86b6ef,#86b6ef)" stroke="var(--card-bg)" stroke-width="2"/>
+<circle cx="256.6" cy="184.6" r="5" fill="var(--x-cde2fb,#cde2fb)" stroke="var(--card-bg)" stroke-width="2"/>
 <text x="119.7" y="131.2" text-anchor="end" font-size="11.5" fill="var(--text)" font-weight="600" paint-order="stroke" stroke="var(--card-bg)" stroke-width="3.5" stroke-linejoin="round">pri tleh</text>
 <text x="262.4" y="174.8" text-anchor="middle" font-size="11.5" fill="var(--text)" font-weight="600" paint-order="stroke" stroke="var(--card-bg)" stroke-width="3.5" stroke-linejoin="round">5,5 km</text>
 </svg>
@@ -331,14 +339,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <text x="150" y="288" text-anchor="middle" font-size="10" fill="var(--muted)" opacity=".55">J</text>
 <text x="284" y="154" text-anchor="middle" font-size="10" fill="var(--muted)" opacity=".55">V</text>
 <text x="16" y="154" text-anchor="middle" font-size="10" fill="var(--muted)" opacity=".55">Z</text>
-<line x1="136.0" y1="147.5" x2="256.8" y2="170.8" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" opacity=".95"/>
-<line x1="136.0" y1="147.5" x2="56.1" y2="138.5" stroke="#5598e7" stroke-width="3" stroke-linecap="round"/>
-<line x1="56.1" y1="138.5" x2="181.1" y2="125.7" stroke="#86b6ef" stroke-width="3" stroke-linecap="round"/>
-<line x1="181.1" y1="125.7" x2="256.8" y2="170.8" stroke="#cde2fb" stroke-width="3" stroke-linecap="round"/>
-<circle cx="136.0" cy="147.5" r="5" fill="#2a78d6" stroke="var(--card-bg)" stroke-width="2"/>
-<circle cx="56.1" cy="138.5" r="5" fill="#5598e7" stroke="var(--card-bg)" stroke-width="2"/>
-<circle cx="181.1" cy="125.7" r="5" fill="#86b6ef" stroke="var(--card-bg)" stroke-width="2"/>
-<circle cx="256.8" cy="170.8" r="5" fill="#cde2fb" stroke="var(--card-bg)" stroke-width="2"/>
+<line x1="136.0" y1="147.5" x2="256.8" y2="170.8" stroke="var(--x-f59e0b,#f59e0b)" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" opacity=".95"/>
+<line x1="136.0" y1="147.5" x2="56.1" y2="138.5" stroke="var(--x-5598e7,#5598e7)" stroke-width="3" stroke-linecap="round"/>
+<line x1="56.1" y1="138.5" x2="181.1" y2="125.7" stroke="var(--x-86b6ef,#86b6ef)" stroke-width="3" stroke-linecap="round"/>
+<line x1="181.1" y1="125.7" x2="256.8" y2="170.8" stroke="var(--x-cde2fb,#cde2fb)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="136.0" cy="147.5" r="5" fill="var(--x-2a78d6,#2a78d6)" stroke="var(--card-bg)" stroke-width="2"/>
+<circle cx="56.1" cy="138.5" r="5" fill="var(--x-5598e7,#5598e7)" stroke="var(--card-bg)" stroke-width="2"/>
+<circle cx="181.1" cy="125.7" r="5" fill="var(--x-86b6ef,#86b6ef)" stroke="var(--card-bg)" stroke-width="2"/>
+<circle cx="256.8" cy="170.8" r="5" fill="var(--x-cde2fb,#cde2fb)" stroke="var(--card-bg)" stroke-width="2"/>
 <text x="120.3" y="148.5" text-anchor="end" font-size="11.5" fill="var(--text)" font-weight="600" paint-order="stroke" stroke="var(--card-bg)" stroke-width="3.5" stroke-linejoin="round">pri tleh</text>
 <text x="254.0" y="189.5" text-anchor="middle" font-size="11.5" fill="var(--text)" font-weight="600" paint-order="stroke" stroke="var(--card-bg)" stroke-width="3.5" stroke-linejoin="round">5,5 km</text>
 </svg>
@@ -356,19 +364,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <p>Takšen razmik med spodnjim in zgornjim zračnim tokom pomaga nevihti ostati organizirani in pokončni. Zaradi tega se lahko območje močnih padavin nad istim krajem zadržuje precej dlje kot pri navadni kratkotrajni plohi.</p>
 
-    <p style="font-family:'JetBrains Mono',monospace;font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:2rem 0 .8rem">&#x1F4CA; Trije dnevi, ena razlika</p>
+    <p style="font-family:var(--pisava,Inter,sans-serif);font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:2rem 0 .8rem">&#x1F4CA; Trije dnevi, ena razlika</p>
     <div class="sum-grid">
       <div class="sum-card dry">
 <svg viewBox="0 0 104 104" width="104" height="104" role="img" aria-label="Miniaturni hodograf, 2026-08-05">
 <circle cx="52.0" cy="52.0" r="24.7" fill="none" stroke="var(--card-border)" stroke-width="1"/>
-<line x1="42.3" y1="51.5" x2="40.1" y2="47.4" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round" opacity=".95"/>
-<line x1="42.3" y1="51.5" x2="47.5" y2="41.9" stroke="#5598e7" stroke-width="2" stroke-linecap="round"/>
-<line x1="47.5" y1="41.9" x2="51.2" y2="53.5" stroke="#86b6ef" stroke-width="2" stroke-linecap="round"/>
-<line x1="51.2" y1="53.5" x2="40.1" y2="47.4" stroke="#cde2fb" stroke-width="2" stroke-linecap="round"/>
-<circle cx="42.3" cy="51.5" r="3" fill="#2a78d6" stroke="var(--card-bg)" stroke-width="2"/>
-<circle cx="47.5" cy="41.9" r="3" fill="#5598e7" stroke="var(--card-bg)" stroke-width="2"/>
-<circle cx="51.2" cy="53.5" r="3" fill="#86b6ef" stroke="var(--card-bg)" stroke-width="2"/>
-<circle cx="40.1" cy="47.4" r="3" fill="#cde2fb" stroke="var(--card-bg)" stroke-width="2"/>
+<line x1="42.3" y1="51.5" x2="40.1" y2="47.4" stroke="var(--x-f59e0b,#f59e0b)" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round" opacity=".95"/>
+<line x1="42.3" y1="51.5" x2="47.5" y2="41.9" stroke="var(--x-5598e7,#5598e7)" stroke-width="2" stroke-linecap="round"/>
+<line x1="47.5" y1="41.9" x2="51.2" y2="53.5" stroke="var(--x-86b6ef,#86b6ef)" stroke-width="2" stroke-linecap="round"/>
+<line x1="51.2" y1="53.5" x2="40.1" y2="47.4" stroke="var(--x-cde2fb,#cde2fb)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="42.3" cy="51.5" r="3" fill="var(--x-2a78d6,#2a78d6)" stroke="var(--card-bg)" stroke-width="2"/>
+<circle cx="47.5" cy="41.9" r="3" fill="var(--x-5598e7,#5598e7)" stroke="var(--card-bg)" stroke-width="2"/>
+<circle cx="51.2" cy="53.5" r="3" fill="var(--x-86b6ef,#86b6ef)" stroke="var(--card-bg)" stroke-width="2"/>
+<circle cx="40.1" cy="47.4" r="3" fill="var(--x-cde2fb,#cde2fb)" stroke="var(--card-bg)" stroke-width="2"/>
 </svg>
         <div class="sum-day">5. avgust</div>
         <div class="sum-val">0,0 mm</div>
@@ -377,14 +385,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="sum-card dry">
 <svg viewBox="0 0 104 104" width="104" height="104" role="img" aria-label="Miniaturni hodograf, 2026-08-09">
 <circle cx="52.0" cy="52.0" r="24.7" fill="none" stroke="var(--card-border)" stroke-width="1"/>
-<line x1="46.6" y1="46.2" x2="88.9" y2="64.0" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round" opacity=".95"/>
-<line x1="46.6" y1="46.2" x2="68.3" y2="45.4" stroke="#5598e7" stroke-width="2" stroke-linecap="round"/>
-<line x1="68.3" y1="45.4" x2="72.0" y2="65.0" stroke="#86b6ef" stroke-width="2" stroke-linecap="round"/>
-<line x1="72.0" y1="65.0" x2="88.9" y2="64.0" stroke="#cde2fb" stroke-width="2" stroke-linecap="round"/>
-<circle cx="46.6" cy="46.2" r="3" fill="#2a78d6" stroke="var(--card-bg)" stroke-width="2"/>
-<circle cx="68.3" cy="45.4" r="3" fill="#5598e7" stroke="var(--card-bg)" stroke-width="2"/>
-<circle cx="72.0" cy="65.0" r="3" fill="#86b6ef" stroke="var(--card-bg)" stroke-width="2"/>
-<circle cx="88.9" cy="64.0" r="3" fill="#cde2fb" stroke="var(--card-bg)" stroke-width="2"/>
+<line x1="46.6" y1="46.2" x2="88.9" y2="64.0" stroke="var(--x-f59e0b,#f59e0b)" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round" opacity=".95"/>
+<line x1="46.6" y1="46.2" x2="68.3" y2="45.4" stroke="var(--x-5598e7,#5598e7)" stroke-width="2" stroke-linecap="round"/>
+<line x1="68.3" y1="45.4" x2="72.0" y2="65.0" stroke="var(--x-86b6ef,#86b6ef)" stroke-width="2" stroke-linecap="round"/>
+<line x1="72.0" y1="65.0" x2="88.9" y2="64.0" stroke="var(--x-cde2fb,#cde2fb)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="46.6" cy="46.2" r="3" fill="var(--x-2a78d6,#2a78d6)" stroke="var(--card-bg)" stroke-width="2"/>
+<circle cx="68.3" cy="45.4" r="3" fill="var(--x-5598e7,#5598e7)" stroke="var(--card-bg)" stroke-width="2"/>
+<circle cx="72.0" cy="65.0" r="3" fill="var(--x-86b6ef,#86b6ef)" stroke="var(--card-bg)" stroke-width="2"/>
+<circle cx="88.9" cy="64.0" r="3" fill="var(--x-cde2fb,#cde2fb)" stroke="var(--card-bg)" stroke-width="2"/>
 </svg>
         <div class="sum-day">9. avgust</div>
         <div class="sum-val">0,0 mm</div>
@@ -393,14 +401,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="sum-card wet">
 <svg viewBox="0 0 104 104" width="104" height="104" role="img" aria-label="Miniaturni hodograf, 2026-08-07">
 <circle cx="52.0" cy="52.0" r="24.7" fill="none" stroke="var(--card-border)" stroke-width="1"/>
-<line x1="47.1" y1="51.1" x2="89.0" y2="59.2" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round" opacity=".95"/>
-<line x1="47.1" y1="51.1" x2="19.4" y2="48.0" stroke="#5598e7" stroke-width="2" stroke-linecap="round"/>
-<line x1="19.4" y1="48.0" x2="62.8" y2="43.6" stroke="#86b6ef" stroke-width="2" stroke-linecap="round"/>
-<line x1="62.8" y1="43.6" x2="89.0" y2="59.2" stroke="#cde2fb" stroke-width="2" stroke-linecap="round"/>
-<circle cx="47.1" cy="51.1" r="3" fill="#2a78d6" stroke="var(--card-bg)" stroke-width="2"/>
-<circle cx="19.4" cy="48.0" r="3" fill="#5598e7" stroke="var(--card-bg)" stroke-width="2"/>
-<circle cx="62.8" cy="43.6" r="3" fill="#86b6ef" stroke="var(--card-bg)" stroke-width="2"/>
-<circle cx="89.0" cy="59.2" r="3" fill="#cde2fb" stroke="var(--card-bg)" stroke-width="2"/>
+<line x1="47.1" y1="51.1" x2="89.0" y2="59.2" stroke="var(--x-f59e0b,#f59e0b)" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round" opacity=".95"/>
+<line x1="47.1" y1="51.1" x2="19.4" y2="48.0" stroke="var(--x-5598e7,#5598e7)" stroke-width="2" stroke-linecap="round"/>
+<line x1="19.4" y1="48.0" x2="62.8" y2="43.6" stroke="var(--x-86b6ef,#86b6ef)" stroke-width="2" stroke-linecap="round"/>
+<line x1="62.8" y1="43.6" x2="89.0" y2="59.2" stroke="var(--x-cde2fb,#cde2fb)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="47.1" cy="51.1" r="3" fill="var(--x-2a78d6,#2a78d6)" stroke="var(--card-bg)" stroke-width="2"/>
+<circle cx="19.4" cy="48.0" r="3" fill="var(--x-5598e7,#5598e7)" stroke="var(--card-bg)" stroke-width="2"/>
+<circle cx="62.8" cy="43.6" r="3" fill="var(--x-86b6ef,#86b6ef)" stroke="var(--card-bg)" stroke-width="2"/>
+<circle cx="89.0" cy="59.2" r="3" fill="var(--x-cde2fb,#cde2fb)" stroke="var(--card-bg)" stroke-width="2"/>
 </svg>
         <div class="sum-day">7.–8. avgust</div>
         <div class="sum-val">60,5 mm</div>
@@ -450,7 +458,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <p style="text-align:center;margin:1.6rem 0">
-      <a href="/" style="display:inline-block;background:linear-gradient(135deg,#4d9ff8,#22d3ee);color:#04070e;font-weight:700;text-decoration:none;padding:.75rem 1.6rem;border-radius:10px;font-family:'Space Grotesk',sans-serif">Poglej današnji hodograf →</a>
+      <a href="/" style="display:inline-block;background:linear-gradient(135deg,var(--x-4d9ff8,#4d9ff8),var(--x-22d3ee,#22d3ee));color:var(--x-04070e,#04070e);font-weight:700;text-decoration:none;padding:.75rem 1.6rem;border-radius:10px;font-family:var(--pisava,Inter,sans-serif)">Poglej današnji hodograf →</a>
     </p>
 
     <p style="color:var(--muted);font-size:.9rem;margin-top:2rem">Vir podatkov: padavine, temperature in sunki vetra so meritve postaje IREICA1 (Rečica ob Savinji, 366 m n. m.). Veter po tlačnih ravneh in CAPE so vrednosti modela Open-Meteo za točko Rečice, istega vira, ki se uporablja v zavihku Storm chaser. Hodografi so izrisani za 14.00, za 7. avgust pa za 22.00.</p>
@@ -474,7 +482,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </section>
   <!-- podatki:end -->
 
-  <footer class="site-foot">
+  <footer class="site-foot" id="noga">
     <span>© 2026 Meteorec · Rečica ob Savinji</span>
     <span><a href="/">Vreme v živo</a> · <a href="/blog/">Blog</a></span>
   </footer>
@@ -487,5 +495,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script src="/blog/comments.js?v=0f7efbd3" defer></script>
 <script src="/blog/article-enhance.js?v=43713329" defer></script>
 <script src="/blog/subscribe.js?v=fcc61600" defer></script>
+<nav class="app-bottomnav" aria-label="Glavna navigacija"><a href="/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11 12 4l8 7v7a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-7Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>Domov</a><a href="/klima/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13 4.5a1.5 1.5 0 0 0-3 0v9.6a3.5 3.5 0 1 0 3 0V4.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="11.5" cy="17.5" r="1.3" fill="currentColor"/></svg></span>Klima</a><a href="/rekord/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 4h10v4a5 5 0 0 1-5 5 5 5 0 0 1-5-5V4Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M5 5H3v2a3 3 0 0 0 3 3M19 5h2v2a3 3 0 0 1-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M10 13.5v2.5h4v-2.5M8.5 20h7l-1-2.5h-5L8.5 20Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>Rekordi</a><a href="/trendi/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 16.5 10 10l3.5 3.5L20 6.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 6.5H20v5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Trendi</a><a href="/blog/" class="active"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H17a2 2 0 0 1 2 2v14.5a.5.5 0 0 1-.7.46L15 18.5H6.5A1.5 1.5 0 0 1 5 17V4.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="8" y1="8" x2="15" y2="8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><line x1="8" y1="11.5" x2="13" y2="11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>Blog</a><a href="/vreme/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3.5" y="5" width="17" height="4" rx="1" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 9.5V18a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V9.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="10" y1="13" x2="14" y2="13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>Arhiv</a><a href="/gobarska-napoved/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11.5C4 7.36 7.58 4 12 4s8 3.36 8 7.5c0 .83-.9 1.5-2 1.5H6c-1.1 0-2-.67-2-1.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 13v3.7a2.5 2.5 0 0 0 5 0V13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Gobe</a><a href="/o-postaji.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="8.25" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="8.3" r="1" fill="currentColor"/><line x1="12" y1="11" x2="12" y2="16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>O postaji</a></nav>
+<script src="/okvir/okvir.js?v=db84b6e0" defer></script>
 </body>
 </html>

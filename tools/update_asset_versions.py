@@ -45,6 +45,8 @@ ASSETS = [
     "vreme/vreme.css",
     "okvir/okvir.css",
     "okvir/gobe.css",
+    "okvir/clanek.css",
+    "okvir/clanek.js",
     "okvir/zacni.js",
     "okvir/okvir.js",
     "sola/sola.css",
@@ -75,6 +77,9 @@ def content_hash(rel):
 
 
 def build_patterns():
+    # Vzorec išče po imenu datoteke, zato mora biti ime enolično: okvir/blog.css bi stranem z /blog/blog.css vpisal svoj pečat (29. 12. 2026).
+    imena = [os.path.basename(r) for r in ASSETS]
+    assert len(set(imena)) == len(imena), "dve datoteki v ASSETS imata isto ime"
     patterns = []
     for rel in ASSETS:
         h = content_hash(rel)

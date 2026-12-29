@@ -15,6 +15,8 @@ on:
       - fonts/fonts.css
       - okvir/okvir.css
       - okvir/gobe.css
+      - okvir/clanek.css
+      - okvir/clanek.js
       - okvir/zacni.js
       - okvir/okvir.js
       - sola/sola.css

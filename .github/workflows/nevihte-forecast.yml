@@ -50,4 +50,11 @@ jobs:
           git add nevihte/ || true
           git diff --cached --quiet && echo "Ni sprememb." && exit 0
           git commit -m "seo: posodobi nevihtno napoved $(date -u +%Y-%m-%d) [skip ci]"
-          git push
+          for i in 1 2 3 4 5; do
+            git push && exit 0
+            echo "Push zavrnjen (drug delovni tok je medtem pisal na main), poskus $i/5: rebase in ponovim …"
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort; echo "::error::Rebase spodletel, potreben je ročni pregled."; exit 1; }
+            sleep $((i * 3))
+          done
+          exit 1

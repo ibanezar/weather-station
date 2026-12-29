@@ -17,6 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from asset_version import css_links, asset_href
 from landmarks import add_landmarks
+import blog_okvir
 # Tema strani se pregenerirajo ob vsaki objavi, zato verzija pride v HTML sama.
 CSS_LINKS = css_links('fonts/fonts.css', 'blog/blog.css')
 SITE = "https://meteorec.si"
@@ -483,7 +484,7 @@ def rewrite_sitemap_and_index(posts):
             f"{SITE}/og/{p['slug']}.jpg") for p in posts]
     # kategorijske (tag) strani
     tag_slugs = build_tag_pages(posts)
-    sm += [(f"{SITE}/blog/tema/{t}/", "weekly", "0.5", TODAY, None) for t in tag_slugs]
+    sm += [(f"{SITE}/blog/tema/{t}/", "weekly", "0.5", TODAY, None) for t, _, _ in tag_slugs]
     body = "\n".join(
         f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{lm}</lastmod>\n"
         f"    <changefreq>{cf}</changefreq>\n    <priority>{pr}</priority>"
@@ -498,23 +499,7 @@ def rewrite_sitemap_and_index(posts):
     # blog/index.html — pregeneriraj seznam objav med markerjema
     idx = os.path.join(ROOT, "blog", "index.html")
     h = open(idx, encoding="utf-8").read()
-    def li(p, i=1):
-        date_html = fmtdate(p["date"])
-        if p.get("updated"):
-            date_html += f' <span class="post-updated" title="Posodobljeno {fmtdate(p["updated"])}">☁️</span>'
-        alt = p["title"].replace('"', "&quot;")
-        # Prva sličica je nad pregibom in je LCP kandidat te strani — lazy nalaganje
-        # jo odkrije šele po layoutu in LCP zato zamakne. Ostale ostanejo lazy.
-        ld = ('loading="eager" fetchpriority="high"' if i == 0 else 'loading="lazy"')
-        return (f'    <li>\n      <a class="post-card" href="{p["slug"]}.html">\n'
-                f'        <img class="post-thumb" src="{thumb_src(p["slug"])}" alt="{alt}" width="260" height="260" {ld}>\n'
-                f'        <div class="post-card-body">\n'
-                f'          <div class="date">{date_html}</div>\n'
-                f'          <h2>{p["title"]}</h2>\n          <p>{p["summary"]}</p>\n'
-                f'        </div>\n      </a>\n    </li>')
-    items = "\n".join(li(p, i) for i, p in enumerate(posts))
-    h = re.sub(r'(<ul class="post-list">).*?(</ul>)',
-               r'\1\n' + items + r'\n  \2', h, flags=re.S)
+    h = blog_okvir.stran_seznama(h, posts, tag_slugs)
     open(idx, "w", encoding="utf-8").write(h)
     # RSS feed — ostane v sinhronu z blog.json
     build_rss(posts)
@@ -745,7 +730,7 @@ TAG_MIN_POSTS = 3
 
 def build_tag_pages(posts):
     """Ustvari pristajalne strani /blog/tema/<tag>/ za tage z dovolj objavami
-    (TAG_MIN_POSTS). Vrne seznam (slug) za sitemap."""
+    (TAG_MIN_POSTS). Vrne [(slug, ime, število objav)] za sitemap in seznam tem na /blog/."""
     # Zberi objave po slugu, ne po surovem tagu. Tagi so v blog.json pisani
     # neenotno — „vročina“ in „vrocina“, „suša“ in „susa“, „vodna bilanca“ in
     # „vodna-bilanca“ — vse pa se preslika v isti slug. Ob združevanju po surovem
@@ -773,15 +758,6 @@ def build_tag_pages(posts):
         tag = max(g["variants"].items(),
                   key=lambda kv: (any(ord(c) > 127 for c in kv[0]), kv[1]))[0]
         plist = sorted(plist, key=lambda p: p.get("updated") or p["date"], reverse=True)
-        cards = "\n".join(
-            f'    <li>\n      <a class="post-card" href="/blog/{p["slug"]}.html">\n'
-            f'        <img class="post-thumb" src="{thumb_src(p["slug"])}" alt="{p["title"].replace(chr(34), "&quot;")}" width="260" height="260" '
-            f'{"loading=" + chr(34) + "eager" + chr(34) + " fetchpriority=" + chr(34) + "high" + chr(34) if _i == 0 else "loading=" + chr(34) + "lazy" + chr(34)}>\n'
-            f'        <div class="post-card-body">\n'
-            f'          <div class="date">{fmtdate(p["date"])}</div>\n'
-            f'          <h2>{p["title"]}</h2>\n          <p>{p["summary"]}</p>\n'
-            f'        </div>\n      </a>\n    </li>'
-            for _i, p in enumerate(plist))
         canon = f"{SITE}/blog/tema/{slug}/"
         # Uvod in opis nista več enak boilerplate za vse teme: navedeta dejanski
         # obseg te teme (koliko objav, od kdaj do kdaj), da se strani med seboj
@@ -789,7 +765,9 @@ def build_tag_pages(posts):
         _dates = sorted(p["date"] for p in plist)
         _span = (f"od {fmtdate(_dates[0])}" if _dates[0][:7] == _dates[-1][:7]
                  else f"med {fmtdate(_dates[0])} in {fmtdate(_dates[-1])}")
-        desc = (f"{len(plist)} člankov bloga Meteorec na temo „{tag}“, objavljenih {_span}. "
+        _n = len(plist)   # 3 članki, objavljeni; 5 člankov, objavljenih
+        _cl, _obj = ("članki", "objavljeni") if _n % 100 in (3, 4) else ("člankov", "objavljenih")
+        desc = (f"{_n} {_cl} bloga Meteorec na temo „{tag}“, {_obj} {_span}. "
                 f"Vremenske analize in povzetki z meritvami postaje IREICA1 v Rečici ob Savinji.")
         html = f'''<!DOCTYPE html>
 <html lang="sl">
@@ -815,40 +793,31 @@ def build_tag_pages(posts):
 {{"@type":"ListItem","position":2,"name":"Blog","item":"{SITE}/blog/"}},
 {{"@type":"ListItem","position":3,"name":"{tag}"}}]}}
 </script>
-{CSS_LINKS}
 </head>
 <body>
-<div id="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="blob b5"></div></div>
 <div class="wrap">
-  <header class="site-head">
-    <a class="brand" href="/">
-      <img class="brand-logo" src="/logo.svg" alt="" width="42" height="42">
-      <span class="brand-name">Meteo<em>rec</em></span>
-    </a>
-    <nav class="site-nav">
-      <a href="/">Vreme v živo</a>
-      <a href="/blog/">Blog</a>
-      <a href="/o-postaji.html">O postaji</a>
-    </nav>
-  </header>
+  <header class="site-head"></header>
+  <main id="main-content">
+  <div class="ok-vrh sam">
   <nav class="crumbs" aria-label="Drobtine"><a href="/">Meteorec</a> › <a href="/blog/">Blog</a> › Tema: {tag}</nav>
   <h1 class="page-title">Tema: {tag}</h1>
-  <p class="page-intro">{len(plist)} člankov na temo „{tag}“, objavljenih {_span}. <a href="/blog/" style="color:var(--blue)">← Vsi članki</a></p>
-  <ul class="post-list">
-{cards}
-  </ul>
+  <p class="page-intro ok-odg">{_n} {_cl} na temo „{tag}“, {_obj} {_span}. <a href="/blog/">← Vsi članki</a></p>
+  </div>
+  {blog_okvir.seznam(plist)}
+  </main>
   <footer class="site-foot">
     <span>© 2026 Meteorec · Rečica ob Savinji</span>
     <span><a href="/">Vreme v živo</a> · <a href="/blog/">Blog</a> · <a class="social-link" href="https://www.facebook.com/meteorec.si" target="_blank" rel="noopener" aria-label="Meteorec na Facebooku"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="14" height="14"><path d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46H15.2c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0022 12z"/></svg></a> · <a class="social-link" href="https://www.instagram.com/meteorec.si" target="_blank" rel="noopener" aria-label="Meteorec na Instagramu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" width="14" height="14"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></span>
   </footer>
 </div>
+<script src="{asset_href("blog/list-enhance.js")}" defer></script>
 </body>
 </html>
 '''
         d = os.path.join(ROOT, "blog", "tema", slug)
         os.makedirs(d, exist_ok=True)
-        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(add_landmarks(html))
-        made.append(slug)
+        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(blog_okvir.prevleci(add_landmarks(html)))
+        made.append((slug, tag, len(plist)))
 
     # Tema strani, ki so padle pod prag dveh objav (npr. ko se objave umaknejo),
     # se ne pregenerirajo — datoteka pa ostane in našteva stare, morda umaknjene
@@ -856,7 +825,7 @@ def build_tag_pages(posts):
     # URL sesulo v 404, tiho puščanje pa bi obiskovalcu kazalo zastarel seznam.
     tema_dir = os.path.join(ROOT, "blog", "tema")
     if os.path.isdir(tema_dir):
-        live = set(made)
+        live = {m[0] for m in made}
         for name in sorted(os.listdir(tema_dir)):
             d = os.path.join(tema_dir, name)
             if not os.path.isdir(d) or name in live:
@@ -952,13 +921,13 @@ def wire_all(entry, url, stats=None):
         inject_related_links(posts)
     except Exception as e:
         print(f"⚠ statične notranje povezave preskočene: {e}")
-    # <main> in »Preskoči na vsebino« za novi članek (vsi generatorji gredo skozi wire_all).
+    # <main>, »Preskoči na vsebino« in skupni okvir (glava, tema, barve grafov) za novi članek: vsi generatorji gredo skozi wire_all.
     post = os.path.join(ROOT, "blog", f"{entry['slug']}.html")
     if os.path.exists(post):
         with open(post, encoding="utf-8") as f:
             text = f.read()
         with open(post, "w", encoding="utf-8") as f:
-            f.write(add_landmarks(text))
+            f.write(blog_okvir.prevleci(add_landmarks(text)))
     # Kratka povezava meteorec.si/i/<koda> — Instagram povezav ne naredi
     # klikabilnih, zato mora biti dovolj kratka, da se jo da pretipkati.
     try:

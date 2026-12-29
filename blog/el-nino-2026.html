@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sl">
+<html lang="sl" class="okvir" data-theme="dark">
 <head>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -68,18 +68,23 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </script>
 
 
-<link rel="stylesheet" href="/fonts/fonts.css?v=c490d62a">
 <link rel="alternate" type="application/rss+xml" title="Meteorec — blog" href="/blog/rss.xml">
-<link rel="stylesheet" href="blog.css?v=38d95cf0">
+<script src="/okvir/zacni.js?v=bc06e2f9"></script>
+<link rel="preload" href="/fonts/Inter-latin-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Inter-sl-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css?v=c490d62a">
+<link rel="stylesheet" href="/blog/blog.css?v=38d95cf0">
+<link rel="stylesheet" href="/okvir/okvir.css?v=de94dd5a">
+<link rel="stylesheet" href="/okvir/clanek.css?v=b32b77ef">
 <style>
 /* stat card color overrides */
-.stat-card.c-nino  .sc-val { color: #f97316; }
-.stat-card.c-super .sc-val { color: #ef4444; }
+.stat-card.c-nino  .sc-val { color: var(--x-f97316,#f97316); }
+.stat-card.c-super .sc-val { color: var(--x-ef4444,#ef4444); }
 
 /* NOAA advisory banner */
 .advisory-banner {
-  background: linear-gradient(135deg, rgba(239,68,68,.18), rgba(220,38,38,.1));
-  border: 1px solid rgba(239,68,68,.45);
+  background: linear-gradient(135deg, var(--x-ef4444-180,rgba(239,68,68,.18)), var(--x-dc2626-100,rgba(220,38,38,.1)));
+  border: 1px solid var(--x-ef4444-450,rgba(239,68,68,.45));
   border-radius: 16px;
   padding: 1rem 1.3rem;
   margin: 1.6rem 0;
@@ -88,8 +93,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   gap: .85rem;
 }
 .advisory-banner .ab-icon { font-size: 1.5rem; flex-shrink: 0; line-height: 1; margin-top: .1rem; }
-.advisory-banner p { margin: 0; color: #fecaca; font-size: .96rem; line-height: 1.6; }
-.advisory-banner strong { color: #fff; }
+.advisory-banner p { margin: 0; color: var(--x-fecaca,#fecaca); font-size: .96rem; line-height: 1.6; }
+.advisory-banner strong { color: var(--x-ffffff,#fff); }
 
 /* timeline */
 .tl-wrap { margin: 1.8rem 0; position: relative; }
@@ -107,13 +112,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   top: 28px;
   bottom: 0;
   width: 2px;
-  background: rgba(255,255,255,.08);
+  background: var(--x-ffffff-80,rgba(255,255,255,.08));
 }
 .tl-item:last-child::after { display: none; }
 .tl-date {
-  font-size: .72rem;
+  font-size: 12px;
   font-weight: 700;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--pisava,Inter,sans-serif);
   color: var(--muted);
   text-align: right;
   padding: 17px 0 0;
@@ -122,7 +127,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 }
 .tl-body {
   padding: 12px 0 22px 20px;
-  border-left: 2px solid rgba(255,255,255,.1);
+  border-left: 2px solid var(--x-ffffff-100,rgba(255,255,255,.1));
   position: relative;
 }
 .tl-body::before {
@@ -135,22 +140,22 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   border-radius: 50%;
   background: var(--card-bg);
   border: 2px solid var(--cyan);
-  box-shadow: 0 0 0 1px rgba(34,211,238,.3);
+  box-shadow: 0 0 0 1px var(--x-22d3ee-300,rgba(34,211,238,.3));
 }
 .tl-item.active .tl-body::before {
-  background: #ef4444;
-  border-color: #ef4444;
-  box-shadow: 0 0 0 4px rgba(239,68,68,.25);
+  background: var(--x-ef4444,#ef4444);
+  border-color: var(--x-ef4444,#ef4444);
+  box-shadow: 0 0 0 4px var(--x-ef4444-250,rgba(239,68,68,.25));
 }
 .tl-item.future .tl-body::before {
   background: var(--card-bg);
-  border-color: rgba(255,255,255,.2);
+  border-color: var(--x-ffffff-200,rgba(255,255,255,.2));
   box-shadow: none;
 }
 .tl-item.future .tl-body { border-left-style: dashed; }
-.tl-title { font-size: .95rem; font-weight: 700; color: #fff; margin-bottom: .25rem; }
+.tl-title { font-size: .95rem; font-weight: 700; color: var(--x-ffffff,#fff); margin-bottom: .25rem; }
 .tl-desc { font-size: .87rem; color: var(--muted); line-height: 1.55; }
-.tl-item.active .tl-title { color: #fca5a5; }
+.tl-item.active .tl-title { color: var(--x-fca5a5,#fca5a5); }
 
 /* gauge / SST comparison bars */
 .gauge-wrap {
@@ -163,20 +168,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   backdrop-filter: blur(18px) saturate(180%);
 }
 .gauge-title {
-  font-size: .68rem;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: .1em;
   color: var(--muted);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--pisava,Inter,sans-serif);
   margin-bottom: .9rem;
 }
 .gauge-row { display: flex; align-items: center; gap: .8rem; margin-bottom: .7rem; }
 .gauge-row:last-of-type { margin-bottom: .1rem; }
-.gr-label { min-width: 4.5rem; font-family: 'JetBrains Mono', monospace; font-size: .78rem; color: var(--muted); font-weight: 700; }
-.gr-bar-wrap { flex: 1; height: 9px; background: rgba(255,255,255,.07); border-radius: 8px; overflow: hidden; }
+.gr-label { min-width: 4.5rem; font-family: var(--pisava,Inter,sans-serif); font-size: .78rem; color: var(--muted); font-weight: 700; }
+.gr-bar-wrap { flex: 1; height: 9px; background: var(--x-ffffff-70,rgba(255,255,255,.07)); border-radius: 8px; overflow: hidden; }
 .gr-bar { height: 9px; border-radius: 8px; }
-.gr-val { min-width: 4.5rem; font-family: 'JetBrains Mono', monospace; font-size: .82rem; color: #fff; text-align: right; font-weight: 600; }
-.gauge-note { font-size: .71rem; color: var(--muted); margin-top: .7rem; padding-top: .55rem; border-top: 1px solid rgba(255,255,255,.07); line-height: 1.5; }
+.gr-val { min-width: 4.5rem; font-family: var(--pisava,Inter,sans-serif); font-size: .82rem; color: var(--x-ffffff,#fff); text-align: right; font-weight: 600; }
+.gauge-note { font-size: 12px; color: var(--muted); margin-top: .7rem; padding-top: .55rem; border-top: 1px solid var(--x-ffffff-70,rgba(255,255,255,.07)); line-height: 1.5; }
 @keyframes nino-pulse { from { opacity: .75; } to { opacity: 1; } }
 .gr-bar.forecast { animation: nino-pulse 1.4s ease-in-out infinite alternate; }
 
@@ -186,14 +191,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   display: inline-block;
   border-radius: 20px;
   padding: 3px 11px;
-  font-size: .72rem;
-  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-family: var(--pisava,Inter,sans-serif);
   font-weight: 600;
   letter-spacing: .03em;
 }
-.mpill.super { background: rgba(239,68,68,.2); border: 1px solid rgba(239,68,68,.4); color: #fca5a5; }
-.mpill.strong { background: rgba(249,115,22,.15); border: 1px solid rgba(249,115,22,.35); color: #fdba74; }
-.mpill.mod { background: rgba(34,211,238,.1); border: 1px solid rgba(34,211,238,.25); color: var(--cyan); }
+.mpill.super { background: var(--x-ef4444-200,rgba(239,68,68,.2)); border: 1px solid var(--x-ef4444-400,rgba(239,68,68,.4)); color: var(--x-fca5a5,#fca5a5); }
+.mpill.strong { background: var(--x-f97316-150,rgba(249,115,22,.15)); border: 1px solid var(--x-f97316-350,rgba(249,115,22,.35)); color: var(--x-fdba74,#fdba74); }
+.mpill.mod { background: var(--x-22d3ee-100,rgba(34,211,238,.1)); border: 1px solid var(--x-22d3ee-250,rgba(34,211,238,.25)); color: var(--cyan); }
 
 /* impact grid */
 .impact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin: 1rem 0 1.6rem; }
@@ -207,45 +212,45 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   backdrop-filter: blur(18px) saturate(180%);
 }
 .impact-season {
-  font-size: .65rem;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--cyan);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--pisava,Inter,sans-serif);
   margin-bottom: .7rem;
   padding-bottom: .5rem;
-  border-bottom: 1px solid rgba(255,255,255,.07);
+  border-bottom: 1px solid var(--x-ffffff-70,rgba(255,255,255,.07));
 }
 .impact-item {
   font-size: .87rem;
-  color: #cfdbef;
+  color: var(--x-cfdbef,#cfdbef);
   padding: .35rem 0;
-  border-bottom: 1px solid rgba(255,255,255,.04);
+  border-bottom: 1px solid var(--x-ffffff-40,rgba(255,255,255,.04));
   display: flex;
   gap: .55rem;
   line-height: 1.45;
 }
 .impact-item:last-child { border-bottom: none; }
 .ii-icon { flex-shrink: 0; margin-top: .05rem; }
-.tag-warm { color: #f97316; font-weight: 600; }
+.tag-warm { color: var(--x-f97316,#f97316); font-weight: 600; }
 .tag-wet  { color: var(--blue); font-weight: 600; }
 
 /* sources box */
 .sources-box {
-  background: rgba(255,255,255,.03);
-  border: 1px solid rgba(255,255,255,.08);
+  background: var(--x-ffffff-30,rgba(255,255,255,.03));
+  border: 1px solid var(--x-ffffff-80,rgba(255,255,255,.08));
   border-radius: 12px;
   padding: 1rem 1.2rem;
   margin-top: 2rem;
 }
 .sources-label {
-  font-size: .65rem;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: .12em;
   text-transform: uppercase;
   color: var(--muted);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--pisava,Inter,sans-serif);
   margin-bottom: .65rem;
 }
 .sources-box ul { padding-left: 1.1rem; }
@@ -256,7 +261,7 @@ article blockquote {
   border-left: 3px solid var(--cyan);
   margin: 1.8rem 0;
   padding: .7rem 1.3rem;
-  color: #cfdbef;
+  color: var(--x-cfdbef,#cfdbef);
   font-size: .98rem;
   line-height: 1.65;
   font-style: italic;
@@ -270,9 +275,10 @@ article blockquote cite {
   letter-spacing: .07em;
   text-transform: uppercase;
   color: var(--muted);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--pisava,Inter,sans-serif);
 }
 </style>
+<style id="barve">html.okvir:not([data-theme=dark]){--x-22d3ee-100:rgba(5,106,120,0.1);--x-22d3ee-250:rgba(5,106,120,0.25);--x-22d3ee-300:rgba(5,106,120,0.3);--x-22d3ee-400:rgba(5,106,120,0.4);--x-22d3ee-550:rgba(5,106,120,0.55);--x-22d3ee-700:rgba(5,106,120,0.7);--x-22d3ee-900:rgba(5,106,120,0.9);--x-34d399-550:rgba(0,111,77,0.55);--x-34d399-900:rgba(0,111,77,0.9);--x-a78bfa-500:rgba(109,78,183,0.5);--x-a78bfa-900:rgba(109,78,183,0.9);--x-adc0d8:#516277;--x-cfdbef:#4f5f55;--x-dc2626-100:rgba(197,9,21,0.1);--x-ef4444:#c5081f;--x-ef4444-180:rgba(197,8,31,0.18);--x-ef4444-200:rgba(197,8,31,0.2);--x-ef4444-250:rgba(197,8,31,0.25);--x-ef4444-400:rgba(197,8,31,0.4);--x-ef4444-450:rgba(197,8,31,0.45);--x-ef4444-820:rgba(197,8,31,0.82);--x-ef4444-850:rgba(197,8,31,0.85);--x-ef4444-900:rgba(197,8,31,0.9);--x-f59e0b-550:rgba(137,86,2,0.55);--x-f59e0b-900:rgba(137,86,2,0.9);--x-f97316:#a24704;--x-f97316-150:rgba(162,71,4,0.15);--x-f97316-350:rgba(162,71,4,0.35);--x-f97316-700:rgba(162,71,4,0.7);--x-f97316-750:rgba(162,71,4,0.75);--x-f97316-900:rgba(162,71,4,0.9);--x-fca5a5:#984b4d;--x-fdba74:#8c5404;--x-fecaca:#825556;--x-ffffff:#0f1b15;--x-ffffff-100:rgba(28,42,34,0.115);--x-ffffff-200:rgba(28,42,34,0.23);--x-ffffff-30:rgba(28,42,34,0.034);--x-ffffff-40:rgba(28,42,34,0.046);--x-ffffff-60:rgba(28,42,34,0.069);--x-ffffff-70:rgba(28,42,34,0.081);--x-ffffff-80:rgba(28,42,34,0.092)}</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Preskoči na vsebino</a>
@@ -280,26 +286,28 @@ article blockquote cite {
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N2B38HHG"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-<div id="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="blob b5"></div></div>
-<div class="wrap">
+<div class="wrap ok-blog">
 
-  <header class="site-head">
-    <a class="brand" href="/">
-      <img class="brand-logo" src="/logo.svg" alt="" width="42" height="42">
-      <span class="brand-name">Meteo<em>rec</em></span>
-    </a>
-    <nav class="site-nav"><a href="/">Vreme v živo</a><a href="/blog/">Blog</a><a href="/o-postaji.html">O postaji</a></nav>
+  <header class="ok-glava">
+    <div class="ok-gl1">
+      <a class="ok-znak" href="/"><img src="/logo.svg" alt="" width="46" height="46"><span>Meteorec</span></a>
+      <details class="ok-meni"><summary><svg class="ok-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg><span>Meni</span></summary><div class="ok-meni-s"><a href="/blog/">Blog</a><a href="/vreme/">Arhiv</a><a href="/o-postaji.html">O postaji</a></div></details>
+      <a class="ok-gumb o ok-izd" href="/gobarska-napoved/" title="MeteoGobar: gobarska napoved" aria-label="MeteoGobar: gobarska napoved"><img src="/gobarska-napoved/logo-gobar.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="https://crnivec.si/" title="Črnivec: razmere na prelazu" aria-label="Črnivec: razmere na prelazu"><img src="/crnivec-brand/favicon.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="/zima/" title="MeteoZima: zimsko vreme" aria-label="MeteoZima: zimsko vreme"><img src="/zima/logo-zima.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="/snegofili/" title="Snegofili: sneg po Alpah" aria-label="Snegofili: sneg po Alpah"><img src="/snegofili/brand/favicon.svg" alt="" width="24" height="24"></a>
+      <button type="button" class="ok-gumb o" id="theme-btn" title="Preklopi temo" aria-label="Preklopi temo"><svg class="ok-ic ok-sonce" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="ok-ic ok-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+    <nav class="tab-nav-wrap" aria-label="Razdelki strani" data-razdelek=""><div class="tab-cap"><a href="/">Zdaj</a><a href="/#tab-forecast2">Napoved</a><a href="/#tab-storm">Nevihte</a><a id="tab-vse" class="active" href="#noga">Vse<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a></div><div class="tab-nav" id="tab-nav"><a class="tab-btn" href="/">Zdaj</a><a class="tab-btn" href="/#tab-forecast2">Napoved<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/#tab-mtr">MTR</a><a class="tab-btn" href="/nevihte/">Nevihte<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/vreme-zgornja-savinjska-dolina/">Kraji<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/sezona/">Okolje<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/podatki/">Podatki<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/sola/">Skupnost<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a></div></nav>
   </header>
 
-  <nav class="crumbs" aria-label="Drobtine">
-    <a href="/">Meteorec</a> › <a href="/blog/">Blog</a> › El Niño 2026
-  </nav>
-
-  <article id="main-content" role="main">
-    <div class="stn-badge"><span></span> IREICA1 · Rečica ob Savinji · Klimatska analiza</div>
-    <h1>Pacifik se segreva — ali prihaja rekordni super El Niño?</h1>
-    <p class="post-meta">20. junija 2026 · Filip Eremita</p>
-
+  <article data-kazalo id="main-content" role="main">
+<div class="ok-vrh sam">
+<nav class="crumbs" aria-label="Drobtine">
+    <a href="/">Meteorec</a> › <a href="/blog/">Blog</a> <span class="ok-zd">› El Niño 2026</span>
+</nav>
+<p class="ok-vrsta">IREICA1 · Rečica ob Savinji · Klimatska analiza</p>
+<h1>Pacifik se segreva — ali prihaja rekordni super El Niño?</h1>
+<p class="post-meta">20. junija 2026 · Filip Eremita<span class="post-readtime"> · 7 min branja</span></p>
+<div class="top-engage" id="top-engage"></div>
+</div>
     <p class="lead">Od šibke La Niñe do potencialnega zgodovinskega El Niña v manj kot enem letu. Agencija NOAA je junija 2026 uradno potrdila začetek El Niña, modeli pa kažejo na scenarij, ki bi bil morda brez primere v sodobnih meritvah. Sledi pregled aktualnih napovedi, mehanizmov in posledic za Slovenijo.</p>
 
     <div class="callout">
@@ -555,13 +563,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </section>
   <!-- podatki:end -->
 
-  <footer class="site-foot">
+  <footer class="site-foot" id="noga">
     <span>© 2026 Meteorec · Rečica ob Savinji</span>
     <span><a href="/">Vreme v živo</a></span>
   </footer>
 
 </div>
 
+<script src="/okvir/clanek.js?v=327af345"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script>
 Chart.defaults.color = '#adc0d8';
@@ -743,5 +752,7 @@ Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
 <script src="/blog/comments.js?v=0f7efbd3" defer></script>
 <script src="/blog/article-enhance.js?v=43713329" defer></script>
 <script src="/blog/subscribe.js?v=fcc61600" defer></script>
+<nav class="app-bottomnav" aria-label="Glavna navigacija"><a href="/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11 12 4l8 7v7a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-7Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>Domov</a><a href="/klima/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13 4.5a1.5 1.5 0 0 0-3 0v9.6a3.5 3.5 0 1 0 3 0V4.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="11.5" cy="17.5" r="1.3" fill="currentColor"/></svg></span>Klima</a><a href="/rekord/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 4h10v4a5 5 0 0 1-5 5 5 5 0 0 1-5-5V4Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M5 5H3v2a3 3 0 0 0 3 3M19 5h2v2a3 3 0 0 1-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M10 13.5v2.5h4v-2.5M8.5 20h7l-1-2.5h-5L8.5 20Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>Rekordi</a><a href="/trendi/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 16.5 10 10l3.5 3.5L20 6.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 6.5H20v5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Trendi</a><a href="/blog/" class="active"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H17a2 2 0 0 1 2 2v14.5a.5.5 0 0 1-.7.46L15 18.5H6.5A1.5 1.5 0 0 1 5 17V4.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="8" y1="8" x2="15" y2="8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><line x1="8" y1="11.5" x2="13" y2="11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>Blog</a><a href="/vreme/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3.5" y="5" width="17" height="4" rx="1" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 9.5V18a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V9.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="10" y1="13" x2="14" y2="13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>Arhiv</a><a href="/gobarska-napoved/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11.5C4 7.36 7.58 4 12 4s8 3.36 8 7.5c0 .83-.9 1.5-2 1.5H6c-1.1 0-2-.67-2-1.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 13v3.7a2.5 2.5 0 0 0 5 0V13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Gobe</a><a href="/o-postaji.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="8.25" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="8.3" r="1" fill="currentColor"/><line x1="12" y1="11" x2="12" y2="16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>O postaji</a></nav>
+<script src="/okvir/okvir.js?v=db84b6e0" defer></script>
 </body>
 </html>

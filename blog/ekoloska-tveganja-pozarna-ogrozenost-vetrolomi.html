@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sl">
+<html lang="sl" class="okvir" data-theme="dark">
 <head>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -106,52 +106,57 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   ]
 }
 </script>
-<link rel="stylesheet" href="/fonts/fonts.css?v=c490d62a">
 <link rel="alternate" type="application/rss+xml" title="Meteorec — blog" href="/blog/rss.xml">
-<link rel="stylesheet" href="blog.css?v=38d95cf0">
+<script src="/okvir/zacni.js?v=bc06e2f9"></script>
+<link rel="preload" href="/fonts/Inter-latin-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Inter-sl-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css?v=c490d62a">
+<link rel="stylesheet" href="/blog/blog.css?v=38d95cf0">
+<link rel="stylesheet" href="/okvir/okvir.css?v=de94dd5a">
+<link rel="stylesheet" href="/okvir/clanek.css?v=b32b77ef">
 <style>
-.stat-card.c-fire  .sc-val { color: #f97316; }
-.stat-card.c-wind2 .sc-val { color: #a78bfa; }
-.stat-card.c-loss  .sc-val { color: #ef4444; }
-.stat-card.c-humid .sc-val { color: #22d3ee; }
+.stat-card.c-fire  .sc-val { color: var(--x-f97316,#f97316); }
+.stat-card.c-wind2 .sc-val { color: var(--x-a78bfa,#a78bfa); }
+.stat-card.c-loss  .sc-val { color: var(--x-ef4444,#ef4444); }
+.stat-card.c-humid .sc-val { color: var(--x-22d3ee,#22d3ee); }
 
 .warn-banner {
-  background: linear-gradient(135deg, rgba(239,68,68,.18), rgba(249,115,22,.12));
-  border: 1px solid rgba(239,68,68,.5);
+  background: linear-gradient(135deg, var(--x-ef4444-180,rgba(239,68,68,.18)), var(--x-f97316-120,rgba(249,115,22,.12)));
+  border: 1px solid var(--x-ef4444-500,rgba(239,68,68,.5));
   border-radius: 16px;
   padding: 1.1rem 1.4rem;
   margin: 1.6rem 0;
   display: flex; align-items: flex-start; gap: .85rem;
 }
-.warn-banner.amber { background: linear-gradient(135deg, rgba(249,115,22,.16), rgba(245,158,11,.1)); border-color: rgba(249,115,22,.5); }
-.warn-banner.violet { background: linear-gradient(135deg, rgba(167,139,250,.16), rgba(99,102,241,.1)); border-color: rgba(167,139,250,.45); }
-.warn-banner.violet p { color: #ede9fe; }
+.warn-banner.amber { background: linear-gradient(135deg, var(--x-f97316-160,rgba(249,115,22,.16)), var(--x-f59e0b-100,rgba(245,158,11,.1))); border-color: var(--x-f97316-500,rgba(249,115,22,.5)); }
+.warn-banner.violet { background: linear-gradient(135deg, var(--x-a78bfa-160,rgba(167,139,250,.16)), var(--x-6366f1-100,rgba(99,102,241,.1))); border-color: var(--x-a78bfa-450,rgba(167,139,250,.45)); }
+.warn-banner.violet p { color: var(--x-ede9fe,#ede9fe); }
 .warn-banner .wb-icon { font-size: 1.6rem; flex-shrink: 0; line-height: 1; }
-.warn-banner p { margin: 0; color: #fecaca; font-size: .97rem; line-height: 1.6; }
-.warn-banner.amber p { color: #fed7aa; }
-.warn-banner strong { color: #fff; }
+.warn-banner p { margin: 0; color: var(--x-fecaca,#fecaca); font-size: .97rem; line-height: 1.6; }
+.warn-banner.amber p { color: var(--x-fed7aa,#fed7aa); }
+.warn-banner strong { color: var(--x-ffffff,#fff); }
 
 .def-box {
-  background: rgba(77,159,248,.07);
-  border: 1px solid rgba(77,159,248,.28);
+  background: var(--x-4d9ff8-70,rgba(77,159,248,.07));
+  border: 1px solid var(--x-4d9ff8-280,rgba(77,159,248,.28));
   border-radius: 14px;
   padding: 1rem 1.2rem;
   margin: 1.2rem 0 1.8rem;
 }
-.def-box .def-title { font-size: .68rem; text-transform: uppercase; letter-spacing: .1em; color: var(--blue); font-family: 'JetBrains Mono', monospace; margin-bottom: .4rem; }
-.def-box p { margin: 0; color: #cfdbef; font-size: .94rem; line-height: 1.6; }
+.def-box .def-title { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--blue); font-family: var(--pisava,Inter,sans-serif); margin-bottom: .4rem; }
+.def-box p { margin: 0; color: var(--x-cfdbef,#cfdbef); font-size: .94rem; line-height: 1.6; }
 
 .health-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; margin: .8rem 0 1.6rem; }
 .h-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: .9rem 1rem; }
-.h-card .h-title { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-family: 'JetBrains Mono', monospace; margin-bottom: .35rem; }
-.h-card p { font-size: .9rem; margin: 0; line-height: 1.55; color: #cfdbef; }
+.h-card .h-title { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-family: var(--pisava,Inter,sans-serif); margin-bottom: .35rem; }
+.h-card p { font-size: .9rem; margin: 0; line-height: 1.55; color: var(--x-cfdbef,#cfdbef); }
 @media (max-width: 500px) { .health-grid { grid-template-columns: 1fr; } }
 
 .tip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; margin: .8rem 0 1.6rem; }
 .tip-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: .9rem 1rem; display: flex; gap: .7rem; align-items: flex-start; }
 .tip-card .t-ico { font-size: 1.25rem; line-height: 1; flex-shrink: 0; }
-.tip-card p { font-size: .9rem; margin: 0; line-height: 1.55; color: #cfdbef; }
-.tip-card p strong { color: #fff; }
+.tip-card p { font-size: .9rem; margin: 0; line-height: 1.55; color: var(--x-cfdbef,#cfdbef); }
+.tip-card p strong { color: var(--x-ffffff,#fff); }
 @media (max-width: 500px) { .tip-grid { grid-template-columns: 1fr; } }
 
 .gauge-wrap {
@@ -162,19 +167,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   margin: 1.2rem 0 1.8rem;
 }
 .gauge-title {
-  font-size: .68rem; text-transform: uppercase; letter-spacing: .1em;
-  color: var(--muted); font-family: 'JetBrains Mono', monospace; margin-bottom: .9rem;
+  font-size: 12px; text-transform: uppercase; letter-spacing: .1em;
+  color: var(--muted); font-family: var(--pisava,Inter,sans-serif); margin-bottom: .9rem;
 }
 .gauge-row { display: flex; align-items: center; gap: .8rem; margin-bottom: .75rem; }
 .gauge-row:last-of-type { margin-bottom: .2rem; }
-.gr-label { min-width: 12rem; font-size: .8rem; color: #cfdbef; line-height: 1.35; }
-.gr-bar-wrap { flex: 1; height: 8px; background: rgba(255,255,255,.07); border-radius: 8px; }
+.gr-label { min-width: 12rem; font-size: .8rem; color: var(--x-cfdbef,#cfdbef); line-height: 1.35; }
+.gr-bar-wrap { flex: 1; height: 8px; background: var(--x-ffffff-70,rgba(255,255,255,.07)); border-radius: 8px; }
 .gr-bar { height: 8px; border-radius: 8px; }
 .gr-val {
-  min-width: 6.5rem; font-family: 'JetBrains Mono', monospace; font-size: .72rem;
-  color: #fff; text-align: right; font-weight: 600; text-transform: uppercase; letter-spacing: .04em;
+  min-width: 6.5rem; font-family: var(--pisava,Inter,sans-serif); font-size: 12px;
+  color: var(--x-ffffff,#fff); text-align: right; font-weight: 600; text-transform: uppercase; letter-spacing: .04em;
 }
-.gauge-note { font-size: .7rem; color: var(--muted); margin-top: .65rem; padding-top: .5rem; border-top: 1px solid rgba(255,255,255,.06); }
+.gauge-note { font-size: 12px; color: var(--muted); margin-top: .65rem; padding-top: .5rem; border-top: 1px solid var(--x-ffffff-60,rgba(255,255,255,.06)); }
 
 .share-bar { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; margin: 2rem 0 1.4rem; padding: 1rem 1.2rem; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 14px; }
 .share-label { font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-family: 'JetBrains Mono', monospace; margin-right: .3rem; flex-shrink: 0; }
@@ -187,6 +192,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .share-btn.copy { background: rgba(77,159,248,.15); color: var(--blue); border: 1px solid rgba(77,159,248,.3); }
 .share-btn.native { background: rgba(255,255,255,.08); color: #e8edf8; border: 1px solid rgba(255,255,255,.12); }
 </style>
+<style id="barve">html.okvir:not([data-theme=dark]){--x-0891b2:#036b84;--x-22d3ee:#056a78;--x-4d9ff8-280:rgba(8,97,175,0.28);--x-4d9ff8-70:rgba(8,97,175,0.07);--x-6366f1-100:rgba(80,77,215,0.1);--x-7c3aed:#7732e6;--x-a78bfa:#6d4eb7;--x-a78bfa-160:rgba(109,78,183,0.16);--x-a78bfa-450:rgba(109,78,183,0.45);--x-cfdbef:#4f5f55;--x-ede9fe:#1c2a22;--x-ef4444:#c5081f;--x-ef4444-180:rgba(197,8,31,0.18);--x-ef4444-500:rgba(197,8,31,0.5);--x-f59e0b:#895602;--x-f59e0b-100:rgba(137,86,2,0.1);--x-f97316:#a24704;--x-f97316-120:rgba(162,71,4,0.12);--x-f97316-160:rgba(162,71,4,0.16);--x-f97316-500:rgba(162,71,4,0.5);--x-fecaca:#825556;--x-fed7aa:#7e5c32;--x-ffffff:#0f1b15;--x-ffffff-60:rgba(28,42,34,0.069);--x-ffffff-70:rgba(28,42,34,0.081)}</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Preskoči na vsebino</a>
@@ -194,26 +200,28 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N2B38HHG"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-<div id="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="blob b5"></div></div>
-<div class="wrap">
+<div class="wrap ok-blog">
 
-  <header class="site-head">
-    <a class="brand" href="/">
-      <img class="brand-logo" src="/logo.svg" alt="" width="42" height="42">
-      <span class="brand-name">Meteo<em>rec</em></span>
-    </a>
-    <nav class="site-nav"><a href="/">Vreme v živo</a><a href="/blog/">Blog</a><a href="/o-postaji.html">O postaji</a></nav>
+  <header class="ok-glava">
+    <div class="ok-gl1">
+      <a class="ok-znak" href="/"><img src="/logo.svg" alt="" width="46" height="46"><span>Meteorec</span></a>
+      <details class="ok-meni"><summary><svg class="ok-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg><span>Meni</span></summary><div class="ok-meni-s"><a href="/blog/">Blog</a><a href="/vreme/">Arhiv</a><a href="/o-postaji.html">O postaji</a></div></details>
+      <a class="ok-gumb o ok-izd" href="/gobarska-napoved/" title="MeteoGobar: gobarska napoved" aria-label="MeteoGobar: gobarska napoved"><img src="/gobarska-napoved/logo-gobar.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="https://crnivec.si/" title="Črnivec: razmere na prelazu" aria-label="Črnivec: razmere na prelazu"><img src="/crnivec-brand/favicon.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="/zima/" title="MeteoZima: zimsko vreme" aria-label="MeteoZima: zimsko vreme"><img src="/zima/logo-zima.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="/snegofili/" title="Snegofili: sneg po Alpah" aria-label="Snegofili: sneg po Alpah"><img src="/snegofili/brand/favicon.svg" alt="" width="24" height="24"></a>
+      <button type="button" class="ok-gumb o" id="theme-btn" title="Preklopi temo" aria-label="Preklopi temo"><svg class="ok-ic ok-sonce" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="ok-ic ok-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+    <nav class="tab-nav-wrap" aria-label="Razdelki strani" data-razdelek=""><div class="tab-cap"><a href="/">Zdaj</a><a href="/#tab-forecast2">Napoved</a><a href="/#tab-storm">Nevihte</a><a id="tab-vse" class="active" href="#noga">Vse<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a></div><div class="tab-nav" id="tab-nav"><a class="tab-btn" href="/">Zdaj</a><a class="tab-btn" href="/#tab-forecast2">Napoved<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/#tab-mtr">MTR</a><a class="tab-btn" href="/nevihte/">Nevihte<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/vreme-zgornja-savinjska-dolina/">Kraji<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/sezona/">Okolje<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/podatki/">Podatki<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/sola/">Skupnost<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a></div></nav>
   </header>
 
-  <nav class="crumbs" aria-label="Drobtine">
-    <a href="/">Meteorec</a> › <a href="/blog/">Blog</a> › Ekološka in okoljska tveganja: požarna ogroženost in vetrolomi
-  </nav>
-
-  <article id="main-content" role="main">
-    <div class="stn-badge"><span></span> IREICA1 · Rečica ob Savinji</div>
-    <h1>Ekološka in okoljska tveganja: požarna ogroženost in vetrolomi</h1>
-    <p class="post-meta">1. julija 2026 · Filip Eremita · postaja IREICA1</p>
-
+  <article data-kazalo id="main-content" role="main">
+<div class="ok-vrh sam">
+<nav class="crumbs" aria-label="Drobtine">
+    <a href="/">Meteorec</a> › <a href="/blog/">Blog</a> <span class="ok-zd">› Ekološka in okoljska tveganja: požarna ogroženost in vetrolomi</span>
+</nav>
+<p class="ok-vrsta">IREICA1 · Rečica ob Savinji</p>
+<h1>Ekološka in okoljska tveganja: požarna ogroženost in vetrolomi</h1>
+<p class="post-meta">1. julija 2026 · Filip Eremita · postaja IREICA1<span class="post-readtime"> · 7 min branja</span></p>
+<div class="top-engage" id="top-engage"></div>
+</div>
     <p class="lead">Prehod suhe <a href="/slovar/hladna-fronta/">hladne fronte</a> z močnim severnim vetrom ne prinaša le suhega, na videz osvežujočega vremena. V gozdovih in tleh Zgornje Savinjske doline sproži vrsto resnih okoljskih nevarnosti: <span class="hl">povečano požarno ogroženost</span>, <span class="hl">vetrolome</span> v plitvo koreninjenih smrekovih sestojih in izrazita nihanja v počutju vremensko občutljivih ljudi.</p>
     <p><strong>Kratek odgovor:</strong> opozorilo o požarni ogroženosti pomeni, da se lahko vsak vžig v naravi hitro razširi v gozdni požar, zato je potrebna previdnost, običajno pa velja tudi prepoved kurjenja v naravi. Stopnjo in veljavnost za vaše območje najdete na <a href="https://meteo.arso.gov.si/met/sl/warning/fire/">uradni strani ARSO</a>, dnevni pregled za Rečico ob Savinji pa je na <a href="/meteogasilec/">MeteoGasilcu</a>.</p>
 
@@ -266,7 +274,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <p>Vpliv prehodov vremenskih front na počutje ljudi (biovreme) je tesno povezan s hitrimi spremembami zračnega tlaka, vlažnosti in temperature. Pri suhem prehodu hladne fronte in nastopu severnega fena so ti vplivi specifični ter se bistveno razlikujejo od klasičnega deževnega vremena.</p>
 
-    <p style="font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-bottom:.6rem">Biometeorološki vpliv po fazah</p>
+    <p style="font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-family:var(--pisava,Inter,sans-serif);margin-bottom:.6rem">Biometeorološki vpliv po fazah</p>
 
     <div class="health-grid">
       <div class="h-card">
@@ -285,22 +293,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="gauge-title">Kvalitativna ocena resnosti ob prehodu suhe hladne fronte s severnim fenom</div>
       <div class="gauge-row">
         <div class="gr-label">Požarna ogroženost gozdov</div>
-        <div class="gr-bar-wrap"><div class="gr-bar" style="width:85%;background:linear-gradient(90deg,#f97316,#ef4444)"></div></div>
+        <div class="gr-bar-wrap"><div class="gr-bar" style="width:85%;background:linear-gradient(90deg,var(--x-f97316,#f97316),var(--x-ef4444,#ef4444))"></div></div>
         <div class="gr-val">Visoko</div>
       </div>
       <div class="gauge-row">
         <div class="gr-label">Vetrolomi (smrekovi sestoji)</div>
-        <div class="gr-bar-wrap"><div class="gr-bar" style="width:80%;background:linear-gradient(90deg,#a78bfa,#7c3aed)"></div></div>
+        <div class="gr-bar-wrap"><div class="gr-bar" style="width:80%;background:linear-gradient(90deg,var(--x-a78bfa,#a78bfa),var(--x-7c3aed,#7c3aed))"></div></div>
         <div class="gr-val">Visoko</div>
       </div>
       <div class="gauge-row">
         <div class="gr-label">Erozija in plazovi po vetrolomu</div>
-        <div class="gr-bar-wrap"><div class="gr-bar" style="width:55%;background:linear-gradient(90deg,#f59e0b,#f97316)"></div></div>
+        <div class="gr-bar-wrap"><div class="gr-bar" style="width:55%;background:linear-gradient(90deg,var(--x-f59e0b,#f59e0b),var(--x-f97316,#f97316))"></div></div>
         <div class="gr-val">Zmerno</div>
       </div>
       <div class="gauge-row">
         <div class="gr-label">Biovremenska obremenitev (predfrontno)</div>
-        <div class="gr-bar-wrap"><div class="gr-bar" style="width:60%;background:linear-gradient(90deg,#22d3ee,#0891b2)"></div></div>
+        <div class="gr-bar-wrap"><div class="gr-bar" style="width:60%;background:linear-gradient(90deg,var(--x-22d3ee,#22d3ee),var(--x-0891b2,#0891b2))"></div></div>
         <div class="gr-val">Zmerno–visoko</div>
       </div>
       <div class="gauge-note">Ocena je kvalitativna in temelji na splošnih pragovih (vetrovni sunki nad 20 m/s, odsotnost padavin, plitvo koreninjenje smreke), ne na konkretni napovedi za določen datum. Za aktualno stanje spremljajte opozorila ARSO in Zavoda za gozdove.</div>
@@ -411,7 +419,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </section>
   <!-- podatki:end -->
 
-  <footer class="site-foot">
+  <footer class="site-foot" id="noga">
     <span>© 2026 Meteorec · Rečica ob Savinji</span>
     <span><a href="/">Vreme v živo</a> · <a href="/blog/">Blog</a></span>
   </footer>
@@ -471,5 +479,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script src="/blog/comments.js?v=0f7efbd3" defer></script>
 <script src="/blog/article-enhance.js?v=43713329" defer></script>
 <script src="/blog/subscribe.js?v=fcc61600" defer></script>
+<nav class="app-bottomnav" aria-label="Glavna navigacija"><a href="/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11 12 4l8 7v7a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-7Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>Domov</a><a href="/klima/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13 4.5a1.5 1.5 0 0 0-3 0v9.6a3.5 3.5 0 1 0 3 0V4.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="11.5" cy="17.5" r="1.3" fill="currentColor"/></svg></span>Klima</a><a href="/rekord/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 4h10v4a5 5 0 0 1-5 5 5 5 0 0 1-5-5V4Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M5 5H3v2a3 3 0 0 0 3 3M19 5h2v2a3 3 0 0 1-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M10 13.5v2.5h4v-2.5M8.5 20h7l-1-2.5h-5L8.5 20Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>Rekordi</a><a href="/trendi/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 16.5 10 10l3.5 3.5L20 6.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 6.5H20v5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Trendi</a><a href="/blog/" class="active"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H17a2 2 0 0 1 2 2v14.5a.5.5 0 0 1-.7.46L15 18.5H6.5A1.5 1.5 0 0 1 5 17V4.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="8" y1="8" x2="15" y2="8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><line x1="8" y1="11.5" x2="13" y2="11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>Blog</a><a href="/vreme/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3.5" y="5" width="17" height="4" rx="1" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 9.5V18a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V9.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="10" y1="13" x2="14" y2="13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>Arhiv</a><a href="/gobarska-napoved/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11.5C4 7.36 7.58 4 12 4s8 3.36 8 7.5c0 .83-.9 1.5-2 1.5H6c-1.1 0-2-.67-2-1.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 13v3.7a2.5 2.5 0 0 0 5 0V13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Gobe</a><a href="/o-postaji.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="8.25" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="8.3" r="1" fill="currentColor"/><line x1="12" y1="11" x2="12" y2="16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>O postaji</a></nav>
+<script src="/okvir/okvir.js?v=db84b6e0" defer></script>
 </body>
 </html>

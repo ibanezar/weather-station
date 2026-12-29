@@ -115,7 +115,7 @@
   function renderSummary(rating) {
     if (rating && rating.count > 0) {
       summaryEl.innerHTML =
-        '<span class="cmt-avg">' + rating.avg.toFixed(1) + '</span>' +
+        '<span class="cmt-avg">' + rating.avg.toFixed(1).replace('.', ',') + '</span>' +
         '<span class="cmt-avg-stars">' + stars(Math.round(rating.avg)) + '</span>' +
         '<span class="cmt-avg-count">' + rating.count + ' ' + plural(rating.count, "ocena", "oceni", "ocene", "ocen") + '</span>';
       summaryEl.style.display = "";
@@ -142,7 +142,7 @@
       wrap.appendChild(topRatingEl);
     }
     topRatingEl.innerHTML =
-      '<span class="pr-avg">' + rating.avg.toFixed(1) + '</span>' +
+      '<span class="pr-avg">' + rating.avg.toFixed(1).replace('.', ',') + '</span>' +
       '<span class="pr-stars">' + stars(Math.round(rating.avg)) + '</span>' +
       '<span class="pr-count">' + rating.count + ' ' + plural(rating.count, "ocena", "oceni", "ocene", "ocen") + '</span>';
   }

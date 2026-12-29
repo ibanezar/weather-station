@@ -298,7 +298,7 @@ def main_content_text(html):
     """Besedilo med <h1> in footerjem -- izloči skupno glavo/nogo, ki bi
     podobnost med KATERIMA KOLI dvema stranema strani napihnila umetno."""
     start = html.find("<h1")
-    end = html.find('<footer class="site-foot">')
+    end = html.find('<footer class="site-foot"')   # v skupnem okviru ima še id="noga"
     if start == -1 or end == -1 or end <= start:
         return None
     body = html[start:end]

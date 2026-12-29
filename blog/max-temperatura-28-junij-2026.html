@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sl">
+<html lang="sl" class="okvir" data-theme="dark">
 <head>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -70,16 +70,21 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   ]
 }
 </script>
-<link rel="stylesheet" href="/fonts/fonts.css?v=c490d62a">
 <link rel="alternate" type="application/rss+xml" title="Meteorec — blog" href="/blog/rss.xml">
-<link rel="stylesheet" href="blog.css?v=38d95cf0">
+<script src="/okvir/zacni.js?v=bc06e2f9"></script>
+<link rel="preload" href="/fonts/Inter-latin-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Inter-sl-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css?v=c490d62a">
+<link rel="stylesheet" href="/blog/blog.css?v=38d95cf0">
+<link rel="stylesheet" href="/okvir/okvir.css?v=de94dd5a">
+<link rel="stylesheet" href="/okvir/clanek.css?v=b32b77ef">
 <style>
-.stat-card.c-heat .sc-val { color: #f97316; }
-.stat-card.c-red  .sc-val { color: #ef4444; }
+.stat-card.c-heat .sc-val { color: var(--x-f97316,#f97316); }
+.stat-card.c-red  .sc-val { color: var(--x-ef4444,#ef4444); }
 
 .heat-banner {
-  background: linear-gradient(135deg, rgba(249,115,22,.18), rgba(239,68,68,.12));
-  border: 1px solid rgba(249,115,22,.5);
+  background: linear-gradient(135deg, var(--x-f97316-180,rgba(249,115,22,.18)), var(--x-ef4444-120,rgba(239,68,68,.12)));
+  border: 1px solid var(--x-f97316-500,rgba(249,115,22,.5));
   border-radius: 16px;
   padding: 1.1rem 1.4rem;
   margin: 1.6rem 0;
@@ -88,8 +93,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   gap: .85rem;
 }
 .heat-banner .hb-icon { font-size: 1.6rem; flex-shrink: 0; line-height: 1; }
-.heat-banner p { margin: 0; color: #fed7aa; font-size: .97rem; line-height: 1.6; }
-.heat-banner strong { color: #fff; }
+.heat-banner p { margin: 0; color: var(--x-fed7aa,#fed7aa); font-size: .97rem; line-height: 1.6; }
+.heat-banner strong { color: var(--x-ffffff,#fff); }
 
 .gauge-wrap {
   background: var(--card-bg);
@@ -99,20 +104,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   margin: 1.2rem 0 1.8rem;
 }
 .gauge-title {
-  font-size: .68rem;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: .1em;
   color: var(--muted);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--pisava,Inter,sans-serif);
   margin-bottom: .9rem;
 }
 .gauge-row { display: flex; align-items: center; gap: .8rem; margin-bottom: .75rem; }
 .gauge-row:last-of-type { margin-bottom: .2rem; }
-.gr-label { min-width: 9.5rem; font-size: .74rem; color: var(--muted); line-height: 1.35; }
-.gr-bar-wrap { flex: 1; height: 8px; background: rgba(255,255,255,.07); border-radius: 8px; }
+.gr-label { min-width: 9.5rem; font-size: 12px; color: var(--muted); line-height: 1.35; }
+.gr-bar-wrap { flex: 1; height: 8px; background: var(--x-ffffff-70,rgba(255,255,255,.07)); border-radius: 8px; }
 .gr-bar { height: 8px; border-radius: 8px; }
-.gr-val { min-width: 3.8rem; font-family: 'JetBrains Mono', monospace; font-size: .8rem; color: #fff; text-align: right; font-weight: 600; }
-.gauge-note { font-size: .7rem; color: var(--muted); margin-top: .65rem; padding-top: .5rem; border-top: 1px solid rgba(255,255,255,.06); }
+.gr-val { min-width: 3.8rem; font-family: var(--pisava,Inter,sans-serif); font-size: .8rem; color: var(--x-ffffff,#fff); text-align: right; font-weight: 600; }
+.gauge-note { font-size: 12px; color: var(--muted); margin-top: .65rem; padding-top: .5rem; border-top: 1px solid var(--x-ffffff-60,rgba(255,255,255,.06)); }
 
 .streak-timeline {
   background: var(--card-bg);
@@ -124,33 +129,33 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 }
 .streak-timeline table { width: 100%; border-collapse: collapse; }
 .streak-timeline th {
-  font-size: .67rem; text-transform: uppercase; letter-spacing: .09em;
-  color: var(--muted); font-family: 'JetBrains Mono', monospace;
-  padding: .3rem .5rem; text-align: left; border-bottom: 1px solid rgba(255,255,255,.06);
+  font-size: 12px; text-transform: uppercase; letter-spacing: .09em;
+  color: var(--muted); font-family: var(--pisava,Inter,sans-serif);
+  padding: .3rem .5rem; text-align: left; border-bottom: 1px solid var(--x-ffffff-60,rgba(255,255,255,.06));
 }
-.streak-timeline td { font-size: .85rem; padding: .4rem .5rem; color: #cfdbef; }
-.streak-timeline tr.today td { color: #fff; font-weight: 700; }
-.streak-timeline .t-hot { color: #f97316; font-family: 'JetBrains Mono', monospace; }
-.streak-timeline .t-rec { color: #ef4444; font-family: 'JetBrains Mono', monospace; }
-.streak-timeline .t-night { color: #60a5fa; font-family: 'JetBrains Mono', monospace; }
+.streak-timeline td { font-size: .85rem; padding: .4rem .5rem; color: var(--x-cfdbef,#cfdbef); }
+.streak-timeline tr.today td { color: var(--x-ffffff,#fff); font-weight: 700; }
+.streak-timeline .t-hot { color: var(--x-f97316,#f97316); font-family: var(--pisava,Inter,sans-serif); }
+.streak-timeline .t-rec { color: var(--x-ef4444,#ef4444); font-family: var(--pisava,Inter,sans-serif); }
+.streak-timeline .t-night { color: var(--x-60a5fa,#60a5fa); font-family: var(--pisava,Inter,sans-serif); }
 .streak-timeline .badge-rec {
-  display: inline-block; font-size: .63rem; background: rgba(239,68,68,.15);
-  border: 1px solid rgba(239,68,68,.35); border-radius: 6px;
-  padding: .1rem .4rem; color: #fca5a5; font-family: 'JetBrains Mono', monospace;
+  display: inline-block; font-size: 12px; background: var(--x-ef4444-150,rgba(239,68,68,.15));
+  border: 1px solid var(--x-ef4444-350,rgba(239,68,68,.35)); border-radius: 6px;
+  padding: .1rem .4rem; color: var(--x-fca5a5,#fca5a5); font-family: var(--pisava,Inter,sans-serif);
   margin-left: .3rem; vertical-align: middle;
 }
 
 .mini-stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; margin: 1.2rem 0 1.8rem; }
 .mini-stat { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: .85rem .9rem; text-align: center; }
-.ms-label { font-size: .63rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; font-family: 'JetBrains Mono', monospace; }
-.ms-val { font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 1.5rem; line-height: 1.1; margin: .12rem 0; }
-.ms-sub { font-size: .74rem; color: var(--muted); }
+.ms-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; font-family: var(--pisava,Inter,sans-serif); }
+.ms-val { font-family: var(--pisava,Inter,sans-serif); font-weight: 800; font-size: 1.5rem; line-height: 1.1; margin: .12rem 0; }
+.ms-sub { font-size: 12px; color: var(--muted); }
 @media (max-width: 480px) { .mini-stat-grid { grid-template-columns: 1fr 1fr; } }
 
 .health-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; margin: .8rem 0 1.6rem; }
 .h-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: .9rem 1rem; }
-.h-card .h-title { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-family: 'JetBrains Mono', monospace; margin-bottom: .35rem; }
-.h-card p { font-size: .9rem; margin: 0; line-height: 1.55; color: #cfdbef; }
+.h-card .h-title { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-family: var(--pisava,Inter,sans-serif); margin-bottom: .35rem; }
+.h-card p { font-size: .9rem; margin: 0; line-height: 1.55; color: var(--x-cfdbef,#cfdbef); }
 @media (max-width: 500px) { .health-grid { grid-template-columns: 1fr; } }
 
 /* ── Share bar ──────────────────────────────────────────────────── */
@@ -197,6 +202,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .share-btn.copy { background: rgba(77,159,248,.15); color: var(--blue); border: 1px solid rgba(77,159,248,.3); }
 .share-btn.native { background: rgba(255,255,255,.08); color: #e8edf8; border: 1px solid rgba(255,255,255,.12); }
 </style>
+<style id="barve">html.okvir:not([data-theme=dark]){--x-34d399:#006f4d;--x-60a5fa:#1c63b2;--x-94a3b8:#546175;--x-adc0d8:#516277;--x-b91c1c:#b91c1c;--x-cfdbef:#4f5f55;--x-ef4444:#c5081f;--x-ef4444-120:rgba(197,8,31,0.12);--x-ef4444-150:rgba(197,8,31,0.15);--x-ef4444-350:rgba(197,8,31,0.35);--x-f59e0b:#895602;--x-f97316:#a24704;--x-f97316-180:rgba(162,71,4,0.18);--x-f97316-500:rgba(162,71,4,0.5);--x-fca5a5:#984b4d;--x-fed7aa:#7e5c32;--x-ffffff:#0f1b15;--x-ffffff-60:rgba(28,42,34,0.069);--x-ffffff-70:rgba(28,42,34,0.081)}</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Preskoči na vsebino</a>
@@ -204,26 +210,28 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N2B38HHG"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-<div id="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="blob b5"></div></div>
-<div class="wrap">
+<div class="wrap ok-blog">
 
-  <header class="site-head">
-    <a class="brand" href="/">
-      <img class="brand-logo" src="/logo.svg" alt="" width="42" height="42">
-      <span class="brand-name">Meteo<em>rec</em></span>
-    </a>
-    <nav class="site-nav"><a href="/">Vreme v živo</a><a href="/blog/">Blog</a><a href="/o-postaji.html">O postaji</a></nav>
+  <header class="ok-glava">
+    <div class="ok-gl1">
+      <a class="ok-znak" href="/"><img src="/logo.svg" alt="" width="46" height="46"><span>Meteorec</span></a>
+      <details class="ok-meni"><summary><svg class="ok-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg><span>Meni</span></summary><div class="ok-meni-s"><a href="/blog/">Blog</a><a href="/vreme/">Arhiv</a><a href="/o-postaji.html">O postaji</a></div></details>
+      <a class="ok-gumb o ok-izd" href="/gobarska-napoved/" title="MeteoGobar: gobarska napoved" aria-label="MeteoGobar: gobarska napoved"><img src="/gobarska-napoved/logo-gobar.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="https://crnivec.si/" title="Črnivec: razmere na prelazu" aria-label="Črnivec: razmere na prelazu"><img src="/crnivec-brand/favicon.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="/zima/" title="MeteoZima: zimsko vreme" aria-label="MeteoZima: zimsko vreme"><img src="/zima/logo-zima.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="/snegofili/" title="Snegofili: sneg po Alpah" aria-label="Snegofili: sneg po Alpah"><img src="/snegofili/brand/favicon.svg" alt="" width="24" height="24"></a>
+      <button type="button" class="ok-gumb o" id="theme-btn" title="Preklopi temo" aria-label="Preklopi temo"><svg class="ok-ic ok-sonce" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="ok-ic ok-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+    <nav class="tab-nav-wrap" aria-label="Razdelki strani" data-razdelek=""><div class="tab-cap"><a href="/">Zdaj</a><a href="/#tab-forecast2">Napoved</a><a href="/#tab-storm">Nevihte</a><a id="tab-vse" class="active" href="#noga">Vse<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a></div><div class="tab-nav" id="tab-nav"><a class="tab-btn" href="/">Zdaj</a><a class="tab-btn" href="/#tab-forecast2">Napoved<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/#tab-mtr">MTR</a><a class="tab-btn" href="/nevihte/">Nevihte<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/vreme-zgornja-savinjska-dolina/">Kraji<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/sezona/">Okolje<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/podatki/">Podatki<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/sola/">Skupnost<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a></div></nav>
   </header>
 
-  <nav class="crumbs" aria-label="Drobtine">
-    <a href="/">Meteorec</a> › <a href="/blog/">Blog</a> › Junijski rekord IREICA1 — 28. junij 2026
-  </nav>
-
-  <article id="main-content" role="main">
-    <div class="stn-badge"><span></span> IREICA1 · Rečica ob Savinji</div>
-    <h1>36,2 °C: nov junijski rekord postaje IREICA1</h1>
-    <p class="post-meta">28. junija 2026 · Filip Eremita · postaja IREICA1</p>
-
+  <article data-kazalo id="main-content" role="main">
+<div class="ok-vrh sam">
+<nav class="crumbs" aria-label="Drobtine">
+    <a href="/">Meteorec</a> › <a href="/blog/">Blog</a> <span class="ok-zd">› Junijski rekord IREICA1 — 28. junij 2026</span>
+</nav>
+<p class="ok-vrsta">IREICA1 · Rečica ob Savinji</p>
+<h1>36,2 °C: nov junijski rekord postaje IREICA1</h1>
+<p class="post-meta">28. junija 2026 · Filip Eremita · postaja IREICA1<span class="post-readtime"> · 4 min branja</span></p>
+<div class="top-engage" id="top-engage"></div>
+</div>
     <p class="lead">Postaja <strong>IREICA1</strong> v <strong>Rečici ob Savinji</strong> (366 m n. m.) je danes, 28. junija 2026, izmerila <span class="hl">36,2 °C</span> — <strong>nov junijski rekord</strong> postaje, ki za 0,6 °C presega prejšnji najvišji junijski maksimum (35,6 °C iz junija 2025). Gre za vrhunec sedmih zaporednih suhih dni, ko je dnevna temperatura od 23. junija naprej naraščala iz dneva v dan. Vročinski indeks je dosegel <strong>43,7 °C</strong>.</p>
 
     <div class="stat-grid">
@@ -260,7 +268,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <h2 id="sedem-dni-vrocinskega-vala-pregled">Sedem dni vročinskega vala — pregled</h2>
 
-    <div class="streak-timeline">
+    <div class="streak-timeline" tabindex="0" role="region" aria-label="Tabela: Sedem dni vročinskega vala — pregled">
       <table>
         <thead>
           <tr>
@@ -341,27 +349,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="gauge-title">Najvišja junijska temperatura — postaja IREICA1, po letih</div>
       <div class="gauge-row">
         <div class="gr-label">Junij 2022</div>
-        <div class="gr-bar-wrap"><div class="gr-bar" style="width:25%;background:linear-gradient(90deg,#f59e0b,#f59e0b)"></div></div>
+        <div class="gr-bar-wrap"><div class="gr-bar" style="width:25%;background:linear-gradient(90deg,var(--x-f59e0b,#f59e0b),var(--x-f59e0b,#f59e0b))"></div></div>
         <div class="gr-val">33,1 °C</div>
       </div>
       <div class="gauge-row">
         <div class="gr-label">Junij 2023</div>
-        <div class="gr-bar-wrap"><div class="gr-bar" style="width:42%;background:linear-gradient(90deg,#f59e0b,#f97316)"></div></div>
+        <div class="gr-bar-wrap"><div class="gr-bar" style="width:42%;background:linear-gradient(90deg,var(--x-f59e0b,#f59e0b),var(--x-f97316,#f97316))"></div></div>
         <div class="gr-val">34,1 °C</div>
       </div>
       <div class="gauge-row">
         <div class="gr-label">Junij 2024</div>
-        <div class="gr-bar-wrap"><div class="gr-bar" style="width:17%;background:linear-gradient(90deg,#f59e0b,#f59e0b)"></div></div>
+        <div class="gr-bar-wrap"><div class="gr-bar" style="width:17%;background:linear-gradient(90deg,var(--x-f59e0b,#f59e0b),var(--x-f59e0b,#f59e0b))"></div></div>
         <div class="gr-val">32,6 °C</div>
       </div>
       <div class="gauge-row">
-        <div class="gr-label">Junij 2025<br><span style="font-size:.68rem;color:#adc0d8">(prejšnji rekord, 26. 6.)</span></div>
-        <div class="gr-bar-wrap"><div class="gr-bar" style="width:67%;background:linear-gradient(90deg,#f97316,#ef4444)"></div></div>
+        <div class="gr-label">Junij 2025<br><span style="font-size:12px;color:var(--x-adc0d8,#adc0d8)">(prejšnji rekord, 26. 6.)</span></div>
+        <div class="gr-bar-wrap"><div class="gr-bar" style="width:67%;background:linear-gradient(90deg,var(--x-f97316,#f97316),var(--x-ef4444,#ef4444))"></div></div>
         <div class="gr-val">35,6 °C</div>
       </div>
       <div class="gauge-row">
-        <div class="gr-label">Junij 2026<br><span style="font-size:.68rem;color:#adc0d8">(novi rekord, 28. 6.)</span></div>
-        <div class="gr-bar-wrap"><div class="gr-bar" style="width:77%;background:linear-gradient(90deg,#ef4444,#b91c1c)"></div></div>
+        <div class="gr-label">Junij 2026<br><span style="font-size:12px;color:var(--x-adc0d8,#adc0d8)">(novi rekord, 28. 6.)</span></div>
+        <div class="gr-bar-wrap"><div class="gr-bar" style="width:77%;background:linear-gradient(90deg,var(--x-ef4444,#ef4444),var(--x-b91c1c,#b91c1c))"></div></div>
         <div class="gr-val">36,2 °C</div>
       </div>
       <div class="gauge-note">Lestvica: 32–36,5 °C. Podatki: postaja IREICA1 (Weather Underground), junijske meritve 2020–2026. Junij 2021 in 2020 sta dosegla 33,1 °C oz. 31,0 °C.</div>
@@ -380,32 +388,32 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="mini-stat-grid">
       <div class="mini-stat">
         <div class="ms-label">Max temperatura</div>
-        <div class="ms-val" style="color:#ef4444">36,2°C</div>
+        <div class="ms-val" style="color:var(--x-ef4444,#ef4444)">36,2°C</div>
         <div class="ms-sub">rekord IREICA1 junij</div>
       </div>
       <div class="mini-stat">
         <div class="ms-label">Vročinski indeks</div>
-        <div class="ms-val" style="color:#f97316">43,7°C</div>
+        <div class="ms-val" style="color:var(--x-f97316,#f97316)">43,7°C</div>
         <div class="ms-sub">občutena temperatura</div>
       </div>
       <div class="mini-stat">
         <div class="ms-label">Min temperatura</div>
-        <div class="ms-val" style="color:#60a5fa">16,0°C</div>
+        <div class="ms-val" style="color:var(--x-60a5fa,#60a5fa)">16,0°C</div>
         <div class="ms-sub">sveže jutro</div>
       </div>
       <div class="mini-stat">
         <div class="ms-label">Padavine</div>
-        <div class="ms-val" style="color:#f59e0b">0 mm</div>
+        <div class="ms-val" style="color:var(--x-f59e0b,#f59e0b)">0 mm</div>
         <div class="ms-sub">7. sušen dan zapored</div>
       </div>
       <div class="mini-stat">
         <div class="ms-label">Vlažnost</div>
-        <div class="ms-val" style="color:#34d399">72,2%</div>
+        <div class="ms-val" style="color:var(--x-34d399,#34d399)">72,2%</div>
         <div class="ms-sub">dnevno povprečje</div>
       </div>
       <div class="mini-stat">
         <div class="ms-label">Veter (sunek)</div>
-        <div class="ms-val" style="color:#94a3b8">14,8</div>
+        <div class="ms-val" style="color:var(--x-94a3b8,#94a3b8)">14,8</div>
         <div class="ms-sub">km/h · šibak</div>
       </div>
     </div>
@@ -497,7 +505,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </section>
   <!-- podatki:end -->
 
-  <footer class="site-foot">
+  <footer class="site-foot" id="noga">
     <span>© 2026 Meteorec · Rečica ob Savinji</span>
     <span><a href="/">Vreme v živo</a> · <a href="/blog/">Blog</a></span>
   </footer>
@@ -559,5 +567,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script src="/blog/comments.js?v=0f7efbd3" defer></script>
 <script src="/blog/article-enhance.js?v=43713329" defer></script>
 <script src="/blog/subscribe.js?v=fcc61600" defer></script>
+<nav class="app-bottomnav" aria-label="Glavna navigacija"><a href="/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11 12 4l8 7v7a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-7Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>Domov</a><a href="/klima/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13 4.5a1.5 1.5 0 0 0-3 0v9.6a3.5 3.5 0 1 0 3 0V4.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="11.5" cy="17.5" r="1.3" fill="currentColor"/></svg></span>Klima</a><a href="/rekord/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 4h10v4a5 5 0 0 1-5 5 5 5 0 0 1-5-5V4Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M5 5H3v2a3 3 0 0 0 3 3M19 5h2v2a3 3 0 0 1-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M10 13.5v2.5h4v-2.5M8.5 20h7l-1-2.5h-5L8.5 20Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>Rekordi</a><a href="/trendi/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 16.5 10 10l3.5 3.5L20 6.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 6.5H20v5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Trendi</a><a href="/blog/" class="active"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H17a2 2 0 0 1 2 2v14.5a.5.5 0 0 1-.7.46L15 18.5H6.5A1.5 1.5 0 0 1 5 17V4.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="8" y1="8" x2="15" y2="8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><line x1="8" y1="11.5" x2="13" y2="11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>Blog</a><a href="/vreme/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3.5" y="5" width="17" height="4" rx="1" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 9.5V18a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V9.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="10" y1="13" x2="14" y2="13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>Arhiv</a><a href="/gobarska-napoved/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11.5C4 7.36 7.58 4 12 4s8 3.36 8 7.5c0 .83-.9 1.5-2 1.5H6c-1.1 0-2-.67-2-1.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 13v3.7a2.5 2.5 0 0 0 5 0V13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Gobe</a><a href="/o-postaji.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="8.25" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="8.3" r="1" fill="currentColor"/><line x1="12" y1="11" x2="12" y2="16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>O postaji</a></nav>
+<script src="/okvir/okvir.js?v=db84b6e0" defer></script>
 </body>
 </html>

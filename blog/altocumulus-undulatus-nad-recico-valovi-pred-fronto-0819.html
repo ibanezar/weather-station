@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sl">
+<html lang="sl" class="okvir" data-theme="dark">
 <head>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -90,9 +90,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   ]
 }
 </script>
-<link rel="stylesheet" href="/fonts/fonts.css?v=c490d62a">
 <link rel="alternate" type="application/rss+xml" title="Meteorec — blog" href="/blog/rss.xml">
-<link rel="stylesheet" href="blog.css?v=38d95cf0">
+<script src="/okvir/zacni.js?v=bc06e2f9"></script>
+<link rel="preload" href="/fonts/Inter-latin-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Inter-sl-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css?v=c490d62a">
+<link rel="stylesheet" href="/blog/blog.css?v=38d95cf0">
+<link rel="stylesheet" href="/okvir/okvir.css?v=de94dd5a">
+<link rel="stylesheet" href="/okvir/clanek.css?v=b32b77ef">
 <style>
 .ac-fig{background:var(--card-bg);border:1px solid var(--card-border);border-radius:16px;
   padding:1rem 1rem .8rem;margin:1.5rem 0 .6rem;box-shadow:var(--card-shadow)}
@@ -101,19 +106,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .ac-scroll svg{min-width:640px}
 .ac-cap{margin:.7rem 0 0;padding-top:.6rem;border-top:1px solid var(--card-border);
   font-size:.8rem;line-height:1.55;color:var(--muted)}
-.mono{font-family:'JetBrains Mono',monospace;color:var(--cyan);white-space:nowrap}
+.mono{font-family:var(--pisava,Inter,sans-serif);color:var(--cyan);white-space:nowrap}
 .src-sub{font-size:.8rem;color:var(--muted)}
 .stats th,.stats td{vertical-align:top;text-align:left}
 .ac-key{display:grid;gap:.7rem;margin:1.4rem 0}
 @media(min-width:560px){.ac-key{grid-template-columns:repeat(3,1fr)}}
 .ak-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:14px;
   padding:.85rem .9rem;text-align:center}
-.ak-val{font-family:'Space Grotesk',sans-serif;font-size:1.7rem;font-weight:700;
+.ak-val{font-family:var(--pisava,Inter,sans-serif);font-size:1.7rem;font-weight:700;
   line-height:1.15;margin:.1rem 0;color:var(--blue)}
-.ak-lab{font-family:'JetBrains Mono',monospace;font-size:.68rem;text-transform:uppercase;
+.ak-lab{font-family:var(--pisava,Inter,sans-serif);font-size:12px;text-transform:uppercase;
   letter-spacing:.08em;color:var(--muted)}
 .ak-sub{font-size:.78rem;color:var(--muted);line-height:1.45}
 </style>
+<style id="barve">html.okvir:not([data-theme=dark]){--x-04070e:#f7faff;--x-22d3ee:#056a78;--x-4d9ff8:#0861af;--x-7f92ab:#506279;--x-adc0d8:#516277;--x-f59e0b:#895602;--x-ffffff-70:rgba(28,42,34,0.081)}.ok-temno{--x-04070e:initial;--x-22d3ee:initial;--x-4d9ff8:initial;--x-7f92ab:initial;--x-adc0d8:initial;--x-f59e0b:initial;--x-ffffff-70:initial}</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Preskoči na vsebino</a>
@@ -121,26 +127,28 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N2B38HHG"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-<div id="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="blob b5"></div></div>
-<div class="wrap">
+<div class="wrap ok-blog">
 
-  <header class="site-head">
-    <a class="brand" href="/">
-      <img class="brand-logo" src="/logo.svg" alt="" width="42" height="42">
-      <span class="brand-name">Meteo<em>rec</em></span>
-    </a>
-    <nav class="site-nav"><a href="/">Vreme v živo</a><a href="/blog/">Blog</a><a href="/o-postaji.html">O postaji</a></nav>
+  <header class="ok-glava">
+    <div class="ok-gl1">
+      <a class="ok-znak" href="/"><img src="/logo.svg" alt="" width="46" height="46"><span>Meteorec</span></a>
+      <details class="ok-meni"><summary><svg class="ok-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg><span>Meni</span></summary><div class="ok-meni-s"><a href="/blog/">Blog</a><a href="/vreme/">Arhiv</a><a href="/o-postaji.html">O postaji</a></div></details>
+      <a class="ok-gumb o ok-izd" href="/gobarska-napoved/" title="MeteoGobar: gobarska napoved" aria-label="MeteoGobar: gobarska napoved"><img src="/gobarska-napoved/logo-gobar.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="https://crnivec.si/" title="Črnivec: razmere na prelazu" aria-label="Črnivec: razmere na prelazu"><img src="/crnivec-brand/favicon.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="/zima/" title="MeteoZima: zimsko vreme" aria-label="MeteoZima: zimsko vreme"><img src="/zima/logo-zima.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="/snegofili/" title="Snegofili: sneg po Alpah" aria-label="Snegofili: sneg po Alpah"><img src="/snegofili/brand/favicon.svg" alt="" width="24" height="24"></a>
+      <button type="button" class="ok-gumb o" id="theme-btn" title="Preklopi temo" aria-label="Preklopi temo"><svg class="ok-ic ok-sonce" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="ok-ic ok-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+    <nav class="tab-nav-wrap" aria-label="Razdelki strani" data-razdelek=""><div class="tab-cap"><a href="/">Zdaj</a><a href="/#tab-forecast2">Napoved</a><a href="/#tab-storm">Nevihte</a><a id="tab-vse" class="active" href="#noga">Vse<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a></div><div class="tab-nav" id="tab-nav"><a class="tab-btn" href="/">Zdaj</a><a class="tab-btn" href="/#tab-forecast2">Napoved<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/#tab-mtr">MTR</a><a class="tab-btn" href="/nevihte/">Nevihte<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/vreme-zgornja-savinjska-dolina/">Kraji<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/sezona/">Okolje<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/podatki/">Podatki<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/sola/">Skupnost<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a></div></nav>
   </header>
 
-  <nav class="crumbs" aria-label="Drobtine">
-    <a href="/">Meteorec</a> › <a href="/blog/">Blog</a> › Altocumulus undulatus nad Rečico
-  </nav>
-
-  <article id="main-content" role="main">
-    <div class="stn-badge"><span></span> IREICA1 · Rečica ob Savinji</div>
-    <h1>Altocumulus undulatus nad Rečico: valovi pred fronto</h1>
-    <p class="post-meta">19. avgust 2026 · Filip Eremita · Analiza · Postaja IREICA1</p>
-
+  <article data-kazalo id="main-content" role="main">
+<div class="ok-vrh sam">
+<nav class="crumbs" aria-label="Drobtine">
+    <a href="/">Meteorec</a> › <a href="/blog/">Blog</a> <span class="ok-zd">› Altocumulus undulatus nad Rečico</span>
+</nav>
+<p class="ok-vrsta">IREICA1 · Rečica ob Savinji</p>
+<h1>Altocumulus undulatus nad Rečico: valovi pred fronto</h1>
+<p class="post-meta">19. avgust 2026 · Filip Eremita · Analiza · Postaja IREICA1<span class="post-readtime"> · 11 min branja</span></p>
+<div class="top-engage" id="top-engage"></div>
+</div>
     <p class="lead">Včeraj opoldne je bilo nad dolino nebo, kakršnega ne vidimo pogosto: enakomerni vzporedni valovi srednje visokih oblakov, proti obzorju z režami modrega neba med njimi. Sedem ur pozneje je čez dolino prešla oslabljena fronta in merilnik je zabeležil <span class="hl">0,5 mm</span> dežja. Oblaki so torej naredili natanko to, kar taka plast običajno naredi: povedali so, kaj prihaja, sami pa niso namočili skoraj nič.</p>
 
     <p>Kaj lahko k temu opaženemu doda postaja, je drugo vprašanje: <strong>kje</strong> je ta plast v resnici bila, <strong>zakaj</strong> je bila valovita in <strong>kdaj</strong> je prišlo tisto, kar je napovedovala. Za vse troje obstajajo številke.</p>
@@ -173,52 +181,52 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p>Višina plasti ni meritev postaje, ampak izračun Open-Meteo po tlačnih ravneh za točko postaje. Ob 12. uri je slika takale.</p>
 
     <figure class="ac-fig">
-      <div class="ac-scroll">
+      <div class="ac-scroll" tabindex="0" role="region" aria-label="Graf, pomik vstran">
 <svg viewBox="0 0 760 400" width="100%" role="img" aria-labelledby="f2t f2d">
 <title id="f2t">Navpični prerez ozračja nad Rečico ob Savinji 18. avgusta 2026 ob 12. uri</title>
 <desc id="f2d">Vlažna plast leži med 3 109 in 4 338 metri (700 in 600 hPa), kjer relativna vlaga doseže 90 in 93 odstotkov. Pod njo in nad njo je zrak suh. Veter se z višino obrača z 255 na 316 stopinj in pospeši z 11 na 50 kilometrov na uro.</desc>
-<rect x="132" y="139.0" width="614" height="62.6" fill="#4d9ff8" opacity=".15"/>
-<text x="140" y="174.3" fill="#4d9ff8" font-size="11.5" font-family="Space Grotesk,sans-serif">vlažna plast 3,1–4,3 km &#183; tu je bil altokumulus</text>
-<line x1="132" x2="746" y1="360.0" y2="360.0" stroke="#7f92ab" stroke-width="1.4" opacity=".6"/>
-<text x="126" y="364.0" fill="#7f92ab" font-size="10.5" font-family="JetBrains Mono,monospace" text-anchor="end">tla &#183; 366 m</text>
-<text x="0" y="14" fill="#adc0d8" font-size="12" font-family="JetBrains Mono,monospace">relativna vlaga (%) in veter po višinah &#183; 18. 8. ob 12.00</text>
-<line x1="132" x2="746" y1="66.5" y2="66.5" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-<text x="126" y="70.5" fill="#adc0d8" font-size="10.5" font-family="JetBrains Mono,monospace" text-anchor="end">500 hPa &#183; 5762 m</text>
-<rect x="150" y="57.5" width="210" height="18" rx="4" fill="rgba(255,255,255,.07)"/>
-<rect x="150" y="57.5" width="117.6" height="18" rx="4" fill="#7f92ab" opacity=".9"/>
-<text x="275.6" y="71.5" fill="#adc0d8" font-size="12" font-family="JetBrains Mono,monospace">56 %</text>
-<line x1="568.5" y1="44.3" x2="611.5" y2="88.7" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/>
-<line x1="611.5" y1="88.7" x2="603.6" y2="87.2" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/>
-<line x1="611.5" y1="88.7" x2="610.2" y2="80.8" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/>
-<text x="746" y="71.5" fill="#adc0d8" font-size="12" font-family="JetBrains Mono,monospace" text-anchor="end">316&#176; / 48,4 km/h</text>
-<line x1="132" x2="746" y1="139.0" y2="139.0" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-<text x="126" y="143.0" fill="#adc0d8" font-size="10.5" font-family="JetBrains Mono,monospace" text-anchor="end">600 hPa &#183; 4338 m</text>
-<rect x="150" y="130.0" width="210" height="18" rx="4" fill="rgba(255,255,255,.07)"/>
-<rect x="150" y="130.0" width="195.3" height="18" rx="4" fill="#4d9ff8" opacity=".9"/>
-<text x="353.3" y="144.0" fill="#adc0d8" font-size="12" font-family="JetBrains Mono,monospace">93 %</text>
-<line x1="562.0" y1="124.2" x2="618.0" y2="153.9" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/>
-<line x1="618.0" y1="153.9" x2="610.0" y2="154.9" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/>
-<line x1="618.0" y1="153.9" x2="614.3" y2="146.8" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/>
-<text x="746" y="144.0" fill="#adc0d8" font-size="12" font-family="JetBrains Mono,monospace" text-anchor="end">298&#176; / 50,1 km/h</text>
-<line x1="132" x2="746" y1="201.6" y2="201.6" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-<text x="126" y="205.6" fill="#adc0d8" font-size="10.5" font-family="JetBrains Mono,monospace" text-anchor="end">700 hPa &#183; 3109 m</text>
-<rect x="150" y="192.6" width="210" height="18" rx="4" fill="rgba(255,255,255,.07)"/>
-<rect x="150" y="192.6" width="189.0" height="18" rx="4" fill="#4d9ff8" opacity=".9"/>
-<text x="347.0" y="206.6" fill="#adc0d8" font-size="12" font-family="JetBrains Mono,monospace">90 %</text>
-<line x1="565.8" y1="196.0" x2="614.2" y2="207.2" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/>
-<line x1="614.2" y1="207.2" x2="606.8" y2="210.2" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/>
-<line x1="614.2" y1="207.2" x2="608.9" y2="201.3" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/>
-<text x="746" y="206.6" fill="#adc0d8" font-size="12" font-family="JetBrains Mono,monospace" text-anchor="end">283&#176; / 35,7 km/h</text>
-<line x1="132" x2="746" y1="283.2" y2="283.2" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-<text x="126" y="287.2" fill="#adc0d8" font-size="10.5" font-family="JetBrains Mono,monospace" text-anchor="end">850 hPa &#183; 1507 m</text>
-<rect x="150" y="274.2" width="210" height="18" rx="4" fill="rgba(255,255,255,.07)"/>
-<rect x="150" y="274.2" width="140.7" height="18" rx="4" fill="#7f92ab" opacity=".9"/>
-<text x="298.7" y="288.2" fill="#adc0d8" font-size="12" font-family="JetBrains Mono,monospace">67 %</text>
-<line x1="577.3" y1="286.6" x2="602.7" y2="279.8" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/>
-<line x1="602.7" y1="279.8" x2="597.5" y2="286.0" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/>
-<line x1="602.7" y1="279.8" x2="595.1" y2="277.1" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/>
-<text x="746" y="288.2" fill="#adc0d8" font-size="12" font-family="JetBrains Mono,monospace" text-anchor="end">255&#176; / 10,8 km/h</text>
-<text x="140" y="390" fill="#7f92ab" font-size="11" font-family="JetBrains Mono,monospace">vir: Open-Meteo, tlačne ravni za točko postaje</text>
+<rect x="132" y="139.0" width="614" height="62.6" fill="var(--x-4d9ff8,#4d9ff8)" opacity=".15"/>
+<text x="140" y="174.3" fill="var(--x-4d9ff8,#4d9ff8)" font-size="11.5" font-family="var(--pisava,Inter,sans-serif)">vlažna plast 3,1–4,3 km &#183; tu je bil altokumulus</text>
+<line x1="132" x2="746" y1="360.0" y2="360.0" stroke="var(--x-7f92ab,#7f92ab)" stroke-width="1.4" opacity=".6"/>
+<text x="126" y="364.0" fill="var(--x-7f92ab,#7f92ab)" font-size="10.5" font-family="var(--pisava,Inter,sans-serif)" text-anchor="end">tla &#183; 366 m</text>
+<text x="0" y="14" fill="var(--x-adc0d8,#adc0d8)" font-size="12" font-family="var(--pisava,Inter,sans-serif)">relativna vlaga (%) in veter po višinah &#183; 18. 8. ob 12.00</text>
+<line x1="132" x2="746" y1="66.5" y2="66.5" stroke="var(--x-ffffff-70,rgba(255,255,255,.07))" stroke-width="1"/>
+<text x="126" y="70.5" fill="var(--x-adc0d8,#adc0d8)" font-size="10.5" font-family="var(--pisava,Inter,sans-serif)" text-anchor="end">500 hPa &#183; 5762 m</text>
+<rect x="150" y="57.5" width="210" height="18" rx="4" fill="var(--x-ffffff-70,rgba(255,255,255,.07))"/>
+<rect x="150" y="57.5" width="117.6" height="18" rx="4" fill="var(--x-7f92ab,#7f92ab)" opacity=".9"/>
+<text x="275.6" y="71.5" fill="var(--x-adc0d8,#adc0d8)" font-size="12" font-family="var(--pisava,Inter,sans-serif)">56 %</text>
+<line x1="568.5" y1="44.3" x2="611.5" y2="88.7" stroke="var(--x-22d3ee,#22d3ee)" stroke-width="2" stroke-linecap="round"/>
+<line x1="611.5" y1="88.7" x2="603.6" y2="87.2" stroke="var(--x-22d3ee,#22d3ee)" stroke-width="2" stroke-linecap="round"/>
+<line x1="611.5" y1="88.7" x2="610.2" y2="80.8" stroke="var(--x-22d3ee,#22d3ee)" stroke-width="2" stroke-linecap="round"/>
+<text x="746" y="71.5" fill="var(--x-adc0d8,#adc0d8)" font-size="12" font-family="var(--pisava,Inter,sans-serif)" text-anchor="end">316&#176; / 48,4 km/h</text>
+<line x1="132" x2="746" y1="139.0" y2="139.0" stroke="var(--x-ffffff-70,rgba(255,255,255,.07))" stroke-width="1"/>
+<text x="126" y="143.0" fill="var(--x-adc0d8,#adc0d8)" font-size="10.5" font-family="var(--pisava,Inter,sans-serif)" text-anchor="end">600 hPa &#183; 4338 m</text>
+<rect x="150" y="130.0" width="210" height="18" rx="4" fill="var(--x-ffffff-70,rgba(255,255,255,.07))"/>
+<rect x="150" y="130.0" width="195.3" height="18" rx="4" fill="var(--x-4d9ff8,#4d9ff8)" opacity=".9"/>
+<text x="353.3" y="144.0" fill="var(--x-adc0d8,#adc0d8)" font-size="12" font-family="var(--pisava,Inter,sans-serif)">93 %</text>
+<line x1="562.0" y1="124.2" x2="618.0" y2="153.9" stroke="var(--x-22d3ee,#22d3ee)" stroke-width="2" stroke-linecap="round"/>
+<line x1="618.0" y1="153.9" x2="610.0" y2="154.9" stroke="var(--x-22d3ee,#22d3ee)" stroke-width="2" stroke-linecap="round"/>
+<line x1="618.0" y1="153.9" x2="614.3" y2="146.8" stroke="var(--x-22d3ee,#22d3ee)" stroke-width="2" stroke-linecap="round"/>
+<text x="746" y="144.0" fill="var(--x-adc0d8,#adc0d8)" font-size="12" font-family="var(--pisava,Inter,sans-serif)" text-anchor="end">298&#176; / 50,1 km/h</text>
+<line x1="132" x2="746" y1="201.6" y2="201.6" stroke="var(--x-ffffff-70,rgba(255,255,255,.07))" stroke-width="1"/>
+<text x="126" y="205.6" fill="var(--x-adc0d8,#adc0d8)" font-size="10.5" font-family="var(--pisava,Inter,sans-serif)" text-anchor="end">700 hPa &#183; 3109 m</text>
+<rect x="150" y="192.6" width="210" height="18" rx="4" fill="var(--x-ffffff-70,rgba(255,255,255,.07))"/>
+<rect x="150" y="192.6" width="189.0" height="18" rx="4" fill="var(--x-4d9ff8,#4d9ff8)" opacity=".9"/>
+<text x="347.0" y="206.6" fill="var(--x-adc0d8,#adc0d8)" font-size="12" font-family="var(--pisava,Inter,sans-serif)">90 %</text>
+<line x1="565.8" y1="196.0" x2="614.2" y2="207.2" stroke="var(--x-22d3ee,#22d3ee)" stroke-width="2" stroke-linecap="round"/>
+<line x1="614.2" y1="207.2" x2="606.8" y2="210.2" stroke="var(--x-22d3ee,#22d3ee)" stroke-width="2" stroke-linecap="round"/>
+<line x1="614.2" y1="207.2" x2="608.9" y2="201.3" stroke="var(--x-22d3ee,#22d3ee)" stroke-width="2" stroke-linecap="round"/>
+<text x="746" y="206.6" fill="var(--x-adc0d8,#adc0d8)" font-size="12" font-family="var(--pisava,Inter,sans-serif)" text-anchor="end">283&#176; / 35,7 km/h</text>
+<line x1="132" x2="746" y1="283.2" y2="283.2" stroke="var(--x-ffffff-70,rgba(255,255,255,.07))" stroke-width="1"/>
+<text x="126" y="287.2" fill="var(--x-adc0d8,#adc0d8)" font-size="10.5" font-family="var(--pisava,Inter,sans-serif)" text-anchor="end">850 hPa &#183; 1507 m</text>
+<rect x="150" y="274.2" width="210" height="18" rx="4" fill="var(--x-ffffff-70,rgba(255,255,255,.07))"/>
+<rect x="150" y="274.2" width="140.7" height="18" rx="4" fill="var(--x-7f92ab,#7f92ab)" opacity=".9"/>
+<text x="298.7" y="288.2" fill="var(--x-adc0d8,#adc0d8)" font-size="12" font-family="var(--pisava,Inter,sans-serif)">67 %</text>
+<line x1="577.3" y1="286.6" x2="602.7" y2="279.8" stroke="var(--x-22d3ee,#22d3ee)" stroke-width="2" stroke-linecap="round"/>
+<line x1="602.7" y1="279.8" x2="597.5" y2="286.0" stroke="var(--x-22d3ee,#22d3ee)" stroke-width="2" stroke-linecap="round"/>
+<line x1="602.7" y1="279.8" x2="595.1" y2="277.1" stroke="var(--x-22d3ee,#22d3ee)" stroke-width="2" stroke-linecap="round"/>
+<text x="746" y="288.2" fill="var(--x-adc0d8,#adc0d8)" font-size="12" font-family="var(--pisava,Inter,sans-serif)" text-anchor="end">255&#176; / 10,8 km/h</text>
+<text x="140" y="390" fill="var(--x-7f92ab,#7f92ab)" font-size="11" font-family="var(--pisava,Inter,sans-serif)">vir: Open-Meteo, tlačne ravni za točko postaje</text>
 </svg>
       </div>
       <figcaption class="ac-cap">Relativna vlaga in veter po tlačnih ravneh nad Rečico ob Savinji 18. avgusta 2026 ob 12. uri. Puščice kažejo smer, v katero veter piha, njihova dolžina je sorazmerna s hitrostjo. Vir: Open-Meteo.</figcaption>
@@ -242,63 +250,63 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <p>Postaja meri <a href="/slovar/soncno-sevanje/">globalno sončno sevanje</a> vsakih pet minut. Senzor ne vidi valov, vidi njihovo senco – in ta zapis je za oblačnost te vrste presenetljivo natančen.</p>
 
-    <figure class="ac-fig">
-      <div class="ac-scroll">
+    <figure class="ok-temno ac-fig">
+      <div class="ac-scroll" tabindex="0" role="region" aria-label="Graf, pomik vstran">
 <svg viewBox="0 0 760 400" width="100%" role="img" aria-labelledby="f1t f1d">
 <title id="f1t">Petminutni zapis globalnega sevanja na postaji IREICA1, 18. avgusta 2026</title>
 <desc id="f1d">Krivulja sevanja je med 11. in 14. uro stisnjena v ozek pas med 245 in 406 W/m², kar ustreza sklenjeni plasti altokumulusov. Po 14. uri sledijo konice do 903 W/m² skozi vrzeli med valovi, po 17. uri sevanje upade, med 19.00 in 19.20 pa pade dež.</desc>
-<line x1="52" x2="746" y1="354.0" y2="354.0" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-<text x="44" y="358.0" fill="#7f92ab" font-size="11" font-family="JetBrains Mono,monospace" text-anchor="end">0</text>
-<line x1="52" x2="746" y1="286.6" y2="286.6" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-<text x="44" y="290.6" fill="#7f92ab" font-size="11" font-family="JetBrains Mono,monospace" text-anchor="end">200</text>
-<line x1="52" x2="746" y1="219.3" y2="219.3" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-<text x="44" y="223.3" fill="#7f92ab" font-size="11" font-family="JetBrains Mono,monospace" text-anchor="end">400</text>
-<line x1="52" x2="746" y1="151.9" y2="151.9" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-<text x="44" y="155.9" fill="#7f92ab" font-size="11" font-family="JetBrains Mono,monospace" text-anchor="end">600</text>
-<line x1="52" x2="746" y1="84.5" y2="84.5" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-<text x="44" y="88.5" fill="#7f92ab" font-size="11" font-family="JetBrains Mono,monospace" text-anchor="end">800</text>
-<line x1="52.0" x2="52.0" y1="34" y2="354" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-<text x="52.0" y="372" fill="#7f92ab" font-size="11" font-family="JetBrains Mono,monospace" text-anchor="middle">8</text>
-<line x1="105.4" x2="105.4" y1="34" y2="354" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-<text x="105.4" y="372" fill="#7f92ab" font-size="11" font-family="JetBrains Mono,monospace" text-anchor="middle">9</text>
-<line x1="158.8" x2="158.8" y1="34" y2="354" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-<text x="158.8" y="372" fill="#7f92ab" font-size="11" font-family="JetBrains Mono,monospace" text-anchor="middle">10</text>
-<line x1="212.2" x2="212.2" y1="34" y2="354" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-<text x="212.2" y="372" fill="#7f92ab" font-size="11" font-family="JetBrains Mono,monospace" text-anchor="middle">11</text>
-<line x1="265.5" x2="265.5" y1="34" y2="354" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-<text x="265.5" y="372" fill="#7f92ab" font-size="11" font-family="JetBrains Mono,monospace" text-anchor="middle">12</text>
-<line x1="318.9" x2="318.9" y1="34" y2="354" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-<text x="318.9" y="372" fill="#7f92ab" font-size="11" font-family="JetBrains Mono,monospace" text-anchor="middle">13</text>
-<line x1="372.3" x2="372.3" y1="34" y2="354" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-<text x="372.3" y="372" fill="#7f92ab" font-size="11" font-family="JetBrains Mono,monospace" text-anchor="middle">14</text>
-<line x1="425.7" x2="425.7" y1="34" y2="354" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-<text x="425.7" y="372" fill="#7f92ab" font-size="11" font-family="JetBrains Mono,monospace" text-anchor="middle">15</text>
-<line x1="479.1" x2="479.1" y1="34" y2="354" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-<text x="479.1" y="372" fill="#7f92ab" font-size="11" font-family="JetBrains Mono,monospace" text-anchor="middle">16</text>
-<line x1="532.5" x2="532.5" y1="34" y2="354" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-<text x="532.5" y="372" fill="#7f92ab" font-size="11" font-family="JetBrains Mono,monospace" text-anchor="middle">17</text>
-<line x1="585.8" x2="585.8" y1="34" y2="354" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-<text x="585.8" y="372" fill="#7f92ab" font-size="11" font-family="JetBrains Mono,monospace" text-anchor="middle">18</text>
-<line x1="639.2" x2="639.2" y1="34" y2="354" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-<text x="639.2" y="372" fill="#7f92ab" font-size="11" font-family="JetBrains Mono,monospace" text-anchor="middle">19</text>
-<line x1="692.6" x2="692.6" y1="34" y2="354" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-<text x="692.6" y="372" fill="#7f92ab" font-size="11" font-family="JetBrains Mono,monospace" text-anchor="middle">20</text>
-<line x1="746.0" x2="746.0" y1="34" y2="354" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-<text x="746.0" y="372" fill="#7f92ab" font-size="11" font-family="JetBrains Mono,monospace" text-anchor="middle">21</text>
-<text x="0" y="14" fill="#adc0d8" font-size="12" font-family="JetBrains Mono,monospace">W/m² · globalno sevanje, petminutni zapis</text>
-<text x="746" y="394" fill="#7f92ab" font-size="11" font-family="JetBrains Mono,monospace" text-anchor="end">ura (CEST)</text>
-<rect x="212.2" y="34" width="151.3" height="320" fill="#4d9ff8" opacity=".08"/>
-<text x="287.8" y="50" fill="#4d9ff8" font-size="11.5" font-family="Space Grotesk,sans-serif" text-anchor="middle">sklenjena plast Ac</text>
-<rect x="639.2" y="34" width="17.8" height="320" fill="#22d3ee" opacity=".18"/>
-<text x="663.0" y="50" fill="#22d3ee" font-size="11.5" font-family="Space Grotesk,sans-serif">dež 0,5 mm</text>
-<path d="M52.0,333.6 L56.4,332.8 L60.9,332.4 L65.3,331.7 L69.8,331.2 L74.2,330.6 L78.7,329.8 L83.1,329.2 L87.6,302.0 L92.0,244.0 L96.5,239.9 L100.9,234.6 L105.4,227.9 L109.8,224.7 L114.3,218.3 L118.7,214.0 L123.2,211.0 L127.6,204.0 L132.1,202.2 L136.5,184.4 L141.0,266.4 L145.4,321.7 L149.9,266.4 L154.3,258.6 L158.8,176.9 L163.2,170.8 L167.7,178.4 L172.1,301.7 L176.6,203.5 L181.0,230.7 L185.5,307.7 L189.9,274.5 L194.4,153.1 L198.8,155.0 L203.3,157.8 L207.7,204.4 L212.2,270.9 L216.6,150.7 L221.1,146.1 L225.5,149.7 L229.9,143.1 L234.4,143.5 L238.8,139.2 L243.3,135.9 L247.7,137.0 L252.2,137.3 L256.6,175.4 L261.1,140.8 L265.5,136.9 L270.0,134.8 L274.4,138.5 L278.9,137.9 L283.3,140.8 L287.8,143.7 L292.2,142.0 L296.7,137.4 L301.1,136.7 L305.6,138.0 L310.0,128.8 L314.5,129.0 L318.9,127.1 L323.4,117.9 L327.8,115.5 L332.3,119.7 L336.7,112.8 L341.2,112.2 L345.6,116.6 L350.1,119.7 L354.5,120.8 L359.0,145.7 L363.4,154.4 L367.9,137.3 L372.3,136.4 L376.8,140.1 L381.2,140.5 L385.7,141.5 L390.1,141.4 L394.6,234.1 L399.0,150.0 L403.4,150.3 L407.9,149.3 L412.3,151.5 L416.8,155.0 L421.2,154.9 L425.7,156.7 L430.1,163.8 L434.6,163.0 L439.0,161.8 L443.5,160.9 L447.9,167.4 L452.4,173.3 L456.8,168.3 L461.3,168.4 L465.7,168.6 L470.2,171.1 L474.6,173.7 L479.1,173.4 L483.5,178.9 L488.0,180.0 L492.4,180.6 L496.9,209.4 L501.3,208.2 L505.8,210.7 L510.2,210.8 L514.7,207.3 L519.1,205.9 L523.6,206.9 L528.0,207.5 L532.5,229.2 L536.9,229.4 L541.4,246.6 L545.8,246.6 L550.3,306.8 L554.7,306.2 L559.2,299.9 L563.6,289.1 L568.1,278.7 L572.5,249.1 L576.9,251.3 L581.4,265.1 L585.8,267.7 L590.3,280.0 L594.7,323.0 L599.2,327.6 L603.6,331.9 L608.1,333.4 L612.5,334.0 L617.0,337.0 L621.4,338.3 L625.9,338.8 L630.3,337.6 L634.8,337.6 L639.2,339.1 L643.7,341.5 L648.1,341.9 L652.6,343.2 L657.0,344.4 L661.5,345.7 L665.9,347.6 L670.4,349.2 L674.8,350.2 L679.3,351.4 L683.7,352.1 L688.2,352.9 L692.6,353.4 L697.1,353.9 L701.5,354.0 L706.0,354.0 L710.4,354.0 L714.9,354.0 L719.3,354.0 L723.8,354.0 L728.2,354.0 L732.7,354.0 L737.1,354.0 L741.6,354.0 L746.0,354.0" fill="none" stroke="#7f92ab" stroke-width="1.4" opacity="0.55" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M52.0,324.1 L56.4,322.3 L60.9,322.9 L65.3,323.0 L69.8,314.3 L74.2,312.4 L78.7,314.3 L83.1,314.6 L87.6,310.5 L92.0,305.8 L96.5,305.4 L100.9,308.1 L105.4,299.6 L109.8,278.9 L114.3,287.1 L118.7,283.5 L123.2,263.9 L127.6,250.9 L132.1,187.6 L136.5,185.0 L141.0,257.3 L145.4,269.4 L149.9,245.5 L154.3,153.7 L158.8,175.6 L163.2,188.7 L167.7,207.6 L172.1,256.6 L176.6,213.7 L181.0,235.5 L185.5,205.7 L189.9,97.4 L194.4,152.5 L198.8,160.1 L203.3,180.8 L207.7,229.2 L212.2,233.9 L216.6,244.6 L221.1,247.5 L225.5,248.4 L229.9,252.2 L234.4,245.3 L238.8,257.6 L243.3,262.5 L247.7,257.3 L252.2,255.5 L256.6,260.8 L261.1,254.1 L265.5,244.0 L270.0,237.1 L274.4,233.5 L278.9,217.2 L283.3,219.9 L287.8,241.2 L292.2,246.5 L296.7,242.5 L301.1,244.7 L305.6,253.0 L310.0,271.5 L314.5,260.2 L318.9,240.0 L323.4,244.0 L327.8,226.9 L332.3,226.7 L336.7,237.8 L341.2,233.7 L345.6,251.3 L350.1,260.1 L354.5,269.3 L359.0,246.2 L363.4,235.5 L367.9,149.7 L372.3,63.2 L376.8,49.9 L381.2,209.8 L385.7,206.6 L390.1,49.9 L394.6,70.1 L399.0,114.1 L403.4,122.3 L407.9,107.1 L412.3,119.2 L416.8,265.3 L421.2,204.2 L425.7,253.0 L430.1,245.6 L434.6,226.6 L439.0,175.0 L443.5,149.6 L447.9,227.6 L452.4,247.6 L456.8,232.0 L461.3,211.2 L465.7,248.1 L470.2,195.5 L474.6,284.1 L479.1,280.8 L483.5,244.3 L488.0,242.4 L492.4,253.2 L496.9,244.0 L501.3,203.7 L505.8,162.3 L510.2,232.3 L514.7,177.1 L519.1,251.3 L523.6,276.3 L528.0,278.2 L532.5,286.1 L536.9,290.7 L541.4,299.1 L545.8,299.9 L550.3,267.8 L554.7,293.2 L559.2,324.4 L563.6,322.8 L568.1,326.7 L572.5,313.4 L576.9,318.4 L581.4,322.8 L585.8,319.4 L590.3,323.0 L594.7,327.0 L599.2,332.8 L603.6,338.1 L608.1,343.1 L612.5,346.9 L617.0,346.9 L621.4,350.9 L625.9,352.1 L630.3,352.0 L634.8,350.1 L639.2,350.4 L643.7,349.0 L648.1,345.1 L652.6,343.2 L657.0,344.1 L661.5,345.3 L665.9,347.7 L670.4,349.4 L674.8,350.2 L679.3,350.7 L683.7,352.6 L688.2,353.1 L692.6,353.7 L697.1,354.0 L701.5,354.0 L706.0,354.0 L710.4,354.0 L714.9,354.0 L719.3,354.0 L723.8,354.0 L728.2,354.0 L732.7,354.0 L737.1,354.0 L741.6,354.0 L746.0,354.0" fill="none" stroke="#f59e0b" stroke-width="2.0" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="376.8" cy="49.9" r="3.5" fill="#f59e0b"/>
-<text x="384.8" y="45.9" fill="#f59e0b" font-size="11.5" font-family="JetBrains Mono,monospace">903 ob 14.05</text>
-<rect x="56" y="40" width="14" height="3" rx="1.5" fill="#f59e0b"/>
-<text x="76" y="46" fill="#adc0d8" font-size="11.5" font-family="Space Grotesk,sans-serif">18. avgust</text>
-<rect x="56" y="58" width="14" height="3" rx="1.5" fill="#7f92ab" opacity=".7"/>
-<text x="76" y="64" fill="#7f92ab" font-size="11.5" font-family="Space Grotesk,sans-serif">16. avgust (za primerjavo)</text>
+<line x1="52" x2="746" y1="354.0" y2="354.0" stroke="var(--x-ffffff-70,rgba(255,255,255,.07))" stroke-width="1"/>
+<text x="44" y="358.0" fill="var(--x-7f92ab,#7f92ab)" font-size="11" font-family="var(--pisava,Inter,sans-serif)" text-anchor="end">0</text>
+<line x1="52" x2="746" y1="286.6" y2="286.6" stroke="var(--x-ffffff-70,rgba(255,255,255,.07))" stroke-width="1"/>
+<text x="44" y="290.6" fill="var(--x-7f92ab,#7f92ab)" font-size="11" font-family="var(--pisava,Inter,sans-serif)" text-anchor="end">200</text>
+<line x1="52" x2="746" y1="219.3" y2="219.3" stroke="var(--x-ffffff-70,rgba(255,255,255,.07))" stroke-width="1"/>
+<text x="44" y="223.3" fill="var(--x-7f92ab,#7f92ab)" font-size="11" font-family="var(--pisava,Inter,sans-serif)" text-anchor="end">400</text>
+<line x1="52" x2="746" y1="151.9" y2="151.9" stroke="var(--x-ffffff-70,rgba(255,255,255,.07))" stroke-width="1"/>
+<text x="44" y="155.9" fill="var(--x-7f92ab,#7f92ab)" font-size="11" font-family="var(--pisava,Inter,sans-serif)" text-anchor="end">600</text>
+<line x1="52" x2="746" y1="84.5" y2="84.5" stroke="var(--x-ffffff-70,rgba(255,255,255,.07))" stroke-width="1"/>
+<text x="44" y="88.5" fill="var(--x-7f92ab,#7f92ab)" font-size="11" font-family="var(--pisava,Inter,sans-serif)" text-anchor="end">800</text>
+<line x1="52.0" x2="52.0" y1="34" y2="354" stroke="var(--x-ffffff-70,rgba(255,255,255,.07))" stroke-width="1"/>
+<text x="52.0" y="372" fill="var(--x-7f92ab,#7f92ab)" font-size="11" font-family="var(--pisava,Inter,sans-serif)" text-anchor="middle">8</text>
+<line x1="105.4" x2="105.4" y1="34" y2="354" stroke="var(--x-ffffff-70,rgba(255,255,255,.07))" stroke-width="1"/>
+<text x="105.4" y="372" fill="var(--x-7f92ab,#7f92ab)" font-size="11" font-family="var(--pisava,Inter,sans-serif)" text-anchor="middle">9</text>
+<line x1="158.8" x2="158.8" y1="34" y2="354" stroke="var(--x-ffffff-70,rgba(255,255,255,.07))" stroke-width="1"/>
+<text x="158.8" y="372" fill="var(--x-7f92ab,#7f92ab)" font-size="11" font-family="var(--pisava,Inter,sans-serif)" text-anchor="middle">10</text>
+<line x1="212.2" x2="212.2" y1="34" y2="354" stroke="var(--x-ffffff-70,rgba(255,255,255,.07))" stroke-width="1"/>
+<text x="212.2" y="372" fill="var(--x-7f92ab,#7f92ab)" font-size="11" font-family="var(--pisava,Inter,sans-serif)" text-anchor="middle">11</text>
+<line x1="265.5" x2="265.5" y1="34" y2="354" stroke="var(--x-ffffff-70,rgba(255,255,255,.07))" stroke-width="1"/>
+<text x="265.5" y="372" fill="var(--x-7f92ab,#7f92ab)" font-size="11" font-family="var(--pisava,Inter,sans-serif)" text-anchor="middle">12</text>
+<line x1="318.9" x2="318.9" y1="34" y2="354" stroke="var(--x-ffffff-70,rgba(255,255,255,.07))" stroke-width="1"/>
+<text x="318.9" y="372" fill="var(--x-7f92ab,#7f92ab)" font-size="11" font-family="var(--pisava,Inter,sans-serif)" text-anchor="middle">13</text>
+<line x1="372.3" x2="372.3" y1="34" y2="354" stroke="var(--x-ffffff-70,rgba(255,255,255,.07))" stroke-width="1"/>
+<text x="372.3" y="372" fill="var(--x-7f92ab,#7f92ab)" font-size="11" font-family="var(--pisava,Inter,sans-serif)" text-anchor="middle">14</text>
+<line x1="425.7" x2="425.7" y1="34" y2="354" stroke="var(--x-ffffff-70,rgba(255,255,255,.07))" stroke-width="1"/>
+<text x="425.7" y="372" fill="var(--x-7f92ab,#7f92ab)" font-size="11" font-family="var(--pisava,Inter,sans-serif)" text-anchor="middle">15</text>
+<line x1="479.1" x2="479.1" y1="34" y2="354" stroke="var(--x-ffffff-70,rgba(255,255,255,.07))" stroke-width="1"/>
+<text x="479.1" y="372" fill="var(--x-7f92ab,#7f92ab)" font-size="11" font-family="var(--pisava,Inter,sans-serif)" text-anchor="middle">16</text>
+<line x1="532.5" x2="532.5" y1="34" y2="354" stroke="var(--x-ffffff-70,rgba(255,255,255,.07))" stroke-width="1"/>
+<text x="532.5" y="372" fill="var(--x-7f92ab,#7f92ab)" font-size="11" font-family="var(--pisava,Inter,sans-serif)" text-anchor="middle">17</text>
+<line x1="585.8" x2="585.8" y1="34" y2="354" stroke="var(--x-ffffff-70,rgba(255,255,255,.07))" stroke-width="1"/>
+<text x="585.8" y="372" fill="var(--x-7f92ab,#7f92ab)" font-size="11" font-family="var(--pisava,Inter,sans-serif)" text-anchor="middle">18</text>
+<line x1="639.2" x2="639.2" y1="34" y2="354" stroke="var(--x-ffffff-70,rgba(255,255,255,.07))" stroke-width="1"/>
+<text x="639.2" y="372" fill="var(--x-7f92ab,#7f92ab)" font-size="11" font-family="var(--pisava,Inter,sans-serif)" text-anchor="middle">19</text>
+<line x1="692.6" x2="692.6" y1="34" y2="354" stroke="var(--x-ffffff-70,rgba(255,255,255,.07))" stroke-width="1"/>
+<text x="692.6" y="372" fill="var(--x-7f92ab,#7f92ab)" font-size="11" font-family="var(--pisava,Inter,sans-serif)" text-anchor="middle">20</text>
+<line x1="746.0" x2="746.0" y1="34" y2="354" stroke="var(--x-ffffff-70,rgba(255,255,255,.07))" stroke-width="1"/>
+<text x="746.0" y="372" fill="var(--x-7f92ab,#7f92ab)" font-size="11" font-family="var(--pisava,Inter,sans-serif)" text-anchor="middle">21</text>
+<text x="0" y="14" fill="var(--x-adc0d8,#adc0d8)" font-size="12" font-family="var(--pisava,Inter,sans-serif)">W/m² · globalno sevanje, petminutni zapis</text>
+<text x="746" y="394" fill="var(--x-7f92ab,#7f92ab)" font-size="11" font-family="var(--pisava,Inter,sans-serif)" text-anchor="end">ura (CEST)</text>
+<rect x="212.2" y="34" width="151.3" height="320" fill="var(--x-4d9ff8,#4d9ff8)" opacity=".08"/>
+<text x="287.8" y="50" fill="var(--x-4d9ff8,#4d9ff8)" font-size="11.5" font-family="var(--pisava,Inter,sans-serif)" text-anchor="middle">sklenjena plast Ac</text>
+<rect x="639.2" y="34" width="17.8" height="320" fill="var(--x-22d3ee,#22d3ee)" opacity=".18"/>
+<text x="663.0" y="50" fill="var(--x-22d3ee,#22d3ee)" font-size="11.5" font-family="var(--pisava,Inter,sans-serif)">dež 0,5 mm</text>
+<path d="M52.0,333.6 L56.4,332.8 L60.9,332.4 L65.3,331.7 L69.8,331.2 L74.2,330.6 L78.7,329.8 L83.1,329.2 L87.6,302.0 L92.0,244.0 L96.5,239.9 L100.9,234.6 L105.4,227.9 L109.8,224.7 L114.3,218.3 L118.7,214.0 L123.2,211.0 L127.6,204.0 L132.1,202.2 L136.5,184.4 L141.0,266.4 L145.4,321.7 L149.9,266.4 L154.3,258.6 L158.8,176.9 L163.2,170.8 L167.7,178.4 L172.1,301.7 L176.6,203.5 L181.0,230.7 L185.5,307.7 L189.9,274.5 L194.4,153.1 L198.8,155.0 L203.3,157.8 L207.7,204.4 L212.2,270.9 L216.6,150.7 L221.1,146.1 L225.5,149.7 L229.9,143.1 L234.4,143.5 L238.8,139.2 L243.3,135.9 L247.7,137.0 L252.2,137.3 L256.6,175.4 L261.1,140.8 L265.5,136.9 L270.0,134.8 L274.4,138.5 L278.9,137.9 L283.3,140.8 L287.8,143.7 L292.2,142.0 L296.7,137.4 L301.1,136.7 L305.6,138.0 L310.0,128.8 L314.5,129.0 L318.9,127.1 L323.4,117.9 L327.8,115.5 L332.3,119.7 L336.7,112.8 L341.2,112.2 L345.6,116.6 L350.1,119.7 L354.5,120.8 L359.0,145.7 L363.4,154.4 L367.9,137.3 L372.3,136.4 L376.8,140.1 L381.2,140.5 L385.7,141.5 L390.1,141.4 L394.6,234.1 L399.0,150.0 L403.4,150.3 L407.9,149.3 L412.3,151.5 L416.8,155.0 L421.2,154.9 L425.7,156.7 L430.1,163.8 L434.6,163.0 L439.0,161.8 L443.5,160.9 L447.9,167.4 L452.4,173.3 L456.8,168.3 L461.3,168.4 L465.7,168.6 L470.2,171.1 L474.6,173.7 L479.1,173.4 L483.5,178.9 L488.0,180.0 L492.4,180.6 L496.9,209.4 L501.3,208.2 L505.8,210.7 L510.2,210.8 L514.7,207.3 L519.1,205.9 L523.6,206.9 L528.0,207.5 L532.5,229.2 L536.9,229.4 L541.4,246.6 L545.8,246.6 L550.3,306.8 L554.7,306.2 L559.2,299.9 L563.6,289.1 L568.1,278.7 L572.5,249.1 L576.9,251.3 L581.4,265.1 L585.8,267.7 L590.3,280.0 L594.7,323.0 L599.2,327.6 L603.6,331.9 L608.1,333.4 L612.5,334.0 L617.0,337.0 L621.4,338.3 L625.9,338.8 L630.3,337.6 L634.8,337.6 L639.2,339.1 L643.7,341.5 L648.1,341.9 L652.6,343.2 L657.0,344.4 L661.5,345.7 L665.9,347.6 L670.4,349.2 L674.8,350.2 L679.3,351.4 L683.7,352.1 L688.2,352.9 L692.6,353.4 L697.1,353.9 L701.5,354.0 L706.0,354.0 L710.4,354.0 L714.9,354.0 L719.3,354.0 L723.8,354.0 L728.2,354.0 L732.7,354.0 L737.1,354.0 L741.6,354.0 L746.0,354.0" fill="none" stroke="var(--x-7f92ab,#7f92ab)" stroke-width="1.4" opacity="0.55" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M52.0,324.1 L56.4,322.3 L60.9,322.9 L65.3,323.0 L69.8,314.3 L74.2,312.4 L78.7,314.3 L83.1,314.6 L87.6,310.5 L92.0,305.8 L96.5,305.4 L100.9,308.1 L105.4,299.6 L109.8,278.9 L114.3,287.1 L118.7,283.5 L123.2,263.9 L127.6,250.9 L132.1,187.6 L136.5,185.0 L141.0,257.3 L145.4,269.4 L149.9,245.5 L154.3,153.7 L158.8,175.6 L163.2,188.7 L167.7,207.6 L172.1,256.6 L176.6,213.7 L181.0,235.5 L185.5,205.7 L189.9,97.4 L194.4,152.5 L198.8,160.1 L203.3,180.8 L207.7,229.2 L212.2,233.9 L216.6,244.6 L221.1,247.5 L225.5,248.4 L229.9,252.2 L234.4,245.3 L238.8,257.6 L243.3,262.5 L247.7,257.3 L252.2,255.5 L256.6,260.8 L261.1,254.1 L265.5,244.0 L270.0,237.1 L274.4,233.5 L278.9,217.2 L283.3,219.9 L287.8,241.2 L292.2,246.5 L296.7,242.5 L301.1,244.7 L305.6,253.0 L310.0,271.5 L314.5,260.2 L318.9,240.0 L323.4,244.0 L327.8,226.9 L332.3,226.7 L336.7,237.8 L341.2,233.7 L345.6,251.3 L350.1,260.1 L354.5,269.3 L359.0,246.2 L363.4,235.5 L367.9,149.7 L372.3,63.2 L376.8,49.9 L381.2,209.8 L385.7,206.6 L390.1,49.9 L394.6,70.1 L399.0,114.1 L403.4,122.3 L407.9,107.1 L412.3,119.2 L416.8,265.3 L421.2,204.2 L425.7,253.0 L430.1,245.6 L434.6,226.6 L439.0,175.0 L443.5,149.6 L447.9,227.6 L452.4,247.6 L456.8,232.0 L461.3,211.2 L465.7,248.1 L470.2,195.5 L474.6,284.1 L479.1,280.8 L483.5,244.3 L488.0,242.4 L492.4,253.2 L496.9,244.0 L501.3,203.7 L505.8,162.3 L510.2,232.3 L514.7,177.1 L519.1,251.3 L523.6,276.3 L528.0,278.2 L532.5,286.1 L536.9,290.7 L541.4,299.1 L545.8,299.9 L550.3,267.8 L554.7,293.2 L559.2,324.4 L563.6,322.8 L568.1,326.7 L572.5,313.4 L576.9,318.4 L581.4,322.8 L585.8,319.4 L590.3,323.0 L594.7,327.0 L599.2,332.8 L603.6,338.1 L608.1,343.1 L612.5,346.9 L617.0,346.9 L621.4,350.9 L625.9,352.1 L630.3,352.0 L634.8,350.1 L639.2,350.4 L643.7,349.0 L648.1,345.1 L652.6,343.2 L657.0,344.1 L661.5,345.3 L665.9,347.7 L670.4,349.4 L674.8,350.2 L679.3,350.7 L683.7,352.6 L688.2,353.1 L692.6,353.7 L697.1,354.0 L701.5,354.0 L706.0,354.0 L710.4,354.0 L714.9,354.0 L719.3,354.0 L723.8,354.0 L728.2,354.0 L732.7,354.0 L737.1,354.0 L741.6,354.0 L746.0,354.0" fill="none" stroke="var(--x-f59e0b,#f59e0b)" stroke-width="2.0" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="376.8" cy="49.9" r="3.5" fill="var(--x-f59e0b,#f59e0b)"/>
+<text x="384.8" y="45.9" fill="var(--x-f59e0b,#f59e0b)" font-size="11.5" font-family="var(--pisava,Inter,sans-serif)">903 ob 14.05</text>
+<rect x="56" y="40" width="14" height="3" rx="1.5" fill="var(--x-f59e0b,#f59e0b)"/>
+<text x="76" y="46" fill="var(--x-adc0d8,#adc0d8)" font-size="11.5" font-family="var(--pisava,Inter,sans-serif)">18. avgust</text>
+<rect x="56" y="58" width="14" height="3" rx="1.5" fill="var(--x-7f92ab,#7f92ab)" opacity=".7"/>
+<text x="76" y="64" fill="var(--x-7f92ab,#7f92ab)" font-size="11.5" font-family="var(--pisava,Inter,sans-serif)">16. avgust (za primerjavo)</text>
 </svg>
       </div>
       <figcaption class="ac-cap">Globalno sevanje na postaji IREICA1, petminutni zapis. Oranžno je 18. avgust 2026, sivo 16. avgust, dan s pretežno jasnim nebom. Modri pas označuje čas sklenjene plasti altokumulusov, svetlejši pas ob 19. uri pa ploho.</figcaption>
@@ -324,58 +332,58 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p>Valovita plast je bila prvi znak, drugi je bil tlak. Ta je od devetih zjutraj padal, popoldne pa se je začela <a href="/slovar/hladna-fronta/">fronta</a> naznanjati še s hitro rastočo oblačnostjo.</p>
 
     <figure class="ac-fig">
-      <div class="ac-scroll">
+      <div class="ac-scroll" tabindex="0" role="region" aria-label="Graf, pomik vstran">
 <svg viewBox="0 0 760 380" width="100%" role="img" aria-labelledby="f3t f3d">
 <title id="f3t">Temperatura in zračni tlak na postaji IREICA1 med prehodom fronte 18. avgusta 2026</title>
 <desc id="f3d">Tlak pade s 1014,8 hPa ob 9. uri na 1010,0 hPa ob 18. uri in nato spet naraste na 1013,0 hPa. Temperatura doseže 25,9 stopinje pred 17. uro, med ploho ob 19. uri pa v petindvajsetih minutah pade z 23,1 na 19,9 stopinje.</desc>
-<line x1="52" x2="702" y1="334.0" y2="334.0" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-<text x="44" y="338.0" fill="#f59e0b" font-size="11" font-family="JetBrains Mono,monospace" text-anchor="end">16</text>
-<line x1="52" x2="702" y1="279.5" y2="279.5" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-<text x="44" y="283.5" fill="#f59e0b" font-size="11" font-family="JetBrains Mono,monospace" text-anchor="end">18</text>
-<line x1="52" x2="702" y1="224.9" y2="224.9" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-<text x="44" y="228.9" fill="#f59e0b" font-size="11" font-family="JetBrains Mono,monospace" text-anchor="end">20</text>
-<line x1="52" x2="702" y1="170.4" y2="170.4" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-<text x="44" y="174.4" fill="#f59e0b" font-size="11" font-family="JetBrains Mono,monospace" text-anchor="end">22</text>
-<line x1="52" x2="702" y1="115.8" y2="115.8" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-<text x="44" y="119.8" fill="#f59e0b" font-size="11" font-family="JetBrains Mono,monospace" text-anchor="end">24</text>
-<line x1="52" x2="702" y1="61.3" y2="61.3" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-<text x="44" y="65.3" fill="#f59e0b" font-size="11" font-family="JetBrains Mono,monospace" text-anchor="end">26</text>
-<text x="710" y="288.0" fill="#4d9ff8" font-size="11" font-family="JetBrains Mono,monospace">1010</text>
-<text x="710" y="188.0" fill="#4d9ff8" font-size="11" font-family="JetBrains Mono,monospace">1012</text>
-<text x="710" y="88.0" fill="#4d9ff8" font-size="11" font-family="JetBrains Mono,monospace">1014</text>
-<line x1="52.0" x2="52.0" y1="34" y2="334" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-<text x="52.0" y="352" fill="#7f92ab" font-size="11" font-family="JetBrains Mono,monospace" text-anchor="middle">12</text>
-<line x1="109.8" x2="109.8" y1="34" y2="334" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-<text x="109.8" y="352" fill="#7f92ab" font-size="11" font-family="JetBrains Mono,monospace" text-anchor="middle">13</text>
-<line x1="167.6" x2="167.6" y1="34" y2="334" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-<text x="167.6" y="352" fill="#7f92ab" font-size="11" font-family="JetBrains Mono,monospace" text-anchor="middle">14</text>
-<line x1="225.3" x2="225.3" y1="34" y2="334" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-<text x="225.3" y="352" fill="#7f92ab" font-size="11" font-family="JetBrains Mono,monospace" text-anchor="middle">15</text>
-<line x1="283.1" x2="283.1" y1="34" y2="334" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-<text x="283.1" y="352" fill="#7f92ab" font-size="11" font-family="JetBrains Mono,monospace" text-anchor="middle">16</text>
-<line x1="340.9" x2="340.9" y1="34" y2="334" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-<text x="340.9" y="352" fill="#7f92ab" font-size="11" font-family="JetBrains Mono,monospace" text-anchor="middle">17</text>
-<line x1="398.7" x2="398.7" y1="34" y2="334" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-<text x="398.7" y="352" fill="#7f92ab" font-size="11" font-family="JetBrains Mono,monospace" text-anchor="middle">18</text>
-<line x1="456.4" x2="456.4" y1="34" y2="334" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-<text x="456.4" y="352" fill="#7f92ab" font-size="11" font-family="JetBrains Mono,monospace" text-anchor="middle">19</text>
-<line x1="514.2" x2="514.2" y1="34" y2="334" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-<text x="514.2" y="352" fill="#7f92ab" font-size="11" font-family="JetBrains Mono,monospace" text-anchor="middle">20</text>
-<line x1="572.0" x2="572.0" y1="34" y2="334" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-<text x="572.0" y="352" fill="#7f92ab" font-size="11" font-family="JetBrains Mono,monospace" text-anchor="middle">21</text>
-<line x1="629.8" x2="629.8" y1="34" y2="334" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-<text x="629.8" y="352" fill="#7f92ab" font-size="11" font-family="JetBrains Mono,monospace" text-anchor="middle">22</text>
-<line x1="687.6" x2="687.6" y1="34" y2="334" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-<text x="687.6" y="352" fill="#7f92ab" font-size="11" font-family="JetBrains Mono,monospace" text-anchor="middle">23</text>
-<text x="0" y="14" fill="#f59e0b" font-size="12" font-family="JetBrains Mono,monospace">°C</text>
-<text x="710" y="14" fill="#4d9ff8" font-size="12" font-family="JetBrains Mono,monospace">hPa</text>
-<rect x="456.4" y="34" width="19.3" height="300" fill="#22d3ee" opacity=".2"/>
-<text x="481.7" y="48" fill="#22d3ee" font-size="11.5" font-family="Space Grotesk,sans-serif">ploha 19.00–19.20</text>
-<path d="M52.0,194.9 L56.8,194.9 L61.6,189.5 L66.4,181.3 L71.3,184.0 L76.1,181.3 L80.9,181.3 L85.7,170.4 L90.5,162.2 L95.3,170.4 L100.1,170.4 L105.0,173.1 L109.8,167.6 L114.6,164.9 L119.4,167.6 L124.2,162.2 L129.0,154.0 L133.9,151.3 L138.7,151.3 L143.5,151.3 L148.3,154.0 L153.1,154.0 L157.9,151.3 L162.7,148.5 L167.6,140.4 L172.4,124.0 L177.2,118.5 L182.0,113.1 L186.8,118.5 L191.6,118.5 L196.4,118.5 L201.3,110.4 L206.1,99.5 L210.9,107.6 L215.7,96.7 L220.5,99.5 L225.3,107.6 L230.1,110.4 L235.0,104.9 L239.8,96.7 L244.6,91.3 L249.4,91.3 L254.2,80.4 L259.0,94.0 L263.9,88.5 L268.7,83.1 L273.5,85.8 L278.3,83.1 L283.1,88.5 L287.9,91.3 L292.7,85.8 L297.6,85.8 L302.4,88.5 L307.2,83.1 L312.0,72.2 L316.8,69.5 L321.6,69.5 L326.4,66.7 L331.3,69.5 L336.1,80.4 L340.9,83.1 L345.7,83.1 L350.5,85.8 L355.3,85.8 L360.1,83.1 L365.0,85.8 L369.8,94.0 L374.6,99.5 L379.4,99.5 L384.2,99.5 L389.0,102.2 L393.9,104.9 L398.7,104.9 L403.5,104.9 L408.3,104.9 L413.1,107.6 L417.9,110.4 L422.7,118.5 L427.6,118.5 L432.4,121.3 L437.2,121.3 L442.0,126.7 L446.8,129.5 L451.6,134.9 L456.4,140.4 L461.3,162.2 L466.1,184.0 L470.9,205.8 L475.7,219.5 L480.5,227.6 L485.3,233.1 L490.1,233.1 L495.0,238.5 L499.8,241.3 L504.6,246.7 L509.4,249.5 L514.2,252.2 L519.0,254.9 L523.9,254.9 L528.7,257.6 L533.5,260.4 L538.3,263.1 L543.1,265.8 L547.9,268.5 L552.7,268.5 L557.6,268.5 L562.4,268.5 L567.2,271.3 L572.0,271.3 L576.8,271.3 L581.6,274.0 L586.4,274.0 L591.3,274.0 L596.1,276.7 L600.9,279.5 L605.7,279.5 L610.5,282.2 L615.3,282.2 L620.1,284.9 L625.0,284.9 L629.8,284.9 L634.6,287.6 L639.4,287.6 L644.2,284.9 L649.0,284.9 L653.9,284.9 L658.7,287.6 L663.5,290.4 L668.3,287.6 L673.1,287.6 L677.9,287.6 L682.7,287.6 L687.6,287.6 L692.4,290.4 L697.2,293.1 L702.0,293.1" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linejoin="round"/>
-<path d="M52.0,81.6 L56.8,95.0 L61.6,95.0 L66.4,101.6 L71.3,101.6 L76.1,101.6 L80.9,115.0 L85.7,108.3 L90.5,108.3 L95.3,115.0 L100.1,115.0 L105.0,115.0 L109.8,128.3 L114.6,121.6 L119.4,121.6 L124.2,128.3 L129.0,135.0 L133.9,135.0 L138.7,128.3 L143.5,128.3 L148.3,128.3 L153.1,135.0 L157.9,148.3 L162.7,141.6 L167.6,155.0 L172.4,155.0 L177.2,161.6 L182.0,168.3 L186.8,175.0 L191.6,175.0 L196.4,175.0 L201.3,188.3 L206.1,188.3 L210.9,188.3 L215.7,188.3 L220.5,181.6 L225.3,195.0 L230.1,201.6 L235.0,201.6 L239.8,208.3 L244.6,201.6 L249.4,215.0 L254.2,208.3 L259.0,215.0 L263.9,215.0 L268.7,221.6 L273.5,235.0 L278.3,235.0 L283.1,235.0 L287.9,248.3 L292.7,248.3 L297.6,241.6 L302.4,248.3 L307.2,255.0 L312.0,261.6 L316.8,268.3 L321.6,268.3 L326.4,268.3 L331.3,261.6 L336.1,268.3 L340.9,268.3 L345.7,275.0 L350.5,268.3 L355.3,268.3 L360.1,268.3 L365.0,261.6 L369.8,255.0 L374.6,255.0 L379.4,261.6 L384.2,261.6 L389.0,268.3 L393.9,261.6 L398.7,275.0 L403.5,275.0 L408.3,261.6 L413.1,268.3 L417.9,261.6 L422.7,261.6 L427.6,268.3 L432.4,261.6 L437.2,261.6 L442.0,248.3 L446.8,235.0 L451.6,228.3 L456.4,215.0 L461.3,208.3 L466.1,215.0 L470.9,208.3 L475.7,215.0 L480.5,188.3 L485.3,188.3 L490.1,188.3 L495.0,181.6 L499.8,188.3 L504.6,181.6 L509.4,181.6 L514.2,168.3 L519.0,155.0 L523.9,155.0 L528.7,161.6 L533.5,161.6 L538.3,155.0 L543.1,148.3 L547.9,155.0 L552.7,148.3 L557.6,135.0 L562.4,135.0 L567.2,128.3 L572.0,128.3 L576.8,128.3 L581.6,128.3 L586.4,128.3 L591.3,128.3 L596.1,128.3 L600.9,121.6 L605.7,135.0 L610.5,135.0 L615.3,128.3 L620.1,135.0 L625.0,121.6 L629.8,121.6 L634.6,121.6 L639.4,121.6 L644.2,115.0 L649.0,128.3 L653.9,128.3 L658.7,128.3 L663.5,121.6 L668.3,121.6 L673.1,128.3 L677.9,128.3 L682.7,128.3 L687.6,121.6 L692.4,121.6 L697.2,121.6 L702.0,121.6" fill="none" stroke="#4d9ff8" stroke-width="2.2" stroke-linejoin="round"/>
-<text x="254.2" y="50.4" fill="#f59e0b" font-size="11.5" font-family="Space Grotesk,sans-serif">temperatura</text>
-<text x="572.0" y="114.0" fill="#4d9ff8" font-size="11.5" font-family="Space Grotesk,sans-serif">tlak</text>
-<text x="350.5" y="304.0" fill="#4d9ff8" font-size="11" font-family="JetBrains Mono,monospace" text-anchor="middle">najnižji tlak 1010,0 hPa</text>
+<line x1="52" x2="702" y1="334.0" y2="334.0" stroke="var(--x-ffffff-70,rgba(255,255,255,.07))" stroke-width="1"/>
+<text x="44" y="338.0" fill="var(--x-f59e0b,#f59e0b)" font-size="11" font-family="var(--pisava,Inter,sans-serif)" text-anchor="end">16</text>
+<line x1="52" x2="702" y1="279.5" y2="279.5" stroke="var(--x-ffffff-70,rgba(255,255,255,.07))" stroke-width="1"/>
+<text x="44" y="283.5" fill="var(--x-f59e0b,#f59e0b)" font-size="11" font-family="var(--pisava,Inter,sans-serif)" text-anchor="end">18</text>
+<line x1="52" x2="702" y1="224.9" y2="224.9" stroke="var(--x-ffffff-70,rgba(255,255,255,.07))" stroke-width="1"/>
+<text x="44" y="228.9" fill="var(--x-f59e0b,#f59e0b)" font-size="11" font-family="var(--pisava,Inter,sans-serif)" text-anchor="end">20</text>
+<line x1="52" x2="702" y1="170.4" y2="170.4" stroke="var(--x-ffffff-70,rgba(255,255,255,.07))" stroke-width="1"/>
+<text x="44" y="174.4" fill="var(--x-f59e0b,#f59e0b)" font-size="11" font-family="var(--pisava,Inter,sans-serif)" text-anchor="end">22</text>
+<line x1="52" x2="702" y1="115.8" y2="115.8" stroke="var(--x-ffffff-70,rgba(255,255,255,.07))" stroke-width="1"/>
+<text x="44" y="119.8" fill="var(--x-f59e0b,#f59e0b)" font-size="11" font-family="var(--pisava,Inter,sans-serif)" text-anchor="end">24</text>
+<line x1="52" x2="702" y1="61.3" y2="61.3" stroke="var(--x-ffffff-70,rgba(255,255,255,.07))" stroke-width="1"/>
+<text x="44" y="65.3" fill="var(--x-f59e0b,#f59e0b)" font-size="11" font-family="var(--pisava,Inter,sans-serif)" text-anchor="end">26</text>
+<text x="710" y="288.0" fill="var(--x-4d9ff8,#4d9ff8)" font-size="11" font-family="var(--pisava,Inter,sans-serif)">1010</text>
+<text x="710" y="188.0" fill="var(--x-4d9ff8,#4d9ff8)" font-size="11" font-family="var(--pisava,Inter,sans-serif)">1012</text>
+<text x="710" y="88.0" fill="var(--x-4d9ff8,#4d9ff8)" font-size="11" font-family="var(--pisava,Inter,sans-serif)">1014</text>
+<line x1="52.0" x2="52.0" y1="34" y2="334" stroke="var(--x-ffffff-70,rgba(255,255,255,.07))" stroke-width="1"/>
+<text x="52.0" y="352" fill="var(--x-7f92ab,#7f92ab)" font-size="11" font-family="var(--pisava,Inter,sans-serif)" text-anchor="middle">12</text>
+<line x1="109.8" x2="109.8" y1="34" y2="334" stroke="var(--x-ffffff-70,rgba(255,255,255,.07))" stroke-width="1"/>
+<text x="109.8" y="352" fill="var(--x-7f92ab,#7f92ab)" font-size="11" font-family="var(--pisava,Inter,sans-serif)" text-anchor="middle">13</text>
+<line x1="167.6" x2="167.6" y1="34" y2="334" stroke="var(--x-ffffff-70,rgba(255,255,255,.07))" stroke-width="1"/>
+<text x="167.6" y="352" fill="var(--x-7f92ab,#7f92ab)" font-size="11" font-family="var(--pisava,Inter,sans-serif)" text-anchor="middle">14</text>
+<line x1="225.3" x2="225.3" y1="34" y2="334" stroke="var(--x-ffffff-70,rgba(255,255,255,.07))" stroke-width="1"/>
+<text x="225.3" y="352" fill="var(--x-7f92ab,#7f92ab)" font-size="11" font-family="var(--pisava,Inter,sans-serif)" text-anchor="middle">15</text>
+<line x1="283.1" x2="283.1" y1="34" y2="334" stroke="var(--x-ffffff-70,rgba(255,255,255,.07))" stroke-width="1"/>
+<text x="283.1" y="352" fill="var(--x-7f92ab,#7f92ab)" font-size="11" font-family="var(--pisava,Inter,sans-serif)" text-anchor="middle">16</text>
+<line x1="340.9" x2="340.9" y1="34" y2="334" stroke="var(--x-ffffff-70,rgba(255,255,255,.07))" stroke-width="1"/>
+<text x="340.9" y="352" fill="var(--x-7f92ab,#7f92ab)" font-size="11" font-family="var(--pisava,Inter,sans-serif)" text-anchor="middle">17</text>
+<line x1="398.7" x2="398.7" y1="34" y2="334" stroke="var(--x-ffffff-70,rgba(255,255,255,.07))" stroke-width="1"/>
+<text x="398.7" y="352" fill="var(--x-7f92ab,#7f92ab)" font-size="11" font-family="var(--pisava,Inter,sans-serif)" text-anchor="middle">18</text>
+<line x1="456.4" x2="456.4" y1="34" y2="334" stroke="var(--x-ffffff-70,rgba(255,255,255,.07))" stroke-width="1"/>
+<text x="456.4" y="352" fill="var(--x-7f92ab,#7f92ab)" font-size="11" font-family="var(--pisava,Inter,sans-serif)" text-anchor="middle">19</text>
+<line x1="514.2" x2="514.2" y1="34" y2="334" stroke="var(--x-ffffff-70,rgba(255,255,255,.07))" stroke-width="1"/>
+<text x="514.2" y="352" fill="var(--x-7f92ab,#7f92ab)" font-size="11" font-family="var(--pisava,Inter,sans-serif)" text-anchor="middle">20</text>
+<line x1="572.0" x2="572.0" y1="34" y2="334" stroke="var(--x-ffffff-70,rgba(255,255,255,.07))" stroke-width="1"/>
+<text x="572.0" y="352" fill="var(--x-7f92ab,#7f92ab)" font-size="11" font-family="var(--pisava,Inter,sans-serif)" text-anchor="middle">21</text>
+<line x1="629.8" x2="629.8" y1="34" y2="334" stroke="var(--x-ffffff-70,rgba(255,255,255,.07))" stroke-width="1"/>
+<text x="629.8" y="352" fill="var(--x-7f92ab,#7f92ab)" font-size="11" font-family="var(--pisava,Inter,sans-serif)" text-anchor="middle">22</text>
+<line x1="687.6" x2="687.6" y1="34" y2="334" stroke="var(--x-ffffff-70,rgba(255,255,255,.07))" stroke-width="1"/>
+<text x="687.6" y="352" fill="var(--x-7f92ab,#7f92ab)" font-size="11" font-family="var(--pisava,Inter,sans-serif)" text-anchor="middle">23</text>
+<text x="0" y="14" fill="var(--x-f59e0b,#f59e0b)" font-size="12" font-family="var(--pisava,Inter,sans-serif)">°C</text>
+<text x="710" y="14" fill="var(--x-4d9ff8,#4d9ff8)" font-size="12" font-family="var(--pisava,Inter,sans-serif)">hPa</text>
+<rect x="456.4" y="34" width="19.3" height="300" fill="var(--x-22d3ee,#22d3ee)" opacity=".2"/>
+<text x="481.7" y="48" fill="var(--x-22d3ee,#22d3ee)" font-size="11.5" font-family="var(--pisava,Inter,sans-serif)">ploha 19.00–19.20</text>
+<path d="M52.0,194.9 L56.8,194.9 L61.6,189.5 L66.4,181.3 L71.3,184.0 L76.1,181.3 L80.9,181.3 L85.7,170.4 L90.5,162.2 L95.3,170.4 L100.1,170.4 L105.0,173.1 L109.8,167.6 L114.6,164.9 L119.4,167.6 L124.2,162.2 L129.0,154.0 L133.9,151.3 L138.7,151.3 L143.5,151.3 L148.3,154.0 L153.1,154.0 L157.9,151.3 L162.7,148.5 L167.6,140.4 L172.4,124.0 L177.2,118.5 L182.0,113.1 L186.8,118.5 L191.6,118.5 L196.4,118.5 L201.3,110.4 L206.1,99.5 L210.9,107.6 L215.7,96.7 L220.5,99.5 L225.3,107.6 L230.1,110.4 L235.0,104.9 L239.8,96.7 L244.6,91.3 L249.4,91.3 L254.2,80.4 L259.0,94.0 L263.9,88.5 L268.7,83.1 L273.5,85.8 L278.3,83.1 L283.1,88.5 L287.9,91.3 L292.7,85.8 L297.6,85.8 L302.4,88.5 L307.2,83.1 L312.0,72.2 L316.8,69.5 L321.6,69.5 L326.4,66.7 L331.3,69.5 L336.1,80.4 L340.9,83.1 L345.7,83.1 L350.5,85.8 L355.3,85.8 L360.1,83.1 L365.0,85.8 L369.8,94.0 L374.6,99.5 L379.4,99.5 L384.2,99.5 L389.0,102.2 L393.9,104.9 L398.7,104.9 L403.5,104.9 L408.3,104.9 L413.1,107.6 L417.9,110.4 L422.7,118.5 L427.6,118.5 L432.4,121.3 L437.2,121.3 L442.0,126.7 L446.8,129.5 L451.6,134.9 L456.4,140.4 L461.3,162.2 L466.1,184.0 L470.9,205.8 L475.7,219.5 L480.5,227.6 L485.3,233.1 L490.1,233.1 L495.0,238.5 L499.8,241.3 L504.6,246.7 L509.4,249.5 L514.2,252.2 L519.0,254.9 L523.9,254.9 L528.7,257.6 L533.5,260.4 L538.3,263.1 L543.1,265.8 L547.9,268.5 L552.7,268.5 L557.6,268.5 L562.4,268.5 L567.2,271.3 L572.0,271.3 L576.8,271.3 L581.6,274.0 L586.4,274.0 L591.3,274.0 L596.1,276.7 L600.9,279.5 L605.7,279.5 L610.5,282.2 L615.3,282.2 L620.1,284.9 L625.0,284.9 L629.8,284.9 L634.6,287.6 L639.4,287.6 L644.2,284.9 L649.0,284.9 L653.9,284.9 L658.7,287.6 L663.5,290.4 L668.3,287.6 L673.1,287.6 L677.9,287.6 L682.7,287.6 L687.6,287.6 L692.4,290.4 L697.2,293.1 L702.0,293.1" fill="none" stroke="var(--x-f59e0b,#f59e0b)" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M52.0,81.6 L56.8,95.0 L61.6,95.0 L66.4,101.6 L71.3,101.6 L76.1,101.6 L80.9,115.0 L85.7,108.3 L90.5,108.3 L95.3,115.0 L100.1,115.0 L105.0,115.0 L109.8,128.3 L114.6,121.6 L119.4,121.6 L124.2,128.3 L129.0,135.0 L133.9,135.0 L138.7,128.3 L143.5,128.3 L148.3,128.3 L153.1,135.0 L157.9,148.3 L162.7,141.6 L167.6,155.0 L172.4,155.0 L177.2,161.6 L182.0,168.3 L186.8,175.0 L191.6,175.0 L196.4,175.0 L201.3,188.3 L206.1,188.3 L210.9,188.3 L215.7,188.3 L220.5,181.6 L225.3,195.0 L230.1,201.6 L235.0,201.6 L239.8,208.3 L244.6,201.6 L249.4,215.0 L254.2,208.3 L259.0,215.0 L263.9,215.0 L268.7,221.6 L273.5,235.0 L278.3,235.0 L283.1,235.0 L287.9,248.3 L292.7,248.3 L297.6,241.6 L302.4,248.3 L307.2,255.0 L312.0,261.6 L316.8,268.3 L321.6,268.3 L326.4,268.3 L331.3,261.6 L336.1,268.3 L340.9,268.3 L345.7,275.0 L350.5,268.3 L355.3,268.3 L360.1,268.3 L365.0,261.6 L369.8,255.0 L374.6,255.0 L379.4,261.6 L384.2,261.6 L389.0,268.3 L393.9,261.6 L398.7,275.0 L403.5,275.0 L408.3,261.6 L413.1,268.3 L417.9,261.6 L422.7,261.6 L427.6,268.3 L432.4,261.6 L437.2,261.6 L442.0,248.3 L446.8,235.0 L451.6,228.3 L456.4,215.0 L461.3,208.3 L466.1,215.0 L470.9,208.3 L475.7,215.0 L480.5,188.3 L485.3,188.3 L490.1,188.3 L495.0,181.6 L499.8,188.3 L504.6,181.6 L509.4,181.6 L514.2,168.3 L519.0,155.0 L523.9,155.0 L528.7,161.6 L533.5,161.6 L538.3,155.0 L543.1,148.3 L547.9,155.0 L552.7,148.3 L557.6,135.0 L562.4,135.0 L567.2,128.3 L572.0,128.3 L576.8,128.3 L581.6,128.3 L586.4,128.3 L591.3,128.3 L596.1,128.3 L600.9,121.6 L605.7,135.0 L610.5,135.0 L615.3,128.3 L620.1,135.0 L625.0,121.6 L629.8,121.6 L634.6,121.6 L639.4,121.6 L644.2,115.0 L649.0,128.3 L653.9,128.3 L658.7,128.3 L663.5,121.6 L668.3,121.6 L673.1,128.3 L677.9,128.3 L682.7,128.3 L687.6,121.6 L692.4,121.6 L697.2,121.6 L702.0,121.6" fill="none" stroke="var(--x-4d9ff8,#4d9ff8)" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="254.2" y="50.4" fill="var(--x-f59e0b,#f59e0b)" font-size="11.5" font-family="var(--pisava,Inter,sans-serif)">temperatura</text>
+<text x="572.0" y="114.0" fill="var(--x-4d9ff8,#4d9ff8)" font-size="11.5" font-family="var(--pisava,Inter,sans-serif)">tlak</text>
+<text x="350.5" y="304.0" fill="var(--x-4d9ff8,#4d9ff8)" font-size="11" font-family="var(--pisava,Inter,sans-serif)" text-anchor="middle">najnižji tlak 1010,0 hPa</text>
 </svg>
       </div>
       <figcaption class="ac-cap">Temperatura in zračni tlak na postaji IREICA1 med 12. uro in polnočjo 18. avgusta 2026, petminutni zapis. Osenčen je čas plohe.</figcaption>
@@ -391,7 +399,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <p>Napovedi za 18. avgust smo v čakalno vrsto <a href="/tocnost-napovedi/"><em>semaforja točnosti</em></a> zapisali dan prej. Takole so se odrezale.</p>
 
-    <table class="stats">
+    <div class="ok-tab" tabindex="0" role="region" aria-label="Tabela: Kaj so za ta dan napovedali"><table class="stats">
       <thead><tr><th>Vir</th><th>Najvišja</th><th>Najnižja</th><th>Padavine</th></tr></thead>
       <tbody>
         <tr><td><strong>Izmerjeno (IREICA1)</strong></td><td><strong>25,9 °C</strong></td><td><strong>14,0 °C</strong></td><td><strong>0,5 mm</strong></td></tr>
@@ -400,7 +408,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <tr><td>ECMWF AIFS</td><td>25,2 °C <span class="src-sub">(0,7)</span></td><td>15,4 °C <span class="src-sub">(1,4)</span></td><td>4,6 mm <span class="src-sub">(4,1)</span></td></tr>
         <tr><td>ARSO <span class="src-sub">Ljubno ob Savinji</span></td><td>21 °C <span class="src-sub">(4,9)</span></td><td>14 °C <span class="src-sub">(0,0)</span></td><td>–</td></tr>
       </tbody>
-    </table>
+    </table></div>
 
     <p class="src-sub">V oklepaju je odstopanje od izmerjenega. Napovedi so tiste, ki so bile zabeležene 17. avgusta; napoved ARSO velja za Ljubno ob Savinji, ker za Rečico uradne točkovne napovedi ni.</p>
 
@@ -436,7 +444,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <p style="text-align:center;margin:1.6rem 0">
-      <a href="/tocnost-napovedi/" style="display:inline-block;background:linear-gradient(135deg,#4d9ff8,#22d3ee);color:#04070e;font-weight:700;text-decoration:none;padding:.75rem 1.6rem;border-radius:10px;font-family:'Space Grotesk',sans-serif">Poglej semafor točnosti napovedi →</a>
+      <a href="/tocnost-napovedi/" style="display:inline-block;background:linear-gradient(135deg,var(--x-4d9ff8,#4d9ff8),var(--x-22d3ee,#22d3ee));color:var(--x-04070e,#04070e);font-weight:700;text-decoration:none;padding:.75rem 1.6rem;border-radius:10px;font-family:var(--pisava,Inter,sans-serif)">Poglej semafor točnosti napovedi →</a>
     </p>
 
     <p style="color:var(--muted);font-size:.9rem;margin-top:2rem">Viri: temperatura, zračni tlak, sončno sevanje, jakost dežja in sunki vetra so meritve postaje IREICA1 (Rečica ob Savinji, 366 m n. m., petminutni zapis); dnevne vrednosti za 18. avgust so zajete ob 23.15. Vlaga in veter po tlačnih ravneh sta izračun Open-Meteo za točko postaje, ne meritev. Podatki radiosondaže so z izpusta Zagreb/Maksimir ob 12. uri UTC (University of Wyoming). Napovedi so tiste, zabeležene na semaforju točnosti 17. in 18. avgusta 2026, napoved ARSO velja za Ljubno ob Savinji. Fotografiji: Filip Eremita, 18. avgusta 2026 ob 12.18.</p>
@@ -462,7 +470,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </section>
   <!-- podatki:end -->
 
-  <footer class="site-foot">
+  <footer class="site-foot" id="noga">
     <span>© 2026 Meteorec · Rečica ob Savinji</span>
     <span><a href="/">Vreme v živo</a> · <a href="/blog/">Blog</a></span>
   </footer>
@@ -475,5 +483,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script src="/blog/comments.js?v=0f7efbd3" defer></script>
 <script src="/blog/article-enhance.js?v=43713329" defer></script>
 <script src="/blog/subscribe.js?v=fcc61600" defer></script>
+<nav class="app-bottomnav" aria-label="Glavna navigacija"><a href="/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11 12 4l8 7v7a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-7Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>Domov</a><a href="/klima/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13 4.5a1.5 1.5 0 0 0-3 0v9.6a3.5 3.5 0 1 0 3 0V4.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="11.5" cy="17.5" r="1.3" fill="currentColor"/></svg></span>Klima</a><a href="/rekord/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 4h10v4a5 5 0 0 1-5 5 5 5 0 0 1-5-5V4Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M5 5H3v2a3 3 0 0 0 3 3M19 5h2v2a3 3 0 0 1-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M10 13.5v2.5h4v-2.5M8.5 20h7l-1-2.5h-5L8.5 20Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>Rekordi</a><a href="/trendi/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 16.5 10 10l3.5 3.5L20 6.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 6.5H20v5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Trendi</a><a href="/blog/" class="active"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H17a2 2 0 0 1 2 2v14.5a.5.5 0 0 1-.7.46L15 18.5H6.5A1.5 1.5 0 0 1 5 17V4.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="8" y1="8" x2="15" y2="8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><line x1="8" y1="11.5" x2="13" y2="11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>Blog</a><a href="/vreme/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3.5" y="5" width="17" height="4" rx="1" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 9.5V18a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V9.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="10" y1="13" x2="14" y2="13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>Arhiv</a><a href="/gobarska-napoved/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11.5C4 7.36 7.58 4 12 4s8 3.36 8 7.5c0 .83-.9 1.5-2 1.5H6c-1.1 0-2-.67-2-1.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 13v3.7a2.5 2.5 0 0 0 5 0V13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Gobe</a><a href="/o-postaji.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="8.25" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="8.3" r="1" fill="currentColor"/><line x1="12" y1="11" x2="12" y2="16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>O postaji</a></nav>
+<script src="/okvir/okvir.js?v=db84b6e0" defer></script>
 </body>
 </html>
