@@ -38,6 +38,8 @@ PageSpeed (mobile) je za `/` javil 1,9 s zadržanega prvega izrisa (`style.min.c
 
 ### Zavihki se na širokem zaslonu ne lomijo (CLS na namizju, 5. 11. 2026)
 
+**Od 29. 12. 2026 je meni v glavi** (absolutna lega, brez lastne vrstice; glej »Glavni meni v glavi« v skillu `naslovnica-podoba`), zato pravilo `flex-wrap:nowrap` pri 75em ne obstaja več. Nauk o rezervni pisavi in merjenju velja naprej.
+
 Živa stran je imela na namizju (1280 px) CLS 0,16–0,21 (v avditu 0,11–0,40): ob ~2,1 s je `.tab-nav-wrap` skočil z 84 na 49 px in potisnil vse pod seboj (`ticker-wrap`, hero) za 34 px navzgor. Vzrok: z rezervno pisavo (`Inter Fallback`) so bili gumbi vseh 11 zavihkov skupaj ~2 px preširoki, zadnji se je zalomil v drugo vrstico; po prihodu Interja in polnega CSS je vse stalo v eno. Popravek: `@media(min-width:75em){.tab-nav{flex-wrap:nowrap}}` (`style.css`, tudi v kritičnem CSS). Presežek pade v odmik ovoja (.5rem). Enota je `em`, ne `px`: pri večji privzeti pisavi brskalnika se meja premakne skupaj z gumbi. Pod 1200 px zavihki še vedno prehajajo v drugo vrstico (končno stanje je tam 2 vrstici, ni skoka). CLS na namizju: 0,158 → 0,005.
 
 - **Merjenje namiznega CLS je mogoče samo s stisnjenimi odgovori**: `python3 -m http.server` brez gzip/brotli ne reproducira premika (HTML se naloži prepozno, polni CSS in pisave so že tu). Uporabi strežnik z gzipom/brotlijem ali živo stran (Playwright, CDP omejitev 200 kB/s, 150 ms, CPU 4×, `PerformanceObserver('layout-shift')` z `sources`).
