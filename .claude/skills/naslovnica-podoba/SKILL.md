@@ -282,5 +282,10 @@ Filip je za podstrani izbral različico C: mirna glava z velikim podatkom in neb
   - Sličico na seznamu naredi `fotografija()` iz prve fotografije članka (`og/t/f-<slug>.webp`), sicer je ikona teme (`TEME`). Splošne oznake (`SPLOSNE`) niso med najpogostejšimi temami.
   - Ime datoteke CSS ali JS mora biti v `ASSETS` enolično: `okvir/blog.css` bi vsem stranem zamenjal pečat za `/blog/blog.css`.
   - Test: `tools/test_blog_okvir.py`.
+- **Ostale podstrani (korak 6, 29. 12. 2026):** `prevleci()` iz `tools/strani_okvir.py` kliče `page_shell()` sam, kadar generator ne poda `okvir=`. Katere strani in v kateri razdelek menija, določa seznam `STRANI`; stran zunaj njega (praznične, igre, `/snegofili/`, `/podjetja/`, `/weathernext/`, `/meteohmeljar/`, `/bela-recica/`) ostane stara.
+  - Generator piše staro predlogo: `<h1>`, `.stat-grid` (prva ploščica postane velika številka), razdelki z `<h2>` (vsak je kartica). Barve za svetlo temo doda `blog_okvir.barve()`, emoji zamenja `okvir.EMOJI`.
+  - Slogi samo za eno vrsto strani gredo v `okvir/strani.css`. **`okvir/okvir.css` nosi pečat `?v=` na ~3200 straneh**, sprememba prepiše ves arhiv.
+  - Nova stran »vreme za …« ali podatkovna stran = vnos v `STRANI`, nato generator. Ročno popravljene strani: `python3 tools/strani_okvir.py --write`. Test: `tools/test_strani_okvir.py`.
+  - Širok graf z drobnim besedilom dobi ovoj `.ok-graf` (na telefonu se pomika vstran); graf, ki ga nariše skripta, ga mora zapisati sam (vzorec: `generate_test_napovedi_page.py`).
 - `vrh_dela(…, razred="kratek")`: pod vrhom ni kartic, zato se nebo konča pred vsebino.
 - Test: `tools/test_okvir.py` (v `parity.yml`). Pisavo 200 % preizkusi z nastavitvijo brskalnika, ne s CSS na `html`: `em` v `@media` se na CSS ne odzove.

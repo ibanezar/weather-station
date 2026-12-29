@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sl">
+<html lang="sl" class="okvir" data-theme="dark">
 <head>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -172,9 +172,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 }
 </script>
 
+<script src="/okvir/zacni.js?v=bc06e2f9"></script>
+<link rel="preload" href="/fonts/Inter-latin-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Inter-sl-normal-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css?v=c490d62a">
-<style>article p a,article li a{color:#7dd3fc;text-decoration:underline;text-underline-offset:2px}article p a:hover,article li a:hover{color:#bae6fd}</style>
 <link rel="stylesheet" href="/blog/blog.css?v=38d95cf0">
+<link rel="stylesheet" href="/okvir/okvir.css?v=afdd6e43">
+<link rel="stylesheet" href="/okvir/clanek.css?v=b32b77ef">
+<style>article p a,article li a{color:var(--x-7dd3fc,#7dd3fc);text-decoration:underline;text-underline-offset:2px}article p a:hover,article li a:hover{color:var(--x-bae6fd,#bae6fd)}</style>
+<style id="barve">html.okvir:not([data-theme=dark]){--x-7dd3fc:#0a698c;--x-bae6fd:#3e667a;--x-ffffff:#0f1b15}</style>
+<style>.donate-flik-num{min-width:0;overflow-wrap:anywhere;white-space:normal}</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Preskoči na vsebino</a>
@@ -182,47 +189,49 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N2B38HHG"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-<div id="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="blob b5"></div></div>
-<div class="wrap">
-  <header class="site-head">
-    <a class="brand" href="/">
-      <img class="brand-logo" src="/logo.svg" alt="" width="42" height="42">
-      <span class="brand-name">Meteo<em>rec</em></span>
-    </a>
-    <nav class="site-nav"><a href="/">Vreme v živo</a><a href="/blog/">Blog</a><a href="/o-postaji.html">O postaji</a></nav>
+<div class="wrap ok-blog">
+  <header class="ok-glava">
+    <div class="ok-gl1">
+      <a class="ok-znak" href="/"><img src="/logo.svg" alt="" width="46" height="46"><span>Meteorec</span></a>
+      <details class="ok-meni"><summary><svg class="ok-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg><span>Meni</span></summary><div class="ok-meni-s"><a href="/blog/">Blog</a><a href="/vreme/">Arhiv</a><a href="/o-postaji.html">O postaji</a></div></details>
+      <a class="ok-gumb o ok-izd" href="/gobarska-napoved/" title="MeteoGobar: gobarska napoved" aria-label="MeteoGobar: gobarska napoved"><img src="/gobarska-napoved/logo-gobar.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="https://crnivec.si/" title="Črnivec: razmere na prelazu" aria-label="Črnivec: razmere na prelazu"><img src="/crnivec-brand/favicon.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="/zima/" title="MeteoZima: zimsko vreme" aria-label="MeteoZima: zimsko vreme"><img src="/zima/logo-zima.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="/snegofili/" title="Snegofili: sneg po Alpah" aria-label="Snegofili: sneg po Alpah"><img src="/snegofili/brand/favicon.svg" alt="" width="24" height="24"></a>
+      <button type="button" class="ok-gumb o" id="theme-btn" title="Preklopi temo" aria-label="Preklopi temo"><svg class="ok-ic ok-sonce" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="ok-ic ok-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+    <nav class="tab-nav-wrap" aria-label="Razdelki strani" data-razdelek=""><div class="tab-cap"><a href="/">Zdaj</a><a href="/#tab-forecast2">Napoved</a><a href="/#tab-storm">Nevihte</a><a id="tab-vse" class="active" href="#noga">Vse<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a></div><div class="tab-nav" id="tab-nav"><a class="tab-btn" href="/">Zdaj</a><a class="tab-btn" href="/#tab-forecast2">Napoved<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/#tab-mtr">MTR</a><a class="tab-btn" href="/nevihte/">Nevihte<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/vreme-zgornja-savinjska-dolina/">Kraji<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/sezona/">Okolje<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/podatki/">Podatki<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/sola/">Skupnost<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a></div></nav>
   </header>
-  <nav class="crumbs" aria-label="Drobtine">
-    <a href="/">Meteorec</a> › O postaji
-  </nav>
 
-  <article id="main-content" role="main">
-    <span class="stn-badge"><span></span>POSTAJA IREICA1 · REČICA OB SAVINJI</span>
-    <h1>O vremenski postaji Meteorec</h1>
-    <p class="post-meta">Osebna meteorološka postaja v Zgornji Savinjski dolini · 366 m n.m.</p>
-
+  <article data-kazalo id="main-content" role="main">
+<div class="ok-vrh sam">
+<nav class="crumbs" aria-label="Drobtine">
+    <a href="/">Meteorec</a> <span class="ok-zd">› O postaji</span>
+</nav>
+<h1>O vremenski postaji Meteorec</h1>
+<p class="post-meta">Osebna meteorološka postaja v Zgornji Savinjski dolini · 366 m n.m.<span class="post-readtime"> · 3 min branja</span></p>
+<div class="top-engage" id="top-engage"></div>
+</div>
     <p class="lead"><strong>Meteorec</strong> je osebna meteorološka postaja, ki v živo meri vreme v <span class="hl">Rečici ob Savinji</span>. Stoji na 366 metrih nadmorske višine, v osrčju <strong>Zgornje Savinjske doline</strong> — med Mozirjem, Nazarjem in Ljubnim ob Savinji. Namen projekta je preprost: lokalnemu okolju ponuditi natančno, sprotno in lepo predstavljeno sliko vremena.</p>
 
     <h2>Lokacija</h2>
     <p>Postaja z oznako <strong>IREICA1</strong> se nahaja na desnem bregu Savinje na Rečici ob Savinji. Zaradi lege v dolini, obdani s Kamniško-Savinjskimi Alpami in Golte na zahodu, ima območje značilno celinsko podnebje z razmeroma hladnimi, pogosto meglenimi jutri ter izrazitimi temperaturnimi obrati v jesensko-zimskem času.</p>
 
-    <table class="stats">
+    <div class="ok-tab" tabindex="0" role="region" aria-label="Tabela: Lokacija"><table class="stats">
       <tr><th>Kraj</th><td>Rečica ob Savinji</td></tr>
       <tr><th>Regija</th><td>Zgornja Savinjska dolina</td></tr>
       <tr><th>Nadmorska višina</th><td>366 m</td></tr>
       <tr><th>Zemljepisna širina</th><td>46,3258° S</td></tr>
       <tr><th>Zemljepisna dolžina</th><td>14,9211° V</td></tr>
       <tr><th>Oznaka postaje</th><td>IREICA1</td></tr>
-    </table>
+    </table></div>
 
     <h2>Oprema in meritve</h2>
     <p>Meteorec temelji na osebni meteorološki postaji <strong>Ecowitt</strong>, ki neprekinjeno beleži vremenske parametre in jih približno vsako minuto pošilja v omrežje Ecowitt ter na to spletno mesto. Postaja meri:</p>
-    <table class="stats">
+    <div class="ok-tab" tabindex="0" role="region" aria-label="Tabela: Oprema in meritve"><table class="stats">
       <tr><th>Temperatura zraka</th><td>°C</td></tr>
       <tr><th>Relativna vlažnost</th><td>%</td></tr>
       <tr><th>Padavine</th><td>mm</td></tr>
       <tr><th>Hitrost in smer vetra</th><td>km/h · °</td></tr>
       <tr><th>Zračni tlak</th><td>hPa</td></tr>
-    </table>
+    </table></div>
     <p>Poleg lastnih meritev stran združuje tudi <strong>vremensko napoved</strong> in analize na podlagi modelov <span class="hl">Open-Meteo</span> in podatkov <span class="hl">ARSO</span>, tako da na enem mestu dobiš tako trenutno stanje kot pogled naprej.</p>
 
     <p>Postaja meri neprekinjeno od <strong>7. novembra 2019</strong> — v tem času se je nabralo že več kot <strong>2400 dni</strong> dnevnih meritev, iz katerih so izračunani vsi <a href="/rekord/">rekordi</a> in <a href="/podatki/">klimatološki podatki</a> na tej strani.</p>
@@ -233,25 +242,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <h2>Pogosta vprašanja</h2>
 
-    <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.1rem;margin:1.6rem 0 .4rem">Kje se nahaja vremenska postaja Meteorec?</h3>
+    <h3 style="font-family:var(--pisava,Inter,sans-serif);font-size:1.1rem;margin:1.6rem 0 .4rem">Kje se nahaja vremenska postaja Meteorec?</h3>
     <p>Postaja IREICA1 stoji na Rečici ob Savinji na nadmorski višini 366 m, v osrčju Zgornje Savinjske doline med Mozirjem in Nazarjem.</p>
 
-    <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.1rem;margin:1.6rem 0 .4rem">Kakšno opremo uporablja postaja?</h3>
+    <h3 style="font-family:var(--pisava,Inter,sans-serif);font-size:1.1rem;margin:1.6rem 0 .4rem">Kakšno opremo uporablja postaja?</h3>
     <p>Uporablja osebno meteorološko postajo Ecowitt s senzorji za temperaturo, vlažnost, padavine, veter in zračni tlak. Podatki gredo v realnem času v omrežje Ecowitt in od tam na meteorec.si.</p>
 
-    <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.1rem;margin:1.6rem 0 .4rem">Kako pogosto se posodabljajo meritve?</h3>
+    <h3 style="font-family:var(--pisava,Inter,sans-serif);font-size:1.1rem;margin:1.6rem 0 .4rem">Kako pogosto se posodabljajo meritve?</h3>
     <p>Trenutne meritve se osvežijo približno vsako minuto, stran pa samodejno prikazuje najnovejše vrednosti.</p>
 
-    <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.1rem;margin:1.6rem 0 .4rem">Katere vremenske podatke lahko spremljam?</h3>
+    <h3 style="font-family:var(--pisava,Inter,sans-serif);font-size:1.1rem;margin:1.6rem 0 .4rem">Katere vremenske podatke lahko spremljam?</h3>
     <p>Na voljo so trenutna temperatura, vlažnost, padavine, hitrost in smer vetra ter zračni tlak — pa tudi <a href="/rekord/">absolutni rekordi</a>, <a href="/podatki/">klimatološki podatki po mesecih</a> in <a href="/trendi/">dolgoročni trendi</a>, vse izračunano iz iste zgodovine meritev. Poleg lastnih meritev stran prikazuje tudi vremensko napoved in analize na podlagi modelov Open-Meteo in ARSO.</p>
 
-    <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.1rem;margin:1.6rem 0 .4rem">Je Meteorec uradna postaja ARSO?</h3>
+    <h3 style="font-family:var(--pisava,Inter,sans-serif);font-size:1.1rem;margin:1.6rem 0 .4rem">Je Meteorec uradna postaja ARSO?</h3>
     <p>Ne — gre za osebno (ljubiteljsko) postajo, ki ni del uradne mreže ARSO.</p>
 
-    <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.1rem;margin:1.6rem 0 .4rem">Kako zanesljive so meritve male vremenske postaje?</h3>
+    <h3 style="font-family:var(--pisava,Inter,sans-serif);font-size:1.1rem;margin:1.6rem 0 .4rem">Kako zanesljive so meritve male vremenske postaje?</h3>
     <p>Postaja meri neprekinjeno od 7. novembra 2019 in pretekle meritve se ne popravljajo za nazaj, razen kadar arhiv naknadno dopolni vrzel. Namesto da bi zanesljivost le zatrjevali, jo <a href="/tocnost-napovedi/">javno merimo</a>: ta stran dnevno primerja napovedi ARSO in Open-Meteo z dejansko izmerjeno vrednostjo tukaj, na isti tabeli — tudi kadar lastni model izgubi.</p>
 
-    <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.1rem;margin:1.6rem 0 .4rem">So podatki prosto dostopni?</h3>
+    <h3 style="font-family:var(--pisava,Inter,sans-serif);font-size:1.1rem;margin:1.6rem 0 .4rem">So podatki prosto dostopni?</h3>
     <p>Da, vse meritve in mesečni povzetki na meteorec.si so prosto dostopni in brezplačni za osebno rabo.</p>
 
     <div class="donate-box" id="donate">
@@ -259,7 +268,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="donate-desc">Meteorec je zastonjski, brez reklam in teče na lastnem strežniku. Če ti je stran koristila, jo lahko podpreš z nakazilom prek <strong>Flika</strong> — hitro, brez provizij, neposredno.</p>
       <div class="donate-flik">
         <div class="donate-flik-logo">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#00BFAE"/><path d="M7 12.5l3.5 3.5 6.5-7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#00BFAE"/><path d="M7 12.5l3.5 3.5 6.5-7" stroke="var(--x-ffffff,#fff)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span>Flik</span>
         </div>
         <div class="donate-flik-num" id="flik-num">+386 40 558 234</div>
@@ -274,7 +283,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a class="back-link" href="/">← Nazaj na vreme v živo</a>
   </article>
 
-  <footer class="site-foot">
+  <footer class="site-foot" id="noga">
     <span>© 2026 Meteorec · Rečica ob Savinji</span>
     <span><a href="/">Vreme v živo</a> · <a href="/blog/">Blog</a> · <a href="/o-postaji.html">O postaji</a></span>
   </footer>
@@ -290,5 +299,6 @@ function copyFlik(){
 </script>
 <script data-goatcounter="https://ibanezar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <nav class="app-bottomnav" aria-label="Glavna navigacija"><a href="/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11 12 4l8 7v7a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-7Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>Domov</a><a href="/klima/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13 4.5a1.5 1.5 0 0 0-3 0v9.6a3.5 3.5 0 1 0 3 0V4.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="11.5" cy="17.5" r="1.3" fill="currentColor"/></svg></span>Klima</a><a href="/rekord/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 4h10v4a5 5 0 0 1-5 5 5 5 0 0 1-5-5V4Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M5 5H3v2a3 3 0 0 0 3 3M19 5h2v2a3 3 0 0 1-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M10 13.5v2.5h4v-2.5M8.5 20h7l-1-2.5h-5L8.5 20Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>Rekordi</a><a href="/trendi/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 16.5 10 10l3.5 3.5L20 6.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 6.5H20v5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Trendi</a><a href="/blog/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H17a2 2 0 0 1 2 2v14.5a.5.5 0 0 1-.7.46L15 18.5H6.5A1.5 1.5 0 0 1 5 17V4.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="8" y1="8" x2="15" y2="8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><line x1="8" y1="11.5" x2="13" y2="11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>Blog</a><a href="/vreme/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3.5" y="5" width="17" height="4" rx="1" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 9.5V18a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V9.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="10" y1="13" x2="14" y2="13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>Arhiv</a><a href="/gobarska-napoved/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11.5C4 7.36 7.58 4 12 4s8 3.36 8 7.5c0 .83-.9 1.5-2 1.5H6c-1.1 0-2-.67-2-1.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 13v3.7a2.5 2.5 0 0 0 5 0V13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Gobe</a><a href="/o-postaji.html" class="active"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="8.25" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="8.3" r="1" fill="currentColor"/><line x1="12" y1="11" x2="12" y2="16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>O postaji</a></nav>
+<script src="/okvir/okvir.js?v=db84b6e0" defer></script>
 </body>
 </html>

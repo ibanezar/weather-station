@@ -109,6 +109,7 @@ CHART_JS = """<script>
 
   function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 
+  function dec(v){ return v.toFixed(1).replace('.', ','); }
   function maeChart(data){
     var models = Object.keys(data.models);
     var leads = [1,2,3,4,5,6,7];
@@ -127,17 +128,17 @@ CHART_JS = """<script>
     [0,1,2,3,4].forEach(function(i){
       var v = maxMae*i/4;
       svg += '<line x1="'+padL+'" y1="'+y(v)+'" x2="'+(W-padR)+'" y2="'+y(v)+'" stroke="rgba(255,255,255,.08)"/>';
-      svg += '<text x="'+(padL-6)+'" y="'+(y(v)+3)+'" text-anchor="end" font-size="9" fill="var(--muted)">'+v.toFixed(1)+'</text>';
+      svg += '<text x="'+(padL-6)+'" y="'+(y(v)+3)+'" text-anchor="end" font-size="12" fill="var(--muted)">'+dec(v)+'</text>';
     });
     leads.forEach(function(l){
-      svg += '<text x="'+x(l)+'" y="'+(H-8)+'" text-anchor="middle" font-size="9" fill="var(--muted)">D+'+l+'</text>';
+      svg += '<text x="'+x(l)+'" y="'+(H-8)+'" text-anchor="middle" font-size="12" fill="var(--muted)">D+'+l+'</text>';
     });
     // klimatologija -- vodoravna referencna crta
     var climoMae = data.climatology.tmax.mae;
     if (climoMae != null){
       svg += '<line x1="'+padL+'" y1="'+y(climoMae)+'" x2="'+(W-padR)+'" y2="'+y(climoMae)+
         '" stroke="#f87171" stroke-width="1.5" stroke-dasharray="5,4"/>';
-      svg += '<text x="'+(W-padR)+'" y="'+(y(climoMae)-4)+'" text-anchor="end" font-size="9" fill="#f87171">klimatologija ('+climoMae.toFixed(1)+')</text>';
+      svg += '<text x="'+(W-padR)+'" y="'+(y(climoMae)-4)+'" text-anchor="end" font-size="12" fill="#f87171">klimatologija ('+dec(climoMae)+')</text>';
     }
     models.forEach(function(m,mi){
       var pts=[];
@@ -153,7 +154,7 @@ CHART_JS = """<script>
         if(r && r.tmax && r.tmax.mae!=null) svg += '<circle cx="'+x(l)+'" cy="'+y(r.tmax.mae)+'" r="2.6" fill="'+col+'"/>';
       });
     });
-    svg += '</svg>';
+    svg = '<div class="ok-graf" style="--gw:680px" tabindex="0" role="region" aria-label="Graf">' + svg + '</svg></div>';
     var legend = '<div class="tnp-legend">';
     models.forEach(function(m,mi){ legend += '<span><i style="background:'+COLORS[mi%COLORS.length]+'"></i>'+esc(data.models[m])+'</span>'; });
     legend += '<span><i style="background:#f87171"></i>klimatologija (izhodišče)</span></div>';
@@ -175,9 +176,9 @@ CHART_JS = """<script>
     var groupW = plotW/models.length;
     var svg='<svg viewBox="0 0 '+W+' '+H+'" class="tnp-svg" preserveAspectRatio="xMidYMid meet">';
     svg += '<line x1="'+padL+'" y1="'+zero+'" x2="'+(W-padR)+'" y2="'+zero+'" stroke="rgba(255,255,255,.25)"/>';
-    svg += '<text x="'+(padL-6)+'" y="'+(zero+3)+'" text-anchor="end" font-size="9" fill="var(--muted)">0</text>';
-    svg += '<text x="'+(padL-6)+'" y="'+(y(maxAbs)+3)+'" text-anchor="end" font-size="9" fill="var(--muted)">+'+maxAbs.toFixed(1)+'</text>';
-    svg += '<text x="'+(padL-6)+'" y="'+(y(-maxAbs)+3)+'" text-anchor="end" font-size="9" fill="var(--muted)">-'+maxAbs.toFixed(1)+'</text>';
+    svg += '<text x="'+(padL-6)+'" y="'+(zero+3)+'" text-anchor="end" font-size="12" fill="var(--muted)">0</text>';
+    svg += '<text x="'+(padL-6)+'" y="'+(y(maxAbs)+3)+'" text-anchor="end" font-size="12" fill="var(--muted)">+'+dec(maxAbs)+'</text>';
+    svg += '<text x="'+(padL-6)+'" y="'+(y(-maxAbs)+3)+'" text-anchor="end" font-size="12" fill="var(--muted)">−'+dec(maxAbs)+'</text>';
     models.forEach(function(m,mi){
       var r=(data.results[m]||{})[1];
       var gx = padL + groupW*mi;
@@ -191,9 +192,9 @@ CHART_JS = """<script>
         var col = ki===0 ? "#38bdf8" : "#f59e0b";
         svg += '<rect x="'+bx+'" y="'+top+'" width="'+bw+'" height="'+Math.max(h,1)+'" fill="'+col+'" fill-opacity="'+(ki===0?0.9:0.9)+'"/>';
       });
-      svg += '<text x="'+(gx+groupW/2)+'" y="'+(H-26)+'" text-anchor="middle" font-size="9" fill="var(--muted)">'+esc(data.models[m])+'</text>';
+      svg += '<text x="'+(gx+groupW/2)+'" y="'+(H-26)+'" text-anchor="middle" font-size="12" fill="var(--muted)">'+esc(data.models[m])+'</text>';
     });
-    svg += '</svg>';
+    svg = '<div class="ok-graf" style="--gw:680px" tabindex="0" role="region" aria-label="Graf">' + svg + '</svg></div>';
     var legend = '<div class="tnp-legend"><span><i style="background:#38bdf8"></i>Tmax pristranskost</span>'+
       '<span><i style="background:#f59e0b"></i>Tmin pristranskost</span></div>';
     return '<div class="tnp-chart-title">Pristranskost pri D+1: precenjuje (+) / podcenjuje (-), °C</div>'
@@ -211,7 +212,7 @@ CHART_JS = """<script>
     var svg='<svg viewBox="0 0 '+W+' '+H+'" class="tnp-svg" preserveAspectRatio="xMidYMid meet">';
     [0,.25,.5,.75,1].forEach(function(v){
       svg += '<line x1="'+padL+'" y1="'+y(v)+'" x2="'+(W-padR)+'" y2="'+y(v)+'" stroke="rgba(255,255,255,.08)"/>';
-      svg += '<text x="'+(padL-6)+'" y="'+(y(v)+3)+'" text-anchor="end" font-size="9" fill="var(--muted)">'+Math.round(v*100)+'%</text>';
+      svg += '<text x="'+(padL-6)+'" y="'+(y(v)+3)+'" text-anchor="end" font-size="12" fill="var(--muted)">'+Math.round(v*100)+'%</text>';
     });
     var groupW = plotW/models.length;
     models.forEach(function(m,mi){
@@ -221,11 +222,11 @@ CHART_JS = """<script>
       var gx = padL + groupW*mi + (groupW-barW)/2;
       if (far!=null){
         svg += '<rect x="'+gx+'" y="'+y(far)+'" width="'+barW+'" height="'+(y(0)-y(far))+'" fill="'+COLORS[mi%COLORS.length]+'"/>';
-        svg += '<text x="'+(gx+barW/2)+'" y="'+(y(far)-4)+'" text-anchor="middle" font-size="9" fill="var(--muted)">'+Math.round(far*100)+'%</text>';
+        svg += '<text x="'+(gx+barW/2)+'" y="'+(y(far)-4)+'" text-anchor="middle" font-size="12" fill="var(--muted)">'+Math.round(far*100)+'%</text>';
       }
-      svg += '<text x="'+(gx+barW/2)+'" y="'+(H-24)+'" text-anchor="middle" font-size="9" fill="var(--muted)">'+esc(data.models[m])+'</text>';
+      svg += '<text x="'+(gx+barW/2)+'" y="'+(H-24)+'" text-anchor="middle" font-size="12" fill="var(--muted)">'+esc(data.models[m])+'</text>';
     });
-    svg += '</svg>';
+    svg = '<div class="ok-graf" style="--gw:680px" tabindex="0" role="region" aria-label="Graf">' + svg + '</svg></div>';
     return '<div class="tnp-chart-title">Delež lažnih alarmov za dež pri D+1 (prag ≥ 0,2 mm)</div>'
       + '<p class="tnp-chart-note">Kolikokrat je vir napovedal dež, pa ga ni bilo — od vseh primerov, ko je napovedal dež.</p>'
       + svg;

@@ -468,7 +468,7 @@ def page_shell(title, desc, canonical, head_extras, body_content, year=None, og_
     slogi = okvir_strani.v_glavi(znamka) if nov else CSS_LINKS
     telo = okvir_strani.telo(body_content, okvir, ozko, znamka) if nov else f"{HEADER}\n{body_content}"
     noga = footer_html(y).replace('<footer class="site-foot"', '<footer class="site-foot" id="noga"') if nov else footer_html(y)
-    return add_landmarks(f'''<!DOCTYPE html>
+    stran = add_landmarks(f'''<!DOCTYPE html>
 {okvir_strani.html_tag(znamka) if nov else '<html lang="sl">'}
 <head>
 {GTM_HEAD}
@@ -507,6 +507,10 @@ def page_shell(title, desc, canonical, head_extras, body_content, year=None, og_
 {app_bottomnav(_active_tab_for(canonical))}
 {okvir_strani.skripta() + chr(10) if nov else ""}</body>
 </html>''')
+    if nov:
+        return stran
+    from strani_okvir import prevleci   # tu, ker strani_okvir prek blog_okvir uvozi to datoteko
+    return prevleci(stran, canonical)
 
 def write_page(rel_path, html, force=False):
     full_path = os.path.join(ROOT, rel_path)
@@ -3535,9 +3539,9 @@ def gen_month_climatology(hist, sitemap_urls):
   </table>
   </div>'''
 
-        frost_line = (f" Povprečno je v tem mesecu <strong>{avg_frost:.1f} dni z zmrzaljo</strong>."
+        frost_line = (f" Povprečno je v tem mesecu <strong>{f"{avg_frost:.1f}".replace(".", ",")} dni z zmrzaljo</strong>."
                       if avg_frost >= 0.3 else "")
-        hot_line = (f" Vročih dni (nad 30 °C) je povprečno <strong>{avg_hot:.1f}</strong>."
+        hot_line = (f" Vročih dni (nad 30 °C) je povprečno <strong>{f"{avg_hot:.1f}".replace(".", ",")}</strong>."
                     if avg_hot >= 0.3 else "")
 
         intro = f'''  <p class="archive-intro"><strong>{MES_NOM[m].capitalize()}</strong> v
