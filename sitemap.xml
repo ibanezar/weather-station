@@ -261,7 +261,7 @@
   </url>
   <url>
     <loc>https://meteorec.si/zima/poraba-drv/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
@@ -291,7 +291,7 @@
   </url>
   <url>
     <loc>https://meteorec.si/dolzina-dneva/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
@@ -321,25 +321,25 @@
   </url>
   <url>
     <loc>https://meteorec.si/sinopticna/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://meteorec.si/stratosfera/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://meteorec.si/indeksi/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://meteorec.si/prah/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
@@ -387,7 +387,7 @@
   </url>
   <url>
     <loc>https://meteorec.si/biovreme/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
@@ -543,7 +543,7 @@
   </url>
   <url>
     <loc>https://meteorec.si/trendi/</loc>
-    <lastmod>2026-08-17</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -779,7 +779,7 @@
   </url>
   <url>
     <loc>https://meteorec.si/blog/zima-2026-2027-el-nino-napoved.html</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://meteorec.si/og/zima-2026-2027-el-nino-napoved.jpg</image:loc></image:image>
@@ -2384,7 +2384,7 @@
   </url>
   <url>
     <loc>https://meteorec.si/snezak/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
