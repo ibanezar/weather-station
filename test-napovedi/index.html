@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sl">
+<html lang="sl" class="okvir" data-theme="dark">
 <head>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N2B38HHG');</script>
@@ -40,18 +40,24 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Dataset","@id":"https://meteorec.si/test-napovedi/#dataset","name":"Test napovedi — primerjava modelov proti postaji IREICA1","description":"Dnevna primerjava napovedi ECMWF, ECMWF AIFS, ICON, GFS, ARPEGE, best_match, ARSO in Yr/MET Norway z dejansko meritvijo postaje IREICA1, po vodilnem času D+1..D+7.","url":"https://meteorec.si/test-napovedi/","inLanguage":"sl","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","creator":{"@id":"https://meteorec.si/#person"},"includedInDataCatalog":{"@id":"https://meteorec.si/#localbusiness","name":"Meteorec — Meteorološka postaja Rečica ob Savinji","url":"https://meteorec.si/"},"spatialCoverage":{"@type":"Place","name":"Rečica ob Savinji","sameAs":["https://www.wikidata.org/wiki/Q969326","https://en.wikipedia.org/wiki/Re%C4%8Dica_ob_Savinji"],"geo":{"@type":"GeoCoordinates","latitude":46.325779,"longitude":14.921137,"elevation":366}},"variableMeasured":[{"@type":"PropertyValue","name":"Razrešeni dnevi","value":943,"unitText":"dni"}],"distribution":{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://meteorec.si/test-napovedi/podatki.csv"}}
 </script>
+<script src="/okvir/zacni.js?v=bc06e2f9"></script>
+<link rel="preload" href="/fonts/Inter-latin-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Inter-sl-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css?v=c490d62a">
+<link rel="stylesheet" href="/blog/blog.css?v=38d95cf0">
+<link rel="stylesheet" href="/vreme/vreme.css?v=f1d1e0ef">
+<link rel="stylesheet" href="/okvir/okvir.css?v=12582e6d">
+<link rel="stylesheet" href="/okvir/strani.css?v=81b19906">
 <style>
 .tnp-chart-block{margin:1.6rem 0}
-.tnp-chart-title{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.06em;
-  text-transform:uppercase;color:var(--cyan,#38bdf8);opacity:.85;margin-bottom:.3rem}
+.tnp-chart-title{font-family:var(--pisava,Inter,sans-serif);font-size:12px;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--cyan,var(--x-38bdf8,#38bdf8));opacity:.85;margin-bottom:.3rem}
 .tnp-chart-note{font-size:.85rem;color:var(--muted);margin:.2rem 0 .5rem}
 .tnp-svg{width:100%;height:auto;display:block}
 .tnp-legend{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:.4rem;font-size:.8rem;color:var(--muted)}
 .tnp-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:.3rem;vertical-align:middle}
 </style>
-<link rel="stylesheet" href="/fonts/fonts.css?v=c490d62a">
-<link rel="stylesheet" href="/blog/blog.css?v=38d95cf0">
-<link rel="stylesheet" href="/vreme/vreme.css?v=f1d1e0ef">
+<style id="barve">html.okvir:not([data-theme=dark]){--x-34d399:#006f4d;--x-38bdf8:#05698f;--x-a78bfa:#6d4eb7;--x-ef4444:#c5081f;--x-f472b6:#ad2f77;--x-f59e0b:#895602;--x-f87171:#b12f37;--x-ffffff-250:rgba(28,42,34,0.287);--x-ffffff-80:rgba(28,42,34,0.092)}</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Preskoči na vsebino</a>
@@ -59,41 +65,36 @@
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N2B38HHG"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-<div id="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="blob b5"></div></div>
 <div class="wrap">
-  <header class="site-head">
-    <a class="brand" href="/">
-      <img class="brand-logo" src="/logo.svg" alt="" width="42" height="42">
-      <span class="brand-name">Meteo<em>rec</em></span>
-    </a>
-    <nav class="site-nav">
-      <a href="/">Vreme v živo</a>
-      <a href="/blog/">Blog</a>
-      <a href="/vreme/">Arhiv</a>
-    </nav>
+  <header class="ok-glava">
+    <div class="ok-gl1">
+      <a class="ok-znak" href="/"><img src="/logo.svg" alt="" width="46" height="46"><span>Meteorec</span></a>
+      <details class="ok-meni"><summary><svg class="ok-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg><span>Meni</span></summary><div class="ok-meni-s"><a href="/blog/">Blog</a><a href="/vreme/">Arhiv</a><a href="/o-postaji.html">O postaji</a></div></details>
+      <a class="ok-gumb o ok-izd" href="/gobarska-napoved/" title="MeteoGobar: gobarska napoved" aria-label="MeteoGobar: gobarska napoved"><img src="/gobarska-napoved/logo-gobar.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="https://crnivec.si/" title="Črnivec: razmere na prelazu" aria-label="Črnivec: razmere na prelazu"><img src="/crnivec-brand/favicon.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="/zima/" title="MeteoZima: zimsko vreme" aria-label="MeteoZima: zimsko vreme"><img src="/zima/logo-zima.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="/snegofili/" title="Snegofili: sneg po Alpah" aria-label="Snegofili: sneg po Alpah"><img src="/snegofili/brand/favicon.svg" alt="" width="24" height="24"></a>
+      <button type="button" class="ok-gumb o" id="theme-btn" title="Preklopi temo" aria-label="Preklopi temo"><svg class="ok-ic ok-sonce" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="ok-ic ok-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+    <nav class="tab-nav-wrap" aria-label="Razdelki strani" data-razdelek="data"><div class="tab-cap"><a href="/">Zdaj</a><a href="/#tab-forecast2">Napoved</a><a href="/#tab-storm">Nevihte</a><a id="tab-vse" class="active" href="#noga">Vse<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a></div><div class="tab-nav" id="tab-nav"><a class="tab-btn" href="/">Zdaj</a><a class="tab-btn" href="/#tab-forecast2">Napoved<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/#tab-mtr">MTR</a><a class="tab-btn" href="/nevihte/">Nevihte<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/vreme-zgornja-savinjska-dolina/">Kraji<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/sezona/">Okolje<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn dd-active" href="/podatki/">Podatki<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/sola/">Skupnost<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a></div></nav>
   </header>
-  <main id="main-content">
-  <nav class="crumbs" aria-label="Drobtine">
+<main id="main-content">
+<div class="ok-vrh pod">
+<nav class="crumbs" aria-label="Drobtine">
     <a href="/">Meteorec</a> › <span aria-current="page">Test napovedi</span>
   </nav>
-  <div class="stn-badge"><span></span> IREICA1 · Rečica ob Savinji</div>
-  <h1 class="page-title">Test napovedi — kateri model najbolje napove vreme v Zgornji Savinjski dolini?</h1>
-  <p class="post-meta">Pet virov vs. dejanska meritev IREICA1 · 943 razrešenih dni · 2026-12-29</p>
-  <p class="archive-intro"><strong>Na kratko:</strong> v vzorcu 943 razrešenih dni ima pri napovedi za jutri (D+1) za Rečico ob Savinji najmanjšo povprečno napako najvišje temperature <strong>ICON</strong> (±1,4 °C), najnižje pa <strong>ICON</strong> (±1,5 °C). Za primerjavo: ugibanje po dolgoletnem povprečju za ta koledarski dan zgreši za ±3,4 °C (Tmax) in ±2,7 °C (Tmin). Vsi modeli imajo najvišjo temperaturo v povprečju pod, najnižjo pa nad meritvijo: dnevnega razpona dna doline (jasne noči, hladen zrak) ne ujamejo. <span class="muted-note">Posodobljeno: 29. decembra 2026.</span></p>
-
-  <div class="stat-grid">
-    <div class="stat-card c-temp"><div class="sc-label">ICON</div><div class="sc-val">±1,4</div><div class="sc-sub">°C, D+1 Tmax MAE · Tmin ±1,5 °C</div></div>
-    <div class="stat-card c-temp"><div class="sc-label">Best Match</div><div class="sc-val">±1,4</div><div class="sc-sub">°C, D+1 Tmax MAE · Tmin ±1,5 °C</div></div>
-    <div class="stat-card c-temp"><div class="sc-label">ARPEGE</div><div class="sc-val">±1,9</div><div class="sc-sub">°C, D+1 Tmax MAE · Tmin ±3,3 °C</div></div>
-    <div class="stat-card c-temp"><div class="sc-label">GFS</div><div class="sc-val">±2,0</div><div class="sc-sub">°C, D+1 Tmax MAE · Tmin ±3,0 °C</div></div>
-    <div class="stat-card c-temp"><div class="sc-label">ECMWF AIFS</div><div class="sc-val">±2,0</div><div class="sc-sub">°C, D+1 Tmax MAE · Tmin ±2,6 °C</div></div>
-    <div class="stat-card c-temp"><div class="sc-label">ECMWF IFS</div><div class="sc-val">±2,2</div><div class="sc-sub">°C, D+1 Tmax MAE · Tmin ±2,0 °C</div></div>
-  </div>
-  <div id="tnp-charts">Grafi se nalagajo …</div>
-  <h2 id="prelom">Po katerem dnevu napoved ni več boljša od klimatologije?</h2>
+<h1>Test napovedi — kateri model najbolje napove vreme v Zgornji Savinjski dolini?</h1>
+<div><p class="ok-kaj">Najmanjša povprečna napaka za jutri: ICON</p><div class="ok-velika">±1,4<small>°C</small></div><div class="ok-cipi"><span class="ok-cip"><span>D+1 Tmax MAE · Tmin ±1,5 °C</span></span></div></div>
+<div><p class="ok-odg"><strong>Na kratko:</strong> v vzorcu 943 razrešenih dni ima pri napovedi za jutri (D+1) za Rečico ob Savinji najmanjšo povprečno napako najvišje temperature <strong>ICON</strong> (±1,4 °C), najnižje pa <strong>ICON</strong> (±1,5 °C).</p></div>
+</div>
+<div class="ok-mr n5"><div class="ok-k"><div class="ok-oz"><i style="--a:var(--c-accent)"><svg class="ok-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></i>Best Match</div><div class="ok-vr">±1,4<small>°C</small></div><p class="ok-pj">D+1 Tmax MAE · Tmin ±1,5 °C</p></div>
+<div class="ok-k"><div class="ok-oz"><i style="--a:var(--c-accent)"><svg class="ok-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></i>ARPEGE</div><div class="ok-vr">±1,9<small>°C</small></div><p class="ok-pj">D+1 Tmax MAE · Tmin ±3,3 °C</p></div>
+<div class="ok-k"><div class="ok-oz"><i style="--a:var(--c-accent)"><svg class="ok-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></i>GFS</div><div class="ok-vr">±2,0<small>°C</small></div><p class="ok-pj">D+1 Tmax MAE · Tmin ±3,0 °C</p></div>
+<div class="ok-k"><div class="ok-oz"><i style="--a:var(--c-accent)"><svg class="ok-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></i>ECMWF AIFS</div><div class="ok-vr">±2,0<small>°C</small></div><p class="ok-pj">D+1 Tmax MAE · Tmin ±2,6 °C</p></div>
+<div class="ok-k"><div class="ok-oz"><i style="--a:var(--c-accent)"><svg class="ok-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></i>ECMWF IFS</div><div class="ok-vr">±2,2<small>°C</small></div><p class="ok-pj">D+1 Tmax MAE · Tmin ±2,0 °C</p></div></div>
+<div class="ok-st"><section class="ok-k"><p class="archive-intro">Za primerjavo: ugibanje po dolgoletnem povprečju za ta koledarski dan zgreši za ±3,4 °C (Tmax) in ±2,7 °C (Tmin). Vsi modeli imajo najvišjo temperaturo v povprečju pod, najnižjo pa nad meritvijo: dnevnega razpona dna doline (jasne noči, hladen zrak) ne ujamejo. <span class="muted-note">Posodobljeno: 29. decembra 2026.</span></p>
+  <div id="tnp-charts">Grafi se nalagajo …</div></section>
+<section class="ok-k"><h2 id="prelom">Po katerem dnevu napoved ni več boljša od klimatologije?</h2>
   <p class="archive-intro">Skill = 1 − MAE<sub>model</sub> / MAE<sub>klimatologija</sub>. Vrednost 0 pomeni, da je napoved enakovredna ugibanju dolgoletnega povprečja za ta koledarski dan (±3,4 °C za Tmax, izračunano iz cele postajne zgodovine). V tem vzorcu (D+1..D+7) noben od šestih virov te meje ne doseže — vsi ostanejo pred klimatologijo tudi teden vnaprej, čeprav razlika pada z vsakim dnem.</p>
-  <p class="archive-intro"><strong>Persistenca</strong> ("jutri bo tako kot danes") doseže Tmax MAE ±2,6 °C, Tmin ±2,1 °C — preprosta primerjava poleg klimatologije, brez modela.</p>
-  <h2>Natančnost po vodilnem času (Tmax MAE, °C)</h2>
+  <p class="archive-intro"><strong>Persistenca</strong> ("jutri bo tako kot danes") doseže Tmax MAE ±2,6 °C, Tmin ±2,1 °C — preprosta primerjava poleg klimatologije, brez modela.</p></section>
+<section class="ok-k"><h2>Natančnost po vodilnem času (Tmax MAE, °C)</h2>
   <div class="table-scroll" tabindex="0"><table class="stats">
     <tr><th>Vodilni čas</th><th>ECMWF IFS</th><th>ICON</th><th>GFS</th><th>ARPEGE</th><th>Best Match</th><th>ECMWF AIFS</th></tr>
     <tr><th>D+1</th><td>±2,2 °C</td><td>±1,4 °C</td><td>±2,0 °C</td><td>±1,9 °C</td><td>±1,4 °C</td><td>±2,0 °C</td></tr>
@@ -103,8 +104,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <tr><th>D+5</th><td>±2,4 °C</td><td>±2,6 °C</td><td>±2,4 °C</td><td>—</td><td>±2,6 °C</td><td>±2,3 °C</td></tr>
     <tr><th>D+6</th><td>±2,9 °C</td><td>±2,8 °C</td><td>±2,6 °C</td><td>—</td><td>±2,8 °C</td><td>±2,6 °C</td></tr>
     <tr><th>D+7</th><td>±3,0 °C</td><td>—</td><td>±2,8 °C</td><td>—</td><td>±2,8 °C</td><td>±2,9 °C</td></tr>
-  </table></div>
-  <h2 id="padavine">Padavine: kateri vir najbolje ujame dež?</h2>
+  </table></div></section>
+<section class="ok-k"><h2 id="padavine">Padavine: kateri vir najbolje ujame dež?</h2>
   <p class="archive-intro">Napoved dežja ocenjujemo kot da/ne: ali je dan prejel vsaj izbrano količino padavin po meritvi IREICA1. <strong>CSI</strong> (kritični indeks uspeha) je delež pravilnih napovedi dežja med vsemi dnevi, ko je dež bil ali ga je vir napovedal; 1 je popolna napoved, 0 pomeni, da ni zadel nobenega. Ker kaznuje zgrešene dneve in lažne alarme hkrati, ni mogoče zmagati s tem, da vir napoveduje dež vsak dan. Najboljša vrednost v vrstici je odebeljena.</p>
   <p class="archive-intro">Pri napovedi za jutri (D+1) so si viri blizu: za mokri dan je CSI med 0,55 in 0,57, za izdaten dež (≥ 5 mm) med 0,51 in 0,57. Tako majhne razlike pri tem vzorcu niso zanesljive. Pri D+7 je pri izdatnem dežu v prednosti ECMWF AIFS (CSI 0,31 proti 0,19–0,25), a napoveduje tudi več dežja, kot ga pade (razmerje napovedanih in izmerjenih mokrih dni nad 1). Dež v dolini je krajevni pojav, mreža modela pa ga prikaže povprečen čez celico, zato so vsi viri zmerni.</p>
   <div class="tnp-chart-title">Dan z dežjem: vsaj 0,2 mm (CSI)</div>
@@ -129,10 +130,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <tr><th>D+6</th><td>0,28</td><td>0,25</td><td>0,23</td><td>—</td><td>0,25</td><td><strong>0,38</strong></td></tr>
     <tr><th>D+7</th><td>0,25</td><td>—</td><td>0,19</td><td>—</td><td>0,20</td><td><strong>0,31</strong></td></tr>
   </table></div>
-  <p class="muted-note">Primerjava proti meritvi IREICA1, 943 razrešenih dni; pri ECMWF AIFS je vzorec krajši (675 dni). Dni z izdatnim dežjem je bistveno manj kot dni z dežjem nasploh, zato so vrednosti za 5 mm manj zanesljive. ARSO in Yr tu nista vključena: beležimo ju šele od uvedbe strani, zato imata za padavine premalo dni. Vir napovedi ARSO: Agencija Republike Slovenije za okolje (ARSO).</p>
-  <h2>ARSO, Yr (MET Norway) — sprotno beleženi viri</h2>
-  <p class="archive-intro">Brez arhiva za nazaj, zato krajša zgodovina: ARSO: 854 razrešenih napovedi; Yr (MET Norway): 847 razrešenih napovedi.</p>
-  <h2 id="ai-ansambli">AI modeli: Google WeatherNext 2 in 3 ter ECMWF AIFS</h2>
+  <p class="muted-note">Primerjava proti meritvi IREICA1, 943 razrešenih dni; pri ECMWF AIFS je vzorec krajši (675 dni). Dni z izdatnim dežjem je bistveno manj kot dni z dežjem nasploh, zato so vrednosti za 5 mm manj zanesljive. ARSO in Yr tu nista vključena: beležimo ju šele od uvedbe strani, zato imata za padavine premalo dni. Vir napovedi ARSO: Agencija Republike Slovenije za okolje (ARSO).</p></section>
+<section class="ok-k"><h2>ARSO, Yr (MET Norway) — sprotno beleženi viri</h2>
+  <p class="archive-intro">Brez arhiva za nazaj, zato krajša zgodovina: ARSO: 854 razrešenih napovedi; Yr (MET Norway): 847 razrešenih napovedi.</p></section>
+<section class="ok-k"><h2 id="ai-ansambli">AI modeli: Google WeatherNext 2 in 3 ter ECMWF AIFS</h2>
   <p class="archive-intro">AI ansambli — <strong>Google DeepMind WeatherNext 2</strong> (64 članov), <strong>ECMWF AIFS ENS</strong> (globalni) in <strong>ECMWF AIFS Europe</strong> (~31 km) — s povprečjem članov, ki ga izračuna Open-Meteo, ter <strong>Google WeatherNext 3</strong> (ansamblsko povprečje urnih vrednosti iz Googlove statistične zbirke, mreža 0,05° za temperaturo). Njihov arhiv preteklih napovedi se začne šele 14. avgusta 2026, zato niso v glavni tabeli zgoraj: primerjamo jih ločeno, v vsaki vrstici na <strong>istih dneh</strong> kot ECMWF AIFS (en tek), ECMWF IFS in Best Match. WeatherNext 2 in ECMWF AIFS tečejo v šesturnih korakih, zato dnevni vrh in minimum vzamemo iz interpoliranih vrednosti — to jih na dnu doline dodatno stane. WeatherNext 3 ima urne vrednosti.</p>
   <div class="table-scroll" tabindex="0"><table class="stats">
     <tr><th>Vodilni čas</th><th>Google WeatherNext 2</th><th>ECMWF AIFS ENS</th><th>ECMWF AIFS Europe</th><th>Google WeatherNext 3</th><th>ECMWF AIFS</th><th>ECMWF IFS</th><th>Best Match</th><th>Dni</th></tr>
@@ -146,8 +147,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </table></div>
   <p class="archive-intro">Pristranskost dnevnega maksimuma pri D+1: Google WeatherNext 2 −2,3 °C; ECMWF AIFS ENS −2,1 °C; ECMWF AIFS Europe −2,1 °C; Google WeatherNext 3 −0,9 °C (− pomeni, da model dan napove prehladno).</p>
   <p class="archive-intro">Pristranskost jutranjega minimuma pri D+1: Google WeatherNext 2 +1,3 °C; ECMWF AIFS ENS +0,8 °C; ECMWF AIFS Europe +0,8 °C; Google WeatherNext 3 +1,2 °C (+ pomeni, da model noč napove pretoplo).</p>
-  <p class="muted-note">Tmax MAE, °C. Vzorec je kratek (137 dni, jesen) in zato ni končna sodba; tabela raste vsak dan. Vir: Google DeepMind WeatherNext 2 in ECMWF AIFS prek Open-Meteo, CC BY 4.0. Google WeatherNext 3: © 2024–2026 Google LLC (Google DeepMind, WeatherNext Data), licenca <a href="https://creativecommons.org/licenses/by/4.0/" style="color:var(--blue)">CC BY 4.0</a>; <strong>eksperimentalni podatki, ki jih Google ni validiral za rabo v praksi</strong>. Spremenjeno: dnevna vrednost je največ oziroma najmanj ansamblskega povprečja urnih vrednosti v eni celici 0,05° (46,30° S / 14,90° V, dno doline), vodilni čas šteje od teka ob 00 UTC; uporabljeni so samo teki, katerih dnevi so že mimo.</p>
-  <h2>Metodologija</h2>
+  <p class="muted-note">Tmax MAE, °C. Vzorec je kratek (137 dni, jesen) in zato ni končna sodba; tabela raste vsak dan. Vir: Google DeepMind WeatherNext 2 in ECMWF AIFS prek Open-Meteo, CC BY 4.0. Google WeatherNext 3: © 2024–2026 Google LLC (Google DeepMind, WeatherNext Data), licenca <a href="https://creativecommons.org/licenses/by/4.0/" style="color:var(--blue)">CC BY 4.0</a>; <strong>eksperimentalni podatki, ki jih Google ni validiral za rabo v praksi</strong>. Spremenjeno: dnevna vrednost je največ oziroma najmanj ansamblskega povprečja urnih vrednosti v eni celici 0,05° (46,30° S / 14,90° V, dno doline), vodilni čas šteje od teka ob 00 UTC; uporabljeni so samo teki, katerih dnevi so že mimo.</p></section>
+<section class="ok-k"><h2>Metodologija</h2>
   <p class="archive-intro">Rezultat velja <strong>izključno za Zgornjo Savinjsko dolino</strong> (postaja IREICA1,
   Rečica ob Savinji) — dno ozke alpske doline, kjer se ponoči nabira hladen zrak in podnevi sonce dolino hitro
   segreje. To ni splošna ocena teh modelov za Slovenijo ali kjerkoli drugje.</p>
@@ -160,35 +161,37 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   postajne zgodovine (2019–danes). <strong>Persistenca</strong>: "jutri bo tako kot danes" (dejanska včerajšnja
   vrednost). Obe izhodišči merita, koliko modeli dejansko prispevajo nad preprosto ugibanje.</p>
   <p class="archive-intro">Kontrola kakovosti meritev: uporabljeni so samo dnevi z veljavno meritvijo prave
-  postaje (ne modelska rezerva), fizikalno smiselno vrednostjo (Tmax≥Tmin, -25..45 °C). Urno preverjanje
+  postaje (ne modelska rezerva), fizikalno smiselno vrednostjo (Tmax≥Tmin, −25..45 °C). Urno preverjanje
   "&gt;10 % manjkajočih ur" in "zataknjen senzor &gt;6h" na tem arhivu ni izvedljivo — Ecowitt API vrne polno
   urno ločljivost le za zadnjih ~90 dni, starejši dnevi so na strežniku že podvzorčeni. Graf "pristranskost po
   urah dneva" iz prvotnega načrta zato nadomešča primerjava Tmax- in Tmin-pristranskosti zgoraj, ki isto zgodbo
   (spregledana nočna inverzija) pove brez potrebe po urnem arhivu napovedi vseh šestih virov.</p>
   <p class="archive-intro">V besedilu namenoma ne uporabljamo besede "laže" — modeli se motijo, precenjujejo ali
-  podcenjujejo, ne lažejo; napaka izvira iz fizike in ločljivosti, ne iz namena.</p>
-  <h2>Surovi podatki</h2>
+  podcenjujejo, ne lažejo; napaka izvira iz fizike in ločljivosti, ne iz namena.</p></section>
+<section class="ok-k"><h2>Surovi podatki</h2>
   <p class="archive-intro">Celoten podatkovni niz (napoved vsakega vira, dejanska meritev, napaka) je javno na
   voljo za prenos: <a href="/test-napovedi/podatki.csv" style="color:var(--blue)">podatki.csv</a>
   (37569 vrstic, licenca CC BY 4.0 — pri uporabi navedi vir). Viri: Open-Meteo (previous-runs-api.open-meteo.com),
-  ARSO (vreme.arso.gov.si), Yr/MET Norway (api.met.no), meritve postaje IREICA1.</p>
-  <h2>Pogosta vprašanja</h2>
+  ARSO (vreme.arso.gov.si), Yr/MET Norway (api.met.no), meritve postaje IREICA1.</p></section></div>
+<div class="ok-dvoje ok-konec"><div><h2>Pogosta vprašanja</h2>
   <div class="faq">
     <details><summary>Kateri vremenski model je najbolj natančen za Zgornjo Savinjsko dolino?</summary><p>Pri napovedi za jutri (D+1) ima v tem vzorcu (943 dni) najnižjo povprečno napako ICON. Razlike med viri se z vodilnim časom (D+2, D+3, …) spreminjajo — glej tabelo po vodilnem času zgoraj.</p></details>
     <details><summary>Kateri model najbolje napove padavine v Rečici?</summary><p>Pri napovedi za jutri so si viri po CSI zelo blizu in zanesljivega zmagovalca ni; za napoved čez nekaj dni je pri izdatnem dežju v prednosti AI model ECMWF AIFS, ki pa pogosteje napove dež, kot ga pade. Natančne vrednosti so v razdelku Padavine zgoraj.</p></details>
     <details><summary>Kaj pomeni skill score?</summary><p>1 minus razmerje med povprečno napako modela in povprečno napako klimatologije (dolgoletnega povprečja za ta koledarski dan). 0 pomeni, da napoved ni boljša od ugibanja povprečja; 1 bi pomenil popolno napoved.</p></details>
     <details><summary>Zakaj moja vremenska aplikacija kaže drugo številko kot postaja?</summary><p>Večina aplikacij uporablja model best_match ali podoben globalni model na mreži, ki naše ozke doline ne razloči — mreža vidi pobočje, ne dna doline. Ta stran meri prav to razliko.</p></details>
     <details><summary>Od kdaj tečejo podatki?</summary><p>Napovedi Open-Meteo (šest modelov) so na voljo za nazaj vse od 26. maja 2024 (Open-Meteo Previous Runs API arhivira toliko nazaj); izjema je ECMWF AIFS (AI model), ki ga ECMWF poganja šele od februarja 2025, zato ima krajši vzorec in je zanj število razrešenih dni nižje. ARSO in Yr/MET Norway nimata arhiva preteklih napovedi, zato ju beležimo sproti od dneva, ko je ta stran nastala.</p></details>
-  </div>
-  <a class="back-link" href="/">← Nazaj na trenutno vreme</a>
+  </div></div>
+<div><a class="back-link" href="/">← Nazaj na trenutno vreme</a>
+  <p class="muted-note">Pet virov vs. dejanska meritev IREICA1 · 943 razrešenih dni · 2026-12-29</p></div></div>
 <script>
 (function(){
   var wrap = document.getElementById("tnp-charts");
   if (!wrap) return;
-  var COLORS = ["#38bdf8", "#f59e0b", "#34d399", "#f472b6", "#a78bfa", "#ef4444"];
+  var COLORS = ["var(--x-38bdf8,#38bdf8)", "var(--x-f59e0b,#f59e0b)", "var(--x-34d399,#34d399)", "var(--x-f472b6,#f472b6)", "var(--x-a78bfa,#a78bfa)", "var(--x-ef4444,#ef4444)"];
 
   function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 
+  function dec(v){ return v.toFixed(1).replace('.', ','); }
   function maeChart(data){
     var models = Object.keys(data.models);
     var leads = [1,2,3,4,5,6,7];
@@ -206,18 +209,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var svg='<svg viewBox="0 0 '+W+' '+H+'" class="tnp-svg" preserveAspectRatio="xMidYMid meet">';
     [0,1,2,3,4].forEach(function(i){
       var v = maxMae*i/4;
-      svg += '<line x1="'+padL+'" y1="'+y(v)+'" x2="'+(W-padR)+'" y2="'+y(v)+'" stroke="rgba(255,255,255,.08)"/>';
-      svg += '<text x="'+(padL-6)+'" y="'+(y(v)+3)+'" text-anchor="end" font-size="9" fill="var(--muted)">'+v.toFixed(1)+'</text>';
+      svg += '<line x1="'+padL+'" y1="'+y(v)+'" x2="'+(W-padR)+'" y2="'+y(v)+'" stroke="var(--x-ffffff-80,rgba(255,255,255,.08))"/>';
+      svg += '<text x="'+(padL-6)+'" y="'+(y(v)+3)+'" text-anchor="end" font-size="12" fill="var(--muted)">'+dec(v)+'</text>';
     });
     leads.forEach(function(l){
-      svg += '<text x="'+x(l)+'" y="'+(H-8)+'" text-anchor="middle" font-size="9" fill="var(--muted)">D+'+l+'</text>';
+      svg += '<text x="'+x(l)+'" y="'+(H-8)+'" text-anchor="middle" font-size="12" fill="var(--muted)">D+'+l+'</text>';
     });
     // klimatologija -- vodoravna referencna crta
     var climoMae = data.climatology.tmax.mae;
     if (climoMae != null){
       svg += '<line x1="'+padL+'" y1="'+y(climoMae)+'" x2="'+(W-padR)+'" y2="'+y(climoMae)+
-        '" stroke="#f87171" stroke-width="1.5" stroke-dasharray="5,4"/>';
-      svg += '<text x="'+(W-padR)+'" y="'+(y(climoMae)-4)+'" text-anchor="end" font-size="9" fill="#f87171">klimatologija ('+climoMae.toFixed(1)+')</text>';
+        '" stroke="var(--x-f87171,#f87171)" stroke-width="1.5" stroke-dasharray="5,4"/>';
+      svg += '<text x="'+(W-padR)+'" y="'+(y(climoMae)-4)+'" text-anchor="end" font-size="12" fill="var(--x-f87171,#f87171)">klimatologija ('+dec(climoMae)+')</text>';
     }
     models.forEach(function(m,mi){
       var pts=[];
@@ -233,10 +236,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         if(r && r.tmax && r.tmax.mae!=null) svg += '<circle cx="'+x(l)+'" cy="'+y(r.tmax.mae)+'" r="2.6" fill="'+col+'"/>';
       });
     });
-    svg += '</svg>';
+    svg = '<div class="ok-graf" style="--gw:680px" tabindex="0" role="region" aria-label="Graf">' + svg + '</svg></div>';
     var legend = '<div class="tnp-legend">';
     models.forEach(function(m,mi){ legend += '<span><i style="background:'+COLORS[mi%COLORS.length]+'"></i>'+esc(data.models[m])+'</span>'; });
-    legend += '<span><i style="background:#f87171"></i>klimatologija (izhodišče)</span></div>';
+    legend += '<span><i style="background:var(--x-f87171,#f87171)"></i>klimatologija (izhodišče)</span></div>';
     return '<div class="tnp-chart-title">MAE najvišje temperature glede na vodilni čas</div>' + svg + legend;
   }
 
@@ -254,10 +257,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var zero = y(0);
     var groupW = plotW/models.length;
     var svg='<svg viewBox="0 0 '+W+' '+H+'" class="tnp-svg" preserveAspectRatio="xMidYMid meet">';
-    svg += '<line x1="'+padL+'" y1="'+zero+'" x2="'+(W-padR)+'" y2="'+zero+'" stroke="rgba(255,255,255,.25)"/>';
-    svg += '<text x="'+(padL-6)+'" y="'+(zero+3)+'" text-anchor="end" font-size="9" fill="var(--muted)">0</text>';
-    svg += '<text x="'+(padL-6)+'" y="'+(y(maxAbs)+3)+'" text-anchor="end" font-size="9" fill="var(--muted)">+'+maxAbs.toFixed(1)+'</text>';
-    svg += '<text x="'+(padL-6)+'" y="'+(y(-maxAbs)+3)+'" text-anchor="end" font-size="9" fill="var(--muted)">-'+maxAbs.toFixed(1)+'</text>';
+    svg += '<line x1="'+padL+'" y1="'+zero+'" x2="'+(W-padR)+'" y2="'+zero+'" stroke="var(--x-ffffff-250,rgba(255,255,255,.25))"/>';
+    svg += '<text x="'+(padL-6)+'" y="'+(zero+3)+'" text-anchor="end" font-size="12" fill="var(--muted)">0</text>';
+    svg += '<text x="'+(padL-6)+'" y="'+(y(maxAbs)+3)+'" text-anchor="end" font-size="12" fill="var(--muted)">+'+dec(maxAbs)+'</text>';
+    svg += '<text x="'+(padL-6)+'" y="'+(y(-maxAbs)+3)+'" text-anchor="end" font-size="12" fill="var(--muted)">−'+dec(maxAbs)+'</text>';
     models.forEach(function(m,mi){
       var r=(data.results[m]||{})[1];
       var gx = padL + groupW*mi;
@@ -268,14 +271,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         var bx = gx + groupW*0.18 + ki*bw*1.15;
         var by0 = zero, by1 = y(b);
         var top = Math.min(by0,by1), h = Math.abs(by1-by0);
-        var col = ki===0 ? "#38bdf8" : "#f59e0b";
+        var col = ki===0 ? "var(--x-38bdf8,#38bdf8)" : "var(--x-f59e0b,#f59e0b)";
         svg += '<rect x="'+bx+'" y="'+top+'" width="'+bw+'" height="'+Math.max(h,1)+'" fill="'+col+'" fill-opacity="'+(ki===0?0.9:0.9)+'"/>';
       });
-      svg += '<text x="'+(gx+groupW/2)+'" y="'+(H-26)+'" text-anchor="middle" font-size="9" fill="var(--muted)">'+esc(data.models[m])+'</text>';
+      svg += '<text x="'+(gx+groupW/2)+'" y="'+(H-26)+'" text-anchor="middle" font-size="12" fill="var(--muted)">'+esc(data.models[m])+'</text>';
     });
-    svg += '</svg>';
-    var legend = '<div class="tnp-legend"><span><i style="background:#38bdf8"></i>Tmax pristranskost</span>'+
-      '<span><i style="background:#f59e0b"></i>Tmin pristranskost</span></div>';
+    svg = '<div class="ok-graf" style="--gw:680px" tabindex="0" role="region" aria-label="Graf">' + svg + '</svg></div>';
+    var legend = '<div class="tnp-legend"><span><i style="background:var(--x-38bdf8,#38bdf8)"></i>Tmax pristranskost</span>'+
+      '<span><i style="background:var(--x-f59e0b,#f59e0b)"></i>Tmin pristranskost</span></div>';
     return '<div class="tnp-chart-title">Pristranskost pri D+1: precenjuje (+) / podcenjuje (-), °C</div>'
       + '<p class="tnp-chart-note">Model, ki precenjuje Tmin (topel steber čez noč) in podcenjuje Tmax (hladen podnevi), '
       + 'ni ujel temperaturne inverzije na dnu doline — točno signatura, ki jo lokalna postaja lovi, model na mreži pa ne.</p>'
@@ -290,8 +293,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     function y(v){ return padT + plotH*(1-Math.max(0,Math.min(1,v))); }
     var svg='<svg viewBox="0 0 '+W+' '+H+'" class="tnp-svg" preserveAspectRatio="xMidYMid meet">';
     [0,.25,.5,.75,1].forEach(function(v){
-      svg += '<line x1="'+padL+'" y1="'+y(v)+'" x2="'+(W-padR)+'" y2="'+y(v)+'" stroke="rgba(255,255,255,.08)"/>';
-      svg += '<text x="'+(padL-6)+'" y="'+(y(v)+3)+'" text-anchor="end" font-size="9" fill="var(--muted)">'+Math.round(v*100)+'%</text>';
+      svg += '<line x1="'+padL+'" y1="'+y(v)+'" x2="'+(W-padR)+'" y2="'+y(v)+'" stroke="var(--x-ffffff-80,rgba(255,255,255,.08))"/>';
+      svg += '<text x="'+(padL-6)+'" y="'+(y(v)+3)+'" text-anchor="end" font-size="12" fill="var(--muted)">'+Math.round(v*100)+'%</text>';
     });
     var groupW = plotW/models.length;
     models.forEach(function(m,mi){
@@ -301,11 +304,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       var gx = padL + groupW*mi + (groupW-barW)/2;
       if (far!=null){
         svg += '<rect x="'+gx+'" y="'+y(far)+'" width="'+barW+'" height="'+(y(0)-y(far))+'" fill="'+COLORS[mi%COLORS.length]+'"/>';
-        svg += '<text x="'+(gx+barW/2)+'" y="'+(y(far)-4)+'" text-anchor="middle" font-size="9" fill="var(--muted)">'+Math.round(far*100)+'%</text>';
+        svg += '<text x="'+(gx+barW/2)+'" y="'+(y(far)-4)+'" text-anchor="middle" font-size="12" fill="var(--muted)">'+Math.round(far*100)+'%</text>';
       }
-      svg += '<text x="'+(gx+barW/2)+'" y="'+(H-24)+'" text-anchor="middle" font-size="9" fill="var(--muted)">'+esc(data.models[m])+'</text>';
+      svg += '<text x="'+(gx+barW/2)+'" y="'+(H-24)+'" text-anchor="middle" font-size="12" fill="var(--muted)">'+esc(data.models[m])+'</text>';
     });
-    svg += '</svg>';
+    svg = '<div class="ok-graf" style="--gw:680px" tabindex="0" role="region" aria-label="Graf">' + svg + '</svg></div>';
     return '<div class="tnp-chart-title">Delež lažnih alarmov za dež pri D+1 (prag ≥ 0,2 mm)</div>'
       + '<p class="tnp-chart-note">Kolikokrat je vir napovedal dež, pa ga ni bilo — od vseh primerov, ko je napovedal dež.</p>'
       + svg;
@@ -321,12 +324,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     .catch(function(){ wrap.innerHTML = '<div class="gp-msg">Grafi trenutno niso na voljo.</div>'; });
 })();
 </script>
-  </main>
-  <footer class="site-foot">
+</main>
+  <footer class="site-foot" id="noga">
     <span>© 2026 Meteorec · Rečica ob Savinji</span>
     <span><a href="/">Vreme v živo</a> · <a href="/blog/">Blog</a> · <a href="/vreme/">Arhiv</a> · <a href="/vreme/mesec/">Po mesecih</a> · <a href="/podatki/">Podatki</a> · <a href="/vreme-recica-ob-savinji/">Vreme Rečica ob Savinji</a> · <a href="/vreme-zgornja-savinjska-dolina/">Vreme Zgornja Savinjska dolina</a> · <a href="/tocnost-napovedi/">Točnost napovedi</a></span>
   </footer>
 </div>
 <nav class="app-bottomnav" aria-label="Glavna navigacija"><a href="/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11 12 4l8 7v7a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-7Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>Domov</a><a href="/klima/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13 4.5a1.5 1.5 0 0 0-3 0v9.6a3.5 3.5 0 1 0 3 0V4.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="11.5" cy="17.5" r="1.3" fill="currentColor"/></svg></span>Klima</a><a href="/rekord/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 4h10v4a5 5 0 0 1-5 5 5 5 0 0 1-5-5V4Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M5 5H3v2a3 3 0 0 0 3 3M19 5h2v2a3 3 0 0 1-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M10 13.5v2.5h4v-2.5M8.5 20h7l-1-2.5h-5L8.5 20Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>Rekordi</a><a href="/trendi/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 16.5 10 10l3.5 3.5L20 6.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 6.5H20v5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Trendi</a><a href="/blog/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H17a2 2 0 0 1 2 2v14.5a.5.5 0 0 1-.7.46L15 18.5H6.5A1.5 1.5 0 0 1 5 17V4.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="8" y1="8" x2="15" y2="8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><line x1="8" y1="11.5" x2="13" y2="11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>Blog</a><a href="/vreme/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3.5" y="5" width="17" height="4" rx="1" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 9.5V18a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V9.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="10" y1="13" x2="14" y2="13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>Arhiv</a><a href="/gobarska-napoved/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11.5C4 7.36 7.58 4 12 4s8 3.36 8 7.5c0 .83-.9 1.5-2 1.5H6c-1.1 0-2-.67-2-1.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 13v3.7a2.5 2.5 0 0 0 5 0V13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Gobe</a><a href="/o-postaji.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="8.25" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="8.3" r="1" fill="currentColor"/><line x1="12" y1="11" x2="12" y2="16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>O postaji</a></nav>
+<script src="/okvir/okvir.js?v=db84b6e0" defer></script>
 </body>
 </html>

@@ -18,6 +18,8 @@ on:
       - 'tools/test_okvir.py'
       - 'tools/test_blog_okvir.py'
       - 'tools/blog_okvir.py'
+      - 'tools/test_strani_okvir.py'
+      - 'tools/strani_okvir.py'
       - 'tools/generate_seo_pages.py'
       - 'style.css'
       - 'blog/blog.css'
@@ -81,6 +83,8 @@ on:
       - 'tools/test_okvir.py'
       - 'tools/test_blog_okvir.py'
       - 'tools/blog_okvir.py'
+      - 'tools/test_strani_okvir.py'
+      - 'tools/strani_okvir.py'
       - 'tools/generate_seo_pages.py'
       - 'app.js'
       - 'style.css'
@@ -173,6 +177,9 @@ jobs:
 
       - name: Blog v skupnem okviru
         run: python3 tools/test_blog_okvir.py
+
+      - name: Preostale podstrani v okviru
+        run: python3 tools/test_strani_okvir.py
       - name: Megla na naslovnici (vlaga jo nakaže, podnevi odloči kamera)
         run: python3 tools/test_megla_kamera.py
       - name: Preverjanje povezav (hosti, ki zavračajo robote, niso mrtvi)

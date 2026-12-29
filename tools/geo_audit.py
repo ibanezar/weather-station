@@ -113,6 +113,7 @@ def check_jsonld_validity(problems):
 def check_faq_consistency(problems):
     for path in all_html_files():
         html = read(path)
+        vidno = html.replace("\u2212", "-")   # pravi minus na strani in vezaj v shemi sta isto besedilo
         for block in LDJSON_RE.findall(html):
             if '"FAQPage"' not in block:
                 continue
@@ -126,11 +127,11 @@ def check_faq_consistency(problems):
                     qname = (q.get("name") or "").strip()
                     answer = q.get("acceptedAnswer") or {}
                     atext = (answer.get("text") or "").strip()
-                    if qname and qname not in html:
+                    if qname and qname.replace("\u2212", "-") not in vidno:
                         problems.append(
                             f"FAQ SHEMA BREZ VIDNE VSEBINE: {rel(path)} — "
                             f"vprašanje ni v vidnem HTML: \"{qname[:70]}\"")
-                    if atext and atext not in html:
+                    if atext and atext.replace("\u2212", "-") not in vidno:
                         problems.append(
                             f"FAQ SHEMA BREZ VIDNE VSEBINE: {rel(path)} — "
                             f"odgovor ni v vidnem HTML (vprašanje: \"{qname[:40]}\")")

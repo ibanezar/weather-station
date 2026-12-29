@@ -242,7 +242,12 @@ EMOJI = {"❄": "snowflake", "🌡": "thermometer", "🚗": "map", "📚": "book
          "🔥": "flame", "🏛": "shield", "🚨": "bell", "📍": "map-pin", "🧭": "compass", "🛰": "satellite", "🌩": "cloud-lightning", "🌬": "wind", "⚡": "zap", "🗺": "map",
          "📋": "clipboard-list", "📤": "share-2", "🏔": "mountain", "💧": "droplet", "🚒": "droplets", "🧯": "flask-conical", "⬆": "trending-up", "⏱": "timer", "📞": "smartphone",
          "🧮": "scale", "🛟": "shield", "📷": "camera", "👇": None, "✅": "circle-check", "🚫": "circle-x", "ℹ": "info", "🌧": "cloud-rain", "💨": "wind", "🏆": "trophy", "📈": "trending-up",
-         "🔴": "--s3", "🟠": "--s2", "🟡": "--s1", "🟢": "--s0", "⚪": "--muted", "🔵": "--blue", "🌪": "tornado", "🎯": "target", "📅": "calendar", "🔎": "search", "📝": "clipboard-list"}
+         "🔴": "--s3", "🟠": "--s2", "🟡": "--s1", "🟢": "--s0", "⚪": "--muted", "🔵": "--blue", "🌪": "tornado", "🎯": "target", "📅": "calendar", "🔎": "search", "📝": "clipboard-list",
+         "💡": "lightbulb", "🌿": "leaf", "🔗": "link", "📖": "book-open", "🌾": "wheat", "🫁": "heart-pulse", "🌦": "cloud-drizzle", "🌱": "sprout", "⛅": "cloud-sun", "🌤": "cloud-sun",
+         "🌀": "refresh-cw", "🪂": "plane", "🌳": "tree-palm", "🌲": "tree-pine", "🌺": "flower", "🌍": "globe", "🏥": "pill", "🎉": "sprout", "🌽": "wheat", "🥔": "leafy-green", "💦": "droplets",
+         "🫧": "droplets", "🌊": "waves", "⛈": "cloud-lightning", "🚿": "cloud-rain", "🫚": "droplet", "🧊": "snowflake", "🌨": "snowflake", "🌥": "cloud-sun", "💥": "cloud-lightning", "✂": "wind",
+         "🦅": "wind", "📏": "ruler", "🤔": "thermometer", "🔄": "rotate-cw", "🎈": "trending-up", "📉": "trending-down", "🥶": "thermometer-snowflake", "🕶": "sun", "🌅": "sunrise", "🪞": "sun",
+         "🏙": "house", "🩺": "heart-pulse", "🔭": "telescope", "🧠": "brain", "🦴": "users", "🐕": "footprints", "🚴": "compass", "🇸🇮": None, "🇸": None, "🇮": None}
 _MINUS = re.compile(r"(^|[\s(~>])-(?=\d)")
 _EMO = re.compile("([\U0001F000-\U0001FAFF\u2139\u23f1\u2600-\u27bf\u2b06])\ufe0f?( ?)")
 

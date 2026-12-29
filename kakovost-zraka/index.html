@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sl">
+<html lang="sl" class="okvir" data-theme="dark">
 <head>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N2B38HHG');</script>
@@ -34,18 +34,24 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Meteorec","item":"https://meteorec.si/"},{"@type":"ListItem","position":2,"name":"Kakovost zraka"}]}
 </script>
+<script src="/okvir/zacni.js?v=bc06e2f9"></script>
+<link rel="preload" href="/fonts/Inter-latin-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Inter-sl-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css?v=c490d62a">
+<link rel="stylesheet" href="/blog/blog.css?v=38d95cf0">
+<link rel="stylesheet" href="/vreme/vreme.css?v=f1d1e0ef">
+<link rel="stylesheet" href="/okvir/okvir.css?v=12582e6d">
+<link rel="stylesheet" href="/okvir/strani.css?v=81b19906">
 <style>
 .aq-chart-block{margin:1.2rem 0 1.8rem}
-.aq-chart-title{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.06em;
-  text-transform:uppercase;color:var(--cyan,#22d3ee);opacity:.85;margin-bottom:.3rem}
+.aq-chart-title{font-family:var(--pisava,Inter,sans-serif);font-size:12px;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--cyan,var(--x-22d3ee,#22d3ee));opacity:.85;margin-bottom:.3rem}
 .aq-svg{width:100%;height:auto;display:block}
 .aq-legend{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:.5rem;font-size:.75rem;color:var(--muted)}
 .aq-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:.3rem;vertical-align:middle}
 .aq-heatmap td{text-align:center}
 </style>
-<link rel="stylesheet" href="/fonts/fonts.css?v=c490d62a">
-<link rel="stylesheet" href="/blog/blog.css?v=38d95cf0">
-<link rel="stylesheet" href="/vreme/vreme.css?v=f1d1e0ef">
+<style id="barve">html.okvir:not([data-theme=dark]){--x-059669:#026f4d;--x-22d3ee:#056a78;--x-65a30d:#416c07;--x-991b1b:#991b1b;--x-eab308:#7d5e00;--x-ef4444:#c5081f;--x-f97316:#a24704;--x-ffffff-80:rgba(28,42,34,0.092)}</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Preskoči na vsebino</a>
@@ -53,55 +59,35 @@
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N2B38HHG"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-<div id="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="blob b5"></div></div>
 <div class="wrap">
-  <header class="site-head">
-    <a class="brand" href="/">
-      <img class="brand-logo" src="/logo.svg" alt="" width="42" height="42">
-      <span class="brand-name">Meteo<em>rec</em></span>
-    </a>
-    <nav class="site-nav">
-      <a href="/">Vreme v živo</a>
-      <a href="/blog/">Blog</a>
-      <a href="/vreme/">Arhiv</a>
-    </nav>
+  <header class="ok-glava">
+    <div class="ok-gl1">
+      <a class="ok-znak" href="/"><img src="/logo.svg" alt="" width="46" height="46"><span>Meteorec</span></a>
+      <details class="ok-meni"><summary><svg class="ok-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg><span>Meni</span></summary><div class="ok-meni-s"><a href="/blog/">Blog</a><a href="/vreme/">Arhiv</a><a href="/o-postaji.html">O postaji</a></div></details>
+      <a class="ok-gumb o ok-izd" href="/gobarska-napoved/" title="MeteoGobar: gobarska napoved" aria-label="MeteoGobar: gobarska napoved"><img src="/gobarska-napoved/logo-gobar.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="https://crnivec.si/" title="Črnivec: razmere na prelazu" aria-label="Črnivec: razmere na prelazu"><img src="/crnivec-brand/favicon.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="/zima/" title="MeteoZima: zimsko vreme" aria-label="MeteoZima: zimsko vreme"><img src="/zima/logo-zima.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="/snegofili/" title="Snegofili: sneg po Alpah" aria-label="Snegofili: sneg po Alpah"><img src="/snegofili/brand/favicon.svg" alt="" width="24" height="24"></a>
+      <button type="button" class="ok-gumb o" id="theme-btn" title="Preklopi temo" aria-label="Preklopi temo"><svg class="ok-ic ok-sonce" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="ok-ic ok-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+    <nav class="tab-nav-wrap" aria-label="Razdelki strani" data-razdelek="okolje"><div class="tab-cap"><a href="/">Zdaj</a><a href="/#tab-forecast2">Napoved</a><a href="/#tab-storm">Nevihte</a><a id="tab-vse" class="active" href="#noga">Vse<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a></div><div class="tab-nav" id="tab-nav"><a class="tab-btn" href="/">Zdaj</a><a class="tab-btn" href="/#tab-forecast2">Napoved<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/#tab-mtr">MTR</a><a class="tab-btn" href="/nevihte/">Nevihte<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/vreme-zgornja-savinjska-dolina/">Kraji<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn dd-active" href="/sezona/">Okolje<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/podatki/">Podatki<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/sola/">Skupnost<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a></div></nav>
   </header>
-  <main id="main-content">
-  <nav class="crumbs" aria-label="Drobtine">
+<main id="main-content">
+<div class="ok-vrh pod">
+<nav class="crumbs" aria-label="Drobtine">
     <a href="/">Meteorec</a> › <span aria-current="page">Kakovost zraka</span>
   </nav>
-  <div class="stn-badge"><span></span> IREICA1 · Rečica ob Savinji</div>
-  <h1 class="page-title">Kakovost zraka in cvetni prah — Zgornja Savinjska dolina</h1>
-  <p class="post-meta">EU AQI, onesnaževala in pelodna napoved (Open-Meteo / CAMS Europe) · osvežuje se dnevno · 2026-12-29</p>
-  <p class="archive-intro">Trenutna kakovost zraka v Rečici ob Savinji je <strong>DOBRO</strong> (EU AQI 23) — sprejemljiv zrak, možni blagi vplivi na zelo občutljive posameznike. PM2,5 4,5 µg/m³, PM10 6 µg/m³ — nazadnje posodobljeno 2026-12-29.</p>
-  <div class="stat-grid">
-    <div class="stat-card c-up">
-      <div class="sc-label">EU AQI zdaj</div>
-      <div class="sc-val">23</div>
-      <div class="sc-sub">DOBRO</div>
-    </div>
-    <div class="stat-card c-temp">
-      <div class="sc-label">PM2,5</div>
-      <div class="sc-val">4,5</div>
-      <div class="sc-sub">µg/m³</div>
-    </div>
-    <div class="stat-card c-rain">
-      <div class="sc-label">PM10</div>
-      <div class="sc-val">6</div>
-      <div class="sc-sub">µg/m³</div>
-    </div>
-    <div class="stat-card c-down">
-      <div class="sc-label">Cvetni prah</div>
-      <div class="sc-val">nizka</div>
-      <div class="sc-sub">—</div>
-    </div>
-  </div>
-  <h2>EU AQI — naslednjih 5 dni</h2>
+<h1>Kakovost zraka in cvetni prah — Zgornja Savinjska dolina</h1>
+<div><p class="ok-kaj">EU AQI zdaj</p><div class="ok-velika">23</div><div class="ok-cipi"><span class="ok-cip"><span>DOBRO</span></span></div></div>
+<div><p class="ok-odg">Trenutna kakovost zraka v Rečici ob Savinji je <strong>DOBRO</strong> (EU AQI 23) — sprejemljiv zrak, možni blagi vplivi na zelo občutljive posameznike.</p></div>
+</div>
+<div class="ok-mr n3"><div class="ok-k"><div class="ok-oz"><i style="--a:var(--c-accent)"><svg class="ok-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 17H7"/><path d="M17 21H9"/></svg></i>PM2,5</div><div class="ok-vr">4,5<small>µg/m³</small></div></div>
+<div class="ok-k"><div class="ok-oz"><i style="--a:var(--c-accent)"><svg class="ok-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 17H7"/><path d="M17 21H9"/></svg></i>PM10</div><div class="ok-vr">6<small>µg/m³</small></div></div>
+<div class="ok-k"><div class="ok-oz"><i style="--a:var(--c-accent)"><svg class="ok-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5"/><path d="M12 7.5V9"/><path d="M7.5 12H9"/><path d="M16.5 12H15"/><path d="M12 16.5V15"/><path d="m8 8 1.88 1.88"/><path d="M14.12 9.88 16 8"/><path d="m8 16 1.88-1.88"/><path d="M14.12 14.12 16 16"/></svg></i>Cvetni prah</div><div class="ok-vr">nizka</div><p class="ok-pj">—</p></div></div>
+<div class="ok-st"><section class="ok-k"><p class="archive-intro">PM2,5 4,5 µg/m³, PM10 6 µg/m³ — nazadnje posodobljeno 2026-12-29.</p></section>
+<section class="ok-k"><h2>EU AQI — naslednjih 5 dni</h2>
   <p class="archive-intro">Najvišji dnevni EU AQI (worst-case ura tistega dne) — pove, kdaj bo teden zraka najslabši, ne le kakšen je zdaj.</p>
   <div class="aq-chart-block" id="aq-chart-outlook">
-  <svg viewBox="0 0 640 200" class="aq-svg" preserveAspectRatio="xMidYMid meet"><line x1="28" y1="174.0" x2="626" y2="174.0" stroke="rgba(255,255,255,.08)"/><line x1="28" y1="134.5" x2="626" y2="134.5" stroke="rgba(255,255,255,.08)"/><line x1="28" y1="95.0" x2="626" y2="95.0" stroke="rgba(255,255,255,.08)"/><line x1="28" y1="55.5" x2="626" y2="55.5" stroke="rgba(255,255,255,.08)"/><line x1="28" y1="16.0" x2="626" y2="16.0" stroke="rgba(255,255,255,.08)"/><rect x="54.9" y="39.7" width="65.8" height="134.3" fill="#eab308" rx="3"/><text x="87.8" y="33.7" text-anchor="middle" font-size="10" font-weight="700" fill="#eab308">43</text><text x="87.8" y="192" text-anchor="middle" font-size="9" fill="var(--muted)">Danes</text><rect x="174.5" y="49.1" width="65.8" height="124.9" fill="#65a30d" rx="3"/><text x="207.4" y="43.1" text-anchor="middle" font-size="10" font-weight="700" fill="#65a30d">40</text><text x="207.4" y="192" text-anchor="middle" font-size="9" fill="var(--muted)">Jutri</text><rect x="294.1" y="92.8" width="65.8" height="81.2" fill="#65a30d" rx="3"/><text x="327.0" y="86.8" text-anchor="middle" font-size="10" font-weight="700" fill="#65a30d">26</text><text x="327.0" y="192" text-anchor="middle" font-size="9" fill="var(--muted)">čet</text><rect x="413.7" y="36.6" width="65.8" height="137.4" fill="#eab308" rx="3"/><text x="446.6" y="30.6" text-anchor="middle" font-size="10" font-weight="700" fill="#eab308">44</text><text x="446.6" y="192" text-anchor="middle" font-size="9" fill="var(--muted)">pet</text><rect x="533.3" y="99.1" width="65.8" height="74.9" fill="#65a30d" rx="3"/><text x="566.2" y="93.1" text-anchor="middle" font-size="10" font-weight="700" fill="#65a30d">24</text><text x="566.2" y="192" text-anchor="middle" font-size="9" fill="var(--muted)">sob</text></svg><div class="aq-legend"><span><i style="background:#059669"></i>odlično</span><span><i style="background:#65a30d"></i>dobro</span><span><i style="background:#eab308"></i>zmerno</span><span><i style="background:#f97316"></i>slabo</span><span><i style="background:#ef4444"></i>zelo slabo</span><span><i style="background:#991b1b"></i>nevzdržno</span></div>
-  </div>
-  <h2>Onesnaževala — trenutne vrednosti glede na mejne</h2>
+  <div class="ok-graf" tabindex="0" role="region" aria-label="Graf" style="--gw:853px"><svg viewBox="0 0 640 200" class="aq-svg" preserveAspectRatio="xMidYMid meet"><line x1="28" y1="174.0" x2="626" y2="174.0" stroke="var(--x-ffffff-80,rgba(255,255,255,.08))"/><line x1="28" y1="134.5" x2="626" y2="134.5" stroke="var(--x-ffffff-80,rgba(255,255,255,.08))"/><line x1="28" y1="95.0" x2="626" y2="95.0" stroke="var(--x-ffffff-80,rgba(255,255,255,.08))"/><line x1="28" y1="55.5" x2="626" y2="55.5" stroke="var(--x-ffffff-80,rgba(255,255,255,.08))"/><line x1="28" y1="16.0" x2="626" y2="16.0" stroke="var(--x-ffffff-80,rgba(255,255,255,.08))"/><rect x="54.9" y="39.7" width="65.8" height="134.3" fill="var(--x-eab308,#eab308)" rx="3"/><text x="87.8" y="33.7" text-anchor="middle" font-size="10" font-weight="700" fill="var(--x-eab308,#eab308)">43</text><text x="87.8" y="192" text-anchor="middle" font-size="9" fill="var(--muted)">Danes</text><rect x="174.5" y="49.1" width="65.8" height="124.9" fill="var(--x-65a30d,#65a30d)" rx="3"/><text x="207.4" y="43.1" text-anchor="middle" font-size="10" font-weight="700" fill="var(--x-65a30d,#65a30d)">40</text><text x="207.4" y="192" text-anchor="middle" font-size="9" fill="var(--muted)">Jutri</text><rect x="294.1" y="92.8" width="65.8" height="81.2" fill="var(--x-65a30d,#65a30d)" rx="3"/><text x="327.0" y="86.8" text-anchor="middle" font-size="10" font-weight="700" fill="var(--x-65a30d,#65a30d)">26</text><text x="327.0" y="192" text-anchor="middle" font-size="9" fill="var(--muted)">čet</text><rect x="413.7" y="36.6" width="65.8" height="137.4" fill="var(--x-eab308,#eab308)" rx="3"/><text x="446.6" y="30.6" text-anchor="middle" font-size="10" font-weight="700" fill="var(--x-eab308,#eab308)">44</text><text x="446.6" y="192" text-anchor="middle" font-size="9" fill="var(--muted)">pet</text><rect x="533.3" y="99.1" width="65.8" height="74.9" fill="var(--x-65a30d,#65a30d)" rx="3"/><text x="566.2" y="93.1" text-anchor="middle" font-size="10" font-weight="700" fill="var(--x-65a30d,#65a30d)">24</text><text x="566.2" y="192" text-anchor="middle" font-size="9" fill="var(--muted)">sob</text></svg></div><div class="aq-legend"><span><i style="background:var(--x-059669,#059669)"></i>odlično</span><span><i style="background:var(--x-65a30d,#65a30d)"></i>dobro</span><span><i style="background:var(--x-eab308,#eab308)"></i>zmerno</span><span><i style="background:var(--x-f97316,#f97316)"></i>slabo</span><span><i style="background:var(--x-ef4444,#ef4444)"></i>zelo slabo</span><span><i style="background:var(--x-991b1b,#991b1b)"></i>nevzdržno</span></div>
+  </div></section>
+<section class="ok-k"><h2>Onesnaževala — trenutne vrednosti glede na mejne</h2>
   <div class="tbl-x" tabindex="0"><table class="stats">
       <tr><th>PM2,5</th><td>4,5 µg/m³ — dobro <span class="muted-note" style="margin:0;display:inline">(Dnevna meja: WHO 15 µg/m³ / EU 25 µg/m³)</span></td></tr>
       <tr><th>PM10</th><td>6,5 µg/m³ — dobro <span class="muted-note" style="margin:0;display:inline">(Dnevna meja EU: 50 µg/m³)</span></td></tr>
@@ -111,50 +97,52 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <tr><th>CO</th><td>0,2 mg/m³ — dobro <span class="muted-note" style="margin:0;display:inline">(8-urna meja EU: 10 mg/m³)</span></td></tr>
       <tr><th>Prah (dust)</th><td>0,0 µg/m³ — — <span class="muted-note" style="margin:0;display:inline">(Saharski prah + lokalni viri)</span></td></tr>
       <tr><th>NH₃</th><td>0,8 µg/m³ — — <span class="muted-note" style="margin:0;display:inline">(Kmetijsko onesnaževalo)</span></td></tr>
-  </table></div>
-  <h2>Cvetni prah — 5-dnevna napoved</h2>
+  </table></div></section>
+<section class="ok-k"><h2>Cvetni prah — 5-dnevna napoved</h2>
   <p class="archive-intro">Ocena tveganja po vrsti cvetnega prahu za naslednjih 5 dni. Vir: Copernicus CAMS Europe. Sezonska razpoložljivost je odvisna od biološke aktivnosti rastlin.</p>
   <div class="table-scroll" tabindex="0"><table class="stats aq-heatmap">
     <tr><th></th><th>Danes</th><th>Jutri</th><th>čet</th><th>pet</th><th>sob</th></tr>
-    <tr><th>🌾 Trave</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-    <tr><th>🌳 Breza</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-    <tr><th>🌲 Jelša</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-    <tr><th>🌿 Pelin</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-    <tr><th>🌺 Ambrozija</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-  </table></div>
-  <h2>Zdravstvena priporočila</h2>
+    <tr><th><svg class="ok-ic vr" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 22 16 8"/><path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4Z"/><path d="M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z"/><path d="M15.47 13.47 17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z"/><path d="M19.47 9.47 21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z"/></svg> Trave</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+    <tr><th><svg class="ok-ic vr" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 8c0-2.76-2.46-5-5.5-5S2 5.24 2 8h2l1-1 1 1h4"/><path d="M13 7.14A5.82 5.82 0 0 1 16.5 6c3.04 0 5.5 2.24 5.5 5h-3l-1-1-1 1h-3"/><path d="M5.89 9.71c-2.15 2.15-2.3 5.47-.35 7.43l4.24-4.25.7-.7.71-.71 2.12-2.12c-1.95-1.96-5.27-1.8-7.42.35"/><path d="M11 15.5c.5 2.5-.17 4.5-1 6.5h4c2-5.5-.5-12-1-14"/></svg> Breza</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+    <tr><th><svg class="ok-ic vr" viewBox="0 0 24 24" aria-hidden="true"><path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z"/><path d="M12 22v-3"/></svg> Jelša</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+    <tr><th><svg class="ok-ic vr" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 20a10 10 0 0010-10 25.9 25.9 0 00-1.04-7.281 1 1 0 00-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0011 20"/><path d="M2 21a5 5 0 012.911-4.544C7.613 15.212 8.351 15.24 11 13"/></svg> Pelin</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+    <tr><th><svg class="ok-ic vr" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5"/><path d="M12 7.5V9"/><path d="M7.5 12H9"/><path d="M16.5 12H15"/><path d="M12 16.5V15"/><path d="m8 8 1.88 1.88"/><path d="M14.12 9.88 16 8"/><path d="m8 16 1.88-1.88"/><path d="M14.12 14.12 16 16"/></svg> Ambrozija</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+  </table></div></section>
+<section class="ok-k"><h2>Zdravstvena priporočila</h2>
   <ul>
-    <li>🟡 Sprejemljiva kakovost zraka. Zelo občutljivi (npr. s hudo astmo) naj se izogibajo večjim naporom.</li>
+    <li><i class="ok-pika" style="--c:var(--s1)"></i> Sprejemljiva kakovost zraka. Zelo občutljivi (npr. s hudo astmo) naj se izogibajo večjim naporom.</li>
   </ul>
   <div class="card" style="margin-bottom:1rem">
-    <div class="clabel">🔗 Viri podatkov o kakovosti zraka</div>
+    <div class="clabel"><svg class="ok-ic vr" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> Viri podatkov o kakovosti zraka</div>
     <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.65rem">
-      <a href="https://www.arso.gov.si/zrak/" target="_blank" rel="noopener" class="mtn-avk-link">🇸🇮 ARSO — kakovost zraka</a>
-      <a href="https://aqicn.org/city/celje/" target="_blank" rel="noopener" class="mtn-avk-link">🌍 AQICN — Celje</a>
-      <a href="https://atmosphere.copernicus.eu/" target="_blank" rel="noopener" class="mtn-avk-link">🛰 Copernicus CAMS</a>
-      <a href="https://www.who.int/news-room/fact-sheets/detail/ambient-(outdoor)-air-quality-and-health" target="_blank" rel="noopener" class="mtn-avk-link">🏥 WHO — smernice</a>
+      <a href="https://www.arso.gov.si/zrak/" target="_blank" rel="noopener" class="mtn-avk-link">ARSO — kakovost zraka</a>
+      <a href="https://aqicn.org/city/celje/" target="_blank" rel="noopener" class="mtn-avk-link"><svg class="ok-ic vr" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg> AQICN — Celje</a>
+      <a href="https://atmosphere.copernicus.eu/" target="_blank" rel="noopener" class="mtn-avk-link"><svg class="ok-ic vr" viewBox="0 0 24 24" aria-hidden="true"><path d="m13.5 6.5-3.148-3.148a1.205 1.205 0 0 0-1.704 0L6.352 5.648a1.205 1.205 0 0 0 0 1.704L9.5 10.5"/><path d="M16.5 7.5 19 5"/><path d="m17.5 10.5 3.148 3.148a1.205 1.205 0 0 1 0 1.704l-2.296 2.296a1.205 1.205 0 0 1-1.704 0L13.5 14.5"/><path d="M9 21a6 6 0 0 0-6-6"/><path d="M9.352 10.648a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l4.296-4.296a1.205 1.205 0 0 0 0-1.704l-2.296-2.296a1.205 1.205 0 0 0-1.704 0z"/></svg> Copernicus CAMS</a>
+      <a href="https://www.who.int/news-room/fact-sheets/detail/ambient-(outdoor)-air-quality-and-health" target="_blank" rel="noopener" class="mtn-avk-link"><svg class="ok-ic vr" viewBox="0 0 24 24" aria-hidden="true"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg> WHO — smernice</a>
     </div>
-  </div>
-  <h2>Pogosta vprašanja</h2>
+  </div></section></div>
+<div class="ok-dvoje ok-konec"><div><h2>Pogosta vprašanja</h2>
   <div class="faq">
     <details><summary>Kakšna je danes kakovost zraka v Rečici ob Savinji?</summary><p>Trenutni EU AQI je 23 (dobro). PM2,5 znaša 4,5 µg/m³, PM10 6 µg/m³.</p></details>
     <details><summary>Kaj pomeni EU AQI?</summary><p>EU AQI (European Air Quality Index) je lestvica od 0 do prek 100, ki združuje koncentracije PM2,5, PM10, ozona in NO₂ v eno število: 0–20 odlično, 21–40 dobro, 41–60 zmerno, 61–80 slabo, 81–100 zelo slabo, nad 100 nevzdržno.</p></details>
     <details><summary>Kje v Sloveniji je cvetni prah trenutno najbolj problematičen?</summary><p>Podatki na tej strani so za Zgornjo Savinjsko dolino; trenutno prevladujoč cvetni prah je v nizkih koncentracijah. Za druge regije Slovenije glej ARSO ali specializirane pelodne napovedi.</p></details>
     <details><summary>Kdaj je kakovost zraka v Savinjski dolini najslabša?</summary><p>Kot v drugih alpskih dolinah je zrak najslabši pozimi ob temperaturnih inverzijah, ko se onesnaževala (predvsem PM10 iz kurjenja na trda goriva) zadržujejo na dnu doline zaradi omejenega prezračevanja.</p></details>
-  </div>
-  <div style="margin-bottom:1rem">
-    <a href="/astma/" class="mtn-avk-link">🫁 Vreme in astma — tveganje za 5 dni →</a>
-    <a href="/biovreme/" class="mtn-avk-link">📖 Biovreme — kako se kakovost zraka pozna pri počutju →</a>
+  </div></div>
+<div><div style="margin-bottom:1rem">
+    <a href="/astma/" class="mtn-avk-link"><svg class="ok-ic vr" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/><path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg> Vreme in astma — tveganje za 5 dni →</a>
+    <a href="/biovreme/" class="mtn-avk-link"><svg class="ok-ic vr" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/></svg> Biovreme — kako se kakovost zraka pozna pri počutju →</a>
   </div>
   <p class="muted-note">Model uporablja iste vhodne podatke (Open-Meteo Air Quality API, CAMS Europe) kot živi
   pripomoček na <a href="/">naslovni strani Meteorec</a> (zavihek »Zrak«).</p>
   <a class="back-link" href="/">← Nazaj na trenutno vreme</a>
-  </main>
-  <footer class="site-foot">
+  <p class="muted-note">EU AQI, onesnaževala in pelodna napoved (Open-Meteo / CAMS Europe) · osvežuje se dnevno · 2026-12-29</p></div></div>
+</main>
+  <footer class="site-foot" id="noga">
     <span>© 2026 Meteorec · Rečica ob Savinji</span>
     <span><a href="/">Vreme v živo</a> · <a href="/blog/">Blog</a> · <a href="/vreme/">Arhiv</a> · <a href="/vreme/mesec/">Po mesecih</a> · <a href="/podatki/">Podatki</a> · <a href="/vreme-recica-ob-savinji/">Vreme Rečica ob Savinji</a> · <a href="/vreme-zgornja-savinjska-dolina/">Vreme Zgornja Savinjska dolina</a> · <a href="/tocnost-napovedi/">Točnost napovedi</a></span>
   </footer>
 </div>
 <nav class="app-bottomnav" aria-label="Glavna navigacija"><a href="/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11 12 4l8 7v7a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-7Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>Domov</a><a href="/klima/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13 4.5a1.5 1.5 0 0 0-3 0v9.6a3.5 3.5 0 1 0 3 0V4.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="11.5" cy="17.5" r="1.3" fill="currentColor"/></svg></span>Klima</a><a href="/rekord/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 4h10v4a5 5 0 0 1-5 5 5 5 0 0 1-5-5V4Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M5 5H3v2a3 3 0 0 0 3 3M19 5h2v2a3 3 0 0 1-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M10 13.5v2.5h4v-2.5M8.5 20h7l-1-2.5h-5L8.5 20Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>Rekordi</a><a href="/trendi/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 16.5 10 10l3.5 3.5L20 6.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 6.5H20v5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Trendi</a><a href="/blog/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H17a2 2 0 0 1 2 2v14.5a.5.5 0 0 1-.7.46L15 18.5H6.5A1.5 1.5 0 0 1 5 17V4.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="8" y1="8" x2="15" y2="8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><line x1="8" y1="11.5" x2="13" y2="11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>Blog</a><a href="/vreme/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3.5" y="5" width="17" height="4" rx="1" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 9.5V18a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V9.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="10" y1="13" x2="14" y2="13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>Arhiv</a><a href="/gobarska-napoved/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11.5C4 7.36 7.58 4 12 4s8 3.36 8 7.5c0 .83-.9 1.5-2 1.5H6c-1.1 0-2-.67-2-1.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 13v3.7a2.5 2.5 0 0 0 5 0V13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Gobe</a><a href="/o-postaji.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="8.25" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="8.3" r="1" fill="currentColor"/><line x1="12" y1="11" x2="12" y2="16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>O postaji</a></nav>
+<script src="/okvir/okvir.js?v=db84b6e0" defer></script>
 </body>
 </html>

@@ -46,6 +46,7 @@ ASSETS = [
     "okvir/okvir.css",
     "okvir/gobe.css",
     "okvir/clanek.css",
+    "okvir/strani.css",
     "okvir/clanek.js",
     "okvir/zacni.js",
     "okvir/okvir.js",

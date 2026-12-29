@@ -114,7 +114,7 @@ check(bool(tm) and len(tm.group(1)) <= 70, f"naslov ni predolg ({len(tm.group(1)
 check(bool(dm) and len(dm.group(1)) <= 160, f"opis ≤ 160 znakov ({len(dm.group(1)) if dm else '?'})")
 check("Vir: Agencija Republike Slovenije za okolje" in html, "navedba vira ARSO")
 check("snega ne meri" in html, "stran pove, da IREICA1 snega ne meri")
-check("ARSO · GORNJI GRAD" in html and "IREICA1 · REČICA" not in html, "hero ne pripiše meritve naši postaji")
+check(all(f'"ok-cip"><span>{x}<' in html for x in ("ARSO", "Gornji Grad")) and '"ok-cip"><span>Postaja IREICA1' not in html, "hero ne pripiše meritve naši postaji")
 check("Luknja v podatkih" in html and "1. novembra 2026" in html and "11. novembra 2026" in html,
       "luknja je izpisana z datumi")
 check("glej luknjo spodaj" in html and "podatkih sezone" in (dm.group(1) if dm else ""),

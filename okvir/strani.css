@@ -1,0 +1,31 @@
+/* Podstrani v skupnem okviru (tools/strani_okvir.py), ki niso arhiv: dogodki, slovar, »vreme za …« in posamezne strani. */
+/* »vreme za …« (tools/day_score_common.py) in astma: podlage in besedilo iz okvirja, barve stopenj ostanejo iz strani */
+html.okvir :is(.dv-viz,.as-viz){--dv-surface:transparent;--dv-ink:var(--text);--dv-ink2:var(--muted);--dv-grid:var(--card-border);--as-surface:transparent;--as-ink:var(--text);--as-ink2:var(--muted);--as-grid:var(--card-border)}
+.okvir .ok-vrh+:is(.dv-viz,.as-viz){margin-top:0}
+.okvir :is(.dv-hero,.as-hero){margin:0;padding:0;border:0;border-radius:0;background:none;gap:.6rem 1.6rem}
+.okvir :is(.dv-gauge,.as-gauge){overflow:visible;max-width:300px;margin:0 auto}
+.okvir :is(.dv-card,.as-card){margin:.7rem 0 0;padding:0;border:0;background:none}
+.okvir :is(.dv-days,.as-days){margin:.9rem 0 0}
+.okvir :is(.dv-day,.as-day){border-radius:var(--r-md);padding:.7rem .8rem .8rem}
+.okvir :is(.dv-day,.as-day) h3{letter-spacing:0;text-transform:none;font-size:.875rem;font-weight:600}
+.okvir :is(.dv-day,.as-day) ul{padding-left:0;list-style:none;font-size:.8125rem;line-height:1.45}.okvir :is(.dv-day,.as-day) li+li{margin-top:.3rem}
+.okvir .ov-alert{margin:0;padding:0;border:0}
+/* grafi s fiksno risbo: na telefonu se pomikajo vstran, da besedilo ostane berljivo */
+.ok-graf{overflow-x:auto;margin-top:.5rem}.ok-graf>svg{display:block;width:100%;min-width:var(--gw);height:auto}
+.okvir .ok-k :is(.agro-chart-block,.aq-chart-block,.pad-chart-block){margin:.7rem 0 0;padding:0;border:0;background:none}
+.okvir .tnp-chart-title{margin:1.2rem 0 .3rem;font:600 .9375rem/1.4 var(--pisava,'Inter','Inter Fallback',sans-serif);letter-spacing:0;text-transform:none;color:var(--text)}
+.okvir .frost-hero{border-radius:var(--r-md)}.okvir .frost-hero .fh-cat{font-family:inherit;letter-spacing:-.01em}
+.okvir .stats:not(.day-table) thead~tbody th,.okvir .stats:has(thead):not(.day-table) tr>:first-child{min-width:4.9rem}
+.okvir .bio-t td{min-width:9rem;white-space:normal!important}
+@container (max-width:480px){.okvir .ok-k table :is(td,th){padding-left:0;padding-right:.45rem;font-size:.8125rem}}
+.okvir .stats:not(:has(thead)) td+td{padding-left:.7rem}
+/* seznam dogodkov: na širokem zaslonu v stolpcih */
+.ok-dogodki{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(20rem,100%),1fr));gap:.6rem}.okvir .ok-dogodki .novosti-card{margin:0}
+.okvir .ok-k:has(>.ok-dogodki){padding:0;border:0;background:none;box-shadow:none}
+.okvir #nb-out{min-height:22rem}
+.okvir .hub-section a:not([class]),.okvir .hub-intro a{text-decoration:underline;text-underline-offset:.2em}
+.okvir #zg-app .zg-e,.okvir .zg-e{font-size:.75rem}
+.okvir th small{color:var(--muted);opacity:1}
+.okvir .dv-form>*,.okvir .dv-form :is(input,select,textarea){min-width:0;max-width:100%}
+.okvir .ok-k p a,.okvir .stats td a{overflow-wrap:anywhere}
+@media (max-width:560px){.okvir .dd-svg text{font-size:24px}}
