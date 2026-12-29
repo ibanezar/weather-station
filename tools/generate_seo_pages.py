@@ -450,8 +450,9 @@ def footer_html(year=None):
             f' · <a href="/vreme-zgornja-savinjska-dolina/">Vreme Zgornja Savinjska dolina</a>'
             f' · <a href="/tocnost-napovedi/">Točnost napovedi</a></span>\n  </footer>')
 
-def page_shell(title, desc, canonical, head_extras, body_content, year=None, og_image=None, okvir=None, ozko=False):
-    """`okvir` je razdelek glavnega menija ("" = noben): stran dobi podobo naslovnice (tools/okvir.py). None pusti staro."""
+def page_shell(title, desc, canonical, head_extras, body_content, year=None, og_image=None, okvir=None, ozko=False, znamka=None):
+    """`okvir` je razdelek glavnega menija ("" = noben): stran dobi podobo naslovnice (tools/okvir.py). None pusti staro.
+    `znamka` je izdelek z lastnim logotipom in barvami (okvir.ZNAMKE, npr. "gobe")."""
     full_url = f"{SITE}{canonical}"
     y = year or TODAY.year
     img = og_image or f"{SITE}/og-image.jpg"
@@ -464,11 +465,11 @@ def page_shell(title, desc, canonical, head_extras, body_content, year=None, og_
     desc_esc = html.escape(desc)
     img_esc = html.escape(img)
     nov = okvir is not None
-    slogi = okvir_strani.v_glavi() if nov else CSS_LINKS
-    telo = okvir_strani.telo(body_content, okvir, ozko) if nov else f"{HEADER}\n{body_content}"
+    slogi = okvir_strani.v_glavi(znamka) if nov else CSS_LINKS
+    telo = okvir_strani.telo(body_content, okvir, ozko, znamka) if nov else f"{HEADER}\n{body_content}"
     noga = footer_html(y).replace('<footer class="site-foot"', '<footer class="site-foot" id="noga"') if nov else footer_html(y)
     return add_landmarks(f'''<!DOCTYPE html>
-{okvir_strani.HTML_TAG if nov else '<html lang="sl">'}
+{okvir_strani.html_tag(znamka) if nov else '<html lang="sl">'}
 <head>
 {GTM_HEAD}
 <meta charset="UTF-8">

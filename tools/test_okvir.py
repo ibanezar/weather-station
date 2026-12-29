@@ -126,7 +126,28 @@ except ValueError:
 m = okvir.merilo([("1. prag", 310), ("2. prag", 420)], 500, "500", "m³/s")
 ok(m.count("<u ") == 3 and "--p:99.0%" in m, "merilo: trije odseki, oznaka ostane na lestvici")
 
+# ── 6. znamka MeteoGobar (razred `gobe`, okvir/gobe.css) ──
+gcss = beri("okvir/gobe.css")
+g = page_shell(**vz, okvir="okolje", znamka="gobe")
+ok('class="okvir gobe"' in g and "/okvir/gobe.css" in g and re.search(r'class="ok-znak"[^>]*href="/gobarska-napoved/"', g) and "Meteo<em>Gobar</em>" in g,
+   "gobarska stran nima svoje znamke (razred gobe, gobe.css, logotip s povezavo na /gobarska-napoved/)")
+ok("gobe" not in re.sub(r"/gobarska-napoved/", "", novo.split("</head>")[0]), "znamka gobe je na strani, ki je ne zahteva")
+zmes = {k: (float(d) / 100, h) for k, d, h in re.findall(r"--(g\d):color-mix\(in srgb,var\(--nb-c\d\) (\d+)%,#([0-9a-f]{6})\)", gcss)}
+ok(set(zmes) == {"g0", "g1", "g2"}, f"zeleno nebo: našel sem samo {sorted(zmes)}")
+galfa = float("0" + re.search(r"html\.gobe \.ok-vrh::after\{opacity:calc\((\.\d+)\*", gcss)[1])
+gnajmanj = 99
+for i in range(0, len(tabela), 19):
+    for k, c in (("g0", tabela[i:i + 6]), ("g1", tabela[i + 6:i + 12])):
+        nebo = mesaj(zmes[k][1], c, zmes[k][0])
+        gnajmanj = min(gnajmanj, kontrast("ffffff", nebo), kontrast("ffffff", mesaj(nebo, "ffffff", galfa)))
+ok(gnajmanj >= 4.5, f"belo besedilo na zelenem nebu ima samo {gnajmanj:.2f} : 1")
+with open(os.path.join(ROOT, "tools", "generate_gobe_page.py"), encoding="utf-8") as fh:
+    gsrc = fh.read()
+raba = {"gi-" + x for x in re.findall(r': "([a-z]+)"', re.search(r"^IKONE = \{(.*?)\}", gsrc, re.S | re.M)[1])} | set(re.findall(r'class="?(gi-[a-z]+)', gsrc))
+slike = set(re.findall(r"\.(gi-[a-z]+)\{--gi:", gcss))
+ok(len(raba) > 10 and raba <= slike, f"ikone brez slike v gobe.css: {sorted(raba - slike)}")
+
 for n in napake:
     print("✗", n)
-print("okvir:", "v redu" if not napake else f"{len(napake)} napak", f"(najmanjši kontrast na nebu {najmanj:.2f} : 1, {len(cilji)} povezav)")
+print("okvir:", "v redu" if not napake else f"{len(napake)} napak", f"(najmanjši kontrast na nebu {najmanj:.2f} : 1, na zelenem {gnajmanj:.2f} : 1, {len(cilji)} povezav)")
 sys.exit(1 if napake else 0)

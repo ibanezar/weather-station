@@ -44,6 +44,7 @@ ASSETS = [
     "blog/blog.css",
     "vreme/vreme.css",
     "okvir/okvir.css",
+    "okvir/gobe.css",
     "okvir/zacni.js",
     "okvir/okvir.js",
     "sola/sola.css",

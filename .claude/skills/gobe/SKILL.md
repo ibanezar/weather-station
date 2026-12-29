@@ -373,3 +373,13 @@ Krog je `KROG_DOLZINA` = 6 naključnih parov, iz vsakega en primerek; igralec ga
   Brez podatka kartice ni (nikoli izmišljena vrednost); zgodbe primerov so izmišljene in z vremenom niso vezane.
   Test: `test_parity.detektiv_vreme`, `test_detektiv.py` (`povzetekVremena`). Endpoint začne delovati po deployu workerja.
 
+## Podoba v skupnem okviru (29. 12. 2026)
+
+Vse gobarske strani gradi `page_shell(…, okvir="", znamka="gobe")`: meni in tema sta z naslovnice, logotip, zeleno nebo, SOS in spodnja navigacija pa ostanejo MeteoGobar. Pravila okvira so v skillu `naslovnica-podoba`.
+
+- **Barve in postavitev so v `okvir/gobe.css`**, ne v `PAGE_CSS`: naloži se zadnja in velja za obe temi. Barva v generatorju mora biti žeton (`var(--t0)` … `var(--t3)` za stopnje indeksa, `var(--e-<skupina>)` za besedilo skupin na `/valovi/`), sicer je v eni od tem neberljiva. Izjema so oznake na karti Leaflet, ker je podlaga vedno svetla.
+- **Emoji v predlogi ostane, v HTML pa gre ikona:** `ikone_v_html()` ga pred zapisom zamenja po tabeli `IKONE`. Nov emoji = vnos v `IKONE` in slika `.gi-<ime>` v `gobe.css` (preverja `test_okvir.py`).
+- **Vrh:** prva stran in `/danes/` imata veliko številko, odgovor in merilo (`okvir.vrh_dela`), ostale samo naslov. Fotografija je pod vsebino, da podatki na telefonu niso pod prvim zaslonom.
+- Graf »Indeks v zadnjih dveh tednih« (`potek_html()`) bere `indeks-zgodovina.json`; manjkajoč dan je luknja, ne ravna črta. Napoved je črtkana.
+- Teren in višino izpiše `teren_txt()`; območje brez zapisanega terena ima samo višino.
+- **Zgrajenih strani ne commitaj z veje:** gradi jih `gobe-forecast.yml`, ki pošilja tudi alarme. Lokalni predogled potrebuje napoved, ki je brez omrežja ni.
