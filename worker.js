@@ -4638,7 +4638,7 @@ function _claefP2(P) {
 // Skupni prenos: točke po kosih (URL do ~2 KB, 5 zahtevkov/s in 240/uro pri GeoSphere), `conv` pretvori
 // parametre ene točke, `reduce` jih zloži v korake karte.
 // En rok za VES prenos (vsi kosi), krajši od 30 s za delo v ozadju: ostati mora čas za shranjevanje karte. Vir je 28. 12. 2026 odgovarjal
-// šele po 125 s z napako 524; rok 30 s na kos (28.–29. 12.) je osvežitev v ozadju prekinil pred shranjevanjem.
+// šele po 125 s z napako 524; rok 30 s na kos (29. 12.) je bil na meji: osvežitev v ozadju se ni vedno shranila.
 const CLAEF_ROK_MS = 20000;
 async function _claefFetch(pts, params, t0, conv, reduce) {
   const signal = AbortSignal.timeout(CLAEF_ROK_MS);

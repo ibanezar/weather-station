@@ -37,7 +37,7 @@ drug ob drugem ali razlika A − B (diverging lestvica); dotik karte pokaže vre
   ICON-EU in IFS na 6 ur (skupaj ~8.500). Test: `tools/test_karte_kvota.mjs` (šteje klice v pravem workerju).
 - **Osvežitev v ozadju mora končati v 30 s** (29. 12. 2026): Cloudflare delo v `ctx.waitUntil()` 30 s po odgovoru prekine, prekinjena osvežitev ne shrani ničesar in vsak naslednji obisk
   bi znova prenesel vso mrežo Open-Meteo. Zato ima ves prenos GeoSphere en rok 20 s (`CLAEF_ROK_MS`), `_mkClaim()` pa poskus zapiše v KV **pred** začetkom (največ en poskus na 5 min za vse obiskovalce).
-  Rok 30 s na kos (en dan na živi strani) je bil napačen: karta se je postregla hitro, `tried` pa se ni premaknil. Po spremembi preveri `tried`, ne samo časa odgovora.
+  Rok 30 s na kos je bil točno na meji: na živi strani se prvi poskus osvežitve ni shranil, naslednji pa se je. Po spremembi preveri `tried`, ne samo časa odgovora.
 - **Izpad GeoSphere ne prenese znova Open-Meteo** (`_mkKeep()`; prej na 5 min cela mreža). Ob porabljeni urni ali dnevni kvoti se ne čaka in ne ponavlja.
   Shranjena karta se postreže takoj, tudi nepopolna.
 - **Začetek vseh kart je na 3-urni mreži UTC** (`_mkT0()`), zato se koraki ujemajo. Karta je lahko nekaj ur stara: odjemalci pretekle korake odrežejo in
