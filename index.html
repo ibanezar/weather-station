@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sl" data-theme="dark" data-pasica="1798577356">
+<html lang="sl" data-theme="dark" data-pasica="1798579660">
 <head>
 <meta charset="UTF-8">
 <script>(function(){try{var t=localStorage.getItem('wx-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
@@ -710,19 +710,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="hero-top hb-tile">
       <canvas id="hero-canvas"></canvas>
       <div class="hero-left">
-        <div class="temp-huge"><span id="temp-val">-0,5</span><span class="temp-unit-sup"> °C</span></div>
+        <div class="temp-huge"><span id="temp-val">-0,8</span><span class="temp-unit-sup"> °C</span></div>
         <div class="hero-chips">
           <!-- Ročna meritev snega (lastnik, data/snegofili-recica.json): čip je viden samo, ko je zadnja meritev mlajša od 72 h in > 0. Piše ga tools/inject_current_weather.py (statično) in renderHeroSnow() v app.js. -->
           <div class="nb-ura" id="nb-ura" hidden></div>
           <div class="hero-snow" id="hero-snow" title="Ročna meritev lastnika postaje. Postaja IREICA1 snega ne meri." hidden></div>
-          <div class="yesterday-delta" id="yesterday-delta"><span class="dv" style="color:var(--blue)">↓ 2,3 °C</span> <span style="color:var(--muted)">hladneje kot včeraj ob tem času</span></div>
+          <div class="yesterday-delta" id="yesterday-delta"><span class="dv" style="color:var(--blue)">↓ 1,6 °C</span> <span style="color:var(--muted)">hladneje kot včeraj ob tem času</span></div>
           <!-- »Občutek« se pokaže samo, kadar se od temperature razlikuje za ≥ 1 °C (applyObs). -->
           <div class="feels" hidden>
             <span id="feels-pill" class="feels-pill"></span>
-            <span>Občutek <strong id="feels-val">-0,5</strong>°C</span>
+            <span>Občutek <strong id="feels-val">-0,8</strong>°C</span>
           </div>
           <!-- Rosišče je v ploščici vlage; ta element ostane zaradi tools/inject_current_weather.py (dewpt-hero). -->
-          <div class="dew-line" id="dew-line">Rosišče <strong id="dewpt-hero">-0,6</strong>°C<span id="dew-desc"></span></div>
+          <div class="dew-line" id="dew-line">Rosišče <strong id="dewpt-hero">-0,9</strong>°C<span id="dew-desc"></span></div>
         </div>
       </div>
       <div class="hero-right">
@@ -790,8 +790,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <svg class="hm-spark" id="hsp-rain" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"></svg><span class="hm-spark-cap" aria-hidden="true">padavine po urah, zadnjih 24 h</span>
       </div>
       <div class="hm hm-pres" id="hm-pressure">
-        <span class="hm-val" id="hs-pressure">1019,4<span style="font-size:.7rem;color:var(--muted)"> hPa</span></span>
-        <span class="hm-scale hm-scale-pres" id="hsc-pres" aria-hidden="true" style="--p:65.7%" data-on="1"><i></i></span>
+        <span class="hm-val" id="hs-pressure">1019,9<span style="font-size:.7rem;color:var(--muted)"> hPa</span></span>
+        <span class="hm-scale hm-scale-pres" id="hsc-pres" aria-hidden="true" style="--p:66.5%" data-on="1"><i></i></span>
         <span class="hm-lbl"><span class="hm-ic" aria-hidden="true"><svg class="ic"><use href="#i-waves"/></svg></span><span>Zračni tlak</span></span>
         <span class="hm-sub" id="hs-pressure-trend" hidden></span>
         <svg class="hm-spark" id="hsp-pres" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"></svg><span class="hm-spark-cap" aria-hidden="true">zadnjih 24 h</span>
@@ -812,7 +812,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="hero-metrics hero-metrics-2">
       <div class="hm hm-range hm-secondary" id="hm-range">
         <span class="hm-val" id="hs-range"><span id="hs-range-min">—</span>–<span id="hs-range-max">—</span><span style="font-size:.7rem;color:var(--muted)">°C</span></span>
-        <span class="hm-scale hm-scale-range" id="hsc-range" aria-hidden="true" style="--p:20.7%" data-on="1"><i></i></span>
+        <span class="hm-scale hm-scale-range" id="hsc-range" aria-hidden="true" style="--p:18.1%" data-on="1"><i></i></span>
         <span class="hm-lbl"><span class="hm-ic" aria-hidden="true"><svg class="ic"><use href="#i-thermometer"/></svg></span><span>Danes min–maks</span></span>
       </div>
       <div class="hm hm-uv hm-secondary" id="hm-uv">
@@ -914,7 +914,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 
   <!-- WX-STATIC:START (auto: tools/inject_current_weather.py) -->
-  <p class="wx-static" id="wx-static">Trenutno vreme na Rečici ob Savinji (meritev postaje IREICA1 ob <time datetime="2026-12-29T19:19">19.19</time>, 29. decembra 2026): temperatura -0,5 °C, rosišče -0,6 °C, relativna vlažnost 99 %, veter 2,9 km/h (sunki 3,5 km/h), zračni tlak 1019 hPa, padavine danes 0,0 mm. Vrednosti v živo se posodabljajo zgoraj; pretekli dnevi so v <a href="/vreme/">vremenskem arhivu</a>, <a href="/vreme-recica-ob-savinji/#napoved">napoved za prihodnje dni</a> pa na strani Vreme Rečica ob Savinji.</p>
+  <p class="wx-static" id="wx-static">Trenutno vreme na Rečici ob Savinji (meritev postaje IREICA1 ob <time datetime="2026-12-29T19:57">19.57</time>, 29. decembra 2026): temperatura -0,8 °C, rosišče -0,9 °C, relativna vlažnost 99 %, veter 2,9 km/h (sunki 3,5 km/h), zračni tlak 1020 hPa, padavine danes 0,0 mm. Vrednosti v živo se posodabljajo zgoraj; pretekli dnevi so v <a href="/vreme/">vremenskem arhivu</a>, <a href="/vreme-recica-ob-savinji/#napoved">napoved za prihodnje dni</a> pa na strani Vreme Rečica ob Savinji.</p>
   <!-- WX-STATIC:END -->
 
   <!-- WX-RECORD-WATCH:START (auto: tools/inject_record_watch.py) -->
