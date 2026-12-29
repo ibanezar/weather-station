@@ -17,7 +17,10 @@ jobs:
       contents: write
 
     steps:
+      # Tek lahko pri GitHubu čaka tudi pol ure (29. 12. 2026: 24 min). Brez ref bi vzel stanje ob sprožitvi in padel v konflikt z novejšo osvežitvijo.
       - uses: actions/checkout@v5
+        with:
+          ref: main
 
       - name: Vbrizgaj trenutno meritev v index.html in pristajalno stran
         run: python3 tools/inject_current_weather.py --live
