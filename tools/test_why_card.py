@@ -74,7 +74,7 @@ CASES = [
 
 calls = [{"expr": f"__run({json.dumps(c[1])})"} for c in CASES]
 p = subprocess.run(["node", os.path.join(HERE, "_parity_js.mjs")],
-                   input=json.dumps({"file": "app.js", "names": ["_whyTile", "generateWhyWeather"], "prelude": PRELUDE, "calls": calls}),
+                   input=json.dumps({"file": "app.js", "names": ["_whyTile", "_kam", "KAM_VELJA_MS", "_kamMegla", "generateWhyWeather"], "prelude": PRELUDE, "calls": calls}),
                    capture_output=True, text=True, cwd=ROOT, timeout=120)
 try:
     out = json.loads(p.stdout)

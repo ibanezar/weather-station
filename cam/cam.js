@@ -152,6 +152,7 @@
     link.hidden = true;
     link.setAttribute('aria-label', 'Odpri zadnjo sliko kamere v polni velikosti (nov zavihek)');
     const img = document.createElement('img');
+    img.crossOrigin = 'anonymous';   // enako kot _poglejKamero() v app.js: ista slika se prenese enkrat
     img.className = 'wxcam-img';
     img.alt = root.dataset.alt || DEFAULT_ALT;
     img.decoding = 'async';
@@ -250,6 +251,7 @@
       st.pendingUrl = url;
       st.imgFailed = false;
       const probe = new Image();
+      probe.crossOrigin = 'anonymous';
       probe.onload = () => {
         if (st.pendingUrl !== url) return;
         st.pendingUrl = '';

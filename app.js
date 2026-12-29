@@ -708,7 +708,7 @@ function renderForecastPersonality(obs){
   let p={icon:'🌤',name:'Prehodni dolinski dan',text:'Vreme nima enega močnega signala; Rečica je danes med stabilnim dolinskim režimom in spremenljivim regionalnim vplivom.',tags:['mešano']};
   if(storm||_stormMode.lightningCount>0){
     p={icon:'⛈',name:'Nevihtni rob Savinjske doline',text:'Dolina je danes v nevihtnem režimu: spremljaj radar, sunke, 15-minutni potek padavin in strele v okolici.',tags:['storm mode','radar','strele']};
-  }else if(dep<2.5&&hum>84&&wind<7&&(hour<10||hour>18)){
+  }else if(dep<2.5&&hum>84&&wind<7&&(hour<10||hour>18)&&_kamMegla()!==false){
     p={icon:'🌫',name:'Megleni kotel',text:'Vlažen zrak ostaja pri tleh, veter je šibek, rosišče je blizu temperature. To je klasičen savinjski signal za meglo, roso ali nizko oblačnost.',tags:['megla','rosa','dolina']};
   }else if(wind<6&&pres>1018&&rain<0.1&&(hour<10||hour>18)){
     p={icon:'🌡',name:'Dolinski hladilnik',text:'Miren zrak in višji tlak dopuščata zbiranje hladnega zraka na dnu doline. Rečica se lahko obnaša hladneje kot okoliška pobočja.',tags:['inverzija','hladen zrak']};
@@ -1859,6 +1859,7 @@ async function _fetchComingUpOnce(){
     for(let i=si;i<h.time.length&&hours.length<25;i++)
       hours.push({t:new Date(h.time[i]),temp:h.temperature_2m[i]??15,prob:h.precipitation_probability[i]??0,mm:h.precipitation?.[i]??0,wmo:h.weather_code[i]??0,isDay:h.is_day?h.is_day[i]!==0:true});
     _forecastHours=hours;
+    if(_meglaPogoji(_lastBriefObs))_heroRefreshCond();   // brez slike kamere meglo potrdi model
     _cuDailyData=d;
     _cuFull=data;
     try{localStorage.setItem('wx-qa-hours-v1',JSON.stringify({ts:Date.now(),h:hours.map(x=>[x.t.getTime(),x.temp,x.prob,x.mm,x.wmo])}));}catch(_){}
@@ -3333,7 +3334,7 @@ function applyObs(obs){
   renderForecastPersonality(obs);
   renderStormAutopsy();
   setWeatherArt(obs);
-  updateBgFromObs(obs);
+  updateBgFromObs(obs);_poglejKamero(obs);
   // Update hero icon now that _wxCond is set (icons use it for snow/fog/hot/storm)
   _liveIconHtml=_condImg(cond.label,108);const iconEl=document.getElementById('hero-icon');if(iconEl&&!_sliderActive)_setHeroIcon(iconEl,_liveIconHtml);
   set('cond-label',_condLabelShown(cond.label));
@@ -7739,7 +7740,7 @@ function _isNightAt(when,obs){
 }
 // Stanja, ki imajo nočno različico ikone (_WXCOND_ICON je dnevna).
 const _WXCOND_ICON_NIGHT={fog:'fog-night',storm:'thunderstorms-night-rain'};
-// Oznaka pod ikono: megla je sklep iz vlage in vetra (vidljivosti nihče ne meri), zato »možna«; ikona in oznaka sta tako ista odločitev.
+// Oznaka pod ikono: megla je sklep (_meglaZdaj: vlaga in veter, podnevi še kamera, ponoči model), zato »možna«; ikona in oznaka sta tako ista odločitev.
 function _condLabelShown(label){return(_wxCond==='fog'&&!/dež/i.test(label))?'Možna megla':label;}
 // Ime ikone iz oznake, stanja (_wxCond) in dneva/noči. Čista funkcija (test_parity.hero_ikona_noc_in_megla).
 function _condIconName(label,wc,night){if(label==='Dež s snegom')return'sleet';   // vrsta padavin ima prednost pred stanjem ozadja (dež, noč, megla)
@@ -12189,6 +12190,46 @@ function updateMeshColors(cond,windDir,windSpeed){
   if(!_meshAnimId)_meshRender();
 }
 
+// ── Megla: vlaga jo samo nakaže, podnevi odloči kamera (29. 12. 2026) ────────────────────────
+// Filip: »megle trenutno sploh ni, lahko bi pogledal kamero«. Sama vlaga > 91 % in brezvetrje sta decembra dala »Možna megla« na
+// 854 od 1497 dnevnih posnetkov, na sliki je bila zabrisana kvečjemu na ~50. Zato: podnevi pogledamo, ali so oddaljena drevesa temna proti nebu
+// (megla jih zabriše); brez sveže slike (noč, izpad) mora meglo poleg vlage kazati tudi model. Kamera meglo samo potrdi ali
+// ovrže, sama je ne razglasi (kaplje na leči, sonce v objektiv). Izreza sta umerjena na sedanjo lego telefona: tools/test_megla_kamera.py.
+const KAM_BASE='https://cam-upload.filip-eremita.workers.dev';   // isti naslov kot DEFAULT_BASE v cam/cam.js
+const KAM_VELJA_MS=30*60000,KAM_IZREZ={w:640,h:480,x:92,dolz:64,nebo:320,drevesa:388,vis:32};
+const KAM_KONTRAST=0.62,KAM_MODRO=20,KAM_TEMA=45;
+let _kam=null,_kamPoskus=0;
+// a: točke dreves, b: točke neba tik nad njimi (RGBA). true = zabrisano, false = razločno, null = pretemno za presojo.
+function _meglaIzSlike(a,b){
+  const l=[],n=[];let modro=0;
+  for(let i=0;i<a.length;i+=4)l.push(.299*a[i]+.587*a[i+1]+.114*a[i+2]);
+  for(let i=0;i<b.length;i+=4){n.push(.299*b[i]+.587*b[i+1]+.114*b[i+2]);modro+=b[i+2]-b[i];}
+  l.sort((x,y)=>x-y);n.sort((x,y)=>x-y);
+  const nebo=n[n.length>>1];if(!(nebo>=KAM_TEMA))return null;
+  return 1-l[Math.floor(l.length/10)]/nebo<KAM_KONTRAST&&modro/n.length<KAM_MODRO;
+}
+function _kamMegla(){return _kam&&Date.now()-_kam.t<KAM_VELJA_MS?_kam.megla:null;}
+function _meglaPogoji(obs){return(obs?.humidity??70)>91&&(obs?.metric?.windSpeed??0)<5&&(obs?.uv??0)<1;}
+function _modelMegla(){const n=Date.now(),h=_forecastHours.find(x=>x.t&&+x.t>n-18e5&&+x.t<=n+18e5);return!!h&&(h.wmo===45||h.wmo===48);}
+function _meglaZdaj(obs){if(!_meglaPogoji(obs))return false;const k=_kamMegla();return k===null?_modelMegla():k;}
+// Sliko prenesemo samo, ko vlaga meglo nakazuje in je dan, največ enkrat na 5 minut; kartica kamere uporabi isti prenos.
+async function _poglejKamero(obs){
+  if(!_meglaPogoji(obs)||_isNightAt(null,obs)||Date.now()-_kamPoskus<29e4)return;
+  _kamPoskus=Date.now();
+  try{
+    const j=await(await fetch(KAM_BASE+'/latest.json',{cache:'no-store',signal:AbortSignal.timeout(10000)})).json();
+    const t=Date.parse(j.updated);if(!(j.age_s*1000<KAM_VELJA_MS)||!t)return;
+    const im=new Image();im.crossOrigin='anonymous';im.src=KAM_BASE+'/latest.jpg?t='+t;await im.decode();
+    const k=KAM_IZREZ,c=document.createElement('canvas');c.width=k.w;c.height=k.h;
+    const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(im,0,0,k.w,k.h);
+    const kos=y=>x.getImageData(k.x,y,k.dolz,k.vis).data,prej=_kamMegla();
+    _kam={t:Date.now()-j.age_s*1000,megla:_meglaIzSlike(kos(k.drevesa),kos(k.nebo))};
+    if(_kam.megla===prej||!_lastBriefObs)return;
+    [generateWhyWeather,analyzeLocalMicroclimate,renderForecastPersonality,setWeatherArt,_heroRefreshCond].forEach(f=>{try{f(_lastBriefObs);}catch(e){}});
+    try{renderQa();}catch(e){}
+  }catch(e){}   // brez slike ostane presoja vlaga + model
+}
+
 function updateBgFromObs(obs){
   const rain=obs?.metric?.precipRate??0,temp=obs?.metric?.temp??15;
   const wind=obs?.metric?.windSpeed??0,hum=obs?.humidity??70;
@@ -12202,7 +12243,7 @@ function updateBgFromObs(obs){
   else if(rain>5)                 cond='heavy_rain';
   else if(rain>0.3)               cond='rain';
   else if(wind>45)                cond='storm';
-  else if(hum>91&&wind<5&&uv<1)  cond='fog';
+  else if(_meglaZdaj(obs))        cond='fog';
   else if(temp>27&&uv>3&&rain<.1) cond='hot';
   else{const s=Math.sin(Math.max(0,(hour-6)/12*Math.PI));cond=s>0.1&&solar/s/880<0.35?'cloudy':'sunny';}
   applyWeatherBg(cond);
@@ -12289,7 +12330,7 @@ function generateWhyWeather(obs){
 
   // ── 2. Zrak v dolini ─────────────────────────────────
   let a;
-  if(dep<1.5&&wind<5){
+  if(dep<1.5&&wind<5&&_kamMegla()!==false){   // kamera vidi daleč: o megli ne govorimo
     a={tone:'warn',ic:'cloud-fog',title:'Pogoji za meglo',text:'Zrak je skoraj nasičen in se ne meša. Vlaga se zadržuje pri tleh, ob Savinji najprej.'};
   } else if(dep<3&&hum>80){
     a={tone:'info',ic:'droplets',title:'Zrak je nasičen z vlago',text:'Dolina zadržuje vlago z reke in travnikov, na hladnih površinah je pričakovati kondenzacijo.'};
@@ -12314,7 +12355,7 @@ function generateWhyWeather(obs){
   // ── 3. Kaj sledi ─────────────────────────────────────
   let s;
   const isAM=hour<13, isPM=hour>=13&&hour<20, isEvening=hour>=20;
-  if(dep<2&&wind<5&&pres>1015&&isAM){
+  if(dep<2&&wind<5&&pres>1015&&isAM&&_kamMegla()!==false){
     s={tone:'ok',ic:'sunrise',title:'Megla se dvigne dopoldne',when:'do 11. ure',text:'Sonce bo vlažno plast počasi razkrojilo, običajno med 9. in 11. uro. Popoldne sončno in prijetno.'};
   } else if(pTrend<-2&&rain<0.5){
     s={tone:'alert',ic:'cloud-lightning',title:'Poslabšanje vremena',when:'v naslednjih urah',text:'Oblačnost se bo gostila, pojavile se bodo padavine, lokalno so možni močnejši sunki vetra.'};
@@ -12359,7 +12400,7 @@ function analyzeLocalMicroclimate(obs){
   const conditions=[];
 
   // ── 1. Megleni kotel
-  if(dep<2&&wind<5&&hum>87){
+  if(dep<2&&wind<5&&hum>87&&_kamMegla()!==false){
     const prob=dep<0.8?'zelo verjetna':dep<1.5?'verjetna':'možna';
     conditions.push({
       type:'fog',cls:'mc-item-info',icon:'🌫',name:'Megleni kotel',
@@ -12525,7 +12566,7 @@ function renderDailyMicroclimateFingerprint(obs,h){
   const calmNight=nightWinds.length&&Math.max(...nightWinds)<7&&((_mcfAvg(nightCloud)??100)<55)&&nightRain.reduce((a,b)=>a+b,0)<0.5;
   if(coolingDrop>=5&&calmNight)add('info','🌡','Nočno ohlajanje doline',`Mirno ozračje in majhna oblačnost: dno doline se lahko ponoči ohladi za približno ${coolingDrop.toFixed(1)} °C. Rečica bo predvidoma hladnejša od okoliških višjeležečih pobočij.`,coolingDrop);
   const fogSetup=(dep<3&&hum>82&&wind<8)||((Math.min(...dawnDep,99)<2)&&((_mcfAvg(dawnWind)??99)<6)&&((_mcfAvg(dawnRh)??0)>86));
-  if(fogSetup)add('warn','🌫','Pogoji za meglo',`Rosišče je zelo blizu temperature zraka, zračna vlaga znaša ${Math.round(hum)} %, hitrost vetra pa le ${Math.round(wind)} km/h. Ob reki Savinji je zato močno povečana verjetnost nastanka megle ali zadrževanja vlage neposredno nad tlemi.`,80);
+  if(fogSetup&&_kamMegla()!==false)add('warn','🌫','Pogoji za meglo',`Rosišče je zelo blizu temperature zraka, zračna vlaga znaša ${Math.round(hum)} %, hitrost vetra pa le ${Math.round(wind)} km/h. Ob reki Savinji je zato močno povečana verjetnost nastanka megle ali zadrževanja vlage neposredno nad tlemi.`,80);
   const southChannel=(_mcfDirIn(dir,120,220)&&wind>=10)||(_mcfDirIn(fcDir,120,220)&&fcWind>=10)||(gustMax>=35&&_mcfDirIn(fcDir,120,240));
   if(southChannel)add(gustMax>=50?'alert':'info','💨','Aktiven južni dolinski tok',`Zračni tok južnih do jugovzhodnih smeri se kanalizira po Savinjski dolini. Pričakovani sunki vetra do ${Math.round(gustMax||wind)} km/h lahko lokalno močno prevetrijo in premešajo ozračje v dolini.`,gustMax);
   const stormOutflow=wmoStorm||capeMax>=900&&gustMax>=45||pTrend<-1.5&&capeMax>=500;
@@ -12584,7 +12625,7 @@ function setWeatherArt(obs){
   else if(rain>0.3)                cond='rain';
   else if(wind>45)                 cond='storm';
   else if(temp<0&&rain>0.05)       cond='snow';
-  else if(hum>91&&wind<5&&uv<1)    cond='fog';
+  else if(_meglaZdaj(obs))         cond='fog';
   else if(temp>27&&uv>3&&rain<0.1) cond='hot';
   else{
     // Use solar radiation to estimate cloud cover
@@ -14966,7 +15007,7 @@ function _getMissionWeather(){
   const hum=_lastBriefObs?.humidity??60;
   const uv=_lastBriefObs?.uv??0;
   if(t<5)return'cold';
-  if(hum>90&&t<15)return'fog';
+  if(t<15&&_meglaZdaj(_lastBriefObs))return'fog';
   if(rr>0.5||rt>3)return'rain';
   if(t>28)return'hot';
   if(wind>20)return'windy';
@@ -18718,7 +18759,7 @@ const _QA={
       facts:[['Najmočneje',wet.mm>0?'okoli '+_qaH(wet.t,-1):'—'],['Verjetnost',p+'\u00A0%'],['Trajanje',(i1-i0+1)+' h']],
       src:'Modelska napoved Open-Meteo. Količina je napoved za dolino, ni radarska meritev.'};
   },
-  fog(hrs){return _qaFogNow(_qaCodeTopic(hrs,'fog','Megla','i-cloud-fog',_QA_FOG,'near','Možna','slaba vidnost','v 24 h',
+  fog(hrs0){const hrs=_qaBrezMegle(hrs0,_kamMegla());return _qaFogNow(_qaCodeTopic(hrs,'fog','Megla','i-cloud-fog',_QA_FOG,'near','Možna','slaba vidnost','v 24 h',
     'Megla je možna','Megle ne kaže','Vidljivosti nihče ne meri: ocena je iz modelske vlage in vetra za dno doline.'),_wxCond==='fog');},
   snow(hrs){return _qaCodeTopic(hrs,'snow','Sneg','i-snowflake',_QA_SNOW,'hit','Da','sneženje','v 24 h',
     'Možno sneženje','Sneženja ne kaže','Modelska napoved. Postaja snega ne meri; višina snežne odeje ni napovedana.');},
@@ -18736,13 +18777,15 @@ const _QA={
       src:'Modelska napoved za dolino. Črtkana črta je 30 °C.'};
   }
 };
-// Glavna kartica ob vlagi > 91 % in brezvetrju pravi »Možna megla« (_wxCond, iz meritve). Če model megle ne kaže, ploščica
+// Kamera vidi daleč: model za tekočo uro ne sme trditi megle, naslednje ure ostanejo napoved.
+function _qaBrezMegle(hrs,kam){return kam===false?hrs.map(h=>_QA_FOG.includes(h.wmo)&&+h.t<=Date.now()+18e5?{...h,wmo:3}:h):hrs;}
+// Glavna kartica pravi »Možna megla«, ko jo potrdi kamera ali model (_meglaZdaj). Če model megle ne kaže, ploščica
 // ne sme hkrati trditi »Ne«: pove, da je možna zdaj, model pa ostane naveden posebej.
 function _qaFogNow(m,fogNow){
   if(!fogNow||m.state!=='none')return m;
   return{...m,state:'near',pill:'Možna',val:'Zdaj',sub:'vlažno, brez vetra',meta:'',head:'Megla je možna <em>zdaj</em>',
     facts:[['Model, naslednjih 24 ur','megle ne kaže']],
-    src:'Vidljivosti nihče ne meri. Za zdaj sklepamo iz izmerjene vlage in vetra na postaji, za naslednje ure iz modela Open-Meteo.'};
+    src:'Vidljivosti nihče ne meri. Za zdaj sklepamo iz vlage in vetra na postaji ter slike naše kamere, za naslednje ure iz modela Open-Meteo.'};
 }
 function _qaCodeTopic(hrs,id,label,icon,codes,yesState,yesPill,yesMeta,noSub,yes,no,src){
   const test=h=>codes.includes(h.wmo),runs=_qaRuns(hrs,test);

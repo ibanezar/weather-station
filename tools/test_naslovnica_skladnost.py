@@ -64,7 +64,7 @@ check(r[0]["facts"] == [["Model, naslednjih 24 ur", "megle ne kaže"]], "model o
 check(r[1]["pill"] == "Ne" and r[2]["val"] == "5:00", "sicer ostane odgovor modela", str(r[1:]))
 
 app = read("app.js")
-fog = app[app.index("  fog(hrs){"):]
+fog = app[app.index("  fog(hrs0){"):]
 fog = fog[:fog.index("},") + 2]
 check("vidljivost dobra" not in fog, "ploščica megle ne trdi vidljivosti (nihče je ne meri)")
 frost = app[app.index("  frost(hrs0){"):app.index("  rain(hrs){")]
