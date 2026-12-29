@@ -130,7 +130,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   morebiten obrat vetra in besedilo za briefing.</p></div>
 <div class="ok-dva red"><div class="ok-st ena"><section style="order:0" class="ok-k"><!--ok-->  <h2>Uradna opozorila ARSO</h2>
   <div id="gf-arso-compact"><div class="gf-arso-list"><div class="gf-arso-item gf-arso-yellow"><i class="ok-pika" style="--c:var(--s1)"></i> <b>Veter · sre., 30. 12. 14:00 – čet., 31. 12. 23:59</b></div><div class="gf-arso-item gf-arso-yellow"><i class="ok-pika" style="--c:var(--s1)"></i> <b>Dež · čet., 31. 12. 00:00–23:59</b></div></div></div>
-  <p class="gf-note">Preverjeno 29. 12. 2026 ob 21.25, v brskalniku se osveži. <a href="https://meteo.arso.gov.si/met/sl/warning/" target="_blank" rel="noopener">Vsa
+  <p class="gf-note">Preverjeno 29. 12. 2026 ob 21.39, v brskalniku se osveži. <a href="https://meteo.arso.gov.si/met/sl/warning/" target="_blank" rel="noopener">Vsa
   opozorila ARSO</a>.</p></section>
 <section style="order:1" class="ok-k"><!--ok-->  <h2>Vreme na mestu intervencije</h2>
   <div class="gf-interv-loc">
@@ -213,6 +213,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     }
     function render(json,label,lat,lon){
       var h=json.hourly||{};
+      // odgovor z napako (429 ipd.) je tudi JSON: brez ur naj ostane strežniški izpis, ne »NaN km/h«
+      if(!h.time||!h.time.length||!h.wind_speed_10m||!h.wind_direction_10m)throw new Error('odgovor brez napovedi');
       var times=h.time||[],temp=h.temperature_2m||[],rh=h.relative_humidity_2m||[],
           precip=h.precipitation||[],spd=h.wind_speed_10m||[],gust=h.wind_gusts_10m||[],wdir=h.wind_direction_10m||[];
       // ure iz Open-Meteo so ljubljanske; toISOString() bi bil UTC, torej uro ali dve prezgodaj
