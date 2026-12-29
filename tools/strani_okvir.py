@@ -235,6 +235,15 @@ def vrsta(pot, b, n):
     return b, {}
 
 
+def drobno(b):
+    """Lom besedila: datum v oklepaju ostane skupaj, dolgi imeni v slovarju se delita s pravim vezajem."""
+    b = re.sub(r'(?<!nl">)\((<a [^>]*>[^<]*</a>)\)', r'<span class="nl">(\1)</span>', b)
+    b = re.sub(r"(?<=>)([^<>]*)Evapotranspiracija(?=\s*</a>)", r"\1Evapo&shy;transpiracija", b)
+    b = re.sub(r"\(Cumulonimbus\)(?=\s*</a>)", "(Cumulo&shy;nimbus)", b)
+    b = re.sub(r"<li>[^<]*</li>", lambda m: re.sub(r"(?<=\d) (?=°C|%|km/h|mm|hPa|h\b)", "\u00a0", m.group(0)), b) if 'id="dv-hero"' in b or 'id="as-hero"' in b else b
+    return re.sub(r'(class="ph-icon">)↕\ufe0f?', r"\1📈", b)
+
+
 # ── telo ──────────────────────────────────────────────────────────────────────
 def _razveji(b):
     """Ovoji, ki bi jih razdelek prerezal (<section>, kartica opozoril, orodje), in seznami, ki dobijo svojo mrežo."""
@@ -242,8 +251,7 @@ def _razveji(b):
     b = re.sub(r'(<div (?:class="ov-alert[^"]*"|id="mig-alarm")[^>]*>)(?=(?:\s*<[^>]+>)*?\s*<h2)', r"<!--ok-->\1", b)   # kartica opozoril ima <h2> znotraj ovoja
     b = re.sub(r'<div class="hub-section">', r'<!--ok--><div class="hub-section">', b)
     b = re.sub(r'<a class="novosti-card".*</a>', lambda m: f'<div class="ok-dogodki">\n  {m.group(0)}\n  </div>', b, count=1, flags=re.S) if 'class="novosti-card"' in b else b
-    b = re.sub(r"(?<=>)([^<>]*)Evapotranspiracija(?=\s*</a>)", r"\1Evapo&shy;transpiracija", b).replace("(Cumulonimbus)</", "(Cumulo&shy;nimbus)</")
-    b = b.replace('<div class="ph-icon">↕️<', '<div class="ph-icon">📈<')
+    b = drobno(b)
     m = re.search(r'<div class="all-time-grid">', b)
     if m:                        # skrajnosti arhiva v ploščice
         k = _blok(b, m.start())
