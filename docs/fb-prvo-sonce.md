@@ -18,11 +18,27 @@ Videa ni v repozitoriju. Posname ga `node tools/prvo_sonce_video.mjs <izhod.mp4>
 
 Za 292 krajev sem izračunal, kdaj 1. januarja sonce zares pogleda čez hrib.
 
+Napoved je za zdaj obetavna: ob uri prvega sonca bo jasno ali delno oblačno v približno šestih od desetih krajev. Za svoj kraj jo preverite na strani.
+
 Kdaj posije pri vas? Napišite kraj in uro v komentar.
 
 👉 https://meteorec.si/prvo-sonce/?utm_source=facebook&utm_medium=social&utm_campaign=prvo-sonce-1230
 
 (Ure so izračunane na podlagi reliefa in veljajo ob jasnem nebu za polovico naselja. Megla v posnetku je ponazorjena.)
+
+## Instagram: reel in zgodba (30. 12., pokončni video)
+
+🌅 Kje bo novo leto najprej obsijalo sonce?
+
+Na vrhovih že ob 7.34, v Mariboru ob 7.47, v Ljubljani ob 8.05. V Tržiču ga bodo čakali do 12.24.
+
+Kdaj posije pri vas? Vpišite svoj kraj na meteorec.si/prvo-sonce in napišite uro v komentar.
+
+(Izračun na podlagi reliefa, velja ob jasnem nebu. Megla je ponazorjena. Glasba: Grieg, Jutro, Musopen.)
+
+#prvosonce #novoleto #slovenija #vreme #meteorec
+
+Nalepka s povezavo v zgodbi: https://meteorec.si/prvo-sonce/?utm_source=instagram&utm_medium=story&utm_campaign=prvo-sonce-1230
 
 ## Objava 2: zgodba 1. januarja ob 7.20
 
