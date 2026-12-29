@@ -1,3 +1,51 @@
+// ── Čas postaje za obiskovalce v drugem časovnem pasu (29. 12. 2026) ──────────────────────────
+// Meritve in napovedi nosijo ljubljansko uro brez pasu (»2026-12-29 10:58«), vsa koda pa jo bere z new Date(…) in getHours(), torej po uri
+// naprave. V New Yorku je bila zato napoved za »zdaj« 6 ur napačna, v Tokiu pa sveža meritev »stara 8 h«. Namesto popravka na ~150 mestih
+// Date na tej strani v tujem pasu računa po ljubljanskem času. Kdor ima isti pas (vsa Slovenija), dobi izvirni Date nespremenjen.
+// Preverja tools/test_cas_postaje.py (primerjava s pravim ljubljanskim pasom).
+function _casPostaje(g){
+  const N=g.Date,P=N.prototype,H=36e5,leta={};
+  const zadnjaNed=(y,m)=>{const d=new N(N.UTC(y,m+1,0,1));return +d-d.getUTCDay()*864e5;};   // 01:00 UTC zadnje nedelje v mesecu
+  const zamik=ms=>{   // poletni čas od 1983, do 1995 se je končal konec septembra
+    const y=new N(ms).getUTCFullYear();if(!(y>=1983))return H;
+    const [od,doo]=leta[y]||(leta[y]=[zadnjaNed(y,2),zadnjaNed(y,y<1996?8:9)]);
+    return ms>=od&&ms<doo?2*H:H;
+  };
+  const letos=new N().getUTCFullYear();let isti=true;
+  for(let i=0;i<24;i++){const d=new N(N.UTC(letos,i>>1,i%2?20:5,12));if(-d.getTimezoneOffset()*6e4!==zamik(+d))isti=false;}
+  if(isti)return false;
+  const vUtc=w=>zamik(w-2*H)===2*H?w-2*H:w-H;   // ura na steni -> trenutek; preskočena in podvojena ura kot v standardu
+  const stare={};
+  ['FullYear','Month','Date','Day','Hours','Minutes','Seconds','Milliseconds'].forEach(k=>{
+    const beri=stare[k]=P['get'+k],utc=P['getUTC'+k],pisi=P['setUTC'+k];
+    P['get'+k]=function(){const t=this.getTime();return utc.call(new N(t+zamik(t)));};
+    if(pisi)P['set'+k]=function(...a){const t=this.getTime(),d=new N(t+zamik(t));pisi.apply(d,a);return this.setTime(vUtc(+d));};
+  });
+  P.getTimezoneOffset=function(){const t=this.getTime();return isNaN(t)?NaN:-zamik(t)/6e4;};
+  ['toLocaleString','toLocaleDateString','toLocaleTimeString'].forEach(k=>{
+    const f=P[k];P[k]=function(l,o){return f.call(this,l,o&&o.timeZone?o:Object.assign({},o,{timeZone:'Europe/Ljubljana'}));};
+  });
+  P.toDateString=function(){if(isNaN(this))return 'Invalid Date';const t=this.getTime(),u=new N(t+zamik(t)).toUTCString();return u.slice(0,3)+' '+u.slice(8,11)+' '+u.slice(5,7)+' '+u.slice(12,16);};
+  P.toTimeString=function(){if(isNaN(this))return 'Invalid Date';const t=this.getTime(),z=zamik(t);return new N(t+z).toISOString().slice(11,19)+' GMT+0'+z/H+'00';};
+  P.toString=function(){return isNaN(this)?'Invalid Date':this.toDateString()+' '+this.toTimeString();};
+  const parse=x=>{
+    const s=String(x),m=/^(\d{4})-(\d\d)-(\d\d)[T ](\d\d):(\d\d)(?::(\d\d)(?:\.(\d{1,3})\d*)?)?$/.exec(s),n=N.parse(s);
+    if(isNaN(n))return n;
+    if(m)return vUtc(N.UTC(m[1],m[2]-1,m[3],m[4],m[5],m[6]||0,(m[7]||'0').padEnd(3,'0')));
+    if(/^\d{4}(-\d\d){0,2}$/.test(s)||/(Z|GMT|UTC|[+-]\d\d:?\d\d)(\s*\(.*\))?$/i.test(s))return n;   // sam datum je po standardu UTC
+    const d=new N(n);return vUtc(N.UTC(...['FullYear','Month','Date','Hours','Minutes','Seconds','Milliseconds'].map(k=>stare[k].call(d))));
+  };
+  function D(...a){
+    if(!new.target)return new N().toString();
+    if(!a.length)return new N();
+    if(a.length>1)return new N(vUtc(N.UTC(...a)));
+    return new N(typeof a[0]==='string'?parse(a[0]):a[0]);
+  }
+  D.prototype=P;P.constructor=D;D.now=N.now;D.UTC=N.UTC;D.parse=parse;g.Date=D;
+  return true;
+}
+_casPostaje(window);
+
 const PROXY   = "https://api.meteorec.si";
 const LAT = 46.325779, LON = 14.921137;
 
