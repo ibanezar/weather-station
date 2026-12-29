@@ -271,7 +271,10 @@ Filip je za podstrani izbral različico C: mirna glava z velikim podatkom in neb
 - Stran, ki riše na platno, ob menjavi teme posluša dogodek `ok-tema`.
 - **Kartici za pol vrste** (`ok-2`) v isti vrsti naj bosta podobno visoki; kratko besedilo gre skupaj s povezavami (`povezave()`) ali čez vso širino (`ok-sir`), graf nikoli čez vso širino (se preveč poveča).
 - Pisavi se prednaložita (`v_glavi()`), sicer se gumbi po njenem prihodu prelomijo na novo (CLS do 0,10 pri 1280 px).
-- Prenovljeno: `/vodostaj-savinje/` in 13 krajevnih strani (korak 2, podrobnosti v skillu `meritve-prikaz`), gobe (korak 3, skill `gobe`).
+- Prenovljeno: `/vodostaj-savinje/` in 13 krajevnih strani (korak 2, podrobnosti v skillu `meritve-prikaz`), gobe (korak 3, skill `gobe`), podatkovne strani (korak 4: nevihte, toča, padavinska karta, zima, MeteoGasilec, klima, padavine, temperatura, teden, rekordi, trendi, točnost, primerjava modelov).
+- **Stara predloga v novi okvir (korak 4):** `okvir.prenovi(body, (vrednost, enota), čipi, odgovor, …)` vzame drobtine, h1 in razdelke z `<h2>` in naredi kartice; `siroko` = čez vso širino (vse, kar skripta napolni pozneje), `levo` = število ali terka kartic levega stolpca. `okvir.graf()` nariše črto ali stolpce v dveh risbah (telefon, računalnik), negativni stolpci visijo od ničle. `brez_emoji()` zamenja emoji in vezaj pred številom v pravi minus: besedilo v shemi FAQ mora skozi `okvir.minus()`, sicer `geo_audit.py` javi razliko.
+- **Prostor za podatke iz brskalnika je rezerviran** (`min-height`, pri karti atribut `data-caka`): brez tega je bila CLS do 0,56. Ob spremembi vsebine izmeri višino pred podatki in po njih.
+- **200 % pisava na telefonu:** pravilo `@media (max-width:15em)` v `okvir.css` dovoli lomljenje besed in ožanje mrež; nova mreža s fiksnimi stolpci v `rem` rabi tam svojo postavitev.
 - **Razdelek z lastno znamko** (`znamka="gobe"`, `ZNAMKE` v `tools/okvir.py`) dobi razred na `<html>`, svoj logotip in svojo datoteko CSS, ki se naloži zadnja. Meni ostane isti.
 - `vrh_dela(…, razred="kratek")`: pod vrhom ni kartic, zato se nebo konča pred vsebino.
 - Test: `tools/test_okvir.py` (v `parity.yml`). Pisavo 200 % preizkusi z nastavitvijo brskalnika, ne s CSS na `html`: `em` v `@media` se na CSS ne odzove.

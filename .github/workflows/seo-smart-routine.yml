@@ -65,6 +65,11 @@ jobs:
         continue-on-error: true
         run: python3 tools/generate_dolzina_dneva_page.py
 
+      # /trendi/: povprečje zadnjih 365 dni in graf po letih iz history.json (dnevne grafe nariše trendi/trendi.js v brskalniku).
+      - name: Vremenski trendi (/trendi/)
+        continue-on-error: true
+        run: python3 tools/generate_trendi_page.py
+
       - name: Zima doslej (blok v članku o zimi 2026/27)
         continue-on-error: true
         run: python3 tools/generate_zima_doslej.py
@@ -81,7 +86,7 @@ jobs:
           git config user.email "bot@meteorec.si"
           # Posamezen `git add` na manjkajočo pot (npr. data/sneg-porocila-dnevno.csv, dokler ni poročil) PREKINE celoten add,
           # `|| true` pa napako požre: od 18. 11. 2026 je zato dnevni tek tiho ne commita ničesar. Zato vsako pot dodamo posebej.
-          for p in klima/ padavine/ temperatura/ teden/ novosti/ novosti.json sitemap-seo.xml sezona/ dolzina-dneva/ blog/zima-2026-2027-el-nino-napoved.html llms-full.txt data/sneg-ugibalnik.json data/zmrzal-ugibalnik.json data/sneg-porocila-dnevno.csv zima/poraba-drv/ vreme-za-prireditev/ rojstnodnevno-vreme/; do
+          for p in klima/ padavine/ temperatura/ teden/ trendi/ novosti/ novosti.json sitemap-seo.xml sezona/ dolzina-dneva/ blog/zima-2026-2027-el-nino-napoved.html llms-full.txt data/sneg-ugibalnik.json data/zmrzal-ugibalnik.json data/sneg-porocila-dnevno.csv zima/poraba-drv/ vreme-za-prireditev/ rojstnodnevno-vreme/; do
             if [ -e "$p" ]; then git add "$p"; fi
           done
           git diff --cached --quiet && echo "Ni sprememb." && exit 0

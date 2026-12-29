@@ -660,8 +660,8 @@ ALERT_CSS = """<style>
 [data-theme="light"] .ov-alert{border-color:rgba(0,0,0,.14)}
 .ov-alert h2{margin-top:0}
 .ov-row{display:flex;flex-wrap:wrap;gap:.7rem;align-items:flex-end;margin:.6rem 0}
-.ov-row label{display:flex;flex-direction:column;gap:.25rem;font-size:.85rem}
-.ov-row select{min-height:44px;padding:.4rem .6rem;border-radius:8px;border:1px solid rgba(128,128,128,.5);background:transparent;color:inherit;font:inherit}
+.ov-row label{display:flex;min-width:0;max-width:100%;flex-direction:column;gap:.25rem;font-size:.85rem}
+.ov-row select{max-width:100%;min-height:44px;padding:.4rem .6rem;border-radius:8px;border:1px solid rgba(128,128,128,.5);background:transparent;color:inherit;font:inherit}
 .ov-btn{min-height:44px;padding:.5rem 1rem;border-radius:8px;border:1px solid rgba(128,128,128,.5);background:transparent;color:inherit;font:inherit;cursor:pointer}
 .ov-btn-p{background:#2368c8;border-color:#2368c8;color:#fff;font-weight:700}
 .ov-btn:disabled{opacity:.45;cursor:not-allowed}

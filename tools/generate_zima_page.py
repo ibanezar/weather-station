@@ -2,14 +2,7 @@
 """
 tools/generate_zima_page.py — MeteoZima, /zima/ podportal (hub + 6 spoke strani)
 
-"MeteoZima" je ime podportala. Glava (logo + ime) se na vseh treh straneh
-klientsko zamenja z zimsko izdajo — BRAND_SWAP spodaj, isti vzorec kot
-BRAND_SWAP v generate_gobe_page.py (MeteoGobar) — logo je zima/logo-zima.svg,
-ista ilustrativna družina kot logo.svg/logo-gobar.svg (64×64, gradienti), ne
-ploski ikonski slog spodnjega menija. seo.IC_METEOZIMA (ta slednji slog) je
-ločena, še neuporabljena priprava za app_bottomnav() — vstop v glavno
-navigacijo CLAUDE.md veže na prvi sneg/november, ne na datum gradnje, zato je
-(za razliko od glave) namenoma še ni tu.
+"MeteoZima" je ime podportala: logotip in ime v glavi doda okvir (page_shell(…, znamka="zima"), okvir.ZNAMKE).
 
 Bere data/winter-data.json (tools/winter_engine.py) in iz njega sestavi tri
 statične strani po istem vzorcu kot ostale spoke strani
@@ -41,6 +34,7 @@ import datetime, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import generate_seo_pages as seo  # noqa: E402 — shared template helpers
 import day_score_common as D  # noqa: E402 — gradnik »Opozorilo na telefon« in zapis ocen (isti kot strani »vreme za …«)
+import okvir  # noqa: E402 — vrh strani, kartice in grafi v podobi naslovnice
 import sneg_slovenija as sneg  # noqa: E402 — meja sneženja po slovenskih točkah (besedilo in tabela v HTML)
 
 ROOT = seo.ROOT
@@ -48,17 +42,6 @@ SITE = seo.SITE
 TODAY = seo.TODAY
 
 DATA_PATH = os.path.join(ROOT, "data", "winter-data.json")
-
-# Zamenja glavo (logo + ime) na vseh treh straneh z MeteoZima izdajo, klientsko
-# -- isti vzorec kot BRAND_SWAP v generate_gobe_page.py (MeteoGobar). Namenoma
-# tako, ne s spreminjanjem skupnega HEADER-ja v generate_seo_pages.py -- vsaka
-# druga generirana stran obdrži navadno glavo Meteorec nespremenjeno.
-BRAND_SWAP = '''<script>(function(){
-  var img=document.querySelector(".site-head .brand-logo");
-  var nm=document.querySelector(".site-head .brand-name");
-  if(img){img.src="/zima/logo-zima.svg";img.alt="MeteoZima";}
-  if(nm){nm.innerHTML="Meteo<em>Zima</em>";}
-})();</script>'''
 
 # Isto ime in vrstni red kot RANK_ORDER v winter_engine.py (namerna
 # podvojitev — ta datoteka podatkov od tam ne uvaža, samo prebere JSON).
@@ -125,20 +108,8 @@ INDEX_ICONS = {
 }
 
 
-# Barvni poudarek na indeks -- isti vzorec kot GOBE_CATEGORIES (--fa/--fa-soft)
-# v generate_gobe_page.py: brez tega so vse ikone samo currentColor (siva/bela,
-# ista kot besedilo) in stran deluje monotono. Šest jasno ločenih barvnih
-# tonov (modra/cian/oranžna/vijolična/roza/rumena), da se sosednje kartice v
-# mreži ločijo tudi po barvi, ne le po besedilu. snow_line obdrži isto modro
-# kot CHART_LINE_COLOR (isti motiv na kartici in na grafu).
-ZIMA_ACCENT = {
-    "snow_line": "#38bdf8",
-    "black_ice": "#2dd4bf",
-    "heating_index": "#fb923c",
-    "fog": "#a78bfa",
-    "snowpack": "#f472b6",
-    "passes": "#fbbf24",
-}
+# Barvni poudarek ikone po indeksu (žetoni okvirja: berljivi v svetli in temni temi).
+ZIMA_ACCENT = {"snow_line": "--blue", "black_ice": "--cyan", "heating_index": "--amber", "fog": "--purple", "snowpack": "--blue", "passes": "--green"}
 
 
 def snow_map_assets():
@@ -147,176 +118,34 @@ def snow_map_assets():
     return sk.head_assets()
 
 
-def _rgba(hex_color, alpha):
-    """#rrggbb -> rgba(r,g,b,alpha) -- mehka podlaga ikone iz istega poudarka
-    (namerna podvojitev _rgba() iz generate_gobe_page.py, isto načelo kot
-    drugod v repozitoriju -- generatorji strani si ne delijo knjižnic)."""
-    h = hex_color.lstrip("#")
-    r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
-    return f"rgba({r},{g},{b},{alpha})"
-
-
 def icon_html(key, size=26):
     svg = seo.IC_METEOZIMA if key == "snow_line" else INDEX_ICONS[key]
     svg = svg.replace("<svg ", f'<svg width="{size}" height="{size}" ', 1)
-    accent = ZIMA_ACCENT[key]
-    style = f'--fa:{accent};--fa-soft:{_rgba(accent, ".16")}'
-    return f'<span class="zima-icon" aria-hidden="true" style="{style}">{svg}</span>'
+    return f'<span class="zima-icon" aria-hidden="true" style="--a:var({ZIMA_ACCENT[key]})">{svg}</span>'
 
 
-def card_style(key, extra="margin-bottom:1.2rem"):
-    """--fa/--fa-soft za .zima-card (barvni vrhnji rob, glej ZIMA_CSS) -- iste
-    spremenljivke kot na icon_html()-ovi ikoni v isti kartici, da se barva
-    roba in ikone ujemata."""
-    accent = ZIMA_ACCENT[key]
-    return f'--fa:{accent};--fa-soft:{_rgba(accent, ".16")};{extra}'
-
-
-# Subtilne animacije za ikone/grafe -- ista TEHNIKA (ročno narisan SVG + CSS,
-# brez JS knjižnic) kot na /crnivec/, a NAMENOMA drugačen videz: kratka rast/
-# izris namesto poskoka/vrtenja -- /zima/ ostane temna in resna, ne stripovska
-# (glej opombo pri INDEX_ICONS zgoraj in uporabnikov izrecni "enako tehniko,
-# ne izgled"). `.zima-bar` uporablja transform-origin, nastavljen inline v
-# daily_bar_chart_svg() (isti vzorec kot crn-needle na /crnivec/ -- CSS
-# transform ima prednost pred XML atributom, zato ga stolpec sploh nima).
-# `.zima-line` je klasičen "draw-in" trik (stroke-dasharray/dashoffset) --
-# 3000 je namenoma precej več od dejanske dolžine katerekoli poti v viewBoxu
-# 640x190, da je začetni odmik zagotovo daljši od same črte.
-# `prefers-reduced-motion` obe animaciji izklopi, isto kot na /crnivec/ in
-# /igra/.
-
-# Subtilen zimski ambient za ozadje hero-ja -- statičen (ni podatkovno odvisen,
-# zato konstanta, ne funkcija): nebesni prelivi, tri plasti topografskih
-# kontur in silhueta gora, izrisano kot ena SVG (position:absolute, glej
-# .zima-hero-bg v ZIMA_CSS spodaj). NAMENOMA brez letečih snežink -- uporabnik
-# je to eksplicitno izključil ("ne snežink, ki letijo po ekranu"), samo mirna
-# dekoracija. Ni "risan" motiv nobene resnične gore (isto načelo kot
-# storm_threat_score -- vizualni jezik, ne trditev o geografiji).
-ZIMA_AMBIENT_BG = '''
-      <svg class="zima-hero-bg" viewBox="0 0 1150 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-        <defs>
-          <linearGradient id="zimaSkyGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#0c1c33" stop-opacity=".6"/>
-            <stop offset="100%" stop-color="#04070e" stop-opacity="0"/>
-          </linearGradient>
-          <radialGradient id="zimaHalo" cx="80%" cy="12%" r="50%">
-            <stop offset="0%" stop-color="#38bdf8" stop-opacity=".2"/>
-            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-        <rect width="1150" height="300" fill="url(#zimaSkyGrad)"/>
-        <rect width="1150" height="300" fill="url(#zimaHalo)"/>
-        <path d="M-20 235 Q 200 205 420 232 T 900 220 T 1180 240" fill="none" stroke="#1e293b" stroke-width="1"/>
-        <path d="M-20 253 Q 220 224 440 250 T 920 240 T 1180 258" fill="none" stroke="#1e293b" stroke-width="1"/>
-        <path d="M-20 270 Q 240 244 460 266 T 940 258 T 1180 274" fill="none" stroke="#1e293b" stroke-width="1"/>
-        <path d="M-20 300 L110 170 L215 235 L340 105 L455 220 L610 70 L755 205 L890 135 L1015 225 L1150 165 L1180 190 L1180 300 Z"
-              fill="#0a1120" fill-opacity=".62"/>
-      </svg>
-'''
-
-ZIMA_CSS = '''
-<style>
-.zima-icon{display:inline-flex;align-items:center;justify-content:center;width:2.15rem;height:2.15rem;
-  border-radius:10px;background:var(--fa-soft,rgba(148,163,184,.14));color:var(--fa,#94a3b8);
-  margin-right:.6rem;flex:0 0 auto;vertical-align:-.65rem}
-.zima-icon svg{width:1.3rem;height:1.3rem;display:block}
-.zima-card{position:relative;overflow:hidden}
-.zima-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--fa,#38bdf8)}
-.zima-phenom{position:relative;overflow:hidden}
-.zima-phenom .ph-icon{display:flex;justify-content:center}
-.zima-phenom .ph-icon .zima-icon{margin-right:0}
-.zima-phenom::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--fa,#38bdf8)}
-.zima-phenom:hover{border-color:var(--fa,#38bdf8)!important}
-.zima-bar{animation:zimaGrow .5s ease-out backwards;animation-delay:var(--zdelay,0ms)}
-@keyframes zimaGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-.zima-line{stroke-dasharray:3000;stroke-dashoffset:3000;animation:zimaDraw 1.4s ease-out forwards}
-@keyframes zimaDraw{to{stroke-dashoffset:0}}
-@media (prefers-reduced-motion: reduce){
-  .zima-bar,.zima-line{animation:none;stroke-dashoffset:0}
-}
-/* Širši layout na VSEH /zima/* straneh (:has(.zima-card) jih loči od ostalih
-   generiranih strani, ki delijo isti .wrap iz blog.css s privzetim
-   max-width:720px) -- glej opombo uporabnika o "preozki" strani. .zima-card
-   je na vseh sedmih straneh (hub + 6 spoke), .zima-hero samo na hubu -- prvi
-   poskus je pomotoma zožil samo hub, spoke strani so ostale na 720px.
-   Brskalnik brez podpore :has() preprosto obdrži 720px, varno degradiranje. */
-.wrap:has(.zima-card){max-width:1150px}
-/* Accordion vizual za FAQ (native <details>/<summary>, glej faq v vsakem
-   build_*_body). SAMO tu, ne globalno v blog.css -- isti <div class="faq">
-   vzorec uporabljajo desetine drugih generiranih strani in bi jih nehoteno
-   spremenili. */
-.wrap:has(.zima-card) .faq details{background:var(--card-bg);border:1px solid var(--card-border);
-  border-radius:14px;padding:.9rem 1.1rem;margin-bottom:.7rem}
-.wrap:has(.zima-card) .faq summary{cursor:pointer;font-weight:650;color:var(--text);
-  list-style:none;display:flex;align-items:center;justify-content:space-between;gap:.6rem}
-.wrap:has(.zima-card) .faq summary::-webkit-details-marker{display:none}
-.wrap:has(.zima-card) .faq summary::after{content:"+";color:var(--cyan);font-size:1.25rem;
-  font-weight:400;flex:0 0 auto;transition:transform .2s;line-height:1}
-.wrap:has(.zima-card) .faq details[open] summary::after{transform:rotate(45deg)}
-.wrap:has(.zima-card) .faq details p{margin:.6rem 0 0;color:var(--muted);font-size:.9rem;line-height:1.6}
-.zima-fog-ladder{display:flex;flex-direction:column;gap:.35rem;margin:1rem 0}
-.zima-fog-row{display:flex;justify-content:space-between;gap:.6rem;padding:.5rem .9rem;border-radius:10px;
-  background:rgba(255,255,255,.03);border:1px solid var(--card-border);font-size:.88rem}
+ZIMA_CSS = '''<style>
+.zima-icon{display:inline-grid;place-items:center;width:2.1rem;height:2.1rem;flex:none;border-radius:50%;color:var(--a);background:color-mix(in srgb,var(--a) 15%,transparent)}
+.zima-icon svg{width:1.25rem;height:1.25rem;display:block}
+.zi-stanje{margin:.6rem 0 0;padding:0;list-style:none}
+.zi-stanje li{display:flex;gap:.8rem;align-items:flex-start;padding:.75rem 0;border-top:1px solid var(--card-border);line-height:1.5}
+.zi-stanje li:first-child{border-top:0;padding-top:.2rem}.zi-stanje li:last-child{padding-bottom:0}
+.zi-stanje a{display:block;font-weight:600;color:var(--text);text-underline-offset:.2em}
+.zi-stanje span span,.zi-stanje p{margin:0;color:var(--muted);font-size:.9375rem}
+.zi-teme{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15.5rem),1fr));gap:.5rem;margin:.8rem 0 0;padding:0;list-style:none}
+.okvir main .zi-teme a{display:flex;gap:.7rem;align-items:center;height:100%;min-height:44px;padding:.65rem .8rem;border:1px solid var(--card-border);border-radius:var(--r-md);color:var(--text);font-size:.9375rem;font-weight:600;line-height:1.3;text-decoration:none}
+.zi-teme a:hover{border-color:currentColor}.zi-teme small{display:block;margin-top:.1rem;color:var(--muted);font-size:.8125rem;font-weight:400}
+.zima-finder{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:.9rem 1.4rem;margin:.8rem 0 0;padding:0;list-style:none}
+.okvir main .ok-k>.zima-finder{max-width:none;padding:0}
+.zima-finder li{color:var(--muted);font-size:.875rem;line-height:1.45}.zima-finder li>a:first-child{display:block;min-height:24px;font-size:.9375rem;font-weight:600}
+.zima-fog-ladder{margin:.7rem 0 0}
+.zima-fog-row{display:flex;justify-content:space-between;gap:.6rem;padding:.5rem .1rem;border-bottom:1px solid var(--card-border);font-size:.9375rem}
 .zima-fog-row.below{color:var(--muted)}
-.zima-fog-elev{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--muted);white-space:nowrap}
-.zima-fog-line{text-align:center;font-size:.76rem;color:#94a3b8;padding:.4rem 0;
-  border-top:1px dashed var(--card-border);border-bottom:1px dashed var(--card-border);margin:.15rem 0}
-.zima-hero{position:relative;overflow:hidden;background:var(--card-bg);border:1px solid var(--card-border);
-  border-radius:22px;padding:1.8rem 2rem;margin:1rem 0 1.4rem;box-shadow:var(--card-shadow)}
-.zima-hero::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;z-index:2;
-  background:linear-gradient(90deg,#38bdf8,#2dd4bf,#fbbf24,#a78bfa,#f472b6)}
-/* ZIMA_AMBIENT_BG (glej konstanto zgoraj) -- position:absolute čez cel hero,
-   za besedilom (.zh-content nosi position:relative;z-index:1, glej spodaj). */
-/* Fiksna višina (ne inset:0 čez cel hero) -- na ozkem/visokem mobilnem heroju
-   (skladi CTA/stat kartic naredijo hero visok) bi raztegnjena celotna višina
-   silhueto gora popačila v navpično konico. Fiksnih 220px + preserveAspectRatio
-   "slice" pomeni: obreže robove na ozkih zaslonih, ne raztegne proporcev. */
-.zima-hero-bg{position:absolute;left:0;right:0;bottom:0;width:100%;height:220px;z-index:0;pointer-events:none;display:block}
-.zh-content{position:relative;z-index:1}
-.zima-hero .page-title{margin:.1rem 0 .15rem}
-.zima-hero .zh-sub{color:var(--muted);font-size:.95rem;margin:0 0 1.1rem}
-.zima-hero .zh-verdict{font-size:1.12rem;font-weight:600;line-height:1.6;margin:0 0 1.3rem;max-width:44rem}
-/* Utripajoča piko ob statusu ("bolj animiran status", glej uporabnikov predlog)
-   -- barva po stanju (isto besedišče kot RISK_ICON/RANK_ORDER: visoko/srednje/
-   nizko + snow za snežno odejo, ki prevlada nad tveganji). Izklopljeno pod
-   prefers-reduced-motion, isto načelo kot .zima-bar/.zima-line zgoraj. */
-.zh-status{display:inline-flex;align-items:center;gap:.5rem}
-.zh-dot{width:.6rem;height:.6rem;border-radius:50%;flex:0 0 auto;animation:zhPulse 2.2s ease-out infinite}
-.zh-status-visoko .zh-dot{background:#f87171;--dot-glow:rgba(248,113,113,.55)}
-.zh-status-srednje .zh-dot{background:var(--amber);--dot-glow:rgba(245,158,11,.5)}
-.zh-status-nizko .zh-dot{background:#34d399;--dot-glow:rgba(52,211,153,.5)}
-.zh-status-snow .zh-dot{background:#e2e8f0;--dot-glow:rgba(226,232,240,.5)}
-@keyframes zhPulse{0%{box-shadow:0 0 0 0 var(--dot-glow,rgba(148,163,184,.5))}
-  70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
-@media (prefers-reduced-motion: reduce){.zh-dot{animation:none}}
-.zh-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.85rem;margin-bottom:1.4rem}
-.zh-stat{background:rgba(255,255,255,.035);border:1px solid var(--card-border);border-radius:14px;padding:.85rem 1rem}
-.zh-stat-label{font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);
-  font-family:'JetBrains Mono',monospace}
-.zh-stat-val{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:1.7rem;color:#fff;
-  margin:.25rem 0 0;line-height:1.1}
-.zh-cta{display:flex;gap:.7rem;flex-wrap:wrap}
-.zh-cta a{display:inline-flex;align-items:center;gap:.4rem;padding:.6rem 1.15rem;border-radius:10px;
-  border:1px solid var(--card-border);background:rgba(255,255,255,.035);color:var(--text);
-  text-decoration:none;font-size:.87rem;font-weight:650;transition:border-color .18s,color .18s}
-.zh-cta a:hover{border-color:var(--cyan);color:var(--cyan)}
-.zima-section-title{display:flex;align-items:center;gap:.5rem}
-.zima-finder{list-style:none;margin:0 0 1.2rem;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.6rem}
-.zima-finder li{background:var(--card-bg);border:1px solid var(--card-border);border-radius:14px;padding:.7rem .9rem;font-size:.92rem;color:var(--muted)}
-.zima-finder a{font-weight:650}
-/* Mreža 5 stanj namesto prejšnjega enega stolpca -- glej card_style() klice v
-   build_hub_body(), ki za to mrežo pošljejo prazen extra="" (brez privzetega
-   margin-bottom, ker razmik zdaj dela grid gap). zima-card-wide (kurilni
-   semafor) zavzame celo širino vrstice, da je vidno večji od ostalih štirih. */
-.zima-conditions-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-bottom:1.2rem}
-.zima-conditions-grid .zima-card-wide{grid-column:1/-1}
-.zima-meter-svg{width:100%;height:auto;display:block}
-.zima-passes-list{display:grid;gap:.7rem;margin:1rem 0 1.2rem}
-.zima-pass-row{background:var(--card-bg);border:1px solid var(--card-border);border-radius:14px;
-  padding:.9rem 1.1rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
-.zima-pass-name{font-weight:700;color:var(--text)}
-.zima-pass-meta{font-size:.8rem;color:var(--muted);margin-top:.15rem}
-.zima-pass-status{font-size:.82rem;font-weight:650;white-space:nowrap}
+.zima-fog-elev{font-size:.875rem;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.zima-fog-line{margin:.35rem 0;padding:.45rem .8rem;border-radius:var(--r-sm);background:color-mix(in srgb,var(--purple) 13%,transparent);color:var(--text);font-size:.875rem;font-weight:600}
+.zima-pass-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem 1rem;padding:.75rem 0;border-top:1px solid var(--card-border)}
+.zima-pass-name{font-weight:600}.zima-pass-meta{font-size:.875rem;color:var(--muted);line-height:1.45}
+.zima-pass-status{font-size:.875rem;font-weight:600}
 </style>'''
 
 
@@ -328,7 +157,8 @@ def load_json(path, default=None):
 
 
 def num(x, d=1):
-    return seo.num(x, d)
+    t = seo.num(x, d).replace("-", "−")
+    return t[1:] if t[:1] == "−" and not t.strip("−0,") else t   # brez »−0,0«
 
 
 def risk_badge(level):
@@ -348,239 +178,61 @@ def fmt_day(date_iso):
     return f"{d}. {m}."
 
 
-def fmt_hour(iso):
-    """'2026-11-16T05:00' -> 'jutri, 05:00' / 'danes, 05:00' glede na TODAY."""
-    try:
-        dt = datetime.datetime.strptime(iso[:16], "%Y-%m-%dT%H:%M")
-    except ValueError:
-        return iso
-    return f"{fmt_day(iso[:10])}, {dt.strftime('%H:%M')}"
+def fmt_ure(ure):
+    """['2026-12-29T05:00', '…T06:00', '2026-12-30T01:00'] -> 'danes ob 5.00 in 6.00, jutri ob 1.00'."""
+    dnevi = {}
+    for h in ure:
+        dnevi.setdefault(fmt_day(h[:10]), []).append(f"{int(h[11:13])}.{h[14:16]}")
+    return ", ".join(f"{d} ob {', '.join(u[:-1]) + ' in ' if len(u) > 1 else ''}{u[-1]}" for d, u in dnevi.items())
 
 
 def fmt_day_short(date_iso):
     d, m = int(date_iso[8:10]), int(date_iso[5:7])
-    return "danes" if date_iso == TODAY.isoformat() else f"{d}.{m}."
+    return "danes" if date_iso == TODAY.isoformat() else f"{d}.\u00a0{m}."
 
 
-# ── Grafi (7-dnevni pregled) ─────────────────────────────────────────────
-#
-# Statični, strežniško izrisan SVG — isti vzorec kot history_chart_svg v
-# generate_frost_page.py (brez JS, brez zunanjih knjižnic; te strani so
-# statične SEO strani, ne živi app.js pripomočki na naslovni strani).
-# Razred "frost-chart" (width:100%;height:auto;display:block v vreme.css) je
-# generičen kljub imenu — uporabljen tudi tu, da se CSS ne podvaja.
-#
-# Barve (CHART_COLOR) so LOČENE od badge-risk/RISK_CLASS: to so paličaste/
-# črtne barve za velike ploskve na grafu, ne majhne značke. Preverjene s
-# skill `dataviz`, `scripts/validate_palette.js "#0284c7,#d97706,#e11d48"
-# --mode dark --surface "#04070e"` (dejansko ozadje strani, ne privzeto iz
-# skripte) — vse šest preverjanj (svetlost, kroma, CVD-ločljivost, normalna
-# ločljivost, kontrast) je uspešno. Ne menjaj teh barv brez ponovne
-# validacije (glej CLAUDE.md, opomba pri MTR grafu).
-CHART_COLOR = {"nizko": "#0284c7", "srednje": "#d97706", "visoko": "#e11d48"}
-CHART_LINE_COLOR = "#38bdf8"  # en sam niz (meja sneženja/megla) — brez kategorij, brez validacije potrebno
+# ── Grafi ────────────────────────────────────────────────────────────────
+# Strežniško izrisan SVG prek okvir.graf() (dve risbi, izbere ju širina kartice). Barva stolpca je stopnja, ob njem je številka.
+STOPNJA = {"nizko": 0, "srednje": 1, "visoko": 3}
+BESEDA = {"nizko": "Nizko", "srednje": "Srednje", "visoko": "Visoko"}
 
 
-def daily_bar_chart_svg(days, values, levels, unit=""):
-    """Stolpci: višina = values[i] (magnituda), barva = levels[i] (kategorija
-    iz CHART_COLOR). Uporabljeno za kurilni semafor (jakost inverzije)."""
-    n = len(days)
-    if n == 0:
-        return None
-    w, h, pad_l, pad_r, pad_t, pad_b = 640, 190, 8, 8, 26, 26
-    known = [v for v in values if v is not None]
-    hi = max(known + [0.1])
-    plot_w, plot_h = w - pad_l - pad_r, h - pad_t - pad_b
-    slot_w = plot_w / n
-    bar_w = slot_w * 0.55
-
-    parts = []
-    for i, (v, lvl) in enumerate(zip(values, levels)):
-        cx = pad_l + slot_w * (i + 0.5)
-        color = CHART_COLOR.get(lvl, "#64748b")
-        bh = max((v / hi) * plot_h, 3) if v else 3
-        y = pad_t + plot_h - bh
-        # zima-bar + --by/--delay: CSS animira rast iz osnovne črte (glej ZIMA_CSS) --
-        # zaporedoma po dnevih, ne vseh naenkrat, da graf deluje kot da se "izriše".
-        parts.append(f'<rect class="zima-bar" x="{cx - bar_w / 2:.1f}" y="{y:.1f}" width="{bar_w:.1f}" '
-                      f'height="{bh:.1f}" rx="3" fill="{color}" '
-                      f'style="--zdelay:{i * 70}ms;transform-origin:{cx:.1f}px {h - pad_b:.1f}px"/>')
-        if v is not None:
-            parts.append(f'<text x="{cx:.1f}" y="{y - 5:.1f}" text-anchor="middle" font-size="9.5" '
-                          f'fill="#94a3b8">{RISK_ICON.get(lvl, "")} {num(v, 1)}{unit}</text>')
-        parts.append(f'<text x="{cx:.1f}" y="{h - 8}" text-anchor="middle" font-size="9.5" '
-                      f'fill="#94a3b8">{fmt_day_short(days[i])}</text>')
-
-    return (f'<svg viewBox="0 0 {w} {h}" class="frost-chart zima-chart" role="img" '
-            f'aria-label="Sedemdnevni pregled po dnevih">' + "".join(parts) + '</svg>')
+def daily_bar_chart_svg(days, values, levels, unit="", aria="Sedemdnevni pregled po dnevih"):
+    return okvir.graf([fmt_day_short(d) for d in days], values, unit, True, [f"--s{STOPNJA[lv]}" if lv in STOPNJA else "--muted" for lv in levels], aria, 1) or None
 
 
-def daily_line_chart_svg(days, values, unit="", color=CHART_LINE_COLOR):
-    """Ena črta (magnituda skozi dneve) — uporabljeno za mejo sneženja in
-    mejo megle. Manjkajoča vrednost (None, npr. dan brez inverzije pri
-    megli) PRETRGA črto namesto da bi jo povezala čez prazen dan."""
-    n = len(days)
-    known_idx = [i for i, v in enumerate(values) if v is not None]
-    if len(known_idx) < 2:
-        return None
-    w, h, pad_l, pad_r, pad_t, pad_b = 640, 190, 40, 12, 16, 28
-    vals = [values[i] for i in known_idx]
-    lo, hi = min(vals), max(vals)
-    if hi == lo:
-        hi, lo = hi + 1, lo - 1
-    pad = (hi - lo) * 0.2
-    lo, hi = lo - pad, hi + pad
-    plot_w, plot_h = w - pad_l - pad_r, h - pad_t - pad_b
-    slot_w = plot_w / n
-
-    def x_of(i):
-        return pad_l + slot_w * (i + 0.5)
-
-    def y_of(v):
-        return pad_t + plot_h * (1 - (v - lo) / (hi - lo))
-
-    segments, seg = [], []
-    for i, v in enumerate(values):
-        if v is None:
-            if len(seg) > 1:
-                segments.append(seg)
-            seg = []
-        else:
-            seg.append((x_of(i), y_of(v)))
-    if len(seg) > 1:
-        segments.append(seg)
-
-    lines = "".join(
-        '<polyline class="zima-line" points="' + " ".join(f"{x:.1f},{y:.1f}" for x, y in s) +
-        f'" fill="none" stroke="{color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
-        for s in segments
-    )
-    dots = "".join(
-        f'<circle cx="{x_of(i):.1f}" cy="{y_of(v):.1f}" r="3.2" fill="{color}"/>'
-        for i, v in enumerate(values) if v is not None
-    )
-    gaps = "".join(
-        f'<circle cx="{x_of(i):.1f}" cy="{h - pad_b + 4}" r="2" fill="#475569"/>'
-        for i, v in enumerate(values) if v is None
-    )
-    labels = "".join(
-        f'<text x="{x_of(i):.1f}" y="{h - 8}" text-anchor="middle" font-size="9.5" '
-        f'fill="#94a3b8">{fmt_day_short(days[i])}</text>'
-        for i in range(n)
-    )
-    y_lbl = (f'<text x="{pad_l - 6}" y="{y_of(hi) + 3:.1f}" text-anchor="end" font-size="9" '
-             f'fill="#94a3b8">{num(hi, 0)}{unit}</text>'
-             f'<text x="{pad_l - 6}" y="{y_of(lo) + 3:.1f}" text-anchor="end" font-size="9" '
-             f'fill="#94a3b8">{num(lo, 0)}{unit}</text>')
-
-    return (f'<svg viewBox="0 0 {w} {h}" class="frost-chart" role="img" '
-            f'aria-label="Sedemdnevni trend">' + lines + dots + gaps + y_lbl + labels + '</svg>')
+def daily_line_chart_svg(days, values, unit="", aria="Sedemdnevni trend"):
+    """Dan brez vrednosti (npr. jutro brez inverzije) prekine črto, da je ne poveže čez prazen dan."""
+    return okvir.graf([fmt_day_short(d) for d in days], values, unit, aria=aria) or None
 
 
 def hourly_temp_chart_svg(hourly_48h):
-    """Temperatura na postaji za naslednjih ~48 ur (+ 6 ur nazaj za kontekst,
-    glej compute_hourly_48h v winter_engine.py) — isti 'draw-in' CSS trik
-    (zima-line) kot daily_line_chart_svg, a z urno osjo namesto dnevne in
-    navpično črto pri trenutni uri (now_idx, izračunan že v winter_engine.py,
-    da ga tu ni treba znova iskati po času)."""
-    if not hourly_48h:
+    """Temperatura na postaji za naslednjih ~48 ur (+ 6 ur nazaj), s črto pri trenutni uri (now_idx iz winter_engine.py)."""
+    h = hourly_48h or {}
+    times, temps, now_idx = h.get("times") or [], h.get("temp_c") or [], h.get("now_idx")
+    if now_idx is None or sum(t is not None for t in temps) < 2:
         return None
-    times = hourly_48h.get("times") or []
-    temps = hourly_48h.get("temp_c") or []
-    now_idx = hourly_48h.get("now_idx")
-    n = len(times)
-    known = [(i, v) for i, v in enumerate(temps) if v is not None]
-    if len(known) < 2 or now_idx is None or n < 2:
-        return None
-    w, h, pad_l, pad_r, pad_t, pad_b = 640, 190, 34, 10, 22, 28
-    vals = [v for _, v in known]
-    lo, hi = min(vals), max(vals)
-    if hi == lo:
-        hi, lo = hi + 1, lo - 1
-    pad = (hi - lo) * 0.18
-    lo, hi = lo - pad, hi + pad
-    plot_w, plot_h = w - pad_l - pad_r, h - pad_t - pad_b
-
-    def x_of(i):
-        return pad_l + plot_w * (i / (n - 1))
-
-    def y_of(v):
-        return pad_t + plot_h * (1 - (v - lo) / (hi - lo))
-
-    pts = " ".join(f"{x_of(i):.1f},{y_of(v):.1f}" for i, v in known)
-    line = (f'<polyline class="zima-line" points="{pts}" fill="none" stroke="{CHART_LINE_COLOR}" '
-            f'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>')
-    now_x = x_of(now_idx)
-    now_line = (f'<line x1="{now_x:.1f}" y1="{pad_t}" x2="{now_x:.1f}" y2="{h - pad_b}" '
-                f'stroke="#64748b" stroke-width="1" stroke-dasharray="3 3"/>'
-                f'<text x="{now_x:.1f}" y="{pad_t - 6}" text-anchor="middle" font-size="9.5" '
-                f'fill="#94a3b8">zdaj</text>')
-
-    dividers, labels = [], []
-    for i, t in enumerate(times):
-        try:
-            dt = datetime.datetime.strptime(t[:16], "%Y-%m-%dT%H:%M")
-        except ValueError:
-            continue
-        if dt.hour == 0:
-            dividers.append(f'<line x1="{x_of(i):.1f}" y1="{pad_t}" x2="{x_of(i):.1f}" y2="{h - pad_b}" '
-                             f'stroke="#1e293b" stroke-width="1"/>')
-        if dt.hour % 6 == 0:
-            labels.append(f'<text x="{x_of(i):.1f}" y="{h - 8}" text-anchor="middle" font-size="9" '
-                          f'fill="#94a3b8">{dt.strftime("%H")}h</text>')
-    y_lbl = (f'<text x="{pad_l - 6}" y="{y_of(hi) + 3:.1f}" text-anchor="end" font-size="9" '
-             f'fill="#94a3b8">{num(hi, 0)}°C</text>'
-             f'<text x="{pad_l - 6}" y="{y_of(lo) + 3:.1f}" text-anchor="end" font-size="9" '
-             f'fill="#94a3b8">{num(lo, 0)}°C</text>')
-
-    return (f'<svg viewBox="0 0 {w} {h}" class="frost-chart" role="img" '
-            f'aria-label="Temperatura naslednjih 48 ur">'
-            + "".join(dividers) + line + now_line + y_lbl + "".join(labels) + '</svg>')
+    return okvir.graf([f"{int(t[11:13])}h" for t in times], temps, "°", barve="--amber", aria="Temperatura naslednjih 48 ur", zdaj=now_idx, vsaka=(12, 6),
+                      meje=[i for i, t in enumerate(times) if t[11:13] == "00"]) or None
 
 
-def snow_line_meter_svg(line_m, station_elev=None, scale_max=2500):
-    """Vodoravna lestvica 0–scale_max m z označeno postajo in trikotnim
-    kazalcem pri trenutni meji sneženja — razlaga številke, ki jo hero že
-    pove kot besedilo (glej build_hub_body), grafično: kaj je pod mejo (dež,
-    modri konec lestvice) in kaj nad njo (sneg, svetli konec). Vrednost nad
-    scale_max se prikaže s puščico ob desnem robu in ">X m" napisom, namesto
-    da bi kazalec pobegnil iz slike."""
+def dnevi_tveganja(outlook):
+    return okvir.dnevi([(fmt_day_short(d["date"]), STOPNJA.get(d["level"]), BESEDA.get(d["level"], "ni podatka")) for d in outlook])
+
+
+def visine_os(line_m):
+    """Meja sneženja med znanimi višinami; os je nevtralna, ker višina ni stopnja nevarnosti."""
     if line_m is None:
-        return None
-    station_elev = station_elev if station_elev is not None else seo.ELEV
-    w, h, pad_l, pad_r = 640, 96, 16, 16
-    bar_y, bar_h = 46, 10
-    plot_w = w - pad_l - pad_r
+        return ""
+    return okvir.merilo([("Rečica", seo.ELEV), ("Golte", 1411), ("Raduha", 2062)], min(line_m, 2600), f"{line_m} m" if line_m > 0 else "do dna", "m", 2700, None)
 
-    def x_at(v):
-        return pad_l + plot_w * (max(0, min(v, scale_max)) / scale_max)
 
-    ticks_m = [0, 500, 1000, 1500, 2000, scale_max]
-    ticks = "".join(
-        f'<line x1="{x_at(t):.1f}" y1="{bar_y - 4}" x2="{x_at(t):.1f}" y2="{bar_y + bar_h + 4}" '
-        f'stroke="#334155" stroke-width="1"/>'
-        f'<text x="{x_at(t):.1f}" y="{bar_y + bar_h + 18}" text-anchor="middle" font-size="9.5" '
-        f'fill="#94a3b8">{t} m</text>'
-        for t in ticks_m
-    )
-    grad = ('<defs><linearGradient id="zimaMeterGrad" x1="0" y1="0" x2="1" y2="0">'
-            '<stop offset="0%" stop-color="#0369a1"/><stop offset="55%" stop-color="#38bdf8"/>'
-            '<stop offset="100%" stop-color="#e2e8f0"/></linearGradient></defs>')
-    bar = f'<rect x="{pad_l}" y="{bar_y}" width="{plot_w}" height="{bar_h}" rx="5" fill="url(#zimaMeterGrad)"/>'
-    station_x = x_at(station_elev)
-    station = (f'<circle cx="{station_x:.1f}" cy="{bar_y + bar_h / 2:.1f}" r="4.5" fill="#fff" '
-               f'stroke="#04070e" stroke-width="1.5"/>'
-               f'<text x="{station_x:.1f}" y="{bar_y - 10}" text-anchor="middle" font-size="9.5" '
-               f'fill="#94a3b8">Rečica {station_elev} m</text>')
-    line_x = x_at(line_m)
-    marker_label = f'>{scale_max} m' if line_m > scale_max else f'{line_m} m'
-    marker = (f'<path d="M{line_x:.1f} {bar_y - 3} l-7 -12 h14 Z" fill="{CHART_LINE_COLOR}"/>'
-              f'<text x="{line_x:.1f}" y="{bar_y - 19}" text-anchor="middle" font-size="11" '
-              f'font-weight="700" fill="#e8edf8">{marker_label}</text>')
-
-    return (f'<svg viewBox="0 0 {w} {h}" class="frost-chart zima-meter-svg" role="img" '
-            f'aria-label="Meja sneženja na lestvici 0 do {scale_max} m">'
-            + grad + bar + ticks + station + marker + '</svg>')
+def stran(data, pot, h1, kaj, velika, cipi, odgovor, vsebina, merilo="", siroko=(), cas=None):
+    """Zimska stran v okviru: vrh s številko, pod njim razdelki kot kartice (okvir.razdelki)."""
+    cas = cas or (data or {}).get("generated_at_local") or "—"
+    vrh = okvir.vrh(seo.crumbs_html([("Meteorec", "/"), ("MeteoZima", "/zima/" if pot else None), *([(pot, None)] if pot else [])]), h1, velika,
+                    [*cipi, (f"Posodobljeno {cas}", None)], odgovor, merilo, kaj, razred="kratek")
+    return okvir.brez_emoji(ZIMA_CSS + "\n" + vrh + "\n" + okvir.razdelki(vsebina, siroko))
 
 
 # ── /zima/ hub ────────────────────────────────────────────────────────────
@@ -665,7 +317,7 @@ def build_hub_body(data):
     # poroča o PREVETRENOSTI, ne o "zimskem tveganju" -- isto načelo kot
     # "primernost, ne tveganje %" pri agrometeo (glej CLAUDE.md).
     heating_only = heat_rank > ice_rank
-    has_snow = station_depth is not None and station_depth > 0
+    has_snow = station_depth is not None and station_depth >= 0.5   # pod tem se izpiše 0 cm, »snežna odeja« pa ne sme biti 0 cm
     if has_snow:
         hero_icon, hero_label, status_cls = "⚪", "SNEŽNA ODEJA V DOLINI", "snow"
         hero_verdict = (f"V dolini trenutno po oceni leži <strong>{num(station_depth, 0)} cm</strong> "
@@ -686,83 +338,23 @@ def build_hub_body(data):
         hero_icon, hero_label, status_cls = "🟢", "BREZ ZIMSKIH RAZMER", "nizko"
         hero_verdict = snow_verdict
 
-    # ── Subtilen zimski ambient v ozadju hero-ja: nebesni prelivi + topografske
-    # konture + silhueta gora, glej ZIMA_AMBIENT_BG. NAMENOMA brez snežink, ki
-    # bi letele čez zaslon (uporabnik je to izrecno izključil) — samo statična
-    # dekoracija za .zh-content (glej ZIMA_CSS za z-index sklad). Živ status
-    # dobi utripajočo piko (isti prefers-reduced-motion izklop kot zima-bar/
-    # zima-line zgoraj), da hero deluje kot "živ" nadzorni center, ne statičen
-    # posnetek. ──
-    hero_html = f'''  <div class="zima-hero">
-{ZIMA_AMBIENT_BG}
-    <div class="zh-content">
-    <h1 class="page-title">❄️ Zimski nadzorni center</h1>
-    <p class="zh-sub">Zimske razmere v Zgornji Savinjski dolini · MeteoZima</p>
-    <p class="zh-verdict"><span class="zh-status zh-status-{status_cls}"><span class="zh-dot"></span>{hero_icon} <strong>{hero_label}</strong></span><br>{hero_verdict}</p>
-    <div class="zh-stats">
-      <div class="zh-stat"><div class="zh-stat-label">Sneg zdaj</div>
-        <div class="zh-stat-val">{num(station_depth, 0) + " cm" if station_depth is not None else "—"}</div></div>
-      <div class="zh-stat"><div class="zh-stat-label">Meja sneženja</div>
-        <div class="zh-stat-val">{num(line_m, 0) + " m" if line_m is not None else "—"}</div></div>
-      <div class="zh-stat"><div class="zh-stat-label">Tveganje poledice</div>
-        <div class="zh-stat-val" style="font-size:1.05rem">{risk_badge(worst_level)}</div></div>
-    </div>
-    <div class="zh-cta">
-      <a href="/">🌡️ Trenutno vreme</a>
-      <a href="#zimski-pogoji">❄️ Zimske razmere</a>
-      <a href="#zimske-ceste">🚗 Zimske ceste</a>
-    </div>
-    <p class="post-meta" style="margin:.9rem 0 0">Posodobljeno {data.get("generated_at_local", "—")}</p>
-    </div>
-  </div>'''
-
     # ── 48-urni graf temperature (glej compute_hourly_48h v winter_engine.py) ──
     hourly_svg = hourly_temp_chart_svg(data.get("hourly_48h"))
-    chart_html = ""
-    if hourly_svg:
-        chart_html = f'''  <h2 class="zima-section-title">🌡️ Naslednjih 48 ur</h2>
-  <div class="card zima-card" style="{card_style("snow_line", "")}">
-    <div class="frost-chart-wrap">{hourly_svg}</div>
-    <p class="muted-note" style="margin-top:.3rem">Temperatura na postaji IREICA1, urna napoved Open-Meteo.
-    Navpična črta označuje trenutno uro.</p>
-  </div>'''
+    chart_html = f'''  <h2>Naslednjih 48 ur</h2>
+  {hourly_svg}
+  <p class="muted-note">Temperatura na postaji IREICA1, urna napoved Open-Meteo. Navpična črta označuje trenutno uro.</p>''' if hourly_svg else ""
 
-    # ── Zimski pogoji: mreža namesto enega stolpca -- kurilni semafor
-    # (zima-card-wide) zavzame celo vrstico, glej opombo uporabnika, da je bil
-    # prej "osamljen" med petimi enako velikimi kartami. ──
-    conditions_html = f'''  <h2 id="zimski-pogoji" class="zima-section-title">❄️ Zimski pogoji</h2>
-  <div class="zima-conditions-grid">
-    <div class="card zima-card" style="{card_style("snow_line", "")}">
-      <div class="clabel">{icon_html("snow_line")}Meja sneženja</div>
-      <p class="fh-sub">{snow_verdict}</p>
-    </div>
-    <div class="card zima-card" style="{card_style("black_ice", "")}">
-      <div class="clabel">{icon_html("black_ice")}Poledica</div>
-      <p class="fh-sub">{ice_verdict}</p>
-    </div>
-    <div class="card zima-card zima-card-wide" style="{card_style("heating_index", "")}">
-      <div class="clabel">{icon_html("heating_index")}Kurilni semafor</div>
-      <p class="fh-sub">{heating_verdict}</p>
-    </div>
-    <div class="card zima-card" style="{card_style("fog", "")}">
-      <div class="clabel">{icon_html("fog")}Nad meglo</div>
-      <p class="fh-sub">{fog_verdict}</p>
-    </div>
-    <div class="card zima-card" style="{card_style("snowpack", "")}">
-      <div class="clabel">{icon_html("snowpack")}Snežna odeja</div>
-      <p class="fh-sub">{f"Tekoča ocena na postaji: <strong>{num(station_depth, 0)} cm</strong> (modelirano, ni meritev)." if station_depth is not None else "Ocena trenutno ni na voljo."}</p>
-    </div>
-  </div>'''
-
-    # ── Snežna meja kot vizualni meter (glej snow_line_meter_svg) — razlaga
-    # številke iz hero/kartice grafično, ne samo kot besedilo. ──
-    meter_svg = snow_line_meter_svg(line_m)
-    meter_html = ""
-    if meter_svg:
-        meter_html = f'''  <div class="card zima-card" style="{card_style("snow_line", "")}margin-bottom:1.2rem">
-    <div class="clabel">{icon_html("snow_line")}Snežna meja na lestvici</div>
-    {meter_svg}
-  </div>'''
+    # ── Zimski pogoji: vsako stanje je vrstica s povezavo na svojo stran ──
+    odeja = (f"Tekoča ocena na postaji: <strong>{num(station_depth, 0)} cm</strong> (modelirano, ni meritev)."
+             if station_depth is not None else "Ocena trenutno ni na voljo.")
+    stanja = "\n".join(f'''    <li>{icon_html(k)}<span><a href="{h}">{n}</a><span>{t}</span></span></li>''' for k, h, n, t in (
+        ("snow_line", "/zima/meja-snezenja/", "Meja sneženja", snow_verdict), ("black_ice", "/zima/poledica/", "Poledica", ice_verdict),
+        ("heating_index", "/zima/kurilni-semafor/", "Kurilni semafor", heating_verdict), ("fog", "/zima/nad-meglo/", "Nad meglo", fog_verdict),
+        ("snowpack", "/zima/snezna-odeja/", "Snežna odeja", odeja)))
+    conditions_html = f'''  <h2 id="zimski-pogoji">Zimski pogoji</h2>
+  <ul class="zi-stanje">
+{stanja}
+  </ul>'''
 
     # ── Zimske ceste: bivša ena vrstica ("2 prelaza") postane pravi seznam s
     # stanjem — glej uporabnikov predlog za povečan modul prelazov. ──
@@ -772,10 +364,10 @@ def build_hub_body(data):
             return '<span class="zima-pass-status" style="color:var(--muted)">⚪ ni ročno preverjeno</span>'
         low = status.lower()
         if any(k in low for k in ("zaprt", "sneg", "zimsk")):
-            return f'<span class="zima-pass-status" style="color:#f87171">🔴 {status}</span>'
+            return f'<span class="zima-pass-status">🔴 {status}</span>'
         if any(k in low for k in ("previd", "delno", "omej")):
-            return f'<span class="zima-pass-status" style="color:var(--amber)">🟡 {status}</span>'
-        return f'<span class="zima-pass-status" style="color:var(--green)">🟢 {status}</span>'
+            return f'<span class="zima-pass-status">🟡 {status}</span>'
+        return f'<span class="zima-pass-status">🟢 {status}</span>'
 
     pass_rows = []
     for p in passes:
@@ -791,15 +383,15 @@ def build_hub_body(data):
       <div class="zima-pass-meta">{p["connects"]} · {weather_txt}</div></div>
       {pass_status_chip(p)}
     </div>''')
-    passes_html = f'''  <h2 id="zimske-ceste" class="zima-section-title">🚗 Zimske ceste</h2>
+    passes_html = f'''  <h2 id="zimske-ceste">🚗 Zimske ceste</h2>
   <div class="zima-passes-list">
 {chr(10).join(pass_rows)}
   </div>
   <p class="muted-note">Stanje je ročno vzdrževano polje, NI uradna prometna informacija. Pred vožnjo
   preveri tudi promet.si, AMZS ali DARS.</p>
-  <a class="mtn-avk-link" href="/zima/prevoznost-prelazov/">Vse podrobnosti o prelazih →</a>'''
+  <p><a href="/zima/prevoznost-prelazov/">Vse podrobnosti o prelazih</a></p>'''
 
-    finder_html = '''  <h2 class="zima-section-title">Zimske razmere: kaj iščete?</h2>
+    finder_html = '''  <h2>Zimske razmere: kaj iščete?</h2>
   <ul class="zima-finder">
     <li><a href="/zima/meja-snezenja/">Do katere višine bo snežilo?</a> Meja sneženja in napoved za dolino.</li>
     <li><a href="/zima/snezna-karta/">Kje sneži po Sloveniji?</a> Snežna karta po urah, do 48 ur naprej.</li>
@@ -817,70 +409,32 @@ def build_hub_body(data):
     <li><a href="/zima/poledica/">Je cesta spolzka?</a> Poledica, žled in <a href="/zima/prevoznost-prelazov/">prevoznost prelazov</a>.</li>
   </ul>'''
 
-    snow_map_html = '''  <h2 class="zima-section-title">❄️ Snežna karta Slovenije</h2>
+    snow_map_html = '''  <h2>❄️ Snežna karta Slovenije</h2>
   <p class="muted-note">Sneženje, meja sneženja in skupni novi sneg do +48 ur (model ICON-D2, ne uradna napoved).</p>
-  <div id="sk-app" data-compact="1" data-view="s" data-hours="24" aria-live="polite">Nalagam snežno karto …</div>'''
+  <div class="sk-ovoj"><div id="sk-app" data-compact="1" data-view="s" data-hours="24" data-caka aria-live="polite">Nalagam snežno karto …</div></div>'''
 
-    nav_cards = f'''  <h2 class="zima-section-title">📚 Podrobno po temah</h2>
-  <div class="card-grid">
-    <a class="phenom-card zima-phenom" href="/zima/meja-snezenja/" style="{card_style("snow_line", "")}">
-      <span class="ph-icon">{icon_html("snow_line", 30)}</span>Meja sneženja
-      <div class="ph-count">{num(line_m, 0) if line_m is not None else "—"} m n. m.</div></a>
-    <a class="phenom-card zima-phenom" href="/zima/snezna-karta/" style="{card_style("snow_line", "")}">
-      <span class="ph-icon">{icon_html("snow_line", 30)}</span>Snežna karta
-      <div class="ph-count">sneženje in meja, +48 h</div></a>
-    <a class="phenom-card zima-phenom" href="/zima/poledica/" style="{card_style("black_ice", "")}">
-      <span class="ph-icon">{icon_html("black_ice", 30)}</span>Tveganje poledice
-      <div class="ph-count">{RISK_ICON.get(worst_level, "⚪")} {RISK_LABEL.get(worst_level, "ni podatka")}</div></a>
-    <a class="phenom-card zima-phenom" href="/zima/zled/" style="{card_style("black_ice", "")}">
-      <span class="ph-icon">{icon_html("black_ice", 30)}</span>Žled
-      <div class="ph-count">{RISK_ICON.get(zled_level, "⚪")} {RISK_LABEL.get(zled_level, "ni podatka")}</div></a>
-    <a class="phenom-card zima-phenom" href="/blog/zima-2026-2027-el-nino-napoved.html" style="{card_style("snow_line", "")}">
-      <span class="ph-icon">{icon_html("snow_line", 30)}</span>Zima 2026/27
-      <div class="ph-count">El Niño: kaj čaka dolino</div></a>
-    <a class="phenom-card zima-phenom" href="/zima/kurilni-semafor/" style="{card_style("heating_index", "")}">
-      <span class="ph-icon">{icon_html("heating_index", 30)}</span>Kurilni semafor
-      <div class="ph-count">{RISK_ICON.get(heating_level, "⚪")} {RISK_LABEL.get(heating_level, "ni podatka")}</div></a>
-    <a class="phenom-card zima-phenom" href="/zima/nad-meglo/" style="{card_style("fog", "")}">
-      <span class="ph-icon">{icon_html("fog", 30)}</span>Nad meglo
-      <div class="ph-count">{f"~{fog['top_m']} m" if fog and fog.get("has_inversion") else "brez megle"}</div></a>
-    <a class="phenom-card zima-phenom" href="/zima/snezna-odeja/" style="{card_style("snowpack", "")}">
-      <span class="ph-icon">{icon_html("snowpack", 30)}</span>Snežna odeja
-      <div class="ph-count">{num(station_depth, 0) + " cm" if station_depth is not None else "—"}</div></a>
-    <a class="phenom-card zima-phenom" href="/zima/sneg-porocila/" style="{card_style("snowpack", "")}">
-      <span class="ph-icon">{icon_html("snowpack", 30)}</span>Ali je pri vas sneg?
-      <div class="ph-count">poročila bralcev</div></a>
-    <a class="phenom-card zima-phenom" href="/zima/poraba-drv/" style="{card_style("heating_index", "")}">
-      <span class="ph-icon">{icon_html("heating_index", 30)}</span>Koliko drv?
-      <div class="ph-count">kalkulator po stopinjskih dneh</div></a>
-    <a class="phenom-card zima-phenom" href="/zima/sneg-ugibalnik/" style="{card_style("snow_line", "")}">
-      <span class="ph-icon">{icon_html("snow_line", 30)}</span>Snežni ugibalnik
-      <div class="ph-count">kdaj bo prvi sneg?</div></a>
-    <a class="phenom-card zima-phenom" href="/ugibalnik-zmrzal/" style="{card_style("black_ice", "")}">
-      <span class="ph-icon">{icon_html("black_ice", 30)}</span>Ugibalnik zmrzali
-      <div class="ph-count">kdaj bo prva zmrzal?</div></a>
-    <a class="phenom-card zima-phenom" href="/dolina-v-tednu/" style="{card_style("fog", "")}">
-      <span class="ph-icon">{icon_html("fog", 30)}</span>Dolina v tednu
-      <div class="ph-count">tedenski povzetek in e-pošta</div></a>
-    <a class="phenom-card zima-phenom" href="/vreme-v-gorah/" style="{card_style("passes", "")}">
-      <span class="ph-icon">{icon_html("passes", 30)}</span>Vreme v gorah
-      <div class="ph-count">Golte, Menina, Smrekovec, Raduha</div></a>
-    <a class="phenom-card zima-phenom" href="/snegofili/" style="{card_style("snowpack", "")}">
-      <span class="ph-icon">{icon_html("snowpack", 30)}</span>Snegofili
-      <div class="ph-count">sneg in kamere po Alpah</div></a>
-    <a class="phenom-card zima-phenom" href="/sonce-v-dolini/" style="{card_style("fog", "")}">
-      <span class="ph-icon">{icon_html("fog", 30)}</span>Sonce v dolini
-      <div class="ph-count">kdaj res posije</div></a>
-    <a class="phenom-card zima-phenom" href="/zivi-relief/" style="{card_style("fog", "")}">
-      <span class="ph-icon">{icon_html("fog", 30)}</span>Živi relief
-      <div class="ph-count">inverzija na pobočjih</div></a>
-    <a class="phenom-card zima-phenom" href="/jutro-v-dolini/" style="{card_style("fog", "")}">
-      <span class="ph-icon">{icon_html("fog", 30)}</span>Jutro v dolini
-      <div class="ph-count">kdaj se ogreje</div></a>
-    <a class="phenom-card zima-phenom" href="/zima/prevoznost-prelazov/" style="{card_style("passes", "")}">
-      <span class="ph-icon">{icon_html("passes", 30)}</span>Prevoznost prelazov
-      <div class="ph-count">{prelazi_n(len(passes))}</div></a>
-  </div>'''
+    tveg = lambda lv: f'{RISK_ICON.get(lv, "⚪")} {RISK_LABEL.get(lv, "ni podatka")}'  # noqa: E731
+    teme = (("/zima/meja-snezenja/", "snow_line", "Meja sneženja", f'{num(line_m, 0) if line_m is not None else "—"} m n. m.'),
+            ("/zima/snezna-karta/", "snow_line", "Snežna karta", "sneženje in meja, +48 h"),
+            ("/zima/poledica/", "black_ice", "Tveganje poledice", tveg(worst_level)),
+            ("/zima/zled/", "black_ice", "Žled", tveg(zled_level)),
+            ("/blog/zima-2026-2027-el-nino-napoved.html", "snow_line", "Zima 2026/27", "El Niño: kaj čaka dolino"),
+            ("/zima/kurilni-semafor/", "heating_index", "Kurilni semafor", tveg(heating_level)),
+            ("/zima/nad-meglo/", "fog", "Nad meglo", f"~{fog['top_m']} m" if fog and fog.get("has_inversion") else "brez megle"),
+            ("/zima/snezna-odeja/", "snowpack", "Snežna odeja", num(station_depth, 0) + " cm" if station_depth is not None else "—"),
+            ("/zima/sneg-porocila/", "snowpack", "Ali je pri vas sneg?", "poročila bralcev"),
+            ("/zima/poraba-drv/", "heating_index", "Koliko drv?", "kalkulator po stopinjskih dneh"),
+            ("/zima/sneg-ugibalnik/", "snow_line", "Snežni ugibalnik", "kdaj bo prvi sneg?"),
+            ("/ugibalnik-zmrzal/", "black_ice", "Ugibalnik zmrzali", "kdaj bo prva zmrzal?"),
+            ("/dolina-v-tednu/", "fog", "Dolina v tednu", "tedenski povzetek in e-pošta"),
+            ("/vreme-v-gorah/", "passes", "Vreme v gorah", "Golte, Menina, Smrekovec, Raduha"),
+            ("/snegofili/", "snowpack", "Snegofili", "sneg in kamere po Alpah"),
+            ("/sonce-v-dolini/", "fog", "Sonce v dolini", "kdaj res posije"),
+            ("/zivi-relief/", "fog", "Živi relief", "inverzija na pobočjih"),
+            ("/jutro-v-dolini/", "fog", "Jutro v dolini", "kdaj se ogreje"),
+            ("/zima/prevoznost-prelazov/", "passes", "Prevoznost prelazov", prelazi_n(len(passes))))
+    nav_cards = "  <h2>Podrobno po temah</h2>\n  <ul class=\"zi-teme\">\n" + "\n".join(
+        f'    <li><a href="{h}">{icon_html(k)}<span>{n}<small>{t}</small></span></a></li>' for h, k, n, t in teme) + "\n  </ul>"
 
     season = data.get("season") or {}
     season_html = ""
@@ -892,8 +446,8 @@ def build_hub_body(data):
         # black_ice_outlook zgoraj v tej datoteki in stat-card v blog.css, ne
         # nov razred. Vsi štirje šteti so DEJANSKI dnevi iz zabeleženega
         # dnevnika (glej compute_season_stats), ne modelirana ocena.
-        season_html = f'''  <h2 class="zima-section-title">📊 Zima v številkah</h2>
-  <p class="muted-note" style="margin-top:-.6rem">Od {start_fmt}, {season["days_logged"]} zabeleženih dni.</p>
+        season_html = f'''  <h2>📊 Zima v številkah</h2>
+  <p class="muted-note">Od {start_fmt}, {season["days_logged"]} zabeleženih dni.</p>
   <div class="stat-grid">
     <div class="stat-card"><div class="sc-label">Dni z visoko inverzijo</div>
       <div class="sc-val">{season["heating_high_days"]}</div>
@@ -925,19 +479,14 @@ def build_hub_body(data):
          "<a href=\"/kakovost-zraka/\">/kakovost-zraka/</a>."),
     ]
 
-    return f'''{BRAND_SWAP}{ZIMA_CSS}
-{seo.crumbs_html([("Meteorec", "/"), ("MeteoZima", None)])}
-{seo.stn_badge()}
-{hero_html}
-{finder_html}
-{snow_map_html}
-{chart_html}
-{conditions_html}
-{meter_html}
-{passes_html}
-{nav_cards}
-{season_html}
-{hub_alerts_html()}
+    oznaka = hero_label[0] + hero_label[1:].lower()
+    body = stran(data, "", "Zimski nadzorni center", "Meja sneženja zdaj, Zgornja Savinjska dolina",
+                 (num(line_m, 0), "m") if line_m is not None else ("Ni podatka", ""),
+                 [(f"Sneg v dolini: {num(station_depth, 0)} cm (ocena)" if station_depth is not None else "Sneg v dolini: ni podatka", None),
+                  (f"Poledica: {RISK_LABEL[worst_level].lower()}", f"--s{STOPNJA[worst_level]}")],
+                 f"<b>{oznaka}.</b> {hero_verdict}",
+                 "\n".join(x for x in (snow_map_html, conditions_html, chart_html, passes_html, season_html, hub_alerts_html(), finder_html, nav_cards) if x)
+                 + f'''
   <h2>Pogosta vprašanja</h2>
   <div class="faq">
 {chr(10).join(f'    <details><summary>{q}</summary><p>{a}</p></details>' for q, a in faq)}
@@ -945,7 +494,8 @@ def build_hub_body(data):
   <p class="muted-note">Podatki izhajajo iz javne napovedi Open-Meteo za postajo IREICA1 in okoliška
   naselja, brez notranjih meritev. Dejansko stanje prelazov je ročno vzdrževano polje — preveri tudi
   promet.si, AMZS ali DARS pred vožnjo.</p>
-  <a class="back-link" href="/">← Nazaj na trenutno vreme</a>''', faq
+  <a class="back-link" href="/">← Nazaj na trenutno vreme</a>''', visine_os(line_m), ("Snežna karta", "Zimske razmere", "Podrobno po temah"))
+    return body, faq
 
 
 # ── Zimska opozorila na telefon ───────────────────────────────────────────
@@ -1142,7 +692,7 @@ def build_snow_line_body(data):
     conf = snow.get("confidence")
 
     if line_m is None:
-        hero_sub = "Meja sneženja trenutno ni na voljo — poskusi znova pozneje."
+        hero_sub, cipi = "Meja sneženja trenutno ni na voljo — poskusi znova pozneje.", []
     else:
         trend = ""
         if fc_m is not None and line_m is not None:
@@ -1155,7 +705,8 @@ def build_snow_line_body(data):
         conf_txt = f" ({CONF_LABEL.get(conf, 'ocena')})" if conf and line_m <= 2000 else ""
         if conf_txt and line_m <= 0:
             conf_txt = f", {CONF_LABEL.get(conf, 'ocena')}"  # fraza za 0 m je že v oklepaju
-        hero_sub = f'Trenutna meja sneženja je {line_phrase(line_m, html=True)}{conf_txt}.{trend}'
+        hero_sub = f'Trenutna meja sneženja je {line_phrase(line_m, html=True).rstrip()}.{trend}'.replace('m.</strong>.', 'm.</strong>').replace('m..', 'm.')
+        cipi = [(conf_txt.strip(" (),"), None)] if conf_txt else []
 
     kratko = snow_line_kratko(data)
     rows = []
@@ -1165,9 +716,9 @@ def build_snow_line_body(data):
 
     daily = snow.get("daily") or []
     chart = daily_line_chart_svg([d["date"] for d in daily], [d["line_m"] for d in daily], unit=" m")
-    chart_html = (f'  <h2>Trend meje sneženja (7 dni)</h2>\n  <div class="frost-chart-wrap">{chart}'
-                   '<p class="muted-note" style="margin-top:.3rem">Nižja črta = meja sneženja se spusti niže = '
-                   'sneg je verjetnejši na nižjih legah tisti dan.</p></div>' if chart else "")
+    chart_html = (f'  <h2>Trend meje sneženja (7 dni)</h2>\n  {chart}'
+                   '<p class="muted-note">Nižja črta = meja sneženja se spusti niže = '
+                   'sneg je verjetnejši na nižjih legah tisti dan.</p>' if chart else "")
 
     st_elev = seo.ELEV
     slo_pts, slo_stamp = sneg.load_points()
@@ -1217,16 +768,8 @@ def build_snow_line_body(data):
     days_html = snow_line_days_html(snow)
     places_html = snow_line_places_html(data)
 
-    return f'''{BRAND_SWAP}{ZIMA_CSS}
-{seo.crumbs_html([("Meteorec", "/"), ("MeteoZima", "/zima/"), ("Meja sneženja", None)])}
-{seo.stn_badge()}
-  <h1 class="page-title">Meja sneženja danes in jutri</h1>
-  <p class="post-meta">Posodobljeno {data.get("generated_at_local", "—")}</p>
-  <div class="card zima-card" style="{card_style("snow_line")}">
-    <div class="clabel">{icon_html("snow_line")}Trenutna meja sneženja</div>
-    <p class="fh-sub">{hero_sub}</p>
-  </div>
-{kratko}
+    return stran(data, "Meja sneženja", "Meja sneženja danes in jutri", "Zgornja Savinjska dolina, zdaj", (num(line_m, 0), "m") if line_m is not None else ("Ni podatka", ""), cipi,
+                 hero_sub, f'''{kratko}
   <p class="archive-intro">Do katere višine bo snežilo in kdaj sneži tudi v dolini: meja sneženja po Sloveniji,
   za Zgornjo Savinjsko dolino pa tudi napoved za naslednje dni in pričakovan sneg po višinskih pasovih. Za sneženje po vsej Sloveniji po urah je
   <a href="/zima/snezna-karta/">snežna karta</a>, za sneg po Alpah, kamere in izmerjeno odejo
@@ -1250,7 +793,7 @@ def build_snow_line_body(data):
   <p class="muted-note">Ocena Meteoreca iz javne napovedi Open-Meteo, ne uradno opozorilo ARSO. Meja
   sneženja je regionalna vrednost in se znotraj dolinskega dna Zgornje Savinjske doline ne razlikuje
   pomembno med kraji — razlika je v nadmorski višini, ne v legi.</p>
-  <a class="back-link" href="/zima/">← Nazaj na Zimski nadzorni center</a>''', faq
+  <a class="back-link" href="/zima/">← Nazaj na Zimski nadzorni center</a>''', visine_os(line_m), ()), faq
 
 
 # ── /zima/poledica/ ──────────────────────────────────────────────────────
@@ -1261,11 +804,11 @@ def build_black_ice_body(data):
     worst_level = worst_loc["indices"]["black_ice"]["risk_level"]
     hero_sub = (f"V naslednjih 36 h ni povečanega tveganja poledice v dolini."
                 if worst_level == "nizko" else
-                f"V naslednjih 36 h je najbolj izpostavljen kraj {worst_loc['name']} — {risk_badge(worst_level)}.")
+                f"V naslednjih 36 h je najbolj izpostavljen kraj <b>{worst_loc['name']}</b>.")
     rows = []
     for loc in locations:
         bi = loc["indices"]["black_ice"]
-        hours = ", ".join(fmt_hour(h) for h in bi["risk_hours"][:4]) if bi["risk_hours"] else "—"
+        hours = fmt_ure(bi["risk_hours"][:4]) if bi["risk_hours"] else "—"
         detail = (f'{risk_badge(bi["risk_level"])} — cestišče ~{num(bi["ground_temp_c"], 1)} °C, '
                    f'rosišče {num(bi["dew_point_c"], 1)} °C. Ure tveganja: {hours}.'
                    if bi["ground_temp_c"] is not None else risk_badge(bi["risk_level"]))
@@ -1277,13 +820,7 @@ def build_black_ice_body(data):
     outlook = (data.get("black_ice_outlook") or {}).get("daily") or []
     outlook_html = ""
     if outlook:
-        chips = "\n".join(
-            f'    <div class="stat-card"><div class="sc-label">{fmt_day_short(d["date"])}</div>'
-            f'<div class="sc-val">{RISK_ICON.get(d["level"], "⚪")}</div>'
-            f'<div class="sc-sub">{RISK_LABEL.get(d["level"], "ni podatka")}</div></div>'
-            for d in outlook
-        )
-        outlook_html = f'  <h2>7-dnevni pregled (najslabši kraj tisti dan)</h2>\n  <div class="stat-grid">\n{chips}\n  </div>'
+        outlook_html = f'  <h2>7-dnevni pregled (najslabši kraj tisti dan)</h2>\n  {dnevi_tveganja(outlook)}'
 
     faq = [
         ("Je to uradno opozorilo ARSO?", "Ne. To je Meteorecov lasten kriterij (ocenjena temperatura cestišča "
@@ -1297,16 +834,8 @@ def build_black_ice_body(data):
          "izračunano posebej za vsak most."),
     ]
 
-    return f'''{BRAND_SWAP}{ZIMA_CSS}
-{seo.crumbs_html([("Meteorec", "/"), ("MeteoZima", "/zima/"), ("Poledica", None)])}
-{seo.stn_badge()}
-  <h1 class="page-title">Tveganje poledice — Zgornja Savinjska dolina</h1>
-  <p class="post-meta">Posodobljeno {data.get("generated_at_local", "—")}</p>
-  <div class="card zima-card" style="{card_style("black_ice")}">
-    <div class="clabel">{icon_html("black_ice")}Poledica — naslednjih 36 h</div>
-    <p class="fh-sub">{hero_sub}</p>
-  </div>
-  <h2>Ocena po krajih (naslednjih 36 h)</h2>
+    return stran(data, "Poledica", "Tveganje poledice — Zgornja Savinjska dolina", "Tveganje poledice, naslednjih 36 ur", (BESEDA[worst_level], ""), [("Ocena, ne uradno opozorilo", f"--s{STOPNJA[worst_level]}")],
+                 hero_sub, f'''  <h2>Ocena po krajih (naslednjih 36 h)</h2>
 {table}
 {outlook_html}
   <h2>Mikroklima po krajih</h2>
@@ -1320,7 +849,7 @@ def build_black_ice_body(data):
   <p class="muted-note">Ocena upošteva samo sevalno ohlajanje cestišča (oblačnost, veter, temperatura,
   rosišče) — ne posipa, prometne obremenitve ali dejanskega stanja vozišča. Vedno preveri tudi uradna
   opozorila ARSO na <a href="/nevihte/">strani opozoril</a>.</p>
-  <a class="back-link" href="/zima/">← Nazaj na Zimski nadzorni center</a>''', faq
+  <a class="back-link" href="/zima/">← Nazaj na Zimski nadzorni center</a>''', "", ()), faq
 
 
 # ── /zima/zled/ ──────────────────────────────────────────────────────────
@@ -1335,19 +864,13 @@ def build_zled_body(data):
     if level == "nizko":
         hero_sub = "V naslednjih 48 h model ne kaže pogojev za žled (dež pri tleh pod ničlo, nad njimi pa topla plast)."
     else:
-        hero_sub = (f"V naslednjih 48 h so po modelu možni pogoji za žled — {risk_badge(level)}. "
-                    f"Ure: {', '.join(fmt_hour(h) for h in hours[:6])}"
+        hero_sub = (f"V naslednjih 48 h so po modelu možni pogoji za žled. "
+                    f"Ure: {fmt_ure(hours[:6])}"
                     f"{' …' if len(hours) > 6 else ''}. Največ {num(fr.get('peak_precip_mm', 0), 1)} mm na uro.")
     outlook = fr.get("daily") or []
     outlook_html = ""
     if outlook:
-        chips = "\n".join(
-            f'    <div class="stat-card"><div class="sc-label">{fmt_day_short(d["date"])}</div>'
-            f'<div class="sc-val">{RISK_ICON.get(d["level"], "⚪")}</div>'
-            f'<div class="sc-sub">{RISK_LABEL.get(d["level"], "ni podatka")}</div></div>'
-            for d in outlook
-        )
-        outlook_html = f'  <h2>7-dnevni pregled</h2>\n  <div class="stat-grid">\n{chips}\n  </div>'
+        outlook_html = f'  <h2>7-dnevni pregled</h2>\n  {dnevi_tveganja(outlook)}'
 
     faq = [
         ("Kaj je žled in kako se razlikuje od poledice?",
@@ -1368,23 +891,15 @@ def build_zled_body(data):
          "Če nobenega pogoja ni, je tveganje nizko, tudi če je zunaj mrzlo."),
     ]
 
-    return f'''{BRAND_SWAP}{ZIMA_CSS}
-{seo.crumbs_html([("Meteorec", "/"), ("MeteoZima", "/zima/"), ("Žled", None)])}
-{seo.stn_badge()}
-  <h1 class="page-title">Žled — nevarnost dežja, ki zmrzuje</h1>
-  <p class="post-meta">Posodobljeno {fr.get("generated_at_local") or data.get("generated_at_local", "—")}</p>
-  <div class="card zima-card" style="{card_style("black_ice")}">
-    <div class="clabel">{icon_html("black_ice")}Žled — naslednjih 48 h</div>
-    <p class="fh-sub">{hero_sub}</p>
-  </div>
-{outlook_html}
+    return stran(data, "Žled", "Žled — nevarnost dežja, ki zmrzuje", "Tveganje žledu, naslednjih 48 ur", (BESEDA.get(level, "Ni podatka"), ""), [("Modelski pokazatelj, ne uradno opozorilo", f"--s{STOPNJA.get(level, 0)}")],
+                 hero_sub, f'''{outlook_html}
   <h2>Vertikalna sondaža nad Ljubljano</h2>
   <p class="archive-intro">Balon se spusti iz Ljubljane (Bežigrad) in izmeri temperaturo, vlago ter veter po
   višini (<a href="/slovar/vertikalna-sondaza/">kako beremo vertikalno sondažo</a>). Na sliki spodaj poglej, ali je pri tleh pod ničlo, nad tem pa topla plast — to je tipična
   »recepta« za žled. Sondaža je za Ljubljano, ne za Rečico, zato je lahko v naši dolini ob jasni noči pri tleh
   hladneje.</p>
   <p><img src="{ARSO_SOUNDING_IMG}" alt="Vertikalna sondaža atmosfere nad Ljubljano (ARSO)" loading="lazy"
-    style="max-width:100%;height:auto;border-radius:8px;background:#fff"></p>
+    width="800" height="800" style="max-width:100%;height:auto;border-radius:8px;background:#fff"></p>
   <p class="muted-note">Vir: <a href="https://meteo.arso.gov.si/met/sl/aviation/" target="_blank" rel="noopener">ARSO — Agencija RS za okolje</a>,
   radiosondaža Ljubljana. Čas meritve je izpisan na sliki.</p>
   <h2>Kako nastane žled</h2>
@@ -1397,12 +912,12 @@ def build_zled_body(data):
   <div class="faq">
 {chr(10).join(f'    <details><summary>{q}</summary><p>{a}</p></details>' for q, a in faq)}
   </div>
-  <p class="muted-note">Pogoji za oceno: temperatura pri tleh ≤ {FR_T2M} °C, topla plast
-  (≥ {FR_WARM} °C na 925 ali 850 hPa) in vsaj {FR_PRECIP} mm padavin na uro; od {FR_HIGH} mm na uro je tveganje
+  <p class="muted-note">Pogoji za oceno: temperatura pri tleh ≤ {num(FR_T2M, 0)} °C, topla plast
+  (≥ {num(FR_WARM)} °C na 925 ali 850 hPa) in vsaj {num(FR_PRECIP)} mm padavin na uro; od {num(FR_HIGH)} mm na uro je tveganje
   »visoko«. Ni uradno opozorilo — preveri <a href="https://meteo.arso.gov.si/met/sl/warning/" target="_blank"
   rel="noopener">opozorila ARSO</a> in <a href="/nevihte/">stran opozoril</a>. Za poledico po sevalnem
   ohlajanju glej <a href="/zima/poledica/">Poledica</a>.</p>
-  <a class="back-link" href="/zima/">← Nazaj na Zimski nadzorni center</a>''', faq
+  <a class="back-link" href="/zima/">← Nazaj na Zimski nadzorni center</a>''', "", (), cas=fr.get("generated_at_local")), faq
 
 
 # ── /zima/kurilni-semafor/ ────────────────────────────────────────────────
@@ -1412,21 +927,20 @@ def build_heating_index_body(data):
     level = heating.get("level")
     strength = heating.get("inversion_strength_c")
     wind = heating.get("wind_kmh")
-    hours = ", ".join(fmt_hour(h) for h in heating.get("risk_hours", [])[:4]) if heating.get("risk_hours") else "—"
+    hours = fmt_ure(heating["risk_hours"][:4]) if heating.get("risk_hours") else "—"
 
     if level is None:
         hero_sub = "Ocena trenutno ni na voljo — poskusi znova pozneje."
     else:
-        hero_sub = (f'{risk_badge(level)} — {heating.get("advice", "")} '
-                    f'(ocenjena jakost inverzije {num(strength, 1)} °C, veter {num(wind, 1)} km/h '
-                    f'v najslabši uri). Ure z največjim tveganjem: {hours}.')
+        hero_sub = (f'{heating.get("advice", "")} '
+                    f'Najslabše je {hours}: ocenjena jakost inverzije {num(strength, 1)} °C, veter {num(wind, 1)} km/h.')
 
     daily = heating.get("daily") or []
     chart = daily_bar_chart_svg([d["date"] for d in daily], [d["inversion_strength_c"] for d in daily],
-                                 [d["level"] for d in daily], unit="°C")
-    chart_html = (f'  <h2>7-dnevni pregled jakosti inverzije</h2>\n  <div class="frost-chart-wrap">{chart}'
-                   '<p class="muted-note" style="margin-top:.3rem">Višji stolpec = močnejša inverzija tisti dan '
-                   '(izven poldanskih ur) — 🟢 nizko · 🟡 srednje · 🔴 visoko tveganje.</p></div>' if chart else "")
+                                 [d["level"] for d in daily], unit=" °C")
+    chart_html = (f'  <h2>7-dnevni pregled jakosti inverzije</h2>\n  {chart}'
+                   '<p class="muted-note">Višji stolpec = močnejša inverzija tisti dan '
+                   '(izven poldanskih ur) — 🟢 nizko · 🟡 srednje · 🔴 visoko tveganje.</p>' if chart else "")
 
     faq = [
         ("Kaj je temperaturna inverzija?", "Stanje, ko je zrak više toplejši kot pri tleh — obrnjeno od "
@@ -1443,16 +957,8 @@ def build_heating_index_body(data):
          "dobro se zrak giblje, ne kaj je trenutno v njem."),
     ]
 
-    return f'''{BRAND_SWAP}{ZIMA_CSS}
-{seo.crumbs_html([("Meteorec", "/"), ("MeteoZima", "/zima/"), ("Kurilni semafor", None)])}
-{seo.stn_badge()}
-  <h1 class="page-title">Kurilni semafor — Zgornja Savinjska dolina</h1>
-  <p class="post-meta">Posodobljeno {data.get("generated_at_local", "—")}</p>
-  <div class="card zima-card" style="{card_style("heating_index")}">
-    <div class="clabel">{icon_html("heating_index")}Prevetrenost za kurjenje</div>
-    <p class="fh-sub">{hero_sub}</p>
-  </div>
-{chart_html}
+    return stran(data, "Kurilni semafor", "Kurilni semafor — Zgornja Savinjska dolina", "Tveganje slabe prevetrenosti", (BESEDA.get(level, "Ni podatka"), ""), [("Prevetrenost za kurjenje", f"--s{STOPNJA[level]}")] if level in STOPNJA else [],
+                 hero_sub, f'''{chart_html}
   <h2>Pogosta vprašanja</h2>
   <div class="faq">
 {chr(10).join(f'    <details><summary>{q}</summary><p>{a}</p></details>' for q, a in faq)}
@@ -1460,7 +966,7 @@ def build_heating_index_body(data):
   <p class="muted-note">Ocena Meteoreca iz javne napovedi Open-Meteo, ne uradno opozorilo ali predpis o
   kurjenju. Za dejansko kakovost zraka glej <a href="/kakovost-zraka/">/kakovost-zraka/</a>, za uradna
   opozorila ARSO <a href="/nevihte/">stran opozoril</a>.</p>
-  <a class="back-link" href="/zima/">← Nazaj na Zimski nadzorni center</a>''', faq
+  <a class="back-link" href="/zima/">← Nazaj na Zimski nadzorni center</a>''', "", ()), faq
 
 
 # ── /zima/nad-meglo/ ──────────────────────────────────────────────────────
@@ -1502,15 +1008,15 @@ def build_fog_body(data):
     else:
         hero_sub = (f'{fmt_day(fog["morning_date"]).capitalize()} zjutraj je pričakovana zgornja meja '
                      f'megle/nizke oblačnosti pri približno <strong>{fog["top_m"]} m n. m.</strong>')
-        ladder = ('  <h2 class="zima-section-title">☁️ Kje bo jutri sonce?</h2>\n' + fog_ladder_html(fog)
+        ladder = ('  <h2>Kje bo jutri sonce?</h2>\n' + fog_ladder_html(fog)
                    + f'\n  <p class="muted-note">Za dejanske razmere v gorah preveri tudi '
                      f'<a href="{seo.ARSO_MOUNTAIN_FORECAST}" rel="nofollow">uradno gorsko napoved ARSO</a>.</p>')
 
     daily = fog.get("daily") if fog else []
     chart = daily_line_chart_svg([d["date"] for d in (daily or [])], [d["top_m"] for d in (daily or [])], unit=" m")
-    chart_html = (f'  <h2>Trend jutranje meje megle (7 dni)</h2>\n  <div class="frost-chart-wrap">{chart}'
-                   '<p class="muted-note" style="margin-top:.3rem">Prekinjena črta = tisto jutro ni pričakovane '
-                   'pomembne inverzije (siva pika na osnovni črti), megla torej ni verjetna.</p></div>'
+    chart_html = (f'  <h2>Trend jutranje meje megle (7 dni)</h2>\n  {chart}'
+                   '<p class="muted-note">Prekinjena črta = tisto jutro ni pričakovane '
+                   'pomembne inverzije, megla torej ni verjetna.</p>'
                    if chart else "")
 
     faq = [
@@ -1527,16 +1033,8 @@ def build_fog_body(data):
          "kot grobo usmeritev, ne zagotovilo."),
     ]
 
-    return f'''{BRAND_SWAP}{ZIMA_CSS}
-{seo.crumbs_html([("Meteorec", "/"), ("MeteoZima", "/zima/"), ("Nad meglo", None)])}
-{seo.stn_badge()}
-  <h1 class="page-title">Nad meglo — Zgornja Savinjska dolina</h1>
-  <p class="post-meta">Posodobljeno {data.get("generated_at_local", "—")}</p>
-  <div class="card zima-card" style="{card_style("fog")}">
-    <div class="clabel">{icon_html("fog")}Jutranja megla</div>
-    <p class="fh-sub">{hero_sub}</p>
-  </div>
-{ladder}
+    return stran(data, "Nad meglo", "Nad meglo — Zgornja Savinjska dolina", "Zgornja meja jutranje megle", (num(fog["top_m"], 0), "m") if fog and fog.get("has_inversion") else ("Brez megle" if fog else "Ni podatka", ""), [],
+                 hero_sub, f'''{ladder}
 {chart_html}
   <h2>Pogosta vprašanja</h2>
   <div class="faq">
@@ -1544,7 +1042,7 @@ def build_fog_body(data):
   </div>
   <p class="muted-note">Ocena Meteoreca iz javne napovedi Open-Meteo (temperaturni profil), ne meritev
   megle. Za živo sliko preveri spletne kamere na naslovni strani.</p>
-  <a class="back-link" href="/zima/">← Nazaj na Zimski nadzorni center</a>''', faq
+  <a class="back-link" href="/zima/">← Nazaj na Zimski nadzorni center</a>''', visine_os(fog["top_m"]) if fog and fog.get("has_inversion") else "", ()), faq
 
 
 # ── /zima/snezna-odeja/ ───────────────────────────────────────────────────
@@ -1580,16 +1078,8 @@ def build_snowpack_body(data):
          "število bi bilo zavajajoče, če vmes pride otoplitev."),
     ]
 
-    return f'''{BRAND_SWAP}{ZIMA_CSS}
-{seo.crumbs_html([("Meteorec", "/"), ("MeteoZima", "/zima/"), ("Snežna odeja", None)])}
-{seo.stn_badge()}
-  <h1 class="page-title">Snežna odeja — Zgornja Savinjska dolina</h1>
-  <p class="post-meta">Posodobljeno {data.get("generated_at_local", "—")}</p>
-  <div class="card zima-card" style="{card_style("snowpack")}">
-    <div class="clabel">{icon_html("snowpack")}Tekoča ocena snežne odeje</div>
-    <p class="fh-sub">{hero_sub}</p>
-  </div>
-  <h2>Po višinskih pasovih</h2>
+    return stran(data, "Snežna odeja", "Snežna odeja — Zgornja Savinjska dolina", f"Ocena snežne odeje v Rečici ({seo.ELEV} m)", (num(station_row["depth_cm"], 0), "cm") if station_row else ("Ni podatka", ""), [("Modelirano, ni meritev", None)],
+                 hero_sub, f'''  <h2>Po višinskih pasovih</h2>
 {table}
   <h2>Pogosta vprašanja</h2>
   <div class="faq">
@@ -1597,7 +1087,7 @@ def build_snowpack_body(data):
   </div>
   <p class="muted-note">Modelirana ocena Meteoreca (degree-day model iz javne napovedi Open-Meteo), NI
   meritev — postaja nima senzorja za sneg/tla. Vzemi kot grobo usmeritev, ne natančno število.</p>
-  <a class="back-link" href="/zima/">← Nazaj na Zimski nadzorni center</a>''', faq
+  <a class="back-link" href="/zima/">← Nazaj na Zimski nadzorni center</a>''', "", ()), faq
 
 
 # ── /zima/prevoznost-prelazov/ ────────────────────────────────────────────
@@ -1651,15 +1141,8 @@ def build_passes_body(data):
          "preverjeni podatki, ne ocena. Viri so navedeni ob vsakem prelazu v tabeli."),
     ]
 
-    return f'''{BRAND_SWAP}{ZIMA_CSS}
-{seo.crumbs_html([("Meteorec", "/"), ("MeteoZima", "/zima/"), ("Prevoznost prelazov", None)])}
-{seo.stn_badge()}
-  <h1 class="page-title">Prevoznost prelazov — Zgornja Savinjska dolina</h1>
-  <p class="post-meta">Posodobljeno {data.get("generated_at_local", "—")}</p>
-  <div class="card zima-card" style="{card_style("passes")}">
-    <div class="clabel">{icon_html("passes")}Prelazi zdaj</div>
-    <p class="fh-sub">{hero_sub}</p>
-  </div>
+    return stran(data, "Prevoznost prelazov", "Prevoznost prelazov — Zgornja Savinjska dolina", "Največ novega snega na prelazih v 24 urah", (num(worst_w["expected_snow_cm_24h"], 1), "cm") if known else ("Ni podatka", ""), [("Vreme na višini, ne stanje ceste", None)],
+                 hero_sub, f'''  <h2>Prelazi zdaj</h2>
 {table}
   <h2>Pogosta vprašanja</h2>
   <div class="faq">
@@ -1668,7 +1151,7 @@ def build_passes_body(data):
   <p class="muted-note">Vreme na višini prelaza je ocena Meteoreca iz javne napovedi Open-Meteo — NI
   uradna prometna informacija in ne pove, ali je cesta dejansko odprta. Pred vožnjo čez prelaz vedno
   preveri promet.si, AMZS ali DARS.</p>
-  <a class="back-link" href="/zima/">← Nazaj na Zimski nadzorni center</a>''', faq
+  <a class="back-link" href="/zima/">← Nazaj na Zimski nadzorni center</a>''', "", ()), faq
 
 
 def main():
@@ -1688,7 +1171,7 @@ def main():
         seo.faq_schema(faq),
     ])
     html = seo.page_shell(HUB_TITLE, HUB_DESC,
-                           "/zima/", schema + "\n" + snow_map_assets(), body)
+                           "/zima/", schema + "\n" + snow_map_assets(), body, okvir="okolje", znamka="zima")
     seo.write_page("zima/index.html", html, force=True)
     print("  → zima/index.html")
 
@@ -1713,7 +1196,7 @@ def main():
         seo.crumbs_schema([("Meteorec", "/"), ("MeteoZima", "/zima/"), ("Meja sneženja", None)]),
         seo.faq_schema(faq),
     ])
-    html = seo.page_shell(SNOW_LINE_TITLE, _desc, "/zima/meja-snezenja/", schema, body)
+    html = seo.page_shell(SNOW_LINE_TITLE, _desc, "/zima/meja-snezenja/", schema, body, okvir="okolje", znamka="zima")
     seo.write_page("zima/meja-snezenja/index.html", html, force=True)
     print("  → zima/meja-snezenja/index.html")
 
@@ -1731,7 +1214,7 @@ def main():
     html = seo.page_shell("Poledica v Savinjski dolini: tveganje po krajih",
                            "Tveganje poledice za naslednjih 36 ur po krajih Zgornje Savinjske doline (Rečica, Mozirje, "
                            "Ljubno, Gornji Grad, Luče, Solčava) in 7-dnevni pregled. Modelska ocena, posodobljeno dnevno.",
-                           "/zima/poledica/", schema, body)
+                           "/zima/poledica/", schema, body, okvir="okolje", znamka="zima")
     seo.write_page("zima/poledica/index.html", html, force=True)
     print("  → zima/poledica/index.html")
 
@@ -1749,7 +1232,7 @@ def main():
     html = seo.page_shell("Žled: kdaj dež zmrzuje in ali ga bo v dolini",
                            "Modelski pokazatelj žleda za Rečico ob Savinji, vertikalna sondaža Ljubljana in "
                            "razlaga, kako nastane žled.",
-                           "/zima/zled/", schema, body)
+                           "/zima/zled/", schema, body, okvir="okolje", znamka="zima")
     seo.write_page("zima/zled/index.html", html, force=True)
     print("  → zima/zled/index.html")
 
@@ -1766,7 +1249,7 @@ def main():
     html = seo.page_shell("Kurilni semafor — Zgornja Savinjska dolina",
                            "Ocena prevetrenosti za kurjenje (temperaturna inverzija) za Zgornjo Savinjsko "
                            "dolino, posodobljeno dnevno.",
-                           "/zima/kurilni-semafor/", schema, body)
+                           "/zima/kurilni-semafor/", schema, body, okvir="okolje", znamka="zima")
     seo.write_page("zima/kurilni-semafor/index.html", html, force=True)
     print("  → zima/kurilni-semafor/index.html")
 
@@ -1784,7 +1267,7 @@ def main():
     html = seo.page_shell("Nad meglo — Zgornja Savinjska dolina",
                            "Ocena, kateri kraji v Zgornji Savinjski dolini bodo jutri zjutraj nad pričakovano "
                            "meglo, posodobljeno dnevno.",
-                           "/zima/nad-meglo/", schema, body)
+                           "/zima/nad-meglo/", schema, body, okvir="okolje", znamka="zima")
     seo.write_page("zima/nad-meglo/index.html", html, force=True)
     print("  → zima/nad-meglo/index.html")
 
@@ -1801,7 +1284,7 @@ def main():
     html = seo.page_shell("Snežna odeja v Savinjski dolini po višinah",
                            "Modelirana ocena snežne odeje v Zgornji Savinjski dolini po višinskih pasovih. "
                            "Postaja snega ne meri; ocena je iz padavin in temperature, posodobljeno dnevno.",
-                           "/zima/snezna-odeja/", schema, body)
+                           "/zima/snezna-odeja/", schema, body, okvir="okolje", znamka="zima")
     seo.write_page("zima/snezna-odeja/index.html", html, force=True)
     print("  → zima/snezna-odeja/index.html")
 
@@ -1818,7 +1301,7 @@ def main():
     html = seo.page_shell("Prevoznost prelazov — Zgornja Savinjska dolina",
                            "Vreme na višini gorskih prelazov okoli Zgornje Savinjske doline, posodobljeno "
                            "dnevno.",
-                           "/zima/prevoznost-prelazov/", schema, body)
+                           "/zima/prevoznost-prelazov/", schema, body, okvir="okolje", znamka="zima")
     seo.write_page("zima/prevoznost-prelazov/index.html", html, force=True)
     print("  → zima/prevoznost-prelazov/index.html")
 

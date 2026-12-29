@@ -130,7 +130,7 @@ def snow_map_kratko(pts, stamp):
     if not pts:
         return ""
     return (f'  <p class="archive-intro tnc-answer"><strong>Na kratko</strong> (osveženo {stamp}): {snowing_sentence(pts)} '
-            f'{most_next24(pts)} Novejše stanje po urah pokaže karta spodaj, višino pa '
+            f'{most_next24(pts)} Novejše stanje po urah pokaže karta, višino pa '
             f'<a href="/zima/meja-snezenja/#slovenija">meja sneženja po Sloveniji</a>.</p>\n')
 
 

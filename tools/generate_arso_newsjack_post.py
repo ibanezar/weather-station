@@ -176,6 +176,8 @@ def fetch_alerts():
     req = urllib.request.Request(f"{WORKER}/arso-warning?region=SLOVENIA_NORTH-EAST", headers=UA)
     with urllib.request.urlopen(req, timeout=15) as r:
         data = json.load(r)
+    if data.get("error"):   # worker ob izpadu obeh virov ARSO vrne 200 s praznim seznamom: to ni »ni opozoril«
+        raise RuntimeError(f"ARSO: {data['error']}")
     return data.get("alerts", []), data.get("issued")
 
 

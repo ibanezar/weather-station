@@ -22,6 +22,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from asset_version import css_links
 from landmarks import add_landmarks
+import okvir
 CSS_LINKS = css_links('fonts/fonts.css', 'blog/blog.css', 'vreme/vreme.css')
 SITE = "https://meteorec.si"
 LAT, LON, ELEV = 46.325779, 14.921137, 366
@@ -219,7 +220,7 @@ def faq_schema(qa):
     for q, a in qa:
         items.append(
             '{"@type":"Question","name":' + json.dumps(q) +
-            ',"acceptedAnswer":{"@type":"Answer","text":' + json.dumps(a) + "}}"
+            ',"acceptedAnswer":{"@type":"Answer","text":' + json.dumps(okvir.minus(a)) + "}}"   # isto besedilo kot na strani (pravi minus)
         )
     return ('<script type="application/ld+json">\n'
             '{"@context":"https://schema.org","@type":"FAQPage",'
@@ -333,6 +334,37 @@ def page_shell(title, desc, canonical, head_extras, body_content):
 {app_bottomnav(_active_tab_for(canonical))}
 </body>
 </html>''')
+
+OKVIR_CSS = '''<style>
+.hub-table{width:100%;border-collapse:collapse;font-size:.875rem;font-variant-numeric:tabular-nums}
+.hub-table :is(th,td){padding:.5rem .6rem;border-bottom:1px solid var(--card-border);text-align:right;white-space:nowrap}
+.hub-table th{font-size:.8125rem;font-weight:600;color:var(--muted)}
+.hub-table :is(th,td):first-child{text-align:left;padding-left:0}.hub-table :is(th,td):last-child{padding-right:0}
+.hub-table td:first-child{font-weight:600}.hub-table tbody tr:last-child td{border-bottom:0}
+.hub-table .cold,.hub-table .rain{color:var(--blue)}.hub-table .hot{color:var(--amber)}.hub-table .muted{color:var(--muted)}
+.okvir .hub-table td:first-child{font-family:inherit;font-size:inherit}.okvir .hub-table tr{background:none}
+@container(max-width:430px){.hub-table{font-size:.8125rem}.hub-table :is(th,td){padding:.5rem .22rem}.hub-table thead th{font-size:.75rem}.hub-table td>span+a{display:block}}
+.okvir main .ok-k h3{margin:1.1rem 0 0;font-size:.9375rem}
+</style>'''
+
+
+def okvir_shell(title, desc, canonical, schema, body, **vrh):
+    """Stran v podobi naslovnice; `vrh` so argumenti okvir.prenovi()."""
+    import generate_seo_pages as gsp  # uvoz tu: generate_seo_pages uvaža ta modul
+    return gsp.page_shell(title, desc, canonical, schema + "\n" + OKVIR_CSS, okvir.prenovi(body, **vrh), okvir="data")
+
+
+def faq_okvir(faq_qa):
+    return '  <div class="faq">\n' + "\n".join(f"    <details><summary>{q}</summary><p>{a}</p></details>" for q, a in faq_qa) + "\n  </div>"
+
+
+MES3 = [MES_NOM[m][:3] for m in range(1, 13)]
+
+
+def graf_mesecev(v, enota, aria, stolpci=True, barve="--blue", dec=0):
+    """Graf dvanajstih mesecev z oznako vira v opisu."""
+    return okvir.graf(MES3, v, enota, stolpci, barve, aria + ": " + ", ".join(f"{MES_NOM[i + 1]} {num(x, dec)}" for i, x in enumerate(v)), dec, vsaka=(2, 1))
+
 
 def write_page(rel_path, html, force=True):
     full_path = os.path.join(ROOT, rel_path)
@@ -897,15 +929,14 @@ def gen_klima(normals, annual_precip, annual_frost, annual_hot, full_years, last
         )
 
     table_html = (
-        '  <div class="hub-section">\n'
         f'    <h2 id="mesecna-klimatoloska-norma">Mesečna klimatološka norma ({years_span} let meritev)</h2>\n'
-        '    <table class="hub-table">\n'
+        '@@GRAFA@@\n    <table class="hub-table">\n'
         '      <thead><tr>'
-        '<th>Mesec</th><th>Min °C</th><th>Povp. °C</th><th>Max °C</th>'
+        '<th>Mesec</th><th>Najnižja</th><th>Povprečna</th><th>Najvišja</th>'
         '<th>Padavine</th><th>Mrzli dni</th><th>Vroči dni</th>'
         '</tr></thead>\n'
         '      <tbody>\n' + "\n".join(rows) + '\n      </tbody>\n'
-        '    </table>\n  </div>'
+        '    </table>'
     )
 
     # Absolutni mesečni rekordi
@@ -926,26 +957,11 @@ def gen_klima(normals, annual_precip, annual_frost, annual_hot, full_years, last
         )
 
     records_html = (
-        '  <div class="hub-section">\n'
         '    <h2 id="absolutni-mesecni-rekordi">Absolutni mesečni rekordi</h2>\n'
         '    <table class="hub-table">\n'
         '      <thead><tr><th>Mesec</th><th>Rekordni maks.</th><th>Rekordni min.</th></tr></thead>\n'
         '      <tbody>\n' + "\n".join(rec_rows) + '\n      </tbody>\n'
-        '    </table>\n  </div>'
-    )
-
-    summary_html = (
-        '  <div class="all-time-grid" style="margin:1.8rem 0">\n'
-        '    <div class="at-card"><div class="at-label">Povp. letne padavine</div>'
-        f'<div class="at-val rain">{num(avg_ann_prec, 0)} mm</div>'
-        f'<div class="at-sub">povprečje 2019–{TODAY.year}</div></div>\n'
-        '    <div class="at-card"><div class="at-label">Povp. mrzlih dni/leto</div>'
-        f'<div class="at-val cold">{num(avg_ann_frost, 0)}</div>'
-        '<div class="at-sub">min. temp. ≤ 0 °C</div></div>\n'
-        '    <div class="at-card"><div class="at-label">Povp. vročih dni/leto</div>'
-        f'<div class="at-val hot">{num(avg_ann_hot, 0)}</div>'
-        '<div class="at-sub">maks. temp. ≥ 30 °C</div></div>\n'
-        '  </div>'
+        '    </table>'
     )
 
     warmest = max(range(1, 13), key=lambda m: normals.get(m, {}).get("tempAvg") or -99)
@@ -996,8 +1012,16 @@ def gen_klima(normals, annual_precip, annual_frost, annual_hot, full_years, last
         ),
     ]
 
-    faq_html = "\n".join(f'    <h3>{q}</h3>\n    <p class="hub-intro">{a}</p>'
-                          for q, a in faq_qa)
+    faq_html = faq_okvir(faq_qa)
+    obdobje = f"povprečje {full_years[0]}–{full_years[-1]}" if full_years else ""
+    summary_html = okvir.kartice(
+        okvir.ploscica("cloud-rain", "--blue", "Padavine na leto", num(avg_ann_prec, 0), "mm", obdobje),
+        okvir.ploscica("snowflake", "--cyan", "Mrzli dnevi na leto", num(avg_ann_frost, 0), "", "najnižja temperatura ≤ 0 °C"),
+        okvir.ploscica("sun", "--amber", "Vroči dnevi na leto", num(avg_ann_hot, 0), "", "najvišja temperatura ≥ 30 °C"),
+        okvir.ploscica("thermometer", "--red", "Najtoplejši mesec", MES_NOM[warmest], "", f"povprečna dnevna temperatura {num(normals[warmest].get('tempAvg'))} °C"))
+    t_mes = [normals[m].get("tempAvg") for m in range(1, 13)]
+    graf_t = "<h3>Povprečna temperatura po mesecih, °C</h3>" + graf_mesecev(t_mes, "°", "Povprečna temperatura po mesecih v °C", False, "--red", 1)
+    graf_p = graf_mesecev([normals[m].get("precip_monthly") for m in range(1, 13)], "", "Povprečne padavine po mesecih v mm") + '<p class="muted-note">Milimetri na mesec; po letih so na strani <a href="/padavine/">padavine</a>.</p>'
 
     # Usklajeno s H1 (»Klima in podnebje«) — »podnebje« je samostojna poizvedba.
     title = "Klima in podnebje Rečice ob Savinji — norme in rekordi"
@@ -1019,14 +1043,13 @@ def gen_klima(normals, annual_precip, annual_frost, annual_hot, full_years, last
   Mesečna povprečja temperature in padavin, absolutni rekordi ter fenološki kazalniki.
   <span class="muted-note">Posodobljeno: {fmtd(lastmod)}.</span></p>
 {kratko_klima}
-{summary_html}
-{table_html}
+{table_html.replace("@@GRAFA@@", graf_t)}
+  <h2 id="padavine-po-mesecih">Povprečne padavine po mesecih</h2>
+{graf_p}
 {records_html}
 
-  <div class="hub-section">
     <h2 id="pogosta-vprasanja-klima">Pogosta vprašanja o klimi Rečice ob Savinji</h2>
 {faq_html}
-  </div>
 
   <p class="muted-note">Vir: meteorološka postaja IREICA1, Rečica ob Savinji, Zgornja Savinjska dolina.
   Vrednosti so izračunane iz meritev od 7. 11. 2019 do {fmtd(last_date)}.
@@ -1035,7 +1058,12 @@ def gen_klima(normals, annual_precip, annual_frost, annual_hot, full_years, last
   <a href="/temperatura/">temperatura po mesecih</a> · <a href="/teden/">vreme ta teden</a>.</p>
   <a class="back-link" href="/rekord/">→ Vsi absolutni rekordi postaje IREICA1</a>'''
 
-    html = page_shell(title, desc, url, schema, body)
+    vrh = {}
+    if None not in t_mes and avg_ann_prec is not None:
+        vrh = {"velika": (num(st.mean(t_mes)), "°C"), "kaj": "Povprečna letna temperatura, Rečica ob Savinji",
+               "cipi": [(f"{years_span} polnih let meritev", None), ("Postaja IREICA1, " + str(ELEV) + " m", None)],
+               "odgovor": f"Na leto pade povprečno <b>{num(avg_ann_prec, 0)} mm</b> padavin. Najtopleje je v {MES_LOC[warmest]}, najhladneje v {MES_LOC[coldest]}."}
+    html = okvir_shell(title, desc, url, schema, body, ploscice=summary_html, **vrh)
     write_page("klima/index.html", html, force=True)
     sitemap_urls.append((f"{SITE}{url}", lastmod, "weekly", "0.8"))
     print("  → /klima/index.html")
@@ -1071,72 +1099,43 @@ def gen_padavine(normals, annual_precip, full_years, last_date, sitemap_urls):
     ytd_day = int(last_date[8:10])
     ytd_total = annual_precip.get(ytd_year)
     pct = None
-    ytd_html = ""
+    vrh, pct_txt = {}, ""
     if ytd_total is not None:
         days_in_month = calendar.monthrange(ytd_year, ytd_month)[1]
         expected = sum((normals.get(m, {}).get("precip_monthly") or 0) for m in range(1, ytd_month))
         expected += (normals.get(ytd_month, {}).get("precip_monthly") or 0) * (ytd_day / days_in_month)
         pct = (ytd_total / expected * 100) if expected else None
-        pct_txt = ""
         if pct is not None:
             if pct >= 105:
-                pct_txt = f'<span class="br-sub">{num(pct, 0)} % povprečja za to obdobje leta — nadpovprečno namočeno</span>'
+                pct_txt = f"To je <b>{num(pct, 0)} %</b> povprečja za to obdobje leta: nadpovprečno namočeno."
             elif pct <= 95:
-                pct_txt = f'<span class="br-sub">{num(pct, 0)} % povprečja za to obdobje leta — podpovprečno namočeno</span>'
+                pct_txt = f"To je <b>{num(pct, 0)} %</b> povprečja za to obdobje leta: podpovprečno namočeno."
             else:
-                pct_txt = f'<span class="br-sub">{num(pct, 0)} % povprečja za to obdobje leta — blizu normale</span>'
-        ytd_html = (
-            '  <div class="event-hero">\n'
-            f'    <div class="ev-label">Letos do {fmtd(last_date)}</div>\n'
-            f'    <div class="ev-value rain">{num(ytd_total, 0)} mm</div>\n'
-            f'    <div class="ev-date">{pct_txt}</div>\n'
-            '  </div>'
-        )
+                pct_txt = f"To je <b>{num(pct, 0)} %</b> povprečja za to obdobje leta: blizu normale."
+        vrh = {"velika": (num(ytd_total, 0), "mm"), "kaj": f"Padlo letos, do {fmtd(last_date)}"}
 
-    # Bar chart za letne padavine
-    max_prec_val = max(complete_years.values()) if complete_years else 1
-    bar_rows = []
-    for yr in sorted(complete_years, reverse=True):
-        val = complete_years[yr]
-        fill_pct = max(2, int(val / max_prec_val * 280))
-        bar_rows.append(
-            f'    <div class="bar-row">'
-            f'<span class="br-label">{yr}</span>'
-            f'<div class="br-fill rain-fill" style="width:{fill_pct}px"></div>'
-            f'<span class="br-val">{num(val, 0)} mm</span>'
-            + (f'<span class="br-sub">+{num(val - avg_ann, 0)}</span>' if avg_ann and val > avg_ann
-               else (f'<span class="br-sub">{num(val - avg_ann, 0)}</span>' if avg_ann else ""))
-            + '</div>'
-        )
-
+    leta = sorted(complete_years)
+    # leto 2019 ima meritve samo od novembra: v grafu bi bilo videti kot sušno leto, zato je samo v tabeli
+    polna = [y for y in leta if y in full_years]
+    vrstice = "\n".join(
+        f'<tr><td>{yr}{"" if yr in full_years else " (nepopolno)"}</td><td>{num(complete_years[yr], 0)} mm</td>'
+        f'<td>{("+" if complete_years[yr] > avg_ann else "−") + num(abs(complete_years[yr] - avg_ann), 0) + " mm" if avg_ann and yr in full_years else "—"}</td></tr>'
+        for yr in reversed(leta))
     bars_html = (
-        '  <div class="hub-section">\n'
-        f'    <h2 id="letna-kolicina-padavin">Letna skupna količina padavin</h2>\n'
-        f'    <p class="hub-intro">Povprečje: <strong>{num(avg_ann, 0)} mm/leto</strong></p>\n'
-        '    <div class="bar-chart">\n'
-        + "\n".join(bar_rows) + '\n    </div>\n  </div>'
-    )
+        '    <h2 id="letna-kolicina-padavin">Letna skupna količina padavin</h2>\n'
+        f'    <p>Povprečje polnih let: <strong>{num(avg_ann, 0)} mm na leto</strong>.</p>\n'
+        + okvir.graf([str(y) for y in polna], [complete_years[y] for y in polna], "", True, "--blue",
+                     "Letne padavine v mm: " + ", ".join(f"{y} {num(complete_years[y], 0)}" for y in polna))
+        + '\n    <table class="hub-table"><thead><tr><th>Leto</th><th>Padavine</th><th>Od povprečja</th></tr></thead><tbody>\n'
+        + vrstice + '\n    </tbody></table>')
 
-    # Mesečne norme — bar chart
-    monthly_max = max((normals.get(m, {}).get("precip_monthly") or 0) for m in range(1, 13))
-    month_bars = []
-    for mo in range(1, 13):
-        val = normals.get(mo, {}).get("precip_monthly") or 0
-        fill_pct = max(2, int(val / max(monthly_max, 1) * 220))
-        month_bars.append(
-            f'    <div class="bar-row">'
-            f'<span class="br-label">{MES_NOM[mo][:3].capitalize()}.</span>'
-            f'<div class="br-fill rain-fill" style="width:{fill_pct}px"></div>'
-            f'<span class="br-val">{num(val, 0)} mm</span>'
-            f'</div>'
-        )
-
+    mp = [normals.get(m, {}).get("precip_monthly") for m in range(1, 13)]
     month_bars_html = (
-        '  <div class="hub-section">\n'
         '    <h2 id="povprecne-mesecne-padavine">Povprečne mesečne padavine</h2>\n'
-        '    <div class="bar-chart">\n'
-        + "\n".join(month_bars) + '\n    </div>\n  </div>'
-    )
+        + graf_mesecev(mp, "", "Povprečne mesečne padavine v mm")
+        + '\n    <table class="hub-table"><thead><tr><th>Mesec</th><th>Povprečno</th></tr></thead><tbody>\n'
+        + "\n".join(f'<tr><td>{MES_NOM[m].capitalize()}</td><td>{num(mp[m - 1], 0)} mm</td></tr>' for m in range(1, 13))
+        + '\n    </tbody></table>')
 
     faq_qa = [
         (
@@ -1150,7 +1149,7 @@ def gen_padavine(normals, annual_precip, full_years, last_date, sitemap_urls):
         (
             "Koliko dežja pade v Rečici ob Savinji na leto?",
             f"Postaja IREICA1 v Rečici ob Savinji ({ELEV} m n. m.) beleži povprečno "
-            f"{num(avg_ann, 0)} mm padavin na leto (povprečje 2019–{TODAY.year}). "
+            f"{num(avg_ann, 0)} mm padavin na leto (povprečje polnih let {full_years[0]}–{full_years[-1]}). "
             f"Največ je padlo leta {max_year} ({num(annual_precip.get(max_year), 0)} mm), "
             f"najmanj pa leta {min_year} ({num(annual_precip.get(min_year), 0)} mm)."
         ) if max_year and min_year else (
@@ -1165,7 +1164,7 @@ def gen_padavine(normals, annual_precip, full_years, last_date, sitemap_urls):
         ),
         (
             "Kdaj je v Rečici ob Savinji najmanj dežja?",
-            f"Najsuše obdobje je pozimi, od januarja do februarja, ko precip. pade pretežno kot sneg. "
+            f"Najsuše obdobje je pozimi, od januarja do februarja, ko padavine padejo pretežno kot sneg. "
             f"Poletne suše so redke, saj dolino Savinje pogosto dosežejo nevihte iz Alp."
         ),
         (
@@ -1186,8 +1185,7 @@ def gen_padavine(normals, annual_precip, full_years, last_date, sitemap_urls):
             f"Najdeževnejši mesec je {MES_NOM[wettest_p]} (povprečno {num(normals[wettest_p].get('precip_monthly'), 0)} mm)."
             + ytd_txt, lastmod)
 
-    faq_html = "\n".join(f'    <h3>{q}</h3>\n    <p class="hub-intro">{a}</p>'
-                          for q, a in faq_qa)
+    faq_html = faq_okvir(faq_qa)
 
     title = "Padavine Rečica ob Savinji — letni in mesečni podatki"
     desc  = (f"Koliko je letos deževalo v Rečici ob Savinji? {num(ytd_total, 0)} mm do {fmtd_short(last_date)}. "
@@ -1209,21 +1207,20 @@ def gen_padavine(normals, annual_precip, full_years, last_date, sitemap_urls):
   v Rečici ob Savinji ({ELEV} m n. m.). Letne skupne vrednosti, mesečne norme in rekordi
   na osnovi meritev od novembra 2019.</p>
 {kratko_padavine}
-{ytd_html}
 {bars_html}
 {month_bars_html}
 
-  <div class="hub-section">
     <h2 id="pogosta-vprasanja-padavine">Pogosta vprašanja o padavinah v Rečici ob Savinji</h2>
 {faq_html}
-  </div>
 
   <p class="muted-note">Vir: meteorološka postaja IREICA1, Rečica ob Savinji.
-  Zadnja posodobitev: {fmtd(last_date)}. Strani z dnevi z nalijem (&gt; 20 mm):
+  Zadnja posodobitev: {fmtd(last_date)}. Dnevi z nalivom (&gt; 20 mm):
   <a href="/pojavi/naliv/">arhiv nalivov</a>.</p>
   <a class="back-link" href="/rekord/">→ Absolutni rekordi postaje</a>'''
 
-    html = page_shell(title, desc, url, schema, body)
+    vrh = vrh or ({"velika": (num(avg_ann, 0), "mm"), "kaj": "Povprečne letne padavine"} if avg_ann is not None else {})
+    na_leto = f" Na leto pade povprečno {num(avg_ann, 0)} mm." if avg_ann is not None else ""
+    html = okvir_shell(title, desc, url, schema, body, odgovor=(pct_txt + na_leto).strip(), cipi=[("Izmerjeno, postaja IREICA1", None)], **vrh)
     write_page("padavine/index.html", html, force=True)
     sitemap_urls.append((f"{SITE}{url}", lastmod, "weekly", "0.8"))
     print("  → /padavine/index.html")
@@ -1256,55 +1253,29 @@ def gen_temperatura(normals, annual_frost, annual_hot, full_years, last_date, si
         )
 
     profile_html = (
-        '  <div class="hub-section">\n'
         '    <h2 id="mesecni-temperaturni-profil">Mesečni temperaturni profil</h2>\n'
-        '    <table class="hub-table">\n'
+        '@@GRAF@@\n    <table class="hub-table">\n'
         '      <thead><tr>'
-        '<th>Mesec</th><th>Avg min °C</th><th>Avg povp. °C</th>'
-        '<th>Avg maks. °C</th><th>Mrzli dni</th><th>Vroči dni</th>'
+        '<th>Mesec</th><th>Povp. najnižja</th><th>Povprečna</th>'
+        '<th>Povp. najvišja</th><th>Mrzli dni</th><th>Vroči dni</th>'
         '</tr></thead>\n'
         '      <tbody>\n' + "\n".join(rows) + '\n      </tbody>\n'
-        '    </table>\n  </div>'
+        '    </table>'
     )
 
-    # Trend mrzlih dni po letih
+    # tekoče leto in 2019 nista polni: v grafu ju označi zvezdica, da se ne berejo kot trend
     sorted_years = sorted(annual_frost)
-    max_frost = max(annual_frost.values()) if annual_frost else 1
-    frost_bars = []
-    for yr in sorted_years:
-        val = annual_frost[yr]
-        fill_pct = max(2, int(val / max(max_frost, 1) * 220))
-        frost_bars.append(
-            f'    <div class="bar-row">'
-            f'<span class="br-label">{yr}</span>'
-            f'<div class="br-fill frost-fill" style="width:{fill_pct}px"></div>'
-            f'<span class="br-val">{val} dni</span>'
-            f'</div>'
-        )
+    ozn = [f"{y}{'' if y in full_years else '*'}" for y in sorted_years]
+    mrz, vro = [annual_frost.get(y, 0) for y in sorted_years], [annual_hot.get(y, 0) for y in sorted_years]
+    zvezda = '\n    <p class="muted-note">* Leto še ni končano ali nima vseh meritev, zato ni v povprečju.</p>' if any("*" in o for o in ozn) else ""
 
-    # Trend vročih dni po letih
-    max_hot = max(annual_hot.values()) if annual_hot else 1
-    hot_bars = []
-    for yr in sorted_years:
-        val = annual_hot.get(yr, 0)
-        fill_pct = max(0, int(val / max(max_hot, 1) * 220))
-        hot_bars.append(
-            f'    <div class="bar-row">'
-            f'<span class="br-label">{yr}</span>'
-            f'<div class="br-fill hot-fill" style="width:{max(fill_pct,2)}px"></div>'
-            f'<span class="br-val">{val} dni</span>'
-            f'</div>'
-        )
-
+    def po_letih(v, barva, kaj):
+        return okvir.graf(ozn, v, "", True, barva, f"{kaj} po letih: " + ", ".join(f"{o} {x}" for o, x in zip(ozn, v))) + zvezda
     trends_html = (
-        '  <div class="hub-section">\n'
-        f'    <h2 id="mrzli-dnevi-po-letih">Mrzli dnevi (min. ≤ 0 °C) po letih</h2>\n'
-        f'    <p class="hub-intro">Povprečje: <strong>{num(avg_ann_frost, 0)} dni/leto</strong></p>\n'
-        '    <div class="bar-chart">\n' + "\n".join(frost_bars) + '\n    </div>\n\n'
-        f'    <h2 id="vroci-dnevi-po-letih">Vroči dnevi (maks. ≥ 30 °C) po letih</h2>\n'
-        f'    <p class="hub-intro">Povprečje: <strong>{num(avg_ann_hot, 0)} dni/leto</strong></p>\n'
-        '    <div class="bar-chart">\n' + "\n".join(hot_bars) + '\n    </div>\n  </div>'
-    )
+        '    <h2 id="mrzli-dnevi-po-letih">Mrzli dnevi (min. ≤ 0 °C) po letih</h2>\n'
+        f'    <p>Povprečje: <strong>{num(avg_ann_frost, 0)} dni na leto</strong>.</p>\n' + po_letih(mrz, "--blue", "Mrzli dnevi") + "\n"
+        '    <h2 id="vroci-dnevi-po-letih">Vroči dnevi (maks. ≥ 30 °C) po letih</h2>\n'
+        f'    <p>Povprečje: <strong>{num(avg_ann_hot, 0)} dni na leto</strong>.</p>\n' + po_letih(vro, "--amber", "Vroči dnevi"))
 
     faq_qa = [
         (
@@ -1336,8 +1307,7 @@ def gen_temperatura(normals, annual_frost, annual_hot, full_years, last_date, si
         ),
     ]
 
-    faq_html = "\n".join(f'    <h3>{q}</h3>\n    <p class="hub-intro">{a}</p>'
-                          for q, a in faq_qa)
+    faq_html = faq_okvir(faq_qa)
 
     warm_t = max(range(1, 13), key=lambda m: normals.get(m, {}).get("tempAvg") or -99)
     cold_t = min(range(1, 13), key=lambda m: normals.get(m, {}).get("tempAvg") or 99)
@@ -1369,19 +1339,25 @@ def gen_temperatura(normals, annual_frost, annual_hot, full_years, last_date, si
   Mesečni profili, trend mrzlih in vročih dni ter absolutni rekordi od novembra 2019.</p>
 {kratko_temperatura}
 
-{profile_html}
+{profile_html.replace("@@GRAF@@", graf_mesecev([normals.get(m, {}).get("tempAvg") for m in range(1, 13)], "°", "Povprečna temperatura po mesecih v °C", False, "--red", 1))}
 {trends_html}
 
-  <div class="hub-section">
     <h2 id="pogosta-vprasanja-temperatura">Pogosta vprašanja o temperaturi v Rečici ob Savinji</h2>
 {faq_html}
-  </div>
 
   <p class="muted-note">Vir: postaja IREICA1, Rečica ob Savinji. Zadnji podatek: {fmtd(last_date)}.
   Absoluten temperaturni rekord: <a href="/rekord/">stran rekordov</a>.</p>
   <a class="back-link" href="/rekord/">→ Absolutni rekordi postaje IREICA1</a>'''
 
-    html = page_shell(title, desc, url, schema, body)
+    vrh, plos = {}, ""
+    if kratko_temperatura:
+        vrh = {"velika": (num(normals[warm_t].get("tempHigh")), "°C"), "kaj": f"Povprečna najvišja dnevna temperatura, {MES_NOM[warm_t]}", "cipi": [("Izmerjeno, postaja IREICA1", None)],
+               "odgovor": f"Najtopleje je v {MES_LOC[warm_t]}, najhladneje v {MES_LOC[cold_t]}, ko je najnižja dnevna temperatura povprečno <b>{num(normals[cold_t].get('tempLow'))} °C</b>."}
+        plos = okvir.kartice(okvir.ploscica("trending-up", "--red", "Najvišja izmerjena", num(abs_max[1]), "°C", fmtd(abs_max[0])),
+                             okvir.ploscica("snowflake", "--blue", "Najnižja izmerjena", num(abs_min[1]), "°C", fmtd(abs_min[0])),
+                             okvir.ploscica("thermometer", "--cyan", "Mrzli dnevi na leto", num(avg_ann_frost, 0), "", "najnižja temperatura ≤ 0 °C"),
+                             okvir.ploscica("sun", "--amber", "Vroči dnevi na leto", num(avg_ann_hot, 0), "", "najvišja temperatura ≥ 30 °C"))
+    html = okvir_shell(title, desc, url, schema, body, ploscice=plos, **vrh)
     write_page("temperatura/index.html", html, force=True)
     sitemap_urls.append((f"{SITE}{url}", lastmod, "weekly", "0.8"))
     print("  → /temperatura/index.html")
@@ -1438,27 +1414,18 @@ def gen_teden(history, normals, sitemap_urls):
         )
 
     table_html = (
-        '  <div class="hub-section">\n'
-        '    <table class="hub-table day-table">\n'
-        '      <thead><tr><th>Dan</th><th>Min °C</th><th>Povp. °C</th>'
-        '<th>Maks. °C</th><th>Padavine</th></tr></thead>\n'
+        '    <h2 id="po-dnevih">Zadnjih 7 dni po dnevih</h2>\n@@GRAF@@\n    <table class="hub-table day-table">\n'
+        '      <thead><tr><th>Dan</th><th>Najnižja</th><th>Povprečna</th>'
+        '<th>Najvišja</th><th>Padavine</th></tr></thead>\n'
         '      <tbody>\n' + "\n".join(rows) + '\n      </tbody>\n'
-        '    </table>\n  </div>'
+        '    </table>'
     )
 
-    summary_html = (
-        '  <div class="all-time-grid" style="margin:1.2rem 0">\n'
-        + (f'    <div class="at-card"><div class="at-label">Maks. temperatura</div>'
-           f'<div class="at-val hot">{num(week_max)} °C</div></div>\n' if week_max is not None else "")
-        + (f'    <div class="at-card"><div class="at-label">Min. temperatura</div>'
-           f'<div class="at-val cold">{num(week_min)} °C</div></div>\n' if week_min is not None else "")
-        + (f'    <div class="at-card"><div class="at-label">Skupne padavine</div>'
-           f'<div class="at-val rain">{num(week_prec, 1)} mm</div></div>\n' if week_prec is not None else "")
-        + (f'    <div class="at-card"><div class="at-label">Temp. anomalija</div>'
-           f'<div class="at-val">{anom}</div>'
-           f'<div class="at-sub">glede na klimatol. normo</div></div>\n' if anom else "")
-        + '  </div>'
-    )
+    plos = okvir.kartice(*[k for k in (
+        okvir.ploscica("trending-up", "--red", "Najvišja temperatura", num(week_max), "°C", "zadnjih 7 dni") if week_max is not None else "",
+        okvir.ploscica("snowflake", "--blue", "Najnižja temperatura", num(week_min), "°C", "zadnjih 7 dni") if week_min is not None else "",
+        okvir.ploscica("cloud-rain", "--blue", "Skupne padavine", num(week_prec, 1), "mm", "zadnjih 7 dni") if week_prec is not None else "",
+        okvir.ploscica("thermometer", "--amber", "Odstopanje temperature", anom.replace(" °C", ""), "°C", "od povprečja meseca") if anom else "") if k])
 
     title = f"Vreme ta teden v Rečici ob Savinji — {fmtd_short(start_date)} do {fmtd_short(end_date)}"
     desc  = (f"Vremenski povzetek zadnjih 7 dni v Rečici ob Savinji: "
@@ -1479,12 +1446,13 @@ def gen_teden(history, normals, sitemap_urls):
         ))
     faq_qa.append((
         "Kako pogosto se ta stran posodobi?",
-        "Tedenski povzetek se samodejno osveži vsak ponedeljek na podlagi meritev postaje IREICA1."
+        "Povzetek zadnjih sedmih dni se osveži vsak dan na podlagi meritev postaje IREICA1."
     ))
 
-    faq_html = "  <h2>Pogosta vprašanja</h2>\n" + "\n".join(
-        f'    <h3>{q}</h3>\n    <p class="hub-intro">{a}</p>' for q, a in faq_qa
-    )
+    faq_html = "  <h2>Pogosta vprašanja</h2>\n" + faq_okvir(faq_qa)
+    visoke = [history[d].get("tempHigh") for d in recent]
+    dan7 = [["pon", "tor", "sre", "čet", "pet", "sob", "ned"][datetime.date.fromisoformat(d).weekday()] for d in recent]
+    graf7 = "<h3>Najvišja temperatura po dnevih, °C</h3>" + okvir.graf(dan7, visoke, "°", False, "--red", "Najvišja temperatura po dnevih: " + ", ".join(f"{a} {num(b)} °C" for a, b in zip(dan7, visoke)), 1)
 
     schema = (crumbs_schema([("Meteorec", "/"), ("Ta teden", None)])
               + webpage_schema(url, title, desc, lastmod)
@@ -1492,18 +1460,22 @@ def gen_teden(history, normals, sitemap_urls):
 
     body = f'''{crumbs_html([("Meteorec", "/"), ("Ta teden", None)])}
   <h1 class="page-title">Vreme ta teden v Rečici ob Savinji</h1>
-  <p class="archive-intro">{fmtd(start_date)} — {fmtd(end_date)} · postaja IREICA1 · {ELEV} m n. m.</p>
+  <p class="post-meta">{fmtd(start_date)} — {fmtd(end_date)} · postaja IREICA1 · {ELEV} m n. m.</p>
 
-{summary_html}
-{table_html}
+{table_html.replace("@@GRAF@@", graf7)}
 {faq_html}
 
-  <p class="muted-note">Povzetek se osveži vsak ponedeljek. Vse dnevne meritve so dostopne v
+  <p class="muted-note">Povzetek se osveži vsak dan. Vse dnevne meritve so dostopne v
   <a href="/vreme/">arhivu vremena</a>. Klimatološka norma za primerjavo: <a href="/klima/">klima Rečice ob Savinji</a>.
   Zadnja posodobitev: {fmtd(end_date)}.</p>
   <a class="back-link" href="/vreme/">→ Celoten vremenski arhiv</a>'''
 
-    html = page_shell(title, desc, url, schema, body)
+    vrh = {}
+    if week_tavg is not None:
+        raz = week_tavg - clim_tavg if clim_tavg is not None else None
+        vrh = {"velika": (num(week_tavg).replace("-", "−"), "°C"), "kaj": f"Povprečna temperatura, {fmtd(start_date)} do {fmtd(end_date)}", "cipi": [("Izmerjeno, postaja IREICA1", None)],
+               "odgovor": (f"To je <b>{num(abs(raz))} °C</b> {'nad' if raz >= 0 else 'pod'} povprečjem meseca. " if raz is not None else "") + (f"V sedmih dneh je padlo {num(week_prec, 1)} mm padavin." if week_prec is not None else "")}
+    html = okvir_shell(title, desc, url, schema, body, ploscice=plos, **vrh)
     write_page("teden/index.html", html, force=True)
     sitemap_urls.append((f"{SITE}{url}", lastmod, "weekly", "0.7"))
     print("  → /teden/index.html")

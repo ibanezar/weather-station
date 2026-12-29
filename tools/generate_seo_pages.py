@@ -1518,8 +1518,12 @@ def gen_archive_index(hist, sitemap_urls, seasons=None):
 # fetch bi zahteval nov javni JSON samo za to).
 
 REC_CHART_CSS = """<style>
-.rec-chart-block{margin:1.4rem 0}
-.rec-svg{width:100%;height:auto;display:block}
+.okvir .record-val{font-size:1.0625rem;font-weight:700;white-space:nowrap}.okvir .record-date{font:inherit;color:var(--muted);text-align:right}
+.okvir .ok-k .card-grid{grid-template-columns:repeat(auto-fill,minmax(min(15rem,100%),1fr));gap:.6rem;margin-top:.8rem}
+.okvir .phenom-card{padding:.85rem 1rem;font-size:.9375rem;text-align:left;border-radius:var(--r-md);animation:none}
+.okvir .phenom-card .ph-count{margin-top:.2rem;font-size:1.25rem;font-weight:700;color:var(--strong)}
+@container(max-width:430px){.okvir .ok-k .stats :is(th,td){padding-right:.5rem}.okvir .ok-k .stats tr{display:grid;grid-template-columns:1fr auto;border-bottom:1px solid var(--card-border)}
+  .okvir .ok-k .stats tr:last-child{border-bottom:0}.okvir .ok-k .stats :is(th,td){border:0;padding:.5rem 0}.okvir .ok-k .stats .record-date{grid-column:1/-1;padding-top:0;text-align:left}}
 </style>"""
 
 
@@ -1562,44 +1566,13 @@ def yearly_from_monthly(monthly_dict, fn):
 
 
 def yearly_extreme_svg(year_vals, record_year, fmt):
-    """Stolpčni graf: vrednost rekorda za vsako leto, rekordno leto poudarjeno.
-    Izhodišče 0 z bipolarnim razponom (Tmin je lahko negativen)."""
+    """Stolpčni graf (okvir.graf): vrednost rekorda za vsako leto, rekordno leto poudarjeno."""
     years = sorted(year_vals)
     if len(years) < 2:
         return ""
-    vals = [year_vals[y] for y in years]
-    n = len(years)
-    W, H = 640, 200
-    pad_l, pad_r, pad_t, pad_b = 14, 14, 18, 26
-    plot_w, plot_h = W - pad_l - pad_r, H - pad_t - pad_b
-    lo, hi = min(vals + [0]), max(vals + [0])
-    if lo == hi:
-        lo, hi = lo - 1, hi + 1
-    span = hi - lo
-    lo -= span * 0.06
-    hi += span * 0.16
-
-    def y(v):
-        return pad_t + plot_h * (1 - (v - lo) / (hi - lo))
-
-    zero_y = y(0)
-    bar_w = plot_w / n * 0.6
-    parts = [f'<svg viewBox="0 0 {W} {H}" class="rec-svg" preserveAspectRatio="xMidYMid meet">']
-    if lo < 0 < hi:
-        parts.append(f'<line x1="{pad_l}" y1="{zero_y:.1f}" x2="{W - pad_r}" y2="{zero_y:.1f}" stroke="rgba(255,255,255,.25)"/>')
-    for i, yr in enumerate(years):
-        v = year_vals[yr]
-        gx = pad_l + (plot_w / n) * i + (plot_w / n - bar_w) / 2
-        top, bh = min(y(v), zero_y), abs(y(v) - zero_y)
-        is_record = (yr == record_year)
-        col = "#f59e0b" if is_record else "#60a5fa"
-        parts.append(f'<rect x="{gx:.1f}" y="{top:.1f}" width="{bar_w:.1f}" height="{max(bh, 1):.1f}" fill="{col}" rx="3"/>')
-        lbl_y = y(v) - 6 if v >= 0 else y(v) + 14
-        parts.append(f'<text x="{gx + bar_w / 2:.1f}" y="{lbl_y:.1f}" text-anchor="middle" font-size="10" '
-                     f'font-weight="700" fill="{col}">{html.escape(fmt(v))}</text>')
-        parts.append(f'<text x="{gx + bar_w / 2:.1f}" y="{H - 8}" text-anchor="middle" font-size="9" fill="var(--muted)">{yr}</text>')
-    parts.append("</svg>")
-    return f'  <div class="rec-chart-block">{"".join(parts)}</div>'
+    v = [year_vals[y] for y in years]
+    return okvir_strani.graf(years, v, "", True, ["--amber" if y == record_year else "--blue" for y in years],
+                             "Po letih: " + ", ".join(f"{y} {fmt(a)}" for y, a in zip(years, v)), 1 if "°" in fmt(1.0) else 0)
 
 
 def gen_records_page(hist, sitemap_urls):
@@ -1748,24 +1721,22 @@ def gen_records_page(hist, sitemap_urls):
         if year_vals and record_year:
             svg = yearly_extreme_svg(year_vals, record_year, fmt)
             if svg:
-                r_chart = f'  <h2>Po letih</h2>\n{svg}'
+                enota = fmt(1.0).split(" ", 1)[1]
+                vrste = "".join(f'<tr><th>{y}</th><td>{fmt(year_vals[y])}{" (rekord)" if y == record_year else ""}</td></tr>' for y in sorted(year_vals, reverse=True))
+                r_chart = (f'  <h2>Po letih</h2>\n{svg}\n  <p class="muted-note">{enota}; poudarjeno je leto rekorda. Leto 2019 ima meritve samo od novembra, '
+                           f'leto {TODAY.year} se še dopolnjuje.</p>\n'
+                           f'  <h2>Vrednosti po letih</h2>\n  <table class="stats">{vrste}</table>')
         r_body = f'''{crumbs_html(r_crumbs)}
 {stn_badge()}
   <h1 class="page-title">{h1}</h1>
-  <p class="post-meta">Postaja IREICA1 · Rečica ob Savinji · meritve od novembra 2019</p>
-  <div class="all-time-grid">
-    <div class="at-card">
-      <div class="at-label">{label}</div>
-      <div class="at-val hot">{value_str}</div>
-      <div class="at-sub">{when_html}</div>
-    </div>
-  </div>
-  <p>{context_p}</p>
 {r_chart}
   <p class="muted-note">Vir: meteorološka postaja IREICA1, Rečica ob Savinji ({ELEV} m n. m.).
   Zadnja posodobitev: {fmtd(lastmod)}.</p>
   <a class="back-link" href="/rekord/">← Vsi rekordi Rečice ob Savinji</a>'''
-        write_page(r_rel, page_shell(r_title, r_desc, r_url, r_schema, r_body), force=True)
+        st_, en_ = value_str.split(" ", 1)
+        r_body = okvir_strani.prenovi(r_body, (st_.replace("-", "−"), en_), [("Izmerjeno, postaja IREICA1", None), ("Meritve od novembra 2019", None)],
+                                      f'{context_p} V arhivu: {when_html}.', kaj=label)
+        write_page(r_rel, page_shell(r_title, r_desc, r_url, r_schema, r_body, okvir="data"), force=True)
         sitemap_urls.append(sitemap_entry(SITE + r_url, lastmod, "weekly", "0.6"))
         return (slug, h1, value_str)
 
@@ -1830,7 +1801,7 @@ def gen_records_page(hist, sitemap_urls):
             f"mesec (z vsaj 20 dnevi meritev) na postaji IREICA1.",
             yearly_from_monthly(month_precs, min), driest_ym[:4], fmt_mm))
 
-    records_hub_html = ('  <h2>Rekordi po temah</h2>\n  <div class="card-grid">\n' + "\n".join(
+    records_hub_html = ('<!--ok:siroko-->  <h2>Rekordi po temah</h2>\n  <div class="card-grid">\n' + "\n".join(
         f'    <a class="phenom-card" href="/rekord/{slug}/">{h1.split(" v Rečici")[0]}'
         f'<div class="ph-count">{val}</div></a>'
         for slug, h1, val in record_cards
@@ -1852,7 +1823,7 @@ def gen_records_page(hist, sitemap_urls):
             temporal_coverage=f"{first_date}/..",
             distribution=HISTORY_DISTRIBUTION,
         ),
-    ])
+    ]) + "\n" + REC_CHART_CSS
     rekord_kratko = ""
     if tmax_d and tmin_d and prec_d and wind_d:
         rekord_kratko = (
@@ -1888,7 +1859,18 @@ def gen_records_page(hist, sitemap_urls):
   Rekordi so izračunani iz vseh razpoložljivih dnevnih meritev. Zadnja posodobitev: {fmtd(lastmod)}.</p>
   <a class="back-link" href="/vreme/">← Vremenski arhiv</a>'''
 
-    html = page_shell(title, desc, url, schema, body)
+    P = okvir_strani.ploscica
+    dan = lambda d: fmtd(d) if d else ""  # noqa: E731
+    plos = okvir_strani.kartice(*[k for k in (
+        P("snowflake", "--blue", "Najnižja temperatura", num(tmin_v), "°C", dan(tmin_d)) if tmin_d else "",
+        P("cloud-rain", "--blue", "Največ padavin v dnevu", num(prec_v), "mm", dan(prec_d)) if prec_d else "",
+        P("wind", "--cyan", wind_label.replace("Najmočnejši izmerjeni sunek vetra", "Najmočnejši sunek vetra"), num(wind_v), "km/h", dan(wind_d)) if wind_d else "",
+        P("sun", "--amber", "Najdlje brez dežja", str(best_len), "dni", f"do {fmtd(best_end)}") if rows_dry else "") if k])
+    if tmax_d and tmin_d:
+        body = okvir_strani.prenovi(body, (num(tmax_v), "°C"), [("Izmerjeno, postaja IREICA1", None), ("Meritve od novembra 2019", None)],
+                                    f'Najtopleje je bilo {fmtd(tmax_d)}, najhladneje pa {fmtd(tmin_d)}, ko je postaja izmerila <b>{num(tmin_v)} °C</b>.',
+                                    kaj="Najvišja izmerjena temperatura", ploscice=plos)
+    html = page_shell(title, desc, url, schema, body, okvir="data")
     write_page(rel, html, force=True)
     sitemap_urls.append(sitemap_entry(SITE + url, lastmod, "weekly", "0.7"))
 

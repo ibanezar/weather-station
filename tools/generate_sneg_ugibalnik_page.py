@@ -26,6 +26,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import generate_seo_pages as seo  # noqa: E402
+import okvir  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORKER_BASE = "https://api.meteorec.si"
@@ -93,10 +94,8 @@ def build_body(clim, js_ver):
     return f'''{seo.crumbs_html([("Meteorec", "/"), ("Zima", "/zima/"), ("Snežni ugibalnik", None)])}
   <h1 class="page-title">Kdaj bo prvi sneg? Ugibalnik za Savinjsko dolino</h1>
   <p class="post-meta">Zima {SEZONA}/{str(SEZONA + 1)[2:]} · zabava brez nagrad</p>
-  <p class="archive-intro">Izberite datum, ko bo na ARSO postaji Gornji Grad (428 m) prvič ležal vsaj 1 cm snega. Zmaga ugib, ki je najbližje.
-  Merilo je ARSO, ne postaja v Rečici, ker ta snega ne meri. Za napoved poglejte <a href="/zima/snezna-karta/">snežno karto</a>
-  in <a href="/zima/">zimske strani</a>. Še en ugibalnik: <a href="/ugibalnik-zmrzal/">kdaj bo prva zmrzal</a>.</p>
   <style>
+  #ug-form{{min-height:3.4rem}}#ug-stat{{min-height:10rem}}
   .ug-form{{display:grid;gap:.7rem;max-width:26rem}}
   .ug-form label{{display:grid;gap:.25rem;font-weight:600}}
   .ug-form input{{min-height:44px;padding:.4rem .6rem;border-radius:10px;border:1px solid var(--card-border,var(--border));background:var(--card-bg);color:var(--text);font-size:1rem}}
@@ -111,17 +110,18 @@ def build_body(clim, js_ver):
   .vs-tbl th,.vs-tbl td{{padding:.42rem .5rem;text-align:left;border-bottom:1px solid var(--border)}}
   .vs-note{{color:var(--muted);font-size:.82rem;line-height:1.5}}
   </style>
-  <div id="ug-app" data-api="{WORKER_BASE}" data-state="{STATE_URL}" data-sezona="{SEZONA}">
-    <div class="card" style="margin-bottom:1rem">
-      <div class="clabel">Vaš ugib</div>
+<!--ok-->  <div id="ug-app" data-api="{WORKER_BASE}" data-state="{STATE_URL}" data-sezona="{SEZONA}">
+      <h2>Vaš ugib</h2>
       <p class="archive-intro" id="ug-stanje" aria-live="polite">Nalagam …</p>
       <div id="ug-form"></div>
       <div id="ug-msg" aria-live="polite" style="min-height:1.4em;font-size:.9rem;margin-top:.4rem"></div>
-    </div>
+  </div>
+  <p class="archive-intro">Izberite datum, ko bo na ARSO postaji Gornji Grad (428 m) prvič ležal vsaj 1 cm snega. Zmaga ugib, ki je najbližje.
+  Merilo je ARSO, ne postaja v Rečici, ker ta snega ne meri. Za napoved poglejte <a href="/zima/snezna-karta/">snežno karto</a>
+  in <a href="/zima/">zimske strani</a>. Še en ugibalnik: <a href="/ugibalnik-zmrzal/">kdaj bo prva zmrzal</a>.</p>
     <h2>Kaj ugibajo drugi</h2>
     <div id="ug-stat" aria-live="polite"><p class="archive-intro">Nalagam …</p></div>
     <div id="ug-rang"></div>
-  </div>
   <noscript><p class="archive-intro">Ugibalnik potrebuje JavaScript.</p></noscript>
   <h2>Kaj pravijo pretekle zime</h2>
   <p class="archive-intro">V Gornjem Gradu je prvi sneg (vsaj 1 cm) v zadnjih {len(clim)} zimah ležal med {dlong(lo)} in {dlong(hi)},
@@ -146,7 +146,7 @@ def main():
         seo.crumbs_schema([("Meteorec", "/"), ("Zima", "/zima/"), ("Snežni ugibalnik", None)]),
         seo.faq_schema(faq()),
     ])
-    page = seo.page_shell(title, desc, URL, schema, build_body(clim, js_ver))
+    page = seo.page_shell(title, desc, URL, schema, okvir.prenovi(build_body(clim, js_ver), levo=1), okvir="okolje", znamka="zima")
     seo.write_page("zima/sneg-ugibalnik/index.html", page, force=True)
     print("  → zima/sneg-ugibalnik/index.html")
 

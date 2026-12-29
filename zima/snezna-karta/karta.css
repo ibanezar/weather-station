@@ -1,20 +1,30 @@
 
 .sk-tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
 .sk-tabs button,.sk-ctrl button{font:inherit;font-size:.9rem;padding:.45rem .9rem;border-radius:999px;cursor:pointer;
-  background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,.18);min-height:40px}
-.sk-tabs button[aria-pressed="true"]{color:var(--text,#e5e7eb);border-color:var(--cyan,#38bdf8);background:rgba(56,189,248,.12)}
+  background:transparent;color:var(--muted);border:1px solid var(--card-border,rgba(255,255,255,.18));min-height:44px}
+.sk-tabs button[aria-pressed="true"],.sk-ctrl button[aria-pressed="true"]{color:var(--text,#e5e7eb);font-weight:600;border-color:var(--cyan,#38bdf8);background:rgba(56,189,248,.12)}
 .sk-ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:.6rem 0}
 .sk-ctrl input[type=range]{flex:1;min-width:160px;min-height:32px}
-.sk-ctrl button[aria-pressed="true"]{color:var(--text,#e5e7eb);border-color:var(--cyan,#38bdf8);background:rgba(56,189,248,.12)}
-.sk-empty{max-width:760px;margin:.5rem 0;padding:.6rem .9rem;border-left:3px solid var(--cyan,#38bdf8);background:rgba(56,189,248,.07);border-radius:4px;font-size:.9rem}
+.sk-empty{margin:.5rem 0;padding:.6rem .9rem;background:rgba(56,189,248,.1);border-radius:8px;font-size:.9rem}
 .sk-range{font-size:.85rem;color:var(--muted);min-height:1.3em}
 .sk-ctrl strong{min-width:9ch}
-.sk-map{max-width:900px;border-radius:10px;overflow:hidden;background:#0a1424}
+.sk-map{border-radius:14px;overflow:hidden;background:#0a1424}
 .sk-map canvas{width:100%;height:auto;display:block;touch-action:pan-y;cursor:crosshair}
 .sk-map:fullscreen,.sk-map:-webkit-full-screen{max-width:none;border-radius:0;display:flex;align-items:center;justify-content:center;background:#050a14}
 .sk-map:fullscreen canvas,.sk-map:-webkit-full-screen canvas{width:100vw;height:100vh;object-fit:contain;cursor:pointer}
-.sk-scale{height:10px;border-radius:3px;margin:.5rem 0 .2rem;max-width:900px}
-.sk-scale-l{display:flex;justify-content:space-between;max-width:900px;font-size:.75rem;color:var(--muted)}
+.sk-scale{height:10px;border-radius:3px;margin:.5rem 0 .2rem}
+.sk-scale-l{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted)}
 .sk-read{min-height:3em;font-size:.9rem;color:var(--muted);margin:.5rem 0}
 .sk-read b{color:var(--text,#e5e7eb)}
-.sk-note{font-size:.8rem;color:var(--muted);margin:.2rem 0 1rem}
+.sk-note{font-size:.8rem;line-height:1.5;color:var(--muted);margin:.2rem 0 1rem}
+/* telefon: karta takoj za izbiro prikaza in predvajanjem; široka kartica: karta levo, upravljanje desno */
+.sk-ovoj{container-type:inline-size}
+#sk-app[data-caka]{min-height:67rem}   /* prostor za karto in upravljanje, da stran ob prihodu podatkov ne skoči */
+@container (min-width:600px){#sk-app[data-caka]{min-height:65rem}}
+@container (min-width:900px){#sk-app[data-caka]{min-height:46rem}}
+@container (min-width:1500px){#sk-app[data-caka]{min-height:62rem}}
+#sk-app:has(.sk-map){display:flex;flex-direction:column}#sk-app>.sk-tabs{order:-3}#sk-app>.sk-tabs+.sk-ctrl{order:-2}#sk-app>:is(.sk-map,.sk-dno){order:-1}
+@container (min-width:900px){
+  #sk-app:has(.sk-map){display:grid;grid-template-columns:minmax(0,1fr) 21rem;grid-template-rows:repeat(6,auto) 1fr auto auto;column-gap:1.6rem;align-items:start}
+  #sk-app>*{grid-column:2;margin-top:0}#sk-app>:is(.sk-map,.sk-dno,.sk-note,p){grid-column:1}#sk-app>.sk-map{grid-row:1/span 7}#sk-app>.sk-dno{grid-row:8}#sk-app>.sk-note{grid-row:9}
+}

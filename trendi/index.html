@@ -1,12 +1,8 @@
 <!DOCTYPE html>
-<html lang="sl">
+<html lang="sl" class="okvir" data-theme="dark">
 <head>
 <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-N2B38HHG');</script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N2B38HHG');</script>
 <!-- End Google Tag Manager -->
 <meta charset="UTF-8">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-LE8PJ1HR8B"></script>
@@ -33,39 +29,32 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="twitter:description" content="Kako se podnebje v Zgornji Savinjski dolini spreminja? Interaktivni grafi temperature, padavin in vetra od 2019 do danes, vsi na enem mestu.">
 <meta name="twitter:image" content="https://meteorec.si/og-image.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","@id":"https://meteorec.si/trendi/","name":"Vremenski trendi Rečice ob Savinji — 6+ let podatkov","description":"Kako se podnebje v Zgornji Savinjski dolini spreminja? Interaktivni grafi temperature, padavin in vetra za postajo IREICA1 v Rečici ob Savinji od novembra 2019.","url":"https://meteorec.si/trendi/","inLanguage":"sl","isPartOf":{"@id":"https://meteorec.si/#website"},"about":{"@type":"Place","name":"Rečica ob Savinji","geo":{"@type":"GeoCoordinates","latitude":46.325779,"longitude":14.921137,"elevation":366}}}
+{"@context":"https://schema.org","@type":"WebPage","@id":"https://meteorec.si/trendi/","name":"Vremenski trendi Re\u010dice ob Savinji \u2014 6+ let podatkov","description":"Kako se podnebje v Zgornji Savinjski dolini spreminja? Interaktivni grafi temperature, padavin in vetra od 2019 do danes, vsi na enem mestu.","url":"https://meteorec.si/trendi/","image":"https://meteorec.si/og-image.jpg","inLanguage":"sl","isPartOf":{"@id":"https://meteorec.si/#website"},"about":{"@type":"Place","name":"Rečica ob Savinji","sameAs":["https://www.wikidata.org/wiki/Q969326", "https://en.wikipedia.org/wiki/Re%C4%8Dica_ob_Savinji"],"geo":{"@type":"GeoCoordinates","latitude":46.325779,"longitude":14.921137,"elevation":366}},"dateModified":"2026-12-28"}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Meteorec","item":"https://meteorec.si/"},{"@type":"ListItem","position":2,"name":"Trendi"}]}
 </script>
+<style>
+html.okvir{--tr-hot:#c2410c;--tr-avg:#475569;--tr-low:#0369a1}html.okvir[data-theme=dark]{--tr-hot:#fb923c;--tr-avg:#e2e8f0;--tr-low:#4d9ff8}
+.tr-gumbi{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:1.2rem 0 .7rem}.tr-gumbi>span{margin-right:.3rem;font-size:.875rem;color:var(--muted)}
+.range-btn{min-height:44px;padding:0 1rem;border:1px solid var(--proga);border-radius:var(--r-pill);background:var(--card-bg);color:var(--text);font:600 .875rem/1 'Inter','Inter Fallback',sans-serif;cursor:pointer}
+.range-btn:hover{border-color:currentColor}.range-btn[aria-pressed=true]{background:var(--text);border-color:var(--text);color:var(--bg)}.range-btn:disabled{opacity:.5;cursor:default}
+.tr-g{display:grid;gap:.55rem;grid-template-columns:minmax(0,1fr)}.tr-g>.ok-k{margin:0}.chart-div{width:100%;height:260px;margin-top:.5rem;touch-action:pan-y}
+.tr-g .ok-leg{margin-top:.3rem}.ok-leg i.crt{height:0;border-radius:0;background:none;border-top:2px dashed var(--c);vertical-align:middle}
+.tr-stanje{margin:.4rem 0 0;font-size:.9375rem;color:var(--muted)}
+.tr-mtr{display:flex;flex-wrap:wrap;gap:.2rem 1rem;align-items:baseline;margin:0}.tr-mtr b{font-size:var(--fs-val-wide);line-height:1.2}
+.tr-zan{display:flex;flex-wrap:wrap;gap:1.2rem}.tr-zan>div{flex:1 1 280px;min-width:0}.tr-zan svg{display:block;width:100%;max-width:380px;height:auto}.tr-zan text{font:500 12px 'Inter','Inter Fallback',sans-serif;fill:var(--muted)}
+#mtr-acc-body .ok-k{margin-top:.55rem}#mtr-acc-body h3{margin:0;font-size:1rem}#mtr-acc-body .tbl-x{overflow-x:auto}#mtr-acc-body .stats :is(th,td){text-align:left;padding-right:.8rem}
+#mtr-acc-body:empty,#mtr-acc-loading{min-height:12rem}
+@media (min-width:900px){.tr-g{grid-template-columns:repeat(2,minmax(0,1fr))}.tr-g>.sir{grid-column:1/-1}.tr-g>.sir .chart-div{height:320px}}
+</style>
+<script src="/okvir/zacni.js?v=bc06e2f9"></script>
+<link rel="preload" href="/fonts/Inter-latin-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Inter-sl-normal-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css?v=c490d62a">
 <link rel="stylesheet" href="/blog/blog.css?v=38d95cf0">
-<style>
-.range-btns{display:flex;gap:.45rem;margin:.6rem 0 1.6rem;flex-wrap:wrap}
-.range-btn{background:var(--card-bg);border:1px solid var(--card-border);border-radius:8px;
-  padding:.3rem .85rem;color:var(--muted);font-size:.8rem;font-weight:600;cursor:pointer;
-  font-family:'JetBrains Mono',monospace;letter-spacing:.04em;
-  transition:border-color .18s,color .18s;-webkit-appearance:none}
-.range-btn:hover{border-color:rgba(34,211,238,.4);color:var(--cyan)}
-.range-btn.active{border-color:rgba(34,211,238,.6);color:var(--cyan);background:rgba(34,211,238,.06)}
-.chart-wrap{background:var(--card-bg);border:1px solid var(--card-border);border-radius:16px;
-  padding:1.2rem 1rem .6rem;margin:0 0 1.2rem;
-  -webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%)}
-.chart-label{font-size:.63rem;text-transform:uppercase;letter-spacing:.11em;color:var(--muted);
-  font-family:'JetBrains Mono',monospace;margin-bottom:.75rem}
-.chart-div{width:100%;height:200px}
-.legend{display:flex;gap:1rem;flex-wrap:wrap;margin-top:.5rem}
-.leg-item{display:flex;align-items:center;gap:.35rem;font-size:.75rem;color:var(--muted);
-  font-family:'JetBrains Mono',monospace}
-.leg-dot{width:10px;height:3px;border-radius:2px}
-/* do izrisa grafov drži prostor, da se razdelek MTR pod njimi ne premakne (CLS 0,19) */
-#loading{min-height:100vh}
-.loading{text-align:center;color:var(--muted);padding:3rem 0;font-size:.92rem}
-.mtr-acc{margin-top:2.2rem}
-.mtr-acc-h2{font-size:1.3rem;margin:0 0 .5rem;color:var(--text)}
-.mtr-acc .page-intro a{color:var(--cyan);text-decoration:underline;text-underline-offset:2px}
-.leg-dot.dashed{background:none;height:0;border-top:2px dashed;width:10px}
-</style>
+<link rel="stylesheet" href="/vreme/vreme.css?v=f1d1e0ef">
+<link rel="stylesheet" href="/okvir/okvir.css?v=de94dd5a">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Preskoči na vsebino</a>
@@ -73,573 +62,68 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N2B38HHG"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-<div id="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="blob b5"></div></div>
 <div class="wrap">
-  <header class="site-head">
-    <a class="brand" href="/">
-      <img class="brand-logo" src="/logo.svg" alt="" width="42" height="42">
-      <span class="brand-name">Meteo<em>rec</em></span>
-    </a>
-    <nav class="site-nav">
-      <a href="/">Vreme v živo</a>
-      <a href="/blog/">Blog</a>
-      <a href="/vreme/">Arhiv</a>
-    </nav>
+  <header class="ok-glava">
+    <div class="ok-gl1">
+      <a class="ok-znak" href="/"><img src="/logo.svg" alt="" width="46" height="46"><span>Meteorec</span></a>
+      <details class="ok-meni"><summary><svg class="ok-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg><span>Meni</span></summary><div class="ok-meni-s"><a href="/blog/">Blog</a><a href="/vreme/">Arhiv</a><a href="/o-postaji.html">O postaji</a></div></details>
+      <a class="ok-gumb o ok-izd" href="/gobarska-napoved/" title="MeteoGobar: gobarska napoved" aria-label="MeteoGobar: gobarska napoved"><img src="/gobarska-napoved/logo-gobar.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="https://crnivec.si/" title="Črnivec: razmere na prelazu" aria-label="Črnivec: razmere na prelazu"><img src="/crnivec-brand/favicon.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="/zima/" title="MeteoZima: zimsko vreme" aria-label="MeteoZima: zimsko vreme"><img src="/zima/logo-zima.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="/snegofili/" title="Snegofili: sneg po Alpah" aria-label="Snegofili: sneg po Alpah"><img src="/snegofili/brand/favicon.svg" alt="" width="24" height="24"></a>
+      <button type="button" class="ok-gumb o" id="theme-btn" title="Preklopi temo" aria-label="Preklopi temo"><svg class="ok-ic ok-sonce" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="ok-ic ok-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+    <nav class="tab-nav-wrap" aria-label="Razdelki strani" data-razdelek="data"><div class="tab-cap"><a href="/">Zdaj</a><a href="/#tab-forecast2">Napoved</a><a href="/#tab-storm">Nevihte</a><a id="tab-vse" class="active" href="#noga">Vse<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a></div><div class="tab-nav" id="tab-nav"><a class="tab-btn" href="/">Zdaj</a><a class="tab-btn" href="/#tab-forecast2">Napoved<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/#tab-mtr">MTR</a><a class="tab-btn" href="/nevihte/">Nevihte<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/vreme-zgornja-savinjska-dolina/">Kraji<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/sezona/">Okolje<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn dd-active" href="/podatki/">Podatki<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/sola/">Skupnost<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a></div></nav>
   </header>
-  <main id="main-content">
-
+<main id="main-content">
+<div class="ok-vrh pod">
   <nav class="crumbs" aria-label="Drobtine">
     <a href="/">Meteorec</a> › <span aria-current="page">Trendi</span>
   </nav>
-
-  <div class="stn-badge"><span></span> IREICA1 · Rečica ob Savinji</div>
-  <h1 class="page-title">Vremenski trendi</h1>
-  <p class="page-intro">Interaktivni grafi meritev postaje <strong>IREICA1</strong> od novembra 2019.
-  Povleci za pomik po času, kolešček miške za povečavo. Vsi grafi so časovno usklajeni.</p>
-
-  <div class="range-btns" role="group" aria-label="Časovno obdobje">
-    <button class="range-btn" data-days="30">30 dni</button>
-    <button class="range-btn" data-days="90">90 dni</button>
-    <button class="range-btn" data-days="365">1 leto</button>
-    <button class="range-btn active" data-days="0">Vse</button>
-  </div>
-
-  <div id="loading" class="loading">Nalagam podatke…</div>
-
-  <div id="charts" hidden>
-    <div class="chart-wrap">
-      <div class="chart-label">Temperatura</div>
-      <div class="chart-div" id="chart-temp"></div>
-      <div class="legend">
-        <span class="leg-item"><span class="leg-dot" style="background:#fb923c"></span>Maks.</span>
-        <span class="leg-item"><span class="leg-dot" style="background:#f59e0b;height:2px"></span>Povp.</span>
-        <span class="leg-item"><span class="leg-dot" style="background:#4d9ff8"></span>Min.</span>
-      </div>
-    </div>
-
-    <div class="chart-wrap">
-      <div class="chart-label">Padavine (mm/dan)</div>
-      <div class="chart-div" id="chart-rain"></div>
-    </div>
-
-    <div class="chart-wrap">
-      <div class="chart-label">Veter — maks. sunki (km/h)</div>
-      <div class="chart-div" id="chart-wind"></div>
-    </div>
-
-    <div class="chart-wrap">
-      <div class="chart-label">Zračni tlak (hPa)</div>
-      <div class="chart-div" id="chart-pressure"></div>
-      <div class="legend">
-        <span class="leg-item"><span class="leg-dot" style="background:#34d399"></span>Maks.</span>
-        <span class="leg-item"><span class="leg-dot" style="background:#10b981;height:2px"></span>Povp.</span>
-        <span class="leg-item"><span class="leg-dot" style="background:#6ee7b7"></span>Min.</span>
-      </div>
-    </div>
-
-    <div class="chart-wrap">
-      <div class="chart-label">Rosišče (°C)</div>
-      <div class="chart-div" id="chart-dewpt"></div>
-      <div class="legend">
-        <span class="leg-item"><span class="leg-dot" style="background:#22d3ee"></span>Maks.</span>
-        <span class="leg-item"><span class="leg-dot" style="background:#06b6d4;height:2px"></span>Povp.</span>
-        <span class="leg-item"><span class="leg-dot" style="background:#67e8f9"></span>Min.</span>
-      </div>
-    </div>
-
-    <div class="chart-wrap">
-      <div class="chart-label">Sončno obsevanje — dnevni vrh (W/m²)</div>
-      <div class="chart-div" id="chart-solar"></div>
-    </div>
-
-    <div class="chart-wrap">
-      <div class="chart-label">UV indeks — dnevni vrh</div>
-      <div class="chart-div" id="chart-uvi"></div>
-    </div>
-  </div>
-
-  <section id="mtr-accuracy" class="mtr-acc">
-    <h2 class="mtr-acc-h2">📊 MTR — točnost napovedi skozi čas</h2>
-    <p class="page-intro">Kako natančen je naš poskusni model <strong>MTR</strong> v primerjavi s surovim
-      Open-Meteo — sproti, dan za dnem, proti dejanskim meritvam postaje IREICA1.
-      <a href="/tocnost-napovedi/">Podroben semafor za D+1 (in ARSO, ECMWF AIFS) →</a></p>
-
-    <div id="mtr-acc-loading" class="loading">Nalagam podatke…</div>
-    <div id="mtr-acc-body" hidden>
-      <div class="callout" id="mtr-acc-badge"></div>
-
-      <div class="range-btns" role="group" aria-label="Vodilni čas" id="mtr-acc-leadbtns">
-        <button type="button" class="range-btn active" data-lead="1">D+1 (jutri)</button>
-        <button type="button" class="range-btn" data-lead="2">D+2 (pojutrišnjem)</button>
-      </div>
-
-      <div class="chart-wrap">
-        <div class="chart-label">Rolling 30-dnevni MAE — najvišja temperatura (°C)</div>
-        <div class="chart-div" id="mtr-acc-chart-tmax"></div>
-        <div class="legend">
-          <span class="leg-item"><span class="leg-dot" style="background:#fb923c"></span>MTR</span>
-          <span class="leg-item"><span class="leg-dot dashed" style="border-top-color:#fb923c"></span>Open-Meteo</span>
-        </div>
-      </div>
-
-      <div class="chart-wrap">
-        <div class="chart-label">Rolling 30-dnevni MAE — najnižja temperatura (°C)</div>
-        <div class="chart-div" id="mtr-acc-chart-tmin"></div>
-        <div class="legend">
-          <span class="leg-item"><span class="leg-dot" style="background:#4d9ff8"></span>MTR</span>
-          <span class="leg-item"><span class="leg-dot dashed" style="border-top-color:#4d9ff8"></span>Open-Meteo</span>
-        </div>
-      </div>
-
-      <div id="mtr-acc-seasons"></div>
-      <div id="mtr-acc-situations"></div>
-      <div id="mtr-reliability"></div>
-    </div>
-  </section>
-
-  </main>
-  <footer class="site-foot">
-    <span>© 2025 Meteorec · Filip Eremita</span>
-    <a href="/o-postaji.html">O postaji</a>
+<h1>Vremenski trendi</h1>
+<div><p class="ok-kaj">Povprečna temperatura zadnjih 365 dni</p><div class="ok-velika">11,2<small>°C</small></div><div class="ok-cipi"><span class="ok-cip"><span>Izmerjeno, postaja IREICA1</span></span><span class="ok-cip"><span>Do 28. decembra 2026</span></span></div></div>
+<div><p class="ok-odg">To je <b>0,4 °C več</b> od povprečja let 2020–2025 (10,8 °C). Najtoplejše polno leto je 2024.</p></div>
+</div>
+<div class="tr-g"><section class="ok-k v1"><div class="ok-kn"><h2>Povprečna temperatura po letih</h2><span>°C, polna leta meritev</span></div><svg viewBox="0 0 340 200" class="ok-gr ok-tel" role="img" aria-label="Povprečna temperatura po letih: 2020 10,2 °C, 2021 9,8 °C, 2022 11,0 °C, 2023 11,1 °C, 2024 11,5 °C, 2025 11,2 °C, 2026 11,3 °C"><path d="M4 168H336" stroke="var(--mreza)"/><rect x="17.7" y="45.1" width="23.4" height="122.9" rx="4" fill="var(--blue)"/><rect x="64.6" y="50.7" width="23.4" height="117.3" rx="4" fill="var(--blue)"/><rect x="111.4" y="36.1" width="23.4" height="131.9" rx="4" fill="var(--blue)"/><rect x="158.3" y="34.9" width="23.4" height="133.1" rx="4" fill="var(--blue)"/><rect x="205.1" y="30.0" width="23.4" height="138.0" rx="4" fill="var(--amber)"/><rect x="252.0" y="33.5" width="23.4" height="134.5" rx="4" fill="var(--blue)"/><rect x="298.9" y="32.4" width="23.4" height="135.6" rx="4" fill="var(--blue)"/><text x="29.4" y="188.0" text-anchor="middle">2020</text><text class="m" x="29.4" y="36.1" text-anchor="middle">10,2°</text><text x="76.3" y="188.0" text-anchor="middle">2021</text><text class="m" x="76.3" y="41.7" text-anchor="middle">9,8°</text><text x="123.1" y="188.0" text-anchor="middle">2022</text><text class="m" x="123.1" y="27.1" text-anchor="middle">11,0°</text><text x="170.0" y="188.0" text-anchor="middle">2023</text><text class="m" x="170.0" y="25.9" text-anchor="middle">11,1°</text><text x="216.9" y="188.0" text-anchor="middle">2024</text><text class="m" x="216.9" y="21.0" text-anchor="middle">11,5°</text><text x="263.7" y="188.0" text-anchor="middle">2025</text><text class="m" x="263.7" y="24.5" text-anchor="middle">11,2°</text><text x="310.6" y="188.0" text-anchor="middle">2026</text><text class="m" x="310.6" y="23.4" text-anchor="middle">11,3°</text></svg><svg viewBox="0 0 600 200" class="ok-gr ok-pc" role="img" aria-label="Povprečna temperatura po letih: 2020 10,2 °C, 2021 9,8 °C, 2022 11,0 °C, 2023 11,1 °C, 2024 11,5 °C, 2025 11,2 °C, 2026 11,3 °C"><path d="M4 168H596" stroke="var(--mreza)"/><rect x="27.0" y="45.1" width="42.0" height="122.9" rx="4" fill="var(--blue)"/><rect x="111.0" y="50.7" width="42.0" height="117.3" rx="4" fill="var(--blue)"/><rect x="195.0" y="36.1" width="42.0" height="131.9" rx="4" fill="var(--blue)"/><rect x="279.0" y="34.9" width="42.0" height="133.1" rx="4" fill="var(--blue)"/><rect x="363.0" y="30.0" width="42.0" height="138.0" rx="4" fill="var(--amber)"/><rect x="447.0" y="33.5" width="42.0" height="134.5" rx="4" fill="var(--blue)"/><rect x="531.0" y="32.4" width="42.0" height="135.6" rx="4" fill="var(--blue)"/><text x="48.0" y="188.0" text-anchor="middle">2020</text><text class="m" x="48.0" y="36.1" text-anchor="middle">10,2°</text><text x="132.0" y="188.0" text-anchor="middle">2021</text><text class="m" x="132.0" y="41.7" text-anchor="middle">9,8°</text><text x="216.0" y="188.0" text-anchor="middle">2022</text><text class="m" x="216.0" y="27.1" text-anchor="middle">11,0°</text><text x="300.0" y="188.0" text-anchor="middle">2023</text><text class="m" x="300.0" y="25.9" text-anchor="middle">11,1°</text><text x="384.0" y="188.0" text-anchor="middle">2024</text><text class="m" x="384.0" y="21.0" text-anchor="middle">11,5°</text><text x="468.0" y="188.0" text-anchor="middle">2025</text><text class="m" x="468.0" y="24.5" text-anchor="middle">11,2°</text><text x="552.0" y="188.0" text-anchor="middle">2026</text><text class="m" x="552.0" y="23.4" text-anchor="middle">11,3°</text></svg><p class="ok-pj">Najtoplejše je bilo leto 2024 (11,5 °C), najhladnejše 2021 (9,8 °C). 7 let je premalo, da bi iz njih sklepali o podnebnem trendu; mesečna povprečja so na strani <a href="/klima/">klima</a>.</p></section><section class="ok-k v1"><div class="ok-kn"><h2>Padavine po letih</h2><span>mm, polna leta meritev</span></div><svg viewBox="0 0 340 200" class="ok-gr ok-tel" role="img" aria-label="Padavine po letih: 2020 1348 mm, 2021 1363 mm, 2022 1110 mm, 2023 1711 mm, 2024 1506 mm, 2025 1224 mm, 2026 1128 mm"><path d="M4 168H336" stroke="var(--mreza)"/><rect x="17.7" y="59.3" width="23.4" height="108.7" rx="4" fill="var(--blue)"/><rect x="64.6" y="58.0" width="23.4" height="110.0" rx="4" fill="var(--blue)"/><rect x="111.4" y="78.4" width="23.4" height="89.6" rx="4" fill="var(--blue)"/><rect x="158.3" y="30.0" width="23.4" height="138.0" rx="4" fill="var(--amber)"/><rect x="205.1" y="46.5" width="23.4" height="121.5" rx="4" fill="var(--blue)"/><rect x="252.0" y="69.2" width="23.4" height="98.8" rx="4" fill="var(--blue)"/><rect x="298.9" y="77.0" width="23.4" height="91.0" rx="4" fill="var(--blue)"/><text x="29.4" y="188.0" text-anchor="middle">2020</text><text class="m" x="29.4" y="50.3" text-anchor="middle">1348</text><text x="76.3" y="188.0" text-anchor="middle">2021</text><text class="m" x="76.3" y="49.0" text-anchor="middle">1363</text><text x="123.1" y="188.0" text-anchor="middle">2022</text><text class="m" x="123.1" y="69.4" text-anchor="middle">1110</text><text x="170.0" y="188.0" text-anchor="middle">2023</text><text class="m" x="170.0" y="21.0" text-anchor="middle">1711</text><text x="216.9" y="188.0" text-anchor="middle">2024</text><text class="m" x="216.9" y="37.5" text-anchor="middle">1506</text><text x="263.7" y="188.0" text-anchor="middle">2025</text><text class="m" x="263.7" y="60.2" text-anchor="middle">1224</text><text x="310.6" y="188.0" text-anchor="middle">2026</text><text class="m" x="310.6" y="68.0" text-anchor="middle">1128</text></svg><svg viewBox="0 0 600 200" class="ok-gr ok-pc" role="img" aria-label="Padavine po letih: 2020 1348 mm, 2021 1363 mm, 2022 1110 mm, 2023 1711 mm, 2024 1506 mm, 2025 1224 mm, 2026 1128 mm"><path d="M4 168H596" stroke="var(--mreza)"/><rect x="27.0" y="59.3" width="42.0" height="108.7" rx="4" fill="var(--blue)"/><rect x="111.0" y="58.0" width="42.0" height="110.0" rx="4" fill="var(--blue)"/><rect x="195.0" y="78.4" width="42.0" height="89.6" rx="4" fill="var(--blue)"/><rect x="279.0" y="30.0" width="42.0" height="138.0" rx="4" fill="var(--amber)"/><rect x="363.0" y="46.5" width="42.0" height="121.5" rx="4" fill="var(--blue)"/><rect x="447.0" y="69.2" width="42.0" height="98.8" rx="4" fill="var(--blue)"/><rect x="531.0" y="77.0" width="42.0" height="91.0" rx="4" fill="var(--blue)"/><text x="48.0" y="188.0" text-anchor="middle">2020</text><text class="m" x="48.0" y="50.3" text-anchor="middle">1348</text><text x="132.0" y="188.0" text-anchor="middle">2021</text><text class="m" x="132.0" y="49.0" text-anchor="middle">1363</text><text x="216.0" y="188.0" text-anchor="middle">2022</text><text class="m" x="216.0" y="69.4" text-anchor="middle">1110</text><text x="300.0" y="188.0" text-anchor="middle">2023</text><text class="m" x="300.0" y="21.0" text-anchor="middle">1711</text><text x="384.0" y="188.0" text-anchor="middle">2024</text><text class="m" x="384.0" y="37.5" text-anchor="middle">1506</text><text x="468.0" y="188.0" text-anchor="middle">2025</text><text class="m" x="468.0" y="60.2" text-anchor="middle">1224</text><text x="552.0" y="188.0" text-anchor="middle">2026</text><text class="m" x="552.0" y="68.0" text-anchor="middle">1128</text></svg><p class="ok-pj">Najbolj mokro je bilo leto 2023 (1711 mm), najbolj suho 2022 (1110 mm). Leto 2026 še ni končano. Po mesecih: <a href="/padavine/">padavine</a>.</p></section></div>
+<h2 id="grafi">Vse meritve po dnevih</h2>
+<p>Interaktivni grafi meritev postaje <strong>IREICA1</strong> od novembra 2019. Izberite obdobje ali povlecite drsnik pod grafom; vsi grafi kažejo isto obdobje.</p>
+<div class="tr-gumbi" role="group" aria-label="Časovno obdobje" id="tr-obdobje">
+  <button type="button" class="range-btn" data-days="30" aria-pressed="false">30 dni</button>
+  <button type="button" class="range-btn" data-days="90" aria-pressed="false">90 dni</button>
+  <button type="button" class="range-btn" data-days="365" aria-pressed="false">1 leto</button>
+  <button type="button" class="range-btn" data-days="0" aria-pressed="true">Vse</button>
+</div>
+<p class="tr-stanje" id="loading" role="status">Nalagam podatke …</p>
+<div class="tr-g" id="charts">
+<section class="ok-k v1 sir"><div class="ok-kn"><h2>Temperatura</h2><span>°C, po dnevih</span></div><div class="chart-div" id="chart-temp" role="img" aria-label="Temperatura po dnevih od novembra 2019, °C, po dnevih"></div><div class="ok-leg"><span><i style="--c:var(--tr-hot)"></i>najvišja</span><span><i style="--c:var(--tr-avg)"></i>povprečna</span><span><i style="--c:var(--tr-low)"></i>najnižja</span></div></section>
+<section class="ok-k v1"><div class="ok-kn"><h2>Padavine</h2><span>mm na dan</span></div><div class="chart-div" id="chart-rain" role="img" aria-label="Padavine po dnevih od novembra 2019, mm na dan"></div></section>
+<section class="ok-k v1"><div class="ok-kn"><h2>Veter</h2><span>km/h, najmočnejši sunek dneva</span></div><div class="chart-div" id="chart-wind" role="img" aria-label="Veter po dnevih od novembra 2019, km/h, najmočnejši sunek dneva"></div></section>
+<section class="ok-k v1"><div class="ok-kn"><h2>Zračni tlak</h2><span>hPa</span></div><div class="chart-div" id="chart-pressure" role="img" aria-label="Zračni tlak po dnevih od novembra 2019, hPa"></div><div class="ok-leg"><span><i style="--c:var(--tr-hot)"></i>najvišji</span><span><i style="--c:var(--tr-avg)"></i>povprečni</span><span><i style="--c:var(--tr-low)"></i>najnižji</span></div></section>
+<section class="ok-k v1"><div class="ok-kn"><h2>Rosišče</h2><span>°C</span></div><div class="chart-div" id="chart-dewpt" role="img" aria-label="Rosišče po dnevih od novembra 2019, °C"></div><div class="ok-leg"><span><i style="--c:var(--tr-hot)"></i>najvišje</span><span><i style="--c:var(--tr-avg)"></i>povprečno</span><span><i style="--c:var(--tr-low)"></i>najnižje</span></div></section>
+<section class="ok-k v1"><div class="ok-kn"><h2>Sončno obsevanje</h2><span>W/m², dnevni vrh</span></div><div class="chart-div" id="chart-solar" role="img" aria-label="Sončno obsevanje po dnevih od novembra 2019, W/m², dnevni vrh"></div></section>
+<section class="ok-k v1"><div class="ok-kn"><h2>UV-indeks</h2><span>dnevni vrh</span></div><div class="chart-div" id="chart-uvi" role="img" aria-label="UV-indeks po dnevih od novembra 2019, dnevni vrh"></div></section>
+</div>
+<section id="mtr-accuracy">
+<h2>Točnost napovedi MTR skozi čas</h2>
+<p>Kako natančen je naš poskusni model <strong>MTR</strong> v primerjavi s surovim Open-Meteo: dan za dnem, proti meritvam postaje IREICA1. <a href="/tocnost-napovedi/">Lestvica vseh virov za jutri (tudi ARSO in ECMWF AIFS)</a></p>
+<p class="tr-stanje" id="mtr-acc-loading" role="status">Nalagam podatke …</p>
+<div id="mtr-acc-body" hidden>
+<div class="tr-gumbi" role="group" aria-label="Za koliko dni naprej" id="mtr-acc-leadbtns">
+  <button type="button" class="range-btn" data-lead="1" aria-pressed="true">Za jutri (D+1)</button>
+  <button type="button" class="range-btn" data-lead="2" aria-pressed="false">Za pojutrišnjem (D+2)</button>
+</div>
+<div id="mtr-acc-badge"></div>
+<div class="tr-g" style="margin-top:.55rem"><section class="ok-k v1"><div class="ok-kn"><h2>Napaka pri najvišji temperaturi</h2><span>°C, povprečje 30 dni</span></div><div class="chart-div" id="mtr-acc-chart-tmax" role="img" aria-label="30-dnevna povprečna absolutna napaka (MAE) za najvišjo temperaturo: MTR in Open-Meteo"></div><div class="ok-leg"><span><i style="--c:var(--tr-hot)"></i>MTR</span><span><i class="crt" style="--c:var(--tr-hot)"></i>Open-Meteo</span></div></section><section class="ok-k v1"><div class="ok-kn"><h2>Napaka pri najnižji temperaturi</h2><span>°C, povprečje 30 dni</span></div><div class="chart-div" id="mtr-acc-chart-tmin" role="img" aria-label="30-dnevna povprečna absolutna napaka (MAE) za najnižjo temperaturo: MTR in Open-Meteo"></div><div class="ok-leg"><span><i style="--c:var(--tr-low)"></i>MTR</span><span><i class="crt" style="--c:var(--tr-low)"></i>Open-Meteo</span></div></section></div>
+<div class="tr-g"><div id="mtr-acc-seasons"></div><div id="mtr-acc-situations"></div></div>
+<div id="mtr-reliability"></div>
+</div>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js" defer></script>
+<script src="/trendi/trendi.js?v=6c39df62" defer></script>
+</main>
+  <footer class="site-foot" id="noga">
+    <span>© 2026 Meteorec · Rečica ob Savinji</span>
+    <span><a href="/">Vreme v živo</a> · <a href="/blog/">Blog</a> · <a href="/vreme/">Arhiv</a> · <a href="/vreme/mesec/">Po mesecih</a> · <a href="/podatki/">Podatki</a> · <a href="/vreme-recica-ob-savinji/">Vreme Rečica ob Savinji</a> · <a href="/vreme-zgornja-savinjska-dolina/">Vreme Zgornja Savinjska dolina</a> · <a href="/tocnost-napovedi/">Točnost napovedi</a></span>
   </footer>
 </div>
-
-<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
-<script>
-(async () => {
-  const fmt = n => n == null ? '—' : n.toFixed(1).replace('.', ',');
-
-  let raw;
-  try {
-    const resp = await fetch('/history.json');
-    raw = await resp.json();
-  } catch (e) {
-    document.getElementById('loading').textContent = 'Napaka pri nalaganju podatkov.';
-    return;
-  }
-
-  const entries = Object.entries(raw).sort(([a], [b]) => (a < b ? -1 : 1));
-  const dates     = entries.map(([d]) => d);
-  const tempHigh  = entries.map(([, v]) => v.tempHigh  ?? null);
-  const tempLow   = entries.map(([, v]) => v.tempLow   ?? null);
-  const tempAvg   = entries.map(([, v]) => v.tempAvg   ?? null);
-  const precip    = entries.map(([, v]) => v.precipTotal ?? null);
-  const windHigh  = entries.map(([, v]) => v.windspeedHigh ?? null);
-  const presHigh  = entries.map(([, v]) => v.pressureHigh ?? null);
-  const presLow   = entries.map(([, v]) => v.pressureLow  ?? null);
-  const presAvg   = entries.map(([, v]) => v.pressureAvg  ?? null);
-  const dewHigh   = entries.map(([, v]) => v.dewptHigh ?? null);
-  const dewLow    = entries.map(([, v]) => v.dewptLow  ?? null);
-  const dewAvg    = entries.map(([, v]) => v.dewptAvg  ?? null);
-  const solarHigh = entries.map(([, v]) => v.solarHigh ?? null);
-  const uviHigh   = entries.map(([, v]) => v.uviHigh   ?? null);
-
-  document.getElementById('loading').hidden = true;
-  document.getElementById('charts').hidden = false;
-
-  const C = {
-    amber:  '#f59e0b',
-    blue:   '#4d9ff8',
-    hot:    '#fb923c',
-    rain:   '#60a5fa',
-    purple: '#a78bfa',
-    green:  '#10b981', greenHi: '#34d399', greenLo: '#6ee7b7',
-    cyan:   '#06b6d4', cyanHi:  '#22d3ee', cyanLo:  '#67e8f9',
-    solar:  '#fbbf24',
-    uv:     '#e879f9',
-    muted:  '#adc0d8',
-    grid:   'rgba(255,255,255,0.07)',
-    tooltip: { bg: 'rgba(4,7,14,0.94)', border: 'rgba(255,255,255,0.12)', text: '#e8edf8' },
-  };
-
-  function baseOption(series, yUnit) {
-    return {
-      backgroundColor: 'transparent',
-      animation: false,
-      tooltip: {
-        trigger: 'axis',
-        backgroundColor: C.tooltip.bg,
-        borderColor: C.tooltip.border,
-        textStyle: { color: C.tooltip.text, fontSize: 12, fontFamily: 'Inter, system-ui, sans-serif' },
-        axisPointer: { lineStyle: { color: 'rgba(255,255,255,0.15)', type: 'dashed' } },
-        formatter(params) {
-          const d = params[0].axisValue;
-          const rows = params.map(p => {
-            const val = p.value == null ? '—' : fmt(p.value) + ' ' + yUnit;
-            return `<span style="color:${p.color}">●</span> ${p.seriesName}: <b>${val}</b>`;
-          });
-          return `<div style="font-size:11px;color:${C.muted};margin-bottom:4px">${d}</div>` + rows.join('<br>');
-        },
-      },
-      grid: { top: 8, bottom: 56, left: 46, right: 12 },
-      xAxis: {
-        type: 'category',
-        data: dates,
-        boundaryGap: false,
-        axisLine: { lineStyle: { color: C.grid } },
-        axisTick: { show: false },
-        axisLabel: { color: C.muted, fontSize: 10, hideOverlap: true,
-          formatter: v => v.slice(0, 7) },
-        splitLine: { show: false },
-      },
-      yAxis: {
-        type: 'value',
-        axisLine: { show: false },
-        axisTick: { show: false },
-        axisLabel: { color: C.muted, fontSize: 10,
-          formatter: v => v.toFixed(0) },
-        splitLine: { lineStyle: { color: C.grid } },
-      },
-      dataZoom: [
-        {
-          type: 'inside',
-          start: 0, end: 100,
-          zoomOnMouseWheel: true,
-          moveOnMouseMove: true,
-          moveOnMouseWheel: false,
-        },
-        {
-          type: 'slider',
-          bottom: 2, height: 18,
-          borderColor: 'transparent',
-          backgroundColor: 'rgba(255,255,255,0.03)',
-          fillerColor: 'rgba(34,211,238,0.1)',
-          handleStyle: { color: '#22d3ee', borderColor: '#22d3ee' },
-          moveHandleStyle: { color: '#22d3ee' },
-          textStyle: { color: C.muted, fontSize: 9 },
-          emphasis: { handleStyle: { color: '#22d3ee' } },
-          showDetail: false,
-        },
-      ],
-      series,
-    };
-  }
-
-  function line(name, data, color, width = 1, opacity = 0.7) {
-    return {
-      name, type: 'line', data,
-      symbol: 'none',
-      lineStyle: { color, width, opacity },
-      itemStyle: { color },
-    };
-  }
-
-  function area(name, data, color, lineWidth = 1, areaOpacity = 0.08) {
-    return {
-      ...line(name, data, color, lineWidth),
-      areaStyle: { color, opacity: areaOpacity },
-    };
-  }
-
-  // ── Temperature ──
-  const cTemp = echarts.init(document.getElementById('chart-temp'));
-  cTemp.setOption(baseOption([
-    area('Min. T',  tempLow,  C.blue,  1,   0.07),
-    line('Povp. T', tempAvg,  C.amber, 1.5),
-    area('Maks. T', tempHigh, C.hot,   1,   0.06),
-  ], '°C'));
-
-  // ── Precipitation ──
-  const cRain = echarts.init(document.getElementById('chart-rain'));
-  const rainOpt = baseOption([{
-    name: 'Padavine', type: 'bar', data: precip,
-    itemStyle: { color: C.rain, borderRadius: [2, 2, 0, 0] },
-    barMaxWidth: 5,
-    large: true,
-  }], 'mm');
-  rainOpt.xAxis.boundaryGap = true;
-  cRain.setOption(rainOpt);
-
-  // ── Wind ──
-  const cWind = echarts.init(document.getElementById('chart-wind'));
-  cWind.setOption(baseOption([
-    area('Maks. sunek', windHigh, C.purple, 1, 0.09),
-  ], 'km/h'));
-
-  // ── Pressure ──
-  const cPres = echarts.init(document.getElementById('chart-pressure'));
-  const presOpt = baseOption([
-    area('Min. tlak',  presLow,  C.greenLo, 1,   0.06),
-    line('Povp. tlak', presAvg,  C.green,   1.5),
-    area('Maks. tlak', presHigh, C.greenHi, 1,   0.05),
-  ], 'hPa');
-  presOpt.yAxis.scale = true;   // ozek razpon — ne sili osi na 0
-  cPres.setOption(presOpt);
-
-  // ── Dew point ──
-  const cDew = echarts.init(document.getElementById('chart-dewpt'));
-  cDew.setOption(baseOption([
-    area('Min. rosišče',  dewLow,  C.cyanLo, 1,   0.07),
-    line('Povp. rosišče', dewAvg,  C.cyan,   1.5),
-    area('Maks. rosišče', dewHigh, C.cyanHi, 1,   0.06),
-  ], '°C'));
-
-  // ── Solar radiation ──
-  const cSolar = echarts.init(document.getElementById('chart-solar'));
-  cSolar.setOption(baseOption([
-    area('Obsevanje', solarHigh, C.solar, 1, 0.1),
-  ], 'W/m²'));
-
-  // ── UV index ──
-  const cUvi = echarts.init(document.getElementById('chart-uvi'));
-  cUvi.setOption(baseOption([
-    area('UV vrh', uviHigh, C.uv, 1, 0.1),
-  ], ''));
-
-  // ── Sync dataZoom across all charts ──
-  const charts = [cTemp, cRain, cWind, cPres, cDew, cSolar, cUvi];
-  let syncing = false;
-  charts.forEach((c, i) => {
-    c.on('dataZoom', e => {
-      if (syncing) return;
-      syncing = true;
-      const src = e.batch ? e.batch[0] : e;
-      charts.filter((_, j) => j !== i).forEach(other => {
-        other.dispatchAction({ type: 'dataZoom', dataZoomIndex: 0, start: src.start, end: src.end });
-        other.dispatchAction({ type: 'dataZoom', dataZoomIndex: 1, start: src.start, end: src.end });
-      });
-      setTimeout(() => { syncing = false; }, 0);
-    });
-  });
-
-  // ── Sync tooltip crosshair ──
-  echarts.connect(charts);
-
-  // ── Range buttons ──
-  document.querySelectorAll('.range-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.range-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const days = +btn.dataset.days;
-      const start = days === 0 ? 0 : Math.max(0, 100 - (days / dates.length) * 100);
-      syncing = true;
-      charts.forEach(c => {
-        c.dispatchAction({ type: 'dataZoom', dataZoomIndex: 0, start, end: 100 });
-        c.dispatchAction({ type: 'dataZoom', dataZoomIndex: 1, start, end: 100 });
-      });
-      setTimeout(() => { syncing = false; }, 0);
-    });
-  });
-
-  // ── Resize ──
-  window.addEventListener('resize', () => charts.forEach(c => c.resize()));
-})();
-</script>
-<script>
-/* MTR — rolling accuracy proti Open-Meteo. Ločeno od klimatoloških grafov
-   zgoraj (druga vrsta podatka, ne postajne meritve): bere data/mtr-accuracy.json,
-   ki ga tools/compute_mtr_accuracy_metrics.py izračuna iz
-   data/mtr-accuracy-log.csv (tools/log_mtr_accuracy.py, dnevno v forecast-verify.yml).
-   Ista datoteka napaja tudi MTR kartico na domači strani (app.js) — en vir resnice. */
-(async () => {
-  const fmtPct = n => n == null ? '—' : (n >= 0 ? '+' : '') + n.toFixed(1).replace('.', ',') + ' %';
-
-  let acc;
-  try {
-    const resp = await fetch('/data/mtr-accuracy.json');
-    acc = await resp.json();
-  } catch (e) {
-    document.getElementById('mtr-acc-loading').textContent = 'Podatki o točnosti trenutno niso na voljo.';
-    return;
-  }
-
-  const leads = acc.leads || {};
-  if (!leads['1'] && !leads['2']) {
-    document.getElementById('mtr-acc-loading').textContent =
-      'Zbiranje podatkov o točnosti se je pravkar začelo — graf bo prikazan čez nekaj dni razrešenih napovedi.';
-    return;
-  }
-  document.getElementById('mtr-acc-loading').hidden = true;
-  document.getElementById('mtr-acc-body').hidden = false;
-
-  const C = { tmax: '#fb923c', tmin: '#4d9ff8', muted: '#adc0d8', grid: 'rgba(255,255,255,0.07)',
-    tooltip: { bg: 'rgba(4,7,14,0.94)', border: 'rgba(255,255,255,.12)', text: '#e8edf8' } };
-
-  function badgeHtml(lead) {
-    const e = leads[String(lead)];
-    if (!e) return '<p style="margin:0;color:var(--muted)">Za D+' + lead + ' še ni dovolj razrešenih napovedi.</p>';
-    const tx = e.all_time.tmax, tn = e.all_time.tmin;
-    const avg = (Number.isFinite(tx.improvement_pct) && Number.isFinite(tn.improvement_pct))
-      ? Math.round((tx.improvement_pct + tn.improvement_pct) / 2) : null;
-    return '<p style="margin:0"><strong style="color:var(--cyan);font-size:1.5rem">' + (avg != null ? fmtPct(avg) : '—') + '</strong>'
-      + ' <span style="color:var(--muted)">natančnejši od surovega Open-Meteo pri D+' + lead + ' (' + e.n + ' razrešenih dni, '
-      + e.date_range.from + ' → ' + e.date_range.to + ')</span></p>'
-      + '<p style="margin:.5rem 0 0;font-size:.85rem;color:var(--muted)">Tmax: MAE ' + tx.mae_mtr + ' °C proti ' + tx.mae_om
-      + ' °C (' + fmtPct(tx.improvement_pct) + ') · Tmin: MAE ' + tn.mae_mtr + ' °C proti ' + tn.mae_om
-      + ' °C (' + fmtPct(tn.improvement_pct) + ')</p>';
-  }
-
-  function buildOption(varName, lead) {
-    const e = leads[String(lead)];
-    const pts = (e && e.rolling && e.rolling[varName]) || [];
-    const dates = pts.map(p => p.date);
-    const mtr = pts.map(p => p.mae_mtr);
-    const om = pts.map(p => p.mae_om);
-    return {
-      backgroundColor: 'transparent', animation: false,
-      tooltip: {
-        trigger: 'axis', backgroundColor: C.tooltip.bg, borderColor: C.tooltip.border,
-        textStyle: { color: C.tooltip.text, fontSize: 12, fontFamily: 'Inter, system-ui, sans-serif' },
-        axisPointer: { lineStyle: { color: 'rgba(255,255,255,0.15)', type: 'dashed' } },
-        formatter(params) {
-          const d = params[0].axisValue;
-          const rows = params.map(p => {
-            const val = p.value == null ? '—' : p.value.toFixed(2) + ' °C';
-            return '<span style="color:' + p.color + '">●</span> ' + p.seriesName + ': <b>' + val + '</b>';
-          });
-          return '<div style="font-size:11px;color:' + C.muted + ';margin-bottom:4px">' + d + '</div>' + rows.join('<br>');
-        },
-      },
-      grid: { top: 8, bottom: 34, left: 40, right: 12 },
-      xAxis: {
-        type: 'category', data: dates, boundaryGap: false,
-        axisLine: { lineStyle: { color: C.grid } }, axisTick: { show: false },
-        axisLabel: { color: C.muted, fontSize: 10, hideOverlap: true, formatter: v => v.slice(5) },
-        splitLine: { show: false },
-      },
-      yAxis: {
-        type: 'value', axisLine: { show: false }, axisTick: { show: false },
-        axisLabel: { color: C.muted, fontSize: 10, formatter: v => v.toFixed(1) },
-        splitLine: { lineStyle: { color: C.grid } },
-      },
-      series: [
-        { name: 'MTR', type: 'line', data: mtr, symbol: 'none', lineStyle: { color: C[varName], width: 2 } },
-        { name: 'Open-Meteo', type: 'line', data: om, symbol: 'none',
-          lineStyle: { color: C[varName], width: 1.5, type: 'dashed', opacity: .55 } },
-      ],
-    };
-  }
-
-  const chartTmax = echarts.init(document.getElementById('mtr-acc-chart-tmax'));
-  const chartTmin = echarts.init(document.getElementById('mtr-acc-chart-tmin'));
-
-  function render(lead) {
-    document.getElementById('mtr-acc-badge').innerHTML = badgeHtml(lead);
-    chartTmax.setOption(buildOption('tmax', lead), true);
-    chartTmin.setOption(buildOption('tmin', lead), true);
-  }
-
-  let activeLead = leads['1'] ? 1 : 2;
-  const leadBtns = document.querySelectorAll('#mtr-acc-leadbtns .range-btn');
-  leadBtns.forEach(btn => {
-    const lead = +btn.dataset.lead;
-    if (!leads[String(lead)]) btn.disabled = true;
-    btn.classList.toggle('active', lead === activeLead);
-    btn.addEventListener('click', () => {
-      leadBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      activeLead = lead;
-      render(lead);
-    });
-  });
-  render(activeLead);
-
-  window.addEventListener('resize', () => { chartTmax.resize(); chartTmin.resize(); });
-
-  // ── Razčlenitev po sezoni (samo, če je dovolj podatkov — glej MIN_SEASON_N
-  //    v tools/compute_mtr_accuracy_metrics.py) ──
-  const seasons = acc.seasons || {};
-  const seasonNames = { zima: '❄️ Zima (dec–feb)', pomlad: '🌱 Pomlad (mar–maj)',
-    poletje: '☀️ Poletje (jun–avg)', jesen: '🍂 Jesen (sep–nov)' };
-  const seasonOrder = ['zima', 'pomlad', 'poletje', 'jesen'];
-  const present = seasonOrder.filter(s => seasons[s]);
-  const seasonsEl = document.getElementById('mtr-acc-seasons');
-  if (present.length) {
-    let rows = '';
-    present.forEach(s => {
-      [1, 2].forEach(lead => {
-        const e = (seasons[s] || {})[String(lead)];
-        if (!e) return;
-        const avg = (Number.isFinite(e.tmax.improvement_pct) && Number.isFinite(e.tmin.improvement_pct))
-          ? Math.round((e.tmax.improvement_pct + e.tmin.improvement_pct) / 2) : null;
-        rows += '<tr><th>' + seasonNames[s] + ' · D+' + lead + '</th><td>' + (avg != null ? fmtPct(avg) : '—') + ' (n=' + e.n + ')</td></tr>';
-      });
-    });
-    seasonsEl.innerHTML = '<h3 style="margin:1.6rem 0 .6rem;font-size:1rem;color:var(--text)">Po sezonah</h3>'
-      + '<table class="stats"><tbody>' + rows + '</tbody></table>'
-      + '<p style="font-size:.78rem;color:var(--muted)">Samo sezone z vsaj 10 razrešenimi dnevi — pri manj podatkih bi bila razčlenitev šum, ne signal.</p>';
-  } else {
-    seasonsEl.innerHTML = '<p style="font-size:.85rem;color:var(--muted);margin-top:1.4rem">'
-      + 'Razčlenitev po sezoni bo prikazana, ko bo za vsaj eno letni čas na voljo dovolj razrešenih dni.</p>';
-  }
-
-  // Kdaj MTR pomaga in kdaj ne: D+1 po vremenskem položaju dneva (iz meritev postaje,
-  // compute_mtr_accuracy_metrics.py → situations). Negativen % = MTR slabši od Open-Meteo.
-  const sit = acc.situations || {};
-  const sitOrder = ['jasno', 'vmes', 'mokro'];
-  const sitEl = document.getElementById('mtr-acc-situations');
-  const sitPresent = sitOrder.filter(k => sit[k]);
-  if (sitEl && sitPresent.length) {
-    const cell = v => v && v.mae_mtr != null
-      ? (v.mae_mtr.toFixed(2).replace('.', ',') + ' / ' + v.mae_om.toFixed(2).replace('.', ',') + ' °C'
-         + ' <span style="color:' + (v.improvement_pct < 0 ? 'var(--red)' : 'var(--green)') + '">('
-         + fmtPct(v.improvement_pct) + ')</span>')
-      : '—';
-    let r = '';
-    sitPresent.forEach(k => {
-      const e = sit[k];
-      r += '<tr><th>' + e.label + ' · n=' + e.n + '</th><td>' + cell(e.tmax) + '</td><td>' + cell(e.tmin) + '</td></tr>';
-    });
-    sitEl.innerHTML = '<h3 style="margin:1.6rem 0 .6rem;font-size:1rem;color:var(--text)">Kdaj MTR pomaga in kdaj ne (D+1)</h3>'
-      + '<div class="tbl-x" tabindex="0"><table class="stats"><thead><tr><th>Vreme tistega dne</th><th>Tmax: MTR / Open-Meteo</th><th>Tmin: MTR / Open-Meteo</th></tr></thead><tbody>' + r + '</tbody></table></div>'
-      + '<p style="font-size:.78rem;color:var(--muted)">Povprečna napaka, izmerjeno na postaji IREICA1. Popravek MTR je naučen za dno doline, zato največ pomaga ob jasnih, mirnih dneh z nočno inverzijo; ob dežju ali oblačnosti se dolina obnaša kot okolica in popravek ne prinese veliko — lahko je celo slabši (rdeče). Samo položaji z vsaj 8 razrešenimi dnevi.</p>';
-  }
-})();
-</script>
-<script>
-/* Zanesljivost verjetnosti MTR: ko model reče X %, kolikokrat se je zgodilo (data/mtr-reliability.json,
-   tools/ai/export_reliability.py). To je BACKTEST po mesecih (učenje samo na prejšnjih mesecih), ne živo preverjanje. */
-(async function () {
-  const el = document.getElementById('mtr-reliability');
-  if (!el) return;
-  let d;
-  try { d = await (await fetch('/data/mtr-reliability.json')).json(); } catch (e) { return; }
-  const pct = v => Math.round(v * 100);
-  const f1 = v => v.toFixed(3).replace('.', ',');
-  function chart(title, key, desc) {
-    const e = (d[key] || {})['D+1'];
-    if (!e || !e.bins || !e.bins.length) return '';
-    const W = 300, H = 300, P = 36, S = W - P - 12;
-    const x = v => P + v * S, y = v => H - P - v * S;
-    let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + title + '" style="width:100%;max-width:340px;height:auto">';
-    [0, .25, .5, .75, 1].forEach(t => {
-      svg += '<line x1="' + x(0) + '" x2="' + x(1) + '" y1="' + y(t) + '" y2="' + y(t) + '" stroke="currentColor" stroke-opacity=".12"/>'
-        + '<line y1="' + y(0) + '" y2="' + y(1) + '" x1="' + x(t) + '" x2="' + x(t) + '" stroke="currentColor" stroke-opacity=".12"/>'
-        + '<text x="' + (P - 6) + '" y="' + (y(t) + 3) + '" text-anchor="end" font-size="9" fill="currentColor" fill-opacity=".7">' + pct(t) + '</text>'
-        + '<text x="' + x(t) + '" y="' + (H - P + 13) + '" text-anchor="middle" font-size="9" fill="currentColor" fill-opacity=".7">' + pct(t) + '</text>';
-    });
-    svg += '<line x1="' + x(0) + '" y1="' + y(0) + '" x2="' + x(1) + '" y2="' + y(1) + '" stroke="currentColor" stroke-opacity=".5" stroke-dasharray="4 3"/>';
-    const pts = e.bins.filter(b => b.n >= 10).map(b => [x(b.mean_p), y(b.freq), b]);
-    svg += '<polyline fill="none" stroke="#4d9ff8" stroke-width="2" points="' + pts.map(p => p[0] + ',' + p[1]).join(' ') + '"/>';
-    pts.forEach(p => {
-      const r = Math.max(3, Math.min(9, Math.sqrt(p[2].n) * .7));
-      svg += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + r + '" fill="#4d9ff8" fill-opacity=".85"><title>napovedano '
-        + pct(p[2].mean_p) + ' %, zgodilo se je ' + pct(p[2].freq) + ' % (n=' + p[2].n + ')</title></circle>';
-    });
-    svg += '<text x="' + (P + S / 2) + '" y="' + (H - 4) + '" text-anchor="middle" font-size="10" fill="currentColor" fill-opacity=".8">napovedana verjetnost (%)</text>'
-      + '<text transform="translate(10 ' + (H / 2) + ') rotate(-90)" text-anchor="middle" font-size="10" fill="currentColor" fill-opacity=".8">zgodilo se je (%)</text></svg>';
-    return '<div style="flex:1 1 280px;min-width:260px"><div class="chart-label">' + title + '</div>' + svg
-      + '<p style="font-size:.78rem;color:var(--muted);margin:.3rem 0 0">' + desc + ' Brierjeva ocena ' + f1(e.brier)
-      + ' (brez znanja, samo klimatologija: ' + f1(e.brier_climatology) + '; manj je bolje), n = ' + e.n + ' dni.</p></div>';
-  }
-  const html = chart('Dež (≥ 0,2 mm), jutri', 'rain', 'Pika na črtkani črti pomeni popolno zanesljivost.')
-    + chart('Jutranja zmrzal (Tmin ≤ 0 °C), jutri', 'frost', '99 zmrzalnih noči v obdobju.'.replace('99', String((d.frost['D+1'] || {}).frost_nights || '')));
-  if (!html) return;
-  // Odstavek o najvišjem razredu dežja se izpelje iz podatkov, ne piše trdo.
-  const rb = ((d.rain || {})['D+1'] || {}).bins || [];
-  const hi = rb.length ? rb[rb.length - 1] : null;
-  const top = hi && hi.hi >= 1 && hi.n >= 20
-    ? (hi.mean_p - hi.freq > 0.05
-        ? ' Pri dežju je MTR ob zelo visokih verjetnostih (nad 90 %) nekoliko preveč samozavesten: dež je tedaj padel v ' + pct(hi.freq) + ' % dni.'
-        : ' Pri dežju ob zelo visokih verjetnostih (nad 90 %) je dež padel v ' + pct(hi.freq) + ' % dni.')
-    : '';
-  el.innerHTML = '<h3 style="margin:1.6rem 0 .6rem;font-size:1rem;color:var(--text)">Ko MTR reče 70 %, se to zgodi v 70 % primerov?</h3>'
-    + '<div style="display:flex;flex-wrap:wrap;gap:1.2rem;color:var(--text)">' + html + '</div>'
-    + '<p style="font-size:.78rem;color:var(--muted)">Preverjanje za nazaj (' + (d.since || '').slice(0, 7) + ' do danes): vsak mesec napovedan z modelom, učenim samo na prejšnjih mesecih. '
-    + 'Točke blizu črtkane črte pomenijo, da je verjetnost poštena; točka nad njo, da se je dogodek zgodil pogosteje, kot je bilo napovedano. Razredi z manj kot 10 dnevi niso narisani.' + top + ' '
-    + 'To ni živa meritev: uradno preverjanje po dnevih je na semaforju natančnosti, ta graf pa se osveži ob ponovnem učenju modela.</p>';
-})();
-</script>
-<nav class="app-bottomnav" aria-label="Glavna navigacija"><a href="/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11 12 4l8 7v7a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-7Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>Domov</a><a href="/klima/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13 4.5a1.5 1.5 0 0 0-3 0v9.6a3.5 3.5 0 1 0 3 0V4.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="11.5" cy="17.5" r="1.3" fill="currentColor"/></svg></span>Klima</a><a href="/rekord/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 4h10v4a5 5 0 0 1-5 5 5 5 0 0 1-5-5V4Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M5 5H3v2a3 3 0 0 0 3 3M19 5h2v2a3 3 0 0 1-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M10 13.5v2.5h4v-2.5M8.5 20h7l-1-2.5h-5L8.5 20Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>Rekordi</a><a href="/trendi/" class="active"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 16.5 10 10l3.5 3.5L20 6.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 6.5H20v5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Trendi</a><a href="/blog/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H17a2 2 0 0 1 2 2v14.5a.5.5 0 0 1-.7.46L15 18.5H6.5A1.5 1.5 0 0 1 5 17V4.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="8" y1="8" x2="15" y2="8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><line x1="8" y1="11.5" x2="13" y2="11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>Blog</a><a href="/vreme/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3.5" y="5" width="17" height="4" rx="1" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 9.5V18a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V9.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="10" y1="13" x2="14" y2="13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>Arhiv</a><a href="/gobarska-napoved/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11.5C4 7.36 7.58 4 12 4s8 3.36 8 7.5c0 .83-.9 1.5-2 1.5H6c-1.1 0-2-.67-2-1.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 13v3.7a2.5 2.5 0 0 0 5 0V13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Gobe</a><a href="/o-postaji.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="8.25" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="8.3" r="1" fill="currentColor"/><line x1="12" y1="11" x2="12" y2="16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>O postaji</a></nav>
+<nav class="app-bottomnav" aria-label="Glavna navigacija"><a href="/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11 12 4l8 7v7a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-7Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>Domov</a><a href="/klima/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13 4.5a1.5 1.5 0 0 0-3 0v9.6a3.5 3.5 0 1 0 3 0V4.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="11.5" cy="17.5" r="1.3" fill="currentColor"/></svg></span>Klima</a><a href="/rekord/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 4h10v4a5 5 0 0 1-5 5 5 5 0 0 1-5-5V4Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M5 5H3v2a3 3 0 0 0 3 3M19 5h2v2a3 3 0 0 1-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M10 13.5v2.5h4v-2.5M8.5 20h7l-1-2.5h-5L8.5 20Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>Rekordi</a><a href="/trendi/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 16.5 10 10l3.5 3.5L20 6.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 6.5H20v5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Trendi</a><a href="/blog/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H17a2 2 0 0 1 2 2v14.5a.5.5 0 0 1-.7.46L15 18.5H6.5A1.5 1.5 0 0 1 5 17V4.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="8" y1="8" x2="15" y2="8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><line x1="8" y1="11.5" x2="13" y2="11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>Blog</a><a href="/vreme/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3.5" y="5" width="17" height="4" rx="1" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 9.5V18a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V9.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="10" y1="13" x2="14" y2="13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>Arhiv</a><a href="/gobarska-napoved/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11.5C4 7.36 7.58 4 12 4s8 3.36 8 7.5c0 .83-.9 1.5-2 1.5H6c-1.1 0-2-.67-2-1.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 13v3.7a2.5 2.5 0 0 0 5 0V13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Gobe</a><a href="/o-postaji.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="8.25" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="8.3" r="1" fill="currentColor"/><line x1="12" y1="11" x2="12" y2="16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>O postaji</a></nav>
+<script src="/okvir/okvir.js?v=db84b6e0" defer></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sl">
+<html lang="sl" class="okvir zima" data-theme="dark">
 <head>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N2B38HHG');</script>
@@ -37,9 +37,13 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","inLanguage":"sl","mainEntity":[{"@type":"Question","name":"Kaj pomeni \u00bbnad meglo\u00ab?","acceptedAnswer":{"@type":"Answer","text":"Da je kraj po oceni vi\u0161e od pri\u010dakovane zgornje meje jutranje temperaturne inverzije \u2014 v resni\u010dni megli/nizki obla\u010dnosti torej morda ne bi bil, ampak nad njo, na soncu."}},{"@type":"Question","name":"Od kod nadmorske vi\u0161ine za Golte, Menino, Smrekovec in Raduho?","acceptedAnswer":{"@type":"Answer","text":"Iz objavljenih/preverjenih podatkov, ki jih na strani \u017ee uporablja igra Termika (koridorji jadralnega letenja) \u2014 ne iz surovega Elevation API-ja, ki gorske vrhove napa\u010dno splo\u0161\u010di (npr. Golte na 705 m namesto pravih ~1400 m). Za dejanski pogled uporabi tudi spletno kamero na naslovni strani (napredni pogled \u2192 Zgornja Savinjska/Logarska dolina)."}},{"@type":"Question","name":"Kako natan\u010dna je ocena?","acceptedAnswer":{"@type":"Answer","text":"Meri temperaturno inverzijo iz regionalnega profila (Open-Meteo), ne dejanske megle \u2014 resni\u010dna megla je odvisna tudi od vlage in se lahko krajevno razlikuje. Vzemi jo kot grobo usmeritev, ne zagotovilo."}}]}
 </script>
+<script src="/okvir/zacni.js?v=bc06e2f9"></script>
+<link rel="preload" href="/fonts/Inter-latin-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Inter-sl-normal-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css?v=c490d62a">
 <link rel="stylesheet" href="/blog/blog.css?v=38d95cf0">
 <link rel="stylesheet" href="/vreme/vreme.css?v=f1d1e0ef">
+<link rel="stylesheet" href="/okvir/okvir.css?v=de94dd5a">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Preskoči na vsebino</a>
@@ -47,159 +51,68 @@
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N2B38HHG"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-<div id="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="blob b5"></div></div>
 <div class="wrap">
-  <header class="site-head">
-    <a class="brand" href="/">
-      <img class="brand-logo" src="/logo.svg" alt="" width="42" height="42">
-      <span class="brand-name">Meteo<em>rec</em></span>
-    </a>
-    <nav class="site-nav">
-      <a href="/">Vreme v živo</a>
-      <a href="/blog/">Blog</a>
-      <a href="/vreme/">Arhiv</a>
-    </nav>
+  <header class="ok-glava">
+    <div class="ok-gl1">
+      <a class="ok-znak" href="/zima/"><img src="/zima/logo-zima.svg" alt="" width="46" height="46"><span>Meteo<em>Zima</em></span></a>
+      <details class="ok-meni"><summary><svg class="ok-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg><span>Meni</span></summary><div class="ok-meni-s"><a href="/blog/">Blog</a><a href="/vreme/">Arhiv</a><a href="/o-postaji.html">O postaji</a></div></details>
+      <a class="ok-gumb o ok-izd" href="/gobarska-napoved/" title="MeteoGobar: gobarska napoved" aria-label="MeteoGobar: gobarska napoved"><img src="/gobarska-napoved/logo-gobar.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="https://crnivec.si/" title="Črnivec: razmere na prelazu" aria-label="Črnivec: razmere na prelazu"><img src="/crnivec-brand/favicon.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="/" title="Meteorec: vreme v Rečici ob Savinji" aria-label="Meteorec: vreme v Rečici ob Savinji"><img src="/logo.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="/snegofili/" title="Snegofili: sneg po Alpah" aria-label="Snegofili: sneg po Alpah"><img src="/snegofili/brand/favicon.svg" alt="" width="24" height="24"></a>
+      <button type="button" class="ok-gumb o" id="theme-btn" title="Preklopi temo" aria-label="Preklopi temo"><svg class="ok-ic ok-sonce" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="ok-ic ok-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+    <nav class="tab-nav-wrap" aria-label="Razdelki strani" data-razdelek="okolje"><div class="tab-cap"><a href="/">Zdaj</a><a href="/#tab-forecast2">Napoved</a><a href="/#tab-storm">Nevihte</a><a id="tab-vse" class="active" href="#noga">Vse<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a></div><div class="tab-nav" id="tab-nav"><a class="tab-btn" href="/">Zdaj</a><a class="tab-btn" href="/#tab-forecast2">Napoved<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/#tab-mtr">MTR</a><a class="tab-btn" href="/nevihte/">Nevihte<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/vreme-zgornja-savinjska-dolina/">Kraji<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn dd-active" href="/sezona/">Okolje<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/podatki/">Podatki<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/sola/">Skupnost<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a></div></nav>
   </header>
-  <main id="main-content">
-<script>(function(){
-  var img=document.querySelector(".site-head .brand-logo");
-  var nm=document.querySelector(".site-head .brand-name");
-  if(img){img.src="/zima/logo-zima.svg";img.alt="MeteoZima";}
-  if(nm){nm.innerHTML="Meteo<em>Zima</em>";}
-})();</script>
+<main id="main-content">
 <style>
-.zima-icon{display:inline-flex;align-items:center;justify-content:center;width:2.15rem;height:2.15rem;
-  border-radius:10px;background:var(--fa-soft,rgba(148,163,184,.14));color:var(--fa,#94a3b8);
-  margin-right:.6rem;flex:0 0 auto;vertical-align:-.65rem}
-.zima-icon svg{width:1.3rem;height:1.3rem;display:block}
-.zima-card{position:relative;overflow:hidden}
-.zima-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--fa,#38bdf8)}
-.zima-phenom{position:relative;overflow:hidden}
-.zima-phenom .ph-icon{display:flex;justify-content:center}
-.zima-phenom .ph-icon .zima-icon{margin-right:0}
-.zima-phenom::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--fa,#38bdf8)}
-.zima-phenom:hover{border-color:var(--fa,#38bdf8)!important}
-.zima-bar{animation:zimaGrow .5s ease-out backwards;animation-delay:var(--zdelay,0ms)}
-@keyframes zimaGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-.zima-line{stroke-dasharray:3000;stroke-dashoffset:3000;animation:zimaDraw 1.4s ease-out forwards}
-@keyframes zimaDraw{to{stroke-dashoffset:0}}
-@media (prefers-reduced-motion: reduce){
-  .zima-bar,.zima-line{animation:none;stroke-dashoffset:0}
-}
-/* Širši layout na VSEH /zima/* straneh (:has(.zima-card) jih loči od ostalih
-   generiranih strani, ki delijo isti .wrap iz blog.css s privzetim
-   max-width:720px) -- glej opombo uporabnika o "preozki" strani. .zima-card
-   je na vseh sedmih straneh (hub + 6 spoke), .zima-hero samo na hubu -- prvi
-   poskus je pomotoma zožil samo hub, spoke strani so ostale na 720px.
-   Brskalnik brez podpore :has() preprosto obdrži 720px, varno degradiranje. */
-.wrap:has(.zima-card){max-width:1150px}
-/* Accordion vizual za FAQ (native <details>/<summary>, glej faq v vsakem
-   build_*_body). SAMO tu, ne globalno v blog.css -- isti <div class="faq">
-   vzorec uporabljajo desetine drugih generiranih strani in bi jih nehoteno
-   spremenili. */
-.wrap:has(.zima-card) .faq details{background:var(--card-bg);border:1px solid var(--card-border);
-  border-radius:14px;padding:.9rem 1.1rem;margin-bottom:.7rem}
-.wrap:has(.zima-card) .faq summary{cursor:pointer;font-weight:650;color:var(--text);
-  list-style:none;display:flex;align-items:center;justify-content:space-between;gap:.6rem}
-.wrap:has(.zima-card) .faq summary::-webkit-details-marker{display:none}
-.wrap:has(.zima-card) .faq summary::after{content:"+";color:var(--cyan);font-size:1.25rem;
-  font-weight:400;flex:0 0 auto;transition:transform .2s;line-height:1}
-.wrap:has(.zima-card) .faq details[open] summary::after{transform:rotate(45deg)}
-.wrap:has(.zima-card) .faq details p{margin:.6rem 0 0;color:var(--muted);font-size:.9rem;line-height:1.6}
-.zima-fog-ladder{display:flex;flex-direction:column;gap:.35rem;margin:1rem 0}
-.zima-fog-row{display:flex;justify-content:space-between;gap:.6rem;padding:.5rem .9rem;border-radius:10px;
-  background:rgba(255,255,255,.03);border:1px solid var(--card-border);font-size:.88rem}
+.zima-icon{display:inline-grid;place-items:center;width:2.1rem;height:2.1rem;flex:none;border-radius:50%;color:var(--a);background:color-mix(in srgb,var(--a) 15%,transparent)}
+.zima-icon svg{width:1.25rem;height:1.25rem;display:block}
+.zi-stanje{margin:.6rem 0 0;padding:0;list-style:none}
+.zi-stanje li{display:flex;gap:.8rem;align-items:flex-start;padding:.75rem 0;border-top:1px solid var(--card-border);line-height:1.5}
+.zi-stanje li:first-child{border-top:0;padding-top:.2rem}.zi-stanje li:last-child{padding-bottom:0}
+.zi-stanje a{display:block;font-weight:600;color:var(--text);text-underline-offset:.2em}
+.zi-stanje span span,.zi-stanje p{margin:0;color:var(--muted);font-size:.9375rem}
+.zi-teme{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15.5rem),1fr));gap:.5rem;margin:.8rem 0 0;padding:0;list-style:none}
+.okvir main .zi-teme a{display:flex;gap:.7rem;align-items:center;height:100%;min-height:44px;padding:.65rem .8rem;border:1px solid var(--card-border);border-radius:var(--r-md);color:var(--text);font-size:.9375rem;font-weight:600;line-height:1.3;text-decoration:none}
+.zi-teme a:hover{border-color:currentColor}.zi-teme small{display:block;margin-top:.1rem;color:var(--muted);font-size:.8125rem;font-weight:400}
+.zima-finder{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:.9rem 1.4rem;margin:.8rem 0 0;padding:0;list-style:none}
+.okvir main .ok-k>.zima-finder{max-width:none;padding:0}
+.zima-finder li{color:var(--muted);font-size:.875rem;line-height:1.45}.zima-finder li>a:first-child{display:block;min-height:24px;font-size:.9375rem;font-weight:600}
+.zima-fog-ladder{margin:.7rem 0 0}
+.zima-fog-row{display:flex;justify-content:space-between;gap:.6rem;padding:.5rem .1rem;border-bottom:1px solid var(--card-border);font-size:.9375rem}
 .zima-fog-row.below{color:var(--muted)}
-.zima-fog-elev{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--muted);white-space:nowrap}
-.zima-fog-line{text-align:center;font-size:.76rem;color:#94a3b8;padding:.4rem 0;
-  border-top:1px dashed var(--card-border);border-bottom:1px dashed var(--card-border);margin:.15rem 0}
-.zima-hero{position:relative;overflow:hidden;background:var(--card-bg);border:1px solid var(--card-border);
-  border-radius:22px;padding:1.8rem 2rem;margin:1rem 0 1.4rem;box-shadow:var(--card-shadow)}
-.zima-hero::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;z-index:2;
-  background:linear-gradient(90deg,#38bdf8,#2dd4bf,#fbbf24,#a78bfa,#f472b6)}
-/* ZIMA_AMBIENT_BG (glej konstanto zgoraj) -- position:absolute čez cel hero,
-   za besedilom (.zh-content nosi position:relative;z-index:1, glej spodaj). */
-/* Fiksna višina (ne inset:0 čez cel hero) -- na ozkem/visokem mobilnem heroju
-   (skladi CTA/stat kartic naredijo hero visok) bi raztegnjena celotna višina
-   silhueto gora popačila v navpično konico. Fiksnih 220px + preserveAspectRatio
-   "slice" pomeni: obreže robove na ozkih zaslonih, ne raztegne proporcev. */
-.zima-hero-bg{position:absolute;left:0;right:0;bottom:0;width:100%;height:220px;z-index:0;pointer-events:none;display:block}
-.zh-content{position:relative;z-index:1}
-.zima-hero .page-title{margin:.1rem 0 .15rem}
-.zima-hero .zh-sub{color:var(--muted);font-size:.95rem;margin:0 0 1.1rem}
-.zima-hero .zh-verdict{font-size:1.12rem;font-weight:600;line-height:1.6;margin:0 0 1.3rem;max-width:44rem}
-/* Utripajoča piko ob statusu ("bolj animiran status", glej uporabnikov predlog)
-   -- barva po stanju (isto besedišče kot RISK_ICON/RANK_ORDER: visoko/srednje/
-   nizko + snow za snežno odejo, ki prevlada nad tveganji). Izklopljeno pod
-   prefers-reduced-motion, isto načelo kot .zima-bar/.zima-line zgoraj. */
-.zh-status{display:inline-flex;align-items:center;gap:.5rem}
-.zh-dot{width:.6rem;height:.6rem;border-radius:50%;flex:0 0 auto;animation:zhPulse 2.2s ease-out infinite}
-.zh-status-visoko .zh-dot{background:#f87171;--dot-glow:rgba(248,113,113,.55)}
-.zh-status-srednje .zh-dot{background:var(--amber);--dot-glow:rgba(245,158,11,.5)}
-.zh-status-nizko .zh-dot{background:#34d399;--dot-glow:rgba(52,211,153,.5)}
-.zh-status-snow .zh-dot{background:#e2e8f0;--dot-glow:rgba(226,232,240,.5)}
-@keyframes zhPulse{0%{box-shadow:0 0 0 0 var(--dot-glow,rgba(148,163,184,.5))}
-  70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
-@media (prefers-reduced-motion: reduce){.zh-dot{animation:none}}
-.zh-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.85rem;margin-bottom:1.4rem}
-.zh-stat{background:rgba(255,255,255,.035);border:1px solid var(--card-border);border-radius:14px;padding:.85rem 1rem}
-.zh-stat-label{font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);
-  font-family:'JetBrains Mono',monospace}
-.zh-stat-val{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:1.7rem;color:#fff;
-  margin:.25rem 0 0;line-height:1.1}
-.zh-cta{display:flex;gap:.7rem;flex-wrap:wrap}
-.zh-cta a{display:inline-flex;align-items:center;gap:.4rem;padding:.6rem 1.15rem;border-radius:10px;
-  border:1px solid var(--card-border);background:rgba(255,255,255,.035);color:var(--text);
-  text-decoration:none;font-size:.87rem;font-weight:650;transition:border-color .18s,color .18s}
-.zh-cta a:hover{border-color:var(--cyan);color:var(--cyan)}
-.zima-section-title{display:flex;align-items:center;gap:.5rem}
-.zima-finder{list-style:none;margin:0 0 1.2rem;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.6rem}
-.zima-finder li{background:var(--card-bg);border:1px solid var(--card-border);border-radius:14px;padding:.7rem .9rem;font-size:.92rem;color:var(--muted)}
-.zima-finder a{font-weight:650}
-/* Mreža 5 stanj namesto prejšnjega enega stolpca -- glej card_style() klice v
-   build_hub_body(), ki za to mrežo pošljejo prazen extra="" (brez privzetega
-   margin-bottom, ker razmik zdaj dela grid gap). zima-card-wide (kurilni
-   semafor) zavzame celo širino vrstice, da je vidno večji od ostalih štirih. */
-.zima-conditions-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-bottom:1.2rem}
-.zima-conditions-grid .zima-card-wide{grid-column:1/-1}
-.zima-meter-svg{width:100%;height:auto;display:block}
-.zima-passes-list{display:grid;gap:.7rem;margin:1rem 0 1.2rem}
-.zima-pass-row{background:var(--card-bg);border:1px solid var(--card-border);border-radius:14px;
-  padding:.9rem 1.1rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
-.zima-pass-name{font-weight:700;color:var(--text)}
-.zima-pass-meta{font-size:.8rem;color:var(--muted);margin-top:.15rem}
-.zima-pass-status{font-size:.82rem;font-weight:650;white-space:nowrap}
+.zima-fog-elev{font-size:.875rem;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.zima-fog-line{margin:.35rem 0;padding:.45rem .8rem;border-radius:var(--r-sm);background:color-mix(in srgb,var(--purple) 13%,transparent);color:var(--text);font-size:.875rem;font-weight:600}
+.zima-pass-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem 1rem;padding:.75rem 0;border-top:1px solid var(--card-border)}
+.zima-pass-name{font-weight:600}.zima-pass-meta{font-size:.875rem;color:var(--muted);line-height:1.45}
+.zima-pass-status{font-size:.875rem;font-weight:600}
 </style>
+<div class="ok-vrh pod kratek">
   <nav class="crumbs" aria-label="Drobtine">
     <a href="/">Meteorec</a> › <a href="/zima/">MeteoZima</a> › <span aria-current="page">Nad meglo</span>
   </nav>
-  <div class="stn-badge"><span></span> IREICA1 · Rečica ob Savinji</div>
-  <h1 class="page-title">Nad meglo — Zgornja Savinjska dolina</h1>
-  <p class="post-meta">Posodobljeno 29. 12. 2026 ob 05:11</p>
-  <div class="card zima-card" style="--fa:#a78bfa;--fa-soft:rgba(167,139,250,.16);margin-bottom:1.2rem">
-    <div class="clabel"><span class="zima-icon" aria-hidden="true" style="--fa:#a78bfa;--fa-soft:rgba(167,139,250,.16)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="17.5" cy="5" r="2.1" fill="currentColor" fill-opacity=".3" stroke="currentColor" stroke-width="1.3"/><path d="M4 14.5 L10 6 L14 12 L17 8 L21 14.5 Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M2 17 Q6 15.2 10 17 T18 17 T22 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M2 20.3 Q6 18.5 10 20.3 T18 20.3 T22 20.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>Jutranja megla</div>
-    <p class="fh-sub">Danes zjutraj je pričakovana zgornja meja megle/nizke oblačnosti pri približno <strong>810 m n. m.</strong></p>
-  </div>
-  <h2 class="zima-section-title">☁️ Kje bo jutri sonce?</h2>
-  <div class="zima-fog-ladder"><div class="zima-fog-row"><span>☀️ Raduha</span><span class="zima-fog-elev">2062 m</span></div><div class="zima-fog-row"><span>☀️ Smrekovec</span><span class="zima-fog-elev">1577 m</span></div><div class="zima-fog-row"><span>☀️ Menina planina</span><span class="zima-fog-elev">1500 m</span></div><div class="zima-fog-row"><span>☀️ Golte</span><span class="zima-fog-elev">1400 m</span></div><div class="zima-fog-line">☁️ zgornja meja megle/oblačnosti — ~810 m n. m.</div><div class="zima-fog-row below"><span>🌫️ Solčava</span><span class="zima-fog-elev">644 m</span></div><div class="zima-fog-row below"><span>🌫️ Luče</span><span class="zima-fog-elev">522 m</span></div><div class="zima-fog-row below"><span>🌫️ Ljubno ob Savinji</span><span class="zima-fog-elev">434 m</span></div><div class="zima-fog-row below"><span>🌫️ Gornji Grad</span><span class="zima-fog-elev">431 m</span></div><div class="zima-fog-row below"><span>🌫️ Nazarje</span><span class="zima-fog-elev">387 m</span></div><div class="zima-fog-row below"><span>🌫️ Rečica ob Savinji</span><span class="zima-fog-elev">366 m</span></div><div class="zima-fog-row below"><span>🌫️ Mozirje</span><span class="zima-fog-elev">340 m</span></div></div>
-  <p class="muted-note">Za dejanske razmere v gorah preveri tudi <a href="https://meteo.arso.gov.si/met/sl/weather/bulletin/mountain/" rel="nofollow">uradno gorsko napoved ARSO</a>.</p>
-  <h2>Trend jutranje meje megle (7 dni)</h2>
-  <div class="frost-chart-wrap"><svg viewBox="0 0 640 190" class="frost-chart" role="img" aria-label="Sedemdnevni trend"><polyline class="zima-line" points="82.0,36.9 166.0,39.1" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline class="zima-line" points="334.0,78.8 418.0,141.1" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="82.0" cy="36.9" r="3.2" fill="#38bdf8"/><circle cx="166.0" cy="39.1" r="3.2" fill="#38bdf8"/><circle cx="334.0" cy="78.8" r="3.2" fill="#38bdf8"/><circle cx="418.0" cy="141.1" r="3.2" fill="#38bdf8"/><circle cx="250.0" cy="166" r="2" fill="#475569"/><circle cx="502.0" cy="166" r="2" fill="#475569"/><circle cx="586.0" cy="166" r="2" fill="#475569"/><text x="34" y="19.0" text-anchor="end" font-size="9" fill="#94a3b8">847 m</text><text x="34" y="165.0" text-anchor="end" font-size="9" fill="#94a3b8">589 m</text><text x="82.0" y="182" text-anchor="middle" font-size="9.5" fill="#94a3b8">danes</text><text x="166.0" y="182" text-anchor="middle" font-size="9.5" fill="#94a3b8">30.12.</text><text x="250.0" y="182" text-anchor="middle" font-size="9.5" fill="#94a3b8">31.12.</text><text x="334.0" y="182" text-anchor="middle" font-size="9.5" fill="#94a3b8">1.1.</text><text x="418.0" y="182" text-anchor="middle" font-size="9.5" fill="#94a3b8">2.1.</text><text x="502.0" y="182" text-anchor="middle" font-size="9.5" fill="#94a3b8">3.1.</text><text x="586.0" y="182" text-anchor="middle" font-size="9.5" fill="#94a3b8">4.1.</text></svg><p class="muted-note" style="margin-top:.3rem">Prekinjena črta = tisto jutro ni pričakovane pomembne inverzije (siva pika na osnovni črti), megla torej ni verjetna.</p></div>
-  <h2>Pogosta vprašanja</h2>
+<h1>Nad meglo — Zgornja Savinjska dolina</h1>
+<div><p class="ok-kaj">Zgornja meja jutranje megle</p><div class="ok-velika">810<small>m</small></div><div class="ok-cipi"><span class="ok-cip"><span>Posodobljeno 29. 12. 2026 ob 05:11</span></span></div></div>
+<div><p class="ok-odg">Danes zjutraj je pričakovana zgornja meja megle/nizke oblačnosti pri približno <strong>810 m n. m.</strong></p><div class="ok-mer nv"><div class="ok-mer-os" aria-hidden="true"><u style="width:13.6%"></u><u style="width:38.7%"></u><u style="width:24.1%"></u><u style="width:23.6%"></u><b style="--p:30.0%"></b></div><div class="ok-mer-oz"><span style="--p:13.6%">Rečica<em>366</em></span><span style="--p:52.3%">Golte<em>1411</em></span><span style="--p:76.4%">Raduha<em>2062 m</em></span></div></div></div>
+</div>
+<div class="ok-st"><section class="ok-k"><h2>Kje bo jutri sonce?</h2>
+  <div class="zima-fog-ladder"><div class="zima-fog-row"><span><svg class="ok-ic vr" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg> Raduha</span><span class="zima-fog-elev">2062 m</span></div><div class="zima-fog-row"><span><svg class="ok-ic vr" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg> Smrekovec</span><span class="zima-fog-elev">1577 m</span></div><div class="zima-fog-row"><span><svg class="ok-ic vr" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg> Menina planina</span><span class="zima-fog-elev">1500 m</span></div><div class="zima-fog-row"><span><svg class="ok-ic vr" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg> Golte</span><span class="zima-fog-elev">1400 m</span></div><div class="zima-fog-line"><svg class="ok-ic vr" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg> zgornja meja megle/oblačnosti — ~810 m n. m.</div><div class="zima-fog-row below"><span><svg class="ok-ic vr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 17H7"/><path d="M17 21H9"/></svg> Solčava</span><span class="zima-fog-elev">644 m</span></div><div class="zima-fog-row below"><span><svg class="ok-ic vr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 17H7"/><path d="M17 21H9"/></svg> Luče</span><span class="zima-fog-elev">522 m</span></div><div class="zima-fog-row below"><span><svg class="ok-ic vr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 17H7"/><path d="M17 21H9"/></svg> Ljubno ob Savinji</span><span class="zima-fog-elev">434 m</span></div><div class="zima-fog-row below"><span><svg class="ok-ic vr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 17H7"/><path d="M17 21H9"/></svg> Gornji Grad</span><span class="zima-fog-elev">431 m</span></div><div class="zima-fog-row below"><span><svg class="ok-ic vr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 17H7"/><path d="M17 21H9"/></svg> Nazarje</span><span class="zima-fog-elev">387 m</span></div><div class="zima-fog-row below"><span><svg class="ok-ic vr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 17H7"/><path d="M17 21H9"/></svg> Rečica ob Savinji</span><span class="zima-fog-elev">366 m</span></div><div class="zima-fog-row below"><span><svg class="ok-ic vr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 17H7"/><path d="M17 21H9"/></svg> Mozirje</span><span class="zima-fog-elev">340 m</span></div></div>
+  <p class="muted-note">Za dejanske razmere v gorah preveri tudi <a href="https://meteo.arso.gov.si/met/sl/weather/bulletin/mountain/" rel="nofollow">uradno gorsko napoved ARSO</a>.</p></section>
+<section class="ok-k"><h2>Trend jutranje meje megle (7 dni)</h2>
+  <svg viewBox="0 0 340 200" class="ok-gr ok-tel" role="img" aria-label="Sedemdnevni trend"><path d="M4 168H336" stroke="var(--mreza)"/><path d="M26.0 30.0L74.0 32.7" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M170.0 79.9L218.0 154.0" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><text x="26.0" y="188.0" text-anchor="middle">danes</text><circle cx="26.0" cy="30.0" r="3.6" fill="var(--blue)"/><text class="m" x="26.0" y="21.0" text-anchor="middle">810</text><text x="74.0" y="188.0" text-anchor="middle">30. 12.</text><circle cx="74.0" cy="32.7" r="3.6" fill="var(--blue)"/><text class="m" x="74.0" y="23.7" text-anchor="middle">806</text><text x="122.0" y="188.0" text-anchor="middle">31. 12.</text><text x="170.0" y="188.0" text-anchor="middle">1. 1.</text><circle cx="170.0" cy="79.9" r="3.6" fill="var(--blue)"/><text class="m" x="170.0" y="70.9" text-anchor="middle">736</text><text x="218.0" y="188.0" text-anchor="middle">2. 1.</text><circle cx="218.0" cy="154.0" r="3.6" fill="var(--blue)"/><text class="m" x="218.0" y="145.0" text-anchor="middle">626</text><text x="266.0" y="188.0" text-anchor="middle">3. 1.</text><text x="314.0" y="188.0" text-anchor="middle">4. 1.</text></svg><svg viewBox="0 0 600 200" class="ok-gr ok-pc" role="img" aria-label="Sedemdnevni trend"><path d="M4 168H596" stroke="var(--mreza)"/><path d="M26.0 30.0L117.3 32.7" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M300.0 79.9L391.3 154.0" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><text x="26.0" y="188.0" text-anchor="middle">danes</text><circle cx="26.0" cy="30.0" r="3.6" fill="var(--blue)"/><text class="m" x="26.0" y="21.0" text-anchor="middle">810 m</text><text x="117.3" y="188.0" text-anchor="middle">30. 12.</text><circle cx="117.3" cy="32.7" r="3.6" fill="var(--blue)"/><text class="m" x="117.3" y="23.7" text-anchor="middle">806 m</text><text x="208.7" y="188.0" text-anchor="middle">31. 12.</text><text x="300.0" y="188.0" text-anchor="middle">1. 1.</text><circle cx="300.0" cy="79.9" r="3.6" fill="var(--blue)"/><text class="m" x="300.0" y="70.9" text-anchor="middle">736 m</text><text x="391.3" y="188.0" text-anchor="middle">2. 1.</text><circle cx="391.3" cy="154.0" r="3.6" fill="var(--blue)"/><text class="m" x="391.3" y="145.0" text-anchor="middle">626 m</text><text x="482.7" y="188.0" text-anchor="middle">3. 1.</text><text x="574.0" y="188.0" text-anchor="middle">4. 1.</text></svg><p class="muted-note">Prekinjena črta = tisto jutro ni pričakovane pomembne inverzije, megla torej ni verjetna.</p></section></div>
+<div class="ok-dvoje ok-konec"><div><h2>Pogosta vprašanja</h2>
   <div class="faq">
     <details><summary>Kaj pomeni »nad meglo«?</summary><p>Da je kraj po oceni više od pričakovane zgornje meje jutranje temperaturne inverzije — v resnični megli/nizki oblačnosti torej morda ne bi bil, ampak nad njo, na soncu.</p></details>
     <details><summary>Od kod nadmorske višine za Golte, Menino, Smrekovec in Raduho?</summary><p>Iz objavljenih/preverjenih podatkov, ki jih na strani že uporablja igra Termika (koridorji jadralnega letenja) — ne iz surovega Elevation API-ja, ki gorske vrhove napačno splošči (npr. Golte na 705 m namesto pravih ~1400 m). Za dejanski pogled uporabi tudi spletno kamero na naslovni strani (napredni pogled → Zgornja Savinjska/Logarska dolina).</p></details>
     <details><summary>Kako natančna je ocena?</summary><p>Meri temperaturno inverzijo iz regionalnega profila (Open-Meteo), ne dejanske megle — resnična megla je odvisna tudi od vlage in se lahko krajevno razlikuje. Vzemi jo kot grobo usmeritev, ne zagotovilo.</p></details>
-  </div>
-  <p class="muted-note">Ocena Meteoreca iz javne napovedi Open-Meteo (temperaturni profil), ne meritev
+  </div></div>
+<div><p class="muted-note">Ocena Meteoreca iz javne napovedi Open-Meteo (temperaturni profil), ne meritev
   megle. Za živo sliko preveri spletne kamere na naslovni strani.</p>
 <style>
 .ov-alert{border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:1rem 1.1rem;margin:1rem 0 1.6rem}
 [data-theme="light"] .ov-alert{border-color:rgba(0,0,0,.14)}
 .ov-alert h2{margin-top:0}
 .ov-row{display:flex;flex-wrap:wrap;gap:.7rem;align-items:flex-end;margin:.6rem 0}
-.ov-row label{display:flex;flex-direction:column;gap:.25rem;font-size:.85rem}
-.ov-row select{min-height:44px;padding:.4rem .6rem;border-radius:8px;border:1px solid rgba(128,128,128,.5);background:transparent;color:inherit;font:inherit}
+.ov-row label{display:flex;min-width:0;max-width:100%;flex-direction:column;gap:.25rem;font-size:.85rem}
+.ov-row select{max-width:100%;min-height:44px;padding:.4rem .6rem;border-radius:8px;border:1px solid rgba(128,128,128,.5);background:transparent;color:inherit;font:inherit}
 .ov-btn{min-height:44px;padding:.5rem 1rem;border-radius:8px;border:1px solid rgba(128,128,128,.5);background:transparent;color:inherit;font:inherit;cursor:pointer}
 .ov-btn-p{background:#2368c8;border-color:#2368c8;color:#fff;font-weight:700}
 .ov-btn:disabled{opacity:.45;cursor:not-allowed}
@@ -255,13 +168,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   offB.addEventListener('click',function(){sync(load().filter(function(x){return x.page!==SLUG;}),'Opozorilo za to stran je izklopljeno.');});
 })();
 </script>
-  <a class="back-link" href="/zima/">← Nazaj na Zimski nadzorni center</a>
-  </main>
-  <footer class="site-foot">
+  <a class="back-link" href="/zima/">← Nazaj na Zimski nadzorni center</a></div></div>
+</main>
+  <footer class="site-foot" id="noga">
     <span>© 2026 Meteorec · Rečica ob Savinji</span>
     <span><a href="/">Vreme v živo</a> · <a href="/blog/">Blog</a> · <a href="/vreme/">Arhiv</a> · <a href="/vreme/mesec/">Po mesecih</a> · <a href="/podatki/">Podatki</a> · <a href="/vreme-recica-ob-savinji/">Vreme Rečica ob Savinji</a> · <a href="/vreme-zgornja-savinjska-dolina/">Vreme Zgornja Savinjska dolina</a> · <a href="/tocnost-napovedi/">Točnost napovedi</a></span>
   </footer>
 </div>
 <nav class="app-bottomnav" aria-label="Glavna navigacija"><a href="/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11 12 4l8 7v7a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-7Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>Domov</a><a href="/klima/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13 4.5a1.5 1.5 0 0 0-3 0v9.6a3.5 3.5 0 1 0 3 0V4.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="11.5" cy="17.5" r="1.3" fill="currentColor"/></svg></span>Klima</a><a href="/rekord/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 4h10v4a5 5 0 0 1-5 5 5 5 0 0 1-5-5V4Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M5 5H3v2a3 3 0 0 0 3 3M19 5h2v2a3 3 0 0 1-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M10 13.5v2.5h4v-2.5M8.5 20h7l-1-2.5h-5L8.5 20Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>Rekordi</a><a href="/trendi/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 16.5 10 10l3.5 3.5L20 6.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 6.5H20v5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Trendi</a><a href="/blog/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H17a2 2 0 0 1 2 2v14.5a.5.5 0 0 1-.7.46L15 18.5H6.5A1.5 1.5 0 0 1 5 17V4.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="8" y1="8" x2="15" y2="8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><line x1="8" y1="11.5" x2="13" y2="11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>Blog</a><a href="/vreme/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3.5" y="5" width="17" height="4" rx="1" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 9.5V18a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V9.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="10" y1="13" x2="14" y2="13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>Arhiv</a><a href="/gobarska-napoved/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11.5C4 7.36 7.58 4 12 4s8 3.36 8 7.5c0 .83-.9 1.5-2 1.5H6c-1.1 0-2-.67-2-1.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 13v3.7a2.5 2.5 0 0 0 5 0V13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Gobe</a><a href="/o-postaji.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="8.25" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="8.3" r="1" fill="currentColor"/><line x1="12" y1="11" x2="12" y2="16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>O postaji</a></nav>
+<script src="/okvir/okvir.js?v=db84b6e0" defer></script>
 </body>
 </html>

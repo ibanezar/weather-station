@@ -216,14 +216,14 @@
     var ageH = (Date.now() - then) / 3600000;
     var dot, label;
     if (ageH < greenH) {
-      dot = '🟢';
+      dot = pika(0);
       label = ageH < 1 ? 'posodobljeno pred ' + Math.max(1, Math.round(ageH * 60)) + ' min'
         : 'posodobljeno pred ' + Math.round(ageH) + ' h';
     } else if (ageH < yellowH) {
-      dot = '🟡';
+      dot = pika(1);
       label = 'podatki starejši — zadnja posodobitev pred ' + Math.round(ageH) + ' h';
     } else {
-      dot = '🔴';
+      dot = pika(3);
       var d = new Date(then);
       label = 'podatki niso aktualni — zadnja uspešna posodobitev ' +
         d.toLocaleDateString('sl', { day: '2-digit', month: '2-digit', year: 'numeric' }) +
@@ -299,7 +299,7 @@
       '<div class="gf-stat"><b>' + dirLabel(windToDeg) + '</b><span>Veter piha proti</span></div>' +
       '</div>';
     if (aligned) {
-      html += '<div class="gf-shift-warn"><b>⚠ MeteoGasilec kriterij: veter in pobočje sta poravnana</b>' +
+      html += '<div class="gf-shift-warn"><b>MeteoGasilec kriterij: veter in pobočje sta poravnana</b>' +
         'Veter piha v isto smer, kot pobočje pada (' + dirLabel(aspectDeg) + ') — na takem terenu se ogenj širi ' +
         'bistveno hitreje navzgor. Poenostavljena ocena (brez vegetacije/gostote gozda) — ni nadomestilo za ' +
         'presojo na terenu.</div>';
@@ -317,16 +317,20 @@
   // stanje, ne novica, glej CLAUDE.md "Opozorila ARSO gredo na /nevihte/").
   var ARSO_WORKER = 'https://api.meteorec.si';
   var ARSO_LEVEL = {
-    red: { emoji: '🔴', label: 'rdeče' },
-    orange: { emoji: '🟠', label: 'oranžno' },
-    yellow: { emoji: '🟡', label: 'rumeno' },
+    red: { emoji: '🔴', label: 'rdeče', s: 3 },
+    orange: { emoji: '🟠', label: 'oranžno', s: 2 },
+    yellow: { emoji: '🟡', label: 'rumeno', s: 1 },
   };
 
   function fetchArsoAlerts(region) {
     region = region || 'SLOVENIA_NORTH-EAST';
     return fetch(ARSO_WORKER + '/arso-warning?region=' + region)
       .then(function (r) { return r.json(); })
-      .then(function (d) { return { alerts: (d && d.alerts) || [], issued: d && d.issued }; });
+      .then(function (d) {
+        // Worker ob izpadu obeh virov ARSO vrne 200 s praznim seznamom in `error`: to ni »ni opozoril«.
+        if (!d || d.error || !Array.isArray(d.alerts)) throw new Error('ARSO ni dosegljiv');
+        return { alerts: d.alerts, issued: d.issued };
+      });
   }
 
   // Izriše v `el` in vrne Promise z {alerts,issued} (ali `null`, glej spodaj) —
@@ -341,21 +345,36 @@
   // "vir ni na voljo" čez dober posnetek. V tem primeru vrnemo `null`, da
   // klicatelj (glej gf-arso-compact zgoraj v generate_gasilec_page.py) ne povozi
   // svojega že pravilno inicializiranega seznama opozoril z null podatkom.
+  // Barvna pika stopnje; emoji ostane samo v briefingu, ki se pošilja kot navadno besedilo.
+  function pika(s) { return '<i class="ok-pika" style="--c:var(--s' + s + ')"></i>'; }
+  function num(v, d) { return v.toFixed(d).replace('.', ',').replace('-', '−'); }
+
+  // Vrh strani (velika številka) mora povedati isto kot seznam pod njim; besede so kopija arso_stanje() v generatorju.
+  function renderArsoVrh(alerts) {
+    var v = document.getElementById('gf-arso-velika'), c = document.getElementById('gf-arso-cas'), n = alerts.length;
+    if (!v) return;
+    var k = n % 100;
+    v.className = 'ok-velika' + (n ? '' : ' b');
+    v.innerHTML = n ? n + '<small>' + (k === 1 ? 'opozorilo' : k === 2 ? 'opozorili' : k === 3 || k === 4 ? 'opozorila' : 'opozoril') + '</small>' : 'Ni opozoril';
+    if (c) c.textContent = 'Pravkar preverjeno pri ARSO';
+  }
+
   function renderArsoWidget(el, opts) {
     if (!el) return Promise.resolve(null);
     opts = opts || {};
     var hadSnapshot = !!(el.textContent && el.textContent.trim());
     return fetchArsoAlerts(opts.region).then(function (res) {
       var alerts = res.alerts || [];
+      renderArsoVrh(alerts);
       if (!alerts.length) {
-        el.innerHTML = '<p class="gf-note" style="margin:0">✅ ' +
+        el.innerHTML = '<p class="gf-note" style="margin:0">' + pika(0) + ' ' +
           (opts.compact ? 'Ni aktivnih uradnih opozoril ARSO.' : 'Trenutno ni aktivnih uradnih opozoril ARSO za to območje.') +
           '</p>';
         return res;
       }
       var items = alerts.map(function (a) {
-        var lv = ARSO_LEVEL[a.level] || { emoji: '⚠️' };
-        return '<div class="gf-arso-item gf-arso-' + (a.level || 'yellow') + '">' + lv.emoji + ' <b>' +
+        var lv = ARSO_LEVEL[a.level] || ARSO_LEVEL.yellow;
+        return '<div class="gf-arso-item gf-arso-' + (a.level || 'yellow') + '">' + pika(lv.s) + ' <b>' +
           (a.text || a.desc || 'Opozorilo') + '</b></div>';
       }).join('');
       el.innerHTML = '<div class="gf-arso-list">' + items + '</div>';
@@ -371,26 +390,28 @@
   // ── briefing ───────────────────────────────────────────────────────────
   // data: {timeLabel, placeLabel, temp, rh, windSpeed, windGust, windFromDeg,
   //        precip3h, fwi, fwiLevel, isi, shift: detectWindShift() rezultat|null}
+  function hm(t) { return +t.slice(11, 13) + '.' + t.slice(14, 16); }   // »2026-12-29T05:00« → »5.00«
+
   function buildBriefing(data) {
     var lines = [];
     lines.push('🚒 METEOGASILEC — ' + data.timeLabel);
     lines.push('📍 ' + data.placeLabel);
-    if (data.temp != null) lines.push('🌡 ' + data.temp.toFixed(1) + ' °C');
-    if (data.rh != null) lines.push('💧 RH ' + Math.round(data.rh) + ' %');
+    if (data.temp != null) lines.push('🌡 ' + num(data.temp, 1) + '\u00a0°C');
+    if (data.rh != null) lines.push('💧 RH ' + Math.round(data.rh) + '\u00a0%');
     if (data.windFromDeg != null && data.windSpeed != null) {
       lines.push('🌬 ' + dirLabel(data.windFromDeg) + ' ' + Math.round(data.windSpeed) + ' km/h');
     }
     if (data.windGust != null) lines.push('💨 sunki ' + Math.round(data.windGust) + ' km/h');
-    if (data.fwi != null) lines.push('🔥 FWI ' + data.fwi.toFixed(1) + ' — ' + (data.fwiLevel || '').toUpperCase());
-    if (data.isi != null) lines.push('⚡ ISI ' + data.isi.toFixed(1));
+    if (data.fwi != null) lines.push('🔥 FWI ' + num(data.fwi, 1) + ' — ' + (data.fwiLevel || '').toUpperCase());
+    if (data.isi != null) lines.push('⚡ ISI ' + num(data.isi, 1));
     if (data.shift && data.shift.detected) {
       var shiftTime = data.shift.toTime && data.shift.toTime.length >= 16
-        ? data.shift.toTime.slice(11, 16) : (data.shift.toTime || '—');
+        ? hm(data.shift.toTime) : (data.shift.toTime || '—');
       lines.push('⚠ Ob ' + shiftTime + ' možen obrat vetra ' +
         dirLabel(data.shift.fromDir) + ' → ' + dirLabel(data.shift.toDir) +
         ' (+' + data.shift.degrees + '°)');
     }
-    if (data.precip3h != null) lines.push('🌧 Padavine naslednje 3 h: ' + data.precip3h.toFixed(1) + ' mm');
+    if (data.precip3h != null) lines.push('🌧 Padavine naslednje 3 h: ' + num(data.precip3h, 1) + ' mm');
     if (data.arsoAlerts && data.arsoAlerts.length) {
       lines.push('ARSO:');
       data.arsoAlerts.forEach(function (a) {
@@ -439,6 +460,8 @@
   global.Gasilec = {
     DIRS: GASILEC_DIRS,
     dirLabel: dirLabel,
+    num: num,
+    hm: hm,
     angleDiff: angleDiff,
     detectWindShift: detectWindShift,
     windCompassSvg: windCompassSvg,

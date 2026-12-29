@@ -61,6 +61,7 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from generate_storm_map import SLO_POLY, STATION, font  # noqa: E402
 import generate_seo_pages as seo  # noqa: E402
+import okvir  # noqa: E402
 import update_history as uh  # noqa: E402  (fetch_ecowitt, _ew_list, _pick, PRECIP_OVERRIDES)
 
 ROOT = seo.ROOT
@@ -468,15 +469,18 @@ def build_page(stations, summary, meta, now, home_mm=None):
         ) + "\n  </ul>"
     )
 
-    answer = (f'  <p class="archive-intro">V zadnjih 24 urah je največ dežja po meritvah ARSO padlo v '
-              f'<strong>{esc(summary["top_name"])}</strong> — {round(summary["top_mm"])} mm. Karta prikazuje '
+    suho = summary["top_mm"] < 0.1   # vse ničle: »največ dežja je padlo v …« bi bilo narobe
+    answer = ('  <p class="archive-intro">'
+              + ('V zadnjih 24 urah na nobeni od prikazanih postaj ARSO niso izmerili padavin. ' if suho else
+                 f'V zadnjih 24 urah je največ dežja po meritvah ARSO padlo v <strong>{esc(summary["top_name"])}</strong> — {round(summary["top_mm"])} mm. ')
+              + f'Karta prikazuje '
               f'izmerjeno (ne napovedano) 24-urno kumulativo padavin na {len(stations)} samodejnih postajah ARSO '
               f'po vsej Sloveniji, izdano {esc(meta["issued"])}.'
               + (f' Dodana je naša postaja IREICA1 v Rečici ob Savinji ({fmt_mm(home_mm)} mm v istem 24-urnem oknu).'
                  if home_mm is not None else '') + '</p>')
 
     img_html = (f'  <img src="{esc(meta["image"])}" alt="Padavine v zadnjih 24 urah po postajah ARSO, '
-                f'{esc(meta["date"])}" width="1080" height="1350" fetchpriority="high" '
+                f'{seo.fmtd(meta["date"])}" width="1080" height="1350" fetchpriority="high" '
                 f'style="width:100%;height:auto;max-width:720px;border-radius:16px;display:block;margin:0 auto">')
 
     faq = [
@@ -489,10 +493,10 @@ def build_page(stations, summary, meta, now, home_mm=None):
         ("Zakaj karta prikazuje samo ~20 postaj?",
          "To je javno objavljena nacionalna mreža glavnih samodejnih postaj ARSO. Meteorec meri lastno postajo "
          "IREICA1 v Rečici ob Savinji, ki v to nacionalno mrežo ni vključena; na karti je dodana ločeno "
-         "(vijolični rob), z isto 24-urno količino v istem oknu kot pri ARSO (do 7:00 po srednjeevropskem času). "
+         "(vijolični rob), z isto 24-urno količino v istem oknu kot pri ARSO (do 7.00 po srednjeevropskem času). "
          "Če podatka postaje ob izdaji karte ni, jo izpustimo. Ni uradna postaja ARSO in ne šteje v lestvico največ dežja — glej <a href=\"/\">trenutne razmere</a>."),
         ("Kako pogosto se karta osvežuje?",
-         "Enkrat dnevno, zjutraj do 7:00."),
+         "Enkrat dnevno, zjutraj."),
     ]
     faq_html = "  <h2>Pogosta vprašanja</h2>\n  <div class=\"faq\">\n" + "\n".join(
         f'    <details><summary>{q}</summary><p>{a}</p></details>' for q, a in faq
@@ -501,7 +505,7 @@ def build_page(stations, summary, meta, now, home_mm=None):
     body = f'''{seo.crumbs_html([("Meteorec", "/"), ("Padavinska karta", None)])}
 {seo.stn_badge()}
   <h1 class="page-title">Padavinska karta Slovenije — zadnjih 24 ur</h1>
-  <p class="post-meta">Izmerjene padavine na samodejnih postajah ARSO · osvežuje se dnevno · {meta["date"]}</p>
+  <p class="post-meta">Izmerjene padavine na samodejnih postajah ARSO · osvežuje se dnevno · {seo.fmtd(meta["date"])}</p>
 {answer}
 {img_html}
 {legend_html}
@@ -513,7 +517,11 @@ def build_page(stations, summary, meta, now, home_mm=None):
   <a href="/nevihte/">/nevihte/</a>.</p>
 {faq_html}
   <a class="back-link" href="/">← Nazaj na trenutno vreme</a>'''
-    return body
+    cipi = [(f"Rečica: {fmt_mm(home_mm)}\u00a0mm", "--purple")] if home_mm is not None else []
+    return okvir.prenovi(body, (round(summary["top_mm"]), "mm"), [*cipi, ("Izmerjeno, ni napoved", None), (f'Izdano {esc(meta["issued"])}', None)],
+                         (f'V zadnjih 24 urah na nobeni od {len(stations)} samodejnih postaj ARSO niso izmerili padavin.' if suho else
+                          f'Največ dežja v zadnjih 24 urah je padlo na postaji <b>{esc(summary["top_name"])}</b>. Primerjamo {len(stations)} samodejnih postaj ARSO.'),
+                         kaj="Največ padavin v 24 urah, Slovenija", levo=1)
 
 
 def main():
@@ -585,7 +593,7 @@ def main():
             variable_measured=[{"@type": "PropertyValue", "name": "Padavine 24h", "unitText": "mm"}],
         ),
     ])
-    html_out = seo.page_shell(title, desc, url, schema, body, og_image=meta["image"])
+    html_out = seo.page_shell(title, desc, url, schema, body, og_image=meta["image"], okvir="nevihte")
     seo.write_page("padavine-karta/index.html", html_out, force=True)
     print("  → padavine-karta/index.html")
     return 0

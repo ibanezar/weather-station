@@ -29,6 +29,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import generate_seo_pages as seo  # noqa: E402
+import okvir  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HISTORY = os.path.join(ROOT, "history.json")
@@ -164,11 +165,6 @@ def build_body(data, js_ver):
     return f'''{seo.crumbs_html([("Meteorec", "/"), ("Zima", "/zima/"), ("Poraba drv", None)])}
   <h1 class="page-title">Koliko drv potrebujem za zimo? Kalkulator</h1>
   <p class="post-meta">Po stopinjskih dneh iz meritev postaje v Rečici · orientacijski izračun</p>
-  <p class="archive-intro">Poraba za ogrevanje je približno sorazmerna s hladnostjo zime. Iz meritev postaje IREICA1 za pet popolnih zim izračunam
-  tri scenarije: kot najtoplejša, povprečna in kot najhladnejša zima. Če poznate lansko porabo, jo preračunam; sicer ocenim iz hiše.
-  To je ocena za načrtovanje nakupa, ne obračun. Več o stopinjskih dneh v <a href="/blog/stopinjski-dnevi-recica-koliko-kuriti-1027.html">članku</a>;
-  za jutrišnje vreme poglejte <a href="/zima/">zimske strani</a>.</p>
-  {this_html}
   <style>
   .dr-form{{display:grid;gap:.8rem;max-width:34rem}}
   .dr-form label{{display:grid;gap:.25rem;font-weight:600;font-size:.95rem}}
@@ -189,8 +185,8 @@ def build_body(data, js_ver):
   .dr-res{{overflow-x:auto;max-width:100%}}
   .vs-note{{color:var(--muted);font-size:.82rem;line-height:1.5}}
   </style>
-  <div class="card" style="margin:1rem 0">
-    <div class="clabel">Kalkulator</div>
+<!--ok-->  <div>
+    <h2>Kalkulator</h2>
     <form id="dr-form" class="dr-form" novalidate>
       <div class="dr-mode" role="radiogroup" aria-label="Način izračuna">
         <label><input type="radio" name="dr-mode" value="a" checked> Poznam lansko porabo</label>
@@ -231,6 +227,11 @@ def build_body(data, js_ver):
   v kurilni sezoni 1. 10.–30. 4. Pet sezon je malo: zima je lahko hladnejša od najhladnejše v tabeli. Vir meritev: postaja IREICA1 (zunanji senzor).
   Energija v drvih: 500 kg na prm (Uradni list RS, št. 14/2017) in okoli 4 kWh/kg pri 20 % vlage, vsakih 10 % vode okoli 12 % manj
   (<a href="https://lendava.e-obcina.si/Files/TextContent/76/1613036266552_Les%20kot%20energent%20za%20ogrevanje.pdf">Les kot energent za ogrevanje</a>).</p>
+<!--ok-->  <p class="archive-intro">Poraba za ogrevanje je približno sorazmerna s hladnostjo zime. Iz meritev postaje IREICA1 za pet popolnih zim izračunam
+  tri scenarije: kot najtoplejša, povprečna in kot najhladnejša zima. Če poznate lansko porabo, jo preračunam; sicer ocenim iz hiše.
+  To je ocena za načrtovanje nakupa, ne obračun. Več o stopinjskih dneh v <a href="/blog/stopinjski-dnevi-recica-koliko-kuriti-1027.html">članku</a>;
+  za jutrišnje vreme poglejte <a href="/zima/">zimske strani</a>.</p>
+  {this_html}
 {faq_html}
   <a class="back-link" href="/zima/">← Zima v dolini</a>
 <script type="application/json" id="drva-data">{blob}</script>
@@ -251,7 +252,7 @@ def main():
         seo.crumbs_schema([("Meteorec", "/"), ("Zima", "/zima/"), ("Poraba drv", None)]),
         seo.faq_schema(faq()),
     ])
-    page = seo.page_shell(title, desc, URL, schema, build_body(data, js_ver))
+    page = seo.page_shell(title, desc, URL, schema, okvir.prenovi(build_body(data, js_ver), levo=1), okvir="okolje", znamka="zima")
     seo.write_page("zima/poraba-drv/index.html", page, force=True)
     print("  → zima/poraba-drv/index.html")
 
