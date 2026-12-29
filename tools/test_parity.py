@@ -175,6 +175,19 @@ def vodostaj_reka():
         check(got[2 * i + 1] == gv.card_label(s), "reka.js oznaka", f"q={q} st={st}: py={gv.card_label(s)!r} js={got[2 * i + 1]!r}")
     th = js("vodostaj-savinje/reka.js", ["THRESH"], [{"expr": "THRESH"}])[0]
     check(th == gv.THRESHOLDS, "reka.js približni pragovi", f"js={th} py={gv.THRESHOLDS}")
+    # vrstni red po toku in stavek na vrhu strani
+    lege = [("Solčava", 46.42, 14.69), ("Nazarje", 46.32, 14.95), ("Letuš", 46.31, 15.02), ("Medlog", 46.24, 15.22), ("Laško", 46.15, 15.23), ("Veliko Širje", 46.09, 15.19)]
+    pt = js("vodostaj-savinje/reka.js", ["tok"], [{"fn": "tok", "args": [{"lat": a, "lon": o}]} for _, a, o in lege])
+    check(all(abs(x - gv.tok({"lat": a, "lon": o})) < 1e-9 for x, (_, a, o) in zip(pt, lege)), "tok() reka.js ↔ Python", f"{pt}")
+    check(sorted(pt) == pt, "postaje po toku Savinje (Veliko Širje je zadnje)", f"{pt}")
+    klici, zelim = [], []
+    for q, st in cases:
+        for zn in (st["znacilni"], "običajni pretok"):
+            klici.append({"fn": "odgovor", "args": [{"pretok": q, "vv1": st["vv1"], "vv2": st["vv2"], "vv3": st["vv3"], "znacilni": zn, "sav": True}, "pri Nazarjah"]})
+            zelim.append(gv.odgovor({**st, "znacilni": zn, "pretok": q}, "pri Nazarjah"))
+    dobim = js("vodostaj-savinje/reka.js", ["THRESH", "slNum", "stationLevel", "PRAG", "odgovor"], klici)
+    for c, a, b in zip(klici, dobim, zelim):
+        check(a == b, "stavek reka.js ↔ Python", f"{c['args'][0]}: py={b!r} js={a!r}")
     # seznam pritokov: worker (?pritoki=1) ↔ TRIB_RIVERS v generatorju
     wk = js("worker.js", ["ARSO_PRITOKI"], [{"expr": "ARSO_PRITOKI"}])[0]
     check(sorted(wk) == sorted(gv.TRIB_RIVERS), "pritoki worker ↔ generator", f"worker={sorted(wk)} py={sorted(gv.TRIB_RIVERS)}")

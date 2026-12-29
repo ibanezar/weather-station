@@ -62,6 +62,26 @@ function cardColor(p) {
   return l === null ? NEUTRAL : LV_COLORS[l];
 }
 
+// Lega po toku Savinje (samo za vrstni red): do Celja zemljepisna dolžina, pod Celjem (Laško, Veliko Širje) širina.
+function tok(p) { return p.lat >= 46.225 ? p.lon : 15.27 + (46.225 - p.lat); }
+
+const PRAG = ['prvim', 'drugim', 'tretjim, najvišjim'];
+function slNum(x, d) { return Number(x).toFixed(d).replace('.', ','); }
+
+// Stavek na vrhu strani; `kje` (»pri Nazarjah«) napiše generator v data-kje.
+function odgovor(p, kje) {
+  const q = p.pretok, m = [p.vv1, p.vv2, p.vv3];
+  if (q == null) return '<b>Pretok trenutno ni izmerjen.</b>';
+  const lvl = stationLevel(q, p);
+  if (m.some(v => v == null)) return '<b>Savinja ima ' + kje + ' ' + slNum(q, 1) + ' m³/s.</b> Pragov visokih voda ARSO za to postajo ne objavlja.';
+  if (lvl === 0) {
+    const zn = p.znacilni, prvi = zn === 'običajni pretok' ? 'Savinja teče običajno.' : zn ? 'Savinja ima ' + zn + '.' : 'Savinja je pod opozorilnimi pragovi.';
+    return '<b>' + prvi + '</b> Prvi opozorilni prag ' + kje + ' je ' + (q < m[0] / 2 ? 'šele ' : '') + 'pri ' + slNum(m[0], 0) + ' m³/s.';
+  }
+  return '<b>Savinja je ' + kje + ' nad ' + PRAG[lvl - 1] + ' pragom visokih voda.</b> ' +
+    (lvl === 3 ? '' : 'Naslednji prag je pri ' + slNum(m[lvl], 0) + ' m³/s. ') + 'Spremljajte opozorila ARSO in upoštevajte navodila URSZR.';
+}
+
 // ── Vse spodaj je v IIFE (ne onesnažuje globalnega imenskega prostora) ─────
 (function () {
 // ── Pomožne funkcije ────────────────────────────────────────────────────────
@@ -150,30 +170,33 @@ function refreshStatic(list) {
     td[3].textContent = (p.temp != null ? vFmt(p.temp, 1) : '—') + ' °C';
     td[4].textContent = cardLabel(p);
   });
+  // vrh strani in ploščice: data-f pove, katera vrednost je v elementu (piše jih generate_vodostaj_page.py)
+  const POLJE = {
+    q: p => p.pretok == null ? null : vFmt(p.pretok, 1) + ' m³/s', h: p => p.vodostaj == null ? null : vFmt(p.vodostaj, 0) + ' cm',
+    qn: p => p.pretok == null ? null : vFmt(p.pretok, 1), hn: p => p.vodostaj == null ? null : vFmt(p.vodostaj, 0), tn: p => p.temp == null ? null : vFmt(p.temp, 1),
+    cas: p => fmtMeas(p.datum), stanje: p => cardLabel(p),
+  };
   document.querySelectorAll('[data-sid][data-f]').forEach(el => {
-    const p = byId[el.dataset.sid]; if (!p) return;
-    if (el.dataset.f === 'q' && p.pretok != null) el.textContent = vFmt(p.pretok, 1) + ' m³/s';
-    if (el.dataset.f === 'h' && p.vodostaj != null) el.textContent = vFmt(p.vodostaj, 0) + ' cm';
+    const p = byId[el.dataset.sid], f = el.dataset.f; if (!p) return;
+    if (f === 'odgovor') { el.innerHTML = odgovor(Object.assign({}, p, { znacilni: esc(p.znacilni || '') }), esc(el.dataset.kje)); return; }
+    const v = POLJE[f] && POLJE[f](p);
+    if (v != null) el.textContent = v;
+    if (f === 'stanje') {
+      const l = cardLevel(p), pika = el.previousElementSibling;
+      if (pika) pika.style.setProperty('--c', l === null ? 'var(--muted)' : 'var(--s' + l + ')');
+      const os = document.querySelector('.ok-vrh .ok-mer');
+      if (os && p.vv3 && p.pretok != null) {      // isti razpon kot merilo() v tools/okvir.py: do 115 % tretjega praga
+        os.querySelector('.ok-mer-os b').style.setProperty('--p', Math.max(1, Math.min(99, 100 * p.pretok / (p.vv3 * 1.15))).toFixed(1) + '%');
+        os.querySelector('.ok-mer-oz em').textContent = vFmt(p.pretok, 1);
+      }
+    }
   });
-  const h = document.querySelector('.vod-hero-main[data-sid]');
-  const hp = h && byId[h.dataset.sid];
-  if (hp) {
-    const meta = [];
-    if (hp.pretok != null && hp.vodostaj != null) meta.push('vodostaj ' + vFmt(hp.vodostaj, 0) + ' cm');
-    if (hp.temp != null) meta.push('voda ' + vFmt(hp.temp, 1) + ' °C');
-    meta.push('meritev ' + fmtMeas(hp.datum));
-    h.style.setProperty('--c', cardColor(hp));
-    const big = h.querySelector('.vod-big'), pl = h.querySelector('.vod-h-pill'), mt = h.querySelector('.vod-hero-meta');
-    if (big) big.innerHTML = bigHtml(hp);
-    if (pl) pl.textContent = cardLabel(hp);
-    if (mt) mt.textContent = meta.join(' · ');
-  }
 }
 
 // ── Stanje ──────────────────────────────────────────────────────────────────
 const VS = { stations: [], sel: null, live: false, liveAt: null, fetchFailed: false, hero: null, lata: null, colors: null, colorsAt: 0 };
 
-function mainStations() { return VS.stations.filter(s => s.sav).sort((a, b) => a.lon - b.lon); }
+function mainStations() { return VS.stations.filter(s => s.sav).sort((a, b) => tok(a) - tok(b)); }
 function tribStations() { return VS.stations.filter(s => !s.sav); }
 function isFresh(s) { const a = ageMin(s.datum); return a !== null && a <= STALE_MIN; }
 
@@ -182,7 +205,7 @@ function themeColors() {
   if (VS.colors && now - VS.colorsAt < 1000) return VS.colors;
   const cs = getComputedStyle(document.documentElement);
   const g = (n, d) => (cs.getPropertyValue(n) || '').trim() || d;
-  VS.colors = { text: g('--text', '#e5e7eb'), muted: g('--muted', '#94a3b8'), card: g('--card-bg', '#0f172a'), border: g('--card-border', 'rgba(255,255,255,.12)') };
+  VS.colors = { text: g('--text', '#e5e7eb'), muted: g('--muted', '#94a3b8'), card: g('--k1-bg', '') || g('--card-bg', '#0f172a'), border: g('--card-border', 'rgba(255,255,255,.12)') };
   VS.colorsAt = now;
   return VS.colors;
 }
@@ -197,7 +220,8 @@ function setupCanvas(cv, w, h) {
 }
 
 // ── Hero: živa struga ───────────────────────────────────────────────────────
-const HERO_H = 410;        // enako kot .vod-live-stage v CSS generatorja (rezervirana višina, brez CLS)
+const MIN_RAZMIK = 22;      // = MIN_RAZMIK v generatorju
+const HERO_H = 460;        // enako kot .vod-live-stage v CSS generatorja (rezervirana višina, brez CLS)
 
 function heroLayout(W) {
   const main = mainStations(), tribs = tribStations();
@@ -207,9 +231,9 @@ function heroLayout(W) {
   const riverY = (x) => ym + 9 * Math.sin(x / 95) + 5 * Math.sin(x / 41 + 1.3);
   const mainX = (lon) => {
     if (!n) return x0;
-    if (lon <= main[0].lon) return xs[0];
+    if (lon <= tok(main[0])) return xs[0];
     for (let i = 0; i < n - 1; i++) {
-      const a = main[i].lon, b = main[i + 1].lon;
+      const a = tok(main[i]), b = tok(main[i + 1]);
       if (lon >= a && lon <= b) return xs[i] + (xs[i + 1] - xs[i]) * (b > a ? (lon - a) / (b - a) : 0);
     }
     return xs[n - 1];
@@ -217,6 +241,7 @@ function heroLayout(W) {
   // pritoki: od desne proti levi, vsak za vrstico globlje od bližnjih desnih (veje se ne križajo z oznakami)
   const LABEL_W = 135, ROW_H = 44;
   const list = tribs.map(t => ({ t, x: mainX(t.lon) })).sort((a, b) => b.x - a.x);
+  for (let i = 1; i < list.length; i++) list[i].x = Math.min(list[i].x, list[i - 1].x - MIN_RAZMIK);   // steblo ne sme skozi sosednji krog
   const placed = [];
   for (const it of list) {
     const near = placed.filter(p => p.x - it.x >= 0 && p.x - it.x < LABEL_W + 14).map(p => p.row);
@@ -256,7 +281,7 @@ function heroInit(stage) {
 function heroResize() {
   const H = VS.hero; if (!H) return;
   const stage = H.cv.parentElement;
-  const W = Math.max(stage.clientWidth, 660);
+  const W = Math.max(stage.clientWidth, 760);
   if (W === H.W && H.lay) return;
   H.W = W; H.ctx = setupCanvas(H.cv, W, HERO_H); H.lay = heroLayout(W);
   const n = Math.round(W / 5);
@@ -384,8 +409,8 @@ function heroDraw(t, dt, animate) {
     if (sel) { ctx.beginPath(); ctx.arc(sx, sy, 21, 0, 6.2832); ctx.strokeStyle = C.text; ctx.lineWidth = 1.5; ctx.setLineDash([3, 4]); ctx.stroke(); ctx.setLineDash([]); }
     const top = s.pretok != null ? vFmt(s.pretok, s.pretok < 10 ? 1 : 0) : (s.vodostaj != null ? vFmt(s.vodostaj, 0) + ' cm' : '—');
     ctx.font = '800 15px Inter, system-ui, sans-serif'; ctx.fillStyle = C.text; ctx.fillText(top, sx, base - 28);
-    if (s.pretok != null) { ctx.font = '600 9.5px Inter, system-ui, sans-serif'; ctx.fillStyle = C.muted; ctx.fillText('m³/s', sx, base - 43); }
-    ctx.font = '600 11.5px Inter, system-ui, sans-serif'; plate(ctx, shortName(s), sx, base + 38, C.text, C.card);
+    if (s.pretok != null) { ctx.font = '600 12px Inter, system-ui, sans-serif'; ctx.fillStyle = C.muted; ctx.fillText('m³/s', sx, base - 45); }
+    ctx.font = '600 12px Inter, system-ui, sans-serif'; plate(ctx, shortName(s), sx, base + 38, C.text, C.card);
   });
   // pritoki: vozlišča in oznake
   ctx.textAlign = 'left';
@@ -395,11 +420,11 @@ function heroDraw(t, dt, animate) {
     ctx.fillStyle = c; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = C.card; ctx.stroke();
     if (sel) { ctx.beginPath(); ctx.arc(it.x, it.y, 14, 0, 6.2832); ctx.strokeStyle = C.text; ctx.lineWidth = 1.5; ctx.setLineDash([3, 4]); ctx.stroke(); ctx.setLineDash([]); }
     const val = t.pretok != null ? vFmt(t.pretok, 1) + ' m³/s' : (t.vodostaj != null ? vFmt(t.vodostaj, 0) + ' cm' : '—');
-    ctx.font = '700 11.5px Inter, system-ui, sans-serif'; ctx.fillStyle = C.text; ctx.fillText(shortName(t), it.x + 14, it.y - 1);
-    ctx.font = '500 10.5px Inter, system-ui, sans-serif'; ctx.fillStyle = C.muted; ctx.fillText(t.reka + ' · ' + val, it.x + 14, it.y + 12);
+    ctx.font = '700 12.5px Inter, system-ui, sans-serif'; ctx.fillStyle = C.text; ctx.fillText(shortName(t), it.x + 14, it.y - 1);
+    ctx.font = '500 12px Inter, system-ui, sans-serif'; ctx.fillStyle = C.muted; ctx.fillText(t.reka + ' · ' + val, it.x + 14, it.y + 12);
   }
   ctx.textAlign = 'center';
-  ctx.font = '500 10px Inter, system-ui, sans-serif'; ctx.fillStyle = C.muted;
+  ctx.font = '500 12px Inter, system-ui, sans-serif'; ctx.fillStyle = C.muted;
   ctx.textAlign = 'left'; ctx.fillText('← gorvodno', 8, 20);
   ctx.textAlign = 'right'; ctx.fillText('dolvodno →', W - 8, 20);
 }
@@ -440,6 +465,14 @@ function lataResize() {
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   for (let i = 0; i < 9; i++) L.trees.push({ x: rnd() * W, h: 16 + rnd() * 22, side: 0 });
   L.bub = []; for (let i = 0; i < 26; i++) L.bub.push({ x: rnd(), y: rnd(), r: 1 + rnd() * 1.6, k: 0.5 + rnd() });
+}
+
+// napis na črti praga: podlaga kartice, besedilo v barvi besedila, pika v barvi praga
+function oznaka(ctx, txt, x, y, barva, C, stran) {
+  const w = ctx.measureText(txt).width + 26, x0 = stran === 'left' ? x : x - w;
+  ctx.fillStyle = C.card; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x0, y - 11, w, 22, 11) : ctx.rect(x0, y - 11, w, 22); ctx.fill();
+  ctx.fillStyle = barva; ctx.beginPath(); ctx.arc(x0 + 11, y, 4, 0, 6.2832); ctx.fill();
+  ctx.fillStyle = C.text; ctx.textAlign = 'left'; ctx.fillText(txt, x0 + 19, y + 1);
 }
 
 function lataDraw(t, dt, animate) {
@@ -489,7 +522,7 @@ function lataDraw(t, dt, animate) {
   ctx.restore();
   // pragovi
   const yOf = (q) => yBed - span * clamp01(q / sc.max);
-  ctx.font = '600 11px Inter, system-ui, sans-serif'; ctx.textBaseline = 'middle';
+  ctx.font = '600 12px Inter, system-ui, sans-serif'; ctx.textBaseline = 'middle';
   if (sc.known) {
     const marks = [];
     if (s.vv1 != null) marks.push([s.vv1, 1], [s.vv2, 2], [s.vv3, 3]); else marks.push([THRESH.raised, 1], [THRESH.warning, 2], [THRESH.alarm, 3]);
@@ -497,14 +530,13 @@ function lataDraw(t, dt, animate) {
       if (q == null) continue;
       const y = yOf(q);
       ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.setLineDash([6, 5]); ctx.strokeStyle = LV_COLORS[l]; ctx.globalAlpha = 0.9; ctx.lineWidth = 1.4; ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
-      ctx.textAlign = 'left'; ctx.fillStyle = LV_COLORS[l];
-      ctx.fillText(l + '. prag · ' + vFmt(q, 0) + ' m³/s' + (s.vv1 == null ? ' (ocena)' : ''), 8, y - 8);
+      oznaka(ctx, l + '. prag · ' + vFmt(q, 0) + ' m³/s' + (s.vv1 == null ? ' (ocena)' : ''), 8, y, LV_COLORS[l], C, 'left');
     }
     const rec = recordFor(s);
     if (rec) {
       const y = yOf(rec.q);
       ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.setLineDash([2, 5]); ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2; ctx.stroke(); ctx.setLineDash([]);
-      ctx.textAlign = 'right'; ctx.fillStyle = '#ef4444'; ctx.fillText(rec.label + ' · ' + vFmt(rec.q, 0) + ' m³/s', W - 8, y - 8);
+      oznaka(ctx, rec.label + ' · ' + vFmt(rec.q, 0) + ' m³/s', W - 8, y, '#ef4444', C, 'right');
     }
   }
   // oznaka trenutne gladine
@@ -521,8 +553,8 @@ function lataInfo(s) {
     ? 'ARSO za to postajo ne objavlja pragov visokih voda: višina vode na sliki ni primerljiva z drugimi postajami.'
     : 'Višina vode na sliki je sorazmerna s pretokom do tretjega praga ARSO (ne s centimetri vodostaja; razmerje med njima ni premo).' + (approx ? ' Pragovi so enotni približek, umerjen na Letuš.' : '');
   el.innerHTML =
-    '<div class="vod-eyebrow"></div><h3></h3><div class="vod-q"></div><span class="vod-pill"></span><div class="vod-facts"></div><p class="vod-note"></p><p class="vod-note vod-stale"></p>';
-  el.querySelector('.vod-eyebrow').textContent = s.reka;
+    '<div class="vod-river"></div><h3></h3><div class="vod-q"></div><span class="vod-pill"></span><div class="vod-facts"></div><p class="vod-note"></p><p class="vod-note vod-stale"></p>';
+  el.querySelector('.vod-river').textContent = s.reka;
   el.querySelector('h3').textContent = shortName(s);
   const q = el.querySelector('.vod-q');
   q.textContent = s.pretok != null ? vFmt(s.pretok, 1) : (s.vodostaj != null ? vFmt(s.vodostaj, 0) : '—');
@@ -534,7 +566,7 @@ function lataInfo(s) {
   facts.push('meritev <b>' + fmtMeas(s.datum) + '</b>');
   el.querySelector('.vod-facts').innerHTML = facts.map(x => '<span>' + x + '</span>').join('');
   el.querySelector('.vod-note').textContent = note;
-  el.querySelector('.vod-stale').textContent = fresh ? '' : (a === null ? 'Starost meritve ni znana, voda miruje.' : 'Meritev je stara ' + Math.round(a / 60 * 10) / 10 + ' h: voda na sliki miruje, dokler ne pride sveža.');
+  el.querySelector('.vod-stale').textContent = fresh ? '' : (a === null ? 'Starost meritve ni znana, voda miruje.' : 'Meritev je stara ' + vFmt(a / 60, 1) + ' h: voda na sliki miruje, dokler ne pride sveža.');
   document.querySelectorAll('#vod-lata-chips button').forEach(b => b.setAttribute('aria-selected', b.dataset.id === s.id ? 'true' : 'false'));
 }
 
@@ -594,9 +626,9 @@ function pill() {
   const best = ages.length ? Math.min.apply(null, ages) : null;
   let txt, state;
   if (VS.live && best !== null && best <= STALE_MIN) { txt = 'Živo · ARSO · osveženo ob ' + VS.liveAt.getHours() + '.' + String(VS.liveAt.getMinutes()).padStart(2, '0'); state = 'ok'; }
-  else if (VS.live) { txt = 'ARSO je prenesen, a meritve so stare' + (best !== null ? ' (' + Math.round(best / 6) / 10 + ' h)' : '') + ' · voda miruje'; state = 'warn'; }
-  else if (VS.fetchFailed) { txt = 'Živih podatkov ni mogoče prebrati · prikazan je dnevni posnetek' + (best !== null && best > STALE_MIN ? ', voda miruje' : ''); state = 'warn'; }
-  else { txt = 'Dnevni posnetek · osvežujem …'; state = 'load'; }
+  else if (VS.live) { txt = 'ARSO je prenesen, a meritve so stare' + (best !== null ? ' (' + vFmt(best / 60, 1) + ' h)' : '') + ' · voda miruje'; state = 'warn'; }
+  else if (VS.fetchFailed) { txt = 'Živih podatkov ni mogoče prebrati · prikazan je zadnji posnetek' + (best !== null && best > STALE_MIN ? ', voda miruje' : ''); state = 'warn'; }
+  else { txt = 'Zadnji posnetek · osvežujem …'; state = 'load'; }
   el.textContent = txt; el.dataset.state = state;
 }
 
@@ -630,6 +662,7 @@ function vodStart() {
   if (io) { io.observe(stage); io.observe(lbox); }
   if ('ResizeObserver' in window) new ResizeObserver(() => { heroResize(); lataResize(); drawAll(true); }).observe(document.getElementById('vod-lata'));
   addEventListener('resize', () => { heroResize(); lataResize(); drawAll(true); });
+  document.addEventListener('ok-tema', () => { VS.colors = null; drawAll(true); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { kick(); refreshIfOld(); } });
   if (window.matchMedia) { const mq = matchMedia('(prefers-reduced-motion: reduce)'); (mq.addEventListener ? mq.addEventListener.bind(mq, 'change') : mq.addListener.bind(mq))((e) => { VS.reduced = e.matches; if (!VS.reduced) kick(); else drawAll(true); }); }
   refresh();

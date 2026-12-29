@@ -234,3 +234,15 @@ Zavihek »Vodostaj« (`app.js`, `initVodostaj`), stran `/vodostaj-savinje/` in
 ## Tlak v history.json: stopnica avgusta 2022 (23. 12. 2026)
 
 Postaja je do 4. 8. 2022 kazala ~8,9 hPa preveč (primerjava s Celjem, `docs/analiza-znaki-jutri.md`). `correct_pressure()` v `update_history.py` surov zajem popravi, `history.json` je že popravljen: **ne kliči ga na podatkih iz `history.json`** (popravek bi se odštel dvakrat). 5. in 6. 8. 2022 sta brez tlaka. Pozimi ostane odmik –3 do –5 hPa, do 30. 6. 2024 je na dan ena sama vrednost. Blok »Tlak in vlaga« na naslovnici je vtipkan ročno. Test: `test_pojmi.py`.
+
+## Krajevne strani in vodostaj v skupnem okvirju (29. 12. 2026)
+
+Korak 2 prenove podstrani (okvir: skill `naslovnica-podoba`). Obe vrsti strani imata zgoraj eno veliko številko, stavek z odgovorom, kartice in šele nato besedilo.
+
+- **Krajevne strani:** `tools/kraji_okvir.py` gradi `WX-VRH` (številka), `WX-ODG` (stavek) in `WX-PLO` (štiri ploščice). Polnita jih oba injektorja, vrstni red je `inject_current_weather.py`, nato `inject_forecast.py`.
+- **Izmerjena številka iz Rečice stoji samo do `NAJDLJE_KM` = 5 km od postaje** (Rečica, pregled doline, Mozirje, Nazarje, Kamp Menina), z zapisano razdaljo. Drugje je številka napoved za kraj z oznako »ni meritev«. Kadar postaja ne oddaja, jo do vrnitve nadomesti napoved, tako označena. Vira se nikoli ne zlijeta.
+- Stavek do 15. ure govori o današnjem višku, pozneje o noči; današnji višek ni nikoli nižji od izmerjene temperature. MTR dobi samo stran Rečice.
+- Grafa po urah in po dnevih imata risbo za telefon (`.ok-tel`) in za računalnik (`.ok-pc`), tabele so v `<details>` in ostanejo v HTML.
+- `inject_forecast.py` računa uro z `_zdaj()` (Ljubljana). Prej je strežnik v UTC začel napoved uro ali dve prezgodaj.
+- **Vodostaj:** velika številka je izmerjen pretok pri Nazarjah. Postaje so razvrščene po toku (`tok()`), ne po zemljepisni dolžini: Veliko Širje je zadnje. Ploščica modela primerja model z običajnim pretokom po modelu, meritev navede posebej. `tok()` in `odgovor()` sta podvojeni v `reka.js` (`test_parity.vodostaj_reka`).
+- Test: `tools/test_town_pages.py`, razdelka 9 in 10.
