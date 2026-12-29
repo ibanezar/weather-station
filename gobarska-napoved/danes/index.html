@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sl">
+<html lang="sl" class="okvir gobe" data-theme="dark">
 <head>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N2B38HHG');</script>
@@ -59,26 +59,9 @@
   @keyframes gp-vt-out{to{opacity:0;transform:translateY(-6px)}}
   @keyframes gp-vt-in{from{opacity:0;transform:translateY(6px)}}
 }
-.gp-topbar{view-transition-name:gp-topbar}
 .gp-bottomnav{view-transition-name:gp-bottomnav}
-/* Earthy sub-theme for this landing page only — scoped to .wrap so it never
-   leaks into the shared header/footer markup used by other generated pages.
-   CSS custom properties resolve by inheritance (nearest ancestor that sets
-   them), so this wins regardless of stylesheet load order. */
-/* Set on body (the shared ancestor of both #bg's ambient blobs and .wrap's
-   content) so the whole page — including the drifting background glows,
-   which were still blue/purple/cyan — moves to a warm brown/green earthy
-   palette. Complementary pairing: warm amber-brown base + forest-green
-   accent sit roughly opposite on the wheel, so they read as "forest at
-   dusk" instead of clashing. */
+/* Barvi obeh tem sta v okvir/gobe.css. */
 body{
-  --blue:#6fae55; --cyan:#c17f3e; --muted:#a9a08c;
-  --bg:#0b0906;
-  --card-bg:rgba(19,15,11,.94);
-  --stn-bg:rgba(111,174,85,.16); --stn-border:rgba(111,174,85,.45);
-  --fc-today-bg:rgba(193,127,62,.14); --fc-today-border:rgba(193,127,62,.35);
-  --blob-1:rgba(201,150,80,.20); --blob-2:rgba(111,174,85,.16);
-  --blob-3:rgba(140,168,90,.13); --blob-4:rgba(180,110,70,.11);
   /* Bottom nav's own rendered height (icon+label+padding, measured ~3.65rem)
      with a little headroom — single source of truth shared by the nav's
      own box and the page's bottom padding compensation below, so the two
@@ -103,70 +86,6 @@ body{
   --gp-fs-lg:1.35rem; --gp-fs-xl:1.9rem; --gp-fs-display:2.7rem;
   --gp-r-control:.625rem; --gp-r-card:.875rem; --gp-r-panel:1.125rem; --gp-r-pill:999px;
 }
-/* Hero (prenova 15. 10. 2026, PDF »Vizualna prenova«): temno gozdna podlaga
-   #183B2C brez fotografije, ki bi potisnila podatke pod pregib; listna zelena
-   #78A95F samo za primarni gumb. Barve ravni indeksa (level_color) ostanejo
-   iste kot po vsej strani — ista semantika povsod, vedno z besedno oznako. */
-.gp-hero{position:relative;border:1px solid rgba(120,169,95,.38);border-radius:18px;
-  padding:1.4rem;margin:.6rem 0 .8rem;box-shadow:var(--card-shadow);color:#E9F0E4;scroll-margin-top:6.5rem;
-  background:linear-gradient(165deg,#1d4634 0%,#183B2C 55%,#122e22 100%)}
-.gp-hero a{color:inherit}
-.gp-hero-top{display:flex;align-items:center;gap:1.2rem}
-.gp-gauge-wrap{position:relative;width:132px;height:132px;flex:0 0 auto}
-/* No width/height attrs on the <svg> itself — those are fixed pixel values
-   that ignore .gp-gauge-wrap's own size, so the ring silently overflowed its
-   104px mobile box (still rendering at its old 132px intrinsic size) while
-   the number, correctly scoped via inset:0, stayed centered on the real
-   (smaller) box. Filling 100% here keeps the ring locked to whatever size
-   the wrapper actually is at every breakpoint. */
-.gp-ring{display:block;width:100%;height:100%}
-.gp-ring-bg{fill:none;stroke:rgba(233,240,228,.14);stroke-width:11}
-.gp-ring-fg{fill:none;stroke-width:11;stroke-linecap:round;transform:rotate(-90deg);transform-origin:64px 64px}
-/* /100 pod številko (ne ob njej): vsak sosednji zapis je na eni strani
-   daljši, zato obe vrstici centriramo vsako zase. */
-.gp-gauge-num{position:absolute;inset:0;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;line-height:1}
-.gp-gauge-num .num{font-size:var(--gp-fs-display);font-weight:800;color:#E9F0E4}
-.gp-gauge-num small{display:block;margin-top:.15rem;font-size:var(--gp-fs-sm);color:#b9c9b0;font-weight:600}
-.gp-hero-body{flex:1;min-width:0}
-.gp-hero-kicker{font-size:var(--gp-fs-xs);text-transform:uppercase;letter-spacing:.06em;color:#b9c9b0;margin-bottom:.8rem}
-.gp-hero-lvl{font-size:var(--gp-fs-xl);font-weight:800;line-height:1.1;margin:.1rem 0 .45rem}
-.gp-hero-trend{display:flex;align-items:center;flex-wrap:wrap;gap:.2rem .6rem;margin:0 0 .45rem}
-.gp-hero-delta{font-size:.88rem;font-weight:700;color:#d3dfcb;font-variant-numeric:tabular-nums}
-.gp-hero-spark .gp-spark{width:84px;height:22px}
-.gp-hero-fresh{font-size:.82rem;color:#b9c9b0;margin-top:.8rem}
-.gp-hero-fresh.stale{color:#E5B861;font-weight:600}
-/* Najboljši teren: svoja kartica, da se dve številki (postaja proti
-   najboljšemu območju) ne berete kot ena. */
-.gp-hero-best-card{background:rgba(233,240,228,.08);border:1px solid rgba(233,240,228,.16);border-radius:14px;
-  padding:.85rem 1rem;margin:.8rem 0 1rem}
-.gp-hero-best-label{display:flex;align-items:center;gap:.4rem;font-size:var(--gp-fs-xs);text-transform:uppercase;
-  letter-spacing:.06em;color:#b9c9b0}
-.gp-hero-best-ic svg{display:block;width:1.15rem;height:1.15rem;color:#78A95F}
-.gp-hero-best-row{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
-  flex-wrap:wrap;margin-top:.3rem}
-.gp-hero-best-name{font-size:1.1rem;font-weight:700}
-.gp-hero-best-pct{display:inline-block;font-weight:700;font-size:.85rem;padding:.1rem .55rem;
-  border-radius:8px;font-variant-numeric:tabular-nums}
-.gp-hero-best-meta{font-size:.82rem;color:#b9c9b0;margin-top:.25rem}
-/* En primarni gumb; bližnjici sta mirnejši (obroba, brez polnila). */
-.gp-hero .gp-cta-primary{display:flex;width:100%;box-sizing:border-box;min-height:3.1rem;margin-top:0;
-  background:#78A95F;color:#0f2218;border-radius:14px;font-size:1rem;text-align:center}
-.gp-hero .gp-cta-primary:hover{background:#8bbb72}
-.gp-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.7rem}
-.gp-shortcut{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:3rem;
-  padding:.4rem .6rem;border-radius:14px;border:1px solid rgba(233,240,228,.28);
-  font-weight:600;font-size:.9rem;line-height:1.2;text-align:center;text-decoration:none}
-.gp-shortcut:hover{border-color:#78A95F}
-.gp-shortcut-ic svg{display:block;width:1.35rem;height:1.35rem}
-.gp-hero-access{font-size:.84rem;line-height:1.45;color:#d3dfcb;margin:.85rem 0 0}
-.gp-hero-links{display:flex;flex-wrap:wrap;gap:0 1.2rem;margin-top:.5rem;font-size:.88rem}
-.gp-hero-links a,.gp-linkbtn{display:inline-flex;align-items:center;min-height:2.75rem;padding:0;
-  background:none;border:0;font:inherit;font-size:.88rem;color:#cfe0c4;text-decoration:underline;
-  text-underline-offset:3px;cursor:pointer}
-.gp-hero-note{color:#b9c9b0;font-size:.82rem;line-height:1.55;margin-top:.3rem;
-  border-top:1px solid rgba(233,240,228,.12);padding-top:.7rem}
-.gp-hero-note a{color:#cfe0c4}
 /* Lepljiva navigacija po razdelkih: nizka, vodoravno drsi, brez spodnje
    fiksne vrstice. Na telefonu se prilepi pod zgornjo vrstico (3rem). */
 .gp-secnav{position:sticky;top:0;z-index:50;display:flex;gap:.45rem;overflow-x:auto;scrollbar-width:none;
@@ -186,7 +105,7 @@ body{
 .gp-top-sp-ph{position:relative;flex:0 0 3.6rem;width:3.6rem;height:3.6rem;border-radius:12px;overflow:hidden;
   background:rgba(120,169,95,.16)}
 .gp-top-sp-ph img{display:block;width:100%;height:100%;object-fit:cover}
-.gp-top-sp-ph.ph::after{content:"🍄";display:grid;place-items:center;width:100%;height:100%;font-size:1.5rem}
+.gp-top-sp-ph.ph::after{content:"<i class=gi-goba></i>";display:grid;place-items:center;width:100%;height:100%;font-size:1.5rem}
 .gp-top-sp-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:.1rem}
 .gp-top-sp-nm{font-weight:700;line-height:1.25}
 .gp-top-sp-lat{font-size:.78rem;color:var(--muted);font-style:italic;white-space:nowrap;overflow:hidden;
@@ -218,7 +137,7 @@ body{
 .gp-forest-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:.15rem}
 .gp-forest-nm{font-weight:700;font-size:1.02rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gp-forest-sp{font-size:.8rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-/* Small per-species photo instead of a generic 🍄 in front of every name —
+/* Small per-species photo instead of a generic <i class=gi-goba></i> in front of every name —
    same graceful onerror→emoji fallback as the bigger photo spots (baza-vrst
    cards, "Zakaj?" explain cards) for species without a photo yet. */
 .gp-sp-ic{width:1.15rem;height:1.15rem;border-radius:50%;object-fit:cover;flex:0 0 auto;
@@ -714,12 +633,6 @@ body .app-bottomnav{display:none}
 /* ── Bottom nav (mobile, app-style) — hidden on desktop, where the
    mreža .gp-feat already covers cross-page navigation ── */
 .gp-bottomnav{display:none}
-/* ── Top App Bar (mobile, Material 3 "small top app bar") — a NEW element
-   scoped to this page only, not a rework of the shared .site-head used by
-   every other generated page. It tells a user mid-scroll which of the
-   gobarska-napoved/ pages they're on
-   and has a 1-tap way back, without us touching the site-wide header. ── */
-.gp-topbar{display:none}
 @media (max-width:760px){
   /* body .wrap (not .wrap) — blog.css's own unconditional .wrap{padding:2rem 0 4rem}
      loads after this inline stylesheet and would otherwise win the tie on
@@ -728,19 +641,8 @@ body .app-bottomnav{display:none}
      Bottom compensation = the nav's own height (--gp-bnh) + the device's
      safe-area inset, so content can always be scrolled clear of the fixed
      bar regardless of how tall that inset actually is on a given phone. */
-  body .wrap{padding-bottom:calc(var(--gp-bnh) + env(safe-area-inset-bottom) + 1rem);padding-top:3.5rem}
-  .gp-secnav{top:3rem}
-  .gp-topbar{display:flex;position:fixed;left:0;right:0;top:0;z-index:55;height:3rem;
-    align-items:center;gap:.5rem;padding:0 .5rem;background:var(--card-bg);
-    backdrop-filter:blur(10px);border-bottom:1px solid var(--card-border)}
-  .gp-topbar-back{flex:0 0 auto;width:2.2rem;height:2.2rem;display:flex;align-items:center;
-    justify-content:center;font-size:1.4rem;color:var(--text);text-decoration:none;border-radius:50%}
-  .gp-topbar-back:active{background:var(--badge-bg)}
-  .gp-topbar-brand{font-size:1.2rem}
-  .gp-topbar-title{flex:1;font-weight:700;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .gp-topbar-action{flex:0 0 auto;width:2.2rem;height:2.2rem;display:flex;align-items:center;
-    justify-content:center;font-size:1.1rem;text-decoration:none;border-radius:50%;background:var(--badge-bg)}
-  /* z-index:70 — the highest layer on the page (topbar 55, SOS FAB/panel 60)
+  body .wrap{padding-bottom:calc(var(--gp-bnh) + env(safe-area-inset-bottom) + 1rem)}
+  /* z-index:70 — the highest layer on the page (SOS FAB/panel 60)
      so the bottom nav always stays on top of everything else, never gets
      covered by other fixed/sticky elements. */
   .gp-bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;
@@ -769,18 +671,6 @@ body .app-bottomnav{display:none}
     box-shadow:0 3px 12px rgba(109,40,217,.55);border:3px solid var(--bg)}
   .gp-bottomnav a.hl .ic svg{width:1.45rem;height:1.45rem}
   .gp-bottomnav a.hl.active .ic{transform:none}
-  /* Bottom-right is now owned by the bottom nav; move SOS out of the hero's
-     way rather than shrink its tap target to squeeze both in. Shifted a
-     further 3.5rem down from its old top:5.7rem to clear the new top bar. */
-  .gp-sos-fab{top:9.2rem;bottom:auto;right:.8rem;width:2.75rem;height:2.75rem;font-size:1.15rem}
-  .gp-sos-panel{top:12.3rem;bottom:auto;right:.8rem}
-  /* The free forest list is single-column here too (see the 560px rule
-     below), so its % badge sits in that same right-hand strip the fixed
-     SOS button occupies while scrolling past — same channel the premium
-     rows already reserve, just scoped to mobile since the free list's
-     multi-column desktop grid shouldn't lose width to a badge SOS never
-     overlaps there. */
-  .gp-forest{padding-right:3.4rem}
 }
 
 /* ── Interaktivni zemljevid (Leaflet, lazy-load ob kliku) ── */
@@ -870,12 +760,6 @@ body .app-bottomnav{display:none}
 /* ── Mobilne prilagoditve ── */
 @media (max-width:560px){
   .gp-h2{margin-top:2rem;font-size:1.18rem}
-  /* Hero: gauge in besedilo naj bosta poravnana levo, ne razpotegnjena. */
-  .gp-hero{padding:1.1rem}
-  .gp-hero-top{gap:.9rem}
-  .gp-gauge-wrap{width:104px;height:104px}
-  .gp-gauge-num .num{font-size:2.1rem}
-  .gp-hero-lvl{font-size:1.55rem}
   /* Kartice v enem stolpcu z malenkost večjim razmikom, da "dihajo". */
   .gp-forests,.gp-vs-grid,.gp-terrmap{grid-template-columns:1fr;gap:.7rem}
   /* Pregled zmožnosti ostane v dveh stolpcih — dvanajst kartic v enem stolpcu
@@ -889,7 +773,6 @@ body .app-bottomnav{display:none}
   .gp-feat-title{font-size:.88rem}
   .gp-feat-sub{display:none}
   .gp-feat-badge{top:.55rem;right:.55rem;font-size:.55rem}
-  .gp-hero-note{font-size:.82rem}
   .gp-pricing{grid-template-columns:1fr}
   /* CTA gumbi naj bodo polne širine za lažji dotik. */
   .gp-lockbar .gp-cta,.gp-plan .gp-cta{width:100%;text-align:center}
@@ -980,9 +863,14 @@ body .app-bottomnav{display:none}
   border-radius:var(--gp-r-pill);padding:.2rem .6rem;color:var(--text)}
 @media(max-width:600px){.gp-val-row{grid-template-columns:1fr}}
 </style>
+<script src="/okvir/zacni.js?v=bc06e2f9"></script>
+<link rel="preload" href="/fonts/Inter-latin-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Inter-sl-normal-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css?v=c490d62a">
 <link rel="stylesheet" href="/blog/blog.css?v=38d95cf0">
 <link rel="stylesheet" href="/vreme/vreme.css?v=f1d1e0ef">
+<link rel="stylesheet" href="/okvir/okvir.css?v=900a9742">
+<link rel="stylesheet" href="/okvir/gobe.css?v=33b5b394">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Preskoči na vsebino</a>
@@ -990,34 +878,823 @@ body .app-bottomnav{display:none}
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N2B38HHG"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-<div id="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="blob b5"></div></div>
 <div class="wrap">
-  <header class="site-head">
-    <a class="brand" href="/">
-      <img class="brand-logo" src="/logo.svg" alt="" width="42" height="42">
-      <span class="brand-name">Meteo<em>rec</em></span>
-    </a>
-    <nav class="site-nav">
-      <a href="/">Vreme v živo</a>
-      <a href="/blog/">Blog</a>
-      <a href="/vreme/">Arhiv</a>
-    </nav>
+  <header class="ok-glava">
+    <div class="ok-gl1">
+      <a class="ok-znak" href="/gobarska-napoved/"><img src="/gobarska-napoved/logo-gobar.svg" alt="" width="46" height="46"><span>Meteo<em>Gobar</em></span></a>
+      <details class="ok-meni"><summary><svg class="ok-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg><span>Meni</span></summary><div class="ok-meni-s"><a href="/blog/">Blog</a><a href="/vreme/">Arhiv</a><a href="/o-postaji.html">O postaji</a></div></details>
+      <a class="ok-gumb o ok-izd" href="/" title="Meteorec: vreme v Rečici ob Savinji" aria-label="Meteorec: vreme v Rečici ob Savinji"><img src="/logo.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="https://crnivec.si/" title="Črnivec: razmere na prelazu" aria-label="Črnivec: razmere na prelazu"><img src="/crnivec-brand/favicon.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="/zima/" title="MeteoZima: zimsko vreme" aria-label="MeteoZima: zimsko vreme"><img src="/zima/logo-zima.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="/snegofili/" title="Snegofili: sneg po Alpah" aria-label="Snegofili: sneg po Alpah"><img src="/snegofili/brand/favicon.svg" alt="" width="24" height="24"></a>
+      <button type="button" class="ok-gumb o" id="theme-btn" title="Preklopi temo" aria-label="Preklopi temo"><svg class="ok-ic ok-sonce" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="ok-ic ok-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+    <nav class="tab-nav-wrap" aria-label="Razdelki strani" data-razdelek=""><div class="tab-cap"><a href="/">Zdaj</a><a href="/#tab-forecast2">Napoved</a><a href="/#tab-storm">Nevihte</a><a id="tab-vse" class="active" href="#noga">Vse<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a></div><div class="tab-nav" id="tab-nav"><a class="tab-btn" href="/">Zdaj</a><a class="tab-btn" href="/#tab-forecast2">Napoved<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/#tab-mtr">MTR</a><a class="tab-btn" href="/nevihte/">Nevihte<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/vreme-zgornja-savinjska-dolina/">Kraji<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/sezona/">Okolje<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/podatki/">Podatki<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/sola/">Skupnost<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a></div></nav>
   </header>
-  <main id="main-content">
-<script>(function(){
-  var img=document.querySelector(".site-head .brand-logo");
-  var nm=document.querySelector(".site-head .brand-name");
-  if(img){img.src="/gobarska-napoved/logo-gobar.svg";img.alt="MeteoGobar";}
-  if(nm){nm.innerHTML="Meteo<em>Gobar</em>";}
-})();</script>
-  <div class="gp-topbar"><a class="gp-topbar-back" href="/gobarska-napoved/" aria-label="Nazaj">‹</a><span class="gp-topbar-title">Danes po gozdovih</span><a class="gp-topbar-action" href="/gobarska-napoved/#premium" aria-label="AI prepoznava gobe">🔍</a></div>
-  <nav class="crumbs" aria-label="Drobtine">
+<main id="main-content">
+<div class="ok-vrh pod kratek">
+<nav class="crumbs" aria-label="Drobtine">
     <a href="/">Meteorec</a> › <a href="/gobarska-napoved/">Gobarska napoved</a> › <span aria-current="page">Danes po gozdovih</span>
   </nav>
-  <div class="stn-badge"><span></span> IREICA1 · Rečica ob Savinji</div>
-  <h1 class="page-title">Danes po gozdovih — gobarski indeks po območjih</h1>
+<h1>Danes po gozdovih — gobarski indeks po območjih</h1>
+<div><p class="gp-kaj">Rečica ob Savinji, 29. 12. 2026</p><div class="ok-velika">83<small>/100</small></div><div class="ok-cipi"><span class="ok-cip st"><i style="--c:var(--s0)"></i><span>Odlično</span></span></div></div>
+<div><p class="ok-odg">Indeks je ocena ugodnosti pogojev za rast, ne obljuba najdbe — gozd ima vedno zadnjo besedo.</p><div class="ok-mer"><div class="ok-mer-os" aria-hidden="true"><u style="--b:var(--s3);width:18.0%"></u><u style="--b:var(--s2);width:17.0%"></u><u style="--b:var(--s1);width:20.0%"></u><u style="--b:var(--s0);width:20.0%"></u><u style="--b:var(--s0);width:25.0%"></u><b style="--p:83.0%"></b></div><div class="ok-mer-oz"><span>zdaj<em>83</em></span><span style="--p:18.0%">Slabo<em>18</em></span><span style="--p:35.0%">Zmerno<em>35</em></span><span style="--p:55.0%">Dobro<em>55</em></span><span style="--p:75.0%">Odlično<em>75</em></span></div></div><div class="gp-dej"><a class="prvi" href="#opazovanja">Dodaj opažanje</a><a href="/gobarska-napoved/zemljevid/">Zemljevid</a></div></div>
+</div>
+  <div class="gp-danes">
+  <section aria-labelledby="gp-seznam"><h2 class="gp-h2" id="gp-seznam">Vsa območja, od najboljšega</h2>
+  <div class="gp-sp-tools">
+    <input type="search" id="gp-forest-q" class="gp-sp-search" placeholder="Poišči območje ali teren"
+      autocomplete="off" aria-label="Iskanje po območju">
+    <input type="text" id="gp-forest-sp-q" class="gp-sp-search" list="gp-forest-sp-list"
+      placeholder="Poišči vrsto — pokaže indeks po območjih" autocomplete="off" aria-label="Iskanje po vrsti">
+    <datalist id="gp-forest-sp-list"><option value="Anisova koprenka">Cortinarius odorifer</option><option value="Betičasta prašnica">Lycoperdon perlatum</option><option value="Bezgova uhljevka">Auricularia auricula-judae</option><option value="Borov goban">Boletus pinophilus</option><option value="Borova gliva">Sparassis crispa</option><option value="Brezov ded">Leccinum scabrum</option><option value="Brezov turek">Leccinum versipelle</option><option value="Bukov ostrigar">Pleurotus ostreatus</option><option value="Dekliški dežnik">Macrolepiota puellaris</option><option value="Dišeča kolesnica">Lepista irina</option><option value="Dvobarvna kolesnica">Lepista personata</option><option value="Dvotrosni kukmak">Agaricus bisporus</option><option value="Gabrov ded">Leccinum pseudoscabrum</option><option value="Gola kolesnica">Lepista glaucocana</option><option value="Gozdni kukmak">Agaricus langei</option><option value="Hostni kukmak">Agaricus silvicola</option><option value="Hrastov turek">Leccinum aurantiacum</option><option value="Janeževa livka">Clitocybe odora</option><option value="Jelkova sirovka">Lactarius salmonicolor</option><option value="Jesenski goban (Jurček)">Boletus edulis</option><option value="Koničasti smrček">Morchella elata</option><option value="Kostanjevka">Imleria badia</option><option value="Kravja lupljivka">Suillus bovinus</option><option value="Kravja mlečnica">Lactifluus piperatus</option><option value="Krvavosočna sirovka">Lactarius sanguifluus</option><option value="Lepljiva koprenka">Cortinarius mucosus</option><option value="Lešnikova golobica">Russula heterophylla</option><option value="Lijasta lisička">Craterellus tubaeformis</option><option value="Lisičja mraznica">Armillaria tabescens</option><option value="Macesnova lupljivka">Suillus grevillei</option><option value="Malinova golobica">Russula romellii</option><option value="Marčna polževka">Hygrophorus marzuolus</option><option value="Medena polževka">Hygrophorus russula</option><option value="Meglenka">Clitocybe nebularis</option><option value="Miška">Tricholoma scalpturatum</option><option value="Modrikasta golobica">Russula cyanoxantha</option><option value="Modrikasta koprenka">Cortinarius violaceus</option><option value="Navadna lisička">Cantharellus cibarius</option><option value="Navadna lupljivka">Suillus luteus</option><option value="Oranžna lupinarica">Amanita crocea</option><option value="Orjaška plešivka">Calvatia gigantea</option><option value="Orjaški dežnik (Marela)">Macrolepiota procera</option><option value="Ovčja lupljivka">Suillus granulatus</option><option value="Ovčji ovčar">Albatrellus ovinus</option><option value="Peščena lupljivka">Suillus variegatus</option><option value="Poletni goban">Boletus reticulatus</option><option value="Poljski kukmak">Agaricus campestris</option><option value="Polkrvava sirovka">Lactarius semisanguifluus</option><option value="Pozna livka">Infundibulicybe geotropa</option><option value="Preprosti goban">Suillellus luridus</option><option value="Prstena kolobarnica">Tricholoma terreum</option><option value="Pšenična koprenka">Cortinarius caperatus</option><option value="Rakova golobica">Russula xerampelina</option><option value="Rdeča griva">Ramaria botrytis</option><option value="Rdečebetka">Xerocomellus chrysenteron</option><option value="Rdečerjava mlečnica">Lactarius rufus</option><option value="Rdečeča dežnica">Chlorophyllum rhacodes</option><option value="Rdeči goban">Hortiboletus rubellus</option><option value="Rdečkasta mušnica (Bisernica)">Amanita rubescens</option><option value="Rdečkasti ježek">Hydnum rufescens</option><option value="Rjava lupinarica">Amanita fulva</option><option value="Rjavi turek">Leccinum duriusculum</option><option value="Rjavkasta golobica">Russula mustelina</option><option value="Rjavkasta livka">Clitocybe gibba</option><option value="Rjavoluski kukmak">Agaricus sylvaticus</option><option value="Rumena lisička">Craterellus lutescens</option><option value="Rumeni goban">Neoboletus pseudosulphureus</option><option value="Rumeni ježek">Hydnum repandum</option><option value="Siva lupinarica">Amanita vaginata</option><option value="Siva mušnica">Amanita spissa</option><option value="Sivi goban">Hemileccinum impolitum</option><option value="Sivkasta kolesnica">Lepista luscina</option><option value="Sivorumena mraznica (Štorovka)">Armillaria mellea</option><option value="Sivozelena golobica">Russula aeruginea</option><option value="Sljudnata tintnica">Coprinellus micaceus</option><option value="Sluzava koprenka">Cortinarius collinitus</option><option value="Smrekova sirovka">Lactarius deterrimus</option><option value="Sočna mlečnica">Lactifluus volemus</option><option value="Storžasti luskarin">Strobilomyces strobilaceus</option><option value="Svinjski goban">Suillellus queletii</option><option value="Topolov turek">Leccinum populinum</option><option value="Užitna golobica">Russula vesca</option><option value="Užitna sirovka">Lactarius deliciosus</option><option value="Užitni smrček (Mavrah)">Morchella esculenta</option><option value="Velika tintnica">Coprinus comatus</option><option value="Veliki slinar">Gomphidius glutinosus</option><option value="Vijoličasta bledivka">Laccaria amethystina</option><option value="Vijoličasta kolesnica">Lepista nuda</option><option value="Votlobetna lupljivka">Suillus cavipes</option><option value="Xerocomus subtomentosus">Xerocomus subtomentosus</option><option value="Zelena golobica">Russula virescens</option><option value="Zimska kolobarnica">Tricholoma portentosum</option><option value="Zimska panjevka">Flammulina velutipes</option><option value="Zimska polževka">Hygrophorus hypothejus</option><option value="Zlata griva">Ramaria aurea</option><option value="Zlatolistna golobica">Russula aurea</option><option value="Čokata mušnica">Amanita excelsa</option><option value="Črna mlečnica">Lactarius lignyotus</option><option value="Črna trobenta">Craterellus cornucopioides</option><option value="Črni ded">Leccinum melaneum</option><option value="Črni goban">Boletus aereus</option><option value="Črnikasta golobica">Russula nigricans</option><option value="Črnomekinasta kolobarnica">Tricholoma atrosquamosum</option><option value="Ščitasta rdečelistka">Entoloma clypeatum</option><option value="Žafranasta mlečnica">Lactarius croceus</option><option value="Žafranasti ded">Leccinum crocipodium</option><option value="Žametasti goban">Neoboletus erythropus</option><option value="Žvepleni lepoluknjičar">Laetiporus sulphureus</option></datalist>
+    <p class="gp-sp-count" id="gp-forest-count" hidden></p>
+  </div>
+  <div class="gp-forests">
+    <div class="gp-forest" data-q="dobrovlje  creta bazicna" data-sp="92:90,87:63,10:63,13:63,93:63,2:59,91:59,50:59,34:59,102:59,7:58,33:58,27:39">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-gora></i> Dobrovlje – Čreta</span>
+        <span class="gp-terr">bazična podlaga · 900 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">90/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="bocna  dolinski rob vlazna" data-sp="92:90,87:66,10:66,13:66,93:66,91:60,50:60,34:60,102:60,2:59,33:59,7:58,27:39">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-kaplja></i> Bočna – dolinski rob</span>
+        <span class="gp-terr">vlažna podlaga · 440 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">90/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="luce  nad dolino  vlazna" data-sp="92:90,7:73,87:69,10:69,13:69,93:69,2:68,91:60,50:60,34:60,102:60,33:60,27:39">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-kaplja></i> Luče (nad dolino)</span>
+        <span class="gp-terr">vlažna podlaga · 600 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">90/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="zgornji jerovcnik" data-sp="92:90,7:65,2:63,91:58,50:58,34:58,102:58,33:58,87:58,10:58,13:58,93:58,27:52">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Zgornji Jerovčnik</span>
+        <span class="gp-terr">650 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">90/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="mlakarmajk" data-sp="92:90,7:64,2:63,91:58,50:58,34:58,102:58,33:58,87:58,10:58,13:58,93:58,27:52">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Mlakar–Majk</span>
+        <span class="gp-terr">675 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">90/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="riher" data-sp="92:90,7:71,2:65,91:58,50:58,34:58,102:58,33:58,87:58,10:58,13:58,93:58,27:52">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Riher</span>
+        <span class="gp-terr">800 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">90/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="navrsnikpecovsko bazicna" data-sp="92:90,7:66,2:63,91:58,50:58,34:58,102:58,33:58,87:58,10:58,13:58,93:58,27:39">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-gora></i> Navršnik–Pečovsko</span>
+        <span class="gp-terr">bazična podlaga · 900 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">90/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="hom   severno gricevje kisla" data-sp="92:89,87:87,10:87,13:87,93:87,7:69,91:65,50:65,34:65,102:65,33:63,27:60,2:56">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Hom / severno gričevje</span>
+        <span class="gp-terr">kisla podlaga · 575 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">89/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="desmansmrecnik" data-sp="92:89,7:65,91:57,50:57,34:57,102:57,33:56,87:56,10:56,13:56,93:56,27:51,2:41">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Dešman–Smrečnik</span>
+        <span class="gp-terr">925 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">89/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="gozdovi nad ljubnim kisla" data-sp="92:88,87:85,10:85,13:85,93:85,7:73,91:65,50:65,34:65,102:65,33:63,27:60,2:60">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Gozdovi nad Ljubnim</span>
+        <span class="gp-terr">kisla podlaga · 700 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">88/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="golte bazicna" data-sp="92:88,7:68,87:64,10:64,13:64,93:64,91:58,50:58,34:58,102:58,33:56,2:38,27:37">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-gora></i> Golte</span>
+        <span class="gp-terr">bazična podlaga · 1300 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">88/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="bukovnik  primoz  kisla" data-sp="92:88,7:68,87:67,10:67,13:67,93:67,91:59,50:59,34:59,102:59,27:57,33:56,2:54">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Bukovnik (Primož)</span>
+        <span class="gp-terr">kisla podlaga · 750 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">88/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="spodnja kokarca" data-sp="92:87,7:87,87:84,10:84,13:84,93:84,2:73,91:68,50:68,34:68,102:68,33:66,27:54">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Spodnja Kokarca</span>
+        <span class="gp-terr">550 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">87/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="pusto polje  rob gricevja" data-sp="92:87,7:86,87:84,10:84,13:84,93:84,2:73,91:68,50:68,34:68,102:68,33:65,27:54">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Pusto Polje – rob gričevja</span>
+        <span class="gp-terr">430 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">87/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="rovt pod menino" data-sp="92:87,87:84,10:84,13:84,93:84,7:81,2:67,91:61,50:61,34:61,102:61,33:59,27:49">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Rovt pod Menino</span>
+        <span class="gp-terr">600 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">87/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="kumprej" data-sp="2:87,92:77,7:77,91:77,50:77,34:77,102:77,33:75,87:75,10:75,13:75,93:75,27:66">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Kumprej</span>
+        <span class="gp-terr">782 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/auricularia_auricula_judae.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Bezgova uhljevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">87/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="mali lazi" data-sp="92:86,7:65,87:58,10:58,13:58,93:58,91:56,50:56,34:56,102:56,33:52,27:48,2:47">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Mali lazi</span>
+        <span class="gp-terr">575 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">86/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="veliki lazi   kokarca" data-sp="92:86,7:62,91:54,50:54,34:54,102:54,33:50,87:50,10:50,13:50,93:50,27:48,2:47">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Veliki lazi / Kokarca</span>
+        <span class="gp-terr">600 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">86/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="kokarje  severni gozdni rob kisla" data-sp="92:86,7:65,87:58,10:58,13:58,93:58,91:56,50:56,34:56,102:56,27:55,33:52,2:47">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Kokarje – severni gozdni rob</span>
+        <span class="gp-terr">kisla podlaga · 525 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">86/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="vrnivsek" data-sp="2:86,92:77,7:77,91:75,50:75,34:75,102:75,87:75,10:75,13:75,93:75,33:73,27:57">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Vrnivšek</span>
+        <span class="gp-terr">875 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/auricularia_auricula_judae.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Bezgova uhljevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">86/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="pahtin kisla" data-sp="92:85,87:66,10:66,13:66,93:66,91:57,50:57,34:57,102:57,27:55,7:54,33:51,2:45">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Pahtin</span>
+        <span class="gp-terr">kisla podlaga · 600 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">85/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="prihova  gozdni rob" data-sp="92:85,87:72,10:72,13:72,93:72,91:58,50:58,34:58,102:58,7:54,33:53,27:48,2:45">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Prihova – gozdni rob</span>
+        <span class="gp-terr">485 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">85/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="nazarje  sotocje drete in savinje vlazna" data-sp="92:85,87:79,10:79,13:79,93:79,91:62,50:62,34:62,102:62,7:56,33:56,2:45,27:37">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-kaplja></i> Nazarje – sotočje Drete in Savinje</span>
+        <span class="gp-terr">vlažna podlaga · 340 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">85/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="spodnje pobrezje  ob savinji vlazna" data-sp="92:85,91:55,50:55,34:55,102:55,7:54,87:53,10:53,13:53,93:53,33:49,2:45,27:36">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-kaplja></i> Spodnje Pobrežje – ob Savinji</span>
+        <span class="gp-terr">vlažna podlaga · 350 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">85/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="radegunda spodaj kisla" data-sp="92:84,7:84,87:79,10:79,13:79,93:79,91:72,50:72,34:72,102:72,2:69,33:68,27:64">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Radegunda spodaj</span>
+        <span class="gp-terr">kisla podlaga · 495 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">84/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="zekovec" data-sp="92:84,7:84,91:79,50:79,34:79,102:79,87:79,10:79,13:79,93:79,2:76,33:75,27:62">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Žekovec</span>
+        <span class="gp-terr">525 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">84/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="radegunda visje bazicna" data-sp="2:84,92:78,7:78,91:78,50:78,34:78,102:78,33:75,87:75,10:75,13:75,93:75,27:47">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-gora></i> Radegunda višje</span>
+        <span class="gp-terr">bazična podlaga · 700 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/auricularia_auricula_judae.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Bezgova uhljevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">84/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="radegunda  golte  spodnji pas" data-sp="2:84,92:78,7:78,91:77,50:77,34:77,102:77,33:75,87:75,10:75,13:75,93:75,27:61">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Radegunda → Golte, spodnji pas</span>
+        <span class="gp-terr">750 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/auricularia_auricula_judae.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Bezgova uhljevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">84/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="ljubenske rastke kisla" data-sp="27:84,92:82,7:82,91:82,50:82,34:82,102:82,2:81,33:80,87:80,10:80,13:80,93:80">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Ljubenske Rastke</span>
+        <span class="gp-terr">kisla podlaga · 554 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/craterellus_tubaeformis.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Lijasta lisička</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">84/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="recica ob savinji vlazna" data-sp="92:83,87:83,10:83,13:83,93:83,91:74,50:74,34:74,102:74,33:74,7:69,2:69,27:43">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-kaplja></i> Rečica ob Savinji</span>
+        <span class="gp-terr">vlažna podlaga · 400 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">83/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="bistra  pod petelinjekom kisla" data-sp="92:82,87:82,10:82,13:82,93:82,91:75,50:75,34:75,102:75,33:75,7:73,27:67,2:52">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Bistra – pod Petelinjekom</span>
+        <span class="gp-terr">kisla podlaga · 1100 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">82/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="rastocnik kisla" data-sp="27:82,92:82,7:82,91:82,50:82,34:82,102:82,2:81,33:80,87:80,10:80,13:80,93:80">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Rastočnik</span>
+        <span class="gp-terr">kisla podlaga · 675 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/craterellus_tubaeformis.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Lijasta lisička</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">82/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="skomen" data-sp="2:82,92:77,7:77,87:77,10:77,13:77,93:77,91:75,50:75,34:75,102:75,33:75,27:58">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Škomen</span>
+        <span class="gp-terr">675 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/auricularia_auricula_judae.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Bezgova uhljevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">82/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="bocka trata  orientacijski gozdni pas bazicna" data-sp="2:81,92:76,7:76,91:75,50:75,34:75,102:75,33:72,87:72,10:72,13:72,93:72,27:46">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-gora></i> Bočka trata – orientacijski gozdni pas</span>
+        <span class="gp-terr">bazična podlaga · 900 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/auricularia_auricula_judae.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Bezgova uhljevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">81/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="dreta pri gornjem gradu vlazna" data-sp="92:81,91:81,50:81,34:81,102:81,33:80,87:80,10:80,13:80,93:80,7:77,2:74,27:49">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-kaplja></i> Dreta pri Gornjem Gradu</span>
+        <span class="gp-terr">vlažna podlaga · 430 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">81/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="krnica  metulj" data-sp="92:81,7:65,2:65,91:50,50:50,34:50,102:50,33:50,87:50,10:50,13:50,93:50,27:44">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Krnica – Metulj</span>
+        <span class="gp-terr">650 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">81/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="podveza  srednji pas bazicna" data-sp="92:81,7:66,2:66,87:63,10:63,13:63,93:63,91:52,50:52,34:52,102:52,33:52,27:33">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-gora></i> Podveža – srednji pas</span>
+        <span class="gp-terr">bazična podlaga · 825 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">81/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="zavratniktratnik" data-sp="87:81,10:81,13:81,93:81,92:80,2:78,7:74,33:72,91:70,50:70,34:70,102:70,27:54">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Zavratnik–Tratnik</span>
+        <span class="gp-terr">875 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/lepista_nuda.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Vijoličasta kolesnica</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">81/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="tolstovrsnik" data-sp="92:81,2:62,7:55,91:50,50:50,34:50,102:50,33:50,87:50,10:50,13:50,93:50,27:44">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Tolstovršnik</span>
+        <span class="gp-terr">900 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">81/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="solcava  ob savinji vlazna" data-sp="92:81,87:81,10:81,13:81,93:81,2:79,7:76,91:69,50:69,34:69,102:69,33:69,27:40">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-kaplja></i> Solčava – ob Savinji</span>
+        <span class="gp-terr">vlažna podlaga · 640 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">81/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="smrekovsko pogorje kisla" data-sp="92:80,87:80,10:80,13:80,93:80,7:68,91:60,50:60,34:60,102:60,33:60,27:54,2:48">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Smrekovško pogorje</span>
+        <span class="gp-terr">kisla podlaga · 1300 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">80/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="bocna  spodnji gozd proti menini bazicna" data-sp="92:80,91:78,50:78,34:78,102:78,87:78,10:78,13:78,93:78,33:77,7:73,2:71,27:45">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-gora></i> Bočna – spodnji gozd proti Menini</span>
+        <span class="gp-terr">bazična podlaga · 650 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">80/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="brezovci  severno pobocje smrekovca kisla" data-sp="92:80,87:80,10:80,13:80,93:80,7:68,91:61,50:61,34:61,102:61,33:61,27:55,2:48">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Brezovci – severno pobočje Smrekovca</span>
+        <span class="gp-terr">kisla podlaga · 1130 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">80/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="retkovo kisla" data-sp="92:80,7:68,2:64,27:50,91:49,50:49,34:49,102:49,33:46,87:46,10:46,13:46,93:46">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Retkovo</span>
+        <span class="gp-terr">kisla podlaga · 800 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">80/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="lenkofrgelj kisla" data-sp="92:80,7:59,2:54,27:50,91:49,50:49,34:49,102:49,33:46,87:46,10:46,13:46,93:46">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Lenko–Frgelj</span>
+        <span class="gp-terr">kisla podlaga · 850 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">80/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="podvolovljek  mlinar" data-sp="92:80,87:80,10:80,13:80,93:80,2:78,7:76,91:66,50:66,34:66,102:66,33:66,27:52">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Podvolovljek – Mlinar</span>
+        <span class="gp-terr">650 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">80/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="vavdnovo bazicna" data-sp="92:80,87:80,10:80,13:80,93:80,2:78,7:75,33:58,91:57,50:57,34:57,102:57,27:34">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-gora></i> Vavdnovo</span>
+        <span class="gp-terr">bazična podlaga · 850 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">80/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="podolseva  vzhodni gozd" data-sp="92:80,7:56,91:48,50:48,34:48,102:48,33:48,87:48,10:48,13:48,93:48,27:43,2:42">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Podolševa – vzhodni gozd</span>
+        <span class="gp-terr">1125 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">80/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="trnovec   nizka  obrecni pas vlazna" data-sp="92:79,87:75,10:75,13:75,93:75,91:68,50:68,34:68,102:68,7:64,33:64,2:53,27:40">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-kaplja></i> Trnovec / Nizka – obrečni pas</span>
+        <span class="gp-terr">vlažna podlaga · 360 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">79/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="vrtacnikov potok   pudgarsko" data-sp="92:79,87:79,10:79,13:79,93:79,7:74,91:67,50:67,34:67,102:67,33:67,27:52,2:52">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Vrtačnikov potok / Pudgarsko</span>
+        <span class="gp-terr">1150 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">79/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="vodole" data-sp="92:79,7:76,87:76,10:76,13:76,93:76,91:58,50:58,34:58,102:58,33:56,2:51,27:46">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Vodole</span>
+        <span class="gp-terr">1050 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">79/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="mrzle vode  severna stran komna kisla" data-sp="92:78,91:77,50:77,34:77,102:77,87:77,10:77,13:77,93:77,7:76,33:76,27:68,2:53">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Mrzle vode – severna stran Komna</span>
+        <span class="gp-terr">kisla podlaga · 1226 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">78/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="kugovnik kisla" data-sp="92:78,87:77,10:77,13:77,93:77,91:72,50:72,34:72,102:72,7:71,33:71,27:63,2:49">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Kugovnik</span>
+        <span class="gp-terr">kisla podlaga · 1233 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">78/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="ramsak pod krnesom kisla" data-sp="92:78,87:77,10:77,13:77,93:77,7:63,91:59,50:59,34:59,102:59,33:58,27:52,2:43">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Ramšak pod Krnesom</span>
+        <span class="gp-terr">kisla podlaga · 1300 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">78/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="kolarica  gozdni pas proti komnu kisla" data-sp="92:78,87:77,10:77,13:77,93:77,7:67,91:66,50:66,34:66,102:66,33:65,27:59,2:46">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Kolarica – gozdni pas proti Komnu</span>
+        <span class="gp-terr">kisla podlaga · 1328 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">78/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="crni vrh pri smrekovcu  gozd nizje kisla" data-sp="92:78,87:78,10:78,13:78,93:78,7:59,91:55,50:55,34:55,102:55,33:55,27:49,2:40">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Črni vrh pri Smrekovcu – gozd nižje</span>
+        <span class="gp-terr">kisla podlaga · 1150 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">78/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="atelsko sedlo kisla" data-sp="92:78,87:78,10:78,13:78,93:78,7:65,91:61,50:61,34:61,102:61,33:61,27:55,2:44">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Atelsko sedlo</span>
+        <span class="gp-terr">kisla podlaga · 1150 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">78/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="tracka planina  gozdni rob kisla" data-sp="92:78,87:77,10:77,13:77,93:77,7:69,91:68,50:68,34:68,102:68,33:67,27:60,2:47">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Tračka planina – gozdni rob</span>
+        <span class="gp-terr">kisla podlaga · 1200 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">78/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="pocka   robnikova planina kisla" data-sp="92:78,87:75,10:75,13:75,93:75,7:69,91:62,50:62,34:62,102:62,33:60,27:55,2:46">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Počka / Robnikova planina</span>
+        <span class="gp-terr">kisla podlaga · 1100 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">78/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="travnik  p1 kisla" data-sp="92:78,87:77,10:77,13:77,93:77,7:67,91:66,50:66,34:66,102:66,33:65,27:59,2:46">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Travnik – P1</span>
+        <span class="gp-terr">kisla podlaga · 1200 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">78/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="travnik  p2" data-sp="92:78,87:77,10:77,13:77,93:77,7:64,91:62,50:62,34:62,102:62,33:61,27:48,2:43">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Travnik – P2</span>
+        <span class="gp-terr">1300 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">78/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="kogel bazicna" data-sp="92:78,87:78,10:78,13:78,93:78,7:60,2:58,91:53,50:53,34:53,102:53,33:53,27:31">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-gora></i> Kogel</span>
+        <span class="gp-terr">bazična podlaga · 850 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">78/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="gozdarska koca  sirsi blok bazicna" data-sp="92:78,7:77,87:77,10:77,13:77,93:77,91:64,50:64,34:64,102:64,33:64,2:54,27:37">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-gora></i> Gozdarska koča – širši blok</span>
+        <span class="gp-terr">bazična podlaga · 1350 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">78/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="plahojcasibje bazicna" data-sp="92:78,87:78,10:78,13:78,93:78,91:56,50:56,34:56,102:56,7:55,33:55,2:38,27:33">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-gora></i> Plahojca–Šibje</span>
+        <span class="gp-terr">bazična podlaga · 1050 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">78/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="lucka bela  spodnja dolina" data-sp="92:78,7:67,2:66,87:59,10:59,13:59,93:59,91:49,50:49,34:49,102:49,33:49,27:41">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Lučka Bela – spodnja dolina</span>
+        <span class="gp-terr">800 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">78/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="lucka bela  zgornji morenski rob" data-sp="92:78,7:47,91:47,50:47,34:47,102:47,33:46,87:46,10:46,13:46,93:46,27:41,2:38">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Lučka Bela – zgornji morenski rob</span>
+        <span class="gp-terr">1025 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">78/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="ravnedleskovec kontaktni rob" data-sp="92:78,87:52,10:52,13:52,93:52,91:48,50:48,34:48,102:48,7:46,33:46,27:41,2:36">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Ravne–Dleskovec kontaktni rob</span>
+        <span class="gp-terr">1325 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">78/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="sedelce" data-sp="92:78,7:78,87:78,10:78,13:78,93:78,91:72,50:72,34:72,102:72,33:72,2:58,27:56">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Sedelce</span>
+        <span class="gp-terr">1000 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">78/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="lipni plaz  vulkanski kontakt" data-sp="92:78,87:74,10:74,13:74,93:74,7:61,91:52,50:52,34:52,102:52,33:52,2:42,27:41">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Lipni plaz – vulkanski kontakt</span>
+        <span class="gp-terr">1300 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">78/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="dleskovska planota bazicna" data-sp="92:77,87:77,10:77,13:77,93:77,91:54,50:54,34:54,102:54,33:54,2:40,7:38,27:22">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-gora></i> Dleskovška planota</span>
+        <span class="gp-terr">bazična podlaga · 1500 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">77/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="kasni vrh  gozd pod vrhom kisla" data-sp="92:77,7:61,87:60,10:60,13:60,93:60,91:48,50:48,34:48,102:48,33:47,27:46,2:41">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Kašni vrh – gozd pod vrhom</span>
+        <span class="gp-terr">kisla podlaga · 1175 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">77/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="lepenatka  gozd pod vrhom kisla" data-sp="92:77,7:48,27:47,91:46,50:46,34:46,102:46,87:46,10:46,13:46,93:46,33:45,2:37">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Lepenatka – gozd pod vrhom</span>
+        <span class="gp-terr">kisla podlaga · 1290 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">77/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="kramarica  vzhodno pobocje smrekovca kisla" data-sp="92:77,7:77,91:77,50:77,34:77,102:77,27:75,33:74,87:74,10:74,13:74,93:74,2:53">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Kramarica – vzhodno pobočje Smrekovca</span>
+        <span class="gp-terr">kisla podlaga · 1140 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">77/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="atelsek" data-sp="92:77,7:77,87:75,10:75,13:75,93:75,91:73,50:73,34:73,102:73,33:71,2:59,27:56">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Atelšek</span>
+        <span class="gp-terr">950 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">77/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="kozlova planina  gozd spodaj kisla" data-sp="92:77,7:77,91:76,50:76,34:76,102:76,87:75,10:75,13:75,93:75,33:74,27:67,2:61">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Kozlova planina – gozd spodaj</span>
+        <span class="gp-terr">kisla podlaga · 1025 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">77/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="planina ravne  gozd pod planino bazicna" data-sp="92:77,87:77,10:77,13:77,93:77,91:60,50:60,34:60,102:60,33:60,7:59,2:41,27:35">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-gora></i> Planina Ravne – gozd pod planino</span>
+        <span class="gp-terr">bazična podlaga · 1350 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">77/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="pod planino podvezak bazicna" data-sp="92:77,87:77,10:77,13:77,93:77,7:59,91:58,50:58,34:58,102:58,33:58,2:39,27:34">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-gora></i> Pod planino Podvežak</span>
+        <span class="gp-terr">bazična podlaga · 1350 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">77/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="pod loko   juzna raduha bazicna" data-sp="92:77,87:77,10:77,13:77,93:77,7:67,91:56,50:56,34:56,102:56,33:56,2:47,27:33">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-gora></i> Pod Loko / južna Raduha</span>
+        <span class="gp-terr">bazična podlaga · 1250 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">77/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="huda gosa   spodnji rozni vrh" data-sp="92:77,33:77,87:77,10:77,13:77,93:77,91:76,50:76,34:76,102:76,7:74,27:59,2:54">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Huda goša / spodnji Rožni vrh</span>
+        <span class="gp-terr">1125 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">77/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="podolseva  sv  duh kisla" data-sp="92:77,87:76,10:76,13:76,93:76,91:71,50:71,34:71,102:71,7:70,33:70,27:63,2:47">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Podolševa – Sv. Duh</span>
+        <span class="gp-terr">kisla podlaga · 1200 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">77/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="podolseva  zahodni gozd kisla" data-sp="92:77,87:76,10:76,13:76,93:76,7:69,91:69,50:69,34:69,102:69,33:68,27:62,2:47">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Podolševa – zahodni gozd</span>
+        <span class="gp-terr">kisla podlaga · 1175 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">77/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="bukovnik  grohat" data-sp="92:77,87:77,10:77,13:77,93:77,91:71,50:71,34:71,102:71,33:71,7:70,27:55,2:50">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Bukovnik (Grohat)</span>
+        <span class="gp-terr">1200 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">77/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="grohat  spodnji gozd" data-sp="92:77,87:77,10:77,13:77,93:77,7:75,91:66,50:66,34:66,102:66,33:66,2:54,27:51">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Grohat – spodnji gozd</span>
+        <span class="gp-terr">1250 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">77/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="grohat  vulkanski kontakt" data-sp="92:77,87:77,10:77,13:77,93:77,91:57,50:57,34:57,102:57,33:57,7:55,27:44,2:40">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Grohat – vulkanski kontakt</span>
+        <span class="gp-terr">1375 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">77/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="mozirska koca  gozd precej nizje bazicna" data-sp="92:76,87:73,10:73,13:73,93:73,7:65,91:64,50:64,34:64,102:64,33:61,2:41,27:37">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-gora></i> Mozirska koča – gozd precej nižje</span>
+        <span class="gp-terr">bazična podlaga · 1100 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">76/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="creta pri kokarjah" data-sp="92:76,7:76,2:76,87:72,10:72,13:72,93:72,91:70,50:70,34:70,102:70,33:67,27:54">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Čreta pri Kokarjah</span>
+        <span class="gp-terr">636 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">76/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="crnivec  severna stran prelaza kisla" data-sp="92:76,87:65,10:65,13:65,93:65,7:59,91:50,50:50,34:50,102:50,27:46,33:45,2:33">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Črnivec – severna stran prelaza</span>
+        <span class="gp-terr">kisla podlaga · 902 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">76/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="menina  severni srednji pas" data-sp="92:76,7:76,91:72,50:72,34:72,102:72,87:72,10:72,13:72,93:72,33:69,2:57,27:55">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Menina – severni srednji pas</span>
+        <span class="gp-terr">1025 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">76/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="pod smrekovcem  juzni gozd" data-sp="92:76,7:73,87:73,10:73,13:73,93:73,91:63,50:63,34:63,102:63,33:61,27:49,2:47">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Pod Smrekovcem, južni gozd</span>
+        <span class="gp-terr">1225 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">76/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="rozni vrh  gozd pod vrhom" data-sp="92:76,87:76,10:76,13:76,93:76,7:57,91:53,50:53,34:53,102:53,33:53,27:41,2:41">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Rožni vrh – gozd pod vrhom</span>
+        <span class="gp-terr">1300 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">76/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="menina planina bazicna" data-sp="92:75,87:72,10:72,13:72,93:72,91:49,50:49,34:49,102:49,33:47,7:40,2:33,27:20">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-gora></i> Menina planina</span>
+        <span class="gp-terr">bazična podlaga · 1453 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">75/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="menina  visoki gozd pod domom bazicna" data-sp="92:75,87:72,10:72,13:72,93:72,7:58,91:49,50:49,34:49,102:49,33:47,2:33,27:29">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-gora></i> Menina – visoki gozd pod domom</span>
+        <span class="gp-terr">bazična podlaga · 1325 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">75/100</span><span class="lvl">Odlično</span></div>
+    </div>
+    <div class="gp-forest" data-q="pocivavnikkorte bazicna" data-sp="92:74,7:74,91:73,50:73,34:73,102:73,33:70,87:70,10:70,13:70,93:70,2:67,27:42">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-gora></i> Počivavnik–Korte</span>
+        <span class="gp-terr">bazična podlaga · 900 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">74/100</span><span class="lvl">Dobro</span></div>
+    </div>
+    <div class="gp-forest" data-q="dom na creti  gozdni rob bazicna" data-sp="92:74,7:73,91:69,50:69,34:69,102:69,87:69,10:69,13:69,93:69,2:64,33:64,27:39">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-gora></i> Dom na Čreti – gozdni rob</span>
+        <span class="gp-terr">bazična podlaga · 876 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">74/100</span><span class="lvl">Dobro</span></div>
+    </div>
+    <div class="gp-forest" data-q="creta  keratofirni pas kisla" data-sp="92:74,7:72,87:69,10:69,13:69,93:69,91:67,50:67,34:67,102:67,2:62,33:62,27:59">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Čreta – keratofirni pas</span>
+        <span class="gp-terr">kisla podlaga · 900 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">74/100</span><span class="lvl">Dobro</span></div>
+    </div>
+    <div class="gp-forest" data-q="golte  vzhodni gozdni pas bazicna" data-sp="92:73,91:73,50:73,34:73,102:73,7:71,33:69,87:69,10:69,13:69,93:69,27:43,2:43">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-gora></i> Golte, vzhodni gozdni pas</span>
+        <span class="gp-terr">bazična podlaga · 1100 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">73/100</span><span class="lvl">Dobro</span></div>
+    </div>
+    <div class="gp-forest" data-q="biba planina  spodnji gozd" data-sp="92:73,87:68,10:68,13:68,93:68,7:60,91:55,50:55,34:55,102:55,33:51,27:42,2:33">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-smreka></i> Biba planina – spodnji gozd</span>
+        <span class="gp-terr">1225 m</span>
+        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span>
+      </div>
+      <div class="gp-forest-pct gp-pct-hi"><span class="n">73/100</span><span class="lvl">Dobro</span></div>
+    </div>
+    <div class="gp-forest gp-forest-prot">
+      <div class="gp-forest-info">
+        <span class="gp-forest-nm"><i class=gi-kljucavnica></i> Logarska dolina, Robanov kot, Komen (Smrekovec), Odcep Matkov kot, Matkov kot – notranji dolinski rob, Začetek Logarske doline, Srednja Logarska dolina, Začetek Robanovega kota, Srednji Robanov kot</span>
+        <span class="gp-terr">zaščiteno</span>
+        <span class="gp-forest-sp">Preveri omejitve nabiranja</span>
+      </div>
+    </div>
+  </div>
+  <p class="post-meta">Gobarski indeks za nabiralna območja Zgornje Savinjske doline za 29. 12. 2026. Izračunan je iz vlage in temperature tal, kumulativnih padavin (lokalno iz postaje IREICA1), zračne vlage in nočne ohladitve — po vrstah in po geologiji terena.</p></section>
   <div class="gp-diary" id="gp-opz">
-    <h2 class="gp-h2" id="opazovanja" style="margin-top:0">📝 Dodaj opažanje</h2>
+    <h2 class="gp-h2" id="opazovanja" style="margin-top:0"><i class=gi-zapis></i> Dodaj opažanje</h2>
     <p class="gp-diary-priv">Si danes v gozdu res našel gobo? Povej katero, kje (samo območje, brez natančne
     lokacije) in koliko — brez prijave. <b>Tudi »nič« je koristen podatek:</b> če si iskal in nisi našel ničesar,
     izberi »Nič«, saj model brez tega ne more preveriti, kdaj se moti. Opažanje je <b>javno</b> in pomaga do bolj zanesljivih napovedi za vse
@@ -1052,800 +1729,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div id="gp-opz-msg" class="gp-msg"></div>
     <div id="gp-opz-list" class="gp-diary-list" aria-live="polite"></div>
   </div>
-  <p class="post-meta">Gobarski indeks za nabiralna območja Zgornje Savinjske doline za 2026-12-29. Izračunan je iz vlage in temperature tal, kumulativnih padavin (lokalno iz postaje IREICA1), zračne vlage in nočne ohladitve — po vrstah in po geologiji terena.</p>
-  <p class="archive-intro">Danes v Rečici ob Savinji: <strong>83/100 · Odlično</strong>. Indeks je ocena ugodnosti pogojev za rast, ne obljuba najdbe — gozd ima vedno zadnjo besedo.</p>
-  <div class="gp-sp-tools">
-    <input type="search" id="gp-forest-q" class="gp-sp-search" placeholder="Poišči območje ali teren"
-      autocomplete="off" aria-label="Iskanje po območju">
-    <input type="text" id="gp-forest-sp-q" class="gp-sp-search" list="gp-forest-sp-list"
-      placeholder="Poišči vrsto — pokaže indeks po območjih" autocomplete="off" aria-label="Iskanje po vrsti">
-    <datalist id="gp-forest-sp-list"><option value="Anisova koprenka">Cortinarius odorifer</option><option value="Betičasta prašnica">Lycoperdon perlatum</option><option value="Bezgova uhljevka">Auricularia auricula-judae</option><option value="Borov goban">Boletus pinophilus</option><option value="Borova gliva">Sparassis crispa</option><option value="Brezov ded">Leccinum scabrum</option><option value="Brezov turek">Leccinum versipelle</option><option value="Bukov ostrigar">Pleurotus ostreatus</option><option value="Dekliški dežnik">Macrolepiota puellaris</option><option value="Dišeča kolesnica">Lepista irina</option><option value="Dvobarvna kolesnica">Lepista personata</option><option value="Dvotrosni kukmak">Agaricus bisporus</option><option value="Gabrov ded">Leccinum pseudoscabrum</option><option value="Gola kolesnica">Lepista glaucocana</option><option value="Gozdni kukmak">Agaricus langei</option><option value="Hostni kukmak">Agaricus silvicola</option><option value="Hrastov turek">Leccinum aurantiacum</option><option value="Janeževa livka">Clitocybe odora</option><option value="Jelkova sirovka">Lactarius salmonicolor</option><option value="Jesenski goban (Jurček)">Boletus edulis</option><option value="Koničasti smrček">Morchella elata</option><option value="Kostanjevka">Imleria badia</option><option value="Kravja lupljivka">Suillus bovinus</option><option value="Kravja mlečnica">Lactifluus piperatus</option><option value="Krvavosočna sirovka">Lactarius sanguifluus</option><option value="Lepljiva koprenka">Cortinarius mucosus</option><option value="Lešnikova golobica">Russula heterophylla</option><option value="Lijasta lisička">Craterellus tubaeformis</option><option value="Lisičja mraznica">Armillaria tabescens</option><option value="Macesnova lupljivka">Suillus grevillei</option><option value="Malinova golobica">Russula romellii</option><option value="Marčna polževka">Hygrophorus marzuolus</option><option value="Medena polževka">Hygrophorus russula</option><option value="Meglenka">Clitocybe nebularis</option><option value="Miška">Tricholoma scalpturatum</option><option value="Modrikasta golobica">Russula cyanoxantha</option><option value="Modrikasta koprenka">Cortinarius violaceus</option><option value="Navadna lisička">Cantharellus cibarius</option><option value="Navadna lupljivka">Suillus luteus</option><option value="Oranžna lupinarica">Amanita crocea</option><option value="Orjaška plešivka">Calvatia gigantea</option><option value="Orjaški dežnik (Marela)">Macrolepiota procera</option><option value="Ovčja lupljivka">Suillus granulatus</option><option value="Ovčji ovčar">Albatrellus ovinus</option><option value="Peščena lupljivka">Suillus variegatus</option><option value="Poletni goban">Boletus reticulatus</option><option value="Poljski kukmak">Agaricus campestris</option><option value="Polkrvava sirovka">Lactarius semisanguifluus</option><option value="Pozna livka">Infundibulicybe geotropa</option><option value="Preprosti goban">Suillellus luridus</option><option value="Prstena kolobarnica">Tricholoma terreum</option><option value="Pšenična koprenka">Cortinarius caperatus</option><option value="Rakova golobica">Russula xerampelina</option><option value="Rdeča griva">Ramaria botrytis</option><option value="Rdečebetka">Xerocomellus chrysenteron</option><option value="Rdečerjava mlečnica">Lactarius rufus</option><option value="Rdečeča dežnica">Chlorophyllum rhacodes</option><option value="Rdeči goban">Hortiboletus rubellus</option><option value="Rdečkasta mušnica (Bisernica)">Amanita rubescens</option><option value="Rdečkasti ježek">Hydnum rufescens</option><option value="Rjava lupinarica">Amanita fulva</option><option value="Rjavi turek">Leccinum duriusculum</option><option value="Rjavkasta golobica">Russula mustelina</option><option value="Rjavkasta livka">Clitocybe gibba</option><option value="Rjavoluski kukmak">Agaricus sylvaticus</option><option value="Rumena lisička">Craterellus lutescens</option><option value="Rumeni goban">Neoboletus pseudosulphureus</option><option value="Rumeni ježek">Hydnum repandum</option><option value="Siva lupinarica">Amanita vaginata</option><option value="Siva mušnica">Amanita spissa</option><option value="Sivi goban">Hemileccinum impolitum</option><option value="Sivkasta kolesnica">Lepista luscina</option><option value="Sivorumena mraznica (Štorovka)">Armillaria mellea</option><option value="Sivozelena golobica">Russula aeruginea</option><option value="Sljudnata tintnica">Coprinellus micaceus</option><option value="Sluzava koprenka">Cortinarius collinitus</option><option value="Smrekova sirovka">Lactarius deterrimus</option><option value="Sočna mlečnica">Lactifluus volemus</option><option value="Storžasti luskarin">Strobilomyces strobilaceus</option><option value="Svinjski goban">Suillellus queletii</option><option value="Topolov turek">Leccinum populinum</option><option value="Užitna golobica">Russula vesca</option><option value="Užitna sirovka">Lactarius deliciosus</option><option value="Užitni smrček (Mavrah)">Morchella esculenta</option><option value="Velika tintnica">Coprinus comatus</option><option value="Veliki slinar">Gomphidius glutinosus</option><option value="Vijoličasta bledivka">Laccaria amethystina</option><option value="Vijoličasta kolesnica">Lepista nuda</option><option value="Votlobetna lupljivka">Suillus cavipes</option><option value="Xerocomus subtomentosus">Xerocomus subtomentosus</option><option value="Zelena golobica">Russula virescens</option><option value="Zimska kolobarnica">Tricholoma portentosum</option><option value="Zimska panjevka">Flammulina velutipes</option><option value="Zimska polževka">Hygrophorus hypothejus</option><option value="Zlata griva">Ramaria aurea</option><option value="Zlatolistna golobica">Russula aurea</option><option value="Čokata mušnica">Amanita excelsa</option><option value="Črna mlečnica">Lactarius lignyotus</option><option value="Črna trobenta">Craterellus cornucopioides</option><option value="Črni ded">Leccinum melaneum</option><option value="Črni goban">Boletus aereus</option><option value="Črnikasta golobica">Russula nigricans</option><option value="Črnomekinasta kolobarnica">Tricholoma atrosquamosum</option><option value="Ščitasta rdečelistka">Entoloma clypeatum</option><option value="Žafranasta mlečnica">Lactarius croceus</option><option value="Žafranasti ded">Leccinum crocipodium</option><option value="Žametasti goban">Neoboletus erythropus</option><option value="Žvepleni lepoluknjičar">Laetiporus sulphureus</option></datalist>
-    <p class="gp-sp-count" id="gp-forest-count" hidden></p>
-  </div>
-  <div class="gp-forests">
-    <div class="gp-forest" data-q="dobrovlje  creta bazicna" data-sp="92:90,87:63,10:63,13:63,93:63,2:59,91:59,50:59,34:59,102:59,7:58,33:58,27:39">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">⛰️ Dobrovlje – Čreta</span>
-        <span class="gp-terr">bazicna · 900 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">90/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="bocna  dolinski rob vlazna" data-sp="92:90,87:66,10:66,13:66,93:66,91:60,50:60,34:60,102:60,2:59,33:59,7:58,27:39">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">💧 Bočna – dolinski rob</span>
-        <span class="gp-terr">vlazna · 440 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">90/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="luce  nad dolino  vlazna" data-sp="92:90,7:75,2:69,87:69,10:69,13:69,93:69,91:60,50:60,34:60,102:60,33:60,27:39">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">💧 Luče (nad dolino)</span>
-        <span class="gp-terr">vlazna · 600 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">90/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="zgornji jerovcnik" data-sp="92:90,7:67,2:63,91:58,50:58,34:58,102:58,33:58,87:58,10:58,13:58,93:58,27:52">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Zgornji Jerovčnik</span>
-        <span class="gp-terr"> · 650 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">90/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="mlakarmajk" data-sp="92:90,7:66,2:63,91:58,50:58,34:58,102:58,33:58,87:58,10:58,13:58,93:58,27:52">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Mlakar–Majk</span>
-        <span class="gp-terr"> · 675 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">90/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="riher" data-sp="92:90,7:72,2:66,91:58,50:58,34:58,102:58,33:58,87:58,10:58,13:58,93:58,27:52">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Riher</span>
-        <span class="gp-terr"> · 800 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">90/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="navrsnikpecovsko bazicna" data-sp="92:90,7:67,2:63,91:58,50:58,34:58,102:58,33:58,87:58,10:58,13:58,93:58,27:39">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">⛰️ Navršnik–Pečovsko</span>
-        <span class="gp-terr">bazicna · 900 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">90/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="hom   severno gricevje kisla" data-sp="92:89,87:87,10:87,13:87,93:87,7:69,91:65,50:65,34:65,102:65,33:63,27:60,2:56">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Hom / severno gričevje</span>
-        <span class="gp-terr">kisla · 575 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">89/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="gozdovi nad ljubnim kisla" data-sp="92:88,87:85,10:85,13:85,93:85,7:73,91:65,50:65,34:65,102:65,33:63,27:60,2:60">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Gozdovi nad Ljubnim</span>
-        <span class="gp-terr">kisla · 700 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">88/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="golte bazicna" data-sp="92:88,7:68,87:64,10:64,13:64,93:64,91:58,50:58,34:58,102:58,33:56,2:38,27:37">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">⛰️ Golte</span>
-        <span class="gp-terr">bazicna · 1300 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">88/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="bukovnik  primoz  kisla" data-sp="92:88,7:68,87:67,10:67,13:67,93:67,91:59,50:59,34:59,102:59,27:57,33:56,2:54">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Bukovnik (Primož)</span>
-        <span class="gp-terr">kisla · 750 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">88/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="desmansmrecnik" data-sp="92:88,7:66,91:57,50:57,34:57,102:57,33:56,87:56,10:56,13:56,93:56,27:51,2:41">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Dešman–Smrečnik</span>
-        <span class="gp-terr"> · 925 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">88/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="spodnja kokarca" data-sp="92:87,7:85,87:84,10:84,13:84,93:84,2:72,91:68,50:68,34:68,102:68,33:66,27:54">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Spodnja Kokarca</span>
-        <span class="gp-terr"> · 550 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">87/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="pusto polje  rob gricevja" data-sp="92:87,7:85,87:84,10:84,13:84,93:84,2:71,91:68,50:68,34:68,102:68,33:65,27:54">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Pusto Polje – rob gričevja</span>
-        <span class="gp-terr"> · 430 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">87/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="rovt pod menino" data-sp="92:87,87:84,10:84,13:84,93:84,7:79,2:66,91:62,50:62,34:62,102:62,33:59,27:49">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Rovt pod Menino</span>
-        <span class="gp-terr"> · 600 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">87/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="kumprej" data-sp="2:87,92:77,7:77,91:77,50:77,34:77,102:77,33:75,87:75,10:75,13:75,93:75,27:66">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Kumprej</span>
-        <span class="gp-terr"> · 782 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/auricularia_auricula_judae.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Bezgova uhljevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">87/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="mali lazi" data-sp="92:86,7:66,87:58,10:58,13:58,93:58,91:56,50:56,34:56,102:56,33:52,27:48,2:47">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Mali lazi</span>
-        <span class="gp-terr"> · 575 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">86/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="veliki lazi   kokarca" data-sp="92:86,7:62,91:54,50:54,34:54,102:54,33:50,87:50,10:50,13:50,93:50,27:48,2:47">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Veliki lazi / Kokarca</span>
-        <span class="gp-terr"> · 600 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">86/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="kokarje  severni gozdni rob kisla" data-sp="92:86,7:66,87:58,10:58,13:58,93:58,91:56,50:56,34:56,102:56,27:55,33:52,2:47">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Kokarje – severni gozdni rob</span>
-        <span class="gp-terr">kisla · 525 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">86/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="vrnivsek" data-sp="2:86,92:77,7:77,91:75,50:75,34:75,102:75,87:75,10:75,13:75,93:75,33:73,27:58">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Vrnivšek</span>
-        <span class="gp-terr"> · 875 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/auricularia_auricula_judae.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Bezgova uhljevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">86/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="pahtin kisla" data-sp="92:85,87:66,10:66,13:66,93:66,91:57,50:57,34:57,102:57,27:55,7:54,33:51,2:45">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Pahtin</span>
-        <span class="gp-terr">kisla · 600 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">85/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="prihova  gozdni rob" data-sp="92:85,87:72,10:72,13:72,93:72,91:58,50:58,34:58,102:58,7:54,33:53,27:48,2:45">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Prihova – gozdni rob</span>
-        <span class="gp-terr"> · 485 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">85/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="nazarje  sotocje drete in savinje vlazna" data-sp="92:85,87:79,10:79,13:79,93:79,91:62,50:62,34:62,102:62,7:57,33:56,2:45,27:37">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">💧 Nazarje – sotočje Drete in Savinje</span>
-        <span class="gp-terr">vlazna · 340 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">85/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="spodnje pobrezje  ob savinji vlazna" data-sp="92:85,91:55,50:55,34:55,102:55,7:54,87:53,10:53,13:53,93:53,33:49,2:45,27:36">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">💧 Spodnje Pobrežje – ob Savinji</span>
-        <span class="gp-terr">vlazna · 350 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">85/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="radegunda spodaj kisla" data-sp="92:84,7:83,87:79,10:79,13:79,93:79,91:72,50:72,34:72,102:72,2:69,33:68,27:64">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Radegunda spodaj</span>
-        <span class="gp-terr">kisla · 495 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">84/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="zekovec" data-sp="92:84,7:84,91:79,50:79,34:79,102:79,87:79,10:79,13:79,93:79,2:76,33:75,27:62">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Žekovec</span>
-        <span class="gp-terr"> · 525 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">84/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="radegunda visje bazicna" data-sp="2:84,92:78,7:78,91:78,50:78,34:78,102:78,33:75,87:75,10:75,13:75,93:75,27:47">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">⛰️ Radegunda višje</span>
-        <span class="gp-terr">bazicna · 700 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/auricularia_auricula_judae.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Bezgova uhljevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">84/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="radegunda  golte  spodnji pas" data-sp="2:84,92:78,7:78,91:78,50:78,34:78,102:78,33:75,87:75,10:75,13:75,93:75,27:62">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Radegunda → Golte, spodnji pas</span>
-        <span class="gp-terr"> · 750 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/auricularia_auricula_judae.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Bezgova uhljevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">84/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="ljubenske rastke kisla" data-sp="27:84,92:83,7:83,91:82,50:82,34:82,102:82,2:81,33:80,87:80,10:80,13:80,93:80">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Ljubenske Rastke</span>
-        <span class="gp-terr">kisla · 554 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/craterellus_tubaeformis.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Lijasta lisička</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">84/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="recica ob savinji vlazna" data-sp="92:83,87:83,10:83,13:83,93:83,91:74,50:74,34:74,102:74,33:74,7:69,2:69,27:43">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">💧 Rečica ob Savinji</span>
-        <span class="gp-terr">vlazna · 400 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">83/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="rastocnik kisla" data-sp="92:83,7:83,27:82,91:82,50:82,34:82,102:82,2:81,33:80,87:80,10:80,13:80,93:80">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Rastočnik</span>
-        <span class="gp-terr">kisla · 675 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">83/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="dreta pri gornjem gradu vlazna" data-sp="92:82,91:82,50:82,34:82,102:82,33:80,87:80,10:80,13:80,93:80,7:76,2:73,27:49">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">💧 Dreta pri Gornjem Gradu</span>
-        <span class="gp-terr">vlazna · 430 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">82/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="bistra  pod petelinjekom kisla" data-sp="92:82,87:82,10:82,13:82,93:82,91:76,50:76,34:76,102:76,33:76,7:73,27:68,2:53">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Bistra – pod Petelinjekom</span>
-        <span class="gp-terr">kisla · 1100 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">82/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="krnica  metulj" data-sp="92:82,7:65,2:65,91:50,50:50,34:50,102:50,33:50,87:50,10:50,13:50,93:50,27:45">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Krnica – Metulj</span>
-        <span class="gp-terr"> · 650 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">82/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="skomen" data-sp="2:82,92:77,7:77,87:77,10:77,13:77,93:77,91:75,50:75,34:75,102:75,33:75,27:58">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Škomen</span>
-        <span class="gp-terr"> · 675 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/auricularia_auricula_judae.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Bezgova uhljevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">82/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="bocka trata  orientacijski gozdni pas bazicna" data-sp="2:81,92:76,7:76,91:75,50:75,34:75,102:75,33:72,87:72,10:72,13:72,93:72,27:46">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">⛰️ Bočka trata – orientacijski gozdni pas</span>
-        <span class="gp-terr">bazicna · 900 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/auricularia_auricula_judae.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Bezgova uhljevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">81/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="podvolovljek  mlinar" data-sp="92:81,87:81,10:81,13:81,93:81,2:78,7:76,91:66,50:66,34:66,102:66,33:66,27:52">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Podvolovljek – Mlinar</span>
-        <span class="gp-terr"> · 650 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">81/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="podveza  srednji pas bazicna" data-sp="92:81,2:67,7:66,87:63,10:63,13:63,93:63,91:52,50:52,34:52,102:52,33:52,27:33">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">⛰️ Podveža – srednji pas</span>
-        <span class="gp-terr">bazicna · 825 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">81/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="zavratniktratnik" data-sp="92:81,87:81,10:81,13:81,93:81,2:78,7:74,33:72,91:70,50:70,34:70,102:70,27:54">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Zavratnik–Tratnik</span>
-        <span class="gp-terr"> · 875 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">81/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="tolstovrsnik" data-sp="92:81,2:62,7:55,91:50,50:50,34:50,102:50,33:50,87:50,10:50,13:50,93:50,27:44">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Tolstovršnik</span>
-        <span class="gp-terr"> · 900 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">81/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="solcava  ob savinji vlazna" data-sp="92:81,87:81,10:81,13:81,93:81,2:80,7:76,91:69,50:69,34:69,102:69,33:69,27:41">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">💧 Solčava – ob Savinji</span>
-        <span class="gp-terr">vlazna · 640 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">81/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="smrekovsko pogorje kisla" data-sp="92:80,87:80,10:80,13:80,93:80,7:68,91:60,50:60,34:60,102:60,33:60,27:54,2:48">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Smrekovško pogorje</span>
-        <span class="gp-terr">kisla · 1300 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">80/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="bocna  spodnji gozd proti menini bazicna" data-sp="92:80,87:79,10:79,13:79,93:79,91:78,50:78,34:78,102:78,33:77,7:73,2:71,27:45">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">⛰️ Bočna – spodnji gozd proti Menini</span>
-        <span class="gp-terr">bazicna · 650 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">80/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="brezovci  severno pobocje smrekovca kisla" data-sp="92:80,87:80,10:80,13:80,93:80,7:69,91:61,50:61,34:61,102:61,33:61,27:55,2:48">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Brezovci – severno pobočje Smrekovca</span>
-        <span class="gp-terr">kisla · 1130 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">80/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="vrtacnikov potok   pudgarsko" data-sp="92:80,87:80,10:80,13:80,93:80,7:74,91:67,50:67,34:67,102:67,33:67,2:53,27:52">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Vrtačnikov potok / Pudgarsko</span>
-        <span class="gp-terr"> · 1150 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">80/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="retkovo kisla" data-sp="92:80,7:69,2:65,27:50,91:49,50:49,34:49,102:49,33:47,87:47,10:47,13:47,93:47">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Retkovo</span>
-        <span class="gp-terr">kisla · 800 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">80/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="lenkofrgelj kisla" data-sp="92:80,7:60,2:55,27:50,91:49,50:49,34:49,102:49,33:47,87:47,10:47,13:47,93:47">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Lenko–Frgelj</span>
-        <span class="gp-terr">kisla · 850 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">80/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="vavdnovo bazicna" data-sp="92:80,87:80,10:80,13:80,93:80,2:79,7:75,91:58,50:58,34:58,102:58,33:58,27:34">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">⛰️ Vavdnovo</span>
-        <span class="gp-terr">bazicna · 850 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">80/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="podolseva  vzhodni gozd" data-sp="92:80,7:56,91:49,50:49,34:49,102:49,33:49,87:49,10:49,13:49,93:49,27:43,2:42">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Podolševa – vzhodni gozd</span>
-        <span class="gp-terr"> · 1125 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">80/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="trnovec   nizka  obrecni pas vlazna" data-sp="92:79,87:75,10:75,13:75,93:75,91:68,50:68,34:68,102:68,7:64,33:64,2:53,27:40">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">💧 Trnovec / Nizka – obrečni pas</span>
-        <span class="gp-terr">vlazna · 360 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">79/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="crni vrh pri smrekovcu  gozd nizje kisla" data-sp="92:79,87:78,10:78,13:78,93:78,7:60,91:55,50:55,34:55,102:55,33:55,27:50,2:41">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Črni vrh pri Smrekovcu – gozd nižje</span>
-        <span class="gp-terr">kisla · 1150 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">79/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="atelsko sedlo kisla" data-sp="92:79,87:78,10:78,13:78,93:78,7:65,91:62,50:62,34:62,102:62,33:61,27:55,2:45">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Atelsko sedlo</span>
-        <span class="gp-terr">kisla · 1150 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">79/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="plahojcasibje bazicna" data-sp="92:79,87:78,10:78,13:78,93:78,91:56,50:56,34:56,102:56,33:56,7:55,2:38,27:33">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">⛰️ Plahojca–Šibje</span>
-        <span class="gp-terr">bazicna · 1050 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">79/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="lucka bela  zgornji morenski rob" data-sp="92:79,7:47,91:47,50:47,34:47,102:47,33:47,87:47,10:47,13:47,93:47,27:42,2:38">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Lučka Bela – zgornji morenski rob</span>
-        <span class="gp-terr"> · 1025 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">79/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="vodole" data-sp="92:79,7:77,87:76,10:76,13:76,93:76,91:58,50:58,34:58,102:58,33:56,2:51,27:46">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Vodole</span>
-        <span class="gp-terr"> · 1050 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">79/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="lipni plaz  vulkanski kontakt" data-sp="92:79,87:74,10:74,13:74,93:74,7:60,91:53,50:53,34:53,102:53,33:53,27:42,2:41">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Lipni plaz – vulkanski kontakt</span>
-        <span class="gp-terr"> · 1300 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">79/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="lepenatka  gozd pod vrhom kisla" data-sp="92:78,7:48,27:47,91:47,50:47,34:47,102:47,87:47,10:47,13:47,93:47,33:45,2:37">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Lepenatka – gozd pod vrhom</span>
-        <span class="gp-terr">kisla · 1290 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">78/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="mrzle vode  severna stran komna kisla" data-sp="92:78,7:77,91:77,50:77,34:77,102:77,87:77,10:77,13:77,93:77,33:76,27:68,2:53">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Mrzle vode – severna stran Komna</span>
-        <span class="gp-terr">kisla · 1226 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">78/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="kugovnik kisla" data-sp="92:78,87:78,10:78,13:78,93:78,91:72,50:72,34:72,102:72,33:72,7:71,27:64,2:49">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Kugovnik</span>
-        <span class="gp-terr">kisla · 1233 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">78/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="ramsak pod krnesom kisla" data-sp="92:78,87:78,10:78,13:78,93:78,7:63,91:59,50:59,34:59,102:59,33:59,27:53,2:43">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Ramšak pod Krnesom</span>
-        <span class="gp-terr">kisla · 1300 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">78/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="kolarica  gozdni pas proti komnu kisla" data-sp="92:78,87:77,10:77,13:77,93:77,7:68,91:66,50:66,34:66,102:66,33:66,27:59,2:46">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Kolarica – gozdni pas proti Komnu</span>
-        <span class="gp-terr">kisla · 1328 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">78/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="tracka planina  gozdni rob kisla" data-sp="92:78,87:77,10:77,13:77,93:77,7:69,91:68,50:68,34:68,102:68,33:68,27:61,2:47">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Tračka planina – gozdni rob</span>
-        <span class="gp-terr">kisla · 1200 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">78/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="pocka   robnikova planina kisla" data-sp="92:78,87:76,10:76,13:76,93:76,7:69,91:62,50:62,34:62,102:62,33:60,27:56,2:46">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Počka / Robnikova planina</span>
-        <span class="gp-terr">kisla · 1100 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">78/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="travnik  p1 kisla" data-sp="92:78,87:77,10:77,13:77,93:77,7:68,91:66,50:66,34:66,102:66,33:66,27:59,2:46">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Travnik – P1</span>
-        <span class="gp-terr">kisla · 1200 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">78/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="travnik  p2" data-sp="92:78,87:77,10:77,13:77,93:77,7:64,91:63,50:63,34:63,102:63,33:62,27:49,2:44">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Travnik – P2</span>
-        <span class="gp-terr"> · 1300 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">78/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="kogel bazicna" data-sp="92:78,87:78,10:78,13:78,93:78,7:60,2:58,91:53,50:53,34:53,102:53,33:53,27:31">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">⛰️ Kogel</span>
-        <span class="gp-terr">bazicna · 850 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">78/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="pod planino podvezak bazicna" data-sp="92:78,87:77,10:77,13:77,93:77,7:60,91:58,50:58,34:58,102:58,33:58,2:40,27:34">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">⛰️ Pod planino Podvežak</span>
-        <span class="gp-terr">bazicna · 1350 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">78/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="gozdarska koca  sirsi blok bazicna" data-sp="92:78,87:78,10:78,13:78,93:78,7:77,91:65,50:65,34:65,102:65,33:65,2:54,27:38">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">⛰️ Gozdarska koča – širši blok</span>
-        <span class="gp-terr">bazicna · 1350 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">78/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="lucka bela  spodnja dolina" data-sp="92:78,7:67,2:66,87:59,10:59,13:59,93:59,91:49,50:49,34:49,102:49,33:49,27:42">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Lučka Bela – spodnja dolina</span>
-        <span class="gp-terr"> · 800 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">78/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="ravnedleskovec kontaktni rob" data-sp="92:78,87:52,10:52,13:52,93:52,91:48,50:48,34:48,102:48,7:47,33:47,27:42,2:37">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Ravne–Dleskovec kontaktni rob</span>
-        <span class="gp-terr"> · 1325 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">78/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="sedelce" data-sp="92:78,7:78,87:78,10:78,13:78,93:78,91:73,50:73,34:73,102:73,33:73,2:58,27:56">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Sedelce</span>
-        <span class="gp-terr"> · 1000 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">78/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="bukovnik  grohat" data-sp="92:78,87:78,10:78,13:78,93:78,91:72,50:72,34:72,102:72,33:72,7:71,27:55,2:50">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Bukovnik (Grohat)</span>
-        <span class="gp-terr"> · 1200 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">78/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="grohat  vulkanski kontakt" data-sp="92:78,87:78,10:78,13:78,93:78,91:57,50:57,34:57,102:57,33:57,7:55,27:45,2:40">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Grohat – vulkanski kontakt</span>
-        <span class="gp-terr"> · 1375 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">78/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="dleskovska planota bazicna" data-sp="92:77,87:77,10:77,13:77,93:77,91:54,50:54,34:54,102:54,33:54,2:40,7:38,27:22">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">⛰️ Dleskovška planota</span>
-        <span class="gp-terr">bazicna · 1500 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">77/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="mozirska koca  gozd precej nizje bazicna" data-sp="92:77,87:74,10:74,13:74,93:74,7:66,91:64,50:64,34:64,102:64,33:62,2:41,27:37">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">⛰️ Mozirska koča – gozd precej nižje</span>
-        <span class="gp-terr">bazicna · 1100 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">77/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="creta pri kokarjah" data-sp="92:77,7:77,2:76,87:72,10:72,13:72,93:72,91:70,50:70,34:70,102:70,33:67,27:54">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Čreta pri Kokarjah</span>
-        <span class="gp-terr"> · 636 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">77/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="crnivec  severna stran prelaza kisla" data-sp="92:77,87:66,10:66,13:66,93:66,7:58,91:50,50:50,34:50,102:50,27:46,33:45,2:32">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Črnivec – severna stran prelaza</span>
-        <span class="gp-terr">kisla · 902 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">77/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="kasni vrh  gozd pod vrhom kisla" data-sp="92:77,87:61,10:61,13:61,93:61,7:60,91:49,50:49,34:49,102:49,33:48,27:47,2:40">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Kašni vrh – gozd pod vrhom</span>
-        <span class="gp-terr">kisla · 1175 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">77/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="kramarica  vzhodno pobocje smrekovca kisla" data-sp="92:77,7:77,91:77,50:77,34:77,102:77,27:76,33:75,87:75,10:75,13:75,93:75,2:53">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Kramarica – vzhodno pobočje Smrekovca</span>
-        <span class="gp-terr">kisla · 1140 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">77/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="atelsek" data-sp="92:77,7:77,87:75,10:75,13:75,93:75,91:73,50:73,34:73,102:73,33:71,2:59,27:56">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Atelšek</span>
-        <span class="gp-terr"> · 950 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">77/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="kozlova planina  gozd spodaj kisla" data-sp="92:77,7:77,91:76,50:76,34:76,102:76,33:75,87:75,10:75,13:75,93:75,27:67,2:61">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Kozlova planina – gozd spodaj</span>
-        <span class="gp-terr">kisla · 1025 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">77/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="pod smrekovcem  juzni gozd" data-sp="92:77,87:74,10:74,13:74,93:74,7:73,91:64,50:64,34:64,102:64,33:61,27:49,2:47">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Pod Smrekovcem, južni gozd</span>
-        <span class="gp-terr"> · 1225 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">77/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="planina ravne  gozd pod planino bazicna" data-sp="92:77,87:77,10:77,13:77,93:77,91:61,50:61,34:61,102:61,33:61,7:60,2:42,27:35">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">⛰️ Planina Ravne – gozd pod planino</span>
-        <span class="gp-terr">bazicna · 1350 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">77/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="pod loko   juzna raduha bazicna" data-sp="92:77,87:77,10:77,13:77,93:77,7:67,91:57,50:57,34:57,102:57,33:57,2:48,27:33">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">⛰️ Pod Loko / južna Raduha</span>
-        <span class="gp-terr">bazicna · 1250 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">77/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="rozni vrh  gozd pod vrhom" data-sp="92:77,87:77,10:77,13:77,93:77,7:57,33:54,91:53,50:53,34:53,102:53,27:41,2:41">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Rožni vrh – gozd pod vrhom</span>
-        <span class="gp-terr"> · 1300 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">77/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="huda gosa   spodnji rozni vrh" data-sp="92:77,91:77,50:77,34:77,102:77,33:77,87:77,10:77,13:77,93:77,7:74,27:59,2:55">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Huda goša / spodnji Rožni vrh</span>
-        <span class="gp-terr"> · 1125 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">77/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="podolseva  sv  duh kisla" data-sp="92:77,87:76,10:76,13:76,93:76,91:71,50:71,34:71,102:71,7:70,33:70,27:63,2:48">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Podolševa – Sv. Duh</span>
-        <span class="gp-terr">kisla · 1200 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">77/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="podolseva  zahodni gozd kisla" data-sp="92:77,87:76,10:76,13:76,93:76,91:70,50:70,34:70,102:70,7:69,33:69,27:62,2:47">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Podolševa – zahodni gozd</span>
-        <span class="gp-terr">kisla · 1175 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">77/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="grohat  spodnji gozd" data-sp="92:77,87:77,10:77,13:77,93:77,7:75,91:67,50:67,34:67,102:67,33:67,2:54,27:51">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Grohat – spodnji gozd</span>
-        <span class="gp-terr"> · 1250 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">77/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="menina  severni srednji pas" data-sp="92:76,7:76,91:72,50:72,34:72,102:72,87:72,10:72,13:72,93:72,33:69,2:57,27:55">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Menina – severni srednji pas</span>
-        <span class="gp-terr"> · 1025 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">76/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="menina planina bazicna" data-sp="92:75,87:72,10:72,13:72,93:72,91:49,50:49,34:49,102:49,33:47,7:40,2:33,27:20">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">⛰️ Menina planina</span>
-        <span class="gp-terr">bazicna · 1453 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">75/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="pocivavnikkorte bazicna" data-sp="92:75,7:75,91:74,50:74,34:74,102:74,33:71,87:71,10:71,13:71,93:71,2:67,27:43">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">⛰️ Počivavnik–Korte</span>
-        <span class="gp-terr">bazicna · 900 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">75/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="menina  visoki gozd pod domom bazicna" data-sp="92:75,87:72,10:72,13:72,93:72,7:57,91:49,50:49,34:49,102:49,33:47,2:33,27:29">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">⛰️ Menina – visoki gozd pod domom</span>
-        <span class="gp-terr">bazicna · 1325 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">75/100</span><span class="lvl">Odlično</span></div>
-    </div>
-    <div class="gp-forest" data-q="golte  vzhodni gozdni pas bazicna" data-sp="92:74,91:73,50:73,34:73,102:73,7:71,33:69,87:69,10:69,13:69,93:69,27:44,2:43">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">⛰️ Golte, vzhodni gozdni pas</span>
-        <span class="gp-terr">bazicna · 1100 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">74/100</span><span class="lvl">Dobro</span></div>
-    </div>
-    <div class="gp-forest" data-q="dom na creti  gozdni rob bazicna" data-sp="92:74,7:73,91:69,50:69,34:69,102:69,87:69,10:69,13:69,93:69,2:64,33:64,27:39">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">⛰️ Dom na Čreti – gozdni rob</span>
-        <span class="gp-terr">bazicna · 876 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">74/100</span><span class="lvl">Dobro</span></div>
-    </div>
-    <div class="gp-forest" data-q="creta  keratofirni pas kisla" data-sp="92:74,7:72,87:69,10:69,13:69,93:69,91:67,50:67,34:67,102:67,2:62,33:62,27:59">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Čreta – keratofirni pas</span>
-        <span class="gp-terr">kisla · 900 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">74/100</span><span class="lvl">Dobro</span></div>
-    </div>
-    <div class="gp-forest" data-q="biba planina  spodnji gozd" data-sp="92:73,87:68,10:68,13:68,93:68,7:59,91:55,50:55,34:55,102:55,33:51,27:42,2:33">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🌲 Biba planina – spodnji gozd</span>
-        <span class="gp-terr"> · 1225 m</span>
-        <span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span>
-      </div>
-      <div class="gp-forest-pct gp-pct-hi"><span class="n">73/100</span><span class="lvl">Dobro</span></div>
-    </div>
-    <div class="gp-forest gp-forest-prot">
-      <div class="gp-forest-info">
-        <span class="gp-forest-nm">🔒 Logarska dolina, Robanov kot, Komen (Smrekovec), Odcep Matkov kot, Matkov kot – notranji dolinski rob, Začetek Logarske doline, Srednja Logarska dolina, Začetek Robanovega kota, Srednji Robanov kot</span>
-        <span class="gp-terr">zaščiteno</span>
-        <span class="gp-forest-sp">Preveri omejitve nabiranja</span>
-      </div>
-    </div>
   </div>
   <a class="back-link" href="/gobarska-napoved/">← Nazaj na gobarsko napoved</a>
   <nav class="gp-bottomnav" aria-label="Glavna navigacija">
@@ -1906,7 +1789,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       visible.sort(function(a,b){ return b._spVal-a._spVal; });
       visible.forEach(function(c){
         wrap.appendChild(c);
-        matchLabel(c).textContent="🍄 "+spName+": "+c._spVal+"/100";
+        matchLabel(c).textContent=spName+": "+c._spVal+"/100";
       });
     } else {
       cards.slice().sort(function(a,b){ return a.dataset.order-b.dataset.order; })
@@ -2075,12 +1958,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   loadList();
 })();
 </script>
-  </main>
-  <footer class="site-foot">
+</main>
+  <footer class="site-foot" id="noga">
     <span>© 2026 Meteorec · Rečica ob Savinji</span>
     <span><a href="/">Vreme v živo</a> · <a href="/blog/">Blog</a> · <a href="/vreme/">Arhiv</a> · <a href="/vreme/mesec/">Po mesecih</a> · <a href="/podatki/">Podatki</a> · <a href="/vreme-recica-ob-savinji/">Vreme Rečica ob Savinji</a> · <a href="/vreme-zgornja-savinjska-dolina/">Vreme Zgornja Savinjska dolina</a> · <a href="/tocnost-napovedi/">Točnost napovedi</a></span>
   </footer>
 </div>
 <nav class="app-bottomnav" aria-label="Glavna navigacija"><a href="/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11 12 4l8 7v7a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-7Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>Domov</a><a href="/klima/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13 4.5a1.5 1.5 0 0 0-3 0v9.6a3.5 3.5 0 1 0 3 0V4.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="11.5" cy="17.5" r="1.3" fill="currentColor"/></svg></span>Klima</a><a href="/rekord/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 4h10v4a5 5 0 0 1-5 5 5 5 0 0 1-5-5V4Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M5 5H3v2a3 3 0 0 0 3 3M19 5h2v2a3 3 0 0 1-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M10 13.5v2.5h4v-2.5M8.5 20h7l-1-2.5h-5L8.5 20Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>Rekordi</a><a href="/trendi/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 16.5 10 10l3.5 3.5L20 6.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 6.5H20v5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Trendi</a><a href="/blog/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H17a2 2 0 0 1 2 2v14.5a.5.5 0 0 1-.7.46L15 18.5H6.5A1.5 1.5 0 0 1 5 17V4.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="8" y1="8" x2="15" y2="8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><line x1="8" y1="11.5" x2="13" y2="11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>Blog</a><a href="/vreme/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3.5" y="5" width="17" height="4" rx="1" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 9.5V18a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V9.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="10" y1="13" x2="14" y2="13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>Arhiv</a><a href="/gobarska-napoved/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11.5C4 7.36 7.58 4 12 4s8 3.36 8 7.5c0 .83-.9 1.5-2 1.5H6c-1.1 0-2-.67-2-1.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 13v3.7a2.5 2.5 0 0 0 5 0V13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Gobe</a><a href="/o-postaji.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="8.25" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="8.3" r="1" fill="currentColor"/><line x1="12" y1="11" x2="12" y2="16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>O postaji</a></nav>
+<script src="/okvir/okvir.js?v=db84b6e0" defer></script>
 </body>
 </html>

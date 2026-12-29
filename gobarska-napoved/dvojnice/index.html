@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sl">
+<html lang="sl" class="okvir gobe" data-theme="dark">
 <head>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N2B38HHG');</script>
@@ -59,26 +59,9 @@
   @keyframes gp-vt-out{to{opacity:0;transform:translateY(-6px)}}
   @keyframes gp-vt-in{from{opacity:0;transform:translateY(6px)}}
 }
-.gp-topbar{view-transition-name:gp-topbar}
 .gp-bottomnav{view-transition-name:gp-bottomnav}
-/* Earthy sub-theme for this landing page only — scoped to .wrap so it never
-   leaks into the shared header/footer markup used by other generated pages.
-   CSS custom properties resolve by inheritance (nearest ancestor that sets
-   them), so this wins regardless of stylesheet load order. */
-/* Set on body (the shared ancestor of both #bg's ambient blobs and .wrap's
-   content) so the whole page — including the drifting background glows,
-   which were still blue/purple/cyan — moves to a warm brown/green earthy
-   palette. Complementary pairing: warm amber-brown base + forest-green
-   accent sit roughly opposite on the wheel, so they read as "forest at
-   dusk" instead of clashing. */
+/* Barvi obeh tem sta v okvir/gobe.css. */
 body{
-  --blue:#6fae55; --cyan:#c17f3e; --muted:#a9a08c;
-  --bg:#0b0906;
-  --card-bg:rgba(19,15,11,.94);
-  --stn-bg:rgba(111,174,85,.16); --stn-border:rgba(111,174,85,.45);
-  --fc-today-bg:rgba(193,127,62,.14); --fc-today-border:rgba(193,127,62,.35);
-  --blob-1:rgba(201,150,80,.20); --blob-2:rgba(111,174,85,.16);
-  --blob-3:rgba(140,168,90,.13); --blob-4:rgba(180,110,70,.11);
   /* Bottom nav's own rendered height (icon+label+padding, measured ~3.65rem)
      with a little headroom — single source of truth shared by the nav's
      own box and the page's bottom padding compensation below, so the two
@@ -103,70 +86,6 @@ body{
   --gp-fs-lg:1.35rem; --gp-fs-xl:1.9rem; --gp-fs-display:2.7rem;
   --gp-r-control:.625rem; --gp-r-card:.875rem; --gp-r-panel:1.125rem; --gp-r-pill:999px;
 }
-/* Hero (prenova 15. 10. 2026, PDF »Vizualna prenova«): temno gozdna podlaga
-   #183B2C brez fotografije, ki bi potisnila podatke pod pregib; listna zelena
-   #78A95F samo za primarni gumb. Barve ravni indeksa (level_color) ostanejo
-   iste kot po vsej strani — ista semantika povsod, vedno z besedno oznako. */
-.gp-hero{position:relative;border:1px solid rgba(120,169,95,.38);border-radius:18px;
-  padding:1.4rem;margin:.6rem 0 .8rem;box-shadow:var(--card-shadow);color:#E9F0E4;scroll-margin-top:6.5rem;
-  background:linear-gradient(165deg,#1d4634 0%,#183B2C 55%,#122e22 100%)}
-.gp-hero a{color:inherit}
-.gp-hero-top{display:flex;align-items:center;gap:1.2rem}
-.gp-gauge-wrap{position:relative;width:132px;height:132px;flex:0 0 auto}
-/* No width/height attrs on the <svg> itself — those are fixed pixel values
-   that ignore .gp-gauge-wrap's own size, so the ring silently overflowed its
-   104px mobile box (still rendering at its old 132px intrinsic size) while
-   the number, correctly scoped via inset:0, stayed centered on the real
-   (smaller) box. Filling 100% here keeps the ring locked to whatever size
-   the wrapper actually is at every breakpoint. */
-.gp-ring{display:block;width:100%;height:100%}
-.gp-ring-bg{fill:none;stroke:rgba(233,240,228,.14);stroke-width:11}
-.gp-ring-fg{fill:none;stroke-width:11;stroke-linecap:round;transform:rotate(-90deg);transform-origin:64px 64px}
-/* /100 pod številko (ne ob njej): vsak sosednji zapis je na eni strani
-   daljši, zato obe vrstici centriramo vsako zase. */
-.gp-gauge-num{position:absolute;inset:0;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;line-height:1}
-.gp-gauge-num .num{font-size:var(--gp-fs-display);font-weight:800;color:#E9F0E4}
-.gp-gauge-num small{display:block;margin-top:.15rem;font-size:var(--gp-fs-sm);color:#b9c9b0;font-weight:600}
-.gp-hero-body{flex:1;min-width:0}
-.gp-hero-kicker{font-size:var(--gp-fs-xs);text-transform:uppercase;letter-spacing:.06em;color:#b9c9b0;margin-bottom:.8rem}
-.gp-hero-lvl{font-size:var(--gp-fs-xl);font-weight:800;line-height:1.1;margin:.1rem 0 .45rem}
-.gp-hero-trend{display:flex;align-items:center;flex-wrap:wrap;gap:.2rem .6rem;margin:0 0 .45rem}
-.gp-hero-delta{font-size:.88rem;font-weight:700;color:#d3dfcb;font-variant-numeric:tabular-nums}
-.gp-hero-spark .gp-spark{width:84px;height:22px}
-.gp-hero-fresh{font-size:.82rem;color:#b9c9b0;margin-top:.8rem}
-.gp-hero-fresh.stale{color:#E5B861;font-weight:600}
-/* Najboljši teren: svoja kartica, da se dve številki (postaja proti
-   najboljšemu območju) ne berete kot ena. */
-.gp-hero-best-card{background:rgba(233,240,228,.08);border:1px solid rgba(233,240,228,.16);border-radius:14px;
-  padding:.85rem 1rem;margin:.8rem 0 1rem}
-.gp-hero-best-label{display:flex;align-items:center;gap:.4rem;font-size:var(--gp-fs-xs);text-transform:uppercase;
-  letter-spacing:.06em;color:#b9c9b0}
-.gp-hero-best-ic svg{display:block;width:1.15rem;height:1.15rem;color:#78A95F}
-.gp-hero-best-row{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
-  flex-wrap:wrap;margin-top:.3rem}
-.gp-hero-best-name{font-size:1.1rem;font-weight:700}
-.gp-hero-best-pct{display:inline-block;font-weight:700;font-size:.85rem;padding:.1rem .55rem;
-  border-radius:8px;font-variant-numeric:tabular-nums}
-.gp-hero-best-meta{font-size:.82rem;color:#b9c9b0;margin-top:.25rem}
-/* En primarni gumb; bližnjici sta mirnejši (obroba, brez polnila). */
-.gp-hero .gp-cta-primary{display:flex;width:100%;box-sizing:border-box;min-height:3.1rem;margin-top:0;
-  background:#78A95F;color:#0f2218;border-radius:14px;font-size:1rem;text-align:center}
-.gp-hero .gp-cta-primary:hover{background:#8bbb72}
-.gp-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.7rem}
-.gp-shortcut{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:3rem;
-  padding:.4rem .6rem;border-radius:14px;border:1px solid rgba(233,240,228,.28);
-  font-weight:600;font-size:.9rem;line-height:1.2;text-align:center;text-decoration:none}
-.gp-shortcut:hover{border-color:#78A95F}
-.gp-shortcut-ic svg{display:block;width:1.35rem;height:1.35rem}
-.gp-hero-access{font-size:.84rem;line-height:1.45;color:#d3dfcb;margin:.85rem 0 0}
-.gp-hero-links{display:flex;flex-wrap:wrap;gap:0 1.2rem;margin-top:.5rem;font-size:.88rem}
-.gp-hero-links a,.gp-linkbtn{display:inline-flex;align-items:center;min-height:2.75rem;padding:0;
-  background:none;border:0;font:inherit;font-size:.88rem;color:#cfe0c4;text-decoration:underline;
-  text-underline-offset:3px;cursor:pointer}
-.gp-hero-note{color:#b9c9b0;font-size:.82rem;line-height:1.55;margin-top:.3rem;
-  border-top:1px solid rgba(233,240,228,.12);padding-top:.7rem}
-.gp-hero-note a{color:#cfe0c4}
 /* Lepljiva navigacija po razdelkih: nizka, vodoravno drsi, brez spodnje
    fiksne vrstice. Na telefonu se prilepi pod zgornjo vrstico (3rem). */
 .gp-secnav{position:sticky;top:0;z-index:50;display:flex;gap:.45rem;overflow-x:auto;scrollbar-width:none;
@@ -186,7 +105,7 @@ body{
 .gp-top-sp-ph{position:relative;flex:0 0 3.6rem;width:3.6rem;height:3.6rem;border-radius:12px;overflow:hidden;
   background:rgba(120,169,95,.16)}
 .gp-top-sp-ph img{display:block;width:100%;height:100%;object-fit:cover}
-.gp-top-sp-ph.ph::after{content:"🍄";display:grid;place-items:center;width:100%;height:100%;font-size:1.5rem}
+.gp-top-sp-ph.ph::after{content:"<i class=gi-goba></i>";display:grid;place-items:center;width:100%;height:100%;font-size:1.5rem}
 .gp-top-sp-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:.1rem}
 .gp-top-sp-nm{font-weight:700;line-height:1.25}
 .gp-top-sp-lat{font-size:.78rem;color:var(--muted);font-style:italic;white-space:nowrap;overflow:hidden;
@@ -218,7 +137,7 @@ body{
 .gp-forest-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:.15rem}
 .gp-forest-nm{font-weight:700;font-size:1.02rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gp-forest-sp{font-size:.8rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-/* Small per-species photo instead of a generic 🍄 in front of every name —
+/* Small per-species photo instead of a generic <i class=gi-goba></i> in front of every name —
    same graceful onerror→emoji fallback as the bigger photo spots (baza-vrst
    cards, "Zakaj?" explain cards) for species without a photo yet. */
 .gp-sp-ic{width:1.15rem;height:1.15rem;border-radius:50%;object-fit:cover;flex:0 0 auto;
@@ -714,12 +633,6 @@ body .app-bottomnav{display:none}
 /* ── Bottom nav (mobile, app-style) — hidden on desktop, where the
    mreža .gp-feat already covers cross-page navigation ── */
 .gp-bottomnav{display:none}
-/* ── Top App Bar (mobile, Material 3 "small top app bar") — a NEW element
-   scoped to this page only, not a rework of the shared .site-head used by
-   every other generated page. It tells a user mid-scroll which of the
-   gobarska-napoved/ pages they're on
-   and has a 1-tap way back, without us touching the site-wide header. ── */
-.gp-topbar{display:none}
 @media (max-width:760px){
   /* body .wrap (not .wrap) — blog.css's own unconditional .wrap{padding:2rem 0 4rem}
      loads after this inline stylesheet and would otherwise win the tie on
@@ -728,19 +641,8 @@ body .app-bottomnav{display:none}
      Bottom compensation = the nav's own height (--gp-bnh) + the device's
      safe-area inset, so content can always be scrolled clear of the fixed
      bar regardless of how tall that inset actually is on a given phone. */
-  body .wrap{padding-bottom:calc(var(--gp-bnh) + env(safe-area-inset-bottom) + 1rem);padding-top:3.5rem}
-  .gp-secnav{top:3rem}
-  .gp-topbar{display:flex;position:fixed;left:0;right:0;top:0;z-index:55;height:3rem;
-    align-items:center;gap:.5rem;padding:0 .5rem;background:var(--card-bg);
-    backdrop-filter:blur(10px);border-bottom:1px solid var(--card-border)}
-  .gp-topbar-back{flex:0 0 auto;width:2.2rem;height:2.2rem;display:flex;align-items:center;
-    justify-content:center;font-size:1.4rem;color:var(--text);text-decoration:none;border-radius:50%}
-  .gp-topbar-back:active{background:var(--badge-bg)}
-  .gp-topbar-brand{font-size:1.2rem}
-  .gp-topbar-title{flex:1;font-weight:700;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .gp-topbar-action{flex:0 0 auto;width:2.2rem;height:2.2rem;display:flex;align-items:center;
-    justify-content:center;font-size:1.1rem;text-decoration:none;border-radius:50%;background:var(--badge-bg)}
-  /* z-index:70 — the highest layer on the page (topbar 55, SOS FAB/panel 60)
+  body .wrap{padding-bottom:calc(var(--gp-bnh) + env(safe-area-inset-bottom) + 1rem)}
+  /* z-index:70 — the highest layer on the page (SOS FAB/panel 60)
      so the bottom nav always stays on top of everything else, never gets
      covered by other fixed/sticky elements. */
   .gp-bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;
@@ -769,18 +671,6 @@ body .app-bottomnav{display:none}
     box-shadow:0 3px 12px rgba(109,40,217,.55);border:3px solid var(--bg)}
   .gp-bottomnav a.hl .ic svg{width:1.45rem;height:1.45rem}
   .gp-bottomnav a.hl.active .ic{transform:none}
-  /* Bottom-right is now owned by the bottom nav; move SOS out of the hero's
-     way rather than shrink its tap target to squeeze both in. Shifted a
-     further 3.5rem down from its old top:5.7rem to clear the new top bar. */
-  .gp-sos-fab{top:9.2rem;bottom:auto;right:.8rem;width:2.75rem;height:2.75rem;font-size:1.15rem}
-  .gp-sos-panel{top:12.3rem;bottom:auto;right:.8rem}
-  /* The free forest list is single-column here too (see the 560px rule
-     below), so its % badge sits in that same right-hand strip the fixed
-     SOS button occupies while scrolling past — same channel the premium
-     rows already reserve, just scoped to mobile since the free list's
-     multi-column desktop grid shouldn't lose width to a badge SOS never
-     overlaps there. */
-  .gp-forest{padding-right:3.4rem}
 }
 
 /* ── Interaktivni zemljevid (Leaflet, lazy-load ob kliku) ── */
@@ -870,12 +760,6 @@ body .app-bottomnav{display:none}
 /* ── Mobilne prilagoditve ── */
 @media (max-width:560px){
   .gp-h2{margin-top:2rem;font-size:1.18rem}
-  /* Hero: gauge in besedilo naj bosta poravnana levo, ne razpotegnjena. */
-  .gp-hero{padding:1.1rem}
-  .gp-hero-top{gap:.9rem}
-  .gp-gauge-wrap{width:104px;height:104px}
-  .gp-gauge-num .num{font-size:2.1rem}
-  .gp-hero-lvl{font-size:1.55rem}
   /* Kartice v enem stolpcu z malenkost večjim razmikom, da "dihajo". */
   .gp-forests,.gp-vs-grid,.gp-terrmap{grid-template-columns:1fr;gap:.7rem}
   /* Pregled zmožnosti ostane v dveh stolpcih — dvanajst kartic v enem stolpcu
@@ -889,7 +773,6 @@ body .app-bottomnav{display:none}
   .gp-feat-title{font-size:.88rem}
   .gp-feat-sub{display:none}
   .gp-feat-badge{top:.55rem;right:.55rem;font-size:.55rem}
-  .gp-hero-note{font-size:.82rem}
   .gp-pricing{grid-template-columns:1fr}
   /* CTA gumbi naj bodo polne širine za lažji dotik. */
   .gp-lockbar .gp-cta,.gp-plan .gp-cta{width:100%;text-align:center}
@@ -980,9 +863,14 @@ body .app-bottomnav{display:none}
   border-radius:var(--gp-r-pill);padding:.2rem .6rem;color:var(--text)}
 @media(max-width:600px){.gp-val-row{grid-template-columns:1fr}}
 </style>
+<script src="/okvir/zacni.js?v=bc06e2f9"></script>
+<link rel="preload" href="/fonts/Inter-latin-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Inter-sl-normal-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css?v=c490d62a">
 <link rel="stylesheet" href="/blog/blog.css?v=38d95cf0">
 <link rel="stylesheet" href="/vreme/vreme.css?v=f1d1e0ef">
+<link rel="stylesheet" href="/okvir/okvir.css?v=900a9742">
+<link rel="stylesheet" href="/okvir/gobe.css?v=33b5b394">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Preskoči na vsebino</a>
@@ -990,52 +878,38 @@ body .app-bottomnav{display:none}
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N2B38HHG"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-<div id="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="blob b5"></div></div>
 <div class="wrap">
-  <header class="site-head">
-    <a class="brand" href="/">
-      <img class="brand-logo" src="/logo.svg" alt="" width="42" height="42">
-      <span class="brand-name">Meteo<em>rec</em></span>
-    </a>
-    <nav class="site-nav">
-      <a href="/">Vreme v živo</a>
-      <a href="/blog/">Blog</a>
-      <a href="/vreme/">Arhiv</a>
-    </nav>
+  <header class="ok-glava">
+    <div class="ok-gl1">
+      <a class="ok-znak" href="/gobarska-napoved/"><img src="/gobarska-napoved/logo-gobar.svg" alt="" width="46" height="46"><span>Meteo<em>Gobar</em></span></a>
+      <details class="ok-meni"><summary><svg class="ok-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg><span>Meni</span></summary><div class="ok-meni-s"><a href="/blog/">Blog</a><a href="/vreme/">Arhiv</a><a href="/o-postaji.html">O postaji</a></div></details>
+      <a class="ok-gumb o ok-izd" href="/" title="Meteorec: vreme v Rečici ob Savinji" aria-label="Meteorec: vreme v Rečici ob Savinji"><img src="/logo.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="https://crnivec.si/" title="Črnivec: razmere na prelazu" aria-label="Črnivec: razmere na prelazu"><img src="/crnivec-brand/favicon.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="/zima/" title="MeteoZima: zimsko vreme" aria-label="MeteoZima: zimsko vreme"><img src="/zima/logo-zima.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="/snegofili/" title="Snegofili: sneg po Alpah" aria-label="Snegofili: sneg po Alpah"><img src="/snegofili/brand/favicon.svg" alt="" width="24" height="24"></a>
+      <button type="button" class="ok-gumb o" id="theme-btn" title="Preklopi temo" aria-label="Preklopi temo"><svg class="ok-ic ok-sonce" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="ok-ic ok-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+    <nav class="tab-nav-wrap" aria-label="Razdelki strani" data-razdelek=""><div class="tab-cap"><a href="/">Zdaj</a><a href="/#tab-forecast2">Napoved</a><a href="/#tab-storm">Nevihte</a><a id="tab-vse" class="active" href="#noga">Vse<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a></div><div class="tab-nav" id="tab-nav"><a class="tab-btn" href="/">Zdaj</a><a class="tab-btn" href="/#tab-forecast2">Napoved<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/#tab-mtr">MTR</a><a class="tab-btn" href="/nevihte/">Nevihte<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/vreme-zgornja-savinjska-dolina/">Kraji<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/sezona/">Okolje<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/podatki/">Podatki<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/sola/">Skupnost<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a></div></nav>
   </header>
-  <main id="main-content">
-<script>(function(){
-  var img=document.querySelector(".site-head .brand-logo");
-  var nm=document.querySelector(".site-head .brand-name");
-  if(img){img.src="/gobarska-napoved/logo-gobar.svg";img.alt="MeteoGobar";}
-  if(nm){nm.innerHTML="Meteo<em>Gobar</em>";}
-})();</script>
-  <div class="gp-topbar"><a class="gp-topbar-back" href="/gobarska-napoved/" aria-label="Nazaj">‹</a><span class="gp-topbar-title">Nevarne dvojnice</span><a class="gp-topbar-action" href="/gobarska-napoved/#premium" aria-label="AI prepoznava gobe">🔍</a></div>
-  <nav class="crumbs" aria-label="Drobtine">
+<main id="main-content">
+<div class="ok-vrh sam">
+<nav class="crumbs" aria-label="Drobtine">
     <a href="/">Meteorec</a> › <a href="/gobarska-napoved/">Gobarska napoved</a> › <span aria-current="page">Nevarne dvojnice</span>
   </nav>
-  <div class="stn-badge"><span></span> IREICA1 · Rečica ob Savinji</div>
-  <h1 class="page-title">Nevarne dvojnice gob — primerjava s fotografijami</h1>
-  <figure class="gp-photo-card">
-    <img src="/gobarska-napoved/img/foto/sluzavka-portret.webp" fetchpriority="high" width="640" height="853"
-      alt="Avtorski makro posnetek sluzavke v gozdu">
-    <figcaption>📷 Avtorski makro posnetek — tudi navidez podobne gobe znajo biti povsem različne vrste</figcaption>
-  </figure>
+<h1>Nevarne dvojnice gob — primerjava s fotografijami</h1>
+</div>
   <p class="post-meta">Užitna vrsta ob vrsti, s katero jo je mogoče zamenjati, s ključno razliko za varno ločevanje. Dvojnica je pri večini parov strupena ali neužitna, ponekod pa prav tako užitna — oznaka pri njej pove, za kaj gre. <strong>Ob dvomu gobe nikoli ne uživaj.</strong></p>
-  <p class="archive-intro">👉 <a href="/gobarska-napoved/strupene-gobe/">Vodnik po smrtno strupenih gobah</a></p>
+  <p class="archive-intro"><a href="/gobarska-napoved/strupene-gobe/">Vodnik po smrtno strupenih gobah</a></p>
   <div class="gp-vs-grid">
     <div class="gp-vs-card">
       <div class="gp-vs-pair">
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/russula_cyanoxantha.jpg" alt="Modrikasta golobica" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🍄'}))"></div>
-          <div class="gp-vs-name">✅ Modrikasta golobica</div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))"></div>
+          <div class="gp-vs-name"><i class=gi-kljukica></i> Modrikasta golobica</div>
           <div class="gp-vs-lat">Russula cyanoxantha</div>
         </div>
         <div class="gp-vs-x">VS</div>
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/zelena-musnica.jpg" alt="Zelena mušnica" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'☠️'}))"></div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-strup'}))"></div>
           <div class="gp-vs-name">Zelena mušnica</div>
           <div class="gp-vs-lat">Amanita phalloides</div>
           <span class="gp-badge e-death">Smrtno strupena</span>
@@ -1047,14 +921,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="gp-vs-pair">
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/russula_virescens.jpg" alt="Zelena golobica" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🍄'}))"></div>
-          <div class="gp-vs-name">✅ Zelena golobica</div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))"></div>
+          <div class="gp-vs-name"><i class=gi-kljukica></i> Zelena golobica</div>
           <div class="gp-vs-lat">Russula virescens</div>
         </div>
         <div class="gp-vs-x">VS</div>
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/zelena-musnica.jpg" alt="Zelena mušnica" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'☠️'}))"></div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-strup'}))"></div>
           <div class="gp-vs-name">Zelena mušnica</div>
           <div class="gp-vs-lat">Amanita phalloides</div>
           <span class="gp-badge e-death">Smrtno strupena</span>
@@ -1066,14 +940,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="gp-vs-pair">
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/flammulina_velutipes.jpg" alt="Zimska panjevka" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🍄'}))"></div>
-          <div class="gp-vs-name">✅ Zimska panjevka</div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))"></div>
+          <div class="gp-vs-name"><i class=gi-kljukica></i> Zimska panjevka</div>
           <div class="gp-vs-lat">Flammulina velutipes</div>
         </div>
         <div class="gp-vs-x">VS</div>
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/strupena-galerina.jpg" alt="Strupena galerina" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'☠️'}))"></div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-strup'}))"></div>
           <div class="gp-vs-name">Strupena galerina</div>
           <div class="gp-vs-lat">Galerina marginata</div>
           <span class="gp-badge e-death">Smrtno strupena</span>
@@ -1085,14 +959,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="gp-vs-pair">
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/amanita_rubescens.jpg" alt="Rdečkasta mušnica (Bisernica)" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🍄'}))"></div>
-          <div class="gp-vs-name">✅ Rdečkasta mušnica (Bisernica)</div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))"></div>
+          <div class="gp-vs-name"><i class=gi-kljukica></i> Rdečkasta mušnica (Bisernica)</div>
           <div class="gp-vs-lat">Amanita rubescens</div>
         </div>
         <div class="gp-vs-x">VS</div>
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/panterjeva-musnica.jpg" alt="Panterjeva mušnica" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'☠️'}))"></div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-strup'}))"></div>
           <div class="gp-vs-name">Panterjeva mušnica</div>
           <div class="gp-vs-lat">Amanita pantherina</div>
           <span class="gp-badge e-tox2">Zelo strupena</span>
@@ -1104,14 +978,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="gp-vs-pair">
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/morchella_esculenta.jpg" alt="Užitni smrček (Mavrah)" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🍄'}))"></div>
-          <div class="gp-vs-name">✅ Užitni smrček (Mavrah)</div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))"></div>
+          <div class="gp-vs-name"><i class=gi-kljukica></i> Užitni smrček (Mavrah)</div>
           <div class="gp-vs-lat">Morchella esculenta</div>
         </div>
         <div class="gp-vs-x">VS</div>
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/pomladanski-hrcek.jpg" alt="Pomladanski hrček" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'☠️'}))"></div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-strup'}))"></div>
           <div class="gp-vs-name">Pomladanski hrček</div>
           <div class="gp-vs-lat">Gyromitra esculenta</div>
           <span class="gp-badge e-tox2">Zelo strupena</span>
@@ -1123,14 +997,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="gp-vs-pair">
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/morchella_elata.jpg" alt="Koničasti smrček" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🍄'}))"></div>
-          <div class="gp-vs-name">✅ Koničasti smrček</div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))"></div>
+          <div class="gp-vs-name"><i class=gi-kljukica></i> Koničasti smrček</div>
           <div class="gp-vs-lat">Morchella elata</div>
         </div>
         <div class="gp-vs-x">VS</div>
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/pomladanski-hrcek.jpg" alt="Pomladanski hrček" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'☠️'}))"></div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-strup'}))"></div>
           <div class="gp-vs-name">Pomladanski hrček</div>
           <div class="gp-vs-lat">Gyromitra esculenta</div>
           <span class="gp-badge e-tox2">Zelo strupena</span>
@@ -1142,14 +1016,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="gp-vs-pair">
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/neoboletus_erythropus.jpg" alt="Žametasti goban" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🍄'}))"></div>
-          <div class="gp-vs-name">✅ Žametasti goban</div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))"></div>
+          <div class="gp-vs-name"><i class=gi-kljukica></i> Žametasti goban</div>
           <div class="gp-vs-lat">Neoboletus erythropus</div>
         </div>
         <div class="gp-vs-x">VS</div>
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/vrazji-goban.jpg" alt="Vražji goban" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'☠️'}))"></div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-strup'}))"></div>
           <div class="gp-vs-name">Vražji goban</div>
           <div class="gp-vs-lat">Rubroboletus satanas</div>
           <span class="gp-badge e-tox">Strupena</span>
@@ -1161,14 +1035,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="gp-vs-pair">
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/cantharellus_cibarius.jpg" alt="Navadna lisička" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🍄'}))"></div>
-          <div class="gp-vs-name">✅ Navadna lisička</div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))"></div>
+          <div class="gp-vs-name"><i class=gi-kljukica></i> Navadna lisička</div>
           <div class="gp-vs-lat">Cantharellus cibarius</div>
         </div>
         <div class="gp-vs-x">VS</div>
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/oljkov-livkar.jpg" alt="Oljkov livkar" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'☠️'}))"></div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-strup'}))"></div>
           <div class="gp-vs-name">Oljkov livkar</div>
           <div class="gp-vs-lat">Omphalotus olearius</div>
           <span class="gp-badge e-tox">Strupena</span>
@@ -1180,14 +1054,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="gp-vs-pair">
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/lactarius_deliciosus.jpg" alt="Užitna sirovka" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🍄'}))"></div>
-          <div class="gp-vs-name">✅ Užitna sirovka</div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))"></div>
+          <div class="gp-vs-name"><i class=gi-kljukica></i> Užitna sirovka</div>
           <div class="gp-vs-lat">Lactarius deliciosus</div>
         </div>
         <div class="gp-vs-x">VS</div>
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/navadna-tura.jpg" alt="Navadna tura" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'☠️'}))"></div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-strup'}))"></div>
           <div class="gp-vs-name">Navadna tura</div>
           <div class="gp-vs-lat">Lactarius torminosus</div>
           <span class="gp-badge e-tox">Strupena</span>
@@ -1199,14 +1073,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="gp-vs-pair">
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/macrolepiota_procera.jpg" alt="Orjaški dežnik (Marela)" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🍄'}))"></div>
-          <div class="gp-vs-name">✅ Orjaški dežnik (Marela)</div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))"></div>
+          <div class="gp-vs-name"><i class=gi-kljukica></i> Orjaški dežnik (Marela)</div>
           <div class="gp-vs-lat">Macrolepiota procera</div>
         </div>
         <div class="gp-vs-x">VS</div>
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/strupena-rdececa-deznica.jpg" alt="Strupena rdečeča dežnica" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'☠️'}))"></div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-strup'}))"></div>
           <div class="gp-vs-name">Strupena rdečeča dežnica</div>
           <div class="gp-vs-lat">Chlorophyllum brunneum</div>
           <span class="gp-badge e-tox">Strupena</span>
@@ -1218,14 +1092,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="gp-vs-pair">
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/agaricus_campestris.jpg" alt="Poljski kukmak" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🍄'}))"></div>
-          <div class="gp-vs-name">✅ Poljski kukmak</div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))"></div>
+          <div class="gp-vs-name"><i class=gi-kljukica></i> Poljski kukmak</div>
           <div class="gp-vs-lat">Agaricus campestris</div>
         </div>
         <div class="gp-vs-x">VS</div>
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/karbolni-kukmak.jpg" alt="Karbolni kukmak" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'☠️'}))"></div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-strup'}))"></div>
           <div class="gp-vs-name">Karbolni kukmak</div>
           <div class="gp-vs-lat">Agaricus xanthodermus</div>
           <span class="gp-badge e-tox">Strupena</span>
@@ -1237,14 +1111,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="gp-vs-pair">
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/armillaria_mellea.jpg" alt="Sivorumena mraznica (Štorovka)" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🍄'}))"></div>
-          <div class="gp-vs-name">✅ Sivorumena mraznica (Štorovka)</div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))"></div>
+          <div class="gp-vs-name"><i class=gi-kljukica></i> Sivorumena mraznica (Štorovka)</div>
           <div class="gp-vs-lat">Armillaria mellea</div>
         </div>
         <div class="gp-vs-x">VS</div>
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/navadna-zveplenjaca.jpg" alt="Navadna žveplenjača" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'☠️'}))"></div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-strup'}))"></div>
           <div class="gp-vs-name">Navadna žveplenjača</div>
           <div class="gp-vs-lat">Hypholoma fasciculare</div>
           <span class="gp-badge e-tox">Strupena</span>
@@ -1256,14 +1130,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="gp-vs-pair">
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/laccaria_amethystina.jpg" alt="Vijoličasta bledivka" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🍄'}))"></div>
-          <div class="gp-vs-name">✅ Vijoličasta bledivka</div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))"></div>
+          <div class="gp-vs-name"><i class=gi-kljukica></i> Vijoličasta bledivka</div>
           <div class="gp-vs-lat">Laccaria amethystina</div>
         </div>
         <div class="gp-vs-x">VS</div>
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/vijolicasta-celadica.jpg" alt="Vijoličasta čeladica" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'☠️'}))"></div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-strup'}))"></div>
           <div class="gp-vs-name">Vijoličasta čeladica</div>
           <div class="gp-vs-lat">Mycena pura</div>
           <span class="gp-badge e-tox">Strupena</span>
@@ -1275,14 +1149,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="gp-vs-pair">
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/coprinus_comatus.jpg" alt="Velika tintnica" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🍄'}))"></div>
-          <div class="gp-vs-name">✅ Velika tintnica</div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))"></div>
+          <div class="gp-vs-name"><i class=gi-kljukica></i> Velika tintnica</div>
           <div class="gp-vs-lat">Coprinus comatus</div>
         </div>
         <div class="gp-vs-x">VS</div>
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/gola-tintnica.jpg" alt="Gola tintnica" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'☠️'}))"></div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-strup'}))"></div>
           <div class="gp-vs-name">Gola tintnica</div>
           <div class="gp-vs-lat">Coprinopsis atramentaria</div>
           <span class="gp-badge e-tox">Strupena</span>
@@ -1294,14 +1168,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="gp-vs-pair">
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/lycoperdon_perlatum.jpg" alt="Betičasta prašnica" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🍄'}))"></div>
-          <div class="gp-vs-name">✅ Betičasta prašnica</div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))"></div>
+          <div class="gp-vs-name"><i class=gi-kljukica></i> Betičasta prašnica</div>
           <div class="gp-vs-lat">Lycoperdon perlatum</div>
         </div>
         <div class="gp-vs-x">VS</div>
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/navadna-smrdljivka.jpg" alt="Navadna smrdljivka" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'☠️'}))"></div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-strup'}))"></div>
           <div class="gp-vs-name">Navadna smrdljivka</div>
           <div class="gp-vs-lat">Scleroderma citrinum</div>
           <span class="gp-badge e-tox">Strupena</span>
@@ -1313,14 +1187,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="gp-vs-pair">
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/boletus_edulis.jpg" alt="Jesenski goban (Jurček)" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🍄'}))"></div>
-          <div class="gp-vs-name">✅ Jesenski goban (Jurček)</div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))"></div>
+          <div class="gp-vs-name"><i class=gi-kljukica></i> Jesenski goban (Jurček)</div>
           <div class="gp-vs-lat">Boletus edulis</div>
         </div>
         <div class="gp-vs-x">VS</div>
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/zolcasti-goban.jpg" alt="Žolčasti goban" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'☠️'}))"></div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-strup'}))"></div>
           <div class="gp-vs-name">Žolčasti goban</div>
           <div class="gp-vs-lat">Tylopilus felleus</div>
           <span class="gp-badge e-none">Neužitna</span>
@@ -1332,14 +1206,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="gp-vs-pair">
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/boletus_reticulatus.jpg" alt="Poletni goban" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🍄'}))"></div>
-          <div class="gp-vs-name">✅ Poletni goban</div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))"></div>
+          <div class="gp-vs-name"><i class=gi-kljukica></i> Poletni goban</div>
           <div class="gp-vs-lat">Boletus reticulatus</div>
         </div>
         <div class="gp-vs-x">VS</div>
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/zolcasti-goban.jpg" alt="Žolčasti goban" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'☠️'}))"></div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-strup'}))"></div>
           <div class="gp-vs-name">Žolčasti goban</div>
           <div class="gp-vs-lat">Tylopilus felleus</div>
           <span class="gp-badge e-none">Neužitna</span>
@@ -1351,14 +1225,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="gp-vs-pair">
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/boletus_pinophilus.jpg" alt="Borov goban" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🍄'}))"></div>
-          <div class="gp-vs-name">✅ Borov goban</div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))"></div>
+          <div class="gp-vs-name"><i class=gi-kljukica></i> Borov goban</div>
           <div class="gp-vs-lat">Boletus pinophilus</div>
         </div>
         <div class="gp-vs-x">VS</div>
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/zolcasti-goban.jpg" alt="Žolčasti goban" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'☠️'}))"></div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-strup'}))"></div>
           <div class="gp-vs-name">Žolčasti goban</div>
           <div class="gp-vs-lat">Tylopilus felleus</div>
           <span class="gp-badge e-none">Neužitna</span>
@@ -1370,14 +1244,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="gp-vs-pair">
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/imleria_badia.jpg" alt="Kostanjevka" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🍄'}))"></div>
-          <div class="gp-vs-name">✅ Kostanjevka</div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))"></div>
+          <div class="gp-vs-name"><i class=gi-kljukica></i> Kostanjevka</div>
           <div class="gp-vs-lat">Imleria badia</div>
         </div>
         <div class="gp-vs-x">VS</div>
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/zolcasti-goban.jpg" alt="Žolčasti goban" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'☠️'}))"></div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-strup'}))"></div>
           <div class="gp-vs-name">Žolčasti goban</div>
           <div class="gp-vs-lat">Tylopilus felleus</div>
           <span class="gp-badge e-none">Neužitna</span>
@@ -1389,14 +1263,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="gp-vs-pair">
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/lactifluus_piperatus.jpg" alt="Kravja mlečnica" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🍄'}))"></div>
-          <div class="gp-vs-name">✅ Kravja mlečnica</div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))"></div>
+          <div class="gp-vs-name"><i class=gi-kljukica></i> Kravja mlečnica</div>
           <div class="gp-vs-lat">Lactifluus piperatus</div>
         </div>
         <div class="gp-vs-x">VS</div>
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/polsteni-mlecnik.jpg" alt="Polsteni mlečnik" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'☠️'}))"></div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-strup'}))"></div>
           <div class="gp-vs-name">Polsteni mlečnik</div>
           <div class="gp-vs-lat">Lactifluus vellereus</div>
           <span class="gp-badge e-none">Neužitna</span>
@@ -1408,14 +1282,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="gp-vs-pair">
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/auricularia_auricula_judae.jpg" alt="Bezgova uhljevka" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🍄'}))"></div>
-          <div class="gp-vs-name">✅ Bezgova uhljevka</div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))"></div>
+          <div class="gp-vs-name"><i class=gi-kljukica></i> Bezgova uhljevka</div>
           <div class="gp-vs-lat">Auricularia auricula-judae</div>
         </div>
         <div class="gp-vs-x">VS</div>
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/vijolicasta-zvedavka.jpg" alt="Vijoličasta zvedavka" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'☠️'}))"></div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-strup'}))"></div>
           <div class="gp-vs-name">Vijoličasta zvedavka</div>
           <div class="gp-vs-lat">Auricularia mesenterica</div>
           <span class="gp-badge e-none">Neužitna</span>
@@ -1427,14 +1301,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="gp-vs-pair">
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/leccinum_scabrum.jpg" alt="Brezov ded" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🍄'}))"></div>
-          <div class="gp-vs-name">✅ Brezov ded</div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))"></div>
+          <div class="gp-vs-name"><i class=gi-kljukica></i> Brezov ded</div>
           <div class="gp-vs-lat">Leccinum scabrum</div>
         </div>
         <div class="gp-vs-x">VS</div>
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/zolcasti-goban.jpg" alt="Žolčasti goban" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'☠️'}))"></div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-strup'}))"></div>
           <div class="gp-vs-name">Žolčasti goban</div>
           <div class="gp-vs-lat">Tylopilus felleus</div>
           <span class="gp-badge e-none">Neužitna</span>
@@ -1446,14 +1320,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="gp-vs-pair">
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/craterellus_tubaeformis.jpg" alt="Lijasta lisička" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🍄'}))"></div>
-          <div class="gp-vs-name">✅ Lijasta lisička</div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))"></div>
+          <div class="gp-vs-name"><i class=gi-kljukica></i> Lijasta lisička</div>
           <div class="gp-vs-lat">Craterellus tubaeformis</div>
         </div>
         <div class="gp-vs-x">VS</div>
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/zlatorumena-lisicka.jpg" alt="Zlatorumena lisička" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'☠️'}))"></div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-strup'}))"></div>
           <div class="gp-vs-name">Zlatorumena lisička</div>
           <div class="gp-vs-lat">Cantharellus lutescens</div>
           <span class="gp-badge e-ok">Užitna</span>
@@ -1465,14 +1339,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="gp-vs-pair">
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/hydnum_repandum.jpg" alt="Rumeni ježek" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🍄'}))"></div>
-          <div class="gp-vs-name">✅ Rumeni ježek</div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))"></div>
+          <div class="gp-vs-name"><i class=gi-kljukica></i> Rumeni ježek</div>
           <div class="gp-vs-lat">Hydnum repandum</div>
         </div>
         <div class="gp-vs-x">VS</div>
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/rdecerjavi-jezek.jpg" alt="Rdečerjavi ježek" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'☠️'}))"></div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-strup'}))"></div>
           <div class="gp-vs-name">Rdečerjavi ježek</div>
           <div class="gp-vs-lat">Hydnum rufescens</div>
           <span class="gp-badge e-ok">Užitna</span>
@@ -1484,14 +1358,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="gp-vs-pair">
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/gomphidius_glutinosus.jpg" alt="Veliki slinar" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🍄'}))"></div>
-          <div class="gp-vs-name">✅ Veliki slinar</div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))"></div>
+          <div class="gp-vs-name"><i class=gi-kljukica></i> Veliki slinar</div>
           <div class="gp-vs-lat">Gomphidius glutinosus</div>
         </div>
         <div class="gp-vs-x">VS</div>
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/bakerasti-polzar.jpg" alt="Bakerasti polžar" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'☠️'}))"></div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-strup'}))"></div>
           <div class="gp-vs-name">Bakerasti polžar</div>
           <div class="gp-vs-lat">Chroogomphus rutilus</div>
           <span class="gp-badge e-ok">Užitna</span>
@@ -1503,14 +1377,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="gp-vs-pair">
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/leccinum_versipelle.jpg" alt="Brezov turek" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🍄'}))"></div>
-          <div class="gp-vs-name">✅ Brezov turek</div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))"></div>
+          <div class="gp-vs-name"><i class=gi-kljukica></i> Brezov turek</div>
           <div class="gp-vs-lat">Leccinum versipelle</div>
         </div>
         <div class="gp-vs-x">VS</div>
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/trepetlikov-turek.jpg" alt="Trepetlikov turek" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'☠️'}))"></div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-strup'}))"></div>
           <div class="gp-vs-name">Trepetlikov turek</div>
           <div class="gp-vs-lat">Leccinum aurantiacum</div>
           <span class="gp-badge e-ok">Užitna</span>
@@ -1522,14 +1396,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="gp-vs-pair">
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/craterellus_lutescens.jpg" alt="Rumena lisička" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🍄'}))"></div>
-          <div class="gp-vs-name">✅ Rumena lisička</div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))"></div>
+          <div class="gp-vs-name"><i class=gi-kljukica></i> Rumena lisička</div>
           <div class="gp-vs-lat">Craterellus lutescens</div>
         </div>
         <div class="gp-vs-x">VS</div>
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/lijasta-lisicka.jpg" alt="Lijasta lisička" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'☠️'}))"></div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-strup'}))"></div>
           <div class="gp-vs-name">Lijasta lisička</div>
           <div class="gp-vs-lat">Craterellus tubaeformis</div>
           <span class="gp-badge e-ok">Užitna</span>
@@ -1541,14 +1415,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="gp-vs-pair">
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/hydnum_rufescens.jpg" alt="Rdečkasti ježek" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🍄'}))"></div>
-          <div class="gp-vs-name">✅ Rdečkasti ježek</div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))"></div>
+          <div class="gp-vs-name"><i class=gi-kljukica></i> Rdečkasti ježek</div>
           <div class="gp-vs-lat">Hydnum rufescens</div>
         </div>
         <div class="gp-vs-x">VS</div>
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/rumeni-jezek.jpg" alt="Rumeni ježek" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'☠️'}))"></div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-strup'}))"></div>
           <div class="gp-vs-name">Rumeni ježek</div>
           <div class="gp-vs-lat">Hydnum repandum</div>
           <span class="gp-badge e-ok">Užitna</span>
@@ -1560,14 +1434,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="gp-vs-pair">
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/albatrellus_ovinus.jpg" alt="Ovčji ovčar" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🍄'}))"></div>
-          <div class="gp-vs-name">✅ Ovčji ovčar</div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))"></div>
+          <div class="gp-vs-name"><i class=gi-kljukica></i> Ovčji ovčar</div>
           <div class="gp-vs-lat">Albatrellus ovinus</div>
         </div>
         <div class="gp-vs-x">VS</div>
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/kozja-noga.jpg" alt="Kozja noga" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'☠️'}))"></div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-strup'}))"></div>
           <div class="gp-vs-name">Kozja noga</div>
           <div class="gp-vs-lat">Scutiger pes-caprae</div>
           <span class="gp-badge e-ok">Užitna</span>
@@ -1579,14 +1453,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="gp-vs-pair">
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/suillus_cavipes.jpg" alt="Votlobetna lupljivka" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🍄'}))"></div>
-          <div class="gp-vs-name">✅ Votlobetna lupljivka</div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))"></div>
+          <div class="gp-vs-name"><i class=gi-kljukica></i> Votlobetna lupljivka</div>
           <div class="gp-vs-lat">Suillus cavipes</div>
         </div>
         <div class="gp-vs-x">VS</div>
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/macesnova-lupljivka.jpg" alt="Macesnova lupljivka" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'☠️'}))"></div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-strup'}))"></div>
           <div class="gp-vs-name">Macesnova lupljivka</div>
           <div class="gp-vs-lat">Suillus grevillei</div>
           <span class="gp-badge e-ok">Užitna</span>
@@ -1598,14 +1472,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="gp-vs-pair">
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/lactarius_semisanguifluus.jpg" alt="Polkrvava sirovka" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🍄'}))"></div>
-          <div class="gp-vs-name">✅ Polkrvava sirovka</div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))"></div>
+          <div class="gp-vs-name"><i class=gi-kljukica></i> Polkrvava sirovka</div>
           <div class="gp-vs-lat">Lactarius semisanguifluus</div>
         </div>
         <div class="gp-vs-x">VS</div>
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/uzitna-sirovka.jpg" alt="Užitna sirovka" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'☠️'}))"></div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-strup'}))"></div>
           <div class="gp-vs-name">Užitna sirovka</div>
           <div class="gp-vs-lat">Lactarius deliciosus</div>
           <span class="gp-badge e-ok">Užitna</span>
@@ -1617,14 +1491,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="gp-vs-pair">
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/lactarius_salmonicolor.jpg" alt="Jelkova sirovka" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🍄'}))"></div>
-          <div class="gp-vs-name">✅ Jelkova sirovka</div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))"></div>
+          <div class="gp-vs-name"><i class=gi-kljukica></i> Jelkova sirovka</div>
           <div class="gp-vs-lat">Lactarius salmonicolor</div>
         </div>
         <div class="gp-vs-x">VS</div>
         <div class="gp-vs-side">
           <div class="gp-vs-photo"><img src="/gobarska-napoved/img/dvojnice/smrekova-sirovka.jpg" alt="Smrekova sirovka" loading="lazy"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'☠️'}))"></div>
+            onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-strup'}))"></div>
           <div class="gp-vs-name">Smrekova sirovka</div>
           <div class="gp-vs-lat">Lactarius deterrimus</div>
           <span class="gp-badge e-ok">Užitna</span>
@@ -1657,6 +1531,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="gp-vs-note"><b>Navadna lupljivka:</b> Druge lupljivke – vse užitne; luteus ima izrazit membranast obroček na betu.</div>
     <div class="gp-vs-note"><b>Storžasti luskarin:</b> Nezamenljiv – črno kosmate luske na klobuku so značilne. Meso ob prerezu pordeči, nato počrni.</div>
     <div class="gp-vs-note"><b>Rakova golobica:</b> Druge temne golobice – xerampelina zadiši po rakih ali morski hrani, zlasti ob starosti.</div>
+  <figure class="gp-photo-card">
+    <img src="/gobarska-napoved/img/foto/sluzavka-portret.webp" loading="lazy" width="640" height="853"
+      alt="Avtorski makro posnetek sluzavke v gozdu">
+    <figcaption><i class=gi-foto></i> Avtorski makro posnetek — tudi navidez podobne gobe znajo biti povsem različne vrste</figcaption>
+  </figure>
   <details class="gp-collapse">
     <summary>Viri fotografij <small>(58)</small></summary>
     <p class="archive-intro">Fotografije so iz Wikimedia Commons, objavljene pod prostimi licencami (CC BY, CC BY-SA ali javna domena). Hvala vsem fotografinjam in fotografom.</p>
@@ -1732,12 +1611,13 @@ derivative work: Ak ccm (talk)</td><td>CC BY-SA 3.0</td><td><a href="https://com
     <a href="/gobarska-napoved/dvojnice/" class="active"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3.5 21.5 20h-19L12 3.5Z" fill="var(--cyan)" fill-opacity=".3" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><line x1="12" y1="10" x2="12" y2="14.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1" fill="currentColor"/></svg></span>Dvojnice</a>
   </nav>
 
-  </main>
-  <footer class="site-foot">
+</main>
+  <footer class="site-foot" id="noga">
     <span>© 2026 Meteorec · Rečica ob Savinji</span>
     <span><a href="/">Vreme v živo</a> · <a href="/blog/">Blog</a> · <a href="/vreme/">Arhiv</a> · <a href="/vreme/mesec/">Po mesecih</a> · <a href="/podatki/">Podatki</a> · <a href="/vreme-recica-ob-savinji/">Vreme Rečica ob Savinji</a> · <a href="/vreme-zgornja-savinjska-dolina/">Vreme Zgornja Savinjska dolina</a> · <a href="/tocnost-napovedi/">Točnost napovedi</a></span>
   </footer>
 </div>
 <nav class="app-bottomnav" aria-label="Glavna navigacija"><a href="/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11 12 4l8 7v7a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-7Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>Domov</a><a href="/klima/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13 4.5a1.5 1.5 0 0 0-3 0v9.6a3.5 3.5 0 1 0 3 0V4.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="11.5" cy="17.5" r="1.3" fill="currentColor"/></svg></span>Klima</a><a href="/rekord/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 4h10v4a5 5 0 0 1-5 5 5 5 0 0 1-5-5V4Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M5 5H3v2a3 3 0 0 0 3 3M19 5h2v2a3 3 0 0 1-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M10 13.5v2.5h4v-2.5M8.5 20h7l-1-2.5h-5L8.5 20Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>Rekordi</a><a href="/trendi/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 16.5 10 10l3.5 3.5L20 6.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 6.5H20v5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Trendi</a><a href="/blog/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H17a2 2 0 0 1 2 2v14.5a.5.5 0 0 1-.7.46L15 18.5H6.5A1.5 1.5 0 0 1 5 17V4.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="8" y1="8" x2="15" y2="8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><line x1="8" y1="11.5" x2="13" y2="11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>Blog</a><a href="/vreme/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3.5" y="5" width="17" height="4" rx="1" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 9.5V18a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V9.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="10" y1="13" x2="14" y2="13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>Arhiv</a><a href="/gobarska-napoved/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11.5C4 7.36 7.58 4 12 4s8 3.36 8 7.5c0 .83-.9 1.5-2 1.5H6c-1.1 0-2-.67-2-1.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 13v3.7a2.5 2.5 0 0 0 5 0V13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Gobe</a><a href="/o-postaji.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="8.25" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="8.3" r="1" fill="currentColor"/><line x1="12" y1="11" x2="12" y2="16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>O postaji</a></nav>
+<script src="/okvir/okvir.js?v=db84b6e0" defer></script>
 </body>
 </html>

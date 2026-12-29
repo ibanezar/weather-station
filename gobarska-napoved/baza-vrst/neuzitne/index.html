@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sl">
+<html lang="sl" class="okvir gobe" data-theme="dark">
 <head>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N2B38HHG');</script>
@@ -62,26 +62,9 @@
   @keyframes gp-vt-out{to{opacity:0;transform:translateY(-6px)}}
   @keyframes gp-vt-in{from{opacity:0;transform:translateY(6px)}}
 }
-.gp-topbar{view-transition-name:gp-topbar}
 .gp-bottomnav{view-transition-name:gp-bottomnav}
-/* Earthy sub-theme for this landing page only — scoped to .wrap so it never
-   leaks into the shared header/footer markup used by other generated pages.
-   CSS custom properties resolve by inheritance (nearest ancestor that sets
-   them), so this wins regardless of stylesheet load order. */
-/* Set on body (the shared ancestor of both #bg's ambient blobs and .wrap's
-   content) so the whole page — including the drifting background glows,
-   which were still blue/purple/cyan — moves to a warm brown/green earthy
-   palette. Complementary pairing: warm amber-brown base + forest-green
-   accent sit roughly opposite on the wheel, so they read as "forest at
-   dusk" instead of clashing. */
+/* Barvi obeh tem sta v okvir/gobe.css. */
 body{
-  --blue:#6fae55; --cyan:#c17f3e; --muted:#a9a08c;
-  --bg:#0b0906;
-  --card-bg:rgba(19,15,11,.94);
-  --stn-bg:rgba(111,174,85,.16); --stn-border:rgba(111,174,85,.45);
-  --fc-today-bg:rgba(193,127,62,.14); --fc-today-border:rgba(193,127,62,.35);
-  --blob-1:rgba(201,150,80,.20); --blob-2:rgba(111,174,85,.16);
-  --blob-3:rgba(140,168,90,.13); --blob-4:rgba(180,110,70,.11);
   /* Bottom nav's own rendered height (icon+label+padding, measured ~3.65rem)
      with a little headroom — single source of truth shared by the nav's
      own box and the page's bottom padding compensation below, so the two
@@ -106,70 +89,6 @@ body{
   --gp-fs-lg:1.35rem; --gp-fs-xl:1.9rem; --gp-fs-display:2.7rem;
   --gp-r-control:.625rem; --gp-r-card:.875rem; --gp-r-panel:1.125rem; --gp-r-pill:999px;
 }
-/* Hero (prenova 15. 10. 2026, PDF »Vizualna prenova«): temno gozdna podlaga
-   #183B2C brez fotografije, ki bi potisnila podatke pod pregib; listna zelena
-   #78A95F samo za primarni gumb. Barve ravni indeksa (level_color) ostanejo
-   iste kot po vsej strani — ista semantika povsod, vedno z besedno oznako. */
-.gp-hero{position:relative;border:1px solid rgba(120,169,95,.38);border-radius:18px;
-  padding:1.4rem;margin:.6rem 0 .8rem;box-shadow:var(--card-shadow);color:#E9F0E4;scroll-margin-top:6.5rem;
-  background:linear-gradient(165deg,#1d4634 0%,#183B2C 55%,#122e22 100%)}
-.gp-hero a{color:inherit}
-.gp-hero-top{display:flex;align-items:center;gap:1.2rem}
-.gp-gauge-wrap{position:relative;width:132px;height:132px;flex:0 0 auto}
-/* No width/height attrs on the <svg> itself — those are fixed pixel values
-   that ignore .gp-gauge-wrap's own size, so the ring silently overflowed its
-   104px mobile box (still rendering at its old 132px intrinsic size) while
-   the number, correctly scoped via inset:0, stayed centered on the real
-   (smaller) box. Filling 100% here keeps the ring locked to whatever size
-   the wrapper actually is at every breakpoint. */
-.gp-ring{display:block;width:100%;height:100%}
-.gp-ring-bg{fill:none;stroke:rgba(233,240,228,.14);stroke-width:11}
-.gp-ring-fg{fill:none;stroke-width:11;stroke-linecap:round;transform:rotate(-90deg);transform-origin:64px 64px}
-/* /100 pod številko (ne ob njej): vsak sosednji zapis je na eni strani
-   daljši, zato obe vrstici centriramo vsako zase. */
-.gp-gauge-num{position:absolute;inset:0;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;line-height:1}
-.gp-gauge-num .num{font-size:var(--gp-fs-display);font-weight:800;color:#E9F0E4}
-.gp-gauge-num small{display:block;margin-top:.15rem;font-size:var(--gp-fs-sm);color:#b9c9b0;font-weight:600}
-.gp-hero-body{flex:1;min-width:0}
-.gp-hero-kicker{font-size:var(--gp-fs-xs);text-transform:uppercase;letter-spacing:.06em;color:#b9c9b0;margin-bottom:.8rem}
-.gp-hero-lvl{font-size:var(--gp-fs-xl);font-weight:800;line-height:1.1;margin:.1rem 0 .45rem}
-.gp-hero-trend{display:flex;align-items:center;flex-wrap:wrap;gap:.2rem .6rem;margin:0 0 .45rem}
-.gp-hero-delta{font-size:.88rem;font-weight:700;color:#d3dfcb;font-variant-numeric:tabular-nums}
-.gp-hero-spark .gp-spark{width:84px;height:22px}
-.gp-hero-fresh{font-size:.82rem;color:#b9c9b0;margin-top:.8rem}
-.gp-hero-fresh.stale{color:#E5B861;font-weight:600}
-/* Najboljši teren: svoja kartica, da se dve številki (postaja proti
-   najboljšemu območju) ne berete kot ena. */
-.gp-hero-best-card{background:rgba(233,240,228,.08);border:1px solid rgba(233,240,228,.16);border-radius:14px;
-  padding:.85rem 1rem;margin:.8rem 0 1rem}
-.gp-hero-best-label{display:flex;align-items:center;gap:.4rem;font-size:var(--gp-fs-xs);text-transform:uppercase;
-  letter-spacing:.06em;color:#b9c9b0}
-.gp-hero-best-ic svg{display:block;width:1.15rem;height:1.15rem;color:#78A95F}
-.gp-hero-best-row{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
-  flex-wrap:wrap;margin-top:.3rem}
-.gp-hero-best-name{font-size:1.1rem;font-weight:700}
-.gp-hero-best-pct{display:inline-block;font-weight:700;font-size:.85rem;padding:.1rem .55rem;
-  border-radius:8px;font-variant-numeric:tabular-nums}
-.gp-hero-best-meta{font-size:.82rem;color:#b9c9b0;margin-top:.25rem}
-/* En primarni gumb; bližnjici sta mirnejši (obroba, brez polnila). */
-.gp-hero .gp-cta-primary{display:flex;width:100%;box-sizing:border-box;min-height:3.1rem;margin-top:0;
-  background:#78A95F;color:#0f2218;border-radius:14px;font-size:1rem;text-align:center}
-.gp-hero .gp-cta-primary:hover{background:#8bbb72}
-.gp-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.7rem}
-.gp-shortcut{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:3rem;
-  padding:.4rem .6rem;border-radius:14px;border:1px solid rgba(233,240,228,.28);
-  font-weight:600;font-size:.9rem;line-height:1.2;text-align:center;text-decoration:none}
-.gp-shortcut:hover{border-color:#78A95F}
-.gp-shortcut-ic svg{display:block;width:1.35rem;height:1.35rem}
-.gp-hero-access{font-size:.84rem;line-height:1.45;color:#d3dfcb;margin:.85rem 0 0}
-.gp-hero-links{display:flex;flex-wrap:wrap;gap:0 1.2rem;margin-top:.5rem;font-size:.88rem}
-.gp-hero-links a,.gp-linkbtn{display:inline-flex;align-items:center;min-height:2.75rem;padding:0;
-  background:none;border:0;font:inherit;font-size:.88rem;color:#cfe0c4;text-decoration:underline;
-  text-underline-offset:3px;cursor:pointer}
-.gp-hero-note{color:#b9c9b0;font-size:.82rem;line-height:1.55;margin-top:.3rem;
-  border-top:1px solid rgba(233,240,228,.12);padding-top:.7rem}
-.gp-hero-note a{color:#cfe0c4}
 /* Lepljiva navigacija po razdelkih: nizka, vodoravno drsi, brez spodnje
    fiksne vrstice. Na telefonu se prilepi pod zgornjo vrstico (3rem). */
 .gp-secnav{position:sticky;top:0;z-index:50;display:flex;gap:.45rem;overflow-x:auto;scrollbar-width:none;
@@ -189,7 +108,7 @@ body{
 .gp-top-sp-ph{position:relative;flex:0 0 3.6rem;width:3.6rem;height:3.6rem;border-radius:12px;overflow:hidden;
   background:rgba(120,169,95,.16)}
 .gp-top-sp-ph img{display:block;width:100%;height:100%;object-fit:cover}
-.gp-top-sp-ph.ph::after{content:"🍄";display:grid;place-items:center;width:100%;height:100%;font-size:1.5rem}
+.gp-top-sp-ph.ph::after{content:"<i class=gi-goba></i>";display:grid;place-items:center;width:100%;height:100%;font-size:1.5rem}
 .gp-top-sp-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:.1rem}
 .gp-top-sp-nm{font-weight:700;line-height:1.25}
 .gp-top-sp-lat{font-size:.78rem;color:var(--muted);font-style:italic;white-space:nowrap;overflow:hidden;
@@ -221,7 +140,7 @@ body{
 .gp-forest-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:.15rem}
 .gp-forest-nm{font-weight:700;font-size:1.02rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gp-forest-sp{font-size:.8rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-/* Small per-species photo instead of a generic 🍄 in front of every name —
+/* Small per-species photo instead of a generic <i class=gi-goba></i> in front of every name —
    same graceful onerror→emoji fallback as the bigger photo spots (baza-vrst
    cards, "Zakaj?" explain cards) for species without a photo yet. */
 .gp-sp-ic{width:1.15rem;height:1.15rem;border-radius:50%;object-fit:cover;flex:0 0 auto;
@@ -717,12 +636,6 @@ body .app-bottomnav{display:none}
 /* ── Bottom nav (mobile, app-style) — hidden on desktop, where the
    mreža .gp-feat already covers cross-page navigation ── */
 .gp-bottomnav{display:none}
-/* ── Top App Bar (mobile, Material 3 "small top app bar") — a NEW element
-   scoped to this page only, not a rework of the shared .site-head used by
-   every other generated page. It tells a user mid-scroll which of the
-   gobarska-napoved/ pages they're on
-   and has a 1-tap way back, without us touching the site-wide header. ── */
-.gp-topbar{display:none}
 @media (max-width:760px){
   /* body .wrap (not .wrap) — blog.css's own unconditional .wrap{padding:2rem 0 4rem}
      loads after this inline stylesheet and would otherwise win the tie on
@@ -731,19 +644,8 @@ body .app-bottomnav{display:none}
      Bottom compensation = the nav's own height (--gp-bnh) + the device's
      safe-area inset, so content can always be scrolled clear of the fixed
      bar regardless of how tall that inset actually is on a given phone. */
-  body .wrap{padding-bottom:calc(var(--gp-bnh) + env(safe-area-inset-bottom) + 1rem);padding-top:3.5rem}
-  .gp-secnav{top:3rem}
-  .gp-topbar{display:flex;position:fixed;left:0;right:0;top:0;z-index:55;height:3rem;
-    align-items:center;gap:.5rem;padding:0 .5rem;background:var(--card-bg);
-    backdrop-filter:blur(10px);border-bottom:1px solid var(--card-border)}
-  .gp-topbar-back{flex:0 0 auto;width:2.2rem;height:2.2rem;display:flex;align-items:center;
-    justify-content:center;font-size:1.4rem;color:var(--text);text-decoration:none;border-radius:50%}
-  .gp-topbar-back:active{background:var(--badge-bg)}
-  .gp-topbar-brand{font-size:1.2rem}
-  .gp-topbar-title{flex:1;font-weight:700;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .gp-topbar-action{flex:0 0 auto;width:2.2rem;height:2.2rem;display:flex;align-items:center;
-    justify-content:center;font-size:1.1rem;text-decoration:none;border-radius:50%;background:var(--badge-bg)}
-  /* z-index:70 — the highest layer on the page (topbar 55, SOS FAB/panel 60)
+  body .wrap{padding-bottom:calc(var(--gp-bnh) + env(safe-area-inset-bottom) + 1rem)}
+  /* z-index:70 — the highest layer on the page (SOS FAB/panel 60)
      so the bottom nav always stays on top of everything else, never gets
      covered by other fixed/sticky elements. */
   .gp-bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;
@@ -772,18 +674,6 @@ body .app-bottomnav{display:none}
     box-shadow:0 3px 12px rgba(109,40,217,.55);border:3px solid var(--bg)}
   .gp-bottomnav a.hl .ic svg{width:1.45rem;height:1.45rem}
   .gp-bottomnav a.hl.active .ic{transform:none}
-  /* Bottom-right is now owned by the bottom nav; move SOS out of the hero's
-     way rather than shrink its tap target to squeeze both in. Shifted a
-     further 3.5rem down from its old top:5.7rem to clear the new top bar. */
-  .gp-sos-fab{top:9.2rem;bottom:auto;right:.8rem;width:2.75rem;height:2.75rem;font-size:1.15rem}
-  .gp-sos-panel{top:12.3rem;bottom:auto;right:.8rem}
-  /* The free forest list is single-column here too (see the 560px rule
-     below), so its % badge sits in that same right-hand strip the fixed
-     SOS button occupies while scrolling past — same channel the premium
-     rows already reserve, just scoped to mobile since the free list's
-     multi-column desktop grid shouldn't lose width to a badge SOS never
-     overlaps there. */
-  .gp-forest{padding-right:3.4rem}
 }
 
 /* ── Interaktivni zemljevid (Leaflet, lazy-load ob kliku) ── */
@@ -873,12 +763,6 @@ body .app-bottomnav{display:none}
 /* ── Mobilne prilagoditve ── */
 @media (max-width:560px){
   .gp-h2{margin-top:2rem;font-size:1.18rem}
-  /* Hero: gauge in besedilo naj bosta poravnana levo, ne razpotegnjena. */
-  .gp-hero{padding:1.1rem}
-  .gp-hero-top{gap:.9rem}
-  .gp-gauge-wrap{width:104px;height:104px}
-  .gp-gauge-num .num{font-size:2.1rem}
-  .gp-hero-lvl{font-size:1.55rem}
   /* Kartice v enem stolpcu z malenkost večjim razmikom, da "dihajo". */
   .gp-forests,.gp-vs-grid,.gp-terrmap{grid-template-columns:1fr;gap:.7rem}
   /* Pregled zmožnosti ostane v dveh stolpcih — dvanajst kartic v enem stolpcu
@@ -892,7 +776,6 @@ body .app-bottomnav{display:none}
   .gp-feat-title{font-size:.88rem}
   .gp-feat-sub{display:none}
   .gp-feat-badge{top:.55rem;right:.55rem;font-size:.55rem}
-  .gp-hero-note{font-size:.82rem}
   .gp-pricing{grid-template-columns:1fr}
   /* CTA gumbi naj bodo polne širine za lažji dotik. */
   .gp-lockbar .gp-cta,.gp-plan .gp-cta{width:100%;text-align:center}
@@ -983,9 +866,14 @@ body .app-bottomnav{display:none}
   border-radius:var(--gp-r-pill);padding:.2rem .6rem;color:var(--text)}
 @media(max-width:600px){.gp-val-row{grid-template-columns:1fr}}
 </style>
+<script src="/okvir/zacni.js?v=bc06e2f9"></script>
+<link rel="preload" href="/fonts/Inter-latin-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Inter-sl-normal-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css?v=c490d62a">
 <link rel="stylesheet" href="/blog/blog.css?v=38d95cf0">
 <link rel="stylesheet" href="/vreme/vreme.css?v=f1d1e0ef">
+<link rel="stylesheet" href="/okvir/okvir.css?v=900a9742">
+<link rel="stylesheet" href="/okvir/gobe.css?v=33b5b394">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Preskoči na vsebino</a>
@@ -993,39 +881,24 @@ body .app-bottomnav{display:none}
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N2B38HHG"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-<div id="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="blob b5"></div></div>
 <div class="wrap">
-  <header class="site-head">
-    <a class="brand" href="/">
-      <img class="brand-logo" src="/logo.svg" alt="" width="42" height="42">
-      <span class="brand-name">Meteo<em>rec</em></span>
-    </a>
-    <nav class="site-nav">
-      <a href="/">Vreme v živo</a>
-      <a href="/blog/">Blog</a>
-      <a href="/vreme/">Arhiv</a>
-    </nav>
+  <header class="ok-glava">
+    <div class="ok-gl1">
+      <a class="ok-znak" href="/gobarska-napoved/"><img src="/gobarska-napoved/logo-gobar.svg" alt="" width="46" height="46"><span>Meteo<em>Gobar</em></span></a>
+      <details class="ok-meni"><summary><svg class="ok-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg><span>Meni</span></summary><div class="ok-meni-s"><a href="/blog/">Blog</a><a href="/vreme/">Arhiv</a><a href="/o-postaji.html">O postaji</a></div></details>
+      <a class="ok-gumb o ok-izd" href="/" title="Meteorec: vreme v Rečici ob Savinji" aria-label="Meteorec: vreme v Rečici ob Savinji"><img src="/logo.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="https://crnivec.si/" title="Črnivec: razmere na prelazu" aria-label="Črnivec: razmere na prelazu"><img src="/crnivec-brand/favicon.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="/zima/" title="MeteoZima: zimsko vreme" aria-label="MeteoZima: zimsko vreme"><img src="/zima/logo-zima.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="/snegofili/" title="Snegofili: sneg po Alpah" aria-label="Snegofili: sneg po Alpah"><img src="/snegofili/brand/favicon.svg" alt="" width="24" height="24"></a>
+      <button type="button" class="ok-gumb o" id="theme-btn" title="Preklopi temo" aria-label="Preklopi temo"><svg class="ok-ic ok-sonce" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="ok-ic ok-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+    <nav class="tab-nav-wrap" aria-label="Razdelki strani" data-razdelek=""><div class="tab-cap"><a href="/">Zdaj</a><a href="/#tab-forecast2">Napoved</a><a href="/#tab-storm">Nevihte</a><a id="tab-vse" class="active" href="#noga">Vse<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a></div><div class="tab-nav" id="tab-nav"><a class="tab-btn" href="/">Zdaj</a><a class="tab-btn" href="/#tab-forecast2">Napoved<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/#tab-mtr">MTR</a><a class="tab-btn" href="/nevihte/">Nevihte<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/vreme-zgornja-savinjska-dolina/">Kraji<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/sezona/">Okolje<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/podatki/">Podatki<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/sola/">Skupnost<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a></div></nav>
   </header>
-  <main id="main-content">
-<script>(function(){
-  var img=document.querySelector(".site-head .brand-logo");
-  var nm=document.querySelector(".site-head .brand-name");
-  if(img){img.src="/gobarska-napoved/logo-gobar.svg";img.alt="MeteoGobar";}
-  if(nm){nm.innerHTML="Meteo<em>Gobar</em>";}
-})();</script>
-  <div class="gp-topbar"><a class="gp-topbar-back" href="/gobarska-napoved/baza-vrst/" aria-label="Nazaj">‹</a><span class="gp-topbar-title">Neužitne</span><a class="gp-topbar-action" href="/gobarska-napoved/#premium" aria-label="AI prepoznava gobe">🔍</a></div>
-  <nav class="crumbs" aria-label="Drobtine">
+<main id="main-content">
+<div class="ok-vrh sam">
+<nav class="crumbs" aria-label="Drobtine">
     <a href="/">Meteorec</a> › <a href="/gobarska-napoved/">Gobarska napoved</a> › <a href="/gobarska-napoved/baza-vrst/">Baza vrst</a> › <span aria-current="page">Neužitne</span>
   </nav>
-  <div class="stn-badge"><span></span> IREICA1 · Rečica ob Savinji</div>
-  <h1 class="page-title">Neužitne gobe v Sloveniji — 79 vrst</h1>
-  <figure class="gp-banner">
-    <img src="/gobarska-napoved/img/foto/megla-jutro-banner.jpg" loading="lazy" width="1400" height="600"
-      alt="Jutranja megla nad gozdovi Zgornje Savinjske doline">
-    <figcaption>📷 Avtorski posnetek — jutranja inverzija nad gozdovi doline</figcaption>
-  </figure>
+<h1>Neužitne gobe v Sloveniji — 79 vrst</h1>
+</div>
   <p class="post-meta">Referenčni pregled gob doline z oznako užitnosti in ključno razliko do nevarnih dvojnic. <strong>Nikoli ne uživaj gobe, ki je ne poznaš 100 %.</strong></p>
-  <p class="post-meta">Jedro baze je zbrano na terenu v Zgornji Savinjski dolini. Vrste z oznako <em>◌ ni terensko preverjeno</em> so dodane iz razširjenega seznama — izbrane so po dejanskih zapisih o pojavljanju v Sloveniji (GBIF), njihovi opisi pa so povzeti po literaturi in v dolini niso preverjeni. Gobarski indeks te vrste praviloma ne dobijo.</p>
   <p class="archive-intro tnc-answer"><strong>Na kratko:</strong> na tej strani je 79 neužitnih vrst gob; v decembru je v sezoni 19. Terensko preverjenih v dolini je 21, ostale so iz literature. Pri 45 vrstah je v bazi zapisana dvojnica, ki jo je mogoče zamenjati. Nikoli ne uživaj gobe, ki je ne poznaš 100 %.</p>
   <div class="gp-sp-tools">
     <input type="search" id="gp-sp-q" class="gp-sp-search" placeholder="Poišči vrsto — slovensko ali latinsko ime"
@@ -1061,1267 +934,1274 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/candolleomyces_candolleanus.jpg" alt="Bela krhkotrosovka" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="candolleomyces_candolleanus" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Bela krhkotrosovka</div>
         <div class="gp-sp-lat">Candolleomyces candolleanus</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 5.–31. 10.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 5.–31. 10.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Robata smrtnica (Galerina marginata) – smrtno strupena, raste v podobnih šopih. Krhkotrosovk ne nabiramo.</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-candolleomyces_candolleanus">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-candolleomyces_candolleanus"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="ampulloclitocybe_clavipes" data-m="9,10,11" data-eco="razkrojevalka" data-tree="" data-q="beticasta livka ampulloclitocybe clavipes">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/ampulloclitocybe_clavipes.jpg" alt="Betičasta livka" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="ampulloclitocybe_clavipes" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Betičasta livka</div>
         <div class="gp-sp-lat">Ampulloclitocybe clavipes</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 9.–30. 11.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 9.–30. 11.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Užitne livke – clavipes ima odebeljen bet in v kombinaciji z alkoholom povzroča slabost.</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-ampulloclitocybe_clavipes">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-ampulloclitocybe_clavipes"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="lactarius_pallidus" data-m="8,9,10" data-eco="mikorizna" data-tree="bukev" data-q="bleda mlecnica lactarius pallidus">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/lactarius_pallidus.jpg" alt="Bleda mlečnica" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="lactarius_pallidus" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Bleda mlečnica</div>
         <div class="gp-sp-lat">Lactarius pallidus</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 8.–31. 10.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 8.–31. 10.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-lactarius_pallidus">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-lactarius_pallidus"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="amanita_citrina" data-m="8,9,10,11" data-eco="mikorizna" data-tree="" data-q="bleda musnica amanita citrina">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/amanita_citrina.jpg" alt="Bleda mušnica" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="amanita_citrina" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Bleda mušnica</div>
         <div class="gp-sp-lat">Amanita citrina</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 8.–30. 11.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 8.–30. 11.</span></div>
         
         
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-amanita_citrina">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-amanita_citrina"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="phaeolus_schweinitzii" data-m="7,8,9,10" data-eco="lesna" data-tree="" data-q="borov luknjicar phaeolus schweinitzii">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/phaeolus_schweinitzii.jpg" alt="Borov luknjičar" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="phaeolus_schweinitzii" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Borov luknjičar</div>
         <div class="gp-sp-lat">Phaeolus schweinitzii</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 7.–31. 10.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 7.–31. 10.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-phaeolus_schweinitzii">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-phaeolus_schweinitzii"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="lactarius_persicinus" data-m="7,8,9,10" data-eco="mikorizna" data-tree="" data-q="breskova mlecnica lactarius persicinus">
       <div class="gp-sp-top e-none ph">
         
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="lactarius_persicinus" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Breskova mlečnica</div>
         <div class="gp-sp-lat">Lactarius persicinus</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 7.–31. 10.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 7.–31. 10.</span></div>
         
         
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-lactarius_persicinus">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-lactarius_persicinus"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="fomitopsis_betulina" data-m="1,2,3,4,5,6,7,8,9,10,11,12" data-eco="lesna" data-tree="" data-q="brezova kresilaca fomitopsis betulina">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/fomitopsis_betulina.jpg" alt="Brezova kresilača" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="fomitopsis_betulina" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Brezova kresilača</div>
         <div class="gp-sp-lat">Fomitopsis betulina</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 1.–31. 12.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 1.–31. 12.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-fomitopsis_betulina">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-fomitopsis_betulina"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="russula_sardonia" data-m="8,9,10,11" data-eco="mikorizna" data-tree="bor" data-q="bridka golobica russula sardonia">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/russula_sardonia.jpg" alt="Bridka golobica" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="russula_sardonia" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Bridka golobica</div>
         <div class="gp-sp-lat">Russula sardonia</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 8.–30. 11.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 8.–30. 11.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Užitne rdeče golobice – sardonia je izrazito pekoča, z rumenkastimi lističi.</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-russula_sardonia">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-russula_sardonia"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="fomes_fomentarius" data-m="7,8,9,10" data-eco="lesna" data-tree="" data-q="bukova kresilka fomes fomentarius">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/fomes_fomentarius.jpg" alt="Bukova kresilka" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="fomes_fomentarius" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Bukova kresilka</div>
         <div class="gp-sp-lat">Fomes fomentarius</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 7.–31. 10.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 7.–31. 10.</span></div>
         
         
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-fomes_fomentarius">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-fomes_fomentarius"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="collybiopsis_confluens" data-m="7,8,9,10" data-eco="razkrojevalka" data-tree="" data-q="collybiopsis confluens collybiopsis confluens">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/collybiopsis_confluens.jpg" alt="Collybiopsis confluens" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="collybiopsis_confluens" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Collybiopsis confluens</div>
         <div class="gp-sp-lat">Collybiopsis confluens</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 7.–31. 10.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 7.–31. 10.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-collybiopsis_confluens">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-collybiopsis_confluens"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="collybiopsis_peronata" data-m="7,8,9,10,11" data-eco="razkrojevalka" data-tree="" data-q="collybiopsis peronata collybiopsis peronata">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/collybiopsis_peronata.jpg" alt="Collybiopsis peronata" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="collybiopsis_peronata" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Collybiopsis peronata</div>
         <div class="gp-sp-lat">Collybiopsis peronata</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 7.–30. 11.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 7.–30. 11.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-collybiopsis_peronata">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-collybiopsis_peronata"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="cystoderma_amianthinum" data-m="8,9,10,11" data-eco="razkrojevalka" data-tree="" data-q="cystoderma amianthinum cystoderma amianthinum">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/cystoderma_amianthinum.jpg" alt="Cystoderma amianthinum" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="cystoderma_amianthinum" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Cystoderma amianthinum</div>
         <div class="gp-sp-lat">Cystoderma amianthinum</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 8.–30. 11.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 8.–30. 11.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-cystoderma_amianthinum">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-cystoderma_amianthinum"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="gloeophyllum_odoratum" data-m="1,2,3,4,5,6,7,8,9,10,11,12" data-eco="lesna" data-tree="" data-q="diseci tramovec gloeophyllum odoratum">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/gloeophyllum_odoratum.jpg" alt="Dišeči tramovec" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="gloeophyllum_odoratum" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Dišeči tramovec</div>
         <div class="gp-sp-lat">Gloeophyllum odoratum</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 1.–31. 12.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 1.–31. 12.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-gloeophyllum_odoratum">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-gloeophyllum_odoratum"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="lactarius_circellatus" data-m="8,9,10" data-eco="mikorizna" data-tree="gaber" data-q="gabrova mlecnica lactarius circellatus">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/lactarius_circellatus.jpg" alt="Gabrova mlečnica" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="lactarius_circellatus" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Gabrova mlečnica</div>
         <div class="gp-sp-lat">Lactarius circellatus</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 8.–31. 10.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 8.–31. 10.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Sluzasta mlečnica (Lactarius blennius) – ta raste pod bukvijo; circellatus je vezana na gaber.</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-lactarius_circellatus">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-lactarius_circellatus"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="russula_densifolia" data-m="7,8,9,10" data-eco="mikorizna" data-tree="bukev,smreka" data-q="gostolistna golobica russula densifolia">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/russula_densifolia.jpg" alt="Gostolistna golobica" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="russula_densifolia" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Gostolistna golobica</div>
         <div class="gp-sp-lat">Russula densifolia</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 7.–31. 10.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 7.–31. 10.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Črnikasta golobica (Russula nigricans) – densifolia ima gostejše lističe in meso, ki pordeči, nato počrni.</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-russula_densifolia">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-russula_densifolia"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="trametes_gibbosa" data-m="1,2,3,4,5,6,7,8,9,10,11,12" data-eco="lesna" data-tree="" data-q="grbasta ploskocevka trametes gibbosa">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/trametes_gibbosa.jpg" alt="Grbasta ploskocevka" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="trametes_gibbosa" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Grbasta ploskocevka</div>
         <div class="gp-sp-lat">Trametes gibbosa</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 1.–31. 12.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 1.–31. 12.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Pisana ploskocevka (Trametes versicolor) – ta je tanjša in pisano kolobarjasta.</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-trametes_gibbosa">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-trametes_gibbosa"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="panellus_stipticus" data-m="1,2,3,4,5,6,7,8,9,10,11,12" data-eco="lesna" data-tree="" data-q="grenki bocnik panellus stipticus">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/panellus_stipticus.jpg" alt="Grenki bočnik" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="panellus_stipticus" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Grenki bočnik</div>
         <div class="gp-sp-lat">Panellus stipticus</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 1.–31. 12.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 1.–31. 12.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Bukov ostrigar (Pleurotus ostreatus) – ta je velik in mesnat; stipticus je drobcen in trpko grenak.</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-panellus_stipticus">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-panellus_stipticus"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="heterobasidion_annosum" data-m="1,2,3,4,5,6,7,8,9,10,11,12" data-eco="lesna" data-tree="" data-q="heterobasidion annosum heterobasidion annosum">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/heterobasidion_annosum.jpg" alt="Heterobasidion annosum" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="heterobasidion_annosum" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Heterobasidion annosum</div>
         <div class="gp-sp-lat">Heterobasidion annosum</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 1.–31. 12.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 1.–31. 12.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-heterobasidion_annosum">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-heterobasidion_annosum"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="clathrus_archeri" data-m="7,8,9,10" data-eco="razkrojevalka" data-tree="" data-q="hobotnicasta mreznica clathrus archeri">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/clathrus_archeri.jpg" alt="Hobotničasta mrežnica" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="clathrus_archeri" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Hobotničasta mrežnica</div>
         <div class="gp-sp-lat">Clathrus archeri</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 7.–31. 10.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 7.–31. 10.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Mlado 'jajce' je podobno prašnici – prerez pokaže rdeče krake v želatini. Tujerodna, priseljena vrsta.</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-clathrus_archeri">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-clathrus_archeri"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="amanita_franchetii" data-m="7,8,9,10" data-eco="mikorizna" data-tree="" data-q="hrapava musnica amanita franchetii">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/amanita_franchetii.jpg" alt="Hrapava mušnica" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="amanita_franchetii" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Hrapava mušnica</div>
         <div class="gp-sp-lat">Amanita franchetii</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 7.–31. 10.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 7.–31. 10.</span></div>
         
         
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-amanita_franchetii">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-amanita_franchetii"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="daedalea_quercina" data-m="1,2,3,4,5,6,7,8,9,10,11,12" data-eco="lesna" data-tree="" data-q="hrastova labirintnica daedalea quercina">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/daedalea_quercina.jpg" alt="Hrastova labirintnica" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="daedalea_quercina" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Hrastova labirintnica</div>
         <div class="gp-sp-lat">Daedalea quercina</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 1.–31. 12.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 1.–31. 12.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-daedalea_quercina">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-daedalea_quercina"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="lactarius_quietus" data-m="8,9,10,11" data-eco="mikorizna" data-tree="hrast" data-q="hrastova mlecnica lactarius quietus">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/lactarius_quietus.jpg" alt="Hrastova mlečnica" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="lactarius_quietus" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Hrastova mlečnica</div>
         <div class="gp-sp-lat">Lactarius quietus</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 8.–30. 11.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 8.–30. 11.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Druge rjave mlečnice – quietus ima vonj po stenicah in kolobarjast klobuk.</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-lactarius_quietus">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-lactarius_quietus"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="lactarius_obscuratus" data-m="9,10,11" data-eco="mikorizna" data-tree="" data-q="jelseva mlecnica lactarius obscuratus">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/lactarius_obscuratus.jpg" alt="Jelševa mlečnica" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="lactarius_obscuratus" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Jelševa mlečnica</div>
         <div class="gp-sp-lat">Lactarius obscuratus</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 9.–30. 11.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 9.–30. 11.</span></div>
         
         
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-lactarius_obscuratus">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-lactarius_obscuratus"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="lactarius_zonarius" data-m="8,9,10" data-eco="mikorizna" data-tree="hrast,gaber" data-q="kolobarjasta mlecnica lactarius zonarius">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/lactarius_zonarius.jpg" alt="Kolobarjasta mlečnica" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="lactarius_zonarius" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Kolobarjasta mlečnica</div>
         <div class="gp-sp-lat">Lactarius zonarius</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 8.–31. 10.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 8.–31. 10.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Užitne sirovke – zonarius ima bel, pekoč mleček in kolobarjast klobuk.</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-lactarius_zonarius">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-lactarius_zonarius"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="hygrocybe_conica" data-m="8,9,10,11" data-eco="razkrojevalka" data-tree="" data-q="konicasta vlaznica hygrocybe conica">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/hygrocybe_conica.jpg" alt="Koničasta vlažnica" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="hygrocybe_conica" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Koničasta vlažnica</div>
         <div class="gp-sp-lat">Hygrocybe conica</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 8.–30. 11.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 8.–30. 11.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Druge vlažnice – conica na dotik in s starostjo počrni.</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-hygrocybe_conica">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-hygrocybe_conica"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="hebeloma_radicosum" data-m="9,10,11" data-eco="mikorizna" data-tree="bukev" data-q="koreninasta grenivka hebeloma radicosum">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/hebeloma_radicosum.jpg" alt="Koreninasta grenivka" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="hebeloma_radicosum" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Koreninasta grenivka</div>
         <div class="gp-sp-lat">Hebeloma radicosum</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 9.–30. 11.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 9.–30. 11.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Druge grenivke – vse neužitne ali strupene; radicosum diši po marcipanu.</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-hebeloma_radicosum">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-hebeloma_radicosum"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="caloboletus_radicans" data-m="7,8,9" data-eco="mikorizna" data-tree="bukev,hrast" data-q="koreninasti postavnez caloboletus radicans">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/caloboletus_radicans.jpg" alt="Koreninasti postavnež" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="caloboletus_radicans" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Koreninasti postavnež</div>
         <div class="gp-sp-lat">Caloboletus radicans</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 7.–30. 9.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 7.–30. 9.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Užitni gobani – radicans je izrazito grenek, z belkastim klobukom in modrečim mesom.</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-caloboletus_radicans">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-caloboletus_radicans"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="stereum_hirsutum" data-m="1,2,3,4,5,6,7,8,9,10,11,12" data-eco="lesna" data-tree="" data-q="kosmata plesnivka stereum hirsutum">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/stereum_hirsutum.jpg" alt="Kosmata plesnivka" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="stereum_hirsutum" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Kosmata plesnivka</div>
         <div class="gp-sp-lat">Stereum hirsutum</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 1.–31. 12.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 1.–31. 12.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-stereum_hirsutum">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-stereum_hirsutum"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="tricholoma_vaccinum" data-m="9,10,11" data-eco="mikorizna" data-tree="smreka" data-q="kravja kolobarnica tricholoma vaccinum">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/tricholoma_vaccinum.jpg" alt="Kravja kolobarnica" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="tricholoma_vaccinum" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Kravja kolobarnica</div>
         <div class="gp-sp-lat">Tricholoma vaccinum</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 9.–30. 11.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 9.–30. 11.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Rjava kolobarnica (Tricholoma ustale) – strupena; vaccinum ima kosmat, luskast klobuk.</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-tricholoma_vaccinum">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-tricholoma_vaccinum"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="hygrophoropsis_aurantiaca" data-m="8,9,10,11,12" data-eco="razkrojevalka" data-tree="" data-q="lazna lisicka hygrophoropsis aurantiaca">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/hygrophoropsis_aurantiaca.jpg" alt="Lažna lisička" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="hygrophoropsis_aurantiaca" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Lažna lisička</div>
         <div class="gp-sp-lat">Hygrophoropsis aurantiaca</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 8.–31. 12.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 8.–31. 12.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Navadna lisička (Cantharellus cibarius) – prava lisička ima gube, ne pravih lističev, in je bledo rumena; lažna je živo oranžna z mehkimi, vilastimi lističi.</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-hygrophoropsis_aurantiaca">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-hygrophoropsis_aurantiaca"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="caloboletus_calopus" data-m="7,8,9,10" data-eco="mikorizna" data-tree="bukev,smreka" data-q="leponogi postavnez caloboletus calopus">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/caloboletus_calopus.jpg" alt="Leponogi postavnež" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="caloboletus_calopus" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Leponogi postavnež</div>
         <div class="gp-sp-lat">Caloboletus calopus</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 7.–31. 10.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 7.–31. 10.</span></div>
         
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Grenki goban (Caloboletus radicans) – neužiten in grenak. Leponogi ima izrazito rdeč spodnji del beta.</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-caloboletus_calopus">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-caloboletus_calopus"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="fomitopsis_officinalis" data-m="7,8,9,10" data-eco="lesna" data-tree="" data-q="macesnova goba fomitopsis officinalis">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/fomitopsis_officinalis.jpg" alt="Macesnova goba" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="fomitopsis_officinalis" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Macesnova goba</div>
         <div class="gp-sp-lat">Fomitopsis officinalis</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 7.–31. 10.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 7.–31. 10.</span></div>
         
         
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-fomitopsis_officinalis">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-fomitopsis_officinalis"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="lactarius_omphaliformis" data-m="9,10,11" data-eco="mikorizna" data-tree="" data-q="mahova mlecnica lactarius omphaliformis">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/lactarius_omphaliformis.jpg" alt="Mahova mlečnica" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="lactarius_omphaliformis" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Mahova mlečnica</div>
         <div class="gp-sp-lat">Lactarius omphaliformis</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 9.–30. 11.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 9.–30. 11.</span></div>
         
         
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-lactarius_omphaliformis">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-lactarius_omphaliformis"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="russula_grata" data-m="7,8,9,10" data-eco="mikorizna" data-tree="bukev,hrast" data-q="mandljeva golobica russula grata">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/russula_grata.jpg" alt="Mandljeva golobica" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="russula_grata" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Mandljeva golobica</div>
         <div class="gp-sp-lat">Russula grata</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 7.–31. 10.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 7.–31. 10.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Smrdljiva golobica (Russula foetens) – grata diši po grenkih mandljih.</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-russula_grata">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-russula_grata"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="rhodocollybia_butyracea" data-m="9,10,11,12" data-eco="razkrojevalka" data-tree="" data-q="maslena panjevka rhodocollybia butyracea">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/rhodocollybia_butyracea.jpg" alt="Maslena panjevka" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="rhodocollybia_butyracea" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Maslena panjevka</div>
         <div class="gp-sp-lat">Rhodocollybia butyracea</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 9.–31. 12.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 9.–31. 12.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-rhodocollybia_butyracea">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-rhodocollybia_butyracea"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="megacollybia_platyphylla" data-m="5,6,7,8,9,10" data-eco="lesna" data-tree="" data-q="megacollybia platyphylla megacollybia platyphylla">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/megacollybia_platyphylla.jpg" alt="Megacollybia platyphylla" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="megacollybia_platyphylla" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Megacollybia platyphylla</div>
         <div class="gp-sp-lat">Megacollybia platyphylla</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 5.–31. 10.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 5.–31. 10.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-megacollybia_platyphylla">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-megacollybia_platyphylla"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="tricholoma_saponaceum" data-m="9,10,11" data-eco="mikorizna" data-tree="" data-q="milnata kolobarnica tricholoma saponaceum">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/tricholoma_saponaceum.jpg" alt="Milnata kolobarnica" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="tricholoma_saponaceum" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Milnata kolobarnica</div>
         <div class="gp-sp-lat">Tricholoma saponaceum</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 9.–30. 11.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 9.–30. 11.</span></div>
         
         
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-tricholoma_saponaceum">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-tricholoma_saponaceum"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="cortinarius_trivialis" data-m="8,9,10" data-eco="mikorizna" data-tree="breza" data-q="navadna koprenka cortinarius trivialis">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/cortinarius_trivialis.jpg" alt="Navadna koprenka" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="cortinarius_trivialis" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Navadna koprenka</div>
         <div class="gp-sp-lat">Cortinarius trivialis</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 8.–31. 10.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 8.–31. 10.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Smrtno strupene koprenke (Cortinarius orellanus) – rod koprenk vsebuje smrtno strupene vrste in ga ne nabiramo.</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-cortinarius_trivialis">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-cortinarius_trivialis"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="schizophyllum_commune" data-m="1,2,3,4,5,6,7,8,9,10,11,12" data-eco="lesna" data-tree="" data-q="navadni cepilistnik schizophyllum commune">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/schizophyllum_commune.jpg" alt="Navadni cepilistnik" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="schizophyllum_commune" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Navadni cepilistnik</div>
         <div class="gp-sp-lat">Schizophyllum commune</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 1.–31. 12.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 1.–31. 12.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-schizophyllum_commune">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-schizophyllum_commune"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="phallus_impudicus" data-m="6,7,8,9,10" data-eco="razkrojevalka" data-tree="" data-q="navadni smrdljivec phallus impudicus">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/phallus_impudicus.jpg" alt="Navadni smrdljivec" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="phallus_impudicus" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Navadni smrdljivec</div>
         <div class="gp-sp-lat">Phallus impudicus</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 6.–31. 10.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 6.–31. 10.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Mlado 'jajce' se lahko zamenja s prašnico ali gomoljiko – prerez pokaže želatinasto plast in zametek beta.</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-phallus_impudicus">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-phallus_impudicus"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="cortinarius_anomalus" data-m="8,9,10" data-eco="mikorizna" data-tree="bukev,smreka,breza" data-q="nenavadna koprenka cortinarius anomalus">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/cortinarius_anomalus.jpg" alt="Nenavadna koprenka" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="cortinarius_anomalus" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Nenavadna koprenka</div>
         <div class="gp-sp-lat">Cortinarius anomalus</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 8.–31. 10.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 8.–31. 10.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Smrtno strupene koprenke (Cortinarius orellanus) – rod koprenk vsebuje smrtno strupene vrste in ga ne nabiramo.</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-cortinarius_anomalus">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-cortinarius_anomalus"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="lactarius_aurantiacus" data-m="9,10,11" data-eco="mikorizna" data-tree="smreka" data-q="oranzna mlecnica lactarius aurantiacus">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/lactarius_aurantiacus.jpg" alt="Oranžna mlečnica" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="lactarius_aurantiacus" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Oranžna mlečnica</div>
         <div class="gp-sp-lat">Lactarius aurantiacus</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 9.–30. 11.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 9.–30. 11.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Užitne sirovke – aurantiacus ima bel mleček, sirovke oranžnega.</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-lactarius_aurantiacus">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-lactarius_aurantiacus"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="bjerkandera_adusta" data-m="1,2,3,4,5,6,7,8,9,10,11,12" data-eco="lesna" data-tree="" data-q="ozgana ploskocevka bjerkandera adusta">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/bjerkandera_adusta.jpg" alt="Ožgana ploskocevka" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="bjerkandera_adusta" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Ožgana ploskocevka</div>
         <div class="gp-sp-lat">Bjerkandera adusta</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 1.–31. 12.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 1.–31. 12.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-bjerkandera_adusta">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-bjerkandera_adusta"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="rhodocollybia_maculata" data-m="7,8,9,10,11" data-eco="razkrojevalka" data-tree="" data-q="pegasta panjevka rhodocollybia maculata">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/rhodocollybia_maculata.jpg" alt="Pegasta panjevka" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="rhodocollybia_maculata" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Pegasta panjevka</div>
         <div class="gp-sp-lat">Rhodocollybia maculata</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 7.–30. 11.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 7.–30. 11.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-rhodocollybia_maculata">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-rhodocollybia_maculata"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="trametes_versicolor" data-m="1,2,3,4,5,6,7,8,9,10,11,12" data-eco="lesna" data-tree="bukev" data-q="pisana ploskocevka trametes versicolor">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/trametes_versicolor.jpg" alt="Pisana ploskocevka" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="trametes_versicolor" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Pisana ploskocevka</div>
         <div class="gp-sp-lat">Trametes versicolor</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 1.–31. 12.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 1.–31. 12.</span></div>
         
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Bližnje sorodne ploskocevke – nobena ni strupena, so pa vse preveč lesene za neposredno prehrano.</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-trametes_versicolor">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-trametes_versicolor"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="ganoderma_applanatum" data-m="1,2,3,4,5,6,7,8,9,10,11,12" data-eco="lesna" data-tree="" data-q="ploscata poloscenka ganoderma applanatum">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/ganoderma_applanatum.jpg" alt="Ploščata pološčenka" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="ganoderma_applanatum" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Ploščata pološčenka</div>
         <div class="gp-sp-lat">Ganoderma applanatum</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 1.–31. 12.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 1.–31. 12.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-ganoderma_applanatum">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-ganoderma_applanatum"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="lactifluus_vellereus" data-m="7,8,9,10" data-eco="mikorizna" data-tree="bukev,smreka,hrast" data-q="polsteni mlecnik lactifluus vellereus">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/lactifluus_vellereus.jpg" alt="Polsteni mlečnik" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="lactifluus_vellereus" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Polsteni mlečnik</div>
         <div class="gp-sp-lat">Lactifluus vellereus</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 7.–31. 10.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 7.–31. 10.</span></div>
         
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Kravja mlečnica (Lactifluus piperatus) – pogojno užitna; ima popolnoma gladko kožico klobuka.</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-lactifluus_vellereus">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-lactifluus_vellereus"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="chalciporus_piperatus" data-m="8,9,10" data-eco="mikorizna" data-tree="smreka,breza" data-q="poprov goban chalciporus piperatus">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/chalciporus_piperatus.jpg" alt="Poprov goban" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="chalciporus_piperatus" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Poprov goban</div>
         <div class="gp-sp-lat">Chalciporus piperatus</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 8.–31. 10.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 8.–31. 10.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Mladi gobani – piperatus je drobcen, z rdečkastimi cevkami in izrazito pekočim okusom.</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-chalciporus_piperatus">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-chalciporus_piperatus"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="tricholoma_virgatum" data-m="9,10,11" data-eco="mikorizna" data-tree="bukev,smreka" data-q="progasta kolobarnica tricholoma virgatum">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/tricholoma_virgatum.jpg" alt="Progasta kolobarnica" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="tricholoma_virgatum" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Progasta kolobarnica</div>
         <div class="gp-sp-lat">Tricholoma virgatum</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 9.–30. 11.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 9.–30. 11.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Zimska kolobarnica (Tricholoma portentosum) – užitna; virgatum je izrazito pekoča, s koničasto grbo na klobuku.</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-tricholoma_virgatum">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-tricholoma_virgatum"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="mycena_galericulata" data-m="4,5,6,7,8,9,10,11,12" data-eco="lesna" data-tree="" data-q="progasta celadica mycena galericulata">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/mycena_galericulata.jpg" alt="Progasta čeladica" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="mycena_galericulata" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Progasta čeladica</div>
         <div class="gp-sp-lat">Mycena galericulata</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 4.–31. 12.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 4.–31. 12.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-mycena_galericulata">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-mycena_galericulata"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="trametes_pubescens" data-m="1,2,3,4,5,6,7,8,9,10,11,12" data-eco="lesna" data-tree="" data-q="puhasta ploskocevka trametes pubescens">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/trametes_pubescens.jpg" alt="Puhasta ploskocevka" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="trametes_pubescens" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Puhasta ploskocevka</div>
         <div class="gp-sp-lat">Trametes pubescens</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 1.–31. 12.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 1.–31. 12.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-trametes_pubescens">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-trametes_pubescens"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="russula_queletii" data-m="8,9,10" data-eco="mikorizna" data-tree="smreka" data-q="queletova golobica russula queletii">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/russula_queletii.jpg" alt="Queletova golobica" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="russula_queletii" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Queletova golobica</div>
         <div class="gp-sp-lat">Russula queletii</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 8.–31. 10.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 8.–31. 10.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Užitne vijoličaste golobice – queletii je pekoča in diši po kompotu.</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-russula_queletii">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-russula_queletii"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="ramaria_fennica" data-m="8,9,10" data-eco="mikorizna" data-tree="bukev,smreka" data-q="ramaria fennica ramaria fennica">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/ramaria_fennica.jpg" alt="Ramaria fennica" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="ramaria_fennica" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Ramaria fennica</div>
         <div class="gp-sp-lat">Ramaria fennica</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 8.–31. 10.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 8.–31. 10.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Rumena griva (Ramaria flava) – fennica je vijoličasto sivkasta in grenka. Ločevanje griv je zahtevno.</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-ramaria_fennica">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-ramaria_fennica"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="daedaleopsis_confragosa" data-m="1,2,3,4,5,6,7,8,9,10,11,12" data-eco="lesna" data-tree="" data-q="rdeckasta labirintnica daedaleopsis confragosa">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/daedaleopsis_confragosa.jpg" alt="Rdečkasta labirintnica" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="daedaleopsis_confragosa" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Rdečkasta labirintnica</div>
         <div class="gp-sp-lat">Daedaleopsis confragosa</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 1.–31. 12.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 1.–31. 12.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-daedaleopsis_confragosa">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-daedaleopsis_confragosa"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="tricholoma_ustale" data-m="7,8,9,10" data-eco="mikorizna" data-tree="" data-q="rjava kolobarnica tricholoma ustale">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/tricholoma_ustale.jpg" alt="Rjava kolobarnica" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="tricholoma_ustale" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Rjava kolobarnica</div>
         <div class="gp-sp-lat">Tricholoma ustale</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 7.–31. 10.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 7.–31. 10.</span></div>
         
         
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-tricholoma_ustale">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-tricholoma_ustale"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="fomitopsis_pinicola" data-m="1,2,3,4,5,6,7,8,9,10,11,12" data-eco="lesna" data-tree="" data-q="robata kresilaca fomitopsis pinicola">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/fomitopsis_pinicola.jpg" alt="Robata kresilača" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="fomitopsis_pinicola" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Robata kresilača</div>
         <div class="gp-sp-lat">Fomitopsis pinicola</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 1.–31. 12.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 1.–31. 12.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Bukova kresilka (Fomes fomentarius) – siva, brez rdečega roba.</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-fomitopsis_pinicola">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-fomitopsis_pinicola"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="calocera_viscosa" data-m="8,9,10,11,12" data-eco="lesna" data-tree="" data-q="rumena rogljaca calocera viscosa">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/calocera_viscosa.jpg" alt="Rumena rogljača" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="calocera_viscosa" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Rumena rogljača</div>
         <div class="gp-sp-lat">Calocera viscosa</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 8.–31. 12.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 8.–31. 12.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Rumene grive (Ramaria) – rogljača je gumijasta, lepljiva in raste neposredno na lesu.</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-calocera_viscosa">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-calocera_viscosa"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="tricholoma_sciodes" data-m="9,10,11" data-eco="mikorizna" data-tree="bukev" data-q="sivkasta kolobarnica tricholoma sciodes">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/tricholoma_sciodes.jpg" alt="Sivkasta kolobarnica" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="tricholoma_sciodes" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Sivkasta kolobarnica</div>
         <div class="gp-sp-lat">Tricholoma sciodes</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 9.–30. 11.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 9.–30. 11.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Pegasta kolobarnica (Tricholoma pardinum) – strupena in mnogo večja; sciodes je grenka.</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-tricholoma_sciodes">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-tricholoma_sciodes"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="lactarius_subdulcis" data-m="8,9,10,11" data-eco="mikorizna" data-tree="bukev" data-q="sladkasta mlecnica lactarius subdulcis">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/lactarius_subdulcis.jpg" alt="Sladkasta mlečnica" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="lactarius_subdulcis" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Sladkasta mlečnica</div>
         <div class="gp-sp-lat">Lactarius subdulcis</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 8.–30. 11.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 8.–30. 11.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Druge drobne rjave mlečnice – subdulcis ima bel, sprva blag mleček.</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-lactarius_subdulcis">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-lactarius_subdulcis"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="lactarius_blennius" data-m="8,9,10,11" data-eco="mikorizna" data-tree="bukev" data-q="sluzasta mlecnica lactarius blennius">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/lactarius_blennius.jpg" alt="Sluzasta mlečnica" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="lactarius_blennius" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Sluzasta mlečnica</div>
         <div class="gp-sp-lat">Lactarius blennius</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 8.–30. 11.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 8.–30. 11.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Druge sivozelene mlečnice – blennius ima izrazito sluzast, kolobarjast klobuk in pekoč mleček.</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-lactarius_blennius">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-lactarius_blennius"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="lactarius_picinus" data-m="8,9,10" data-eco="mikorizna" data-tree="smreka" data-q="smolnata mlecnica lactarius picinus">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/lactarius_picinus.jpg" alt="Smolnata mlečnica" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="lactarius_picinus" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Smolnata mlečnica</div>
         <div class="gp-sp-lat">Lactarius picinus</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 8.–31. 10.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 8.–31. 10.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Črna mlečnica (Lactarius lignyotus) – picinus ima žametno črnorjav klobuk brez nagubanega roba.</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-lactarius_picinus">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-lactarius_picinus"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="russula_foetens" data-m="7,8,9,10,11" data-eco="mikorizna" data-tree="" data-q="smrdljiva golobica russula foetens">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/russula_foetens.jpg" alt="Smrdljiva golobica" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="russula_foetens" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Smrdljiva golobica</div>
         <div class="gp-sp-lat">Russula foetens</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 7.–30. 11.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 7.–30. 11.</span></div>
         
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Druge golobice (pekoče so strupene)</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-russula_foetens">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-russula_foetens"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="cortinarius_camphoratus" data-m="8,9,10" data-eco="mikorizna" data-tree="" data-q="smrdljiva koprenka cortinarius camphoratus">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/cortinarius_camphoratus.jpg" alt="Smrdljiva koprenka" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="cortinarius_camphoratus" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Smrdljiva koprenka</div>
         <div class="gp-sp-lat">Cortinarius camphoratus</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 8.–31. 10.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 8.–31. 10.</span></div>
         
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Zelo nevarna zamenjava s strupenimi koprenkami!</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-cortinarius_camphoratus">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-cortinarius_camphoratus"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="russula_lepida" data-m="7,8,9,10" data-eco="mikorizna" data-tree="" data-q="trda golobica russula lepida">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/russula_lepida.jpg" alt="Trda golobica" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="russula_lepida" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Trda golobica</div>
         <div class="gp-sp-lat">Russula lepida</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 7.–31. 10.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 7.–31. 10.</span></div>
         
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Druge golobice (pekoče so strupene)</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-russula_lepida">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-russula_lepida"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="tricholomopsis_rutilans" data-m="7,8,9,10,11" data-eco="lesna" data-tree="" data-q="tricholomopsis rutilans tricholomopsis rutilans">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/tricholomopsis_rutilans.jpg" alt="Tricholomopsis rutilans" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="tricholomopsis_rutilans" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Tricholomopsis rutilans</div>
         <div class="gp-sp-lat">Tricholomopsis rutilans</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 7.–30. 11.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 7.–30. 11.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Zelenkasta kolobarnica (Tricholoma equestre) – pozor, ta je bila vzrok zastrupitev; rutilans ima rdeče luske na rumeni podlagi.</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-tricholomopsis_rutilans">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-tricholomopsis_rutilans"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="tricholoma_acerbum" data-m="9,10,11" data-eco="mikorizna" data-tree="bukev,hrast" data-q="trpka kolobarnica tricholoma acerbum">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/tricholoma_acerbum.jpg" alt="Trpka kolobarnica" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="tricholoma_acerbum" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Trpka kolobarnica</div>
         <div class="gp-sp-lat">Tricholoma acerbum</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 9.–30. 11.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 9.–30. 11.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Druge svetle kolobarnice – acerbum je trpka in ima nagrbančen rob klobuka.</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-tricholoma_acerbum">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-tricholoma_acerbum"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="lactarius_uvidus" data-m="8,9,10" data-eco="mikorizna" data-tree="smreka,breza" data-q="vlazna mlecnica lactarius uvidus">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/lactarius_uvidus.jpg" alt="Vlažna mlečnica" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="lactarius_uvidus" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Vlažna mlečnica</div>
         <div class="gp-sp-lat">Lactarius uvidus</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 8.–31. 10.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 8.–31. 10.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Druge sivkaste mlečnice – uvidus ima bel mleček, ki na mesu pusti vijoličasto liso.</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-lactarius_uvidus">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-lactarius_uvidus"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="psathyrella_piluliformis" data-m="8,9,10,11" data-eco="lesna" data-tree="" data-q="vodena krhkotrosovka psathyrella piluliformis">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/psathyrella_piluliformis.jpg" alt="Vodena krhkotrosovka" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="psathyrella_piluliformis" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Vodena krhkotrosovka</div>
         <div class="gp-sp-lat">Psathyrella piluliformis</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 8.–30. 11.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 8.–30. 11.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Robata smrtnica (Galerina marginata) – smrtno strupena, raste v podobnih šopih na lesu.</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-psathyrella_piluliformis">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-psathyrella_piluliformis"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="lactarius_serifluus" data-m="9,10,11" data-eco="mikorizna" data-tree="" data-q="vodena mlecnica lactarius serifluus">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/lactarius_serifluus.jpg" alt="Vodena mlečnica" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="lactarius_serifluus" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Vodena mlečnica</div>
         <div class="gp-sp-lat">Lactarius serifluus</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 9.–30. 11.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 9.–30. 11.</span></div>
         
         
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-lactarius_serifluus">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-lactarius_serifluus"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="gymnopus_fusipes" data-m="6,7,8,9,10" data-eco="lesna" data-tree="" data-q="vretenasta panjevka gymnopus fusipes">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/gymnopus_fusipes.jpg" alt="Vretenasta panjevka" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="gymnopus_fusipes" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Vretenasta panjevka</div>
         <div class="gp-sp-lat">Gymnopus fusipes</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 6.–31. 10.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 6.–31. 10.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-gymnopus_fusipes">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-gymnopus_fusipes"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="stropharia_aeruginosa" data-m="8,9,10,11" data-eco="razkrojevalka" data-tree="" data-q="zelena grintavka stropharia aeruginosa">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/stropharia_aeruginosa.jpg" alt="Zelena grintavka" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="stropharia_aeruginosa" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Zelena grintavka</div>
         <div class="gp-sp-lat">Stropharia aeruginosa</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 8.–30. 11.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 8.–30. 11.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Janeževa livka (Clitocybe odora) – ta je zelenkasta, a diši po janežu in nima obročka.</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-stropharia_aeruginosa">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-stropharia_aeruginosa"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="polyporus_brumalis" data-m="1,2,3,4,10,11,12" data-eco="lesna" data-tree="" data-q="zimski luknjicar polyporus brumalis">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/polyporus_brumalis.jpg" alt="Zimski luknjičar" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="polyporus_brumalis" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Zimski luknjičar</div>
         <div class="gp-sp-lat">Polyporus brumalis</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 10.–30. 4.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 10.–30. 4.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-polyporus_brumalis">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-polyporus_brumalis"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="cortinarius_traganus" data-m="8,9,10" data-eco="mikorizna" data-tree="" data-q="zvoncasta koprenka cortinarius traganus">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/cortinarius_traganus.jpg" alt="Zvončasta koprenka" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="cortinarius_traganus" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Zvončasta koprenka</div>
         <div class="gp-sp-lat">Cortinarius traganus</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 8.–31. 10.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 8.–31. 10.</span></div>
         
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Zelo nevarna zamenjava s strupenimi koprenkami!</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-cortinarius_traganus">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-cortinarius_traganus"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="russula_sanguinaria" data-m="7,8,9,10" data-eco="mikorizna" data-tree="" data-q="cesnjeva golobica russula sanguinaria">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/russula_sanguinaria.jpg" alt="Češnjeva golobica" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="russula_sanguinaria" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Češnjeva golobica</div>
         <div class="gp-sp-lat">Russula sanguinaria</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 7.–31. 10.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 7.–31. 10.</span></div>
         
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Druge golobice (pekoče so strupene)</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-russula_sanguinaria">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-russula_sanguinaria"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="tapinella_atrotomentosa" data-m="7,8,9,10" data-eco="lesna" data-tree="" data-q="zametna podvihanka tapinella atrotomentosa">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/tapinella_atrotomentosa.jpg" alt="Žametna podvihanka" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="tapinella_atrotomentosa" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Žametna podvihanka</div>
         <div class="gp-sp-lat">Tapinella atrotomentosa</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 7.–31. 10.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 7.–31. 10.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Navadna podvihanka (Paxillus involutus) – strupena; atrotomentosa ima žametno temno rjav bet.</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-tapinella_atrotomentosa">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-tapinella_atrotomentosa"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="tricholoma_sejunctum" data-m="7,8,9,10" data-eco="mikorizna" data-tree="" data-q="zolta kolobarnica tricholoma sejunctum">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/tricholoma_sejunctum.jpg" alt="Žolta kolobarnica" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="tricholoma_sejunctum" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Žolta kolobarnica</div>
         <div class="gp-sp-lat">Tricholoma sejunctum</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 7.–31. 10.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 7.–31. 10.</span></div>
         
         
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-tricholoma_sejunctum">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-tricholoma_sejunctum"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="tylopilus_felleus" data-m="7,8,9,10" data-eco="mikorizna" data-tree="" data-q="zolcasti goban tylopilus felleus">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/tylopilus_felleus.jpg" alt="Žolčasti goban" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="tylopilus_felleus" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Žolčasti goban</div>
         <div class="gp-sp-lat">Tylopilus felleus</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 7.–31. 10.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 7.–31. 10.</span></div>
         
         
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-tylopilus_felleus">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-tylopilus_felleus"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="russula_fellea" data-m="8,9,10" data-eco="mikorizna" data-tree="bukev" data-q="zolcna golobica russula fellea">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/russula_fellea.jpg" alt="Žolčna golobica" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="russula_fellea" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Žolčna golobica</div>
         <div class="gp-sp-lat">Russula fellea</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 8.–31. 10.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 8.–31. 10.</span></div>
         <div class="gp-sp-unver" title="Vnos iz razširjenega seznama; podatki so iz literature in niso terensko preverjeni">◌ ni terensko preverjeno</div>
         <div class="gp-sp-dbl"><b>Dvojnica:</b> Bledorumena golobica (Russula ochroleuca) – fellea je izrazito pekoča in diši po jabolčnem kompotu.</div>
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-russula_fellea">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-russula_fellea"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
     <div class="gp-sp-card" data-id="tricholoma_sulphureum" data-m="8,9,10,11" data-eco="mikorizna" data-tree="" data-q="zveplena kolobarnica tricholoma sulphureum">
       <div class="gp-sp-top e-none">
         <img src="/gobarska-napoved/img/vrste/tricholoma_sulphureum.jpg" alt="Žveplena kolobarnica" loading="lazy"
           onerror="this.parentElement.classList.add('ph');this.remove()">
-        <span class="gp-sp-emoji">🍄</span>
+        <span class="gp-sp-emoji"><i class=gi-goba></i></span>
         <button type="button" class="gp-sp-fav" data-id="tricholoma_sulphureum" aria-label="Shrani med priljubljene" aria-pressed="false">♡</button>
       </div>
       <div class="gp-sp-body">
         <div class="gp-sp-name">Žveplena kolobarnica</div>
         <div class="gp-sp-lat">Tricholoma sulphureum</div>
-        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season">📅 1. 8.–30. 11.</span></div>
+        <div class="gp-sp-row"><span class="gp-badge e-none">Neužitna</span><span class="gp-sp-season"><i class=gi-koledar></i> 1. 8.–30. 11.</span></div>
         
         
-        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-tricholoma_sulphureum">🔔 Obvesti me ob ugodnih pogojih</a>
+        <a class="gp-sp-alert-link" href="/gobarska-napoved/#vrsta-tricholoma_sulphureum"><i class=gi-zvonec></i> Obvesti me ob ugodnih pogojih</a>
       </div>
     </div>
   </div>
   <div class="gp-sp-more"><button type="button" id="gp-sp-more" hidden>Pokaži več vrst</button></div>
+  <figure class="gp-banner">
+    <img src="/gobarska-napoved/img/foto/megla-jutro-banner.jpg" loading="lazy" width="1400" height="600"
+      alt="Jutranja megla nad gozdovi Zgornje Savinjske doline">
+    <figcaption><i class=gi-foto></i> Avtorski posnetek — jutranja inverzija nad gozdovi doline</figcaption>
+  </figure>
+  <p class="post-meta">Jedro baze je zbrano na terenu v Zgornji Savinjski dolini. Vrste z oznako <em>◌ ni terensko preverjeno</em> so dodane iz razširjenega seznama — izbrane so po dejanskih zapisih o pojavljanju v Sloveniji (GBIF), njihovi opisi pa so povzeti po literaturi in v dolini niso preverjeni. Gobarski indeks te vrste praviloma ne dobijo.</p>
+
   <h2>Pogosta vprašanja</h2>
   <div class="faq">
     <details><summary>Katere vrste na tej strani imajo dvojnice, ki jih je mogoče zamenjati?</summary><p>V bazi je pri 45 vrstah zapisana dvojnica, med njimi Bela krhkotrosovka, Betičasta livka, Bridka golobica, Gabrova mlečnica, Gostolistna golobica in Grbasta ploskocevka. Pri vsaki kartici je navedena ključna razlika; primerjave s fotografijami so na strani Nevarne dvojnice.</p></details>
@@ -2465,12 +2345,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   render();
 })();
 </script>
-  </main>
-  <footer class="site-foot">
+</main>
+  <footer class="site-foot" id="noga">
     <span>© 2026 Meteorec · Rečica ob Savinji</span>
     <span><a href="/">Vreme v živo</a> · <a href="/blog/">Blog</a> · <a href="/vreme/">Arhiv</a> · <a href="/vreme/mesec/">Po mesecih</a> · <a href="/podatki/">Podatki</a> · <a href="/vreme-recica-ob-savinji/">Vreme Rečica ob Savinji</a> · <a href="/vreme-zgornja-savinjska-dolina/">Vreme Zgornja Savinjska dolina</a> · <a href="/tocnost-napovedi/">Točnost napovedi</a></span>
   </footer>
 </div>
 <nav class="app-bottomnav" aria-label="Glavna navigacija"><a href="/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11 12 4l8 7v7a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-7Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>Domov</a><a href="/klima/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13 4.5a1.5 1.5 0 0 0-3 0v9.6a3.5 3.5 0 1 0 3 0V4.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="11.5" cy="17.5" r="1.3" fill="currentColor"/></svg></span>Klima</a><a href="/rekord/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 4h10v4a5 5 0 0 1-5 5 5 5 0 0 1-5-5V4Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M5 5H3v2a3 3 0 0 0 3 3M19 5h2v2a3 3 0 0 1-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M10 13.5v2.5h4v-2.5M8.5 20h7l-1-2.5h-5L8.5 20Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>Rekordi</a><a href="/trendi/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 16.5 10 10l3.5 3.5L20 6.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 6.5H20v5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Trendi</a><a href="/blog/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H17a2 2 0 0 1 2 2v14.5a.5.5 0 0 1-.7.46L15 18.5H6.5A1.5 1.5 0 0 1 5 17V4.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="8" y1="8" x2="15" y2="8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><line x1="8" y1="11.5" x2="13" y2="11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>Blog</a><a href="/vreme/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3.5" y="5" width="17" height="4" rx="1" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 9.5V18a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V9.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="10" y1="13" x2="14" y2="13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>Arhiv</a><a href="/gobarska-napoved/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11.5C4 7.36 7.58 4 12 4s8 3.36 8 7.5c0 .83-.9 1.5-2 1.5H6c-1.1 0-2-.67-2-1.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 13v3.7a2.5 2.5 0 0 0 5 0V13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Gobe</a><a href="/o-postaji.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="8.25" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="8.3" r="1" fill="currentColor"/><line x1="12" y1="11" x2="12" y2="16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>O postaji</a></nav>
+<script src="/okvir/okvir.js?v=db84b6e0" defer></script>
 </body>
 </html>

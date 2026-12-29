@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sl">
+<html lang="sl" class="okvir gobe" data-theme="dark">
 <head>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N2B38HHG');</script>
@@ -29,7 +29,7 @@
 <meta name="twitter:description" content="Gobarski indeks danes: 83/100 (Odlično). Napoved rasti gob po vrstah za Zgornjo Savinjsko dolino, baza 300 vrst in nevarne dvojnice.">
 <meta name="twitter:image" content="https://meteorec.si/og/gobarska-napoved.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","@id":"https://meteorec.si/gobarska-napoved/","name":"Gobarska napoved \u2014 Zgornja Savinjska dolina","description":"Gobarski indeks danes: 83/100 (Odli\u010dno). Napoved rasti gob po vrstah za Zgornjo Savinjsko dolino, baza 300 vrst in nevarne dvojnice.","url":"https://meteorec.si/gobarska-napoved/","image":"https://meteorec.si/og-image.jpg","inLanguage":"sl","isPartOf":{"@id":"https://meteorec.si/#website"},"about":{"@type":"Place","name":"Rečica ob Savinji","sameAs":["https://www.wikidata.org/wiki/Q969326", "https://en.wikipedia.org/wiki/Re%C4%8Dica_ob_Savinji"],"geo":{"@type":"GeoCoordinates","latitude":46.325779,"longitude":14.921137,"elevation":366}},"datePublished":"2026-07-02","speakable":{"@type":"SpeakableSpecification","cssSelector":[".gp-hero-kicker", ".gp-hero-lvl", ".gp-hero-best-card"]}}
+{"@context":"https://schema.org","@type":"WebPage","@id":"https://meteorec.si/gobarska-napoved/","name":"Gobarska napoved \u2014 Zgornja Savinjska dolina","description":"Gobarski indeks danes: 83/100 (Odli\u010dno). Napoved rasti gob po vrstah za Zgornjo Savinjsko dolino, baza 300 vrst in nevarne dvojnice.","url":"https://meteorec.si/gobarska-napoved/","image":"https://meteorec.si/og-image.jpg","inLanguage":"sl","isPartOf":{"@id":"https://meteorec.si/#website"},"about":{"@type":"Place","name":"Rečica ob Savinji","sameAs":["https://www.wikidata.org/wiki/Q969326", "https://en.wikipedia.org/wiki/Re%C4%8Dica_ob_Savinji"],"geo":{"@type":"GeoCoordinates","latitude":46.325779,"longitude":14.921137,"elevation":366}},"datePublished":"2026-07-02","speakable":{"@type":"SpeakableSpecification","cssSelector":[".gp-kaj", ".ok-velika", ".ok-odg", ".gp-short"]}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Meteorec","item":"https://meteorec.si/"},{"@type":"ListItem","position":2,"name":"Gobarska napoved"}]}
@@ -62,26 +62,9 @@
   @keyframes gp-vt-out{to{opacity:0;transform:translateY(-6px)}}
   @keyframes gp-vt-in{from{opacity:0;transform:translateY(6px)}}
 }
-.gp-topbar{view-transition-name:gp-topbar}
 .gp-bottomnav{view-transition-name:gp-bottomnav}
-/* Earthy sub-theme for this landing page only — scoped to .wrap so it never
-   leaks into the shared header/footer markup used by other generated pages.
-   CSS custom properties resolve by inheritance (nearest ancestor that sets
-   them), so this wins regardless of stylesheet load order. */
-/* Set on body (the shared ancestor of both #bg's ambient blobs and .wrap's
-   content) so the whole page — including the drifting background glows,
-   which were still blue/purple/cyan — moves to a warm brown/green earthy
-   palette. Complementary pairing: warm amber-brown base + forest-green
-   accent sit roughly opposite on the wheel, so they read as "forest at
-   dusk" instead of clashing. */
+/* Barvi obeh tem sta v okvir/gobe.css. */
 body{
-  --blue:#6fae55; --cyan:#c17f3e; --muted:#a9a08c;
-  --bg:#0b0906;
-  --card-bg:rgba(19,15,11,.94);
-  --stn-bg:rgba(111,174,85,.16); --stn-border:rgba(111,174,85,.45);
-  --fc-today-bg:rgba(193,127,62,.14); --fc-today-border:rgba(193,127,62,.35);
-  --blob-1:rgba(201,150,80,.20); --blob-2:rgba(111,174,85,.16);
-  --blob-3:rgba(140,168,90,.13); --blob-4:rgba(180,110,70,.11);
   /* Bottom nav's own rendered height (icon+label+padding, measured ~3.65rem)
      with a little headroom — single source of truth shared by the nav's
      own box and the page's bottom padding compensation below, so the two
@@ -106,70 +89,6 @@ body{
   --gp-fs-lg:1.35rem; --gp-fs-xl:1.9rem; --gp-fs-display:2.7rem;
   --gp-r-control:.625rem; --gp-r-card:.875rem; --gp-r-panel:1.125rem; --gp-r-pill:999px;
 }
-/* Hero (prenova 15. 10. 2026, PDF »Vizualna prenova«): temno gozdna podlaga
-   #183B2C brez fotografije, ki bi potisnila podatke pod pregib; listna zelena
-   #78A95F samo za primarni gumb. Barve ravni indeksa (level_color) ostanejo
-   iste kot po vsej strani — ista semantika povsod, vedno z besedno oznako. */
-.gp-hero{position:relative;border:1px solid rgba(120,169,95,.38);border-radius:18px;
-  padding:1.4rem;margin:.6rem 0 .8rem;box-shadow:var(--card-shadow);color:#E9F0E4;scroll-margin-top:6.5rem;
-  background:linear-gradient(165deg,#1d4634 0%,#183B2C 55%,#122e22 100%)}
-.gp-hero a{color:inherit}
-.gp-hero-top{display:flex;align-items:center;gap:1.2rem}
-.gp-gauge-wrap{position:relative;width:132px;height:132px;flex:0 0 auto}
-/* No width/height attrs on the <svg> itself — those are fixed pixel values
-   that ignore .gp-gauge-wrap's own size, so the ring silently overflowed its
-   104px mobile box (still rendering at its old 132px intrinsic size) while
-   the number, correctly scoped via inset:0, stayed centered on the real
-   (smaller) box. Filling 100% here keeps the ring locked to whatever size
-   the wrapper actually is at every breakpoint. */
-.gp-ring{display:block;width:100%;height:100%}
-.gp-ring-bg{fill:none;stroke:rgba(233,240,228,.14);stroke-width:11}
-.gp-ring-fg{fill:none;stroke-width:11;stroke-linecap:round;transform:rotate(-90deg);transform-origin:64px 64px}
-/* /100 pod številko (ne ob njej): vsak sosednji zapis je na eni strani
-   daljši, zato obe vrstici centriramo vsako zase. */
-.gp-gauge-num{position:absolute;inset:0;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;line-height:1}
-.gp-gauge-num .num{font-size:var(--gp-fs-display);font-weight:800;color:#E9F0E4}
-.gp-gauge-num small{display:block;margin-top:.15rem;font-size:var(--gp-fs-sm);color:#b9c9b0;font-weight:600}
-.gp-hero-body{flex:1;min-width:0}
-.gp-hero-kicker{font-size:var(--gp-fs-xs);text-transform:uppercase;letter-spacing:.06em;color:#b9c9b0;margin-bottom:.8rem}
-.gp-hero-lvl{font-size:var(--gp-fs-xl);font-weight:800;line-height:1.1;margin:.1rem 0 .45rem}
-.gp-hero-trend{display:flex;align-items:center;flex-wrap:wrap;gap:.2rem .6rem;margin:0 0 .45rem}
-.gp-hero-delta{font-size:.88rem;font-weight:700;color:#d3dfcb;font-variant-numeric:tabular-nums}
-.gp-hero-spark .gp-spark{width:84px;height:22px}
-.gp-hero-fresh{font-size:.82rem;color:#b9c9b0;margin-top:.8rem}
-.gp-hero-fresh.stale{color:#E5B861;font-weight:600}
-/* Najboljši teren: svoja kartica, da se dve številki (postaja proti
-   najboljšemu območju) ne berete kot ena. */
-.gp-hero-best-card{background:rgba(233,240,228,.08);border:1px solid rgba(233,240,228,.16);border-radius:14px;
-  padding:.85rem 1rem;margin:.8rem 0 1rem}
-.gp-hero-best-label{display:flex;align-items:center;gap:.4rem;font-size:var(--gp-fs-xs);text-transform:uppercase;
-  letter-spacing:.06em;color:#b9c9b0}
-.gp-hero-best-ic svg{display:block;width:1.15rem;height:1.15rem;color:#78A95F}
-.gp-hero-best-row{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
-  flex-wrap:wrap;margin-top:.3rem}
-.gp-hero-best-name{font-size:1.1rem;font-weight:700}
-.gp-hero-best-pct{display:inline-block;font-weight:700;font-size:.85rem;padding:.1rem .55rem;
-  border-radius:8px;font-variant-numeric:tabular-nums}
-.gp-hero-best-meta{font-size:.82rem;color:#b9c9b0;margin-top:.25rem}
-/* En primarni gumb; bližnjici sta mirnejši (obroba, brez polnila). */
-.gp-hero .gp-cta-primary{display:flex;width:100%;box-sizing:border-box;min-height:3.1rem;margin-top:0;
-  background:#78A95F;color:#0f2218;border-radius:14px;font-size:1rem;text-align:center}
-.gp-hero .gp-cta-primary:hover{background:#8bbb72}
-.gp-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.7rem}
-.gp-shortcut{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:3rem;
-  padding:.4rem .6rem;border-radius:14px;border:1px solid rgba(233,240,228,.28);
-  font-weight:600;font-size:.9rem;line-height:1.2;text-align:center;text-decoration:none}
-.gp-shortcut:hover{border-color:#78A95F}
-.gp-shortcut-ic svg{display:block;width:1.35rem;height:1.35rem}
-.gp-hero-access{font-size:.84rem;line-height:1.45;color:#d3dfcb;margin:.85rem 0 0}
-.gp-hero-links{display:flex;flex-wrap:wrap;gap:0 1.2rem;margin-top:.5rem;font-size:.88rem}
-.gp-hero-links a,.gp-linkbtn{display:inline-flex;align-items:center;min-height:2.75rem;padding:0;
-  background:none;border:0;font:inherit;font-size:.88rem;color:#cfe0c4;text-decoration:underline;
-  text-underline-offset:3px;cursor:pointer}
-.gp-hero-note{color:#b9c9b0;font-size:.82rem;line-height:1.55;margin-top:.3rem;
-  border-top:1px solid rgba(233,240,228,.12);padding-top:.7rem}
-.gp-hero-note a{color:#cfe0c4}
 /* Lepljiva navigacija po razdelkih: nizka, vodoravno drsi, brez spodnje
    fiksne vrstice. Na telefonu se prilepi pod zgornjo vrstico (3rem). */
 .gp-secnav{position:sticky;top:0;z-index:50;display:flex;gap:.45rem;overflow-x:auto;scrollbar-width:none;
@@ -189,7 +108,7 @@ body{
 .gp-top-sp-ph{position:relative;flex:0 0 3.6rem;width:3.6rem;height:3.6rem;border-radius:12px;overflow:hidden;
   background:rgba(120,169,95,.16)}
 .gp-top-sp-ph img{display:block;width:100%;height:100%;object-fit:cover}
-.gp-top-sp-ph.ph::after{content:"🍄";display:grid;place-items:center;width:100%;height:100%;font-size:1.5rem}
+.gp-top-sp-ph.ph::after{content:"<i class=gi-goba></i>";display:grid;place-items:center;width:100%;height:100%;font-size:1.5rem}
 .gp-top-sp-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:.1rem}
 .gp-top-sp-nm{font-weight:700;line-height:1.25}
 .gp-top-sp-lat{font-size:.78rem;color:var(--muted);font-style:italic;white-space:nowrap;overflow:hidden;
@@ -221,7 +140,7 @@ body{
 .gp-forest-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:.15rem}
 .gp-forest-nm{font-weight:700;font-size:1.02rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gp-forest-sp{font-size:.8rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-/* Small per-species photo instead of a generic 🍄 in front of every name —
+/* Small per-species photo instead of a generic <i class=gi-goba></i> in front of every name —
    same graceful onerror→emoji fallback as the bigger photo spots (baza-vrst
    cards, "Zakaj?" explain cards) for species without a photo yet. */
 .gp-sp-ic{width:1.15rem;height:1.15rem;border-radius:50%;object-fit:cover;flex:0 0 auto;
@@ -717,12 +636,6 @@ body .app-bottomnav{display:none}
 /* ── Bottom nav (mobile, app-style) — hidden on desktop, where the
    mreža .gp-feat already covers cross-page navigation ── */
 .gp-bottomnav{display:none}
-/* ── Top App Bar (mobile, Material 3 "small top app bar") — a NEW element
-   scoped to this page only, not a rework of the shared .site-head used by
-   every other generated page. It tells a user mid-scroll which of the
-   gobarska-napoved/ pages they're on
-   and has a 1-tap way back, without us touching the site-wide header. ── */
-.gp-topbar{display:none}
 @media (max-width:760px){
   /* body .wrap (not .wrap) — blog.css's own unconditional .wrap{padding:2rem 0 4rem}
      loads after this inline stylesheet and would otherwise win the tie on
@@ -731,19 +644,8 @@ body .app-bottomnav{display:none}
      Bottom compensation = the nav's own height (--gp-bnh) + the device's
      safe-area inset, so content can always be scrolled clear of the fixed
      bar regardless of how tall that inset actually is on a given phone. */
-  body .wrap{padding-bottom:calc(var(--gp-bnh) + env(safe-area-inset-bottom) + 1rem);padding-top:3.5rem}
-  .gp-secnav{top:3rem}
-  .gp-topbar{display:flex;position:fixed;left:0;right:0;top:0;z-index:55;height:3rem;
-    align-items:center;gap:.5rem;padding:0 .5rem;background:var(--card-bg);
-    backdrop-filter:blur(10px);border-bottom:1px solid var(--card-border)}
-  .gp-topbar-back{flex:0 0 auto;width:2.2rem;height:2.2rem;display:flex;align-items:center;
-    justify-content:center;font-size:1.4rem;color:var(--text);text-decoration:none;border-radius:50%}
-  .gp-topbar-back:active{background:var(--badge-bg)}
-  .gp-topbar-brand{font-size:1.2rem}
-  .gp-topbar-title{flex:1;font-weight:700;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .gp-topbar-action{flex:0 0 auto;width:2.2rem;height:2.2rem;display:flex;align-items:center;
-    justify-content:center;font-size:1.1rem;text-decoration:none;border-radius:50%;background:var(--badge-bg)}
-  /* z-index:70 — the highest layer on the page (topbar 55, SOS FAB/panel 60)
+  body .wrap{padding-bottom:calc(var(--gp-bnh) + env(safe-area-inset-bottom) + 1rem)}
+  /* z-index:70 — the highest layer on the page (SOS FAB/panel 60)
      so the bottom nav always stays on top of everything else, never gets
      covered by other fixed/sticky elements. */
   .gp-bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;
@@ -772,18 +674,6 @@ body .app-bottomnav{display:none}
     box-shadow:0 3px 12px rgba(109,40,217,.55);border:3px solid var(--bg)}
   .gp-bottomnav a.hl .ic svg{width:1.45rem;height:1.45rem}
   .gp-bottomnav a.hl.active .ic{transform:none}
-  /* Bottom-right is now owned by the bottom nav; move SOS out of the hero's
-     way rather than shrink its tap target to squeeze both in. Shifted a
-     further 3.5rem down from its old top:5.7rem to clear the new top bar. */
-  .gp-sos-fab{top:9.2rem;bottom:auto;right:.8rem;width:2.75rem;height:2.75rem;font-size:1.15rem}
-  .gp-sos-panel{top:12.3rem;bottom:auto;right:.8rem}
-  /* The free forest list is single-column here too (see the 560px rule
-     below), so its % badge sits in that same right-hand strip the fixed
-     SOS button occupies while scrolling past — same channel the premium
-     rows already reserve, just scoped to mobile since the free list's
-     multi-column desktop grid shouldn't lose width to a badge SOS never
-     overlaps there. */
-  .gp-forest{padding-right:3.4rem}
 }
 
 /* ── Interaktivni zemljevid (Leaflet, lazy-load ob kliku) ── */
@@ -873,12 +763,6 @@ body .app-bottomnav{display:none}
 /* ── Mobilne prilagoditve ── */
 @media (max-width:560px){
   .gp-h2{margin-top:2rem;font-size:1.18rem}
-  /* Hero: gauge in besedilo naj bosta poravnana levo, ne razpotegnjena. */
-  .gp-hero{padding:1.1rem}
-  .gp-hero-top{gap:.9rem}
-  .gp-gauge-wrap{width:104px;height:104px}
-  .gp-gauge-num .num{font-size:2.1rem}
-  .gp-hero-lvl{font-size:1.55rem}
   /* Kartice v enem stolpcu z malenkost večjim razmikom, da "dihajo". */
   .gp-forests,.gp-vs-grid,.gp-terrmap{grid-template-columns:1fr;gap:.7rem}
   /* Pregled zmožnosti ostane v dveh stolpcih — dvanajst kartic v enem stolpcu
@@ -892,7 +776,6 @@ body .app-bottomnav{display:none}
   .gp-feat-title{font-size:.88rem}
   .gp-feat-sub{display:none}
   .gp-feat-badge{top:.55rem;right:.55rem;font-size:.55rem}
-  .gp-hero-note{font-size:.82rem}
   .gp-pricing{grid-template-columns:1fr}
   /* CTA gumbi naj bodo polne širine za lažji dotik. */
   .gp-lockbar .gp-cta,.gp-plan .gp-cta{width:100%;text-align:center}
@@ -983,34 +866,15 @@ body .app-bottomnav{display:none}
   border-radius:var(--gp-r-pill);padding:.2rem .6rem;color:var(--text)}
 @media(max-width:600px){.gp-val-row{grid-template-columns:1fr}}
 </style>
-<style>
-@media (max-width:760px){
-  body .crumbs,body .stn-badge,body .gp-hub-meta{display:none}
-  /* Glavna stran nima zgornje aplikacijske vrstice (.gp-topbar) — vidna je glava z logotipom
-     MeteoGobar, zato ni odmika zanjo in se lepljiva navigacija prilepi na rob. */
-  body .wrap{padding-top:1rem}
-  .gp-secnav{top:0}
-  body .wrap .page-title{font-size:1.3rem;line-height:1.25;margin:.1rem 0 .7rem}
-  /* gumb SOS je na telefonu prilepljen na zgornji desni rob (top:9.2rem) */
-  /* Vrstica »Gobarski indeks danes · …« je na telefonu odveč (kartica je že pod glavo MeteoGobar);
-     ostane v HTML za aria-labelledby in speakable. */
-  .gp-hero-kicker{display:none}
-  /* Glava in naslov na telefonu na sredini (logotip nad menijem, h1 centriran) */
-  body .site-head{flex-direction:column;justify-content:center;gap:.5rem;text-align:center}
-  body .site-head .brand{justify-content:center}
-  body .site-head .site-nav{display:flex;justify-content:center;gap:1.3rem}
-  body .site-head .site-nav a{margin-left:0}
-  /* h1 ostane v HTML (SEO, bralniki zaslona), vidno pa ga ne kažemo: naslovno vlogo ima
-     vrstica na vrhu hero kartice (»Gobarski indeks danes · …«). */
-  body .wrap .page-title{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;
-    clip:rect(0 0 0 0);white-space:nowrap;border:0}
-  body .site-head{margin-bottom:.8rem}
-}
-</style>
 <script>window.MR_PADDLE=null;</script>
+<script src="/okvir/zacni.js?v=bc06e2f9"></script>
+<link rel="preload" href="/fonts/Inter-latin-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Inter-sl-normal-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css?v=c490d62a">
 <link rel="stylesheet" href="/blog/blog.css?v=38d95cf0">
 <link rel="stylesheet" href="/vreme/vreme.css?v=f1d1e0ef">
+<link rel="stylesheet" href="/okvir/okvir.css?v=900a9742">
+<link rel="stylesheet" href="/okvir/gobe.css?v=33b5b394">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Preskoči na vsebino</a>
@@ -1018,80 +882,45 @@ body .app-bottomnav{display:none}
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N2B38HHG"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-<div id="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="blob b5"></div></div>
 <div class="wrap">
-  <header class="site-head">
-    <a class="brand" href="/">
-      <img class="brand-logo" src="/logo.svg" alt="" width="42" height="42">
-      <span class="brand-name">Meteo<em>rec</em></span>
-    </a>
-    <nav class="site-nav">
-      <a href="/">Vreme v živo</a>
-      <a href="/blog/">Blog</a>
-      <a href="/vreme/">Arhiv</a>
-    </nav>
+  <header class="ok-glava">
+    <div class="ok-gl1">
+      <a class="ok-znak" href="/gobarska-napoved/"><img src="/gobarska-napoved/logo-gobar.svg" alt="" width="46" height="46"><span>Meteo<em>Gobar</em></span></a>
+      <details class="ok-meni"><summary><svg class="ok-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg><span>Meni</span></summary><div class="ok-meni-s"><a href="/blog/">Blog</a><a href="/vreme/">Arhiv</a><a href="/o-postaji.html">O postaji</a></div></details>
+      <a class="ok-gumb o ok-izd" href="/" title="Meteorec: vreme v Rečici ob Savinji" aria-label="Meteorec: vreme v Rečici ob Savinji"><img src="/logo.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="https://crnivec.si/" title="Črnivec: razmere na prelazu" aria-label="Črnivec: razmere na prelazu"><img src="/crnivec-brand/favicon.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="/zima/" title="MeteoZima: zimsko vreme" aria-label="MeteoZima: zimsko vreme"><img src="/zima/logo-zima.svg" alt="" width="24" height="24"></a><a class="ok-gumb o ok-izd" href="/snegofili/" title="Snegofili: sneg po Alpah" aria-label="Snegofili: sneg po Alpah"><img src="/snegofili/brand/favicon.svg" alt="" width="24" height="24"></a>
+      <button type="button" class="ok-gumb o" id="theme-btn" title="Preklopi temo" aria-label="Preklopi temo"><svg class="ok-ic ok-sonce" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="ok-ic ok-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+    <nav class="tab-nav-wrap" aria-label="Razdelki strani" data-razdelek=""><div class="tab-cap"><a href="/">Zdaj</a><a href="/#tab-forecast2">Napoved</a><a href="/#tab-storm">Nevihte</a><a id="tab-vse" class="active" href="#noga">Vse<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a></div><div class="tab-nav" id="tab-nav"><a class="tab-btn" href="/">Zdaj</a><a class="tab-btn" href="/#tab-forecast2">Napoved<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/#tab-mtr">MTR</a><a class="tab-btn" href="/nevihte/">Nevihte<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/vreme-zgornja-savinjska-dolina/">Kraji<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/sezona/">Okolje<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/podatki/">Podatki<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a><a class="tab-btn" href="/sola/">Skupnost<svg class="tab-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.75 6 7.75 9 4.75"/></svg></a></div></nav>
   </header>
-  <main id="main-content">
-<script>(function(){
-  var img=document.querySelector(".site-head .brand-logo");
-  var nm=document.querySelector(".site-head .brand-name");
-  if(img){img.src="/gobarska-napoved/logo-gobar.svg";img.alt="MeteoGobar";}
-  if(nm){nm.innerHTML="Meteo<em>Gobar</em>";}
-})();</script>
-  <nav class="crumbs" aria-label="Drobtine">
+<main id="main-content">
+<div class="ok-vrh pod">
+<nav class="crumbs" aria-label="Drobtine">
     <a href="/">Meteorec</a> › <span aria-current="page">Gobarska napoved</span>
   </nav>
-  <div class="stn-badge"><span></span> IREICA1 · Rečica ob Savinji</div>
-  <h1 class="page-title">Gobarska napoved — Zgornja Savinjska dolina</h1>
-  <p class="post-meta gp-hub-meta">Model rasti gob po vrstah · lokalna baza 300 vrst · osvežuje se dnevno</p>
-  <section class="gp-hero" id="danes" aria-labelledby="gp-hero-title">
-    <div class="gp-hero-kicker" id="gp-hero-title">Gobarski indeks danes<span class="gp-k-dot"> ·</span> <span class="gp-k-loc">Rečica ob Savinji</span></div>
-    <div class="gp-hero-top">
-      <div class="gp-gauge-wrap" role="img" aria-label="Gobarski indeks 83 od 100, Odlično">
-        <svg viewBox="0 0 128 128" class="gp-ring" aria-hidden="true"><circle cx="64" cy="64" r="54" class="gp-ring-bg"/><circle cx="64" cy="64" r="54" class="gp-ring-fg" stroke="#34d399" stroke-dasharray="339.3" stroke-dashoffset="57.7"/></svg>
-        <div class="gp-gauge-num" aria-hidden="true"><span class="num">83</span><small>/100</small></div>
-      </div>
-      <div class="gp-hero-body">
-        <div class="gp-hero-lvl" style="color:#34d399">Odlično</div>
-        <div class="gp-hero-trend"><span class="gp-hero-delta">↓ 6 točk manj kot včeraj</span><span class="gp-hero-spark"><svg viewBox="0 0 140 32" class="gp-spark" preserveAspectRatio="none" aria-hidden="true"><polyline points="3.0,3.0 25.3,6.7 47.7,6.7 70.0,6.7 92.3,6.7 114.7,6.7 137.0,29.0" fill="none" stroke="#c17f3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      </div>
-    </div>
-    <div class="gp-hero-fresh" id="gp-hero-fresh" data-generated="2026-12-29T13:26:32+00:00">Posodobljeno: <time datetime="2026-12-29T13:26:32+00:00">29. 12. 2026 ob 14.26</time></div>
-    <div class="gp-hero-best-card">
-      <div class="gp-hero-best-label"><span class="gp-hero-best-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 3.5 11.4 11H2.6L7 3.5Z" fill="currentColor" fill-opacity=".22"/><path d="M7 3.5 11.4 11H2.6L7 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 8.6 12.2 17H1.8L7 8.6Z" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 17v3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M17.4 6.2 21.8 14h-8.8l4.4-7.8Z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M17.4 14v6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M2 20.5h20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".55"/></svg></span>Najbolj obetavno območje</div>
-      <div class="gp-hero-best-row">
-        <strong class="gp-hero-best-name">Dobrovlje – Čreta</strong>
-        <span class="gp-hero-best-pct" style="background:#34d39922;color:#34d399">90/100 · Odlično</span>
-      </div>
-      <div class="gp-hero-best-meta">bazicna · 900 m</div>
-    </div>
-    <a class="gp-cta gp-cta-lg gp-cta-primary" href="/gobarska-napoved/danes/">Poglej najboljša območja →</a>
-    <div class="gp-shortcuts"><a class="gp-shortcut" href="#premium"><span class="gp-shortcut-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2.6" y="14.5" width="2.4" height="6" rx=".9" fill="currentColor" fill-opacity=".3" stroke="currentColor" stroke-width="1.3"/><rect x="7" y="11" width="2.4" height="9.5" rx=".9" fill="currentColor" fill-opacity=".3" stroke="currentColor" stroke-width="1.3"/><rect x="11.4" y="7.2" width="2.4" height="13.3" rx=".9" fill="currentColor" fill-opacity=".3" stroke="currentColor" stroke-width="1.3"/><rect x="15.8" y="12.4" width="2.4" height="8.1" rx=".9" fill="currentColor" fill-opacity=".3" stroke="currentColor" stroke-width="1.3"/><path d="M2.6 4.2c1.9 2.4 4.2 3.6 6.9 3.6 3.4 0 6.4-1.9 8.9-5.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".75"/><circle cx="20.6" cy="4.6" r="1.5" fill="currentColor"/></svg></span><span>7-dnevna napoved</span></a><a class="gp-shortcut" href="#premium"><span class="gp-shortcut-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="10.2" cy="10.2" r="7.2" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.6"/><path d="M5.3 10.6c0-2.7 2.2-4.8 4.9-4.8s4.9 2.1 4.9 4.8H5.3Z" fill="currentColor"/><path d="M8.3 10.6v2.6a1.9 1.9 0 0 0 3.8 0v-2.6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m15.6 15.6 4.6 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M19 2.2l.65 1.85 1.85.65-1.85.65L19 7.2l-.65-1.85-1.85-.65 1.85-.65L19 2.2Z" fill="currentColor"/></svg></span><span>Prepoznaj gobo</span></a></div>
-    <p class="gp-hero-access">Napoved po vrstah in prepoznava gob: <strong>brezplačno z e-pošto, brez gesla in plačila.</strong></p>
-    <div class="gp-hero-links">
-      <button type="button" class="gp-linkbtn" id="gp-share-btn"
-        data-pct="83" data-lvl="Odlično">Deli</button>
-      <a href="/gobarska-napoved/zemljevid/">Zemljevid</a>
-      <a href="/gobarska-napoved/danes/#opazovanja">Dodaj opažanje</a>
-    </div>
-    <span id="gp-share-msg" class="gp-msg" style="min-height:auto"></span>
-    <div class="gp-hero-note">Indeks je <strong>ocena ugodnosti pogojev</strong> za rast, ne obljuba najdbe.
-    <a href="/gobarska-napoved/metodologija/">Kako deluje indeks →</a></div>
-  </section>
-  <p class="gp-short" style="margin:.9rem 0 0;font-size:.95rem;line-height:1.55;color:#d3dfcb"><strong>Na kratko:</strong> gobarski indeks za Rečica ob Savinji je danes 83 od 100 (Odlično). Najbolj obetavno območje je Dobrovlje – Čreta (90 od 100). Podatki so bili osveženi 29. 12. 2026 ob 14.26. Indeks je ocena, kako ugodno je vreme za rast gob, ne verjetnost najdbe. Vir: model MeteoGobar iz napovedi Open-Meteo in pravil rasti za 300 vrst.</p>
-  <nav class="gp-secnav" aria-label="Razdelki strani"><a href="#danes">Danes</a><a href="#obmocja">Območja</a><a href="#izbirnik">7 dni</a><a href="#vrste">Vrste</a><a href="#zmoznosti">Orodja</a></nav>
-  <div class="gp-mini-map" id="obmocja">
+<h1>Gobarska napoved — Zgornja Savinjska dolina</h1>
+<div><p class="gp-kaj" id="danes">Gobarski indeks danes, Rečica ob Savinji</p><div class="ok-velika">83<small>/100</small></div><div class="ok-cipi"><span class="ok-cip st"><i style="--c:var(--s0)"></i><span>Odlično</span></span><span class="ok-cip"><span>↓ 6 točk manj kot včeraj</span></span><span class="ok-cip"><span id="gp-hero-fresh" data-generated="2026-12-29T13:54:18+00:00">Posodobljeno: <time datetime="2026-12-29T13:54:18+00:00">29. 12. 2026 ob 14.54</time></span></span></div></div>
+<div><p class="ok-odg">Najbolj obetavno območje je <b>Dobrovlje – Čreta</b>: 90/100, odlično. <span class="gp-best-meta">bazična podlaga · 900 m</span></p><div class="ok-mer"><div class="ok-mer-os" aria-hidden="true"><u style="--b:var(--s3);width:18.0%"></u><u style="--b:var(--s2);width:17.0%"></u><u style="--b:var(--s1);width:20.0%"></u><u style="--b:var(--s0);width:20.0%"></u><u style="--b:var(--s0);width:25.0%"></u><b style="--p:83.0%"></b></div><div class="ok-mer-oz"><span>zdaj<em>83</em></span><span style="--p:18.0%">Slabo<em>18</em></span><span style="--p:35.0%">Zmerno<em>35</em></span><span style="--p:55.0%">Dobro<em>55</em></span><span style="--p:75.0%">Odlično<em>75</em></span></div></div><div class="gp-dej"><a class="prvi" href="/gobarska-napoved/danes/">Poglej najboljša območja</a><a href="#premium"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2.6" y="14.5" width="2.4" height="6" rx=".9" fill="currentColor" fill-opacity=".3" stroke="currentColor" stroke-width="1.3"/><rect x="7" y="11" width="2.4" height="9.5" rx=".9" fill="currentColor" fill-opacity=".3" stroke="currentColor" stroke-width="1.3"/><rect x="11.4" y="7.2" width="2.4" height="13.3" rx=".9" fill="currentColor" fill-opacity=".3" stroke="currentColor" stroke-width="1.3"/><rect x="15.8" y="12.4" width="2.4" height="8.1" rx=".9" fill="currentColor" fill-opacity=".3" stroke="currentColor" stroke-width="1.3"/><path d="M2.6 4.2c1.9 2.4 4.2 3.6 6.9 3.6 3.4 0 6.4-1.9 8.9-5.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".75"/><circle cx="20.6" cy="4.6" r="1.5" fill="currentColor"/></svg>7-dnevna napoved</a><a href="#premium"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="10.2" cy="10.2" r="7.2" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.6"/><path d="M5.3 10.6c0-2.7 2.2-4.8 4.9-4.8s4.9 2.1 4.9 4.8H5.3Z" fill="currentColor"/><path d="M8.3 10.6v2.6a1.9 1.9 0 0 0 3.8 0v-2.6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m15.6 15.6 4.6 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M19 2.2l.65 1.85 1.85.65-1.85.65L19 7.2l-.65-1.85-1.85-.65 1.85-.65L19 2.2Z" fill="currentColor"/></svg>Prepoznaj gobo</a></div></div>
+</div>
+<div class="ok-mr">  <div class="ok-k v1 ok-2 gp-mini-map" id="obmocja">
     <h2 class="gp-h2">Najboljša območja danes</h2>
     <p class="gp-hero-sub">Tri območja z najvišjim indeksom. Klik odpre zemljevid.</p>
     <div class="gp-forests">
-    <a class="gp-forest gp-mmap-card" href="/gobarska-napoved/zemljevid/?loc=Dobrovlje%20%E2%80%93%20%C4%8Creta"><div class="gp-forest-info"><span class="gp-forest-nm">⛰️ Dobrovlje – Čreta</span><span class="gp-terr">bazicna · 900 m</span><span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span></div><div class="gp-forest-pct gp-pct-hi"><span class="n">90/100</span><span class="lvl">Odlično</span></div></a>
-    <a class="gp-forest gp-mmap-card" href="/gobarska-napoved/zemljevid/?loc=Bo%C4%8Dna%20%E2%80%93%20dolinski%20rob"><div class="gp-forest-info"><span class="gp-forest-nm">💧 Bočna – dolinski rob</span><span class="gp-terr">vlazna · 440 m</span><span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span></div><div class="gp-forest-pct gp-pct-hi"><span class="n">90/100</span><span class="lvl">Odlično</span></div></a>
-    <a class="gp-forest gp-mmap-card" href="/gobarska-napoved/zemljevid/?loc=Lu%C4%8De%20%28nad%20dolino%29"><div class="gp-forest-info"><span class="gp-forest-nm">💧 Luče (nad dolino)</span><span class="gp-terr">vlazna · 600 m</span><span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('🍄 '))">Zimska panjevka</span></div><div class="gp-forest-pct gp-pct-hi"><span class="n">90/100</span><span class="lvl">Odlično</span></div></a>
+    <a class="gp-forest gp-mmap-card" href="/gobarska-napoved/zemljevid/?loc=Dobrovlje%20%E2%80%93%20%C4%8Creta"><div class="gp-forest-info"><span class="gp-forest-nm"><i class=gi-gora></i> Dobrovlje – Čreta</span><span class="gp-terr">bazična podlaga · 900 m</span><span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span></div><div class="gp-forest-pct gp-pct-hi"><span class="n">90/100</span><span class="lvl">Odlično</span></div></a>
+    <a class="gp-forest gp-mmap-card" href="/gobarska-napoved/zemljevid/?loc=Bo%C4%8Dna%20%E2%80%93%20dolinski%20rob"><div class="gp-forest-info"><span class="gp-forest-nm"><i class=gi-kaplja></i> Bočna – dolinski rob</span><span class="gp-terr">vlažna podlaga · 440 m</span><span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span></div><div class="gp-forest-pct gp-pct-hi"><span class="n">90/100</span><span class="lvl">Odlično</span></div></a>
+    <a class="gp-forest gp-mmap-card" href="/gobarska-napoved/zemljevid/?loc=Lu%C4%8De%20%28nad%20dolino%29"><div class="gp-forest-info"><span class="gp-forest-nm"><i class=gi-kaplja></i> Luče (nad dolino)</span><span class="gp-terr">vlažna podlaga · 600 m</span><span class="gp-forest-sp"><img class="gp-sp-ic" src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">Zimska panjevka</span></div><div class="gp-forest-pct gp-pct-hi"><span class="n">90/100</span><span class="lvl">Odlično</span></div></a>
     </div>
     <a class="gp-cta alt" href="/gobarska-napoved/danes/">Vsa območja (97) →</a>
   </div>
-  <div class="gp-picker" id="gp-picker">
-    <h2 class="gp-h2" id="izbirnik" style="margin-top:1.5rem">Napoved za 7 dni: vrsta, dan, območje</h2>
+<section class="ok-k v1 ok-2"><div class="ok-kn"><h2>Indeks v zadnjih dveh tednih in v naslednjih dneh</h2></div><svg class="gp-potek ok-tel" viewBox="0 0 340 216" role="img" aria-label="Gobarski indeks po dnevih: 16. 12. 42, 17. 12. 57, 18. 12. 56, 19. 12. 58, 20. 12. 60, 22. 12. 68, 23. 12. 90, 24. 12. 89, 25. 12. 89, 26. 12. 89, 27. 12. 89, 28. 12. 89, 29. 12. 83; napoved: 30. 12. 94, 31. 12. 84, 1. 1. 76, 2. 1. 74, 3. 1. 80, 4. 1. 83"><path d="M30 190.0H328" stroke="var(--mreza)"/><text x="24" y="194.0" text-anchor="end">0</text><path d="M30 149.0H328" stroke="var(--mreza)"/><text x="24" y="153.0" text-anchor="end">25</text><path d="M30 108.0H328" stroke="var(--mreza)"/><text x="24" y="112.0" text-anchor="end">50</text><path d="M30 67.0H328" stroke="var(--mreza)"/><text x="24" y="71.0" text-anchor="end">75</text><path d="M30 26.0H328" stroke="var(--mreza)"/><text x="24" y="30.0" text-anchor="end">100</text><path d="M233.9 20V190" stroke="var(--proga)"/><text class="zdaj" x="233.9" y="14" text-anchor="middle">danes</text><text x="30.0" y="209" text-anchor="start">16. 12.</text><text x="139.8" y="209" text-anchor="middle">23. 12.</text><text x="328.0" y="209" text-anchor="end">4. 1.</text><path class="nap" d="M233.9 53.9L249.6 35.8L265.3 52.2L280.9 65.4L296.6 68.6L312.3 58.8L328.0 53.9"/><path class="mer" d="M30.0 121.1L45.7 96.5L61.4 98.2L77.1 94.9L92.7 91.6M124.1 78.5L139.8 42.4L155.5 44.0L171.2 44.0L186.8 44.0L202.5 44.0L218.2 44.0L233.9 53.9"/><circle cx="30.0" cy="121.1" r="2.6"/><circle cx="45.7" cy="96.5" r="2.6"/><circle cx="61.4" cy="98.2" r="2.6"/><circle cx="77.1" cy="94.9" r="2.6"/><circle cx="92.7" cy="91.6" r="2.6"/><circle cx="124.1" cy="78.5" r="2.6"/><circle cx="139.8" cy="42.4" r="2.6"/><circle cx="155.5" cy="44.0" r="2.6"/><circle cx="171.2" cy="44.0" r="2.6"/><circle cx="186.8" cy="44.0" r="2.6"/><circle cx="202.5" cy="44.0" r="2.6"/><circle cx="218.2" cy="44.0" r="2.6"/><circle cx="233.9" cy="53.9" r="5"/></svg><svg class="gp-potek ok-pc" viewBox="0 0 600 300" role="img" aria-label="Gobarski indeks po dnevih: 16. 12. 42, 17. 12. 57, 18. 12. 56, 19. 12. 58, 20. 12. 60, 22. 12. 68, 23. 12. 90, 24. 12. 89, 25. 12. 89, 26. 12. 89, 27. 12. 89, 28. 12. 89, 29. 12. 83; napoved: 30. 12. 94, 31. 12. 84, 1. 1. 76, 2. 1. 74, 3. 1. 80, 4. 1. 83"><path d="M30 274.0H588" stroke="var(--mreza)"/><text x="24" y="278.0" text-anchor="end">0</text><path d="M30 212.0H588" stroke="var(--mreza)"/><text x="24" y="216.0" text-anchor="end">25</text><path d="M30 150.0H588" stroke="var(--mreza)"/><text x="24" y="154.0" text-anchor="end">50</text><path d="M30 88.0H588" stroke="var(--mreza)"/><text x="24" y="92.0" text-anchor="end">75</text><path d="M30 26.0H588" stroke="var(--mreza)"/><text x="24" y="30.0" text-anchor="end">100</text><path d="M411.8 20V274" stroke="var(--proga)"/><text class="zdaj" x="411.8" y="14" text-anchor="middle">danes</text><text x="30.0" y="293" text-anchor="start">16. 12.</text><text x="235.6" y="293" text-anchor="middle">23. 12.</text><text x="588.0" y="293" text-anchor="end">4. 1.</text><path class="nap" d="M411.8 68.2L441.2 40.9L470.5 65.7L499.9 85.5L529.3 90.5L558.6 75.6L588.0 68.2"/><path class="mer" d="M30.0 169.8L59.4 132.6L88.7 135.1L118.1 130.2L147.5 125.2M206.2 105.4L235.6 50.8L264.9 53.3L294.3 53.3L323.7 53.3L353.1 53.3L382.4 53.3L411.8 68.2"/><circle cx="30.0" cy="169.8" r="2.6"/><circle cx="59.4" cy="132.6" r="2.6"/><circle cx="88.7" cy="135.1" r="2.6"/><circle cx="118.1" cy="130.2" r="2.6"/><circle cx="147.5" cy="125.2" r="2.6"/><circle cx="206.2" cy="105.4" r="2.6"/><circle cx="235.6" cy="50.8" r="2.6"/><circle cx="264.9" cy="53.3" r="2.6"/><circle cx="294.3" cy="53.3" r="2.6"/><circle cx="323.7" cy="53.3" r="2.6"/><circle cx="353.1" cy="53.3" r="2.6"/><circle cx="382.4" cy="53.3" r="2.6"/><circle cx="411.8" cy="68.2" r="5"/></svg><p class="muted-note">Rečica ob Savinji. Polna črta je izračunani indeks preteklih dni, črtkana napoved modela.</p></section></div>
+  <div class="gp-pod">
+    <button type="button" id="gp-share-btn" data-pct="83" data-lvl="Odlično"><svg class="ok-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>Deli</button>
+    <a href="/gobarska-napoved/zemljevid/"><svg class="ok-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg>Zemljevid</a>
+    <a href="/gobarska-napoved/danes/#opazovanja"><svg class="ok-ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>Dodaj opažanje</a>
+    <span id="gp-share-msg" class="gp-msg" role="status"></span>
+  </div>
+  <nav class="gp-secnav" aria-label="Razdelki strani"><a href="#danes">Danes</a><a href="#obmocja">Območja</a><a href="#izbirnik">7 dni</a><a href="#vrste">Vrste</a><a href="#zmoznosti">Orodja</a></nav>
+<div class="ok-mr"><div class="ok-k v1 ok-2">  <div class="gp-picker" id="gp-picker">
+    <h2 class="gp-h2" id="izbirnik">Napoved za 7 dni: vrsta, dan, območje</h2>
     <p class="gp-hero-sub">5 najpogostejših vrst za naslednjih 7 dni in
     12 osrednjih območij doline — brez prijave.</p>
     <div class="gp-picker-row">
@@ -1100,7 +929,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <label class="gp-picker-field">Območje<select id="gp-picker-loc" aria-label="Izberi območje"><option value="Rečica ob Savinji" selected>Rečica ob Savinji</option><option value="Nazarje – sotočje Drete in Savinje">Nazarje – sotočje Drete in Savinje</option><option value="Luče (nad dolino)">Luče (nad dolino)</option><option value="Solčava – ob Savinji">Solčava – ob Savinji</option><option value="Radegunda spodaj">Radegunda spodaj</option><option value="Gozdovi nad Ljubnim">Gozdovi nad Ljubnim</option><option value="Smrekovško pogorje">Smrekovško pogorje</option><option value="Dobrovlje – Čreta">Dobrovlje – Čreta</option><option value="Mozirska koča – gozd precej nižje">Mozirska koča – gozd precej nižje</option><option value="Golte">Golte</option><option value="Menina planina">Menina planina</option><option value="Dleskovška planota">Dleskovška planota</option></select></label>
     </div>
     <div class="gp-picker-geo" style="margin:.6rem 0 0">
-      <button type="button" class="gp-chip-action" id="gp-picker-geo">📍 Najbližje območje</button>
+      <button type="button" class="gp-chip-action" id="gp-picker-geo"><i class=gi-kraj></i> Najbližje območje</button>
       <span class="gp-picker-note" id="gp-picker-geo-msg" role="status" aria-live="polite" style="margin:0 0 0 .6rem"></span>
     </div>
     <div class="gp-picker-result" id="gp-picker-result">
@@ -1114,7 +943,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
   <script>
   (function(){
-    var D={"generated":"2026-12-29T13:26:32+00:00","model_version":"1.3","days":["2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-04"],"species":[{"id":"boletus_edulis","name_sl":"Jesenski goban (Jurček)","name_lat":"Boletus edulis"},{"id":"cantharellus_cibarius","name_sl":"Navadna lisička","name_lat":"Cantharellus cibarius"},{"id":"macrolepiota_procera","name_sl":"Orjaški dežnik (Marela)","name_lat":"Macrolepiota procera"},{"id":"russula_cyanoxantha","name_sl":"Modrikasta golobica","name_lat":"Russula cyanoxantha"},{"id":"leccinum_versipelle","name_sl":"Brezov turek","name_lat":"Leccinum versipelle"}],"locations":[{"name":"Rečica ob Savinji","terrain":"vlazna","elev_m":400,"home":true,"lat":46.326,"lon":14.921},{"name":"Nazarje – sotočje Drete in Savinje","terrain":"vlazna","elev_m":340,"home":false,"lat":46.319,"lon":14.949},{"name":"Luče (nad dolino)","terrain":"vlazna","elev_m":600,"home":false,"lat":46.356,"lon":14.743},{"name":"Solčava – ob Savinji","terrain":"vlazna","elev_m":640,"home":false,"lat":46.419,"lon":14.693},{"name":"Radegunda spodaj","terrain":"kisla","elev_m":495,"home":false,"lat":46.359,"lon":14.931},{"name":"Gozdovi nad Ljubnim","terrain":"kisla","elev_m":700,"home":false,"lat":46.348,"lon":14.834},{"name":"Smrekovško pogorje","terrain":"kisla","elev_m":1300,"home":false,"lat":46.43,"lon":14.86},{"name":"Dobrovlje – Čreta","terrain":"bazicna","elev_m":900,"home":false,"lat":46.3,"lon":14.86},{"name":"Mozirska koča – gozd precej nižje","terrain":"bazicna","elev_m":1100,"home":false,"lat":46.371,"lon":14.905},{"name":"Golte","terrain":"bazicna","elev_m":1300,"home":false,"lat":46.348,"lon":14.84},{"name":"Menina planina","terrain":"bazicna","elev_m":1453,"home":false,"lat":46.262,"lon":14.819},{"name":"Dleskovška planota","terrain":"bazicna","elev_m":1500,"home":false,"lat":46.357,"lon":14.698}],"index":{"boletus_edulis":{"Rečica ob Savinji":[0,0,0,0,0,0,0],"Nazarje – sotočje Drete in Savinje":[0,0,0,0,0,0,0],"Luče (nad dolino)":[0,0,0,0,0,0,0],"Solčava – ob Savinji":[0,0,0,0,0,0,0],"Radegunda spodaj":[0,0,0,0,0,0,0],"Gozdovi nad Ljubnim":[0,0,0,0,0,0,0],"Smrekovško pogorje":[0,0,0,0,0,0,0],"Dobrovlje – Čreta":[0,0,0,0,0,0,0],"Mozirska koča – gozd precej nižje":[0,0,0,0,0,0,0],"Golte":[0,0,0,0,0,0,0],"Menina planina":[0,0,0,0,0,0,0],"Dleskovška planota":[0,0,0,0,0,0,0]},"cantharellus_cibarius":{"Rečica ob Savinji":[0,0,0,0,0,0,0],"Nazarje – sotočje Drete in Savinje":[0,0,0,0,0,0,0],"Luče (nad dolino)":[0,0,0,0,0,0,0],"Solčava – ob Savinji":[0,0,0,0,0,0,0],"Radegunda spodaj":[0,0,0,0,0,0,0],"Gozdovi nad Ljubnim":[0,0,0,0,0,0,0],"Smrekovško pogorje":[0,0,0,0,0,0,0],"Dobrovlje – Čreta":[0,0,0,0,0,0,0],"Mozirska koča – gozd precej nižje":[0,0,0,0,0,0,0],"Golte":[0,0,0,0,0,0,0],"Menina planina":[0,0,0,0,0,0,0],"Dleskovška planota":[0,0,0,0,0,0,0]},"macrolepiota_procera":{"Rečica ob Savinji":[0,0,0,0,0,0,0],"Nazarje – sotočje Drete in Savinje":[0,0,0,0,0,0,0],"Luče (nad dolino)":[0,0,0,0,0,0,0],"Solčava – ob Savinji":[0,0,0,0,0,0,0],"Radegunda spodaj":[0,0,0,0,0,0,0],"Gozdovi nad Ljubnim":[0,0,0,0,0,0,0],"Smrekovško pogorje":[0,0,0,0,0,0,0],"Dobrovlje – Čreta":[0,0,0,0,0,0,0],"Mozirska koča – gozd precej nižje":[0,0,0,0,0,0,0],"Golte":[0,0,0,0,0,0,0],"Menina planina":[0,0,0,0,0,0,0],"Dleskovška planota":[0,0,0,0,0,0,0]},"russula_cyanoxantha":{"Rečica ob Savinji":[0,0,0,0,0,0,0],"Nazarje – sotočje Drete in Savinje":[0,0,0,0,0,0,0],"Luče (nad dolino)":[0,0,0,0,0,0,0],"Solčava – ob Savinji":[0,0,0,0,0,0,0],"Radegunda spodaj":[0,0,0,0,0,0,0],"Gozdovi nad Ljubnim":[0,0,0,0,0,0,0],"Smrekovško pogorje":[0,0,0,0,0,0,0],"Dobrovlje – Čreta":[0,0,0,0,0,0,0],"Mozirska koča – gozd precej nižje":[0,0,0,0,0,0,0],"Golte":[0,0,0,0,0,0,0],"Menina planina":[0,0,0,0,0,0,0],"Dleskovška planota":[0,0,0,0,0,0,0]},"leccinum_versipelle":{"Rečica ob Savinji":[0,0,0,0,0,0,0],"Nazarje – sotočje Drete in Savinje":[0,0,0,0,0,0,0],"Luče (nad dolino)":[0,0,0,0,0,0,0],"Solčava – ob Savinji":[0,0,0,0,0,0,0],"Radegunda spodaj":[0,0,0,0,0,0,0],"Gozdovi nad Ljubnim":[0,0,0,0,0,0,0],"Smrekovško pogorje":[0,0,0,0,0,0,0],"Dobrovlje – Čreta":[0,0,0,0,0,0,0],"Mozirska koča – gozd precej nižje":[0,0,0,0,0,0,0],"Golte":[0,0,0,0,0,0,0],"Menina planina":[0,0,0,0,0,0,0],"Dleskovška planota":[0,0,0,0,0,0,0]}}};
+    var D={"generated":"2026-12-29T13:54:18+00:00","model_version":"1.3","days":["2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-04"],"species":[{"id":"boletus_edulis","name_sl":"Jesenski goban (Jurček)","name_lat":"Boletus edulis"},{"id":"cantharellus_cibarius","name_sl":"Navadna lisička","name_lat":"Cantharellus cibarius"},{"id":"macrolepiota_procera","name_sl":"Orjaški dežnik (Marela)","name_lat":"Macrolepiota procera"},{"id":"russula_cyanoxantha","name_sl":"Modrikasta golobica","name_lat":"Russula cyanoxantha"},{"id":"leccinum_versipelle","name_sl":"Brezov turek","name_lat":"Leccinum versipelle"}],"locations":[{"name":"Rečica ob Savinji","terrain":"vlazna","elev_m":400,"home":true,"lat":46.326,"lon":14.921},{"name":"Nazarje – sotočje Drete in Savinje","terrain":"vlazna","elev_m":340,"home":false,"lat":46.319,"lon":14.949},{"name":"Luče (nad dolino)","terrain":"vlazna","elev_m":600,"home":false,"lat":46.356,"lon":14.743},{"name":"Solčava – ob Savinji","terrain":"vlazna","elev_m":640,"home":false,"lat":46.419,"lon":14.693},{"name":"Radegunda spodaj","terrain":"kisla","elev_m":495,"home":false,"lat":46.359,"lon":14.931},{"name":"Gozdovi nad Ljubnim","terrain":"kisla","elev_m":700,"home":false,"lat":46.348,"lon":14.834},{"name":"Smrekovško pogorje","terrain":"kisla","elev_m":1300,"home":false,"lat":46.43,"lon":14.86},{"name":"Dobrovlje – Čreta","terrain":"bazicna","elev_m":900,"home":false,"lat":46.3,"lon":14.86},{"name":"Mozirska koča – gozd precej nižje","terrain":"bazicna","elev_m":1100,"home":false,"lat":46.371,"lon":14.905},{"name":"Golte","terrain":"bazicna","elev_m":1300,"home":false,"lat":46.348,"lon":14.84},{"name":"Menina planina","terrain":"bazicna","elev_m":1453,"home":false,"lat":46.262,"lon":14.819},{"name":"Dleskovška planota","terrain":"bazicna","elev_m":1500,"home":false,"lat":46.357,"lon":14.698}],"index":{"boletus_edulis":{"Rečica ob Savinji":[0,0,0,0,0,0,0],"Nazarje – sotočje Drete in Savinje":[0,0,0,0,0,0,0],"Luče (nad dolino)":[0,0,0,0,0,0,0],"Solčava – ob Savinji":[0,0,0,0,0,0,0],"Radegunda spodaj":[0,0,0,0,0,0,0],"Gozdovi nad Ljubnim":[0,0,0,0,0,0,0],"Smrekovško pogorje":[0,0,0,0,0,0,0],"Dobrovlje – Čreta":[0,0,0,0,0,0,0],"Mozirska koča – gozd precej nižje":[0,0,0,0,0,0,0],"Golte":[0,0,0,0,0,0,0],"Menina planina":[0,0,0,0,0,0,0],"Dleskovška planota":[0,0,0,0,0,0,0]},"cantharellus_cibarius":{"Rečica ob Savinji":[0,0,0,0,0,0,0],"Nazarje – sotočje Drete in Savinje":[0,0,0,0,0,0,0],"Luče (nad dolino)":[0,0,0,0,0,0,0],"Solčava – ob Savinji":[0,0,0,0,0,0,0],"Radegunda spodaj":[0,0,0,0,0,0,0],"Gozdovi nad Ljubnim":[0,0,0,0,0,0,0],"Smrekovško pogorje":[0,0,0,0,0,0,0],"Dobrovlje – Čreta":[0,0,0,0,0,0,0],"Mozirska koča – gozd precej nižje":[0,0,0,0,0,0,0],"Golte":[0,0,0,0,0,0,0],"Menina planina":[0,0,0,0,0,0,0],"Dleskovška planota":[0,0,0,0,0,0,0]},"macrolepiota_procera":{"Rečica ob Savinji":[0,0,0,0,0,0,0],"Nazarje – sotočje Drete in Savinje":[0,0,0,0,0,0,0],"Luče (nad dolino)":[0,0,0,0,0,0,0],"Solčava – ob Savinji":[0,0,0,0,0,0,0],"Radegunda spodaj":[0,0,0,0,0,0,0],"Gozdovi nad Ljubnim":[0,0,0,0,0,0,0],"Smrekovško pogorje":[0,0,0,0,0,0,0],"Dobrovlje – Čreta":[0,0,0,0,0,0,0],"Mozirska koča – gozd precej nižje":[0,0,0,0,0,0,0],"Golte":[0,0,0,0,0,0,0],"Menina planina":[0,0,0,0,0,0,0],"Dleskovška planota":[0,0,0,0,0,0,0]},"russula_cyanoxantha":{"Rečica ob Savinji":[0,0,0,0,0,0,0],"Nazarje – sotočje Drete in Savinje":[0,0,0,0,0,0,0],"Luče (nad dolino)":[0,0,0,0,0,0,0],"Solčava – ob Savinji":[0,0,0,0,0,0,0],"Radegunda spodaj":[0,0,0,0,0,0,0],"Gozdovi nad Ljubnim":[0,0,0,0,0,0,0],"Smrekovško pogorje":[0,0,0,0,0,0,0],"Dobrovlje – Čreta":[0,0,0,0,0,0,0],"Mozirska koča – gozd precej nižje":[0,0,0,0,0,0,0],"Golte":[0,0,0,0,0,0,0],"Menina planina":[0,0,0,0,0,0,0],"Dleskovška planota":[0,0,0,0,0,0,0]},"leccinum_versipelle":{"Rečica ob Savinji":[0,0,0,0,0,0,0],"Nazarje – sotočje Drete in Savinje":[0,0,0,0,0,0,0],"Luče (nad dolino)":[0,0,0,0,0,0,0],"Solčava – ob Savinji":[0,0,0,0,0,0,0],"Radegunda spodaj":[0,0,0,0,0,0,0],"Gozdovi nad Ljubnim":[0,0,0,0,0,0,0],"Smrekovško pogorje":[0,0,0,0,0,0,0],"Dobrovlje – Čreta":[0,0,0,0,0,0,0],"Mozirska koča – gozd precej nižje":[0,0,0,0,0,0,0],"Golte":[0,0,0,0,0,0,0],"Menina planina":[0,0,0,0,0,0,0],"Dleskovška planota":[0,0,0,0,0,0,0]}}};
     var selSp=document.getElementById("gp-picker-sp");
     var selDay=document.getElementById("gp-picker-day");
     var selLoc=document.getElementById("gp-picker-loc");
@@ -1194,7 +1023,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   })();
   </script>
   <div class="gp-alarm" id="gp-alarm" hidden>
-    <h3 class="gp-h3" style="margin:1.2rem 0 .3rem">🔔 Gobji alarm</h3>
+    <h3 class="gp-h3" style="margin:1.2rem 0 .3rem"><i class=gi-zvonec></i> Gobji alarm</h3>
     <p class="gp-picker-note" style="margin-top:0">Dobiš obvestilo na telefon ali računalnik, ko izbrana vrsta v izbranem območju
     <strong>preseže prag</strong>. Ne pošiljamo ga vsak dan: znova šele, ko indeks pade in spet naraste, in najprej po 3 dneh.
     Do 3 alarmi, brez prijave in brez e-naslova.</p>
@@ -1204,13 +1033,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <option value="55">Dobro (55 ali več)</option>
           <option value="75" selected>Odlično (75 ali več)</option>
         </select></label>
-      <button type="button" class="gp-chip-action hi" id="gp-alarm-add">🔔 Dodaj alarm za izbrano vrsto in območje</button>
+      <button type="button" class="gp-chip-action hi" id="gp-alarm-add"><i class=gi-zvonec></i> Dodaj alarm za izbrano vrsto in območje</button>
     </div>
     <ul id="gp-alarm-list" class="gp-alarm-list" style="list-style:none;padding:0;margin:.6rem 0 0"></ul>
     <p class="gp-picker-note" id="gp-alarm-msg" role="status" aria-live="polite"></p>
     <p class="gp-picker-note" id="gp-alarm-ios" hidden><b>iPhone in iPad:</b> obvestila delujejo samo v nameščeni aplikaciji.
     V Safariju tapni »Deli« in nato »Dodaj na začetni zaslon«, odpri MeteoGobar z začetnega zaslona in alarm nastavi tam.</p>
-    <p class="gp-picker-note"><button type="button" class="gp-chip-action" id="gp-install" hidden>📲 Namesti MeteoGobar kot aplikacijo</button></p>
+    <p class="gp-picker-note"><button type="button" class="gp-chip-action" id="gp-install" hidden>Namesti MeteoGobar kot aplikacijo</button></p>
     <p class="gp-picker-note">Indeks je ocena ugodnosti pogojev po modelu, ne obljuba najdbe in ne nadomestilo za poznavanje gob.
     Alarme lahko izbrišeš tukaj.</p>
   </div>
@@ -1245,7 +1074,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     function draw(){
       var rules=load();list.innerHTML="";
       rules.forEach(function(r,i){
-        var li=document.createElement("li");li.style.cssText="display:flex;gap:.6rem;align-items:center;justify-content:space-between;padding:.45rem 0;border-top:1px solid rgba(255,255,255,.08)";
+        var li=document.createElement("li");li.style.cssText="display:flex;gap:.6rem;align-items:center;justify-content:space-between;padding:.45rem 0;border-top:1px solid var(--card-border)";
         var t=document.createElement("span");t.textContent=spName(r.species_id)+" · "+r.location+" · od "+r.threshold;
         var b=document.createElement("button");b.type="button";b.className="gp-chip-action";b.textContent="Izbriši";b.setAttribute("aria-label","Izbriši alarm: "+t.textContent);
         b.addEventListener("click",function(){var x=load();x.splice(i,1);sync(x,"Alarm izbrisan.");});
@@ -1285,8 +1114,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     });
     draw();
   })();
-  </script>
+  </script></div>
+  <div class="ok-k v1 ok-2 gp-top-species" id="vrste">
+    <h2 class="gp-h2">Najbolj obetavne vrste danes</h2>
+    <p class="gp-hero-sub">Rečica ob Savinji · indeks po vrstah, od 0 do 100.</p>
+    <div class="gp-top-sp-list">
+    <a class="gp-top-sp" href="/gobarska-napoved/baza-vrst/uzitne/?q=Zimska%20panjevka"><span class="gp-top-sp-ph"><img src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="Zimska panjevka" loading="lazy" onerror="this.parentElement.classList.add('ph');this.remove()"></span><span class="gp-top-sp-body"><span class="gp-top-sp-nm">Zimska panjevka</span><span class="gp-top-sp-lat">Flammulina velutipes</span></span><span class="gp-forest-pct gp-pct-hi"><span class="n">83/100</span><span class="lvl">Odlično</span></span></a>
+    <a class="gp-top-sp" href="/gobarska-napoved/baza-vrst/pogojno-uzitne/?q=Vijoli%C4%8Dasta%20kolesnica"><span class="gp-top-sp-ph"><img src="/gobarska-napoved/img/vrste/lepista_nuda.jpg" alt="Vijoličasta kolesnica" loading="lazy" onerror="this.parentElement.classList.add('ph');this.remove()"></span><span class="gp-top-sp-body"><span class="gp-top-sp-nm">Vijoličasta kolesnica</span><span class="gp-top-sp-lat">Lepista nuda</span></span><span class="gp-forest-pct gp-pct-hi"><span class="n">83/100</span><span class="lvl">Odlično</span></span></a>
+    <a class="gp-top-sp" href="/gobarska-napoved/baza-vrst/pogojno-uzitne/?q=Dvobarvna%20kolesnica"><span class="gp-top-sp-ph"><img src="/gobarska-napoved/img/vrste/lepista_personata.jpg" alt="Dvobarvna kolesnica" loading="lazy" onerror="this.parentElement.classList.add('ph');this.remove()"></span><span class="gp-top-sp-body"><span class="gp-top-sp-nm">Dvobarvna kolesnica</span><span class="gp-top-sp-lat">Lepista personata</span></span><span class="gp-forest-pct gp-pct-hi"><span class="n">83/100</span><span class="lvl">Odlično</span></span></a>
+    <a class="gp-top-sp" href="/gobarska-napoved/baza-vrst/pogojno-uzitne/?q=Gola%20kolesnica"><span class="gp-top-sp-ph"><img src="/gobarska-napoved/img/vrste/lepista_glaucocana.jpg" alt="Gola kolesnica" loading="lazy" onerror="this.parentElement.classList.add('ph');this.remove()"></span><span class="gp-top-sp-body"><span class="gp-top-sp-nm">Gola kolesnica</span><span class="gp-top-sp-lat">Lepista glaucocana</span></span><span class="gp-forest-pct gp-pct-hi"><span class="n">83/100</span><span class="lvl">Odlično</span></span></a>
+    </div>
+    <a class="gp-cta alt" href="/gobarska-napoved/baza-vrst/">Vse vrste v bazi (300) →</a>
+  </div></div>
   <h2 class="gp-h2" id="premium">7-dnevna napoved po vrstah — brezplačno z e-pošto</h2>
+  <div class="gp-prem">
   <div id="gp-premium-status" class="gp-msg" hidden></div>
   <div id="gp-content" hidden></div>
   <div id="gp-freeauth" class="gp-diary" hidden>
@@ -1304,8 +1145,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
   <div id="gp-identify" class="gp-ai-card" hidden>
     <div class="gp-ai-banner">
-      <span class="gp-ai-badge">✨ AI</span>
-      <span class="gp-ai-icon">🔍<span class="gp-ai-icon-mush">🍄</span></span>
+      <span class="gp-ai-badge"><i class=gi-iskrice></i> AI</span>
+      <span class="gp-ai-icon"><i class=gi-lupa></i><span class="gp-ai-icon-mush"><i class=gi-goba></i></span></span>
       <!-- h2, not a span — this and "Alarmi" below used to sit as plain text
       (or an h3) entirely inside the "7-dnevna napoved po vrstah" h2's
       section, so a screen reader's heading outline read AI-ID and alerts
@@ -1318,10 +1159,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     300 vrst, oceni zanesljivost in opozori na nevarne dvojnice. <b>AI-prepoznava ne nadomesti pregleda
     pri mikologu</b> — ob najmanjšem dvomu gobe nikoli ne uživaj.</p>
     <div class="gp-diary-row">
-      <label class="gp-diary-btn gp-diary-photobtn">📷 Fotografiraj gobo
+      <label class="gp-diary-btn gp-diary-photobtn"><i class=gi-foto></i> Fotografiraj gobo
         <input type="file" accept="image/*" capture="environment" id="gp-id-photo" hidden>
       </label>
-      <label class="gp-diary-btn gp-diary-photobtn">🖼️ Izberi fotografijo
+      <label class="gp-diary-btn gp-diary-photobtn"><i class=gi-slika></i> Izberi fotografijo
         <input type="file" accept="image/*" id="gp-id-photo-gallery" hidden>
       </label>
       <img id="gp-id-preview" class="gp-d-photo-preview" alt="">
@@ -1332,7 +1173,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </div>
   <div id="gp-alerts" class="gp-alert-card" hidden>
-    <h2 class="gp-h2" style="margin-top:0;border-bottom:0;padding-bottom:0">🔔 Alarmi</h2>
+    <h2 class="gp-h2" style="margin-top:0;border-bottom:0;padding-bottom:0"><i class=gi-zvonec></i> Alarmi</h2>
     <p class="gp-diary-priv">Nastavi lastne pogoje (vrsta, območje, nadmorska višina, prag) — pošljemo e-mail, ko jih
     napoved doseže. Preverjeno enkrat dnevno, ob jutranji objavi nove napovedi.</p>
     <div id="gp-alert-rows" class="gp-alert-rows"></div>
@@ -1347,8 +1188,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h3>7-dnevna napoved po vrstah in gozdovih</h3>
     <p class="gp-hero-sub">Za vsak dan naslednjega tedna in vsako od 97 nabiralnih območij:
     indeks po posameznih vrstah, plastovita razlaga (»talna temp. optimalna, sprožilni dež pred 8–16 dnevi pod pragom,
-    nočna ohladitev zaznana«) in opozorila na nevarne dvojnice. Vključuje tudi <b>🔍 AI prepoznavo gobe iz fotografije</b>.
-    Ob zagonu sezone brezplačno za vse: brez gesla in plačila, vpiši samo e-naslov zgoraj.</p>
+    nočna ohladitev zaznana«) in opozorila na nevarne dvojnice. Vključuje tudi <b><i class=gi-lupa></i> AI prepoznavo gobe iz fotografije</b>.
+    Ob zagonu sezone brezplačno za vse: brez gesla in plačila, vpiši samo e-naslov.</p>
     <div class="gp-skel">
       <div class="gp-forest"><span>Zimska panjevka</span><b>72/100 · Dobro</b></div>
       <div class="gp-forest"><span>Vijoličasta kolesnica</span><b>58/100 · Zmerno</b></div>
@@ -1357,20 +1198,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="gp-forest"><span>Zimska polževka</span><b>65/100 · Dobro</b></div>
     </div>
   </div>
-
-  <div class="gp-top-species" id="vrste">
-    <h2 class="gp-h2">Najbolj obetavne vrste danes</h2>
-    <p class="gp-hero-sub">Rečica ob Savinji · indeks po vrstah, od 0 do 100.</p>
-    <div class="gp-top-sp-list">
-    <a class="gp-top-sp" href="/gobarska-napoved/baza-vrst/uzitne/?q=Zimska%20panjevka"><span class="gp-top-sp-ph"><img src="/gobarska-napoved/img/vrste/flammulina_velutipes.jpg" alt="Zimska panjevka" loading="lazy" onerror="this.parentElement.classList.add('ph');this.remove()"></span><span class="gp-top-sp-body"><span class="gp-top-sp-nm">Zimska panjevka</span><span class="gp-top-sp-lat">Flammulina velutipes</span></span><span class="gp-forest-pct gp-pct-hi"><span class="n">83/100</span><span class="lvl">Odlično</span></span></a>
-    <a class="gp-top-sp" href="/gobarska-napoved/baza-vrst/pogojno-uzitne/?q=Vijoli%C4%8Dasta%20kolesnica"><span class="gp-top-sp-ph"><img src="/gobarska-napoved/img/vrste/lepista_nuda.jpg" alt="Vijoličasta kolesnica" loading="lazy" onerror="this.parentElement.classList.add('ph');this.remove()"></span><span class="gp-top-sp-body"><span class="gp-top-sp-nm">Vijoličasta kolesnica</span><span class="gp-top-sp-lat">Lepista nuda</span></span><span class="gp-forest-pct gp-pct-hi"><span class="n">83/100</span><span class="lvl">Odlično</span></span></a>
-    <a class="gp-top-sp" href="/gobarska-napoved/baza-vrst/pogojno-uzitne/?q=Dvobarvna%20kolesnica"><span class="gp-top-sp-ph"><img src="/gobarska-napoved/img/vrste/lepista_personata.jpg" alt="Dvobarvna kolesnica" loading="lazy" onerror="this.parentElement.classList.add('ph');this.remove()"></span><span class="gp-top-sp-body"><span class="gp-top-sp-nm">Dvobarvna kolesnica</span><span class="gp-top-sp-lat">Lepista personata</span></span><span class="gp-forest-pct gp-pct-hi"><span class="n">83/100</span><span class="lvl">Odlično</span></span></a>
-    <a class="gp-top-sp" href="/gobarska-napoved/baza-vrst/pogojno-uzitne/?q=Gola%20kolesnica"><span class="gp-top-sp-ph"><img src="/gobarska-napoved/img/vrste/lepista_glaucocana.jpg" alt="Gola kolesnica" loading="lazy" onerror="this.parentElement.classList.add('ph');this.remove()"></span><span class="gp-top-sp-body"><span class="gp-top-sp-nm">Gola kolesnica</span><span class="gp-top-sp-lat">Lepista glaucocana</span></span><span class="gp-forest-pct gp-pct-hi"><span class="n">83/100</span><span class="lvl">Odlično</span></span></a>
-    </div>
-    <a class="gp-cta alt" href="/gobarska-napoved/baza-vrst/">Vse vrste v bazi (300) →</a>
   </div>
+
   <h2 class="gp-h2" id="zmoznosti">Orodja za gobarje</h2>
   <p class="archive-intro">Zemljevid, baza vrst, dnevnik in drugo — vsaka kartica pelje naravnost na svojo stran ali razdelek. Oznaka »brezplačno« pomeni: brezplačno z e-pošto, brez gesla in plačila.</p>
+  <div class="gp-feat-sk">
   <div class="gp-feat-group" data-cat="napoved">
     <h3 class="gp-feat-group-title">Napoved</h3>
     <div class="gp-feat">
@@ -1402,7 +1234,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a class="gp-feat-card" href="/gobarska-napoved/dnevnik/" style="--fa:#2dd4bf;--fa-soft:rgba(45,212,191,.16)"><span class="gp-feat-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5.4 3.6h11.2a1.8 1.8 0 0 1 1.8 1.8v15a1.8 1.8 0 0 1-1.8 1.8H5.4V3.6Z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M5.4 3.6a2 2 0 0 0-2 2v13.2a2 2 0 0 0 2 2" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.6 8.2h6.4M8.6 11.6h6.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".65"/><path d="M14.6 14.4c1.6 0 2.9 1.3 2.9 2.9 0 2-2.9 5-2.9 5s-2.9-3-2.9-5c0-1.6 1.3-2.9 2.9-2.9Z" fill="currentColor" fill-opacity=".5" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="14.6" cy="17.2" r="1" fill="currentColor"/></svg></span><span class="gp-feat-title">Gobarjev dnevnik</span><span class="gp-feat-sub">Najdbe z lokacijo in fotografijo, shranjene le v brskalniku.</span></a>
     </div>
   </div>
+  </div>
   <p class="gp-feat-more">Več: <a href="/gobarska-napoved/koledar/">Koledar</a> · <a href="/gobarska-napoved/trend/">Trend</a> · <a href="/gobarska-napoved/metodologija/">Metodologija</a> · <a href="/gobarska-napoved/strupene-gobe/">Strupene gobe</a> · <a href="/gobarska-napoved/nasveti/">Nasveti</a> · <a href="#faq">FAQ</a></p>
+  <div class="gp-dvoje"><section class="gp-kr"><h2 class="gp-h2">Kaj pove indeks</h2>
+  <p class="gp-short"><strong>Na kratko:</strong> gobarski indeks za Rečico ob Savinji je danes 83 od 100 (Odlično). Najbolj obetavno območje je Dobrovlje – Čreta (90 od 100). Podatki so bili osveženi 29. 12. 2026 ob 14.54. Indeks je ocena, kako ugodno je vreme za rast gob, ne verjetnost najdbe. Vir: model MeteoGobar iz napovedi Open-Meteo in pravil rasti za 300 vrst.</p>
+  <p>Indeks je <strong>ocena ugodnosti pogojev</strong> za rast, ne obljuba najdbe.
+  <a href="/gobarska-napoved/metodologija/">Kako deluje indeks</a></p>
+  <p>Napoved po vrstah in prepoznava gob: <strong>brezplačno z e-pošto, brez gesla in plačila.</strong></p>
+  <p class="post-meta gp-hub-meta">Model rasti gob po vrstah · lokalna baza 300 vrst · osvežuje se dnevno</p>
+  <p class="gp-disc">Napoved je <strong>indeks ugodnosti pogojev</strong>, ne obljuba najdbe. Pripravlja jo Filip Eremita
+  (gozdarstvo/mikologija) iz meritev postaje IREICA1 in podatkov Open-Meteo. Ni uradna napoved ARSO.</p></section>
+  <section>
   <h2 class="gp-h2" id="faq">Pogosta vprašanja</h2>
   <div class="faq">
     <details><summary>Je gobarski indeks napoved najdbe?</summary><p>Ne. Indeks (0–100) je ocena, kako ugodni so vremenski in talni pogoji za rast posamezne vrste — temperatura in vlaga tal, sprožilni dež v rastnem zamiku vrste, zaloga vode pred njim, zračna vlaga in nočna ohladitev, uteženo po vrsti in geologiji terena. Gozd ima vedno zadnjo besedo; visok indeks pomeni ugodne razmere, ne zajamčene gobe. Podrobno na strani »Kako deluje model«.</p></details>
@@ -1413,9 +1255,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <details><summary>Ali napoved po vrstah kaj stane?</summary><p>Zaenkrat ne. Ob zagonu gobarske sezone je ves MeteoGobar Premium brezplačen za vse: napoved po vrstah, AI prepoznava gobe iz fotografije, e-mail alarmi ob ugodnih pogojih in sinhronizacija dnevnika med napravami. Dostop je brezplačen z e-pošto, brez gesla in plačila: vpiši samo e-naslov (razdelek 7-dnevna napoved po vrstah) in dobiš povezavo za dostop, ki velja na vseh tvojih napravah.</p></details>
     <details><summary>Koliko gob smem nabrati?</summary><p>V Sloveniji je dovoljeno nabrati do 2 kg gob na osebo na dan (Uredba o varstvu samoniklih gliv). Nekatera območja doline (npr. Logarska dolina) so zavarovana — zavarovan status sam po sebi ne pomeni nujno splošne prepovedi nabiranja, zato pred nabiranjem preveri veljavne omejitve na kraju samem.</p></details>
     <details><summary>Ali je to uradna napoved ARSO?</summary><p>Ne. Gre za samostojen model, izračunan iz podatkov Open-Meteo in meritev postaje IREICA1 v Rečici ob Savinji. Ni uradna napoved ARSO.</p></details>
-  </div>
-  <p class="gp-disc">Napoved je <strong>indeks ugodnosti pogojev</strong>, ne obljuba najdbe. Pripravlja jo Filip Eremita
-  (gozdarstvo/mikologija) iz meritev postaje IREICA1 in podatkov Open-Meteo. Ni uradna napoved ARSO.</p>
+  </div></section></div>
   <a class="back-link" href="/">← Nazaj na trenutno vreme</a>
   <nav class="gp-bottomnav" aria-label="Glavna navigacija">
     <a href="/gobarska-napoved/" class="active"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11C4 6.5 7.6 3 12 3s8 3.5 8 8H4Z" fill="var(--cyan)" fill-opacity=".35"/><path d="M4 11C4 6.5 7.6 3 12 3s8 3.5 8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 11v5a3 3 0 0 0 6 0v-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="4" y1="11" x2="20" y2="11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>Napoved</a>
@@ -1424,13 +1264,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a href="/gobarska-napoved/baza-vrst/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 5.5C10.3 4 7.8 3.5 4 4v14c3.8-.5 6.3 0 8 1.5V5.5Z" fill="var(--cyan)" fill-opacity=".3" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 5.5C13.7 4 16.2 3.5 20 4v14c-3.8-.5-6.3 0-8 1.5V5.5Z" fill="var(--cyan)" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>Baza vrst</a>
     <a href="/gobarska-napoved/dvojnice/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3.5 21.5 20h-19L12 3.5Z" fill="var(--cyan)" fill-opacity=".3" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><line x1="12" y1="10" x2="12" y2="14.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1" fill="currentColor"/></svg></span>Dvojnice</a>
   </nav>
-  <button type="button" class="gp-sos-fab" id="gp-sos-btn" aria-label="Sum zastrupitve z gobami — pomoč">🆘</button>
+  <button type="button" class="gp-sos-fab" id="gp-sos-btn" aria-label="SOS: sum zastrupitve z gobami, pomoč">SOS</button>
   <div class="gp-sos-panel" id="gp-sos-panel">
     <h4>Sum zastrupitve z gobami?</h4>
     <p>Ob težavah z dihanjem, hudi omotici ali izgubi zavesti pokliči takoj <b>112</b>. Za posvet o zaužiti gobi
     (tudi če se počutiš še dobro — nekateri simptomi pridejo z zamikom) pokliči Center za zastrupitve.</p>
-    <a class="gp-sos-call" href="tel:112">🚨 112 <small>Nujna medicinska pomoč</small></a>
-    <a class="gp-sos-call alt" href="tel:+38615225283">☎️ (01) 522 52 83 <small>Center za zastrupitve UKC Ljubljana · 24 ur</small></a>
+    <a class="gp-sos-call" href="tel:112">112 <small>Nujna medicinska pomoč</small></a>
+    <a class="gp-sos-call alt" href="tel:+38615225283">(01) 522 52 83 <small>Center za zastrupitve UKC Ljubljana · 24 ur</small></a>
     <p style="margin-bottom:0">Vzemi s seboj vzorec gobe (cela, s trosovnico) — pomaga pri določitvi vrste.</p>
   </div>
 <script>
@@ -1469,14 +1309,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var lock=document.getElementById("gp-lock");
   var content=document.getElementById("gp-content");
   var statusEl=document.getElementById("gp-premium-status");
-  var TERR_ICON={kisla:"🌲",bazicna:"⛰️",vlazna:"💧"};
+  var TERR_ICON={kisla:"<i class=gi-smreka></i>",bazicna:"<i class=gi-gora></i>",vlazna:"<i class=gi-kaplja></i>"};
+  var TERR_SL={kisla:"kisla podlaga",bazicna:"bazična podlaga",vlazna:"vlažna podlaga"};
+  // žetoni --t0 … --t3 so v okvir/gobe.css (svoji za vsako temo, berljivi tudi kot besedilo)
   function levelColor(v){
-    if(v>=55)return"#34d399";if(v>=35)return"#f59e0b";if(v>=18)return"#fb923c";return"#f87171";
+    if(v>=55)return"var(--t0)";if(v>=35)return"var(--t1)";if(v>=18)return"var(--t2)";return"var(--t3)";
   }
   function levelClass(v){
     if(v>=55)return"gp-pct-hi";if(v>=35)return"gp-pct-mid";if(v>=18)return"gp-pct-low";return"gp-pct-none";
   }
-  function hexToRgb(h){h=h.replace('#','');return[parseInt(h.substr(0,2),16),parseInt(h.substr(2,2),16),parseInt(h.substr(4,2),16)];}
   // Small radial gauge for today's soil-moisture "fullness %" (same dry/full
   // normalisation the species scorer itself uses — see gobe_model.py).
   function soilRingSvg(pct){
@@ -1512,11 +1353,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   // range as a week that swings wildly — without a number next to it, that
   // reads as "volatile" when it's actually "stable". This one-line caption
   // is the number the shape alone can't give you.
-  function sparkRangeHtml(vals){
+  // `enota`: vlaga tal je v odstotkih, gobarski indeks pa je vedno /100
+  function sparkRangeHtml(vals,enota){
     var known=vals.filter(function(v){return v!=null;});
     if(!known.length)return'';
     var mn=Math.min.apply(null,known),mx=Math.max.apply(null,known);
-    return '<span class="gp-soil-trend-range">'+(mn===mx?(mn+' %'):(mn+'–'+mx+' %'))+' ta teden</span>';
+    return '<span class="gp-soil-trend-range">'+(mn===mx?mn:(mn+'–'+mx))+enota+' ta teden</span>';
   }
   function soilCardHtml(loc){
     var d0=loc.days[0];
@@ -1524,13 +1366,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var idxVals=loc.days.map(function(d){return d.overall;});
     return '<div class="gp-soil-card">'+
       '<div class="gp-soil-gauge">'+soilRingSvg(d0.soil_moisture_pct)+
-      '<span class="gp-soil-num">'+(d0.soil_moisture_pct==null?'—':d0.soil_moisture_pct+'%')+'</span></div>'+
-      '<div class="gp-soil-body"><div class="gp-soil-label">💧 Vlaga tal danes <small>(polnost za vrste tega gozda)</small></div>'+
+      '<span class="gp-soil-num">'+(d0.soil_moisture_pct==null?'—':d0.soil_moisture_pct+' %')+'</span></div>'+
+      '<div class="gp-soil-body"><div class="gp-soil-label"><i class=gi-kaplja></i> Vlaga tal danes <small>(polnost za vrste tega gozda)</small></div>'+
       '<div class="gp-soil-trends">'+
       '<div class="gp-soil-trend"><span class="gp-soil-trend-lbl">Vlaga tal · 7 dni</span>'+
-      sparklineSvg(soilVals,levelColor(d0.soil_moisture_pct==null?0:d0.soil_moisture_pct))+sparkRangeHtml(soilVals)+'</div>'+
+      sparklineSvg(soilVals,levelColor(d0.soil_moisture_pct==null?0:d0.soil_moisture_pct))+sparkRangeHtml(soilVals,' %')+'</div>'+
       '<div class="gp-soil-trend"><span class="gp-soil-trend-lbl">Gobarski indeks · 7 dni</span>'+
-      sparklineSvg(idxVals,"#c17f3e")+sparkRangeHtml(idxVals)+'</div>'+
+      sparklineSvg(idxVals,"var(--cyan)")+sparkRangeHtml(idxVals,'/100')+'</div>'+
       '</div></div></div>';
   }
   // The blended index is 6 independently-scored 0-100 signals; this renders
@@ -1574,21 +1416,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var gpExplainShown=GP_EXPLAIN_PAGE;
   function explainCardsHtml(day, meta, shown){
     return day.species.slice(0,shown).map(function(s){var m=meta[s.id]||{};
-      var dblHtml=m.doubles?('<span class="dbl">⚠ dvojnica: '+esc2(m.doubles)+'</span>'):'';
+      var dblHtml=m.doubles?('<span class="dbl"><i class=gi-opozorilo></i> dvojnica: '+esc2(m.doubles)+'</span>'):'';
       var factorsHtml=factorBarsHtml(s.components);
       return `<div class="gp-explain-card">
         <div class="gp-explain-photo"><img src="/gobarska-napoved/img/vrste/${s.id}.jpg" loading="lazy" alt=""
-          onerror="this.replaceWith(document.createTextNode('🍄'))"></div>
+          onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))"></div>
         <div class="gp-explain-body">
         <div class="gp-explain-name">${esc2(m.name_sl||s.id)}</div>
         <div class="gp-explain-idx" style="color:${levelColor(s.index)}">${s.index}/100</div>
-        <details class="gp-explain-more"><summary></summary><p>${esc2(explText(s))}${dblHtml}</p>${ecoBadgeHtml(m)}${factorsHtml}</details>
+        <details class="gp-explain-more"><summary aria-label="Zakaj tak indeks: ${esc2(m.name_sl||s.id)}"></summary><p>${esc2(explText(s))}${dblHtml}</p>${ecoBadgeHtml(m)}${factorsHtml}</details>
         </div></div>`;}).join('');
   }
   function dayLabel(day, isFirst){
     if(isFirst)return"Danes";
     var dt=new Date(day.date);
-    return dt.getDate()+'.'+(dt.getMonth()+1)+'.';
+    return dt.getDate()+'. '+(dt.getMonth()+1)+'.';
   }
   // Best index anywhere in the 7-day window for this forest — null if the
   // day currently being shown (dayIdx) already is the peak, so the row
@@ -1608,29 +1450,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var pctCls=levelClass(o.overall);
     var spHtml=o.species.slice(0,3).map(function(s){
       var m=meta[s.id]||{};
-      var warn=m.doubles?'<span class="gp-sp-warn" title="Nevarna dvojnica: '+esc2(m.doubles)+'">⚠️</span> ':'';
+      var warn=m.doubles?'<span class="gp-sp-warn" title="Nevarna dvojnica: '+esc2(m.doubles)+'"><i class=gi-opozorilo></i></span> ':'';
       var ic=`<img class="gp-sp-avatar" src="/gobarska-napoved/img/vrste/${s.id}.jpg" alt="" loading="lazy" `+
-        `onerror="this.replaceWith(document.createTextNode('🍄'))">`;
+        `onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'gi-goba'}))">`;
       return '<div class="gp-fsp-row"><div class="gp-fsp-left">'+ic+
         '<span class="gp-fsp-name">'+esc2(m.name_sl||s.id)+'</span></div>'+
         '<div class="gp-sp-right">'+warn+s.index+'/100</div></div>';
     }).join('');
     var peak=bestDayText(l,dayIdx);
-    var peakHtml=peak?('<span>📈 najboljši dan: '+peak+'</span>')
-      :(dayIdx===0?'<span>🔝 danes je vrh tedna</span>':'<span>🔝 vrh tedna</span>');
-    var metaHtml=(o.soil_moisture_pct==null?'':'<span>💧 vlaga tal '+o.soil_moisture_pct+' %</span>')+peakHtml;
+    var peakHtml=peak?('<span><i class=gi-rast></i> najboljši dan: '+peak+'</span>')
+      :(dayIdx===0?'<span><i class=gi-rast></i> danes je vrh tedna</span>':'<span><i class=gi-rast></i> vrh tedna</span>');
+    var metaHtml=(o.soil_moisture_pct==null?'':'<span><i class=gi-kaplja></i> vlaga tal '+o.soil_moisture_pct+' %</span>')+peakHtml;
     return '<div class="gp-forest gp-forest-premium" data-loc-i="'+locIdx+'" tabindex="0" role="button" '+
       'aria-label="Odpri polno napoved za '+esc2(l.name)+'">'+
       '<div class="gp-forest-top"><div class="gp-forest-namewrap">'+
-      '<span class="gp-forest-nm">'+(TERR_ICON[l.terrain]||"🌲")+' '+esc2(l.name)+'</span>'+
-      '<span class="gp-terr">'+(l.terrain||'')+' · '+l.elev_m+' m</span></div>'+
+      '<span class="gp-forest-nm">'+(TERR_ICON[l.terrain]||"<i class=gi-smreka></i>")+' '+esc2(l.name)+'</span>'+
+      '<span class="gp-terr">'+(TERR_SL[l.terrain]?TERR_SL[l.terrain]+' · ':'')+l.elev_m+' m</span></div>'+
       '<div class="gp-forest-pct '+pctCls+'"><span class="n">'+o.overall+'/100</span><span class="lvl">'+o.level+'</span></div>'+
       '</div>'+
       '<div class="gp-forest-sp3">'+spHtml+'</div>'+
       '<div class="gp-forest-bottom"><div class="gp-forest-meta">'+metaHtml+'</div>'+
-      '<div class="gp-forest-spark">'+sparklineSvg(l.days.map(function(dd){return dd.overall;}),"#c17f3e")+'</div>'+
+      '<div class="gp-forest-spark">'+sparklineSvg(l.days.map(function(dd){return dd.overall;}),"var(--cyan)")+'</div>'+
       '</div>'+
-      '<div class="gp-forest-more">🍄 napoved po vrstah · 🗺️ zemljevid · 7-dnevna napoved →</div>'+
+      '<div class="gp-forest-more"><i class=gi-goba></i> napoved po vrstah · <i class=gi-karta></i> zemljevid · 7-dnevna napoved →</div>'+
       '</div>';
   }
   // Pokaže samo najboljših GP_FORESTS_TOP območij (97 kartic je bilo preveč za
@@ -1649,7 +1491,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     html+='<h3>'+esc2(loc.name)+' — 7-dnevna napoved</h3>';
     html+='<a class="gp-cta alt gp-map-open-link" target="_blank" rel="noopener" '+
       'href="/gobarska-napoved/zemljevid/?loc='+encodeURIComponent(loc.name)+
-      '">🗺️ Odpri lokacijo na zemljevidu</a>';
+      '"><i class=gi-karta></i> Odpri lokacijo na zemljevidu</a>';
     html+='<div class="gp-chip-row gp-day-chips">';
     loc.days.forEach(function(day,i){
       html+='<button type="button" class="gp-chip'+(i===0?' active':'')+'" data-day="'+i+'">'+
@@ -1662,18 +1504,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       (total0<=gpExplainShown?' hidden':'')+'>Pokaži več vrst ('+(total0-gpExplainShown)+')</button></div>';
     html+=soilCardHtml(loc);
     html+='<details class="gp-collapse gp-matrix-toggle"><summary>Podrobna tabela vseh dni <small>(vseh 8 vrst)</small></summary>';
-    html+='<div class="gp-legend"><span><i style="background:#34d399"></i>Dobra/odlična (55–100)</span>'+
-      '<span><i style="background:#f59e0b"></i>Zmerna (35–54)</span>'+
-      '<span><i style="background:#fb923c"></i>Slaba (18–34)</span>'+
-      '<span><i style="background:#f87171"></i>Brez (0–17)</span></div>';
+    html+='<div class="gp-legend"><span><i style="background:var(--t0)"></i>Dobra/odlična (55–100)</span>'+
+      '<span><i style="background:var(--t1)"></i>Zmerna (35–54)</span>'+
+      '<span><i style="background:var(--t2)"></i>Slaba (18–34)</span>'+
+      '<span><i style="background:var(--t3)"></i>Brez (0–17)</span></div>';
     html+='<div class="gp-scroll" tabindex="0" role="region" aria-label="Matrika vrst in dni"><table class="gp-matrix"><thead><tr><th style="text-align:left">Vrsta</th>';
     loc.days.forEach(function(day,i){html+='<th>'+dayLabel(day,i===0)+'</th>';});
     html+='</tr></thead><tbody>';
     top.forEach(function(id){html+='<tr><td class="nm">'+(meta[id]?meta[id].name_sl:id)+'</td>';
       loc.days.forEach(function(day){var s=day.species.filter(function(x){return x.id===id;})[0];
-        var v=s?s.index:0;var c=levelColor(v);var rgb=hexToRgb(c);
-        var alpha=(0.12+0.55*Math.min(100,v)/100).toFixed(2);
-        html+='<td><span class="gp-cell" style="background:rgba('+rgb.join(',')+','+alpha+');color:'+c+'">'+v+'</span></td>';});
+        var v=s?s.index:0;
+        html+='<td><span class="gp-cell" style="background:color-mix(in srgb,'+levelColor(v)+' '+Math.round(10+0.3*Math.min(100,v))+'%,transparent);color:var(--text)">'+v+'</span></td>';});
       html+='</tr>';});
     html+='</tbody></table></div></details>';
     return html;
@@ -1810,23 +1651,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     }).sort(function(a,b){return a.name.localeCompare(b.name,"sl");});
     var locs=d.locations||[];
     function speciesSelectHtml(sel){
-      return '<select class="gp-alert-sp"><option value=""'+(sel?"":" selected")+'>Katerakoli vrsta</option>'+
+      return '<select class="gp-alert-sp" aria-label="Vrsta za alarm"><option value=""'+(sel?"":" selected")+'>Katerakoli vrsta</option>'+
         speciesList.map(function(s){return '<option value="'+s.id+'"'+(sel===s.id?" selected":"")+'>'+esc2(s.name)+'</option>';}).join('')+
         '</select>';
     }
     function locSelectHtml(sel){
-      return '<select class="gp-alert-loc"><option value=""'+(sel?"":" selected")+'>Katerokoli območje</option>'+
+      return '<select class="gp-alert-loc" aria-label="Območje za alarm"><option value=""'+(sel?"":" selected")+'>Katerokoli območje</option>'+
         locs.map(function(l){return '<option value="'+esc2(l.name)+'"'+(sel===l.name?" selected":"")+'>'+esc2(l.name)+' ('+l.elev_m+' m)</option>';}).join('')+
         '</select>';
     }
     function rowHtml(rule){
       rule=rule||{};
       return '<div class="gp-alert-row">'+speciesSelectHtml(rule.species_id||"")+locSelectHtml(rule.location||"")+
-        '<input type="number" class="gp-alert-elev" placeholder="nad m n.v. (neobv.)" min="0" max="3000" value="'+
+        '<input type="number" class="gp-alert-elev" aria-label="Najmanjša nadmorska višina v metrih, neobvezno" placeholder="nad m n.v. (neobv.)" min="0" max="3000" value="'+
         (rule.min_elev_m!=null?rule.min_elev_m:"")+'">'+
-        '<div class="gp-alert-thr"><input type="number" class="gp-alert-th" min="1" max="100" value="'+
-        (rule.threshold!=null?rule.threshold:70)+'"><span>%</span></div>'+
-        '<button type="button" class="gp-alert-del" aria-label="Odstrani alarm">🗑</button></div>';
+        '<div class="gp-alert-thr"><input type="number" class="gp-alert-th" aria-label="Prag gobarskega indeksa" min="1" max="100" value="'+
+        (rule.threshold!=null?rule.threshold:70)+'"><span>/100</span></div>'+
+        '<button type="button" class="gp-alert-del" aria-label="Odstrani alarm"><i class=gi-kos></i></button></div>';
     }
     function wireDeletes(){
       rowsEl.querySelectorAll(".gp-alert-del").forEach(function(btn){
@@ -1945,11 +1786,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               '<span class="gp-id-conf '+confCls+'">zanesljivost: '+esc2(c.confidence||"?")+'</span></div>'+
               (c.edibility?'<div class="gp-id-reason"><b style="color:var(--text)">AI ocena užitnosti: '+esc2(c.edibility)+'</b></div>':'')+
               (c.reasoning?'<div class="gp-id-reason">'+esc2(c.reasoning)+'</div>':'')+
-              (c.warning?'<div class="gp-id-warn">⚠ '+esc2(c.warning)+'</div>':'')+'</div>';
+              (c.warning?'<div class="gp-id-warn"><i class=gi-opozorilo></i> '+esc2(c.warning)+'</div>':'')+'</div>';
           }).join("");
           if(d.note)html+='<div class="gp-id-note">'+esc2(d.note)+'</div>';
           if(!html)html='<div class="gp-id-note">AI ni prepoznal gobe na fotografiji. Poskusi z bolj ostro sliko klobuka in trosovnice.</div>';
-          else html+='<div class="gp-id-note">⚠ AI rezultat ni potrditev užitnosti — je le najverjetnejši '+
+          else html+='<div class="gp-id-note"><i class=gi-opozorilo></i> AI rezultat ni potrditev užitnosti — je le najverjetnejši '+
             'predlog iz fotografije. Gobe ne uživaj samo na podlagi tega rezultata.</div>';
           resultEl.innerHTML=html;
         })
@@ -2088,7 +1929,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         settings:{displayMode:"overlay",theme:"dark",locale:"sl"},
         eventCallback:function(ev){
           if(ev&&ev.name==="checkout.completed"){
-            checkoutMsg("✅ Hvala! Na tvoj e-naslov smo poslali povezavo za dostop — preveri tudi vsiljeno pošto.");
+            checkoutMsg("Hvala! Na tvoj e-naslov smo poslali povezavo za dostop — preveri tudi vsiljeno pošto.");
           }
         }
       });
@@ -2134,12 +1975,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 })();
 </script>
-  </main>
-  <footer class="site-foot">
+</main>
+  <footer class="site-foot" id="noga">
     <span>© 2026 Meteorec · Rečica ob Savinji</span>
     <span><a href="/">Vreme v živo</a> · <a href="/blog/">Blog</a> · <a href="/vreme/">Arhiv</a> · <a href="/vreme/mesec/">Po mesecih</a> · <a href="/podatki/">Podatki</a> · <a href="/vreme-recica-ob-savinji/">Vreme Rečica ob Savinji</a> · <a href="/vreme-zgornja-savinjska-dolina/">Vreme Zgornja Savinjska dolina</a> · <a href="/tocnost-napovedi/">Točnost napovedi</a></span>
   </footer>
 </div>
 <nav class="app-bottomnav" aria-label="Glavna navigacija"><a href="/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11 12 4l8 7v7a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-7Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>Domov</a><a href="/klima/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13 4.5a1.5 1.5 0 0 0-3 0v9.6a3.5 3.5 0 1 0 3 0V4.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="11.5" cy="17.5" r="1.3" fill="currentColor"/></svg></span>Klima</a><a href="/rekord/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 4h10v4a5 5 0 0 1-5 5 5 5 0 0 1-5-5V4Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M5 5H3v2a3 3 0 0 0 3 3M19 5h2v2a3 3 0 0 1-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M10 13.5v2.5h4v-2.5M8.5 20h7l-1-2.5h-5L8.5 20Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>Rekordi</a><a href="/trendi/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 16.5 10 10l3.5 3.5L20 6.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 6.5H20v5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Trendi</a><a href="/blog/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H17a2 2 0 0 1 2 2v14.5a.5.5 0 0 1-.7.46L15 18.5H6.5A1.5 1.5 0 0 1 5 17V4.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="8" y1="8" x2="15" y2="8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><line x1="8" y1="11.5" x2="13" y2="11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>Blog</a><a href="/vreme/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3.5" y="5" width="17" height="4" rx="1" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 9.5V18a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V9.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="10" y1="13" x2="14" y2="13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>Arhiv</a><a href="/gobarska-napoved/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11.5C4 7.36 7.58 4 12 4s8 3.36 8 7.5c0 .83-.9 1.5-2 1.5H6c-1.1 0-2-.67-2-1.5Z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 13v3.7a2.5 2.5 0 0 0 5 0V13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Gobe</a><a href="/o-postaji.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="8.25" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="8.3" r="1" fill="currentColor"/><line x1="12" y1="11" x2="12" y2="16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>O postaji</a></nav>
+<script src="/okvir/okvir.js?v=db84b6e0" defer></script>
 </body>
 </html>
