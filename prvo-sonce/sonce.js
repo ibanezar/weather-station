@@ -68,7 +68,7 @@
   }
   /* slika kraja za deljenje: skupno za stran in tools/prvo_sonce_video.html */
   function dol(c) { c.p -= 3; c.fov += 2; return c; }
-  function slikaKraja(Z, B, k, c, x, y, W, H, g) { Z.render({ min: k.med < 9000 ? k.med + 3 : 720, t: 4, kam: dol(kamKraj(Z, B, k, W / H)), w: W, h: H, k: g * 1.5, moj: k, napisi: 'moj' }); var q = c.getContext('2d'); q.drawImage(Z.glc, x, y, W, H); q.drawImage(Z.ovc, x, y, W, H); }
+  function slikaKraja(Z, B, k, c, x, y, W, H, g) { Z.render({ min: k.med < 9000 ? k.med + 3 : 570, t: 4, kam: dol(kamKraj(Z, B, k, W / H)), w: W, h: H, k: g * 1.5, moj: k, napisi: 'moj' }); var q = c.getContext('2d'); q.drawImage(Z.glc, x, y, W, H); q.drawImage(Z.ovc, x, y, W, H); }
   function plakat(Z, B, k, c, W, H) {       // slika kraja za deljenje: papir, ura, prizor, ime
     var x = c.getContext('2d'), m = 44, y0 = 318, h = H - y0 - 262, w = W - 2 * m, ima = k.med < 9000; x.fillStyle = PAPIR; x.fillRect(0, 0, W, H); x.save(); x.beginPath(); x.rect(m, y0, w, h); x.clip(); krogi(x, m, y0, w, h, W / 2, y0 + h * .62, w * .11); x.restore(); if (Z) slikaKraja(Z, B, k, c, m, y0, w, h, 1.9);
     x.textBaseline = 'alphabetic'; x.textAlign = 'left'; x.fillStyle = INK; vVelikosti(x, ima ? ura(k.med) : 'BREZ SONCA', 900, ima ? 284 : 170, ima ? 560 : 590); x.fillText(ima ? ura(k.med) : 'BREZ SONCA', m - 5, 278);
