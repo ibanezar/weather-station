@@ -23,6 +23,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # (opis, datoteka, staro, novo[, test])  — `staro` se mora v datoteki pojaviti natanko enkrat;
 # `test` je skripta v tools/ (privzeto test_parity.py)
 MUTACIJE = [
+    ("okvir: negativni stolpci na glavi [29.12.]", "tools/okvir.py", "*([0] if stolpci else []))", "*[])", "test_okvir.py"),
+    ("ARSO: izpad vira kot »ni opozoril« [29.12.]", "tools/generate_arso_newsjack_post.py", 'if data.get("error"):', 'if data.get("errorx"):', "test_stale_inputs.py"),
     ("višine: drug prag odboja kot v Pythonu [22.12.]", "worker.js", "const VRH_DBZ = 7,", "const VRH_DBZ = 9,", "test_radar_vrh.py"),
     ("višine: odboj nad vrzeljo šteje [22.12.]", "worker.js", "if (!Number.isNaN(top[i])) break; continue;", "continue;", "test_radar_vrh.py"),
     ("višine: zadnji radar namesto najbližjega [22.12.]", "worker.js", "r.s[i] < naj[i]", "true", "test_radar_vrh.py"),
@@ -43,7 +45,7 @@ MUTACIJE = [
     ("wn3 semafor: tudi teki pred izidom", "tools/verify_forecasts.py", 'or r.get("issued_at", "") < release:', 'or False:', "test_wn3_semafor.py"),
     ("wn3 semafor: prepiše zamrznjeno napoved", "tools/verify_forecasts.py", 'if record.get("wn3") or day not in wn3_rows:', 'if day not in wn3_rows:', "test_wn3_semafor.py"),
     ("wn3 semafor: refresh izgubi WN3", "tools/verify_forecasts.py", 'record.get("aifs"), record.get("wn2"), record.get("wn3"),\n        )\n        if fresh', 'record.get("aifs"), record.get("wn2"),\n        )\n        if fresh', "test_wn3_semafor.py"),
-    ("toča: živi prikaz razhajan (nevihte)", "tools/generate_nevihte_page.py", 'id="toca-live" style="margin-bottom:1rem"', 'id="toca-live" style="margin-bottom:2rem"'),
+    ("toča: živi prikaz razhajan (nevihte)", "tools/generate_nevihte_page.py", '<div id="toca-live">', '<div id="toca-live2">'),
     ("svežina: regexdate brez zadetka ni več napaka", "tools/check_freshness.py", "return end_of_day(m.group(1)) if m else None", 'return end_of_day(m.group(1)) if m else end_of_day("2099-01-01")', "test_freshness.py"),
     ("svežina: regexdate bere napačno skupino", "tools/check_freshness.py", "end_of_day(m.group(1)) if m else None", "end_of_day(m.group(0)[-10:]) if m else None", "test_freshness.py"),
     ("workflow: git add z manjkajočo potjo", ".github/workflows/toca-tracker.yml", "git add toca/ || true", "git add toca/ nic-takega.csv || true", "test_workflow_git_add.py"),
@@ -439,7 +441,7 @@ MUTACIJE = [
     ('kamera: ena meja prek data-night-alt [12.12.]', 'cam/cam.js', 'if (Number.isFinite(limitDeg)) return alt < limitDeg;', 'if (Number.isFinite(limitDeg)) return alt > limitDeg;', "test_cam_night.py"),
     ('kamera: smer sonca (zjutraj dviga) [12.12.]', 'cam/cam.js', 'const rising = sunAltitudeDeg(LAT, LON, ms + RISING_PROBE_MS) > alt;', 'const rising = sunAltitudeDeg(LAT, LON, ms + RISING_PROBE_MS) < alt;', "test_cam_night.py"),
     ('kamera: sonce po dolžini postaje [12.12.]', 'cam/cam.js', 'const tst = (((utcMin + eqt + 4 * lon) % 1440) + 1440) % 1440;', 'const tst = (((utcMin + eqt) % 1440) + 1440) % 1440;', "test_cam_night.py"),
-    ('kamera: ponoči se kartica skrije [12.12.]', 'cam/cam.js', "if (night) root.dataset.wxcamNight = '1';", "if (night) root.dataset.wxcamNightX = '1';", "test_cam_ui.mjs"),
+    ('kamera: ponoči se kartica skrije [12.12.]', 'cam/cam.js', "if (night) { closeVideo(); root.dataset.wxcamNight = '1'; }", "if (night) { closeVideo(); root.dataset.wxcamNightX = '1'; }", "test_cam_ui.mjs"),
     ('kamera: data-always izklopi skrivanje [12.12.]', 'cam/cam.js', 'const night = root.dataset.always === undefined && isNight(Date.now(), nightLimit);', 'const night = isNight(Date.now(), nightLimit);', "test_cam_ui.mjs"),
     ('kamera: temen signal sploh deluje [12.12.]', 'cam-worker/worker.js', "if (darkHdr !== null) {", "if (false) {", "test_cam_worker.mjs"),
     ('kamera: temen signal ima veljaven razpon [12.12.]', 'cam-worker/worker.js', "if (!(mean >= 0 && mean <= 255)) return", "if (false) return", "test_cam_worker.mjs"),

@@ -30,6 +30,7 @@ from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import generate_seo_pages as seo  # noqa: E402
+import okvir  # noqa: E402
 
 ROOT = seo.ROOT
 SITE = seo.SITE
@@ -60,113 +61,110 @@ SRC_DEFS = [  # (ključ, ime, kratko ime v tabelah)
 MES_KRATKO = ["", "jan.", "feb.", "mar.", "apr.", "maj", "jun.", "jul.", "avg.", "sep.", "okt.", "nov.", "dec."]
 
 CHART_CSS = """<style>
-:root{--s-arso:#c98500;--s-open_meteo:#3987e5;--s-aifs:#d55181;--s-wn2:#9085e9;--s-meteorec:#199e70;--s-wn3:#d95926;
-  --tnc-surface:#0a0f1c;--tnc-grid:rgba(255,255,255,.08)}
-.tnc-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:14px;padding:1rem 1.1rem;margin:.8rem 0 1rem}
-.tnc-grid2{display:grid;gap:.8rem;grid-template-columns:minmax(0,1fr);margin:.8rem 0 1rem}
+html.okvir{--s-arso:#b27500;--s-open_meteo:#3987e5;--s-aifs:#d55181;--s-wn2:#9085e9;--s-meteorec:#199e70;--s-wn3:#d95926;
+  --tnc-surface:var(--card-bg);--tnc-grid:var(--mreza)}
+html.okvir[data-theme=dark]{--s-arso:#c98500}
+.tnc-card{margin:.6rem 0 0}
+.tnc-grid2{display:grid;gap:1.4rem;grid-template-columns:minmax(0,1fr);margin:.8rem 0 0}
 .tnc-grid2 .tnc-card{margin:0}
-@media(min-width:760px){.tnc-grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-.tnc-h3{font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:700;color:#fff;margin:0 0 .1rem}
-.tnc-sub{font-size:.76rem;color:var(--muted);margin:0 0 .7rem;line-height:1.4}
-.tnc-cap{font-size:.78rem;color:var(--muted);line-height:1.5;margin:.2rem 0 1.2rem}
+@container(min-width:560px){.tnc-grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.8rem}}
+.okvir main .tnc-h3{font-size:.9375rem;font-weight:700;margin:0 0 .1rem}
+.tnc-sub{font-size:.75rem;color:var(--muted);margin:0 0 .7rem;line-height:1.4}
+.okvir main .ok-k>.tnc-cap{font-size:.8125rem;color:var(--muted);line-height:1.5;margin:.8rem 0 0}
 .tnc-dot{display:inline-block;width:.62rem;height:.62rem;border-radius:50%;background:var(--c);margin-right:.4rem;vertical-align:baseline;flex:none}
 .tnc-legend{display:flex;flex-wrap:wrap;gap:.3rem 1rem;margin:.9rem 0 .2rem;font-size:.84rem;color:var(--text)}
 .tnc-legend span{display:inline-flex;align-items:center}
 .tnc-legend span i.tnc-dot{margin-right:.4rem}
 
 /* odgovor */
-.tnc-answer{border-left:3px solid var(--green,#34d399);padding:.1rem 0 .1rem .95rem;margin:1rem 0 .4rem}
-.tnc-answer p{margin:.3rem 0}
-.tnc-answer>p:first-child{font-size:1.04rem;line-height:1.65;color:var(--text)}
-.tnc-note{margin:.3rem 0}
-.tnc-note summary{cursor:pointer;font-size:.8rem;color:var(--cyan,#22d3ee);padding:.2rem 0}
+.tnc-answer>p:first-child{line-height:1.65}
+.tnc-note{margin:.6rem 0}
+.tnc-note summary{cursor:pointer;min-height:24px;font-size:.8125rem;font-weight:600;color:var(--blue)}
 .tnc-note .muted-note{margin:.3rem 0 .2rem}
 
 /* lestvica */
 .lb{list-style:none;margin:0;padding:0}
 .lb-row{display:grid;grid-template-columns:1.1rem 7.4rem minmax(0,1fr) 3rem;align-items:center;gap:.5rem;padding:.3rem 0}
-.lb-rank{font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:600;color:var(--muted)}
+.lb-rank{font-size:.75rem;font-weight:600;color:var(--muted)}
 .lb-name{font-size:.86rem;color:var(--muted);white-space:nowrap;display:flex;align-items:center}
-.lb-bar{display:block;height:.72rem;background:rgba(255,255,255,.05);border-radius:0 4px 4px 0;overflow:hidden}
+.lb-bar{display:block;height:.72rem;background:color-mix(in srgb,var(--text) 7%,transparent);border-radius:0 4px 4px 0;overflow:hidden}
 .lb-bar b{display:block;height:100%;background:var(--c);border-radius:0 4px 4px 0}
 .lb-val{text-align:right;font-size:.9rem;font-weight:600;font-variant-numeric:tabular-nums;color:var(--text)}
-.lb-row.is-best .lb-name,.lb-row.is-best .lb-val{color:#fff;font-weight:700}
-.lb-row.is-best .lb-rank{color:var(--green,#34d399)}
+.lb-row.is-best .lb-name,.lb-row.is-best .lb-val{color:var(--strong);font-weight:700}
+.lb-row.is-best .lb-rank{color:var(--green)}
 @media(max-width:420px){.lb-row{grid-template-columns:1rem 6.6rem minmax(0,1fr) 2.7rem;gap:.4rem}.lb-name{font-size:.82rem}}
 
 /* včeraj: točkovni prikaz */
-.dp-key{display:flex;flex-wrap:wrap;gap:.2rem 1rem;font-size:.78rem;color:var(--muted);margin:0 0 .5rem;align-items:center}
+.dp-key{display:flex;flex-wrap:wrap;gap:.2rem 1rem;font-size:.75rem;color:var(--muted);margin:0 0 .5rem;align-items:center}
 .dp-key span{display:inline-flex;align-items:center;gap:.4rem}
-.dp-key .k-act{display:inline-block;width:2px;height:.9rem;background:#fff}
-.dp-key .k-dot{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;background:#8da0bd}
-.dp-row{display:grid;grid-template-columns:6.6rem minmax(0,1fr) 4.4rem;align-items:center;gap:.5rem;border-bottom:1px solid rgba(255,255,255,.06)}
+.dp-key .k-act{display:inline-block;width:2px;height:.9rem;background:var(--text)}
+.dp-key .k-dot{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;background:var(--muted)}
+.dp-row{display:grid;grid-template-columns:6.6rem minmax(0,1fr) 4.4rem;align-items:center;gap:.5rem;border-bottom:1px solid var(--card-border)}
 .dp-row:last-child{border-bottom:0}
 .dp-name{font-size:.84rem;color:var(--text);display:flex;align-items:center;white-space:nowrap}
 .dp-track{position:relative;height:2.3rem;display:block}
 .dp-track u{position:absolute;top:0;bottom:0;width:1px;background:var(--tnc-grid)}
-.dp-act{position:absolute;top:.2rem;bottom:.2rem;width:2px;margin-left:-1px;background:#fff;border-radius:1px;z-index:1}
+.dp-act{position:absolute;top:.2rem;bottom:.2rem;width:2px;margin-left:-1px;background:var(--text);border-radius:1px;z-index:1}
 .dp-gap{position:absolute;top:50%;height:3px;margin-top:-1.5px;background:var(--c);opacity:.6;border-radius:2px}
 .dp-dot{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px var(--tnc-surface);z-index:2}
-.dp-val{text-align:right;font-size:.9rem;font-weight:700;color:#fff;font-variant-numeric:tabular-nums;line-height:1.15}
-.dp-val em{display:block;font-style:normal;font-weight:500;font-size:.74rem;color:var(--muted)}
+.dp-val{text-align:right;font-size:.9rem;font-weight:700;color:var(--strong);font-variant-numeric:tabular-nums;line-height:1.15}
+.dp-val em{display:block;font-style:normal;font-weight:500;font-size:.75rem;color:var(--muted)}
 .dp-axis{border-bottom:0}
 .dp-axis .dp-track{height:1.1rem}
-.dp-axis .dp-track span{position:absolute;top:0;transform:translateX(-50%);font-size:.7rem;color:var(--muted);font-variant-numeric:tabular-nums}
-@media(max-width:420px){.dp-row{grid-template-columns:5.6rem minmax(0,1fr) 3.9rem;gap:.3rem}.dp-name{font-size:.78rem}.dp-name .tnc-dot,.bs-name .tnc-dot{margin-right:.3rem}}
+.dp-axis .dp-track span{position:absolute;top:0;transform:translateX(-50%);font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums}
+@media(max-width:420px){.dp-row{grid-template-columns:5.6rem minmax(0,1fr) 3.9rem;gap:.3rem}.dp-name{font-size:.75rem}.dp-name .tnc-dot,.bs-name .tnc-dot{margin-right:.3rem}}
+@media(max-width:15em){.bs-row,.bs-axis{grid-template-columns:minmax(0,1fr) auto!important}.bs-row>:nth-child(2),.bs-axis>:nth-child(2){grid-column:1/-1;grid-row:2}.sk-line{grid-template-columns:minmax(0,1fr) auto!important}.sk-line>:nth-child(2){grid-column:1/-1;grid-row:2}.lb-row{grid-template-columns:1rem minmax(0,1fr) auto}.lb-row>:nth-child(3){grid-column:1/-1;grid-row:2}.dp-row{grid-template-columns:minmax(0,1fr) auto}.dp-row>:nth-child(2){grid-column:1/-1;grid-row:2}}
 
 /* pristranskost */
 .bs-row{display:grid;grid-template-columns:6.6rem minmax(0,1fr) 3.6rem;align-items:center;gap:.5rem;padding:.28rem 0}
 .bs-name{font-size:.84rem;color:var(--text);display:flex;align-items:center;white-space:nowrap}
 .bs-track{position:relative;height:1rem;display:block}
-.bs-track::before{content:"";position:absolute;left:50%;top:-.15rem;bottom:-.15rem;width:1px;background:#8da0bd}
+.bs-track::before{content:"";position:absolute;left:50%;top:-.15rem;bottom:-.15rem;width:1px;background:var(--muted)}
 .bs-track b{position:absolute;top:2px;bottom:2px;background:var(--c)}
 .bs-track b.neg{right:50%;border-radius:4px 0 0 4px}
 .bs-track b.pos{left:50%;border-radius:0 4px 4px 0}
 .bs-val{text-align:right;font-size:.88rem;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}
-.bs-axis{display:grid;grid-template-columns:6.6rem minmax(0,1fr) 3.6rem;gap:.5rem;font-size:.7rem;color:var(--muted);margin-bottom:.1rem}
+.bs-axis{display:grid;grid-template-columns:6.6rem minmax(0,1fr) 3.6rem;gap:.5rem;font-size:.75rem;color:var(--muted);margin-bottom:.1rem}
 .bs-axis span:nth-child(2){display:flex;justify-content:space-between}
-@media(max-width:420px){.bs-row,.bs-axis{grid-template-columns:5.6rem minmax(0,1fr) 3.3rem;gap:.3rem}.bs-name{font-size:.78rem}}
+@media(max-width:420px){.bs-row,.bs-axis{grid-template-columns:5.6rem minmax(0,1fr) 3.3rem;gap:.3rem}.bs-name{font-size:.75rem}}
 
 /* trend */
-.tnc-svg{width:100%;height:auto;display:block;max-width:600px;margin:0 auto}
-.tnc-svg .sv-t{fill:var(--muted);font-size:11.5px;font-family:Inter,system-ui,sans-serif}
-.tnc-svg .sv-l{fill:var(--text);font-size:11.5px;font-weight:600;font-family:Inter,system-ui,sans-serif}
+.ok-gr .sv-l{fill:var(--text);font-weight:600}
 
 /* toplotne tabele */
-.tnc-heat{width:100%;border-collapse:separate;border-spacing:2px;table-layout:fixed;font-size:.85rem}
-.tnc-heat caption{caption-side:top;text-align:left;font-size:.76rem;color:var(--muted);padding:0 0 .5rem;line-height:1.4}
-.tnc-heat th{font-weight:500;color:var(--muted);font-size:.68rem;text-align:center;padding:.1rem 0 .3rem;vertical-align:bottom;line-height:1.2;word-break:break-word}
+.tnc-sc{overflow-x:auto}
+.tnc-heat{width:100%;min-width:18.4rem;border-collapse:separate;border-spacing:2px;table-layout:fixed;font-size:.85rem}
+.tnc-heat caption{caption-side:top;text-align:left;font-size:.75rem;color:var(--muted);padding:0 0 .5rem;line-height:1.4}
+.tnc-heat th{font-weight:500;color:var(--muted);font-size:.75rem;text-align:center;padding:.1rem 0 .3rem;vertical-align:bottom;line-height:1.2;}
+@container(max-width:520px){.tnc-heat thead th[data-v]{height:6.2rem}.tnc-heat thead th[data-v]>span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}}
 .tnc-heat th i.tnc-dot{display:block;margin:0 auto .25rem}
 .tnc-heat td,.tnc-heat tbody th{padding:.34rem 0;border-radius:6px;text-align:center;font-variant-numeric:tabular-nums;vertical-align:middle}
 .tnc-heat tbody th{text-align:left;color:var(--text);font-size:.8rem;font-weight:500;padding-left:.15rem;white-space:nowrap}
-.tnc-heat tbody th a{color:var(--cyan,#22d3ee);text-decoration:none}
-.tnc-heat tbody th a:hover{text-decoration:underline}
-.tnc-heat td{color:#fff;font-weight:600;background:rgba(255,255,255,.03)}
-.tnc-heat td.hv{background:color-mix(in srgb,#22d3ee calc(var(--h,0)*38%),rgba(255,255,255,.03))}
-.tnc-heat td.best{box-shadow:inset 0 0 0 1.5px #fff}
+.tnc-heat tbody th a{color:var(--blue);text-decoration:underline;text-underline-offset:.15em}
+.tnc-heat td{color:var(--strong);font-weight:600;background:color-mix(in srgb,var(--text) 4%,transparent)}
+.tnc-heat td.hv{background:color-mix(in srgb,var(--blue) calc(var(--h,0)*42%),var(--card-bg))}
+.tnc-heat td.best{box-shadow:inset 0 0 0 1.5px var(--text)}
 .tnc-heat td.na{color:var(--muted);font-weight:400}
 .tnc-heat td.meas{color:var(--text);font-weight:500;background:none}
-.tnc-heat td small{display:block;font-weight:400;font-size:.66rem;color:var(--text);line-height:1.1;margin-top:.05rem}
+.tnc-heat td small{display:block;font-weight:400;font-size:.75rem;color:var(--text);line-height:1.1;margin-top:.05rem}
 .tnc-heat tr.tot th,.tnc-heat tr.tot td{border-top:0;box-shadow:none}
-.tnc-heat tr.tot th{color:#fff;font-weight:700}
-.tnc-heat-key{display:flex;flex-wrap:wrap;gap:.2rem 1rem;align-items:center;font-size:.74rem;color:var(--muted);margin-top:.6rem}
-.tnc-heat-key .hk-ramp{display:inline-block;width:3.4rem;height:.7rem;border-radius:3px;background:linear-gradient(90deg,rgba(255,255,255,.05),color-mix(in srgb,#22d3ee 38%,rgba(255,255,255,.03)));vertical-align:middle;margin:0 .35rem}
-.tnc-heat-key .hk-best{display:inline-block;width:1.2rem;height:.8rem;border-radius:3px;box-shadow:inset 0 0 0 1.5px #fff;vertical-align:middle;margin-right:.35rem}
+.tnc-heat tr.tot th{color:var(--strong);font-weight:700}
+.tnc-heat-key{display:flex;flex-wrap:wrap;gap:.2rem 1rem;align-items:center;font-size:.75rem;color:var(--muted);margin-top:.6rem}
+.tnc-heat-key .hk-ramp{display:inline-block;width:3.4rem;height:.7rem;border-radius:3px;background:linear-gradient(90deg,var(--card-bg),color-mix(in srgb,var(--blue) 42%,var(--card-bg)));box-shadow:inset 0 0 0 1px var(--card-border);vertical-align:middle;margin:0 .35rem}
+.tnc-heat-key .hk-best{display:inline-block;width:1.2rem;height:.8rem;border-radius:3px;box-shadow:inset 0 0 0 1.5px var(--text);vertical-align:middle;margin-right:.35rem}
 
 /* MTR po vodilnem času */
-.sk-grp{padding:.5rem 0 .4rem;border-bottom:1px solid rgba(255,255,255,.06)}
+.sk-grp{padding:.5rem 0 .4rem;border-bottom:1px solid var(--card-border)}
 .sk-grp:last-child{border-bottom:0}
 .sk-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.15rem}
-.sk-lead{font-family:'JetBrains Mono',monospace;font-size:.78rem;font-weight:700;color:var(--text)}
-.sk-imp{font-size:.76rem;color:var(--green,#34d399);font-weight:700;white-space:nowrap}
+.sk-lead{font-size:.75rem;font-weight:700;color:var(--text)}
+.sk-imp{font-size:.75rem;color:var(--green);font-weight:700;white-space:nowrap}
 .sk-line{display:grid;grid-template-columns:6.4rem minmax(0,1fr) 2.8rem;gap:.5rem;align-items:center;padding:.14rem 0}
 .sk-who{font-size:.8rem;color:var(--muted);display:flex;align-items:center;white-space:nowrap}
-@media(max-width:420px){.sk-line{grid-template-columns:5.6rem minmax(0,1fr) 2.6rem;gap:.4rem}.sk-who{font-size:.76rem}}
+@media(max-width:420px){.sk-line{grid-template-columns:5.6rem minmax(0,1fr) 2.6rem;gap:.4rem}.sk-who{font-size:.75rem}}
 
-.tnc-who{margin:1.2rem 0}
-.tnc-who>summary{cursor:pointer;font-weight:600;color:var(--text);padding:.6rem .9rem;background:var(--card-bg);border:1px solid var(--card-border);border-radius:12px;font-size:.95rem}
-.tnc-who[open]>summary{border-radius:12px 12px 0 0}
-.tnc-who-body{border:1px solid var(--card-border);border-top:0;border-radius:0 0 12px 12px;padding:.9rem 1rem .2rem}
+.tnc-who>summary{cursor:pointer;min-height:24px;font-weight:700;font-size:1.125rem;color:var(--text)}
+.tnc-who-body p{max-width:44rem;margin:.7rem 0 0;font-size:.9375rem;line-height:1.6}
 .best-val{color:var(--green);font-weight:700}
 </style>"""
 
@@ -322,7 +320,7 @@ def bias_html(verification, series):
         panels.append(
             f'<div class="tnc-card"><h3 class="tnc-h3">{title}</h3>'
             f'<p class="tnc-sub">povprečna napaka s predznakom (°C)</p>'
-            f'<div class="bs-axis" aria-hidden="true"><span></span><span><span>← pod meritvijo</span><span>nad →</span></span><span></span></div>'
+            f'<div class="bs-axis" aria-hidden="true"><span></span><span><span>← pod</span><span>nad →</span></span><span></span></div>'
             + "".join(rows) + '</div>')
         below = sum(1 for v in b.values() if v < -0.05)
         above = sum(1 for v in b.values() if v > 0.05)
@@ -358,7 +356,17 @@ def trend_html(verification, series, win=7, min_n=4):
             lines[s["key"]] = pts
     if not lines:
         return ""
-    W, H, pl, pr, pt, pb = 420, 260, 26, 96, 12, 26
+    svg = "".join(_trend_svg(w, r, lines, series, dates, xs, span) for w, r in ((340, "ok-tel"), (600, "ok-pc")))
+    return ('  <h2 id="gibanje">Kako se napaka giblje skozi čas?</h2>\n'
+            '  <p class="archive-intro">Drseče sedemdnevno povprečje napake najvišje temperature: ko črta pada, '
+            'je vir zadnji teden zadel bolje kot prej. Posamezne dneve vidite v tabeli »Zadnji dnevi«.</p>\n'
+            f'  <figure class="tnc-card">{svg}'
+            f'</figure>')
+
+
+def _trend_svg(W, razred, lines, series, dates, xs, span):
+    """Ena risba gibanja napake; širina kartice izbere eno od dveh (okvir.css, .ok-tel in .ok-pc)."""
+    H, pl, pr, pt, pb = 260, 26, 104, 12, 26
     pw, ph = W - pl - pr, H - pt - pb
     ymax = max(v for p in lines.values() for _, v in p)
     ystep = 1 if ymax <= 5 else 2
@@ -371,20 +379,21 @@ def trend_html(verification, series, win=7, min_n=4):
         return pt + ph * (1 - v / ytop)
     g = []
     for t in range(0, int(ytop) + 1, int(ystep)):
-        g.append(f'<line x1="{pl}" y1="{Y(t):.1f}" x2="{W - pr}" y2="{Y(t):.1f}" stroke="rgba(255,255,255,.08)"/>')
-        g.append(f'<text class="sv-t" x="{pl - 5}" y="{Y(t) + 3.5:.1f}" text-anchor="end">{t}</text>')
-    seen = set()
+        g.append(f'<line x1="{pl}" y1="{Y(t):.1f}" x2="{W - pr}" y2="{Y(t):.1f}" stroke="var(--mreza)"/>')
+        g.append(f'<text x="{pl - 5}" y="{Y(t) + 3.5:.1f}" text-anchor="end">{t}</text>')
+    seen, zadnji = set(), -99
     for i, d in enumerate(dates):
         ym = d[:7]
         if ym in seen:
             continue
         seen.add(ym)
         x = X(xs[i])
-        if x > W - pr - 18:
+        if x > W - pr - 18 or x - zadnji < 30:   # oznaki prvih dveh mesecev se sicer prekrijeta
             continue
+        zadnji = x
         anchor = "start" if i == 0 else "middle"
-        g.append(f'<line x1="{x:.1f}" y1="{pt + ph}" x2="{x:.1f}" y2="{pt + ph + 4}" stroke="rgba(255,255,255,.25)"/>')
-        g.append(f'<text class="sv-t" x="{x:.1f}" y="{H - 8}" text-anchor="{anchor}">{MES_KRATKO[int(d[5:7])]}</text>')
+        g.append(f'<line x1="{x:.1f}" y1="{pt + ph}" x2="{x:.1f}" y2="{pt + ph + 4}" stroke="var(--muted)"/>')
+        g.append(f'<text x="{x:.1f}" y="{H - 8}" text-anchor="{anchor}">{MES_KRATKO[int(d[5:7])]}</text>')
     ends = []
     order = [s for s in series if s["key"] in lines and s["key"] != "meteorec"] + [s for s in series if s["key"] == "meteorec" and s["key"] in lines]
     for s in order:  # MTR zadnji, da je na vrhu
@@ -397,20 +406,14 @@ def trend_html(verification, series, win=7, min_n=4):
         ends.append([Y(ev), s, ev])
     ends.sort(key=lambda e: e[0])
     for i in range(1, len(ends)):  # razmik oznak, da se ne prekrivajo
-        if ends[i][0] - ends[i - 1][0] < 12:
-            ends[i][0] = ends[i - 1][0] + 12
+        if ends[i][0] - ends[i - 1][0] < 14:
+            ends[i][0] = ends[i - 1][0] + 14
     for y, s, ev in ends:
         g.append(f'<text class="sv-l" x="{W - pr + 8}" y="{y + 3.5:.1f}">{s["short"]} {seo.num(ev)}</text>')
     last = ", ".join(f'{s["label"]} ±{seo.num(lines[s["key"]][-1][1])} °C' for s in series if s["key"] in lines)
     aria = (f'Drseče sedemdnevno povprečje napake napovedi najvišje temperature po virih, od {seo.fmtd(dates[0])} do '
             f'{seo.fmtd(dates[-1])}. Zadnja vrednost: {last}.')
-    svg = (f'<svg viewBox="0 0 {W} {H}" class="tnc-svg" role="img" aria-label="{aria}" preserveAspectRatio="xMidYMid meet">'
-           + "".join(g) + '</svg>')
-    return ('  <h2 id="gibanje">Kako se napaka giblje skozi čas?</h2>\n'
-            '  <p class="archive-intro">Drseče sedemdnevno povprečje napake najvišje temperature: ko črta pada, '
-            'je vir zadnji teden zadel bolje kot prej. Posamezne dneve vidite v tabeli »Zadnji dnevi«.</p>\n'
-            f'  <figure class="tnc-card" style="margin-left:0;margin-right:0">{svg}'
-            f'{legend_html(series)}</figure>')
+    return (f'<svg viewBox="0 0 {W} {H}" class="ok-gr {razred}" role="img" aria-label="{aria}">' + "".join(g) + '</svg>')
 
 
 def _heat(v, scale):
@@ -418,10 +421,10 @@ def _heat(v, scale):
 
 
 def _heat_head(series, lead, tail=""):
-    return ("<thead><tr>" + lead + "".join(f'<th scope="col">{_dot(s["key"])}{s["short"]}</th>' for s in series) + tail + "</tr></thead>")
+    return ("<thead><tr>" + lead + "".join(f'<th scope="col" data-v>{_dot(s["key"])}<span>{s["short"]}</span></th>' for s in series) + tail + "</tr></thead>")
 
 
-HEAT_KEY = ('<div class="tnc-heat-key"><span>svetlejše ozadje = večja napaka<i class="hk-ramp"></i></span>'
+HEAT_KEY = ('<div class="tnc-heat-key"><span>močnejša barva = večja napaka<i class="hk-ramp"></i></span>'
             '<span><i class="hk-best"></i>najmanjša napaka v vrstici</span></div>')
 
 
@@ -450,12 +453,12 @@ def month_table_html(verification, series):
     for ym in sorted(by_month, reverse=True):
         body.append(row(f'{MES_KRATKO[int(ym[5:7])]} {ym[:4]}', by_month[ym]))
     return ('  <h2>Mesečni pregled</h2>\n'
-            '  <div class="tnc-card"><table class="tnc-heat">\n'
+            '  <div class="tnc-sc" tabindex="0" role="region" aria-label="Tabela napak napovedi"><table class="tnc-heat">\n'
             '    <caption>Povprečna napaka najvišje temperature (°C) po mesecih. Vir je lahko v mesecu napovedoval le del dni, '
             'zato vrstica »Skupaj« ni povsem primerljiva med viri.</caption>\n'
             '    <colgroup><col style="width:4.4rem">' + '<col>' * len(series) + '<col style="width:2.2rem"></colgroup>\n    '
             + _heat_head(series, '<th scope="col"></th>', '<th scope="col">Dni</th>') + '\n    <tbody>\n      '
-            + "\n      ".join(body) + '\n    </tbody>\n  </table>' + HEAT_KEY + '</div>')
+            + "\n      ".join(body) + '\n    </tbody>\n  </table></div>' + HEAT_KEY)
 
 
 def days_table_html(verification, series, n=20):
@@ -480,12 +483,12 @@ def days_table_html(verification, series, n=20):
         rows.append(f'<tr><th scope="row"><a href="/vreme/{d[:4]}/{d[5:7]}/{d[8:10]}/">{int(d[8:10])}. {int(d[5:7])}.</a></th>'
                     f'<td class="meas">{seo.num(act)}</td>' + "".join(cells) + '</tr>')
     return ('  <h2>Zadnji dnevi</h2>\n'
-            f'  <div class="tnc-card"><table class="tnc-heat">\n'
+            f'  <div class="tnc-sc" tabindex="0" role="region" aria-label="Tabela napak napovedi"><table class="tnc-heat">\n'
             '    <caption>Najvišja temperatura po dnevih. Velika številka je napaka napovedi, mala pod njo napovedana '
             'temperatura (°C); prvi stolpec je meritev IREICA1.</caption>\n'
-            '    <colgroup><col style="width:3.2rem"><col style="width:3rem">' + '<col>' * len(series) + '</colgroup>\n    '
+            '    <colgroup><col style="width:2.9rem"><col style="width:2.7rem">' + '<col>' * len(series) + '</colgroup>\n    '
             + _heat_head(series, '<th scope="col">Datum</th><th scope="col">Izmer&shy;jeno</th>') + '\n    <tbody>\n      '
-            + "\n      ".join(rows) + '\n    </tbody>\n  </table>' + HEAT_KEY + '</div>')
+            + "\n      ".join(rows) + '\n    </tbody>\n  </table></div>' + HEAT_KEY)
 
 
 def skill_html(leads, mtr_label, om_label="Open-Meteo"):
@@ -673,7 +676,7 @@ def build_body(verification):
 
     if n_days == 0:
         status = ('  <div class="warn-banner lvl-none">Zbiranje podatkov se je začelo danes, '
-                   f'{TODAY.isoformat()}. Napovedi ARSO in Open-Meteo za jutri se dnevno beležijo, '
+                   f'{seo.fmtd(TODAY.isoformat())}. Napovedi ARSO in Open-Meteo za jutri se dnevno beležijo, '
                    'primerjava z dejansko meritvijo pa se izpiše, ko dan mine — prvi rezultati bodo '
                    'na voljo v naslednjih dneh.</div>')
     else:
@@ -804,7 +807,7 @@ def build_body(verification):
                         )
                     year_blocks.append(
                         f'    <details><summary>D+{ln} po letih</summary>\n'
-                        '      <div class="table-scroll" tabindex="0"><table class="stats">\n'
+                        '      <div class="table-scroll" tabindex="0" role="region" aria-label="Napaka po letih"><table class="stats">\n'
                         f'      <tr><th>Leto</th><th colspan="2">Tmax (Open-Meteo / {mtr_label})</th>'
                         f'<th colspan="2">Tmin (Open-Meteo / {mtr_label})</th><th>Vzorcev</th></tr>\n'
                         + "\n".join(py_rows) + '\n      </table></div>\n    </details>'
@@ -879,20 +882,19 @@ def build_body(verification):
     latest_block = latest_day_block(verification, series)
     answer_html = answer_block(verification, [(x["key"], x["label"]) for x in series])
     leader_html = leaderboard_html(verification, series)
-    leader_block = ('  <h2 id="lestvica">Lestvica: kdo je najbližje meritvi?</h2>\n' + leader_html) if leader_html else ""
+    leader_block = ('  <h2 id="lestvica">Lestvica: kdo je najbližje meritvi?</h2>\n  ' + legend_html(series) + "\n" + leader_html) if leader_html else ""
     bias_block = bias_html(verification, series)
     trend_block = trend_html(verification, series)
     month_block = month_table_html(verification, series)
     days_block = days_table_html(verification, series)
-    who_block = ('  <details class="tnc-who"><summary>Kdo tekmuje in kako merimo</summary>\n  <div class="tnc-who-body">\n'
+    who_block = ('<!--ok-->  <details class="tnc-who"><summary>Kdo tekmuje in kako merimo</summary>\n  <div class="tnc-who-body">\n'
                  + status + "\n" + intro_block + "\n  </div></details>")
 
     body = f'''{seo.crumbs_html([("Meteorec", "/"), ("Točnost napovedi", None)])}
 {seo.stn_badge()}
   <h1 class="page-title">Točnost vremenske napovedi — Rečica ob Savinji</h1>
-  <p class="post-meta">{" vs. ".join(["ARSO", "Open-Meteo"] + (["ECMWF AIFS"] if has_aifs else []) + (["WeatherNext 2"] if has_wn2 else []) + ([mtr_label] if has_mos else []) + (["WeatherNext 3"] if has_wn3 else []) + ["dejanska meritev"])} · {n_days} razrešenih dni · {TODAY.isoformat()}</p>
+  <p class="post-meta">{" vs. ".join(["ARSO", "Open-Meteo"] + (["ECMWF AIFS"] if has_aifs else []) + (["WeatherNext 2"] if has_wn2 else []) + ([mtr_label] if has_mos else []) + (["WeatherNext 3"] if has_wn3 else []) + ["dejanska meritev"])} · {n_days} razrešenih dni · {seo.fmtd(TODAY.isoformat())}</p>
 {answer_html}
-  {legend_html(series)}
 {leader_block}
 {latest_block}
 {bias_block}
@@ -914,7 +916,15 @@ def build_body(verification):
   <p class="muted-note">Vir napovedi ARSO: Agencija Republike Slovenije za okolje (<a href="https://meteo.arso.gov.si" target="_blank" rel="noopener">ARSO</a>).</p>
   <a class="back-link" href="/">← Nazaj na trenutno vreme</a>'''
 
-    return body
+    velika, kaj, odg = None, "", ""
+    dni, okno = _common_days(verification, [x["key"] for x in series])
+    if len(dni) >= 10 and len(series) >= 2:
+        mae = {f: sorted((st.mean(verification[d][x["key"]][f] for d in dni), x["label"]) for x in series) for f in ("err_tmax", "err_tmin")}
+        (a, kdo_a), (b, kdo_b) = mae["err_tmax"][0], mae["err_tmin"][0]
+        velika, kaj = (f"±{seo.num(a)}", "°C"), f'Napaka najboljše napovedi najvišje temperature, {okno if okno.startswith("zadnjih") else "vsi skupni dnevi"}'
+        odg = (f'Za Rečico je bil pri najvišji temperaturi najbližje meritvi <b>{kdo_a}</b>, pri najnižji '
+               + (f'prav tako, z napako ±{seo.num(b)} °C.' if kdo_a == kdo_b else f'<b>{kdo_b}</b> (±{seo.num(b)} °C).'))
+    return okvir.prenovi(body, velika, [(f"{len(dni)} skupnih dni", None), ("Napoved za jutri proti meritvi IREICA1", None)] if velika else (), odg, kaj=kaj)
 
 
 def main():
@@ -947,7 +957,7 @@ def main():
         ),
     ]) + "\n" + CHART_CSS
 
-    html_out = seo.page_shell(title, desc, url, schema, body)
+    html_out = seo.page_shell(title, desc, url, schema, body, okvir="data")
     seo.write_page("tocnost-napovedi/index.html", html_out, force=True)
     print(f"  → tocnost-napovedi/index.html ({n} razrešenih dni)")
 

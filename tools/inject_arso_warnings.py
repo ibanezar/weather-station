@@ -33,6 +33,7 @@ from datetime import datetime, timezone
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+import okvir  # noqa: E402 — emoji kategorij → ikone iz sklada
 from generate_arso_newsjack_post import LOCAL_TZ, classify, fetch_alerts, fmt_issued
 
 PAGE = os.path.join(ROOT, "nevihte", "index.html")
@@ -102,7 +103,7 @@ def build_block(alerts, issued, now_utc):
 
     return (f'{START}\n'
             f'  <h2 id="opozorila">Aktivna opozorila ARSO</h2>\n'
-            f'{body}\n'
+            f'{okvir.brez_emoji(body)}\n'
             f'  {END}')
 
 

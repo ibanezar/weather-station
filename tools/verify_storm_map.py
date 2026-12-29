@@ -50,6 +50,8 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import okvir  # noqa: E402
 FORECAST_DIR = os.path.join(ROOT, "data", "storm-map-forecasts")
 RESULTS = os.path.join(ROOT, "data", "storm-map-verification.json")
 PAGE = os.path.join(ROOT, "nevihte", "index.html")
@@ -220,7 +222,7 @@ def build_block(results):
                  f'{s["storm_days"]}, za zanesljiv sklep jih potrebujemo vsaj {MIN_STORM_DAYS}. '
                  f'Čez zimo jih je malo; številke se bodo ustalile s sezono neviht.</p>\n')
     body = (
-        f'  <p>Preverjenih dni: <strong>{s["days_ok"]}</strong> ({esc(s["first_date"])} – {esc(s["last_date"])}), '
+        f'  <p>Preverjenih dni: <strong>{s["days_ok"]}</strong> ({okvir.seo_datum(s["first_date"])} – {okvir.seo_datum(s["last_date"])}), '
         f'od tega s strelami nad Slovenijo: <strong>{s["storm_days"]}</strong>. '
         f'Dni, ko je karta nekje napovedala vsaj zmeren potencial: {pred_days}, od tega je res streljalo {dl["a"]}. '
         f'Dni s strelami, ki jih karta ni napovedala: {dl["c"]}.</p>\n'

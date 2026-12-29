@@ -215,3 +215,7 @@ Hkrati so bili njeni termini napačni (6:10–7:40 **UTC** je 7:10–9:40 po na�
 poleti vsi zunaj okna) — popravljeno na 4:10/4:40/5:10/5:40 UTC. Brez žetona se
 ne bo spremenilo nič: preverjanje dobi napoved šele, ko karta nastane v svojem oknu.
 
+## Prenova podstrani (29. 12. 2026)
+
+- **`/arso-warning` ob izpadu ARSO vrne 200 s praznim `alerts` in poljem `error`.** To ni »ni opozoril«: `fetch_alerts()` in `gasilec.js` v tem primeru vržeta napako, stran pove, da vira ni bilo mogoče preveriti (`test_stale_inputs.py`, mutacija). Nov odjemalec mora polje `error` upoštevati; `tv/tv.js` ga še ne.
+- Na `/nevihte/` je prva kartica uradno opozorilo ARSO, šele nato naša ocena. Markerji `WX-ARSO`, `WX-STORMMAP` in `WX-STORMVERIF` morajo ostati v isti kartici kot njihov `<h2>`.

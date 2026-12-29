@@ -35,7 +35,7 @@ S.gen_temperatura(normals, a_frost, a_hot, full_years, last, urls)
 def kratko(rel):
     html = pages[rel]
     m = re.search(r"<strong>Na kratko:</strong>(.*?)</p>", html, re.S)
-    return re.sub(r"<[^>]+>", "", m.group(1)).strip() if m else None
+    return re.sub(r"<[^>]+>", "", m.group(1)).replace("−", "-").strip() if m else None   # stran piše pravi minus
 
 
 avg_prec = round(sum(a_prec[y] for y in full_years) / len(full_years))
@@ -68,7 +68,7 @@ check(k is not None and "Posodobljeno:" in k, "temperatura: vidna oznaka Posodob
 # /rekord/ (generate_seo_pages.gen_records_page): preveri objavljeno stran proti history.json
 rek = open(os.path.join(S.ROOT, "rekord", "index.html"), encoding="utf-8").read()
 m = re.search(r"<strong>Na kratko:</strong>(.*?)</p>", rek, re.S)
-kr = re.sub(r"<[^>]+>", "", m.group(1)) if m else ""
+kr = re.sub(r"<[^>]+>", "", m.group(1)).replace("−", "-") if m else ""
 check(bool(kr), "rekord: blok Na kratko obstaja")
 check(S.num(tmax) in kr and S.num(tmin) in kr, f"rekord: absolutna rekorda {S.num(tmax)} / {S.num(tmin)} °C")
 check("Posodobljeno:" in kr, "rekord: vidna oznaka Posodobljeno")

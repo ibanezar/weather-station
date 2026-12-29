@@ -208,3 +208,9 @@ Pregled vseh 70 naslovov iz GSC; **števila ne poskušaj spraviti na nič**, ve�
 - 34 naslovov API-ja in delov kode (`/premium/…`, `/push/…`, `/100</div>`): Google jih izlušči iz JavaScripta. Ne preusmerjaj in ne blokiraj.
 - `/trend/`, `/koledar/`, `/baza-vrst/` so preusmeritve na `/gobarska-napoved/…` (ročne datoteke). Strani tem (`/blog/tema/…`) večinoma že obstajajo.
 - Test: `tools/test_404.py` (v `parity.yml`).
+
+## Hub strani, rekordi in trendi v novem okviru (29. 12. 2026)
+
+- `/trendi/` ima zdaj generator: `tools/generate_trendi_page.py` (dnevno v `seo-smart-routine.yml`) in ročno pisan `trendi/trendi.js`; po spremembi skripte poženi generator (`?v=`).
+- **`windspeedHigh` je do maja 2026 nosil sunek, od takrat hitrost.** Za niz skozi leta vzemi `windgustHigh`, šele ob manjkajočem `windspeedHigh`; sicer se pokaže padec vetra, ki ga ni bilo.
+- `/teden/`, `/klima/`, `/padavine/`, `/temperatura/` se osvežijo vsak dan (na strani je prej pisalo »vsak ponedeljek«).

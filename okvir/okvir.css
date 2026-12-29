@@ -138,9 +138,9 @@ html[data-theme=dark] .ok-luna,html:not([data-theme=dark]) .ok-sonce{display:non
 /* oblaki so okras, ne podatek; najgostejši dosežejo 0,2 bele, kar je upoštevano v kontrastu besedila (tools/okvir_build.mjs) */
 .ok-vrh::after{background:url(/okvir/oblaki.webp) 50% 100%/max(100%,60rem) calc(100% - 60rem + var(--ok-glava)) no-repeat;opacity:calc(.2*var(--nb-obl));-webkit-mask-image:linear-gradient(#000 calc(100% - var(--ok-rob)),transparent);mask-image:linear-gradient(#000 calc(100% - var(--ok-rob)),transparent)}
 .ok-vrh.sam{padding-bottom:1.3rem}.ok-vrh:is(.sam,.kratek){--ok-rob:3.4rem}   /* pod vrhom je besedilo, ne kartice: nebo se konča pred njim */
-.okvir .ok-vrh:is(.sam,.kratek)+*{margin-top:4rem}
+.okvir .ok-vrh:is(.sam,.kratek)+:not(.ok-dva,.ok-st,.ok-sam,.ok-par){margin-top:4rem}
 .okvir .ok-vrh .crumbs{margin:0;font-size:.8125rem;line-height:1.5;color:inherit}
-.okvir .ok-vrh .crumbs a{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:.2em}
+.okvir .ok-vrh :is(.crumbs,.ok-odg) a{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:.2em}
 .okvir .ok-vrh .crumbs a:hover{text-decoration-color:currentColor}
 .okvir .ok-vrh h1{margin:.25rem 0 0;max-width:24em;font-size:1.1875rem;font-weight:700;line-height:1.3;letter-spacing:-.012em;color:inherit;text-shadow:none;text-wrap:balance}
 .okvir .ok-vrh.sam h1{margin-top:.6rem;font-size:clamp(1.6rem,6.4vw,2.4rem);line-height:1.14;letter-spacing:-.025em;max-width:20em}
@@ -162,6 +162,9 @@ html[data-theme=dark] .ok-luna,html:not([data-theme=dark]) .ok-sonce{display:non
 .ok-mer-oz span{position:absolute;left:var(--p);transform:translateX(-50%);text-align:center;white-space:nowrap}
 .ok-mer-oz span:first-child{transform:none;left:0;text-align:left}
 .ok-mer-oz em{display:block;font-style:normal;font-weight:500}
+.ok-mer.nv .ok-mer-os{gap:2px}.ok-mer.nv .ok-mer-os u{background:rgb(255 255 255/.42)}.ok-mer.nv .ok-mer-os u:nth-child(even){background:rgb(255 255 255/.26)}
+.ok-kaj{margin:.7rem 0 -.2rem;font-size:.9375rem;font-weight:600;line-height:1.35;text-shadow:0 0 .7em var(--nb-senca)}
+.zima .ok-znak em,.gasilec .ok-znak em{font-style:normal}.zima .ok-znak em{color:#a5dcff}.gasilec .ok-znak em{color:#ffc46b}
 
 /* ── kartice ── */
 .ok-mr{display:grid;gap:.55rem;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -184,8 +187,30 @@ html[data-theme=dark] .ok-luna,html:not([data-theme=dark]) .ok-sonce{display:non
 /* graf z besedilom v SVG ima dve risbi (340 in 600 enot), izbere jo širina kartice: 1 enota ≈ 1 px, sicer so napisi pod 12 px */
 .ok-k.v1{container-type:inline-size}
 .okvir svg.ok-pc{display:none}
+.ok-st>.ok-k,.ok-sam{--gr-pod:var(--card-bg)}
 @container (min-width:480px){.okvir svg.ok-pc{display:block}.okvir svg.ok-tel{display:none}}
-.ok-gr text{font:500 12px 'Inter','Inter Fallback',sans-serif;fill:var(--muted)}.ok-gr .m{font-weight:700;fill:var(--text);stroke:var(--k1-bg);stroke-width:3px;paint-order:stroke;stroke-linejoin:round}
+.ok-gr text{font:500 12px 'Inter','Inter Fallback',sans-serif;fill:var(--muted)}.ok-gr .m{font-weight:700;fill:var(--text);stroke:var(--gr-pod,var(--k1-bg));stroke-width:3px;paint-order:stroke;stroke-linejoin:round}
+
+/* razdelki strani kot kartice v stolpcih: vrstni red teče po stolpcu navzdol, višine se izravnajo same (okvir.razdelki) */
+.okvir .ok-st,.okvir .ok-k.ok-sam,.okvir .ok-st>.ok-k+.ok-k{margin-top:.55rem}.ok-st>.ok-k,.ok-k.ok-sam{margin:0;padding:1.05rem 1.1rem 1.15rem;break-inside:avoid;container-type:inline-size}
+.okvir main .ok-k:is(.ok-sam,.ok-st>*)>h2,.okvir main .ok-k:is(.ok-sam,.ok-st>*)>div>h2:first-child{margin:0 0 .5rem;font-size:1.125rem}
+.okvir main .ok-k:is(.ok-sam,.ok-st>*)>:is(p,.archive-intro,ul,ol){max-width:44rem;margin:.5rem 0 0;font-size:.9375rem;line-height:1.6}
+.okvir main .ok-k:is(.ok-sam,.ok-st>*)>:is(ul,ol):not([class]){padding-left:1.2rem}.okvir main .ok-k:is(.ok-sam,.ok-st>*)>:is(ul,ol)[class]{max-width:none}
+.okvir main .ok-k:is(.ok-sam,.ok-st>*)>:last-child{margin-bottom:0}.okvir main .ok-k>:is(ul,ol)>li{margin:.35rem 0}
+.okvir .ok-k :is(p.muted-note,.muted-note){font-size:.8125rem;line-height:1.5}
+.okvir .ok-k .stats{margin:.6rem 0 0;border:0;border-radius:0;background:none;box-shadow:none}
+.okvir .ok-k .stats :is(td,th){padding:.55rem 0}.okvir .ok-k .stats th{padding-right:1rem}.okvir .ok-k .stats tr:last-child :is(td,th){border-bottom:0}
+.okvir .leaflet-container{isolation:isolate}   /* plasti zemljevida (z-index 400+) ne smejo čez meni in spodnjo navigacijo */
+.ok-dva{margin-top:.55rem}.ok-dva.red{display:flex;flex-direction:column;gap:.55rem}.ok-dva.red>.ok-st{display:contents}.okvir .ok-dva.red>.ok-st>.ok-k{margin-top:0}.ok-par{margin-top:.55rem}.ok-par>div+div{margin-top:1.4rem}.okvir .ok-par h2{margin-top:0}
+.ok-konec{margin-top:1.8rem}.okvir .ok-konec h2{margin:0 0 .4rem}.ok-konec>div+div{margin-top:1.4rem;max-width:44rem}
+.okvir .ok-konec .muted-note{max-width:44rem}
+.ok-dnevi{display:grid;grid-template-columns:repeat(auto-fit,minmax(4.1rem,1fr));gap:.45rem;margin-top:.7rem}
+.ok-dan{padding:.6rem .3rem .65rem;border:1px solid var(--card-border);border-radius:var(--r-md);text-align:center;font-size:.8125rem;line-height:1.3}
+.ok-dan b{display:block;font-weight:600;color:var(--text)}.ok-dan i{display:block;width:1.5rem;height:6px;margin:.5rem auto .45rem;border-radius:3px;background:var(--c)}.ok-dan span{color:var(--muted)}
+.ok-obr{display:grid;grid-template-columns:minmax(0,1fr);gap:.8rem;max-width:34rem}
+.okvir .ok-obr :is(select,textarea,input:not([type=radio],[type=checkbox],[type=file],[type=range])){width:100%;min-width:0;min-height:44px;padding:.5rem .75rem;border:1px solid var(--proga);border-radius:var(--r-sm);background:var(--polje);color:var(--text);font:400 1rem/1.4 'Inter','Inter Fallback',sans-serif}
+.ok-pika{display:inline-block;width:.68em;height:.68em;flex:none;margin-right:.1em;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px color-mix(in srgb,var(--text) 22%,transparent)}
+.ok-ic.vr{display:inline-block;width:1.1em;height:1.1em;vertical-align:-.18em}
 
 /* krajevne strani: bloki urnih injektorjev imajo svoj <h2> v kartici, tabela pod grafom se odpre na klik */
 .ok-vir{margin:.5rem 0 0;font-size:.8125rem;line-height:1.4}
@@ -213,7 +238,7 @@ html[data-theme=dark] .ok-luna,html:not([data-theme=dark]) .ok-sonce{display:non
 .ok-uv{max-width:44rem;margin:0 0 .9rem;color:var(--muted);font-size:.9375rem}
 .ok-dvoje{display:grid;grid-template-columns:minmax(0,1fr);gap:0 3rem;align-items:start}
 .ok-ozko>:not(.ok-vrh){max-width:46rem}
-.okvir main a:not([class]){text-underline-offset:.18em}
+.okvir main a:not([class]){text-underline-offset:.18em}.okvir main caption a{color:inherit;text-decoration:underline}
 
 @media (min-width:761px) and (min-width:47.5em){
   .ok-mr{grid-template-columns:repeat(4,minmax(0,1fr))}.ok-2{grid-column:span 2}.ok-v2{grid-row:span 2}.ok-v3{grid-row:span 3}
@@ -236,6 +261,9 @@ html[data-theme=dark] .ok-luna,html:not([data-theme=dark]) .ok-sonce{display:non
   .ok-mer{margin-top:1.4rem}
   .ok-k{padding:1rem 1.05rem}.ok-k.v1{padding:1.05rem 1.25rem 1.2rem}
   .ok-mr{gap:.7rem}.ok-mr+.ok-mr{margin-top:.7rem}
+  .ok-dva{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;align-items:start;margin-top:.7rem}.okvir .ok-dva>.ok-st{margin-top:0}.ok-dva.red{display:grid;gap:.7rem}.ok-dva.red>.ok-st{display:block}.okvir .ok-dva.red>.ok-st>.ok-k+.ok-k{margin-top:.7rem}
+  .okvir .ok-par{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 2.4rem;margin-top:.7rem}.okvir .ok-par>div{margin-top:0}.ok-par>div+div{padding-top:1.1rem}
+  .okvir .ok-st:not(.ena){columns:2;column-gap:.7rem}.okvir .ok-st,.okvir .ok-k.ok-sam,.okvir .ok-st>.ok-k+.ok-k{margin-top:.7rem}.ok-st>.ok-k,.ok-k.ok-sam{padding:1.15rem 1.3rem 1.3rem}
   .ok-dvoje{grid-template-columns:minmax(0,44rem) minmax(0,1fr)}.okvir .ok-dvoje>*>:first-child{margin-top:0}
 }
 @media (min-width:1600px) and (min-width:100em){
@@ -243,6 +271,8 @@ html[data-theme=dark] .ok-luna,html:not([data-theme=dark]) .ok-sonce{display:non
   .okvir .tab-nav .tab-btn{padding:0 .6rem;font-size:1rem}.okvir .tab-nav .tab-btn::after{left:.6rem;right:.6rem}
 }
 @media (max-width:359.98px),(max-width:22.49em){.ok-meni summary{padding:0}.ok-meni summary span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media (min-width:1280px) and (min-width:80em){.gasilec .ok-znak{gap:.55rem;font-size:1.5rem}.gasilec .ok-znak img{width:40px;height:40px}}
+@media (min-width:1600px) and (min-width:100em){.gasilec .ok-znak{font-size:1.8rem}}
 
 /* ── stari gradniki v novi podobi ── */
 .okvir :is(.stats,.callout,.faq-item,.post-card,.stat-card,.chart-card,.day-nav a,.year-card,.month-card,.phenom-card,.donate-box,.share-bar,.side-block){-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
@@ -254,6 +284,8 @@ html[data-theme=dark] .ok-luna,html:not([data-theme=dark]) .ok-sonce{display:non
 .okvir :is(.sc-label,.chart-card h3){font-size:.8125rem;font-weight:500}
 /* povečana pisava na telefonu */
 @media (max-width:22.49em){.ok-velika{display:block}.ok-velika small{display:block}.ok-mr,.okvir .stat-grid{grid-template-columns:minmax(0,1fr)}.okvir .stats :is(td,th){white-space:normal;overflow-wrap:anywhere}}
+/* samo telefon z močno povečano pisavo (okno je ožje od 15 širin pisave): dolge besede se lomijo, mreže in polja se smejo zožiti */
+@media (max-width:15em){.okvir main *{min-width:0!important;overflow-wrap:anywhere}.okvir main :is(select,input:not([type=radio],[type=checkbox]),textarea,button,.ok-gumb){max-width:100%;white-space:normal}.okvir main :is(td,th,span,a,small){white-space:normal!important}.okvir .gasilec .ok-znak,html.gasilec .ok-znak{font-size:5.6vw}}
 .okvir .stats tr:hover{background:color-mix(in srgb,var(--text) 4%,transparent)}
 .okvir .faq{max-width:46rem;border-top:1px solid var(--card-border)}
 .okvir .faq details{border-bottom:1px solid var(--card-border)}

@@ -123,13 +123,45 @@ write(gg.STORM_MAP_JSON, {"date": "2026-08-31", "national_score": 65, "national_
                           "national_hour": "18:00", "national_place": "Nova Gorica"})
 gg.build_vreme_intervencije_page()
 html = CAPTURED["inner"]
-check("EKSTREMNO" not in html and "še ni izdana" in html and "2026-08-31" in html,
+check("EKSTREMNO" not in html and "še ni izdana" in html and "31. avgusta 2026" in html,
       "karta z druge datuma se ne prikaže kot današnja")
 write(gg.STORM_MAP_JSON, {"date": gg.TODAY.isoformat(), "national_score": 12, "national_level": "NIZKO",
                           "national_hour": "17:00", "national_place": "Koper"})
 gg.build_vreme_intervencije_page()
 html = CAPTURED["inner"]
 check("NIZKO" in html and "še ni izdana" not in html, "današnja karta se prikaže")
+
+# Izpad ARSO: worker vrne 200 s praznim seznamom in poljem error. To ni »ni opozoril« (MeteoGasilec, /nevihte/).
+import generate_arso_newsjack_post as nj  # noqa: E402
+
+
+class Odgovor:
+    def __init__(self, d):
+        self.d = json.dumps(d).encode()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+    def read(self, *a):
+        d, self.d = self.d, b""
+        return d
+
+
+pravi = nj.urllib.request.urlopen
+try:
+    nj.urllib.request.urlopen = lambda *a, **k: Odgovor({"alerts": [], "error": "ARSO 503"})
+    try:
+        nj.fetch_alerts()
+        check(False, "izpad ARSO se ne sme brati kot »ni opozoril«")
+    except RuntimeError:
+        check(True, "izpad ARSO vrže napako")
+    nj.urllib.request.urlopen = lambda *a, **k: Odgovor({"alerts": [], "issued": None})
+    check(nj.fetch_alerts() == ([], None), "prazen seznam brez napake pomeni, da opozoril ni")
+finally:
+    nj.urllib.request.urlopen = pravi
 
 print(f"\n{CHECKS} preverjanj, {len(FAILS)} napak")
 sys.exit(1 if FAILS else 0)

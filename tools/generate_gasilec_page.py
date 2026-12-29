@@ -41,6 +41,7 @@ import xml.etree.ElementTree as ET
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import generate_seo_pages as seo   # noqa: E402 — shared template helpers
+import okvir  # noqa: E402
 import gasilec_model as fm         # noqa: E402 — FWI model
 import generate_vodostaj_page as vod  # noqa: E402 — ARSO hidro postaje (ne podvajaj fetch_arso_stations)
 from asset_version import asset_href  # noqa: E402 — ?v=<hash> za gasilec.js
@@ -56,242 +57,106 @@ def _esc(s):
     return str(s or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-BRAND_SWAP = '''<script>(function(){
-  var img=document.querySelector(".site-head .brand-logo");
-  var nm=document.querySelector(".site-head .brand-name");
-  if(img){img.src="/meteogasilec/logo-gasilec.svg";img.alt="MeteoGasilec";}
-  if(nm){nm.innerHTML="Meteo<em>Gasilec</em>";}
-})();</script>'''
-
 PAGE_CSS = """<style>
 [hidden]{display:none!important}
-body{
-  --blue:#f59e0b; --cyan:#ef4444;
-  --gf-sp-3:.75rem; --gf-sp-4:1rem; --gf-sp-6:1.5rem;
-}
-.gf-hero{position:relative;overflow:hidden;border:1px solid var(--card-border);border-radius:1.1rem;
-  padding:1.5rem;margin:.6rem 0 1.4rem;box-shadow:var(--card-shadow);
-  background:linear-gradient(200deg,rgba(10,6,4,.55) 0%,rgba(8,5,4,.78) 55%,rgba(8,5,4,.93) 100%),
-    url('/og/bg/drought.jpg') center 40%/cover}
-.gf-hero-top{display:flex;align-items:center;gap:1.3rem;flex-wrap:wrap}
-.gf-gauge-wrap{position:relative;width:112px;height:112px;flex:0 0 auto}
-.gf-ring{display:block;width:100%;height:100%}
-.gf-ring-bg{fill:none;stroke:rgba(255,255,255,.12);stroke-width:10}
-.gf-ring-fg{fill:none;stroke-width:10;stroke-linecap:round;transform:rotate(-90deg);transform-origin:56px 56px}
-.gf-gauge-num{position:absolute;inset:0;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;line-height:1}
-.gf-gauge-num .num{font-family:'JetBrains Mono',monospace;font-size:1.9rem;font-weight:800;color:#fff}
-.gf-gauge-num small{display:block;margin-top:.15rem;font-size:.62rem;color:rgba(255,255,255,.7);font-weight:600}
-.gf-hero-sub{font-size:.72rem;color:var(--muted);margin-top:.2rem}
-.gf-kicker{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.04em;
-  text-transform:uppercase;margin:0 0 .5rem}
-.gf-hero-body{flex:1;min-width:220px}
-.gf-badge{display:inline-block;padding:.28rem .8rem;border-radius:999px;font-size:.8rem;
-  font-weight:700;margin-bottom:.4rem}
-.gf-hero-note{font-size:.78rem;color:rgba(255,255,255,.75);margin-top:.6rem;line-height:1.5}
-.gf-hero-note a{color:#fff}
-.gf-bars{display:flex;gap:4px;align-items:flex-end;height:80px;margin-top:1.1rem}
-.gf-bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
-.gf-bar{width:100%;max-width:22px;border-radius:3px 3px 0 0}
-.gf-bar-lbl{font-size:.55rem;color:rgba(255,255,255,.65)}
-.gf-legend{display:flex;flex-wrap:wrap;gap:.6rem .9rem;font-size:.74rem;color:rgba(255,255,255,.8);
-  margin:.9rem 0 0;padding-top:.8rem;border-top:1px solid rgba(255,255,255,.14)}
-.gf-legend span{display:inline-flex;align-items:center;gap:.35rem}
-.gf-legend i{width:.8rem;height:.8rem;border-radius:3px;display:inline-block}
-.gf-feat-group{margin:1.6rem 0}
-.gf-feat-group h3{font-size:1rem;margin:0 0 .6rem}
-.gf-feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.8rem}
-.gf-feat-card{position:relative;display:flex;flex-direction:column;gap:.4rem;overflow:hidden;
-  border:1px solid var(--card-border);border-radius:.9rem;
-  padding:1rem 1.1rem 1.1rem;background:var(--card-bg);box-shadow:var(--card-shadow);
-  text-decoration:none;color:var(--text);
-  transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
-.gf-feat-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--fa)}
-.gf-feat-card:hover{transform:translateY(-2px);border-color:var(--fa);
-  box-shadow:0 10px 24px -12px var(--fa)}
-.gf-feat-ic{display:inline-flex;align-items:center;justify-content:center;width:2.5rem;height:2.5rem;
-  flex:0 0 auto;border-radius:12px;background:var(--fa-soft);color:var(--fa)}
-.gf-feat-ic svg{width:1.5rem;height:1.5rem;display:block}
-.gf-feat-title{display:block;font-weight:700;margin:.3rem 0 .2rem}
-.gf-feat-sub{display:block;font-size:.78rem;color:var(--muted);line-height:1.4}
-.gf-firms{border:1px solid var(--card-border);border-radius:.9rem;padding:1rem;
-  background:var(--card-bg);margin:1.4rem 0}
-.gf-note{font-size:.78rem;color:var(--muted);line-height:1.6;margin-top:.5rem}
-.gf-tbl{width:100%;border-collapse:collapse;font-size:.82rem;margin:.8rem 0}
-.gf-tbl th,.gf-tbl td{padding:.4rem .5rem;border-bottom:1px solid var(--card-border);text-align:left}
-.gf-back{display:inline-block;margin-top:1.4rem;font-size:.85rem}
-.gf-fresh{display:inline-flex;align-items:center;gap:.3rem;font-size:.74rem;color:var(--muted)}
-.gf-interv-banner{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
-  border:1px solid #ef444455;border-radius:1rem;padding:1rem 1.2rem;margin:.8rem 0 1.2rem;
-  background:linear-gradient(120deg,#ef444422,#ef444408)}
-.gf-interv-banner h2{margin:0 0 .2rem;font-size:1.05rem}
-.gf-interv-banner p{margin:0;font-size:.8rem;color:var(--muted)}
-.gf-btn{display:inline-flex;align-items:center;gap:.4rem;padding:.6rem 1.1rem;border-radius:.7rem;
-  font-weight:700;font-size:.88rem;text-decoration:none;border:none;cursor:pointer;
-  background:#dc2626;color:#fff;white-space:nowrap}
-.gf-btn:hover{background:#b91c1c}
-.gf-btn.secondary{background:var(--card-bg);color:var(--text);border:1px solid var(--card-border)}
-.gf-btn.secondary:hover{border-color:#ef4444}
-.gf-interv-card{border:1px solid var(--card-border);border-radius:1rem;padding:1.2rem;
-  background:var(--card-bg);box-shadow:var(--card-shadow);margin:1rem 0}
-.gf-interv-loc{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem;
-  margin-bottom:.8rem;padding-bottom:.7rem;border-bottom:1px solid var(--card-border)}
-.gf-interv-loc b{font-size:.92rem}
-.gf-interv-body{display:flex;gap:1.2rem;flex-wrap:wrap;align-items:center}
-.gf-compass-wrap{flex:0 0 auto;text-align:center;color:var(--text)}
-.gf-compass-lbl{font-size:.72rem;color:var(--muted);margin-top:.2rem}
-.gf-interv-stats{flex:1;min-width:220px;display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem .9rem}
+.gf-feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(15rem,100%),1fr));gap:.6rem;margin-top:.8rem}
+.gf-feat-card{display:grid;grid-template-columns:auto 1fr;gap:.1rem .8rem;align-content:start;padding:.85rem .95rem;border:1px solid var(--card-border);
+  border-radius:var(--r-md);text-decoration:none!important;color:var(--text)!important}
+.gf-feat-card:hover{border-color:currentColor}
+.gf-feat-ic{grid-row:1/3;display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:50%;background:color-mix(in srgb,var(--fa) 16%,transparent);
+  color:var(--fa)}
+.gf-feat-ic svg{width:1.35rem;height:1.35rem;display:block}
+.gf-feat-title{font-weight:700;line-height:1.3}
+.gf-feat-sub{font-size:.8125rem;color:var(--muted);line-height:1.45}
+.okvir main .gf-note{font-size:.8125rem;color:var(--muted);line-height:1.55;margin:.6rem 0 0;max-width:44rem}
+.gf-tbl{width:100%;border-collapse:collapse;font-size:.875rem;margin:.6rem 0 0;font-variant-numeric:tabular-nums}
+.gf-tbl th,.gf-tbl td{padding:.5rem .6rem .5rem 0;border-bottom:1px solid var(--card-border);text-align:left}
+.gf-tbl th{font-size:.8125rem;font-weight:600;color:var(--muted)}
+.gf-tbl tbody tr:last-child td{border-bottom:0}
+.gf-back{display:inline-flex;align-items:center;min-height:24px;margin-top:1.4rem;font-weight:600}
+.gf-btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:44px;padding:.5rem 1.15rem;border-radius:var(--r-pill);
+  font:600 .9375rem/1.3 'Inter','Inter Fallback',sans-serif;text-decoration:none!important;border:1px solid transparent;cursor:pointer;background:#c81e1e;color:#fff!important}
+.gf-btn:hover{background:#a81818}
+.gf-btn.secondary{background:none;color:var(--text)!important;border-color:var(--proga)}
+.gf-btn.secondary:hover{border-color:currentColor}
+.ok-vrh .gf-btn{margin-top:1rem}
+.gf-interv-loc{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem;margin:.2rem 0 .9rem}
+.gf-interv-body{display:flex;gap:1.4rem;flex-wrap:wrap;align-items:center}
+.gf-compass-wrap{flex:0 1 auto;max-width:100%;text-align:center;color:var(--text);margin:0 auto}
+.gf-compass-lbl{max-width:100%;text-wrap:balance;font-size:.8125rem;color:var(--muted);margin-top:.2rem}
+.gf-interv-stats{flex:1;min-width:min(220px,100%);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem .9rem}
 .gf-stat{display:flex;flex-direction:column}
-.gf-stat b{font-family:'JetBrains Mono',monospace;font-size:1.15rem}
-.gf-stat span{font-size:.7rem;color:var(--muted)}
-.gf-shift-warn{margin-top:1rem;padding:.8rem 1rem;border-radius:.8rem;background:#f59e0b22;
-  border:1px solid #f59e0b66;font-size:.85rem;line-height:1.5}
+.gf-stat b{font-size:1.25rem;line-height:1.25;font-variant-numeric:tabular-nums}
+.gf-stat span{font-size:.8125rem;color:var(--muted);line-height:1.35}
+.gf-shift-warn{margin-top:1rem;padding:.8rem 1rem;border-radius:var(--r-md);background:color-mix(in srgb,var(--s1) 14%,transparent);
+  border:1px solid color-mix(in srgb,var(--s1) 55%,transparent);font-size:.9375rem;line-height:1.5}
 .gf-shift-warn b{display:block;margin-bottom:.2rem}
-.gf-briefing{margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--card-border)}
-.gf-briefing pre{white-space:pre-wrap;font-family:'JetBrains Mono',monospace;font-size:.76rem;
-  background:var(--bg-alt,rgba(127,127,127,.08));border-radius:.6rem;padding:.8rem;margin:.6rem 0}
+.gf-briefing pre{white-space:pre-wrap;overflow-wrap:anywhere;font:400 .875rem/1.6 'Inter','Inter Fallback',sans-serif;color:var(--text);
+  background:color-mix(in srgb,var(--text) 6%,transparent);border-radius:var(--r-md);padding:.8rem 1rem;margin:.6rem 0 .8rem}
 .gf-briefing-actions{display:flex;gap:.6rem;flex-wrap:wrap}
-.gf-calc-row{display:flex;gap:1rem;flex-wrap:wrap;margin:.6rem 0}
-.gf-calc-row label{display:flex;flex-direction:column;gap:.3rem;font-size:.78rem;color:var(--muted);flex:1;min-width:160px}
-.gf-calc-row input[type=number]{background:var(--card-bg);border:1px solid var(--card-border);border-radius:.5rem;
-  padding:.5rem .6rem;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:.9rem}
-.gf-calc-result{font-family:'JetBrains Mono',monospace;font-size:1.05rem;font-weight:700;margin:.6rem 0 0}
-.gf-arso{border:1px solid var(--card-border);border-top:3px solid #2563eb;border-radius:.9rem;padding:1rem;
-  background:var(--card-bg);box-shadow:var(--card-shadow);margin:1.4rem 0}
-.gf-arso-list{display:flex;flex-direction:column;gap:.5rem}
-.gf-arso-item{padding:.5rem .7rem;border-radius:.5rem;font-size:.85rem;border-left:3px solid #eab308;
-  background:rgba(234,179,8,.08)}
-.gf-arso-item.gf-arso-orange{border-left-color:#f97316;background:rgba(249,115,22,.08)}
-.gf-arso-item.gf-arso-red{border-left-color:#ef4444;background:rgba(239,68,68,.08)}
-.gf-terrain{margin:1rem 0;padding-top:.9rem;border-top:1px solid var(--card-border)}
-.gf-status-banner{display:flex;align-items:center;gap:.7rem;padding:.9rem 1.1rem;border-radius:.9rem;
-  margin:.8rem 0 1.2rem;font-size:.92rem;font-weight:600}
-.gf-status-banner .emoji{font-size:1.4rem;flex:0 0 auto}
-.gf-tip-grid,.gf-contact-grid,.gf-station-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
-  gap:.8rem;margin:.8rem 0 1.2rem}
-.gf-tip-card{position:relative;overflow:hidden;display:flex;gap:.7rem;align-items:flex-start;
-  border:1px solid var(--card-border);border-radius:.8rem;padding:.9rem 1rem;background:var(--card-bg)}
-.gf-tip-card::before{content:"";position:absolute;top:0;left:0;bottom:0;width:3px;background:var(--fa,#84cc16)}
-.gf-tip-ic{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:2.1rem;height:2.1rem;
-  border-radius:9px;background:var(--fa-soft,rgba(132,204,22,.16));color:var(--fa,#84cc16)}
-.gf-tip-ic svg{width:1.25rem;height:1.25rem;display:block}
-.gf-tip-card p{margin:0;font-size:.84rem;line-height:1.45}
-.gf-contact-card{display:flex;align-items:center;gap:.7rem;border:1px solid var(--card-border);border-radius:.8rem;
-  padding:.8rem 1rem;background:var(--card-bg);text-decoration:none;color:var(--text);transition:border-color .15s}
-.gf-contact-card:hover{border-color:var(--fa,#84cc16)}
-.gf-contact-ic{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:2.3rem;height:2.3rem;
-  border-radius:50%;background:var(--fa-soft,rgba(132,204,22,.16));color:var(--fa,#84cc16)}
-.gf-contact-ic svg{width:1.3rem;height:1.3rem;display:block}
-.gf-contact-card b{display:block;font-size:.88rem}
-.gf-contact-card span{display:block;font-size:.74rem;color:var(--muted)}
-.gf-component-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.7rem;margin:.8rem 0 1.2rem}
-.gf-component-card{border:1px solid var(--card-border);border-radius:.8rem;padding:.8rem;background:var(--card-bg);
-  text-align:center}
-.gf-component-card b{display:block;font-family:'JetBrains Mono',monospace;font-size:1.3rem}
-.gf-component-card span{display:block;font-size:.72rem;color:var(--muted);margin-top:.15rem}
-.gf-station-card{border:1px solid var(--card-border);border-radius:.9rem;padding:1rem;background:var(--card-bg);
-  box-shadow:var(--card-shadow)}
-.gf-station-card h3{margin:0 0 .5rem;font-size:.95rem}
-.gf-station-stats{display:flex;gap:1.2rem;margin-bottom:.6rem}
-.gf-station-stats div{flex:1}
-.gf-station-stats b{display:block;font-family:'JetBrains Mono',monospace;font-size:1.15rem}
-.gf-station-stats span{display:block;font-size:.7rem;color:var(--muted)}
-.gf-status-chip{display:inline-flex;align-items:center;gap:.35rem;padding:.22rem .7rem;border-radius:999px;
-  font-size:.76rem;font-weight:700}
-@media (max-width:480px){
-  .gf-feat{grid-template-columns:repeat(2,1fr)}
-  .gf-feat-card{padding:.8rem .85rem .9rem}
-  .gf-feat-ic{width:2.2rem;height:2.2rem;border-radius:10px}
-  .gf-feat-ic svg{width:1.35rem;height:1.35rem}
-  .gf-feat-title{font-size:.88rem}
-  .gf-feat-sub{display:none}
-}
+.gf-calc-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(9.5rem,100%),1fr));gap:.8rem;margin:.6rem 0}
+.gf-calc-row label{display:grid;gap:.3rem;font-size:.8125rem;color:var(--muted);align-content:end}
+.gf-calc-row input{width:100%;min-height:44px;padding:.5rem .75rem;border:1px solid var(--proga);border-radius:var(--r-sm);background:var(--polje);color:var(--text);
+  font:400 1rem/1.4 'Inter','Inter Fallback',sans-serif}
+.gf-calc-result{font-size:1.25rem!important;font-weight:700;margin:.7rem 0 0!important;font-variant-numeric:tabular-nums;color:var(--text)}
+.gf-arso-list{display:grid;gap:.5rem}
+.gf-arso-item{padding:.7rem .9rem;border-radius:var(--r-md);font-size:.9375rem;line-height:1.5;--s:var(--s1);
+  border:1px solid color-mix(in srgb,var(--s) 55%,transparent);background:color-mix(in srgb,var(--s) 12%,transparent)}
+.gf-arso-item.gf-arso-orange{--s:var(--s2)}.gf-arso-item.gf-arso-red{--s:var(--s3)}
+.gf-arso-item b{font-weight:600}
+.gf-tip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(15rem,100%),1fr));gap:.7rem 1.4rem;margin:.9rem 0 0}
+.gf-tip-card,.gf-contact-card{display:flex;gap:.75rem;align-items:flex-start}
+.gf-tip-ic,.gf-contact-ic{flex:none;display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:color-mix(in srgb,var(--fa) 16%,transparent);color:var(--fa)}
+.gf-tip-ic svg,.gf-contact-ic svg{width:1.25rem;height:1.25rem;display:block}
+.gf-tip-card p{margin:0;font-size:.875rem;line-height:1.5;color:var(--muted)}
+.gf-contact-grid{display:grid;margin-top:.4rem}
+.gf-contact-card{align-items:center;min-height:56px;padding:.55rem 0;border-bottom:1px solid var(--card-border);text-decoration:none!important;color:var(--text)!important}
+.gf-contact-card:last-child{border-bottom:0}.gf-contact-card:hover b{text-decoration:underline}
+.gf-contact-card b{display:block}.gf-contact-card span span{display:block;font-size:.8125rem;color:var(--muted)}
+.gf-status-chip{display:inline-flex;align-items:center;gap:.4rem;margin-top:.8rem;font-size:.875rem;font-weight:600}
+.ok-mr.po3{grid-template-columns:minmax(0,1fr)}
+@media (min-width:761px){.ok-mr.po3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.okvir main .ok-oz h2{margin:0;font:inherit;letter-spacing:0;color:inherit}
+@media (min-width:1280px){.ok-vrh .gf-btn{margin-top:1.3rem}}
 </style>"""
 
 
-def _rgba(hex_color, alpha):
-    """#rrggbb → rgba(r,g,b,alpha) — mehka podlaga ikone iz istega poudarka
-    (ista tehnika kot _rgba() v generate_gobe_page.py, lokalna kopija)."""
-    h = hex_color.lstrip("#")
-    r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
-    return f"rgba({r},{g},{b},{alpha})"
+# stopnja FWI → barva okvirja (--s0 … --s3); besedna stopnja je vedno zraven, »Ekstremna« ima isto rdečo kot »Zelo visoka«
+FWI_S = {"Nizka": 0, "Zmerna": 1, "Visoka": 2, "Zelo visoka": 3, "Ekstremna": 3}
 
 
-# FWI teoretično ni navzgor omejen, praktično pa se za to lego giblje do ~45-50
-# — kapiramo na GAUGE_MAX zgolj za berljiv obroč. To NI odstotek FWI, samo
-# vizualna lestvica (ista disciplina kot drugod na strani: število se ne sme
-# napačno brati kot %).
-GAUGE_MAX = 45.0
+def dec(v, d=1):
+    return f"{v:.{d}f}".replace(".", ",").replace("-", "−")
 
 
-def gauge_svg(fwi, color):
-    r = 46
-    circ = 2 * math.pi * r
-    pct = max(0.0, min(1.0, fwi / GAUGE_MAX))
-    off = circ * (1 - pct)
-    return (f'<svg viewBox="0 0 112 112" class="gf-ring" aria-hidden="true">'
-            f'<circle cx="56" cy="56" r="{r}" class="gf-ring-bg"/>'
-            f'<circle cx="56" cy="56" r="{r}" class="gf-ring-fg" stroke="{color}" '
-            f'stroke-dasharray="{circ:.1f}" stroke-dashoffset="{off:.1f}"/></svg>')
+def ura(iso):
+    """»2026-12-29T05:00« → »5.00«."""
+    return f"{int(iso[11:13])}.{iso[14:16]}"
 
 
-def legend_html():
-    chips = []
-    for label, color, lo, hi in fm.FWI_LEVELS:
-        rng = f"{lo:g}–{hi:g}" if hi is not None else f"{lo:g}+"
-        chips.append(f'<span><i style="background:{color}"></i>{_esc(label)} ({rng})</span>')
-    return f'  <div class="gf-legend">{"".join(chips)}</div>'
-
-
-def _bars_svg_html(days):
-    if not days:
-        return ""
-    max_fwi = max((d["fwi"] for d in days), default=5) or 5
-    dn = ["Ned", "Pon", "Tor", "Sre", "Čet", "Pet", "Sob"]
-    today_iso = TODAY.isoformat()
-    cols = []
-    for d in days:
-        h = max(4, round((d["fwi"] / max_fwi) * 64))
-        is_today = d["date"] == today_iso
-        wd = dn[(_dt.date.fromisoformat(d["date"]).weekday() + 1) % 7]
-        outline = "outline:2px solid var(--text);outline-offset:1px;" if is_today else ""
-        cols.append(
-            f'<div class="gf-bar-col"><div class="gf-bar" style="height:{h}px;background:{d["color"]};'
-            f'opacity:{1 if is_today else .6};{outline}" title="{d["date"]}: FWI {d["fwi"]} ({d["level"]})">'
-            f'</div><span class="gf-bar-lbl">{wd}</span></div>'
-        )
-    return f'  <div class="gf-bars">{"".join(cols)}</div>'
+def fwi_merilo(v):
+    return okvir.merilo([(n, lo) for n, _c, lo, _hi in fm.FWI_LEVELS[1:]], v, dec(v), "", 45, (0, 1, 2, 3, 3))
 
 
 def build_hero(payload):
-    today = payload
-    color = next((d["color"] for d in payload["days"] if d["date"] == payload["date"]), "#f59e0b")
+    """Kartica z lastno oceno (FWI). Uradna opozorila so v vrhu strani in v kartici pred njo."""
+    d = payload["days"]
+    dan = [("danes" if x["date"] == payload["date"] else ["pon", "tor", "sre", "čet", "pet", "sob", "ned"][_dt.date.fromisoformat(x["date"]).weekday()]) for x in d]
+    i = next((k for k, x in enumerate(d) if x["date"] == payload["date"]), None)
+    g = okvir.graf(dan, [x["fwi"] for x in d], "", True, [f"--s{FWI_S[x['level']]}" for x in d], "Indeks FWI po dnevih: " + ", ".join(f"{o} {dec(x['fwi'])}" for o, x in zip(dan, d)),
+                   1, i, (2, 1), polno=11.2)
+    vrste = "".join(f'<tr><td>{seo.fmtd(x["date"])}</td><td>{dec(x["fwi"])}</td><td>{_esc(x["level"])}</td></tr>' for x in d)
+    meje = ", ".join(f"{n.lower()} od {dec(lo)}" for n, _c, lo, _hi in fm.FWI_LEVELS[1:])
     _d = _dt.date.fromisoformat(payload["date"])
-    _fwi_txt = f'{payload["fwi"]:.1f}'.replace(".", ",")
-    na_kratko = (f'  <p class="gf-short" style="margin:.8rem 0;font-size:.95rem;line-height:1.55">'
-                 f'<strong>Na kratko:</strong> lokalni indeks požarne ogroženosti FWI za Rečico ob Savinji je '
-                 f'{_d.day}. {_d.month}. {_d.year} {_fwi_txt} ({_esc(payload["level"]).lower()} ogroženost). '
-                 f'To je izračun modela MeteoGasilec iz napovedi Open-Meteo, ne uradna ocena ARSO ali URSZR; '
-                 f'uradna opozorila so na tej strani zgoraj.</p>\n')
-    return na_kratko + f'''  <div class="gf-hero" data-generated="{_esc(payload.get("generated"))}">
-    <span class="gf-kicker" style="color:rgba(255,255,255,.65)">📊 Lokalni meteorološki indeks · model MeteoGasilec</span>
-    <div class="gf-hero-top">
-      <div class="gf-gauge-wrap">
-        {gauge_svg(today["fwi"], color)}
-        <div class="gf-gauge-num"><span class="num">{today["fwi"]:.1f}</span><small>FWI danes</small></div>
-      </div>
-      <div class="gf-hero-body">
-        <span class="gf-badge" style="background:{color}33;border:1px solid {color};color:#fff">{_esc(today["level"])}</span>
-        <p style="margin:.3rem 0 0;font-size:.88rem;color:rgba(255,255,255,.82)"><strong>Ni uradna ocena ARSO ali
-        URSZR</strong> — kanadski/EFFIS indeks požarne ogroženosti za Rečico ob Savinji, izračunan iz napovedi
-        Open-Meteo. Uradni status je zgoraj — glej <a href="/meteogasilec/metodologija/">metodologijo</a>.</p>
-      </div>
-    </div>
-{_bars_svg_html(payload["days"])}
-{legend_html()}
-    <p class="gf-hero-note">🔥 Ista metodologija kot na naslovnici (kartica »Požarna nevarnost – indeks FWI«) — tu preračunana strežniško, da je vidna tudi iskalnikom in brez JS.</p>
-    <p class="gf-hero-note gf-fresh" id="gf-fresh">posodobljeno {_esc(TODAY.isoformat())}</p>
-  </div>'''
+    return f'''  <h2>Indeks FWI po dnevih: naš izračun, ne uradna ocena</h2>
+{g}
+  {okvir.podrobno("Po dnevih v tabeli", f'<table class="gf-tbl"><thead><tr><th>Dan</th><th>FWI</th><th>Stopnja</th></tr></thead><tbody>{vrste}</tbody></table>')}
+  <p class="gf-short"><strong>Na kratko:</strong> lokalni indeks požarne ogroženosti FWI za Rečico ob Savinji je
+  {_d.day}. {_d.month}. {_d.year} {dec(payload["fwi"])} ({_esc(payload["level"]).lower()} ogroženost). To je izračun modela
+  MeteoGasilec iz napovedi Open-Meteo, ne uradna ocena ARSO ali URSZR; uradna opozorila so na tej strani zgoraj.</p>
+  <p class="gf-note">Kanadski indeks, ki ga za Evropo uporablja EFFIS. Do danes so vrednosti izračunane iz preteklih dni, naprej iz napovedi. Stopnje:
+  nizka do {dec(fm.FWI_LEVELS[1][2])}, {meje}. Ista <a href="/meteogasilec/metodologija/">metodologija</a> kot na naslovnici, tu izračunana na strežniku.</p>
+  <p class="gf-note gf-fresh" id="gf-fresh" data-generated="{_esc(payload.get("generated"))}">Posodobljeno {seo.fmtd(TODAY.isoformat())}</p>'''
 
 
 _FI_OGROZENOST = ('<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">'
@@ -357,52 +222,37 @@ _FI_SHIELD = ('<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/200
     '</svg>')
 
 FEATURES = [
-    ("/meteogasilec/intervencija/", _FI_INTERV, "#ef4444", "Intervencija zdaj",
+    ("/meteogasilec/intervencija/", _FI_INTERV, "--red", "Intervencija zdaj",
      "Tvoja lokacija (GPS): veter, obrat vetra, FWI in kopiraj briefing."),
-    ("/meteogasilec/karta/", _FI_KARTA, "#0ea5e9", "Operativna karta in hidranti",
+    ("/meteogasilec/karta/", _FI_KARTA, "--blue", "Operativna karta in hidranti",
      "Hidranti, odvzemna mesta in zaznana požarišča (FIRMS) na eni interaktivni karti."),
-    ("/meteogasilec/metodologija/", _FI_OGROZENOST, "#f59e0b", "Kako se izračuna FWI",
+    ("/meteogasilec/metodologija/", _FI_OGROZENOST, "--amber", "Kako se izračuna FWI",
      "Sestavine kanadskega indeksa (FFMC/DMC/DC/ISI/BUI) in kaj indeks ni."),
-    ("/nevihte/", _FI_OGROZENOST, "#eab308", "Aktivna opozorila ARSO",
+    ("/nevihte/", _FI_OGROZENOST, "--amber", "Aktivna opozorila ARSO",
      "Vključno s kategorijo »požarna ogroženost«, sproti vsakih 15 minut."),
-    ("/meteogasilec/vreme-intervencije/", _FI_VETER, "#22d3ee", "Vreme za intervencije",
+    ("/meteogasilec/vreme-intervencije/", _FI_VETER, "--cyan", "Vreme za intervencije",
      "Veter, sunki in nacionalni nevihtni potencial za danes."),
-    ("/meteogasilec/kalkulator/", _FI_KALK, "#a855f7", "Gasilski kalkulator",
+    ("/meteogasilec/kalkulator/", _FI_KALK, "--purple", "Gasilski kalkulator",
      "Praznjenje cisterne, penilo in statični tlak iz višinske razlike."),
-    ("/meteogasilec/vodotoki/", _FI_VODA, "#0891b2", "Vodotoki",
+    ("/meteogasilec/vodotoki/", _FI_VODA, "--cyan", "Vodotoki",
      "Najbližje merilne postaje ARSO ob Savinji — vodostaj in pretok."),
-    ("/meteogasilec/nasveti/", _FI_NASVETI, "#84cc16", "Kurjenje v naravi in kontakti",
+    ("/meteogasilec/nasveti/", _FI_NASVETI, "--green", "Kurjenje v naravi in kontakti",
      "Kdaj sme in kdaj ne sme, 112, URSZR, Gasilska zveza Slovenije."),
 ]
 
 
-def interv_banner_html():
-    return '''  <div class="gf-interv-banner">
-    <div>
-      <h2>🚨 Intervencija zdaj</h2>
-      <p>Tvoja lokacija (GPS): veter, obrat vetra in FWI v nekaj sekundah, plus gumb za briefing.</p>
-    </div>
-    <a class="gf-btn" href="/meteogasilec/intervencija/">📍 Odpri</a>
-  </div>'''
-
-
 def feature_cards_html():
-    cards = []
-    for href, icon, accent, title, sub in FEATURES:
-        cards.append(
-            f'    <a class="gf-feat-card" href="{href}" style="--fa:{accent};--fa-soft:{_rgba(accent, ".16")}">'
-            f'<span class="gf-feat-ic" aria-hidden="true">{icon}</span>'
-            f'<span class="gf-feat-title">{_esc(title)}</span>'
-            f'<span class="gf-feat-sub">{_esc(sub)}</span></a>'
-        )
-    return ('  <h2>🧭 Orodja za gasilce</h2>\n'
-            '  <div class="gf-feat">\n' + "\n".join(cards) + '\n  </div>')
+    cards = "\n".join(
+        f'    <a class="gf-feat-card" href="{href}" style="--fa:var({accent})"><span class="gf-feat-ic" aria-hidden="true">{icon}</span>'
+        f'<span class="gf-feat-title">{_esc(title)}</span><span class="gf-feat-sub">{_esc(sub)}</span></a>'
+        for href, icon, accent, title, sub in FEATURES)
+    return f'<!--ok:siroko-->  <h2>Orodja za gasilce</h2>\n  <div class="gf-feat">\n{cards}\n  </div>'
 
 
 def firms_widget_html():
-    return f'''  <div class="gf-firms">
-    <h2 style="margin-top:0">🛰 Aktivna požarišča (NASA FIRMS)</h2>
-    <div id="gf-firms-body">Nalaganje…</div>
+    return f'''<!--ok-->  <div class="gf-firms">
+    <h2>Aktivna požarišča (NASA FIRMS)</h2>
+    <div id="gf-firms-body" style="min-height:3.2rem">Nalaganje …</div>
     <p class="gf-note">Sateliti (MODIS/VIIRS) zaznavajo toplotne anomalije, med katere sodi tudi kmetijsko sežiganje —
     zaznava sama po sebi ni potrjen gozdni požar.</p>
   </div>
@@ -410,10 +260,10 @@ def firms_widget_html():
     var el=document.getElementById('gf-firms-body');
     fetch('{WORKER_BASE}/pozari').then(function(r){{return r.json();}}).then(function(d){{
       if(!d||d.configured===false){{el.innerHTML='<p class="gf-note">Vir trenutno ni na voljo.</p>';return;}}
-      if(!d.total){{el.innerHTML='<p style="margin:0">✅ V zadnjih '+d.days+' dneh nad Slovenijo ni zaznanih toplotnih anomalij.</p>';return;}}
+      if(!d.total){{el.innerHTML='<p style="margin:0">V zadnjih '+d.days+' dneh nad Slovenijo ni zaznanih toplotnih anomalij.</p>';return;}}
       var rows=(d.fires||[]).slice(0,8).map(function(it){{
         var t=(it.time||'').padStart(4,'0');
-        return '<tr><td>'+(it.dist!=null?it.dist+' km':'—')+'</td><td>'+(t?t.slice(0,2)+':'+t.slice(2)+' UTC':'—')+'</td>'
+        return '<tr><td>'+(it.dist!=null?it.dist+' km':'—')+'</td><td>'+(t?+t.slice(0,2)+'.'+t.slice(2)+' UTC':'—')+'</td>'
           +'<td>'+(it.conf||'—')+'</td><td>'+(it.frp!=null?it.frp.toFixed(0):'—')+'</td></tr>';
       }}).join('');
       el.innerHTML='<p style="margin:0 0 .5rem"><b>'+d.total+'</b> zaznav v zadnjih '+d.days+' dneh, '+d.within50+' znotraj 50 km.</p>'
@@ -423,12 +273,24 @@ def firms_widget_html():
   }})();</script>'''
 
 
-_ARSO_EMOJI = {"red": "🔴", "orange": "🟠", "yellow": "🟡"}
+_ARSO_S = {"red": 3, "orange": 2, "yellow": 1}
+
+
+def _pika(s):
+    return f'<i class="ok-pika" style="--c:var(--s{s})"></i>'
+
+
+def arso_stanje(alerts, fetch_ok):
+    """Velika beseda v vrhu: (vrednost, enota). Neuspelo preverjanje ni »ni opozoril«. Kopija: renderArsoVrh() v gasilec.js."""
+    if not fetch_ok:
+        return "Ni podatka", ""
+    n = len(alerts)
+    k = n % 100
+    return (str(n), {1: "opozorilo", 2: "opozorili", 3: "opozorila", 4: "opozorila"}.get(k, "opozoril")) if n else ("Ni opozoril", "")
 
 
 def _arso_alerts_body_html(alerts, fetch_ok, compact):
-    """Isti HTML kot uspešna/neuspešna veja Gasilec.renderArsoWidget() v
-    gasilec.js (glej opombo tam) — tako se ob nalaganju JS ne vidi vizualni
+    """Isti HTML kot uspešna veja Gasilec.renderArsoWidget() v gasilec.js — tako se ob nalaganju JS ne vidi vizualni
     skok, ko klientski živi podatek povozi ta strežniški posnetek.
 
     `fetch_ok=False` NIKOLI ne izpiše "ni aktivnih opozoril" — to bi bila
@@ -436,19 +298,18 @@ def _arso_alerts_body_html(alerts, fetch_ok, compact):
     ni). Namesto tega pove, da preverjanje ni uspelo, in usmeri na uradno
     stran ARSO."""
     if not fetch_ok:
-        return ('<p class="gf-note" style="margin:0">⚠ Uradnih opozoril trenutno ni bilo mogoče preveriti — '
-                'poskusi znova čez nekaj minut ali preveri neposredno na '
+        return ('<p class="gf-note" style="margin:0">⚠ Uradnih opozoril trenutno ni bilo mogoče preveriti. '
+                'Poskusi znova čez nekaj minut ali preveri neposredno na '
                 '<a href="https://meteo.arso.gov.si/met/sl/warning/" target="_blank" rel="noopener">'
                 'strani ARSO</a>.</p>')
     if not alerts:
         msg = "Ni aktivnih uradnih opozoril ARSO." if compact else "Trenutno ni aktivnih uradnih opozoril ARSO za to območje."
-        return f'<p class="gf-note" style="margin:0">✅ {msg}</p>'
+        return f'<p class="gf-note" style="margin:0">{_pika(0)} {msg}</p>'
     items = []
     for a in alerts:
-        level = a.get("level") or "yellow"
-        emoji = _ARSO_EMOJI.get(level, "⚠️")
+        level = a.get("level") if a.get("level") in _ARSO_S else "yellow"
         text = _esc(a.get("text") or a.get("desc") or "Opozorilo")
-        items.append(f'<div class="gf-arso-item gf-arso-{level}">{emoji} <b>{text}</b></div>')
+        items.append(f'<div class="gf-arso-item gf-arso-{level}">{_pika(_ARSO_S[level])} <b>{text}</b></div>')
     return f'<div class="gf-arso-list">{"".join(items)}</div>'
 
 
@@ -466,30 +327,28 @@ def arso_widget_html(alerts, fetch_ok, checked_at, compact=False):
     body_id = "gf-arso-compact" if compact else "gf-arso-body"
     body = _arso_alerts_body_html(alerts, fetch_ok, compact)
     if compact:
-        return (f'  <p class="gf-note" style="margin:0 0 .3rem;font-weight:700">🏛 Uradna opozorila ARSO</p>\n'
-                f'  <div id="{body_id}">{body}</div>')
-    return f'''  <div class="gf-arso">
-    <span class="gf-kicker" style="color:#2563eb">🏛 Uradni vir · Agencija RS za okolje</span>
-    <h2 style="margin:.1rem 0 0">Uradna opozorila</h2>
-    <div id="{body_id}">{body}</div>
-    <p class="gf-note">Uradna vremenska opozorila ARSO — ločeno od MeteoGasilec lastnih ocen (FWI, obrat vetra)
-    spodaj na tej strani. Preverjeno {_esc(checked_at)}, sproti se osvežuje v brskalniku. Vsa opozorila za Slovenijo:
-    <a href="https://meteo.arso.gov.si/met/sl/warning/" target="_blank" rel="noopener">stran ARSO</a>.</p>
-  </div>'''
+        return f'''<!--ok-->  <h2>Uradna opozorila ARSO</h2>
+  <div id="{body_id}">{body}</div>
+  <p class="gf-note">Preverjeno {_esc(checked_at)}, v brskalniku se osveži. <a href="https://meteo.arso.gov.si/met/sl/warning/" target="_blank" rel="noopener">Vsa
+  opozorila ARSO</a>.</p>'''
+    return f'''  <h2 id="opozorila">Uradna opozorila ARSO</h2>
+  <div id="{body_id}">{body}</div>
+  <p class="gf-note">Vir: Agencija RS za okolje. Uradna vremenska opozorila so ločena od lastnih ocen MeteoGasilca (FWI, obrat vetra).
+  Preverjeno {_esc(checked_at)}, v brskalniku se osvežijo sproti. Vsa opozorila za Slovenijo:
+  <a href="https://meteo.arso.gov.si/met/sl/warning/" target="_blank" rel="noopener">stran ARSO</a>.</p>'''
 
 
-def subpage_shell(slug, title, desc, inner_html, extra_head=""):
+def subpage_shell(slug, title, desc, inner_html, extra_head="", **vrh):
+    """`vrh` so argumenti okvir.prenovi() (velika, cipi, odgovor, merilo, kaj, levo, ploscice)."""
     url = f"/meteogasilec/{slug}/"
     crumbs = [("Meteorec", "/"), ("MeteoGasilec", "/meteogasilec/"), (title, None)]
     schema = "\n".join([seo.webpage_schema(url, title, desc), seo.crumbs_schema(crumbs)])
     head_extras = schema + "\n" + PAGE_CSS + ("\n" + extra_head if extra_head else "")
-    body = f'''{BRAND_SWAP}
-{seo.crumbs_html(crumbs)}
-{seo.stn_badge()}
+    body = f'''{seo.crumbs_html(crumbs)}
   <h1 class="page-title">{title}</h1>
-{inner_html}
-  <a class="gf-back" href="/meteogasilec/">← Nazaj na MeteoGasilec</a>'''
-    html = seo.page_shell(f"{title} — MeteoGasilec", desc, url, head_extras, body)
+{inner_html}'''
+    body = okvir.prenovi(body, **vrh) + '\n  <a class="gf-back" href="/meteogasilec/">← Nazaj na MeteoGasilec</a>'
+    html = seo.page_shell(f"{title} — MeteoGasilec", desc, url, head_extras, body, okvir="okolje", znamka="gasilec")
     seo.write_page(f"meteogasilec/{slug}/index.html", html, force=True)
     return url
 
@@ -524,7 +383,7 @@ def load_storm_map():
 
 
 def build_vreme_intervencije_page():
-    rows_html = "<tr><td colspan='4'>Vetrovna napoved trenutno ni na voljo.</td></tr>"
+    rows_html, graf, vrh = "<tr><td colspan='4'>Vetrovna napoved trenutno ni na voljo.</td></tr>", "", {}
     try:
         data = fetch_wind_hourly()
         h = data.get("hourly") or {}
@@ -532,19 +391,28 @@ def build_vreme_intervencije_page():
         spd = h.get("wind_speed_10m") or []
         gust = h.get("wind_gusts_10m") or []
         wdir = h.get("wind_direction_10m") or []
-        now_iso = _dt.datetime.now().strftime("%Y-%m-%dT%H:00")
+        now_iso = okvir.zdaj_lj().strftime("%Y-%m-%dT%H:00")
         start = next((i for i, t in enumerate(times) if t >= now_iso), 0)
+        ure = [ura(t).split(".")[0] + "h" for t in times[start:start + 24]]
+        g24 = gust[start:start + 24]
+        if ure and len(g24) == len(ure) and None not in g24:
+            mx = max(g24)
+            kdaj = times[start + g24.index(mx)]
+            graf = okvir.graf(ure, g24, "", True, "--blue", f"Napovedani sunki vetra naslednjih 24 ur, največ {mx:.0f} km/h", 0, None, (4, 2), polno=30) + '<p class="gf-note">Napovedani sunki po urah, km/h.</p>'
+            vrh = {"velika": (f"{mx:.0f}", "km/h"), "kaj": "Najmočnejši napovedani sunki, naslednjih 24 ur",
+                   "cipi": [("Napoved Open-Meteo, ne meritev", None), (f"Veter zdaj {spd[start]:.0f} km/h, {_dir_label(wdir[start])}", None)],
+                   "odgovor": f'Najmočnejši sunki so napovedani {"danes" if kdaj[:10] == okvir.zdaj_lj().date().isoformat() else "jutri"} okoli {ura(kdaj)}, veter bo takrat pihal iz smeri {_dir_label(wdir[start + g24.index(mx)])}.'}
         rows = []
         for i in range(start, min(start + 24, len(times)), 3):
             t = times[i]
-            hh = t[11:16]
-            day = "danes" if t[:10] == TODAY.isoformat() else "jutri"
+            hh = ura(t)
+            day = "danes" if t[:10] == okvir.zdaj_lj().date().isoformat() else "jutri"
             rows.append(
                 f"<tr><td>{day} {hh}</td><td>{spd[i]:.0f} km/h</td>"
                 f"<td>{gust[i]:.0f} km/h</td><td>{_dir_label(wdir[i])}</td></tr>"
             )
         rows_html = "\n".join(rows)
-    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, KeyError, IndexError) as e:
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, KeyError, IndexError, TypeError) as e:
         print(f"  ⚠ veter: {e}", file=sys.stderr)
 
     storm = load_storm_map()
@@ -553,19 +421,20 @@ def build_vreme_intervencije_page():
     # ko je nevihtna karta nehala nastajati) kot »danes« kazala EKSTREMNO iz avgusta —
     # na strani, ki jo gasilci berejo med intervencijo (revizija 1. 10. 2026).
     if storm and storm.get("date") != TODAY.isoformat():
-        storm_html = f'''  <h2>🌩 Nacionalni nevihtni potencial danes</h2>
-  <p>Današnja nevihtna karta še ni izdana (zadnja je iz {_esc(storm.get("date"))}).
+        storm_html = f'''  <h2>Nacionalni nevihtni potencial danes</h2>
+  <p>Današnja nevihtna karta še ni izdana (zadnja je z dne {seo.fmtd(storm["date"]) if storm.get("date") else "–"}).
   <a href="/nevihte/">Stanje in razlaga na strani Nevihte →</a></p>'''
         storm = None
     if storm:
-        storm_html = f'''  <h2>🌩 Nacionalni nevihtni potencial danes</h2>
+        storm_html = f'''  <h2>Nacionalni nevihtni potencial danes</h2>
   <p>Najvišja pričakovana ocena danes v Sloveniji: <b>{storm.get("national_score")} ({storm.get("national_level")})</b>,
-  okoli {storm.get("national_hour")} pri kraju {_esc(storm.get("national_place"))}.
-  Ocena je izpeljana iz CAPE, striga vetra in indeksov nestabilnosti — <a href="/nevihte/">celotna karta in razlaga →</a></p>'''
+  okoli {_esc(str(storm.get("national_hour")).replace(":", "."))} pri kraju {_esc(storm.get("national_place"))}.
+  Ocena je izpeljana iz CAPE, striženja vetra in indeksov nestabilnosti — <a href="/nevihte/">celotna karta in razlaga →</a></p>'''
 
     inner = f'''  <p class="post-meta">Veter, sunki in nevihtni potencial za naslednjih 24 ur — dopolnilo k požarnemu
   indeksu za presojo širjenja ognja in varnosti med intervencijo.</p>
-  <h2>🌬 Veter — Rečica ob Savinji</h2>
+  <h2>Veter: Rečica ob Savinji</h2>
+{graf}
   <table class="gf-tbl">
     <thead><tr><th>Čas</th><th>Hitrost</th><th>Sunki</th><th>Smer</th></tr></thead>
     <tbody>
@@ -573,11 +442,11 @@ def build_vreme_intervencije_page():
     </tbody>
   </table>
 {storm_html}
-  <h2>⚡ Strele in radar v živo</h2>
-  <p>Trenutne strele (Blitzortung) in radarska slika sta na voljo na <a href="/">naslovnici</a> (zavihek »Lovec na nevihte«).</p>'''
+  <h2>Strele in radar v živo</h2>
+  <p>Trenutne strele (Blitzortung) in radarska slika sta na voljo na <a href="/#tab-storm">naslovnici</a> (zavihek »Lovec na nevihte«).</p>'''
     return subpage_shell("vreme-intervencije", "Vreme za intervencije",
                           "Veter, sunki vetra in nacionalni nevihtni potencial za Rečico ob Savinji — "
-                          "podatki v pomoč gasilskim intervencijam.", inner)
+                          "podatki v pomoč gasilskim intervencijam.", inner, **vrh)
 
 
 # ── intervencija zdaj (GPS) ──────────────────────────────────────────────────
@@ -656,7 +525,7 @@ def build_intervencija_page(payload, arso_alerts, arso_ok, arso_checked_at):
         spd = h.get("wind_speed_10m") or []
         gust = h.get("wind_gusts_10m") or []
         wdir = h.get("wind_direction_10m") or []
-        now_iso = _dt.datetime.now().strftime("%Y-%m-%dT%H:00")
+        now_iso = okvir.zdaj_lj().strftime("%Y-%m-%dT%H:00")
         i = next((k for k, t in enumerate(times) if t >= now_iso), 0)
         precip3 = sum(v or 0 for v in precip[i:i + 3])
         body_html = f'''  <div class="gf-interv-body">
@@ -665,19 +534,19 @@ def build_intervencija_page(payload, arso_alerts, arso_ok, arso_checked_at):
         <div class="gf-compass-lbl">{_dir_label(wdir[i])} → {_dir_label((wdir[i] + 180) % 360)} · {spd[i]:.0f} km/h</div>
       </div>
       <div class="gf-interv-stats" id="gf-interv-stats">
-        <div class="gf-stat"><b>{temp[i]:.1f} °C</b><span>Temperatura</span></div>
-        <div class="gf-stat"><b>{rh[i]:.0f} %</b><span>Vlaga</span></div>
-        <div class="gf-stat"><b>{gust[i]:.0f} km/h</b><span>Sunki vetra</span></div>
-        <div class="gf-stat"><b>{precip3:.1f} mm</b><span>Padavine 3 h</span></div>
-        <div class="gf-stat"><b>{today_fwi:.1f}</b><span>FWI danes ({_esc(today_level)})</span></div>
-        <div class="gf-stat"><b>{today_isi:.1f}</b><span>ISI danes</span></div>
+        <div class="gf-stat"><b>{dec(temp[i])} °C</b><span>Temperatura</span></div>
+        <div class="gf-stat"><b>{rh[i]:.0f} %</b><span>Vlaga</span></div>
+        <div class="gf-stat"><b>{gust[i]:.0f} km/h</b><span>Sunki vetra</span></div>
+        <div class="gf-stat"><b>{dec(precip3)} mm</b><span>Padavine 3 h</span></div>
+        <div class="gf-stat"><b>{dec(today_fwi)}</b><span>FWI danes ({_esc(today_level)})</span></div>
+        <div class="gf-stat"><b>{dec(today_isi)}</b><span>ISI danes</span></div>
       </div>
     </div>'''
         shift = _detect_wind_shift_py(times, spd, gust, wdir, i)
         if shift:
             shift_html = f'''  <div class="gf-shift-warn" id="gf-interv-shift">
-      <b>⚠ MeteoGasilec kriterij: možen obrat vetra</b>
-      Ob {times[shift["j"]][11:16]} pričakovan obrat smeri za +{shift["degrees"]}°
+      <b>MeteoGasilec kriterij: možen obrat vetra</b>
+      Ob {ura(times[shift["j"]])} je pričakovan obrat smeri za +{shift["degrees"]}°
       ({_dir_label(wdir[shift["i"]])} → {_dir_label(wdir[shift["j"]])}),
       sunki {gust[shift["i"]]:.0f} → {gust[shift["j"]]:.0f} km/h.
       Ni uradno opozorilo ARSO.
@@ -694,35 +563,30 @@ def build_intervencija_page(payload, arso_alerts, arso_ok, arso_checked_at):
         for a in (arso_alerts if arso_ok else [])
     ])
     inner = f'''  <p class="post-meta">Hiter operativni pogled: dovoli lokacijo (GPS) in v nekaj sekundah dobiš veter,
-  morebiten obrat vetra in gumb za briefing. <span id="gf-fwi-note">Indeks FWI/ISI spodaj je izračunan za Rečico ob
-  Savinji.</span> Glej <a href="/meteogasilec/metodologija/">metodologijo</a>.</p>
-  <div class="gf-interv-card">
-    <div class="gf-interv-loc">
-      <b id="gf-interv-loc">📍 Rečica ob Savinji (privzeto)</b>
-      <button class="gf-btn" id="btn-gps" type="button">📍 Uporabi mojo lokacijo</button>
-    </div>
+  morebiten obrat vetra in besedilo za briefing.</p>
 {arso_widget_html(arso_alerts, arso_ok, arso_checked_at, compact=True)}
-    <div id="gf-interv-body">
-{body_html}
-    </div>
-    <div class="gf-terrain">
-      <h3 style="margin:.2rem 0 .5rem">🏔 Veter + teren</h3>
-      <div id="gf-interv-terrain"><p class="gf-note" style="margin:0 0 .5rem">Nalaganje terena …</p></div>
-    </div>
-    <div id="gf-interv-shift-wrap">
-{shift_html}
-    </div>
-    <p class="gf-note" id="gf-interv-note"></p>
-    <p class="gf-note"><a id="gf-interv-map" href="/meteogasilec/karta/" target="_blank" rel="noopener">🗺 Odpri operativno karto (hidranti, požarišča)</a></p>
-    <div class="gf-briefing">
-      <h2 style="margin-top:0">📋 Briefing</h2>
-      <pre id="gf-briefing-pre">Nalaganje…</pre>
-      <div class="gf-briefing-actions">
-        <button class="gf-btn secondary" id="btn-copy" type="button">📋 Kopiraj briefing</button>
-        <button class="gf-btn secondary" id="btn-share" type="button" hidden>📤 Deli</button>
-      </div>
-    </div>
+<!--ok-->  <h2>Vreme na mestu intervencije</h2>
+  <div class="gf-interv-loc">
+    <b id="gf-interv-loc">Rečica ob Savinji (privzeto)</b>
+    <button class="gf-btn" id="btn-gps" type="button">📍 Uporabi mojo lokacijo</button>
   </div>
+  <div id="gf-interv-body">
+{body_html}
+  </div>
+  <div id="gf-interv-shift-wrap">
+{shift_html}
+  </div>
+  <p class="gf-note" id="gf-interv-note" role="status"></p>
+  <p class="gf-note">Napoved Open-Meteo za to uro, ne meritev. <span id="gf-fwi-note">Indeksa FWI in ISI sta izračunana za Rečico ob Savinji.</span>
+  Glej <a href="/meteogasilec/metodologija/">metodologijo</a>. <a id="gf-interv-map" href="/meteogasilec/karta/" target="_blank" rel="noopener">Odpri operativno karto (hidranti, požarišča)</a></p>
+<!--ok-->  <h2>Veter in teren</h2>
+  <div id="gf-interv-terrain" style="min-height:8.5rem"><p class="gf-note" style="margin:0 0 .5rem">Nalaganje terena …</p></div>
+<!--ok--><div class="gf-briefing"><h2>Briefing</h2>
+  <pre id="gf-briefing-pre">Nalaganje …</pre>
+  <div class="gf-briefing-actions">
+    <button class="gf-btn secondary" id="btn-copy" type="button">Kopiraj briefing</button>
+    <button class="gf-btn secondary" id="btn-share" type="button" hidden>Deli</button>
+  </div></div>
   <script src="{asset_href("meteogasilec/gasilec.js")}"></script>
   <script>(function(){{
     var DEFAULT_LAT={fm.LAT!r}, DEFAULT_LON={fm.LON!r};
@@ -730,7 +594,8 @@ def build_intervencija_page(payload, arso_alerts, arso_ok, arso_checked_at):
     var currentFWI={{fwi:FWI_TODAY.fwi,level:FWI_TODAY.level,isi:FWI_TODAY.isi,isLocal:false}};
     var lastData=null;
     var lastArsoAlerts={arso_reserve_json};
-    function fmtHM(t){{return t?t.slice(11,16):'—';}}
+    function fmtHM(t){{return t?Gasilec.hm(t):'—';}}
+    var num=Gasilec.num;
     function refreshBriefingArso(){{
       if(lastData){{
         lastData.arsoAlerts=lastArsoAlerts;
@@ -743,12 +608,12 @@ def build_intervencija_page(payload, arso_alerts, arso_ok, arso_checked_at):
     function updateFwiDisplay(){{
       var fwiVal=document.getElementById('gf-fwi-val'),fwiLvl=document.getElementById('gf-fwi-lvl'),
           isiVal=document.getElementById('gf-isi-val'),note=document.getElementById('gf-fwi-note');
-      if(fwiVal)fwiVal.textContent=currentFWI.fwi.toFixed(1);
+      if(fwiVal)fwiVal.textContent=num(currentFWI.fwi,1);
       if(fwiLvl)fwiLvl.textContent='FWI danes ('+currentFWI.level+')'+(currentFWI.isLocal?' · tvoja lokacija':'');
-      if(isiVal)isiVal.textContent=currentFWI.isi.toFixed(1);
+      if(isiVal)isiVal.textContent=num(currentFWI.isi,1);
       if(note)note.textContent=currentFWI.isLocal
-        ?'Indeks FWI/ISI spodaj je izračunan za tvojo GPS lokacijo.'
-        :'Indeks FWI/ISI spodaj je izračunan za Rečico ob Savinji.';
+        ?'Indeksa FWI in ISI sta izračunana za tvojo GPS lokacijo.'
+        :'Indeksa FWI in ISI sta izračunana za Rečico ob Savinji.';
       if(lastData){{
         lastData.fwi=currentFWI.fwi;lastData.isi=currentFWI.isi;lastData.fwiLevel=currentFWI.level;
         document.getElementById('gf-briefing-pre').textContent=Gasilec.buildBriefing(lastData);
@@ -770,32 +635,33 @@ def build_intervencija_page(payload, arso_alerts, arso_ok, arso_checked_at):
       var h=json.hourly||{{}};
       var times=h.time||[],temp=h.temperature_2m||[],rh=h.relative_humidity_2m||[],
           precip=h.precipitation||[],spd=h.wind_speed_10m||[],gust=h.wind_gusts_10m||[],wdir=h.wind_direction_10m||[];
-      var nowIso=new Date().toISOString().slice(0,13)+':00';
+      // ure iz Open-Meteo so ljubljanske; toISOString() bi bil UTC, torej uro ali dve prezgodaj
+      var nowIso=new Date().toLocaleString('sv-SE',{{timeZone:'Europe/Ljubljana'}}).slice(0,13).replace(' ','T')+':00';
       var i=0;for(var k=0;k<times.length;k++){{if(times[k]>=nowIso){{i=k;break;}}}}
       var precip3=0;for(var p=i;p<Math.min(i+3,precip.length);p++){{precip3+=precip[p]||0;}}
-      document.getElementById('gf-interv-loc').textContent='📍 '+label;
+      document.getElementById('gf-interv-loc').textContent=label;
       document.getElementById('gf-interv-compass').innerHTML=
         Gasilec.windCompassSvg(wdir[i])+'<div class="gf-compass-lbl">'+Gasilec.dirLabel(wdir[i])+' → '+
         Gasilec.dirLabel((wdir[i]+180)%360)+' · '+Math.round(spd[i])+' km/h</div>';
       document.getElementById('gf-interv-stats').innerHTML=
-        '<div class="gf-stat"><b>'+temp[i].toFixed(1)+' °C</b><span>Temperatura</span></div>'
-        +'<div class="gf-stat"><b>'+Math.round(rh[i])+' %</b><span>Vlaga</span></div>'
-        +'<div class="gf-stat"><b>'+Math.round(gust[i])+' km/h</b><span>Sunki vetra</span></div>'
-        +'<div class="gf-stat"><b>'+precip3.toFixed(1)+' mm</b><span>Padavine 3 h</span></div>'
-        +'<div class="gf-stat"><b id="gf-fwi-val">'+currentFWI.fwi.toFixed(1)+'</b><span id="gf-fwi-lvl">FWI danes ('+currentFWI.level+')</span></div>'
-        +'<div class="gf-stat"><b id="gf-isi-val">'+currentFWI.isi.toFixed(1)+'</b><span>ISI danes</span></div>';
+        '<div class="gf-stat"><b>'+num(temp[i],1)+'\u00a0°C</b><span>Temperatura</span></div>'
+        +'<div class="gf-stat"><b>'+Math.round(rh[i])+'\u00a0%</b><span>Vlaga</span></div>'
+        +'<div class="gf-stat"><b>'+Math.round(gust[i])+'\u00a0km/h</b><span>Sunki vetra</span></div>'
+        +'<div class="gf-stat"><b>'+num(precip3,1)+'\u00a0mm</b><span>Padavine 3 h</span></div>'
+        +'<div class="gf-stat"><b id="gf-fwi-val">'+num(currentFWI.fwi,1)+'</b><span id="gf-fwi-lvl">FWI danes ('+currentFWI.level+')</span></div>'
+        +'<div class="gf-stat"><b id="gf-isi-val">'+num(currentFWI.isi,1)+'</b><span>ISI danes</span></div>';
       var shift=Gasilec.detectWindShift(times.slice(i),spd.slice(i),gust.slice(i),wdir.slice(i),{{horizonHours:12}});
       var shiftWrap=document.getElementById('gf-interv-shift-wrap');
       if(shift.detected){{
-        shiftWrap.innerHTML='<div class="gf-shift-warn"><b>⚠ MeteoGasilec kriterij: možen obrat vetra</b>'
-          +'Ob '+fmtHM(shift.toTime)+' pričakovan obrat smeri za +'+shift.degrees+'° ('
+        shiftWrap.innerHTML='<div class="gf-shift-warn"><b>MeteoGasilec kriterij: možen obrat vetra</b>'
+          +'Ob '+fmtHM(shift.toTime)+' je pričakovan obrat smeri za +'+shift.degrees+'° ('
           +Gasilec.dirLabel(shift.fromDir)+' → '+Gasilec.dirLabel(shift.toDir)+'), sunki '
           +Math.round(shift.gustBefore)+' → '+Math.round(shift.gustAfter)+' km/h. Ni uradno opozorilo ARSO.</div>';
       }}else{{
         shiftWrap.innerHTML='';
       }}
       lastData={{
-        timeLabel:new Date().toLocaleTimeString('sl',{{hour:'2-digit',minute:'2-digit'}}),
+        timeLabel:fmtHM(new Date().toLocaleString('sv-SE',{{timeZone:'Europe/Ljubljana'}})),
         placeLabel:label, temp:temp[i], rh:rh[i], windSpeed:spd[i], windGust:gust[i],
         windFromDeg:wdir[i], precip3h:precip3, fwi:currentFWI.fwi, fwiLevel:currentFWI.level,
         isi:currentFWI.isi, shift:shift.detected?shift:null, arsoAlerts:lastArsoAlerts,
@@ -850,7 +716,7 @@ def build_intervencija_page(payload, arso_alerts, arso_ok, arso_checked_at):
   }})();</script>'''
     return subpage_shell("intervencija", "Intervencija zdaj",
                           "Hiter operativni pogled za gasilske intervencije: veter po GPS lokaciji, samodejni "
-                          "detektor obrata vetra in gumb za kopiranje briefinga.", inner)
+                          "detektor obrata vetra in gumb za kopiranje briefinga.", inner, levo=(0, 1))
 
 
 # ── operativna karta (hidranti + FIRMS) ─────────────────────────────────────
@@ -886,7 +752,7 @@ def build_karta_page():
 
     if nearest:
         rows = "\n".join(
-            f'<tr><td>{it["_dist"]:.1f} km</td><td>{_esc(it["label"])}</td>'
+            f'<tr><td>{dec(it["_dist"])} km</td><td>{_esc(it["label"])}</td>'
             f'<td>{_STATUS_DOT.get(it["status"], "🟡")} {_esc(_STATUS_LABEL.get(it["status"], "samo OSM"))}</td></tr>'
             for it in nearest
         )
@@ -905,14 +771,15 @@ def build_karta_page():
     inner = f'''  <p class="post-meta">Hidranti in odvzemna mesta (OpenStreetMap, Zgornja Savinjska dolina) ter zaznana
   požarišča (NASA FIRMS) na eni interaktivni karti. Prikaz je informativen — za dostop z vozilom vedno preveri stanje
   na terenu.</p>
+<!--ok:siroko-->  <h2>Karta</h2>
   <div class="gf-map-layers">
-    <label><input type="checkbox" id="gf-layer-hydrants" checked> 💧 Hidranti in odvzemna mesta</label>
-    <label><input type="checkbox" id="gf-layer-firms"> 🛰 Požarišča (FIRMS)</label>
+    <label><input type="checkbox" id="gf-layer-hydrants" checked> Hidranti in odvzemna mesta</label>
+    <label><input type="checkbox" id="gf-layer-firms"> Požarišča (FIRMS)</label>
     <button class="gf-btn" id="btn-gps" type="button">📍 Uporabi mojo lokacijo</button>
   </div>
   <div id="gf-map"></div>
   <p class="gf-note" id="gf-map-note"></p>
-  <h2>💧 Najbližji hidranti (od Rečice ob Savinji)</h2>
+  <h2>Najbližji hidranti (od Rečice ob Savinji)</h2>
 {table_html}
   <p class="gf-note">Vir: prispevki <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>,
   osveženo dnevno. Status 🟡 »samo OSM« pomeni, da podatka ni potrdilo lokalno gasilsko društvo — pred zanašanjem nanj
@@ -921,7 +788,8 @@ def build_karta_page():
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script>(function(){{
     if(typeof L==='undefined'){{
-      document.getElementById('gf-map-note').textContent='Interaktivna karta trenutno ni na voljo — glej seznam spodaj.';
+      document.getElementById('gf-map').style.display='none';
+      document.getElementById('gf-map-note').textContent='Interaktivna karta trenutno ni na voljo, glej seznam spodaj.';
       return;
     }}
     var HYDRANTS={hydrants_json};
@@ -939,7 +807,7 @@ def build_karta_page():
     }}).addTo(map);
 
     var userMarker=L.marker([startLat,startLon],{{title:'Lokacija'}}).addTo(map)
-      .bindPopup(isFinite(qLat)?'📍 Izbrana lokacija':'📍 Rečica ob Savinji (privzeto)');
+      .bindPopup(isFinite(qLat)?'Izbrana lokacija':'Rečica ob Savinji (privzeto)');
 
     var hydrantLayer=L.layerGroup().addTo(map);
     HYDRANTS.forEach(function(it){{
@@ -963,7 +831,7 @@ def build_karta_page():
       d.fires.forEach(function(it){{
         if(it.lat==null||it.lon==null)return;
         var m=L.circleMarker([it.lat,it.lon],{{radius:6,color:'#fff',weight:1.5,fillColor:'#dc2626',fillOpacity:.85}});
-        m.bindPopup('<b>🛰 Satelitska toplotna anomalija</b><br>'+(it.date||'')+' '+(it.time||'')+' UTC<br>Zaupanje: '+(it.conf||'—'));
+        m.bindPopup('<b>Satelitska toplotna anomalija</b><br>'+(it.date||'')+' '+(it.time||'')+' UTC<br>Zaupanje: '+(it.conf||'—'));
         firmsLayer.addLayer(m);
       }});
     }}).catch(function(){{}});
@@ -983,7 +851,7 @@ def build_karta_page():
         note.textContent='';
         var lat=pos.coords.latitude,lon=pos.coords.longitude;
         map.setView([lat,lon],14);
-        userMarker.setLatLng([lat,lon]).bindPopup('📍 Tvoja lokacija').openPopup();
+        userMarker.setLatLng([lat,lon]).bindPopup('Tvoja lokacija').openPopup();
       }},function(){{
         note.textContent='Lokacija ni na voljo (zavrnjeno ali napaka).';
       }},{{enableHighAccuracy:true,timeout:10000}});
@@ -991,10 +859,11 @@ def build_karta_page():
   }})();</script>'''
     leaflet_css = ('<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" '
                    'integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">'
-                   '<style>#gf-map{height:420px;border-radius:1rem;overflow:hidden;margin:.8rem 0;'
+                   '<style>#gf-map{height:min(66vh,560px);min-height:340px;border-radius:var(--r-md);overflow:hidden;margin:.8rem 0 0;'
                    'border:1px solid var(--card-border)}.gf-map-layers{display:flex;flex-wrap:wrap;gap:.8rem 1.2rem;'
-                   'align-items:center;font-size:.85rem;margin:.6rem 0}.gf-map-layers label{display:flex;'
-                   'align-items:center;gap:.35rem;cursor:pointer}</style>')
+                   'align-items:center;font-size:.9375rem;margin:.6rem 0}.gf-map-layers label{display:flex;'
+                   'align-items:center;gap:.5rem;min-height:32px;cursor:pointer}.gf-map-layers input{width:20px;height:20px;accent-color:var(--blue)}'
+                   '.gf-map-layers .gf-btn{margin-left:auto}</style>')
     return subpage_shell("karta", "Operativna karta",
                           "Hidranti, odvzemna mesta in zaznana požarišča (NASA FIRMS) na eni interaktivni karti za "
                           "Zgornjo Savinjsko dolino.", inner, extra_head=leaflet_css)
@@ -1004,29 +873,26 @@ def build_karta_page():
 
 KALKULATOR_HTML = '''  <p class="post-meta">Trije neodvisni hitri izračuni. Vpiši vrednosti — rezultat se izračuna sproti,
   brez gumba. Uporabljaj skupaj s preverjenimi parametri svoje opreme, ne kot edini vir za odločanje.</p>
-  <div class="gf-interv-card">
-    <h2 style="margin-top:0">🚒 Čas praznjenja cisterne</h2>
+<!--ok--><div><h2>Čas praznjenja cisterne</h2>
     <div class="gf-calc-row">
       <label>Voda v cisterni (L) <input type="number" id="c-vol" value="5000" min="0"></label>
       <label>Skupni pretok (L/min) <input type="number" id="c-flow" value="400" min="1"></label>
     </div>
-    <p class="gf-calc-result" id="c-time-out">⏱ —</p>
+    <p class="gf-calc-result" id="c-time-out" role="status">—</p>
   </div>
-  <div class="gf-interv-card">
-    <h2 style="margin-top:0">🧯 Penilo</h2>
+<!--ok--><div><h2>Penilo</h2>
     <div class="gf-calc-row">
       <label>Voda (L) <input type="number" id="f-vol" value="4000" min="0"></label>
       <label>Koncentracija (%) <input type="number" id="f-conc" value="3" min="0" max="100" step="0.5"></label>
     </div>
-    <p class="gf-calc-result" id="f-out">🧯 —</p>
+    <p class="gf-calc-result" id="f-out" role="status">—</p>
   </div>
-  <div class="gf-interv-card">
-    <h2 style="margin-top:0">⬆ Statični tlak (višinska razlika)</h2>
+<!--ok--><div><h2>Statični tlak (višinska razlika)</h2>
     <div class="gf-calc-row">
       <label>Črpalka (m n.v.) <input type="number" id="h-pump" value="460"></label>
       <label>Ročnik (m n.v.) <input type="number" id="h-nozzle" value="530"></label>
     </div>
-    <p class="gf-calc-result" id="h-out">⬆ —</p>
+    <p class="gf-calc-result" id="h-out" role="status">—</p>
     <p class="gf-note">Približen izračun (0,0981 bar na vsak meter višinske razlike) — brez upoštevanja izgub v cevovodu.</p>
   </div>
   <script>(function(){
@@ -1038,19 +904,19 @@ KALKULATOR_HTML = '''  <p class="post-meta">Trije neodvisni hitri izračuni. Vpi
     }
     function calcCisterna(){
       var vol=num('c-vol'),flow=num('c-flow');
-      document.getElementById('c-time-out').textContent='⏱ '+(flow>0?fmtTime(vol/flow):'—');
+      document.getElementById('c-time-out').textContent=(flow>0?fmtTime(vol/flow):'—');
     }
     function calcPenilo(){
       var vol=num('f-vol'),conc=num('f-conc');
       var foam=vol*conc/100;
-      document.getElementById('f-out').textContent='🧯 '+foam.toFixed(0)+' L penila (na '+vol.toFixed(0)+' L vode)';
+      document.getElementById('f-out').textContent=foam.toFixed(0)+' L penila (na '+vol.toFixed(0)+' L vode)';
     }
     function calcVisina(){
       var pump=num('h-pump'),nozzle=num('h-nozzle');
       var dh=nozzle-pump;
       var bar=Math.abs(dh)*0.0981;
-      var smer=dh>0?'izguba (ročnik višje)':dh<0?'pridobitev (ročnik nižje)':'brez razlike';
-      document.getElementById('h-out').textContent='⬆ Δh='+dh.toFixed(0)+' m → '+bar.toFixed(2)+' bar ('+smer+')';
+      var smer=dh>0?'izguba, ročnik višje':dh<0?'pridobitev, ročnik nižje':'brez razlike';
+      document.getElementById('h-out').textContent='Δh = '+dh.toFixed(0).replace('-','−')+' m → '+bar.toFixed(2).replace('.',',')+' bar ('+smer+')';
     }
     ['c-vol','c-flow'].forEach(function(id){document.getElementById(id).addEventListener('input',calcCisterna);});
     ['f-vol','f-conc'].forEach(function(id){document.getElementById(id).addEventListener('input',calcPenilo);});
@@ -1062,7 +928,7 @@ KALKULATOR_HTML = '''  <p class="post-meta">Trije neodvisni hitri izračuni. Vpi
 def build_kalkulator_page():
     return subpage_shell("kalkulator", "Gasilski kalkulator",
                           "Čas praznjenja cisterne, potrebno penilo in statični tlak iz višinske razlike — trije "
-                          "hitri izračuni za gasilske intervencije.", KALKULATOR_HTML)
+                          "hitri izračuni za gasilske intervencije.", KALKULATOR_HTML, levo=2)
 
 
 # ── vodotoki (ARSO hidro postaje) ────────────────────────────────────────────
@@ -1072,12 +938,6 @@ def build_kalkulator_page():
 # poplav) ostaja na /vodostaj-savinje/, ta stran je samo strnjen prikaz v
 # MeteoGasilec kontekstu.
 
-# Barva čipa po resnosti iz station_level() (0–3) — ne po besedilu oznake:
-# to se med postajami razlikuje (ARSO-jeva lastna oznaka pretoka, npr. »mali
-# pretok«) in bi ga ujemanje po nizu zgrešilo.
-_STATION_LEVEL_COLOR = ["#22c55e", "#eab308", "#f97316", "#ef4444"]
-
-
 def build_vodotoki_page():
     try:
         stations = vod.fetch_arso_stations()[:3]
@@ -1085,79 +945,71 @@ def build_vodotoki_page():
         print(f"  ⚠ vodotoki: {e}", file=sys.stderr)
         stations = []
 
+    plos = ""
     if stations:
         cards = []
         for s in stations:
-            status = vod.station_status(s["pretok"], s)
             lvl = vod.station_level(s["pretok"], s)
-            col = _STATION_LEVEL_COLOR[lvl] if lvl is not None else "#94a3b8"
-            cards.append(f'''    <div class="gf-station-card">
-      <h3>{_esc(s["name"])}</h3>
-      <div class="gf-station-stats">
-        <div><b>{seo.num(s["vodostaj"], 0) if s["vodostaj"] is not None else "—"} cm</b><span>Vodostaj</span></div>
-        <div><b>{seo.num(s["pretok"], 1) if s["pretok"] is not None else "—"} m³/s</b><span>Pretok</span></div>
-      </div>
-      <span class="gf-status-chip" style="background:{col}22;color:{col};border:1px solid {col}66">{_esc(status)}</span>
-    </div>''')
-        table_html = '  <div class="gf-station-grid">\n' + "\n".join(cards) + '\n  </div>'
+            cards.append(okvir.ploscica("waves", "--blue", f'<h2>{_esc(s["name"].replace(" - ", " – "))}</h2>', seo.num(s["pretok"], 1) if s["pretok"] is not None else "—", "m³/s",
+                                        f'Vodostaj {seo.num(s["vodostaj"], 0) if s["vodostaj"] is not None else "—"} cm<br>'
+                                        f'<span class="gf-status-chip"><i class="ok-pika" style="--c:var({"--muted" if lvl is None else f"--s{lvl}"})"></i>{_esc(vod.station_status(s["pretok"], s))}</span>'))
+        plos = okvir.kartice(*cards, razred="po3")
+        table_html = "<p>Pretok in vodostaj zgoraj sta zadnji meritvi ARSO.</p>"
     else:
         table_html = '<p class="gf-note">Postaje ARSO trenutno niso dosegljive.</p>'
 
     inner = f'''  <p class="post-meta">Najbližje merilne postaje ARSO ob Savinji — orientacija pri presoji vodnih virov
   med intervencijo.</p>
-{table_html}
-  <p class="gf-note"><b>Vodostaj postaje ne pove, ali je vodotok dostopen z vozilom</b> — pove le, koliko vode teče
+<!--ok-->{table_html}
+  <p><b>Vodostaj postaje ne pove, ali je vodotok dostopen z vozilom</b> — pove le, koliko vode teče
   mimo merilne točke. Za dejanski dostop (breg, globina, pretok na odjemnem mestu) vedno preveri stanje na terenu.
-  »Povečan«/»opozorilo«/»alarm« so orientacijski pragovi (postaja Letuš), ne uradna klasifikacija ARSO/URSZR.</p>
+  »Povečano«, »Opozorilo« in »Alarm« so orientacijski pragovi (postaja Letuš), ne uradna klasifikacija ARSO/URSZR.</p>
   <p class="gf-note">Vir meritev: Agencija Republike Slovenije za okolje (<a href="https://www.arso.gov.si/vode/podatki/" target="_blank" rel="noopener">ARSO</a>).</p>
   <p class="gf-note">Polna slika — 7-dnevna napoved pretoka (GloFAS) in zgodovina poplav Savinje — je na
   <a href="/vodostaj-savinje/">strani Vodostaj Savinje</a>.</p>'''
     return subpage_shell("vodotoki", "Vodotoki",
                           "Najbližje merilne postaje ARSO ob Savinji — vodostaj, pretok in orientacijska ocena "
-                          "stanja za gasilske intervencije v Zgornji Savinjski dolini.", inner)
+                          "stanja za gasilske intervencije v Zgornji Savinjski dolini.", inner, ploscice=plos)
 
 
-# level -> (emoji, banner besedilo). Isti FWI_LEVELS imena kot povsod drugod
+# level -> (stavek,). Isti FWI_LEVELS imena kot povsod drugod
 # na strani (gasilec_model.FWI_LEVELS) — ne nov razred stopenj.
 _NASVETI_STATUS = {
-    "Nizka": ("✅", "Danes ni posebnih omejitev za kurjenje v naravi."),
-    "Zmerna": ("✅", "Danes ni posebnih omejitev za kurjenje v naravi — bodi previden."),
-    "Visoka": ("⚠️", "Kurjenje danes odsvetovano — preveri morebitne lokalne odloke."),
-    "Zelo visoka": ("🚫", "Kurjenje danes močno odsvetovano — možna prepoved z odlokom občine/URSZR."),
-    "Ekstremna": ("🚫", "Kurjenje danes močno odsvetovano — možna prepoved z odlokom občine/URSZR."),
+    "Nizka": ("Danes ni posebnih omejitev za kurjenje v naravi.",),
+    "Zmerna": ("Danes ni posebnih omejitev za kurjenje v naravi — bodi previden.",),
+    "Visoka": ("Kurjenje danes odsvetovano — preveri morebitne lokalne odloke.",),
+    "Zelo visoka": ("Kurjenje danes močno odsvetovano — možna prepoved z odlokom občine/URSZR.",),
+    "Ekstremna": ("Kurjenje danes močno odsvetovano — možna prepoved z odlokom občine/URSZR.",),
 }
 
 _NASVETI_TIPS = [
-    (_FI_CIGARETTE, "#f59e0b", "Ne odmetavaj ogorkov", "Cigaretni ogorki v suhi travi ali stelji so pogost vzrok vžiga — vedno v pepelnik ali vodo."),
-    (_FI_WATCHFIRE, "#ef4444", "Nadzoruj in pogasi", "Kres oz. ogenj v naravi vedno nadzoruj in ga po končanem kurjenju temeljito pogasi, tudi žerjavico."),
-    (_FI_VETER, "#22d3ee", "Pazi na veter", 'Ob sunkih vetra (glej <a href="/meteogasilec/vreme-intervencije/">vreme za intervencije</a>) se ogenj širi bistveno hitreje in nepredvidljivo.'),
+    (_FI_CIGARETTE, "--amber", "Ne odmetavaj ogorkov", "Cigaretni ogorki v suhi travi ali stelji so pogost vzrok vžiga — vedno v pepelnik ali vodo."),
+    (_FI_WATCHFIRE, "--red", "Nadzoruj in pogasi", "Kres oz. ogenj v naravi vedno nadzoruj in ga po končanem kurjenju temeljito pogasi, tudi žerjavico."),
+    (_FI_VETER, "--cyan", "Pazi na veter", 'Ob sunkih vetra (glej <a href="/meteogasilec/vreme-intervencije/">vreme za intervencije</a>) se ogenj širi bistveno hitreje in nepredvidljivo.'),
 ]
 
 _NASVETI_CONTACTS = [
-    (_FI_PHONE, "#ef4444", "tel:112", "112", "Enotna evropska številka za klic v sili"),
-    (_FI_SHIELD, "#84cc16", "https://gasilec.net/", "Gasilska zveza Slovenije", "gasilec.net"),
-    (_FI_SHIELD, "#0ea5e9", "https://www.gov.si/drzavni-organi/organi-v-sestavi/uprava-za-zascito-in-resevanje/",
+    (_FI_PHONE, "--red", "tel:112", "112", "Enotna evropska številka za klic v sili"),
+    (_FI_SHIELD, "--green", "https://gasilec.net/", "Gasilska zveza Slovenije", "gasilec.net"),
+    (_FI_SHIELD, "--blue", "https://www.gov.si/drzavni-organi/organi-v-sestavi/uprava-za-zascito-in-resevanje/",
      "URSZR", "Uprava RS za zaščito in reševanje"),
-    (_FI_OGROZENOST, "#f59e0b", "https://meteo.arso.gov.si/met/sl/agromet/", "ARSO",
+    (_FI_OGROZENOST, "--amber", "https://meteo.arso.gov.si/met/sl/agromet/", "ARSO",
      "Uradni indeks požarne ogroženosti"),
 ]
 
 
 def build_nasveti_page(payload):
     today_level = payload["level"]
-    today_color = next((d["color"] for d in payload["days"] if d["date"] == payload["date"]), "#84cc16")
-    emoji, msg = _NASVETI_STATUS.get(today_level, ("ℹ️", "Preveri trenutno požarno ogroženost zgoraj."))
-    banner = (f'  <div class="gf-status-banner" style="background:{today_color}22;border:1px solid {today_color}66">'
-              f'<span class="emoji">{emoji}</span><span>{_esc(msg)} (FWI danes: {_esc(today_level)})</span></div>')
+    (msg,) = _NASVETI_STATUS.get(today_level, ("Preveri trenutno požarno ogroženost na MeteoGasilcu.",))
 
     tips_html = "\n".join(
-        f'    <div class="gf-tip-card" style="--fa:{accent};--fa-soft:{_rgba(accent, ".16")}">'
+        f'    <div class="gf-tip-card" style="--fa:var({accent})">'
         f'<span class="gf-tip-ic">{icon}</span><div><b>{_esc(title)}</b><p>{text}</p></div></div>'
         for icon, accent, title, text in _NASVETI_TIPS
     )
 
     contacts_html = "\n".join(
-        f'    <a class="gf-contact-card" href="{href}" style="--fa:{accent};--fa-soft:{_rgba(accent, ".16")}" '
+        f'    <a class="gf-contact-card" href="{href}" style="--fa:var({accent})" '
         + ('target="_blank" rel="noopener nofollow"' if href.startswith("http") else "")
         + f'><span class="gf-contact-ic">{icon}</span><span><b>{_esc(label)}</b><span>{_esc(sub)}</span></span></a>'
         for icon, accent, href, label, sub in _NASVETI_CONTACTS
@@ -1165,21 +1017,21 @@ def build_nasveti_page(payload):
 
     inner = f'''  <p class="post-meta">Kratek povzetek pravil in kontaktov — ne nadomešča uradnih navodil URSZR ali
   lokalnega gasilskega poveljstva.</p>
-{banner}
-  <h2>🔥 Kurjenje v naravi</h2>
-  <p>Kurjenje v naravnem okolju je ob visoki in zelo visoki požarni ogroženosti (glej banner zgoraj) močno
+  <h2>Kurjenje v naravi</h2>
+  <p>Kurjenje v naravnem okolju je ob visoki in zelo visoki požarni ogroženosti (današnja je na vrhu strani) močno
   odsvetovano, ob razglašeni povečani požarni ogroženosti pa je ponekod prepovedano z odlokom občine ali uprave za
   zaščito in reševanje. Pred kurjenjem vedno preveri trenutno stanje in morebitne lokalne omejitve.</p>
   <div class="gf-tip-grid">
 {tips_html}
   </div>
-  <h2>📞 Kontakti</h2>
+  <h2>Kontakti</h2>
   <div class="gf-contact-grid">
 {contacts_html}
   </div>'''
     return subpage_shell("nasveti", "Nasveti in kontakti",
                           "Kurjenje v naravi, kdaj je odsvetovano ali prepovedano, in kontakti ob požaru v naravi.",
-                          inner)
+                          inner, velika=(today_level, ""), kaj="Požarna ogroženost danes, naš izračun",
+                          cipi=[(f'FWI {dec(payload["fwi"])}', f"--s{FWI_S[today_level]}"), ("Ni uradna ocena", None)], odgovor=_esc(msg), merilo=fwi_merilo(payload["fwi"]))
 
 
 # (oznaka, ključ v payload["days"] vnosu, kratek opis) — vrstni red je vrstni
@@ -1197,13 +1049,13 @@ _METODOLOGIJA_COMPONENTS = [
 def build_metodologija_page(payload):
     today = next((d for d in payload["days"] if d["date"] == payload["date"]), {}) or {}
     cards_html = "\n".join(
-        f'    <div class="gf-component-card"><b>{today[key]}</b><span>{label}</span></div>'
-        for label, key, _sub in _METODOLOGIJA_COMPONENTS if today.get(key) is not None
+        f'<tr><th>{label}</th><td>{str(today[key]).replace(".", ",")}</td><td>{sub}</td></tr>'
+        for label, key, sub in _METODOLOGIJA_COMPONENTS if today.get(key) is not None
     )
-    components_html = f'''  <h3 style="margin:1.2rem 0 .3rem">Današnje vrednosti (Rečica ob Savinji)</h3>
-  <div class="gf-component-grid">
+    components_html = f'''  <h2>Današnje vrednosti (Rečica ob Savinji)</h2>
+  <table class="gf-tbl"><tbody>
 {cards_html}
-  </div>''' if cards_html else ""
+  </tbody></table>''' if cards_html else ""
 
     # 27. 10. 2026 (GEO): »kako izračunam FWI« je bilo vprašanje, na katerega AI asistenti navajajo samo
     # NRCan. Primer je izračunan z isto funkcijo kot stran (calc_one_day_fwi), ne vtipkan.
@@ -1236,9 +1088,9 @@ def build_metodologija_page(payload):
   <h3>Izračunan primer (izmišljen vroč, suh dan v juliju, ne meritev)</h3>
   <p>Vhod: včerajšnje kode FFMC {ex_prev["ffmc"]:.0f}, DMC {ex_prev["dmc"]:.0f}, DC {ex_prev["dc"]:.0f}; danes
   {ex_in["T"]:.0f} °C, najnižja relativna vlažnost {ex_in["H"]:.0f} %, veter {ex_in["W"]:.0f} km/h, padavine {ex_in["r"]:.0f} mm, mesec julij.</p>
-  <div class="table-scroll" tabindex="0"><table class="data-table">
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Izračunan primer FWI"><table class="data-table">
     <thead><tr><th>FFMC</th><th>DMC</th><th>DC</th><th>ISI</th><th>BUI</th><th>FWI</th><th>Stopnja</th></tr></thead>
-    <tbody><tr><td>{ex["ffmc"]:.1f}</td><td>{ex["dmc"]:.1f}</td><td>{ex["dc"]:.1f}</td><td>{ex["isi"]:.1f}</td><td>{ex["bui"]:.1f}</td><td>{ex["fwi"]:.1f}</td><td>{ex_label}</td></tr></tbody>
+    <tbody><tr><td>{dec(ex["ffmc"])}</td><td>{dec(ex["dmc"])}</td><td>{dec(ex["dc"])}</td><td>{dec(ex["isi"])}</td><td>{dec(ex["bui"])}</td><td>{dec(ex["fwi"])}</td><td>{ex_label}</td></tr></tbody>
   </table></div>
   <p class="muted-note">Naša izvedba uporablja dnevni najvišji veter in najnižjo relativno vlažnost iz napovedi Open-Meteo, standardni
   kanadski postopek pa opoldanska opazovanja; vrednosti zato niso neposredno primerljive z uradnimi indeksi. Enaka koda v Pythonu in JavaScriptu
@@ -1247,7 +1099,7 @@ def build_metodologija_page(payload):
 
     inner = f'''  <p class="post-meta">MeteoGasilec ni uradna napoved ARSO ali URSZR. Je dodatna, samostojno izračunana
   ocena, namenjena orientaciji — pri odločanju vedno velja uradna ocena in odlok pristojnega organa.</p>
-  <h2>🧮 Kanadski Fire Weather Index (FWI)</h2>
+  <h2>Kanadski Fire Weather Index (FWI)</h2>
   <p>FWI je mednarodno uveljavljena metodologija (Van Wagner, kanadski gozdarski sistem), ki jo za Evropo uporablja
   tudi EFFIS/GWIS (evropski/globalni sistem za spremljanje požarov). Sestavljajo ga trije vlažnostni indeksi in trije
   izpeljani indeksi, ki se dan za dnem gradijo drug na drugem:</p>
@@ -1272,7 +1124,9 @@ def build_metodologija_page(payload):
   </ul>
 {steps_html}
   <h2>Pogosta vprašanja</h2>
-{faq_vis}'''
+  <div class="faq">
+{faq_vis}
+  </div>'''
     return subpage_shell("metodologija", "Metodologija",
                           "Kako izračunam FWI: postopek v šestih korakih z izračunanim primerom in kaj indeks ni.",
                           inner, extra_head=seo.faq_schema(faq_qa))
@@ -1304,7 +1158,7 @@ def main():
     except Exception as e:  # Worker je lahko nedosegljiv iz katerega koli razloga
         print(f"  ⚠ ARSO opozorila: {e}", file=sys.stderr)
         arso_alerts, arso_ok = [], False
-    arso_checked_at = f"{_dt.datetime.now():%-d. %-m. ob %H:%M}"
+    arso_checked_at = f"{okvir.zdaj_lj():%-d. %-m. %Y ob %-H.%M}"
 
     build_intervencija_page(payload, arso_alerts, arso_ok, arso_checked_at)
     build_karta_page()
@@ -1328,30 +1182,42 @@ def main():
          "Satelitsko zaznane toplotne anomalije zadnjih dni, ne nujno potrjeni gozdni požari — glej opombo "
          "ob karti zgoraj."),
     ]
-    faq_html = "\n".join(f'  <p><b>{q}</b><br>{a}</p>' for q, a in qa)
+    faq_html = '  <div class="faq">\n' + "\n".join(f"    <details><summary>{q}</summary><p>{a}</p></details>" for q, a in qa) + "\n  </div>"
 
-    body = f'''{BRAND_SWAP}
-{seo.stn_badge()}
-  <h1 class="page-title">MeteoGasilec — požarna ogroženost, Rečica ob Savinji</h1>
-  <p class="post-meta">Uradna opozorila ARSO in lokalni indeks FWI za Rečico ob Savinji · osvežuje se dnevno ·
-  {TODAY.isoformat()}</p>
-{arso_widget_html(arso_alerts, arso_ok, arso_checked_at)}
+    d7 = [x for x in payload["days"] if x["date"] > payload["date"]]
+    mx = max(d7, key=lambda x: x["fwi"]) if d7 else None
+    danes = next(x for x in payload["days"] if x["date"] == payload["date"])
+    plos = okvir.kartice(
+        okvir.ploscica("flame", "--red", "Indeks FWI danes", dec(payload["fwi"]), "", f'{_esc(payload["level"])} ogroženost, naš izračun'),
+        okvir.ploscica("trending-up", "--amber", "Najvišji FWI, naslednji dnevi", dec(mx["fwi"]) if mx else "—", "", f'{seo.fmtd(mx["date"])}: {_esc(mx["level"]).lower()}' if mx else ""),
+        okvir.ploscica("wind", "--cyan", "Hitrost širjenja (ISI)", dec(danes["isi"]), "", "danes, iz vetra in vlage stelje"),
+        okvir.ploscica("leaf", "--green", "Razpoložljivo gorivo (BUI)", dec(danes["bui"], 0), "", "danes, iz globljih plasti stelje"))
+    v, enota = arso_stanje(arso_alerts, arso_ok)
+    levo = ('<p class="ok-kaj">Uradna opozorila ARSO, severovzhodna Slovenija</p>'
+            f'<div class="ok-velika{"" if enota else " b"}" id="gf-arso-velika">{v}{f"<small>{enota}</small>" if enota else ""}</div>'
+            f'<div class="ok-cipi"><span class="ok-cip"><span id="gf-arso-cas">{"Preverjeno " + arso_checked_at if arso_ok else "Vir ARSO ni dosegljiv"}</span></span></div>')
+    desno = (f'<p class="ok-odg">Požarni indeks FWI je danes <b>{dec(payload["fwi"])}</b>, {_esc(payload["level"]).lower()} ogroženost. To je naš izračun, ne uradna ocena.</p>'
+             + fwi_merilo(payload["fwi"]) + '<a class="gf-btn" href="/meteogasilec/intervencija/">' + okvir.ikona("map-pin") + 'Intervencija zdaj</a>')
+    drob = seo.crumbs_html([("Meteorec", "/"), ("MeteoGasilec", None)])
+    vsebina = f'''{arso_widget_html(arso_alerts, arso_ok, arso_checked_at)}
+{firms_widget_html()}
 {build_hero(payload)}
-{interv_banner_html()}
+{feature_cards_html()}
+  <h2 id="faq">Pogosta vprašanja</h2>
+{faq_html}
+  <p class="muted-note">Uradna opozorila ARSO in lokalni indeks FWI za Rečico ob Savinji · osvežuje se dnevno · {seo.fmtd(TODAY.isoformat())}</p>'''
+    body = okvir.brez_emoji(okvir.vrh_dela(drob, "MeteoGasilec — požarna ogroženost, Rečica ob Savinji", levo, desno) + "\n" + plos + "\n" + okvir.razdelki(vsebina, levo=(0, 1))) + f'''
   <script src="{asset_href("meteogasilec/gasilec.js")}"></script>
   <script>(function(){{
+    if(!window.Gasilec)return;
     var el=document.getElementById('gf-fresh');
-    if(el&&window.Gasilec)Gasilec.renderFreshness(el,el.closest('.gf-hero').dataset.generated,{{greenH:26,yellowH:50}});
-    if(window.Gasilec)Gasilec.renderArsoWidget(document.getElementById('gf-arso-body'));
-  }})();</script>
-{feature_cards_html()}
-{firms_widget_html()}
-  <h2 id="faq">Pogosta vprašanja</h2>
-{faq_html}'''
+    if(el)Gasilec.renderFreshness(el,el.dataset.generated,{{greenH:26,yellowH:50}});
+    Gasilec.renderArsoWidget(document.getElementById('gf-arso-body'));
+  }})();</script>'''
 
     url = "/meteogasilec/"
     title = "MeteoGasilec — požarna ogroženost, Rečica ob Savinji"
-    desc = (f"Indeks požarne ogroženosti FWI danes: {payload['fwi']} ({payload['level']}). Veter za intervencije, "
+    desc = (f"Indeks požarne ogroženosti FWI danes: {dec(payload['fwi'])} ({payload['level']}). Veter za intervencije, "
             f"aktivna opozorila ARSO in zaznana požarišča NASA FIRMS za Rečico ob Savinji.")
     schema = "\n".join([
         seo.webpage_schema(url, title, desc),
@@ -1359,7 +1225,7 @@ def main():
         seo.faq_schema(qa),
     ])
     head_extras = schema + "\n" + PAGE_CSS
-    html = seo.page_shell(title, desc, url, head_extras, body)
+    html = seo.page_shell(title, desc, url, head_extras, body, okvir="okolje", znamka="gasilec")
     seo.write_page("meteogasilec/index.html", html, force=True)
     print(f"  → meteogasilec/index.html (FWI {payload['fwi']}, {payload['level']}) + 7 podstrani")
 

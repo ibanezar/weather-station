@@ -32,7 +32,8 @@ Usage:
 import html, json, os, sys, urllib.error, urllib.parse, urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import generate_seo_pages as seo  # noqa: E402 — shared template helpers
+import generate_seo_pages as seo  # noqa: E402
+import okvir  # noqa: E402 — shared template helpers
 
 ROOT = seo.ROOT
 SITE = seo.SITE
@@ -67,10 +68,10 @@ TOCA_FAQ = [
 # Živi prikaz »Toča zdaj po radarju ARSO« (worker.js /arso-toca). Namerna podvojitev med
 # generate_toca_page.py in generate_nevihte_page.py (generatorji strani si ne delijo knjižnic).
 # Stanje, ne novica: samo JS, statičnega posnetka ni; brez odgovora strani NE sme reči »ni toče«.
-TOCA_LIVE_HTML = """  <div class="card" id="toca-live" style="margin-bottom:1rem">
-    <div class="clabel">🟠 Toča zdaj — radar ARSO</div>
-    <div id="toca-live-body" style="font-size:.9rem;line-height:1.6;margin-top:.4rem" aria-live="polite">Preverjam …</div>
-    <div style="font-size:.75rem;color:var(--muted);margin-top:.4rem">Zaznano stanje po radarjih Lisca in Pasja ravan
+TOCA_LIVE_HTML = """<!--ok-->  <div id="toca-live">
+    <h2>Toča zdaj: radar ARSO</h2>
+    <div id="toca-live-body" style="min-height:4.8em;line-height:1.6" aria-live="polite">Preverjam …</div>
+    <div class="muted-note">Zaznano stanje po radarjih Lisca in Pasja ravan
     (ne napoved). Vir: <a href="https://meteo.arso.gov.si/met/sl/warning/hail/" target="_blank" rel="noopener">ARSO</a>.
     »Ni zaznana« ne pomeni, da toče ne bo — za nevarnost glej <a href="https://meteo.arso.gov.si/met/sl/warning/"
     target="_blank" rel="noopener">uradna opozorila</a>.</div>
@@ -114,10 +115,13 @@ def fetch_json(url, timeout=15):
 def fetch_arso_alerts():
     try:
         data = fetch_json(f"{WORKER}/arso-warning?region=SLOVENIA_NORTH-EAST")
+        if data.get("error"):   # worker ob izpadu ARSO vrne prazen seznam z napako
+            print(f"⚠ ARSO opozorila nedosegljiva: {data['error']}", file=sys.stderr)
+            return None
         return data.get("alerts", [])
     except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, json.JSONDecodeError) as e:
         print(f"⚠ ARSO opozorila nedosegljiva: {e}", file=sys.stderr)
-        return []
+        return None   # ni znano; [] bi na strani pomenilo »ni opozorila«
 
 
 def fetch_toca_reports():
@@ -130,16 +134,16 @@ def fetch_toca_reports():
 
 
 def hail_alert():
-    """Najhujše aktivno opozorilo, ki izrecno omenja točo (WarningTS besedilo)."""
-    best = None
+    """(najhujše aktivno opozorilo, ki izrecno omenja točo (WarningTS besedilo), ali je vir odgovoril)."""
+    best, alerts = None, fetch_arso_alerts()
     rank = {"yellow": 1, "orange": 2, "red": 3}
-    for a in fetch_arso_alerts():
+    for a in alerts or []:
         blob = f"{a.get('text','')} {a.get('desc','')} {a.get('more','')}".lower()
         if "toč" not in blob:
             continue
         if best is None or rank.get(a.get("level"), 0) > rank.get(best.get("level"), 0):
             best = a
-    return best
+    return best, alerts is not None
 
 
 def convective_candidates(hist, n=8):
@@ -175,6 +179,9 @@ def fmtd_short(iso):
         return iso
 
 
+BARVA_OPOZORILA = {"yellow": "rumeno", "orange": "oranžno", "red": "rdeče"}
+
+
 def build_report_card(p):
     key = p.get("key", "")
     img_url = f"{WORKER}/gallery/img/{urllib.parse.quote(key, safe='')}"
@@ -190,8 +197,8 @@ def build_report_card(p):
             f'    </div>')
 
 
-def build_body(alert, reports, hist):
-    now_txt = seo.TODAY.isoformat()
+def build_body(alert, reports, hist, arso_ok=True):
+    now_txt = seo.fmtd(seo.TODAY.isoformat())
 
     # ── Opozorilni pas ────────────────────────────────────────────────────
     if alert:
@@ -199,13 +206,18 @@ def build_body(alert, reports, hist):
         desc = alert.get("desc") or alert.get("text") or "Opozorilo pred nevihtami s točo."
         time_str = alert.get("timeStr", "")
         warn = (f'  <div class="warn-banner lvl-{level}">⚠️ <strong>ARSO opozorilo '
-                f'({level.upper()})</strong> — {esc(desc)}'
+                f'({BARVA_OPOZORILA.get(level, level)})</strong> — {esc(desc)}'
                 + (f' <span style="opacity:.8">({esc(time_str)})</span>' if time_str else "")
                 + '</div>')
-        lede = (f'Danes velja ARSO opozorilo pred nevihtami s točo (stopnja <strong>{level}</strong>) '
+        lede = (f'Danes velja ARSO opozorilo pred nevihtami s točo ({BARVA_OPOZORILA.get(level, level)}) '
                 f'za širšo regijo — v Zgornji Savinjski dolini spremljaj lokalno napoved na '
                 f'<a href="/#tab-storm">domači strani (zavihek Nevihte)</a>, kjer je urna verjetnost '
                 f'toče za naslednjih 12 ur.')
+    elif not arso_ok:
+        warn = ('  <div class="warn-banner lvl-none">Opozoril ARSO ob gradnji strani ni bilo mogoče preveriti. '
+                '<a href="https://meteo.arso.gov.si/met/sl/warning/" target="_blank" rel="noopener">Preveri na strani ARSO</a>.</div>')
+        lede = ('Opozoril ARSO ob gradnji strani ni bilo mogoče preveriti. Urno napoved tveganja za naslednjih 12 ur '
+                'najdeš na <a href="/#tab-storm">domači strani (zavihek Nevihte)</a>.')
     else:
         warn = ('  <div class="warn-banner lvl-none">Trenutno ni izdanega uradnega ARSO opozorila '
                 'pred točo za severovzhodno Slovenijo / Savinjsko regijo.</div>')
@@ -224,8 +236,8 @@ def build_body(alert, reports, hist):
         count_txt = f'{len(reports)} prijav skupnosti'
     else:
         gallery_html = ('  <div class="toca-photo-empty" id="toca-grid">Še ni prijav — bodi prvi, ki '
-                         'javi točo v svojem kraju. 👇</div>')
-        count_txt = "še ni prijav"
+                         'javi točo v svojem kraju.</div>')
+        count_txt = "Prijav še ni"
 
     # ── Postajni proxy-signal ───────────────────────────────────────────────
     cands = convective_candidates(hist)
@@ -248,15 +260,15 @@ def build_body(alert, reports, hist):
                or "toč" in p.get("title", "").lower()][:5]
     if related:
         rel_html = "  <ul class=\"muted-note\" style=\"list-style:disc;padding-left:1.2rem\">\n" + "\n".join(
-            f'    <li><a href="{esc(p["url"])}">{esc(p["title"])}</a> — {esc(p["date"])}</li>' for p in related
+            f'    <li><a href="{esc(p["url"])}">{esc(p["title"])}</a> — {fmtd_short(p["date"])}</li>' for p in related
         ) + "\n  </ul>"
     else:
         rel_html = ""
 
     # ── Prijavni obrazec ─────────────────────────────────────────────────
-    form_html = '''  <div class="card">
-    <div class="clabel">📷 Prijavi točo v svojem kraju</div>
-    <form class="toca-form" id="toca-form" onsubmit="return tocaSubmit(event)">
+    form_html = '''<!--ok-->  <div>
+    <h2>Prijavi točo v svojem kraju</h2>
+    <form class="toca-form ok-obr" id="toca-form" onsubmit="return tocaSubmit(event)">
       <div>
         <label for="toca-loc">Kraj (npr. Mozirje, Nazarje, Ljubno ob Savinji) *</label>
         <input type="text" id="toca-loc" maxlength="120" required placeholder="Kraj dogodka">
@@ -290,17 +302,18 @@ def build_body(alert, reports, hist):
 {seo.stn_badge()}
   <h1 class="page-title">Toča v Zgornji Savinjski dolini — sledilnik in arhiv</h1>
   <p class="post-meta">ARSO opozorila v živo · skupnostne prijave s fotografijo · {count_txt} · {now_txt}</p>
+<!--ok-->  <h2>Uradno opozorilo ARSO</h2>
 {warn}
-{TOCA_LIVE_HTML}
 {intro}
+{TOCA_LIVE_HTML}
   <h2>Arhiv prijav skupnosti</h2>
 {gallery_html}
-{form_html}
   <h2>Dnevi z izrazito nevihtno aktivnostjo (postaja IREICA1)</h2>
   <p class="archive-intro">Orientacijski seznam toplih dni z močnim nalivom in visokimi sunki vetra — pogoji,
   v katerih je bila toča v dolini verjetna. Postaja nima senzorja za točo, zato to ni potrditev dogodka.</p>
 {conv_table}
 {related_section}
+{form_html}
 {faq_html}
   <a class="back-link" href="/">← Nazaj na trenutno vreme</a>
   <script>
@@ -318,7 +331,7 @@ def build_body(alert, reports, hist):
       if(!grid) return;
       if(!photos.length){{
         grid.className = 'toca-photo-empty';
-        grid.textContent = 'Še ni prijav — bodi prvi, ki javi točo v svojem kraju. 👇';
+        grid.textContent = 'Še ni prijav — bodi prvi, ki javi točo v svojem kraju.';
         return;
       }}
       grid.className = 'toca-photo-grid';
@@ -369,16 +382,24 @@ def build_body(alert, reports, hist):
   }})();
   </script>'''
 
-    return body
+    if alert:
+        velika, pika = BARVA_OPOZORILA.get(alert.get("level"), "Velja").capitalize(), {"yellow": 1, "orange": 2, "red": 3}.get(alert.get("level"), 1)
+        odg = f'Velja opozorilo ARSO pred nevihtami s točo: {esc(alert.get("desc") or alert.get("text") or "")}'
+    elif arso_ok:
+        velika, pika, odg = "Ga ni", 0, "ARSO za severovzhodno Slovenijo in Savinjsko trenutno nima izdanega opozorila pred točo."
+    else:
+        velika, pika, odg = "Ni podatka", None, "Opozoril ARSO ob gradnji strani ni bilo mogoče preveriti, zato poglejte neposredno na strani ARSO."
+    return okvir.prenovi(body, (velika, ""), [(count_txt, None), (f"Preverjeno {now_txt}", None if pika is None else f"--s{pika}")], odg,
+                         kaj="Opozorilo ARSO pred točo", levo=3)
 
 
 def main():
     print(f"[{TODAY}] Pridobivam ARSO opozorila in skupnostne prijave …")
-    alert = hail_alert()
+    alert, arso_ok = hail_alert()
     reports = fetch_toca_reports()
     hist = seo.load_history()
 
-    body = build_body(alert, reports, hist)
+    body = build_body(alert, reports, hist, arso_ok)
 
     url = "/toca/"
     title = "Toča v Zgornji Savinjski dolini — sledilnik in arhiv"
@@ -416,7 +437,7 @@ def main():
         seo.faq_schema(TOCA_FAQ),
     ])
 
-    html_out = seo.page_shell(title, desc, url, schema, body)
+    html_out = seo.page_shell(title, desc, url, schema, body, okvir="nevihte")
     seo.write_page("toca/index.html", html_out, force=True)
     status = f"opozorilo {alert.get('level')}" if alert else "brez opozorila"
     print(f"  → toca/index.html ({status}, {len(reports)} prijav)")

@@ -27,6 +27,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import generate_seo_pages as seo  # noqa: E402
+import okvir  # noqa: E402
 
 WORKER_BASE = "https://api.meteorec.si"
 
@@ -69,22 +70,22 @@ def build_body():
     return f'''{seo.crumbs_html([("Meteorec", "/"), ("Nevihte", "/nevihte/"), ("Poročila o neurjih", None)])}
   <h1 class="page-title">Poročila o neurjih — kaj se dogaja v Sloveniji</h1>
   <p class="post-meta">Opažanja bralcev, pregledana pred objavo · seznam zadnjih 48 ur</p>
-  <p class="archive-intro">Si opazil točo, naliv, močan veter, strele ali tornado? Sporoči, kje — pomagaš drugim
-  in nam pri ocenjevanju nevihtne karte. Poročilo je <b>opažanje bralca</b>, ne meritev postaje in ne uradno
-  opozorilo. Za razmere v Rečici glej <a href="/nevihte/">nevihtno napoved</a>.</p>
-  <div class="card" id="np-card" style="margin-bottom:1rem">
-    <div class="clabel">🌩 Pošlji poročilo</div>
-    <form id="np-form" style="display:grid;gap:.6rem;margin-top:.6rem">
+<!--ok-->  <div id="np-card">
+    <h2>Pošlji poročilo</h2>
+    <form id="np-form" class="ok-obr">
       <input type="text" id="np-website" name="website" autocomplete="off" tabindex="-1"
         style="position:absolute;left:-9999px" aria-hidden="true">
       <select id="np-tip" required aria-label="Kaj si opazil?"><option value="">Kaj si opazil?</option>{tip_opts}</select>
       <select id="np-regija" required aria-label="Regija"><option value="">Katera regija?</option>{reg_opts}</select>
       <input type="text" id="np-kraj" aria-label="Kraj (naselje)" placeholder="Kraj (naselje)" maxlength="60" required>
       <input type="text" id="np-opis" aria-label="Kratek opis (neobvezno)" placeholder="Kratek opis, npr. velikost toče (neobvezno)" maxlength="300">
-      <button type="submit" class="mtn-avk-link" style="justify-self:start">Pošlji poročilo</button>
+      <button type="submit" class="ok-gumb" style="justify-self:start">Pošlji poročilo</button>
     </form>
     <div id="np-msg" aria-live="polite" style="margin-top:.5rem;font-size:.85rem"></div>
   </div>
+<!--ok-->  <p class="archive-intro">Si opazil točo, naliv, močan veter, strele ali tornado? Sporoči, kje — pomagaš drugim
+  in nam pri ocenjevanju nevihtne karte. Poročilo je <b>opažanje bralca</b>, ne meritev postaje in ne uradno
+  opozorilo. Za razmere v Rečici glej <a href="/nevihte/">nevihtno napoved</a>.</p>
   <h2>Zadnja potrjena poročila</h2>
   <div id="np-list" aria-live="polite"><p class="archive-intro">Nalagam …</p></div>
   <noscript><p class="archive-intro">Seznam poročil se prikaže z JavaScriptom.</p></noscript>
@@ -158,7 +159,7 @@ def main():
         seo.crumbs_schema([("Meteorec", "/"), ("Nevihte", "/nevihte/"), ("Poročila o neurjih", None)]),
         seo.faq_schema(FAQ),
     ])
-    page = seo.page_shell(title, desc, url, schema, build_body())
+    page = seo.page_shell(title, desc, url, schema, okvir.prenovi(build_body(), levo=2), okvir="nevihte")
     seo.write_page("nevihte/porocila/index.html", page, force=True)
     print("  → nevihte/porocila/index.html")
 

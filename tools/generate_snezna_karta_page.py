@@ -17,6 +17,7 @@ import os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import generate_seo_pages as seo  # noqa: E402
+import okvir  # noqa: E402
 import sneg_slovenija as sneg  # noqa: E402
 
 ROOT = seo.ROOT
@@ -70,23 +71,33 @@ FAQ = [
 CSS_SRC = """
 .sk-tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
 .sk-tabs button,.sk-ctrl button{font:inherit;font-size:.9rem;padding:.45rem .9rem;border-radius:999px;cursor:pointer;
-  background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,.18);min-height:40px}
-.sk-tabs button[aria-pressed="true"]{color:var(--text,#e5e7eb);border-color:var(--cyan,#38bdf8);background:rgba(56,189,248,.12)}
+  background:transparent;color:var(--muted);border:1px solid var(--card-border,rgba(255,255,255,.18));min-height:44px}
+.sk-tabs button[aria-pressed="true"],.sk-ctrl button[aria-pressed="true"]{color:var(--text,#e5e7eb);font-weight:600;border-color:var(--cyan,#38bdf8);background:rgba(56,189,248,.12)}
 .sk-ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:.6rem 0}
 .sk-ctrl input[type=range]{flex:1;min-width:160px;min-height:32px}
-.sk-ctrl button[aria-pressed="true"]{color:var(--text,#e5e7eb);border-color:var(--cyan,#38bdf8);background:rgba(56,189,248,.12)}
-.sk-empty{max-width:760px;margin:.5rem 0;padding:.6rem .9rem;border-left:3px solid var(--cyan,#38bdf8);background:rgba(56,189,248,.07);border-radius:4px;font-size:.9rem}
+.sk-empty{margin:.5rem 0;padding:.6rem .9rem;background:rgba(56,189,248,.1);border-radius:8px;font-size:.9rem}
 .sk-range{font-size:.85rem;color:var(--muted);min-height:1.3em}
 .sk-ctrl strong{min-width:9ch}
-.sk-map{max-width:900px;border-radius:10px;overflow:hidden;background:#0a1424}
+.sk-map{border-radius:14px;overflow:hidden;background:#0a1424}
 .sk-map canvas{width:100%;height:auto;display:block;touch-action:pan-y;cursor:crosshair}
 .sk-map:fullscreen,.sk-map:-webkit-full-screen{max-width:none;border-radius:0;display:flex;align-items:center;justify-content:center;background:#050a14}
 .sk-map:fullscreen canvas,.sk-map:-webkit-full-screen canvas{width:100vw;height:100vh;object-fit:contain;cursor:pointer}
-.sk-scale{height:10px;border-radius:3px;margin:.5rem 0 .2rem;max-width:900px}
-.sk-scale-l{display:flex;justify-content:space-between;max-width:900px;font-size:.75rem;color:var(--muted)}
+.sk-scale{height:10px;border-radius:3px;margin:.5rem 0 .2rem}
+.sk-scale-l{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted)}
 .sk-read{min-height:3em;font-size:.9rem;color:var(--muted);margin:.5rem 0}
 .sk-read b{color:var(--text,#e5e7eb)}
-.sk-note{font-size:.8rem;color:var(--muted);margin:.2rem 0 1rem}
+.sk-note{font-size:.8rem;line-height:1.5;color:var(--muted);margin:.2rem 0 1rem}
+/* telefon: karta takoj za izbiro prikaza in predvajanjem; široka kartica: karta levo, upravljanje desno */
+.sk-ovoj{container-type:inline-size}
+#sk-app[data-caka]{min-height:67rem}   /* prostor za karto in upravljanje, da stran ob prihodu podatkov ne skoči */
+@container (min-width:600px){#sk-app[data-caka]{min-height:65rem}}
+@container (min-width:900px){#sk-app[data-caka]{min-height:46rem}}
+@container (min-width:1500px){#sk-app[data-caka]{min-height:62rem}}
+#sk-app:has(.sk-map){display:flex;flex-direction:column}#sk-app>.sk-tabs{order:-3}#sk-app>.sk-tabs+.sk-ctrl{order:-2}#sk-app>:is(.sk-map,.sk-dno){order:-1}
+@container (min-width:900px){
+  #sk-app:has(.sk-map){display:grid;grid-template-columns:minmax(0,1fr) 21rem;grid-template-rows:repeat(6,auto) 1fr auto auto;column-gap:1.6rem;align-items:start}
+  #sk-app>*{grid-column:2;margin-top:0}#sk-app>:is(.sk-map,.sk-dno,.sk-note,p){grid-column:1}#sk-app>.sk-map{grid-row:1/span 7}#sk-app>.sk-dno{grid-row:8}#sk-app>.sk-note{grid-row:9}
+}
 """
 
 JS_SRC = r"""
@@ -214,7 +225,7 @@ JS_SRC = r"""
     var arr=field(S.v,S.k), has=arr.some(function(x){ return x!=null&&x>=0.1; });
     if(has){ el.hidden=true; return; }
     if(!arr.some(function(x){ return x!=null; })){ // model te ure nima (ICON-D2 sega 48 ur od svojega teka): to ni »ni sneženja«
-      el.textContent="Za izbrano uro model nima podatkov (ICON-D2 sega 48 ur od svojega zadnjega teka). Izberi zgodnejšo uro."; el.hidden=false; return; }
+      el.textContent="Za izbrano uro model nima podatkov (ICON-D2 sega 48 ur od svojega zadnjega teka). Izberite zgodnejšo uro."; el.hidden=false; return; }
     var fs=firstSnow(), H=S.data.hours, msg=S.v==="s"?"V izbranem obdobju model nikjer na karti ne napoveduje sneženja.":"V tej uri model nikjer na karti ne napoveduje sneženja.";
     msg+=fs<0?" V naslednjih "+H+" urah sneženja ni.":" Prvo sneženje v naslednjih "+H+" urah: "+when(fs)+".";
     el.textContent=msg; el.hidden=false;
@@ -309,7 +320,7 @@ JS_SRC = r"""
   function playing(){ return !!S.raf; }
   function setPlayUi(){
     var b=document.getElementById("sk-play"); if(!b) return;
-    b.textContent=playing()?"❚❚":"▶"; b.setAttribute("aria-label",playing()?"Premor":"Predvajaj");
+    b.textContent=playing()?"❚❚":"▶\uFE0E"; b.setAttribute("aria-label",playing()?"Premor":"Predvajaj");
   }
   function stop(){ if(S.raf){ cancelAnimationFrame(S.raf); S.raf=0; } S.f=0; setPlayUi(); }
   function play(){
@@ -336,7 +347,7 @@ JS_SRC = r"""
   function fit(){
     var m=S.cv&&S.cv.parentNode; if(!m) return;
     var w=m.clientWidth||760; if(fsEl()===m) w=Math.max(w,window.innerWidth);
-    S.cssW=Math.max(300,Math.min(1000,Math.round(w)));
+    S.cssW=Math.max(300,Math.min(1300,Math.round(w)));
   }
   function build(){
     var D=S.data, gen=new Date(D.generated).toLocaleString("sl-SI",{timeZone:TZ,hour:"2-digit",minute:"2-digit"});
@@ -345,20 +356,20 @@ JS_SRC = r"""
     root.innerHTML=
       '<div class="sk-tabs" role="group" aria-label="Prikaz">'+["h","l","s"].map(function(k){
         return '<button type="button" data-v="'+k+'" aria-pressed="'+(S.v===k)+'">'+PAL[k].lbl+'</button>'; }).join("")+'</div>'+
-      '<div class="sk-ctrl"><button type="button" id="sk-play" aria-label="Predvajaj">▶</button>'+
+      '<div class="sk-ctrl"><button type="button" id="sk-play" aria-label="Predvajaj">▶\uFE0E</button>'+
         '<input type="range" id="sk-slider" min="0" max="'+(D.hours-1)+'" value="'+S.k+'" aria-label="Ura napovedi">'+
         '<strong id="sk-when"></strong></div>'+
       '<div class="sk-ctrl" id="sk-days" aria-label="Izbira dneva"></div>'+
       '<div class="sk-ctrl" id="sk-quick" aria-label="Hitra izbira obdobja">'+
-        '<button type="button" id="sk-prev" aria-label="Ura nazaj">⏮</button><button type="button" id="sk-next" aria-label="Ura naprej">⏭</button>'+
+        '<button type="button" id="sk-prev" aria-label="Ura nazaj">− 1 h</button><button type="button" id="sk-next" aria-label="Ura naprej">+ 1 h</button>'+
         [6,12,24,48].map(function(h){ return '<button type="button" data-h="'+h+'">'+(S.v==="s"?"Do +":"+")+h+' h</button>'; }).join("")+
         '<button type="button" id="sk-now">Na prvo uro</button>'+
         '<button type="button" id="sk-speed" aria-label="Hitrost predvajanja">Hitrost ×'+SPEEDS[S.spd]+'</button>'+
-        (fsOk?'<button type="button" id="sk-fs">⛶ Celozaslonski način</button>':'')+'</div>'+
+        (fsOk?'<button type="button" id="sk-fs">Celozaslonski način</button>':'')+'</div>'+
       '<div class="sk-range" id="sk-range"></div>'+
       '<div class="sk-map"><canvas id="sk-cv" role="img"></canvas></div>'+
       '<div class="sk-empty" id="sk-empty" role="status" hidden></div>'+
-      '<div id="sk-scale"></div>'+
+      '<div id="sk-scale" class="sk-dno"></div>'+
       '<div class="sk-read" id="sk-read" aria-live="polite">Dotakni se karte: sneženje, skupna količina in meja sneženja na izbrani točki. Predvajanje (▶) kaže, kako se sneženje premika po državi.</div>'+
       '<p class="sk-note">Model '+D.model+' na mreži 0,1° (okoli 8 × 11 km), korak 1 ura; med urami je slika linearno prehajana, zato je gibanje gladko, a ne bolj natančno od modela. Nastalo ob '+gen+(D.stale?" (podatki so nekoliko stari, vir trenutno ne odgovarja)":"")+
       '. Pregled vzorca, ne napoved za posamezno pobočje. Relief: Copernicus DEM GLO-30 (© DLR e.V. 2010–2014, © Airbus Defence and Space GmbH 2014–2018, na voljo prek programa Copernicus Evropske unije in ESA), le kot podlaga.</p>'+
@@ -409,10 +420,9 @@ JS_SRC = r"""
   document.addEventListener("visibilitychange",function(){ if(document.hidden&&playing()) stop(); });
   // podlaga (relief) se naloži ločeno: brez nje karta deluje na ravni temni podlagi
   var rel=new Image(); rel.onload=function(){ S.rel=rel; S.relOk=true; if(S.data&&S.cv) frame(); }; rel.src=RELIEF_SRC;
-  root.textContent="Nalagam snežno karto …";
   fetch(PROXY+"/sneg-karta.json").then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
     .then(function(d){ if(!d.sn||!d.sn.length) throw new Error("prazno"); S.data=trimPast(d,Date.now()); build(); })
-    .catch(function(){ root.textContent="Snežna karta trenutno ni dosegljiva. Poskusi znova čez nekaj minut ali poglej Mejo sneženja za Rečico."; });
+    .catch(function(){ root.removeAttribute("data-caka"); root.textContent="Snežna karta trenutno ni dosegljiva. Poskusite znova čez nekaj minut ali poglejte Mejo sneženja za Rečico."; });
 })();
 """.replace("%SLO%", slo_poly_js()).replace("%PROXY%", PROXY)
 
@@ -441,11 +451,11 @@ def build_body():
 {seo.stn_badge()}
   <h1 class="page-title">Snežna karta Slovenije</h1>
   <p class="post-meta">Sneženje po urah · meja sneženja · skupni novi sneg — na eni karti, do +48 ur</p>
-  <p class="archive-intro">Izberi prikaz, pritisni ▶ in poglej, kako sneženje potuje po državi (ali povleci drsnik po urah), nato se dotakni karte: pokaže, kje in kdaj bo snežilo,
+<!--ok:siroko--><div class="sk-ovoj"><div id="sk-app" data-caka aria-live="polite">Nalagam snežno karto …</div></div>
+<!--ok-->  <p class="archive-intro">Izberi prikaz, pritisni ▶ in poglej, kako sneženje potuje po državi (ali povleci drsnik po urah), nato se dotakni karte: pokaže, kje in kdaj bo snežilo,
   na kateri višini dež preide v sneg in koliko novega snega se nabere do izbrane ure. Gre za neposredni izhod modela
   ICON-D2, ne za uradno napoved.</p>
-{sneg.snow_map_kratko(*sneg.load_points())}  <div id="sk-app" aria-live="polite">Nalagam snežno karto …</div>
-  <h2>Kje bo snežilo in koliko snega bo zapadlo?</h2>
+{sneg.snow_map_kratko(*sneg.load_points())}  <h2>Kje bo snežilo in koliko snega bo zapadlo?</h2>
   <p class="archive-intro">Kje sneži, pokaže prikaz »Sneženje po urah«: ura za uro do 48 ur naprej. Koliko novega snega bo
   zapadlo do izbranega roka, pokaže »Skupaj novega snega«. Višina snežne odeje ni na tej karti: za izmerjene vrednosti ARSO in
   kamere glej <a href="/snegofili/">Snegofile</a>, za višino, nad katero sneži, pa
@@ -457,10 +467,10 @@ def build_body():
     <li><b>Predvajanje</b> — gumb ▶ vrti napoved ura za uro z gladkim prehodom med urami; hitrost izbereš z gumbom »Hitrost«, celozaslonski način pa je primeren za posnetek zaslona. Na sliki sta ura in oznaka vira (ICON-D2, modelska napoved).</li>
     <li><b>Skupaj novega snega</b> — seštevek vseh ur od zdaj do izbrane ure. Hitri gumbi nastavijo 6, 12, 24 ali 48 ur.</li>
   </ul>
-  <p class="archive-intro">Meja sneženja po slovenskih krajih in za našo dolino je na strani <a href="/zima/meja-snezenja/" style="color:var(--blue)">Meja sneženja</a>,
-  ocena na vrhovih na strani <a href="/vreme-v-gorah/" style="color:var(--blue)">Vreme v gorah</a>, za vožnjo čez prelaze pa
-  <a href="/zima/prevoznost-prelazov/" style="color:var(--blue)">Prevoznost prelazov</a>.
-  Za dež, ki zmrzuje, je na voljo <a href="/zima/zled/" style="color:var(--blue)">ocena žleda za dolino</a>.
+  <p class="archive-intro">Meja sneženja po slovenskih krajih in za našo dolino je na strani <a href="/zima/meja-snezenja/">Meja sneženja</a>,
+  ocena na vrhovih na strani <a href="/vreme-v-gorah/">Vreme v gorah</a>, za vožnjo čez prelaze pa
+  <a href="/zima/prevoznost-prelazov/">Prevoznost prelazov</a>.
+  Za dež, ki zmrzuje, je na voljo <a href="/zima/zled/">ocena žleda za dolino</a>.
   Vir: ICON-D2 (DWD) prek Open-Meteo (open-meteo.com).</p>
 {faq}
   <a class="back-link" href="/zima/">← Nazaj na MeteoZima</a>'''
@@ -475,7 +485,7 @@ def main():
         seo.faq_schema(FAQ),
     ])
     write_assets()
-    html_out = seo.page_shell(title, desc, URL, schema + "\n" + head_assets(), build_body())
+    html_out = seo.page_shell(title, desc, URL, schema + "\n" + head_assets(), okvir.prenovi(build_body()), okvir="okolje", znamka="zima")
     seo.write_page("zima/snezna-karta/index.html", html_out, force=True)
     print("  → zima/snezna-karta/index.html")
 

@@ -20,7 +20,8 @@ Usage:
 import datetime, json, math, os, sys, urllib.request, urllib.parse, urllib.error
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import generate_seo_pages as seo  # noqa: E402 — shared template helpers
+import generate_seo_pages as seo  # noqa: E402
+import okvir  # noqa: E402 — shared template helpers
 
 ROOT = seo.ROOT
 SITE = seo.SITE
@@ -44,10 +45,10 @@ HOURLY_VARS = ",".join([
 # Živi prikaz »Toča zdaj po radarju ARSO« (worker.js /arso-toca). Namerna podvojitev med
 # generate_toca_page.py in generate_nevihte_page.py (generatorji strani si ne delijo knjižnic).
 # Stanje, ne novica: samo JS, statičnega posnetka ni; brez odgovora strani NE sme reči »ni toče«.
-TOCA_LIVE_HTML = """  <div class="card" id="toca-live" style="margin-bottom:1rem">
-    <div class="clabel">🟠 Toča zdaj — radar ARSO</div>
-    <div id="toca-live-body" style="font-size:.9rem;line-height:1.6;margin-top:.4rem" aria-live="polite">Preverjam …</div>
-    <div style="font-size:.75rem;color:var(--muted);margin-top:.4rem">Zaznano stanje po radarjih Lisca in Pasja ravan
+TOCA_LIVE_HTML = """<!--ok-->  <div id="toca-live">
+    <h2>Toča zdaj: radar ARSO</h2>
+    <div id="toca-live-body" style="min-height:4.8em;line-height:1.6" aria-live="polite">Preverjam …</div>
+    <div class="muted-note">Zaznano stanje po radarjih Lisca in Pasja ravan
     (ne napoved). Vir: <a href="https://meteo.arso.gov.si/met/sl/warning/hail/" target="_blank" rel="noopener">ARSO</a>.
     »Ni zaznana« ne pomeni, da toče ne bo — za nevarnost glej <a href="https://meteo.arso.gov.si/met/sl/warning/"
     target="_blank" rel="noopener">uradna opozorila</a>.</div>
@@ -249,12 +250,20 @@ def indices_at(d, i):
             "freeze": freeze, "gust": gust, "pprecip": pprecip}
 
 
+def idx_note(cape):
+    return ("šibka nestabilnost" if cape < 100 else "zmerna do velika nestabilnost" if cape < 1000
+            else "ekstremna nestabilnost" if cape < 2500 else "izjemna nestabilnost")
+
+
+STOPNJA = {"BREZ": 0, "NIZKO": 0, "ZMERNO": 1, "VISOKO": 2, "EKSTREMNO": 3}
+
+
 def build_body(data):
     d = data.get("hourly") or {}
     times = d.get("time") or []
     if not times:
         raise ValueError("Open-Meteo brez urnih podatkov")
-    now = datetime.datetime.now()
+    now = okvir.zdaj_lj()
     ci_now = 0
     for k, t in enumerate(times):
         if datetime.datetime.fromisoformat(t) >= now:
@@ -270,30 +279,17 @@ def build_body(data):
               f'<strong>{level}</strong>. {desc} CAPE {round(inp["cape"])} J/kg, indeks dviga '
               f'{seo.num(inp["li"], 1)} K, Total Totals {round(inp["tt"])}, striženje vetra 0–5,5 km '
               f'{round(inp["shear"])} km/h. Verjetnost toče je {h_pct} % ({h_level.lower()}), verjetnost '
-              f'močnejših sunkov vetra pa {w_pct} % ({w_level.lower()}) — nazadnje posodobljeno {TODAY.isoformat()}.</p>')
+              f'močnejših sunkov vetra pa {w_pct} % ({w_level.lower()}) — nazadnje posodobljeno {seo.fmtd(TODAY.isoformat())}.</p>')
 
-    quick = f'''  <div class="stat-grid">
-    <div class="stat-card c-up">
-      <div class="sc-label">Nevihtni potencial</div>
-      <div class="sc-val">{level}</div>
-      <div class="sc-sub">skupna ocena {score}/88 · Rečica ob Savinji</div>
-    </div>
-    <div class="stat-card c-rain">
-      <div class="sc-label">Verjetnost toče</div>
-      <div class="sc-val">{h_pct} %</div>
-      <div class="sc-sub">{h_level}</div>
-    </div>
-    <div class="stat-card c-wind">
-      <div class="sc-label">Verjetnost močnih sunkov</div>
-      <div class="sc-val">{w_pct} %</div>
-      <div class="sc-sub">{w_level} · sunki {round(inp["gust"])} km/h</div>
-    </div>
-  </div>'''
+    quick = okvir.kartice(
+        okvir.ploscica("cloud-rain", "--blue", "Verjetnost toče", h_pct, " %", h_level.capitalize(), h_pct),
+        okvir.ploscica("wind", "--cyan", "Verjetnost močnih sunkov", w_pct, " %", f'{w_level.capitalize()} · sunki {round(inp["gust"])} km/h', w_pct),
+        okvir.ploscica("zap", "--amber", "Energija za nevihte (CAPE)", round(inp["cape"]), " J/kg", idx_note(inp["cape"])),
+        okvir.ploscica("tornado", "--purple", "Striženje vetra 0–5,5 km", round(inp["shear"]), " km/h", "organizira in krepi nevihte"))
 
     idx_rows = [
         ("CAPE", f'{round(inp["cape"])} J/kg',
-         "šibka nestabilnost" if inp["cape"] < 100 else "zmerna do velika nestabilnost" if inp["cape"] < 1000
-         else "ekstremna nestabilnost" if inp["cape"] < 2500 else "izjemna nestabilnost"),
+         idx_note(inp["cape"])),
         ("CIN — konvekcijska inhibicija", f'{round(inp["cin"])} J/kg',
          "šibka zaporna plast" if inp["cin"] > -25 else "zmerna zaporna plast" if inp["cin"] > -100
          else "močna zaporna plast" if inp["cin"] > -200 else "izredno močna zaporna plast"),
@@ -321,7 +317,7 @@ def build_body(data):
     for k in range(OUTLOOK_HOURS + 1):
         ci = min(ci_now + k, len(times) - 1)
         t = datetime.datetime.fromisoformat(times[ci])
-        lbl = "zdaj" if k == 0 else f"{DAN_KRATKO[(t.weekday() + 1) % 7]} {t.hour:02d}:00 (+{k} h)"
+        lbl = "zdaj" if k == 0 else f"{DAN_KRATKO[(t.weekday() + 1) % 7]} {t.hour}.00 (+{k} h)"
         hi = indices_at(d, ci)
         hp, hl = hail_risk(hi["cape"], hi["li"], hi["freeze"], hi["shear"], hi["tt"])
         wp, wl = wind_risk(hi["gust"], hi["cape"], hi["shear"])
@@ -334,6 +330,11 @@ def build_body(data):
     wind_table = '  <table class="stats">\n' + "\n".join(
         f'      <tr><th>{lbl}</th><td>{p} % — {lv} · sunki {g} km/h</td></tr>' for lbl, p, lv, g in wind_rows
     ) + "\n  </table>"
+
+    ure = [f"{datetime.datetime.fromisoformat(times[min(ci_now + k, len(times) - 1)]).hour}h" if k else "zdaj" for k in range(OUTLOOK_HOURS + 1)]
+    graf = lambda v, kaj: okvir.graf(ure, [r[1] for r in v], " %", True, [f"--s{STOPNJA[r[2]]}" for r in v], kaj, vsaka=(2, 1), polno=100)  # noqa: E731
+    hail_table = graf(hail_rows, f"Verjetnost toče po urah, največ {max(r[1] for r in hail_rows)} %") + okvir.podrobno("Po urah v tabeli", hail_table)
+    wind_table = graf(wind_rows, f"Verjetnost močnih sunkov po urah, največ {max(r[1] for r in wind_rows)} %") + okvir.podrobno("Po urah v tabeli, s hitrostjo sunkov", wind_table)
 
     bf_n, bf_name = beaufort(inp["gust"])
 
@@ -351,7 +352,7 @@ def build_body(data):
         # 27. 10. 2026 (GEO): AI asistenti na vprašanje o nevihtni karti navajajo ARSO in tuje strani;
         # edino, kar je samo naše, je karta za vso Slovenijo in njeno preverjanje proti strelam.
         ("Kje lahko spremljam nevihtno karto Slovenije?",
-         "Na tej strani: dnevna karta nevihtnega potenciala za vso Slovenijo (osvežena do 7:00 zjutraj), "
+         "Na tej strani: dnevna karta nevihtnega potenciala za vso Slovenijo (osvežena do 7.00 zjutraj), "
          "radar toče ARSO v živo in aktivna opozorila ARSO. Karto vsak dan primerjamo z dejansko zabeleženimi "
          "streli; rezultat preverjanja je v razdelku »Kako zanesljiva je karta?« in se spreminja z vsakim dnevom."),
         ("Ali je nevihtna karta uradno opozorilo?",
@@ -381,7 +382,7 @@ def build_body(data):
     stormmap_block = (
         '<!-- WX-STORMMAP:START (auto: tools/inject_storm_map.py) -->\n'
         '  <h2 id="karta">Nevihtna karta Slovenije — danes</h2>\n'
-        '  <p class="archive-intro">Karta se osvežuje vsak dan do 7:00 zjutraj.</p>\n'
+        '  <p class="archive-intro">Karta se osvežuje vsak dan do 7.00 zjutraj.</p>\n'
         '  <!-- WX-STORMMAP:END -->')
 
     # Preverjanje karte proti dejanskim strelam (tools/verify_storm_map.py) —
@@ -400,22 +401,25 @@ def build_body(data):
     body = f'''{seo.crumbs_html([("Meteorec", "/"), ("Nevihte", None)])}
 {seo.stn_badge()}
   <h1 class="page-title">Nevihtna napoved — Zgornja Savinjska dolina</h1>
-  <p class="post-meta">Model atmosferske nestabilnosti iz podatkov Open-Meteo · osvežuje se dnevno · {TODAY.isoformat()}</p>
-{answer}
-{quick}
+  <p class="post-meta">Model atmosferske nestabilnosti iz podatkov Open-Meteo · osvežuje se dnevno · {seo.fmtd(TODAY.isoformat())}</p>
+{arso_block}
+  <p class="muted-note">
+      Ta stran je informativni model, ne uradna napoved. Ob dejanski nevihtni nevarnosti vedno upoštevaj uradna
+      opozorila ARSO in navodila civilne zaščite.</p>
+  {okvir.povezave(("https://meteo.arso.gov.si/met/sl/warning/", "zap", "ARSO, vremenska opozorila"),
+                  ("https://www.gov.si/drzavni-organi/organi-v-sestavi/uprava-za-zascito-in-resevanje/", "shield", "URSZR"))}
 {TOCA_LIVE_HTML}
 {stormmap_block}
-{stormverif_block}
-  <p class="archive-intro"><a href="/padavine-karta/">Karta izmerjenih padavin zadnjih 24 ur (ARSO postaje) →</a></p>
-  <p class="archive-intro"><a href="/nevihte/porocila/">Poročila bralcev o neurjih — toča, naliv, veter (pregledana pred objavo) →</a></p>
-  <h2>Indeksi nestabilnosti — trenutno</h2>
-  <p class="archive-intro">Ključni atmosferski indeksi, ki jih meteorologi uporabljajo za oceno nevihtnega potenciala nad Rečico ob Savinji.</p>
-{idx_table}
   <h2>Verjetnost toče — naslednjih {OUTLOOK_HOURS} ur</h2>
 {hail_table}
   <h2>Verjetnost močnejših sunkov vetra — naslednjih {OUTLOOK_HOURS} ur</h2>
   <p class="archive-intro">Trenutni sunki vetra: {round(inp["gust"])} km/h ({bf_n}. stopnja Beauforta — {bf_name}).</p>
 {wind_table}
+{stormverif_block}
+  <h2>Indeksi nestabilnosti — trenutno</h2>
+  <p class="archive-intro">Ključni atmosferski indeksi, ki jih meteorologi uporabljajo za oceno nevihtnega potenciala nad Rečico ob Savinji.</p>
+{idx_table}
+{answer}
   <h2>Kako beremo te indekse</h2>
   <p class="archive-intro"><strong>CAPE</strong> (konvektivna razpoložljiva potencialna energija) pove, koliko energije
   ima zrak na voljo za dviganje — višje vrednosti pomenijo močnejše vzgornike. <strong>CIN</strong> je "pokrov", ki
@@ -423,24 +427,18 @@ def build_body(data):
   merita nestabilnost na drugačen način in se med seboj dopolnjujeta. <strong>Striženje vetra</strong> (razlika hitrosti
   in smeri vetra med tlemi in višino ~5,5 km) organizira nevihte — višje vrednosti povečajo možnost dolgotrajnejših,
   močnejših neviht. <strong>Višina ledišča</strong> določa, ali se toča staja, preden doseže tla.</p>
-{arso_block}
-  <div class="card" style="margin-bottom:1rem">
-    <div class="clabel">⚠️ Uradna opozorila</div>
-    <div style="font-size:.85rem;color:var(--muted);line-height:1.7;margin-top:.5rem">
-      Ta stran je informativni model, ne uradna napoved. Ob dejanski nevihtni nevarnosti vedno upoštevaj uradna
-      opozorila ARSO in navodila civilne zaščite.
-    </div>
-    <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.65rem">
-      <a href="https://meteo.arso.gov.si/met/sl/warning/" target="_blank" rel="noopener" class="mtn-avk-link">⚡ ARSO — vremenska opozorila</a>
-      <a href="https://www.gov.si/drzavni-organi/organi-v-sestavi/uprava-za-zascito-in-resevanje/" target="_blank" rel="noopener" class="mtn-avk-link">🛟 URSZR</a>
-    </div>
-  </div>
+  <h2>Več o neurjih in padavinah</h2>
+  <p class="archive-intro"><a href="/padavine-karta/">Karta izmerjenih padavin zadnjih 24 ur (ARSO postaje)</a></p>
+  <p class="archive-intro"><a href="/nevihte/porocila/">Poročila bralcev o neurjih: toča, naliv, veter (pregledana pred objavo)</a></p>
 {faq_html}
   <p class="muted-note">Model uporablja iste vhodne podatke in enake formule kot živi pripomoček na
   <a href="/">naslovni strani Meteorec</a> (zavihek »Lovec na nevihte«), kjer najdeš tudi karto Slovenije,
   sondažno analizo in hodograf vetra.</p>
   <a class="back-link" href="/">← Nazaj na trenutno vreme</a>'''
 
+    merilo = okvir.merilo([("Nizko", 8), ("Zmerno", 22), ("Visoko", 40), ("Ekstremno", 60)], score, f"{score}", "", 88, (0, 0, 1, 2, 3))
+    body = okvir.prenovi(body, (level.capitalize() if level != "BREZ" else "Ga ni", ""), [("Model, ne uradno opozorilo", f"--s{STOPNJA[level]}"), (f"Ocena {score} od 88", None), (f"Posodobljeno {seo.fmtd(TODAY.isoformat())}", None)],
+                         desc, merilo, "Nevihtni potencial zdaj, Rečica ob Savinji", levo=(0, 1, 2, 5), ploscice=quick)
     return body, level, h_pct, w_pct
 
 
@@ -468,7 +466,7 @@ def main():
         seo.crumbs_schema([("Meteorec", "/"), ("Nevihte", None)]),
     ])
 
-    html = seo.page_shell(title, desc, url, schema, body)
+    html = seo.page_shell(title, desc, url, schema, body, okvir="nevihte")
     seo.write_page("nevihte/index.html", html, force=True)
     print(f"  → nevihte/index.html ({level}, toča {h_pct} %, veter {w_pct} %)")
 

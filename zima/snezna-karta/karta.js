@@ -123,7 +123,7 @@
     var arr=field(S.v,S.k), has=arr.some(function(x){ return x!=null&&x>=0.1; });
     if(has){ el.hidden=true; return; }
     if(!arr.some(function(x){ return x!=null; })){ // model te ure nima (ICON-D2 sega 48 ur od svojega teka): to ni »ni sneženja«
-      el.textContent="Za izbrano uro model nima podatkov (ICON-D2 sega 48 ur od svojega zadnjega teka). Izberi zgodnejšo uro."; el.hidden=false; return; }
+      el.textContent="Za izbrano uro model nima podatkov (ICON-D2 sega 48 ur od svojega zadnjega teka). Izberite zgodnejšo uro."; el.hidden=false; return; }
     var fs=firstSnow(), H=S.data.hours, msg=S.v==="s"?"V izbranem obdobju model nikjer na karti ne napoveduje sneženja.":"V tej uri model nikjer na karti ne napoveduje sneženja.";
     msg+=fs<0?" V naslednjih "+H+" urah sneženja ni.":" Prvo sneženje v naslednjih "+H+" urah: "+when(fs)+".";
     el.textContent=msg; el.hidden=false;
@@ -218,7 +218,7 @@
   function playing(){ return !!S.raf; }
   function setPlayUi(){
     var b=document.getElementById("sk-play"); if(!b) return;
-    b.textContent=playing()?"❚❚":"▶"; b.setAttribute("aria-label",playing()?"Premor":"Predvajaj");
+    b.textContent=playing()?"❚❚":"▶\uFE0E"; b.setAttribute("aria-label",playing()?"Premor":"Predvajaj");
   }
   function stop(){ if(S.raf){ cancelAnimationFrame(S.raf); S.raf=0; } S.f=0; setPlayUi(); }
   function play(){
@@ -245,7 +245,7 @@
   function fit(){
     var m=S.cv&&S.cv.parentNode; if(!m) return;
     var w=m.clientWidth||760; if(fsEl()===m) w=Math.max(w,window.innerWidth);
-    S.cssW=Math.max(300,Math.min(1000,Math.round(w)));
+    S.cssW=Math.max(300,Math.min(1300,Math.round(w)));
   }
   function build(){
     var D=S.data, gen=new Date(D.generated).toLocaleString("sl-SI",{timeZone:TZ,hour:"2-digit",minute:"2-digit"});
@@ -254,20 +254,20 @@
     root.innerHTML=
       '<div class="sk-tabs" role="group" aria-label="Prikaz">'+["h","l","s"].map(function(k){
         return '<button type="button" data-v="'+k+'" aria-pressed="'+(S.v===k)+'">'+PAL[k].lbl+'</button>'; }).join("")+'</div>'+
-      '<div class="sk-ctrl"><button type="button" id="sk-play" aria-label="Predvajaj">▶</button>'+
+      '<div class="sk-ctrl"><button type="button" id="sk-play" aria-label="Predvajaj">▶\uFE0E</button>'+
         '<input type="range" id="sk-slider" min="0" max="'+(D.hours-1)+'" value="'+S.k+'" aria-label="Ura napovedi">'+
         '<strong id="sk-when"></strong></div>'+
       '<div class="sk-ctrl" id="sk-days" aria-label="Izbira dneva"></div>'+
       '<div class="sk-ctrl" id="sk-quick" aria-label="Hitra izbira obdobja">'+
-        '<button type="button" id="sk-prev" aria-label="Ura nazaj">⏮</button><button type="button" id="sk-next" aria-label="Ura naprej">⏭</button>'+
+        '<button type="button" id="sk-prev" aria-label="Ura nazaj">− 1 h</button><button type="button" id="sk-next" aria-label="Ura naprej">+ 1 h</button>'+
         [6,12,24,48].map(function(h){ return '<button type="button" data-h="'+h+'">'+(S.v==="s"?"Do +":"+")+h+' h</button>'; }).join("")+
         '<button type="button" id="sk-now">Na prvo uro</button>'+
         '<button type="button" id="sk-speed" aria-label="Hitrost predvajanja">Hitrost ×'+SPEEDS[S.spd]+'</button>'+
-        (fsOk?'<button type="button" id="sk-fs">⛶ Celozaslonski način</button>':'')+'</div>'+
+        (fsOk?'<button type="button" id="sk-fs">Celozaslonski način</button>':'')+'</div>'+
       '<div class="sk-range" id="sk-range"></div>'+
       '<div class="sk-map"><canvas id="sk-cv" role="img"></canvas></div>'+
       '<div class="sk-empty" id="sk-empty" role="status" hidden></div>'+
-      '<div id="sk-scale"></div>'+
+      '<div id="sk-scale" class="sk-dno"></div>'+
       '<div class="sk-read" id="sk-read" aria-live="polite">Dotakni se karte: sneženje, skupna količina in meja sneženja na izbrani točki. Predvajanje (▶) kaže, kako se sneženje premika po državi.</div>'+
       '<p class="sk-note">Model '+D.model+' na mreži 0,1° (okoli 8 × 11 km), korak 1 ura; med urami je slika linearno prehajana, zato je gibanje gladko, a ne bolj natančno od modela. Nastalo ob '+gen+(D.stale?" (podatki so nekoliko stari, vir trenutno ne odgovarja)":"")+
       '. Pregled vzorca, ne napoved za posamezno pobočje. Relief: Copernicus DEM GLO-30 (© DLR e.V. 2010–2014, © Airbus Defence and Space GmbH 2014–2018, na voljo prek programa Copernicus Evropske unije in ESA), le kot podlaga.</p>'+
@@ -318,8 +318,7 @@
   document.addEventListener("visibilitychange",function(){ if(document.hidden&&playing()) stop(); });
   // podlaga (relief) se naloži ločeno: brez nje karta deluje na ravni temni podlagi
   var rel=new Image(); rel.onload=function(){ S.rel=rel; S.relOk=true; if(S.data&&S.cv) frame(); }; rel.src=RELIEF_SRC;
-  root.textContent="Nalagam snežno karto …";
   fetch(PROXY+"/sneg-karta.json").then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
     .then(function(d){ if(!d.sn||!d.sn.length) throw new Error("prazno"); S.data=trimPast(d,Date.now()); build(); })
-    .catch(function(){ root.textContent="Snežna karta trenutno ni dosegljiva. Poskusi znova čez nekaj minut ali poglej Mejo sneženja za Rečico."; });
+    .catch(function(){ root.removeAttribute("data-caka"); root.textContent="Snežna karta trenutno ni dosegljiva. Poskusite znova čez nekaj minut ali poglejte Mejo sneženja za Rečico."; });
 })();

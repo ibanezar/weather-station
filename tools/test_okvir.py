@@ -126,6 +126,10 @@ except ValueError:
 m = okvir.merilo([("1. prag", 310), ("2. prag", 420)], 500, "500", "m³/s")
 ok(m.count("<u ") == 3 and "--p:99.0%" in m, "merilo: trije odseki, oznaka ostane na lestvici")
 
+# stolpci negativnih vrednosti visijo od ničle: najhladnejše leto ima najdaljši stolpec (29. 12. 2026 je imelo najkrajšega)
+vis = [float(x) for x in re.findall(r'<rect[^>]* height="([\d.]+)"', okvir._graf(600, "ok-pc", ["a", "b", "c"], [-8.8, -16.5, -10], "", True, "--blue", "", 1, None, 1, (), None))]
+ok(len(vis) == 3 and vis[1] == max(vis) and vis[0] == min(vis), f"negativni stolpci: višine {vis}")
+
 # ── 6. znamka MeteoGobar (razred `gobe`, okvir/gobe.css) ──
 gcss = beri("okvir/gobe.css")
 g = page_shell(**vz, okvir="okolje", znamka="gobe")
