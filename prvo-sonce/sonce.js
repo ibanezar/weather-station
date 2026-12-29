@@ -33,7 +33,7 @@
   function kamere(min, t, as) {
     var port = cl((1.25 - as) / .6, 0, 1), u = gl((min - 455) / 10), v = Math.sin(t * .05) * 2.2;
     var A = { x: -20 + (min - 442) * .35, y: -8 - (min - 442) * .18, az: 121 + (min - 442) * .22, p: mixn(-6, -8.5, port), d: 62 - (min - 442) * .7, fov: mixn(44, 58, port) };
-    var B = { x: mixn(2, 0, port), y: mixn(0, 8, port), az: mixn(-12, -8, port) + v, p: mixn(-30, -39, port), d: mixn(195, 268, port), fov: mixn(38, 50, port) };
+    var fv = mixn(38, 48, port), B = { x: mixn(2, 4, port), y: mixn(0, -8, port), az: mixn(-12, -5, port) + v, p: mixn(-30, -66, port), d: Math.max(195, 268 / (2 * Math.tan(fv * Math.PI / 360) * as)), fov: fv };   // v kadru je vedno vsa Slovenija
     return vmes(A, B, u);
   }
   function vmes(a, b, u) { if (u <= 0) return a; if (u >= 1) return b; var da = ((b.az - a.az + 540) % 360) - 180, hop = Math.sin(Math.PI * u); return { x: mixn(a.x, b.x, u), y: mixn(a.y, b.y, u), az: a.az + da * u, p: mixn(a.p, b.p, u) - hop * 4, d: Math.exp(mixn(Math.log(a.d), Math.log(b.d), u)), fov: mixn(a.fov, b.fov, u) }; }
@@ -49,33 +49,34 @@
   if (typeof module !== 'undefined') { module.exports = api; return; }
 
   /* ── obzorje kraja: prava silhueta hribov in pot sonca (platno; isti izris za stran in sliko za deljenje) ── */
-  var BARVE = [['#0d1730', '#1a2747'], ['#2b365e', '#3d4673'], ['#6a6390', '#8d7a9c']];
+  var PAPIR = '#fbf0d6', INK = '#0e183c', RDECA = '#e2451f', BS = '"Big Shoulders Display",Inter,system-ui,sans-serif', BARVE = ['#0e183c', '#22407a', '#4a76a8'], KROGI = ['#ffdb6b', '#ffb329', '#fa8021', '#e64d26', '#a8302e', '#5c2438'];
+  function vVelikosti(x, t, teza, s, sirina) { do { x.font = teza + ' ' + s + 'px ' + BS; s -= 4; } while (s > 20 && x.measureText(t).width > sirina); }
+  function krogi(x, X, Y, W, H, sx, sy, r) { x.fillStyle = INK; x.fillRect(X, Y, W, H); for (var i = 5; i >= 0; i--) { x.fillStyle = KROGI[i]; x.beginPath(); x.arc(sx, sy, r * (i + 1), 0, 7); x.fill(); } }
   function obzorje(x, X, Y, W, H, o, q, sonce, k, min) {    // o: {az0, plasti}, min: trenutna minuta (sonce) ali null
     var L = o.plasti, s = sonce(q.med < 9000 ? q.med : 720, q.lat, q.lon), sirina = 58, a0 = cl(s.az - sirina * .5, o.az0, o.az0 + L[0].length - 1 - sirina), px = W / sirina, top = 0, i, j; for (i = 0; i <= sirina; i++) for (j = 0; j < 3; j++) top = Math.max(top, L[j][Math.min(L[j].length - 1, Math.round(a0 - o.az0 + i))] / 10);
     var vis = Math.max(9, Math.min(34, Math.max(top * 1.35, q.med < 9000 ? Math.max(s.vid, sonce(Math.min(735, q.med + 80), q.lat, q.lon).vid) * 1.15 : 0))), py = Math.min(H * .86 / vis, px * 1.6), dno = Y + H, yy = function (v) { return dno - H * .13 - v * py; }, xx = function (a) { return X + (a - a0) * px; };
     x.save(); x.beginPath(); x.rect(X, Y, W, H); x.clip();
-    var g = x.createLinearGradient(0, Y, 0, dno); g.addColorStop(0, '#2d4a86'); g.addColorStop(.45, '#a98fb0'); g.addColorStop(.78, '#f7b26e'); g.addColorStop(1, '#ffd99a'); x.fillStyle = g; x.fillRect(X, Y, W, H);
-    var c = sonce(min == null ? (q.med < 9000 ? q.med : 720) : min, q.lat, q.lon), sx = xx(c.az), sy = yy(c.vid), R = Math.max(W, H) * .62; g = x.createRadialGradient(sx, sy, 0, sx, sy, R); g.addColorStop(0, 'rgba(255,240,205,.95)'); g.addColorStop(.12, 'rgba(255,205,130,.62)'); g.addColorStop(.5, 'rgba(255,160,80,.16)'); g.addColorStop(1, 'rgba(255,140,60,0)'); x.fillStyle = g; x.fillRect(X, Y, W, H);
+    var c = sonce(min == null ? (q.med < 9000 ? q.med : 720) : min, q.lat, q.lon), sx = xx(c.az), sy = yy(c.vid); krogi(x, X, Y, W, H, sx, sy, Math.max(W * .085, H * .2));
     // pot sonca z urami
-    x.strokeStyle = 'rgba(255,255,255,.75)'; x.lineWidth = 1.6 * k; x.setLineDash([2 * k, 6 * k]); x.lineCap = 'round'; x.beginPath(); for (var m = 440; m < 860; m += 4) { var t = sonce(m, q.lat, q.lon); x.lineTo(xx(t.az), yy(t.vid)); } x.stroke(); x.setLineDash([]);
-    x.fillStyle = '#fff6df'; x.beginPath(); x.arc(sx, sy, Math.max(5 * k, .27 * px * 1.9), 0, 7); x.fill();
-    for (j = 2; j >= 0; j--) { g = x.createLinearGradient(0, yy(top), 0, dno); g.addColorStop(0, BARVE[j][1]); g.addColorStop(1, BARVE[j][0]); x.fillStyle = g; x.beginPath(); x.moveTo(X, dno); for (i = 0; i <= sirina * 4; i++) { var u = a0 - o.az0 + i / 4, n = Math.min(L[j].length - 2, Math.floor(u)), f = u - n; f = f * f * (3 - 2 * f); x.lineTo(X + i / 4 * px, yy(mixn(L[j][n], L[j][n + 1], f) / 10)); } x.lineTo(X + W, dno); x.fill(); }
+    x.strokeStyle = PAPIR; x.lineWidth = 2 * k; x.setLineDash([2 * k, 6 * k]); x.lineCap = 'round'; x.beginPath(); for (var m = 440; m < 860; m += 4) { var t = sonce(m, q.lat, q.lon); x.lineTo(xx(t.az), yy(t.vid)); } x.stroke(); x.setLineDash([]);
+    x.fillStyle = '#fff8e0'; x.beginPath(); x.arc(sx, sy, Math.max(7 * k, .27 * px * 1.9), 0, 7); x.fill();
+    for (j = 2; j >= 0; j--) { x.fillStyle = BARVE[j]; x.beginPath(); x.moveTo(X, dno); for (i = 0; i <= sirina * 4; i++) { var u = a0 - o.az0 + i / 4, n = Math.min(L[j].length - 2, Math.floor(u)), f = u - n; f = f * f * (3 - 2 * f); x.lineTo(X + i / 4 * px, yy(mixn(L[j][n], L[j][n + 1], f) / 10)); } x.lineTo(X + W, dno); x.fill(); }
     x.font = '600 ' + 12.5 * k + 'px Inter,system-ui,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
-    for (m = 480; m <= 840; m += 60) { t = sonce(m, q.lat, q.lon); var hx = xx(t.az), hy = yy(t.vid), hr = Math.max(L[0][cl(Math.round(t.az - o.az0), 0, L[0].length - 1)], L[1][cl(Math.round(t.az - o.az0), 0, L[1].length - 1)], L[2][cl(Math.round(t.az - o.az0), 0, L[2].length - 1)]) / 10; if (hx < X + 20 * k || hx > X + W - 20 * k || hy < Y + 26 * k || Math.abs(m - q.med) < 14 || t.vid < hr) continue; x.fillStyle = '#fff'; x.beginPath(); x.arc(hx, hy, 3 * k, 0, 7); x.fill(); x.strokeStyle = 'rgba(30,25,60,.55)'; x.lineWidth = 3 * k; x.strokeText(ura(m), hx, hy - 14 * k); x.fillText(ura(m), hx, hy - 14 * k); }
-    x.fillStyle = 'rgba(255,255,255,.86)'; [[90, 'vzhod'], [112.5, 'VJV'], [135, 'jugovzhod'], [157.5, 'JJV'], [180, 'jug'], [202.5, 'JJZ']].forEach(function (n) { var h = xx(n[0]); if (h > X + 34 * k && h < X + W - 34 * k) x.fillText(n[1], h, dno - 12 * k); });
+    for (m = 480; m <= 840; m += 60) { t = sonce(m, q.lat, q.lon); var hx = xx(t.az), hy = yy(t.vid), hr = Math.max(L[0][cl(Math.round(t.az - o.az0), 0, L[0].length - 1)], L[1][cl(Math.round(t.az - o.az0), 0, L[1].length - 1)], L[2][cl(Math.round(t.az - o.az0), 0, L[2].length - 1)]) / 10; if (hx < X + 20 * k || hx > X + W - 20 * k || hy < Y + 26 * k || Math.abs(m - q.med) < 14 || t.vid < hr) continue; x.fillStyle = PAPIR; x.beginPath(); x.arc(hx, hy, 3.4 * k, 0, 7); x.fill(); x.strokeStyle = INK; x.lineWidth = 4 * k; x.strokeText(ura(m), hx, hy - 14 * k); x.fillText(ura(m), hx, hy - 14 * k); }
+    x.fillStyle = PAPIR; [[90, 'vzhod'], [112.5, 'VJV'], [135, 'jugovzhod'], [157.5, 'JJV'], [180, 'jug'], [202.5, 'JJZ']].forEach(function (n) { var h = xx(n[0]); if (h > X + 34 * k && h < X + W - 34 * k) x.fillText(n[1], h, dno - 12 * k); });
     x.restore(); x.textAlign = 'left'; x.textBaseline = 'alphabetic';
   }
-  /* slika kraja in napisi na njej: skupno za stran in tools/prvo_sonce_video.html */
-  function dol(c) { c.p -= 9; c.fov += 4; return c; }                 // spodnji del slike pokrijejo napisi, zato je kraj više v kadru
+  /* slika kraja za deljenje: skupno za stran in tools/prvo_sonce_video.html */
+  function dol(c) { c.p -= 3; c.fov += 2; return c; }
   function slikaKraja(Z, B, k, c, x, y, W, H, g) { Z.render({ min: k.med < 9000 ? k.med + 3 : 720, t: 4, kam: dol(kamKraj(Z, B, k, W / H)), w: W, h: H, k: g * 1.5, moj: k, napisi: 'moj' }); var q = c.getContext('2d'); q.drawImage(Z.glc, x, y, W, H); q.drawImage(Z.ovc, x, y, W, H); }
-  function napisRazglednice(x, W, H, k) {
-    var F = '"Space Grotesk",Inter,system-ui,sans-serif', I = 'Inter,system-ui,sans-serif', p = 72, g = x.createLinearGradient(0, H * .52, 0, H); g.addColorStop(0, 'rgba(8,12,34,0)'); g.addColorStop(.5, 'rgba(8,12,34,.74)'); g.addColorStop(1, 'rgba(8,12,34,.95)'); x.fillStyle = g; x.fillRect(0, H * .52, W, H * .48);
-    g = x.createLinearGradient(0, 0, 0, H * .17); g.addColorStop(0, 'rgba(8,12,34,.55)'); g.addColorStop(1, 'rgba(8,12,34,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H * .17);
-    x.textBaseline = 'alphabetic'; x.textAlign = 'left'; x.fillStyle = '#fff'; x.font = '600 34px ' + I; x.fillText('Prvo sonce leta 2027', p, 92); x.textAlign = 'right'; x.font = '500 30px ' + I; x.fillText('1. januar', W - p, 92); x.textAlign = 'left';
-    var ima = k.med < 9000; x.fillStyle = '#ffd766'; x.font = '700 ' + (ima ? 236 : 128) + 'px ' + F; x.fillText(ima ? ura(k.med) : 'Brez sonca', p - 10, H - 262); var s = 92; do { x.font = '700 ' + s + 'px ' + F; s -= 4; } while (x.measureText(k.ime).width > W - 2 * p); x.fillStyle = '#fff'; x.fillText(k.ime, p, H - 156);
-    x.fillStyle = '#d5deef'; x.font = '500 30px ' + I; x.fillText(ima ? 'Izračun na podlagi reliefa' : 'Velja za polovico naselja', p, H - 84); x.textAlign = 'right'; x.fillStyle = '#ffe08a'; x.font = '600 32px ' + I; x.fillText('meteorec.si/prvo-sonce', W - p, H - 84); x.textAlign = 'left';
+  function plakat(Z, B, k, c, W, H) {       // slika kraja za deljenje: papir, ura, prizor, ime
+    var x = c.getContext('2d'), m = 44, y0 = 318, h = H - y0 - 262, w = W - 2 * m, ima = k.med < 9000; x.fillStyle = PAPIR; x.fillRect(0, 0, W, H); x.save(); x.beginPath(); x.rect(m, y0, w, h); x.clip(); krogi(x, m, y0, w, h, W / 2, y0 + h * .62, w * .11); x.restore(); if (Z) slikaKraja(Z, B, k, c, m, y0, w, h, 1.9);
+    x.textBaseline = 'alphabetic'; x.textAlign = 'left'; x.fillStyle = INK; vVelikosti(x, ima ? ura(k.med) : 'BREZ SONCA', 900, ima ? 284 : 170, ima ? 560 : 590); x.fillText(ima ? ura(k.med) : 'BREZ SONCA', m - 5, 278);
+    x.textAlign = 'right'; x.fillStyle = RDECA; x.font = '900 82px ' + BS; x.fillText('PRVO SONCE', W - m, 196); x.fillText('LETA 2027', W - m, 278);
+    x.textAlign = 'left'; x.fillStyle = INK; vVelikosti(x, k.ime.toUpperCase(), 900, 150, w); x.fillText(k.ime.toUpperCase(), m, H - 92);
+    x.font = '600 25px Inter,system-ui,sans-serif'; x.fillText(ima ? 'Izračun na podlagi reliefa ob jasnem nebu' : 'Izračun, velja za polovico naselja', m, H - 40); x.textAlign = 'right'; x.font = '700 25px Inter,system-ui,sans-serif'; x.fillText('meteorec.si/prvo-sonce', W - m, H - 40); x.textAlign = 'left';
   }
-  api.obzorje = obzorje; api.slikaKraja = slikaKraja; api.napisRazglednice = napisRazglednice; window.PrvoSonce = api;
+  api.obzorje = obzorje; api.slikaKraja = slikaKraja; api.plakat = plakat; window.PrvoSonce = api;
 
   var $ = function (id) { return document.getElementById(id); }, app = $('ps'); if (!app) return;
   if (/[?&]vdelava=1/.test(location.search)) document.documentElement.classList.add('ps-vdelava');
@@ -94,7 +95,7 @@
 
   /* ── potek ── */
   function start() {
-    app.classList.add('gotovo'); velikost(); new ResizeObserver(velikost).observe($('ps-oder'));
+    app.classList.add('gotovo'); velikost(); new ResizeObserver(velikost).observe($('ps-slika'));
     if (window.IntersectionObserver) new IntersectionObserver(function (e) { vid = e[0].isIntersecting; kick(); }).observe($('ps-oder')); document.addEventListener('visibilitychange', kick);
     var s = stanje(zdaj()); $('ps-moja').hidden = !navigator.geolocation;
     if (s === 'zivo') zivo(); else if (q) prelet(); else if (still) { min = 478; nacin = 'film'; } else { min = START; igra = true; }
@@ -102,7 +103,7 @@
     setInterval(function () { var n = stanje(zdaj()); if (n !== s) { if (n === 'zivo') zivo(); else if (nacin === 'zivo') { nacin = 'film'; min = KONEC; igra = false; } s = n; gumbi(); } else pove(); }, 2000);
   }
   function zivo() { nacin = 'zivo'; min = zdaj(); igra = !still; ro = rp = 0; gumbi(); kick(); }
-  function velikost() { var r = $('ps-oder').getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 2); if (Z) { Z.vw = Math.round(r.width * dpr); Z.vh = Math.round(r.height * dpr); if (!igra) narisi(0); } }
+  function velikost() { var r = $('ps-slika').getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 2); if (Z) { Z.vw = Math.round(r.width * dpr); Z.vh = Math.round(r.height * dpr); if (!igra) narisi(0); } }
   function kick() { if (!raf && igra && vid && !document.hidden) { zadnji = 0; raf = requestAnimationFrame(okvir); } }
   function okvir(ts) {
     raf = 0; if (!igra || !vid || document.hidden) return; var dt = zadnji ? Math.min(.1, (ts - zadnji) / 1000) : .016; if (zadnji) { casi.push(ts - zadnji); if (casi.length > 40) { casi.sort(function (a, b) { return a - b; }); if (casi[20] > 40 && pocasi < 2) pocasi++; casi = []; } } zadnji = ts; narisi(dt); raf = requestAnimationFrame(okvir);
@@ -170,7 +171,7 @@
   $('ps-glej').onclick = function () { prelet(); $('ps-oder').scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' }); };
   function besedilo() { return q.med < 9000 ? q.ime + ': prvo sonce leta 2027 ob ' + ura(q.med) + '. Kdaj pa pri vas?' : q.ime + ': 1. januarja brez sonca. Kdaj pa pri vas?'; }
   $('ps-deli').onclick = function () { var u = location.origin + location.pathname + '?kraj=' + encodeURIComponent(q.ime.toLowerCase()), b = besedilo(); if (navigator.share) navigator.share({ title: 'Prvo sonce leta 2027', text: b, url: u }).catch(function () { /* preklic */ }); else navigator.clipboard.writeText(b + ' ' + u).then(function () { $('ps-say').textContent = 'Besedilo in povezava sta kopirana.'; }, function () { $('ps-say').textContent = u; }); };
-  $('ps-shrani').onclick = function () { razglednica(q, 1080, 1350).toBlob(function (b) { var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'prvo-sonce-2027-' + q.ime.toLowerCase().replace(/[^a-zčšž0-9]+/g, '-') + '.jpg'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); }, 'image/jpeg', .92); };
-  function razglednica(k, W, H) { var c = document.createElement('canvas'); c.width = W; c.height = H; if (Z) { slikaKraja(Z, B, k, c, 0, 0, W, H, 1.9); if (Z.vw) narisi(0); } napisRazglednice(c.getContext('2d'), W, H, k); return c; }
+  $('ps-shrani').onclick = async function () { if (document.fonts) await document.fonts.load('900 90px "Big Shoulders Display"', 'ČŠŽ9').catch(function () { /* nadomestna pisava */ }); razglednica(q, 1080, 1350).toBlob(function (b) { var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'prvo-sonce-2027-' + q.ime.toLowerCase().replace(/[^a-zčšž0-9]+/g, '-') + '.jpg'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); }, 'image/jpeg', .92); };
+  function razglednica(k, W, H) { var c = document.createElement('canvas'); c.width = W; c.height = H; plakat(Z, B, k, c, W, H); if (Z && Z.vw) narisi(0); return c; }
   api.razglednica = razglednica;
 })();
