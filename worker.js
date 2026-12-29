@@ -4635,7 +4635,8 @@ async function _claefFetch(pts, params, t0, conv, reduce) {
     await Promise.all(chunks.slice(c, c + 3).map(async ch => {
       const u = CLAEF_URL + "?parameters=" + params + "&output_format=geojson&"
         + ch.map(x => "lat_lon=" + x[0][0] + "," + x[0][1]).join("&");
-      const r = await fetch(u, { headers: { "User-Agent": "meteorec-modeli-karta" } });
+      // rok 30 s: 28. 12. 2026 je vir odgovarjal šele po 125 s z napako 524, toliko je čakal tudi obiskovalec brez shranjene karte
+      const r = await fetch(u, { headers: { "User-Agent": "meteorec-modeli-karta" }, signal: AbortSignal.timeout(30000) });
       if (!r.ok) throw new Error("geosphere " + r.status);
       const j = await r.json();
       runIso = j.reference_time;

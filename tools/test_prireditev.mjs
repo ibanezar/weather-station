@@ -49,15 +49,19 @@ const html = fs.readFileSync(path.join(ROOT, 'vreme-za-prireditev', 'index.html'
 const D = JSON.parse(html.match(/id="pr-data">(.*?)<\/script>/s)[1].replace(/<\\\//g, '</'));
 const H = JSON.parse(fs.readFileSync(path.join(ROOT, 'history.json'), 'utf8')); const days = H.days || H;
 const t0 = Date.parse(D.start + 'T00:00:00Z');
-let diffs = 0, checked = 0, eraSkipped = 0;
+// history.json dobi zaključen dan ponoči, stran ga vgradi šele dopoldne (seo_smart_routine): zadnja dneva smeta manjkati, starejši ne.
+const MAX_ZAOSTANEK = 2;
+let diffs = 0, checked = 0, eraSkipped = 0, cakajo = 0;
 for (const [k, v] of Object.entries(days)) {
   const i = Math.round((Date.parse(k + 'T00:00:00Z') - t0) / 86400000);
+  if (i >= D.t.length) { cakajo++; continue; }
   if (v.src === 'era5') { eraSkipped++; if (D.t[i] != null) diffs++; continue; }
   if (v.tempHigh == null || v.tempLow == null || v.precipTotal == null) { if (D.t[i] != null) diffs++; continue; }
   checked++;
   if (!near(D.t[i], Math.round(v.tempHigh * 10) / 10, 0.051) || !near(D.n[i], Math.round(v.tempLow * 10) / 10, 0.051) || !near(D.p[i], Math.round(v.precipTotal * 10) / 10, 0.051)) diffs++;
 }
 check(checked > 2400 && diffs === 0, `vdelani podatki: ${checked} dni enakih history.json (zaokroženo na 0,1), dnevi ERA5 izpuščeni (${eraSkipped}), razlik: ${diffs}`);
+check(cakajo <= MAX_ZAOSTANEK, `vdelani podatki: stran zaostaja največ ${MAX_ZAOSTANEK} dni (zdaj ${cakajo})`);
 check(D.t.length === D.n.length && D.n.length === D.p.length, 'vdelani podatki: enako dolgi nizi');
 check(!/indoor/i.test(html), 'stran ne omenja notranjih meritev');
 process.exit(fails ? 1 : 0);
