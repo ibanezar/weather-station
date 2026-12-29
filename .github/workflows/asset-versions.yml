@@ -13,6 +13,9 @@ on:
       - blog/blog.css
       - vreme/vreme.css
       - fonts/fonts.css
+      - okvir/okvir.css
+      - okvir/zacni.js
+      - okvir/okvir.js
       - sola/sola.css
       - igra/igra.css
       - igra/igra.js

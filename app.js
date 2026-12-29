@@ -3722,6 +3722,14 @@ document.addEventListener('keydown',e=>{
   const next=e.key==='ArrowDown'?(i+1)%items.length:(i<=0?items.length-1:i-1);
   items[next].focus();
 });
+// Povezava s podstrani (/#tab-storm, glej okvir/okvir.js) odpre zavihek; naslov se nato počisti, da osvežitev pokaže »Zdaj«
+function _tabIzNaslova(){
+  const m=/^#tab-([\w-]+)$/.exec(location.hash);
+  if(!m||!document.getElementById('tab-'+m[1])?.classList.contains('tab-pane'))return;
+  switchTab(m[1]);
+  history.replaceState(history.state,'',location.pathname+location.search);
+}
+window.addEventListener('hashchange',_tabIzNaslova);
 // Close on outside click
 document.addEventListener('click',e=>{if(!e.target.closest('.tab-dropdown,.tab-cap,.tab-nav.open'))closeTabDDs();});
 
@@ -19116,8 +19124,9 @@ async function init(){
 // inicializacijo: PageSpeed je merili 87 % LCP kot »render delay«, ker je init() zasedel glavno nit takoj
 // po razčlenitvi. Dvojni rAF/setTimeout pusti brskalniku izrisati sličico, preden init() steče.
 (function(){
-  if(document.visibilityState==='hidden'){init();return;} // rAF v skritem zavihku ne teče
-  requestAnimationFrame(()=>setTimeout(init,0));
+  const zacni=()=>{init();_tabIzNaslova();};
+  if(document.visibilityState==='hidden'){zacni();return;} // rAF v skritem zavihku ne teče
+  requestAnimationFrame(()=>setTimeout(zacni,0));
 })();
 // Osveževanje podatkov SAMO, ko je zavihek viden (15. 12. 2026, znižanje stroška Cloudflare): worker se
 // plačuje po zahtevah (~1 M na dan), zavihek v ozadju pa je prej vsakih 5 min klical ~10 končnih točk, tudi

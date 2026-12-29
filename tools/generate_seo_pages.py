@@ -29,6 +29,7 @@ from generate_monthly_post import seo_title, PLACE_SAMEAS
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from asset_version import css_links
+import okvir as okvir_strani
 from landmarks import add_landmarks
 # Klimatološke norme so izpeljane iz ENE funkcije (glej tudi opombo o full_years
 # v seo_smart_routine.compute_climate): mesečne in letne arhivske strani tu ter
@@ -449,7 +450,8 @@ def footer_html(year=None):
             f' · <a href="/vreme-zgornja-savinjska-dolina/">Vreme Zgornja Savinjska dolina</a>'
             f' · <a href="/tocnost-napovedi/">Točnost napovedi</a></span>\n  </footer>')
 
-def page_shell(title, desc, canonical, head_extras, body_content, year=None, og_image=None):
+def page_shell(title, desc, canonical, head_extras, body_content, year=None, og_image=None, okvir=None, ozko=False):
+    """`okvir` je razdelek glavnega menija ("" = noben): stran dobi podobo naslovnice (tools/okvir.py). None pusti staro."""
     full_url = f"{SITE}{canonical}"
     y = year or TODAY.year
     img = og_image or f"{SITE}/og-image.jpg"
@@ -461,8 +463,12 @@ def page_shell(title, desc, canonical, head_extras, body_content, year=None, og_
     og_title_esc = html.escape(title)
     desc_esc = html.escape(desc)
     img_esc = html.escape(img)
+    nov = okvir is not None
+    slogi = okvir_strani.v_glavi() if nov else CSS_LINKS
+    telo = okvir_strani.telo(body_content, okvir, ozko) if nov else f"{HEADER}\n{body_content}"
+    noga = footer_html(y).replace('<footer class="site-foot"', '<footer class="site-foot" id="noga"') if nov else footer_html(y)
     return add_landmarks(f'''<!DOCTYPE html>
-<html lang="sl">
+{okvir_strani.HTML_TAG if nov else '<html lang="sl">'}
 <head>
 {GTM_HEAD}
 <meta charset="UTF-8">
@@ -489,18 +495,16 @@ def page_shell(title, desc, canonical, head_extras, body_content, year=None, og_
 <meta name="twitter:description" content="{desc_esc}">
 <meta name="twitter:image" content="{img_esc}">
 {head_extras}
-{CSS_LINKS}
+{slogi}
 </head>
 <body>
 {GTM_BODY}
-{BLOBS}
-<div class="wrap">
-{HEADER}
-{body_content}
-{footer_html(y)}
+{"" if nov else BLOBS + chr(10)}<div class="wrap">
+{telo}
+{noga}
 </div>
 {app_bottomnav(_active_tab_for(canonical))}
-</body>
+{okvir_strani.skripta() + chr(10) if nov else ""}</body>
 </html>''')
 
 def write_page(rel_path, html, force=False):

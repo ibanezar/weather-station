@@ -256,3 +256,17 @@ Filip: »meni mi ni všeč«. Izbral je »V glavi« izmed treh predlogov (druga 
 - `visual_watch.mjs` ima za telefon svoje dotike (`INP_STEPS_TEL`), ker so gumbi z namizja tam skriti.
 - Barva je na nebu `--nb-ink`, drugje `--text`. Izbrani napis je krepkejši z `-webkit-text-stroke`, ne s `font-weight`, da se sosednji napisi ob kliku ne premaknejo.
 - Temperatura je na namizju 63 px višje. CLS z zakasnjenim `style.min.css`: 0,002 (telefon), 0,000 (1280 px). Test: `tools/test_glavni_meni.py` (v `parity.yml`).
+
+## Skupni okvir podstrani (29. 12. 2026)
+
+Filip je za podstrani izbral različico C: mirna glava z velikim podatkom in nebom, brez pokrajine. Vzorec: `/lab/okvir/` in `/lab/okvir/besedilo/` (`tools/generate_lab_okvir.py`).
+
+- **Vklop po straneh:** `page_shell(..., okvir="razdelek")` (`""` = noben razdelek, `ozko=True` = berljiv stolpec). Brez parametra ostane stara podoba. Generator z lastno predlogo uporabi `HTML_TAG`, `v_glavi()`, `telo()` in `skripta()` iz `tools/okvir.py`; glave ne prepisuje.
+- **Podatkovna stran** sestavi vrh z `vrh(drobtine, h1, velika=…, cipi=…, odgovor=…, merilo=…)`, pod njim `kartice(kartica(…), ploscica(…))`. Če `vrh()` ne pokliče, okvir vzame drobtine in h1 iz vsebine. Lestvica v `ploscica(delez=…)` mora imeti razpon izpisan v pojasnilu.
+- **Meni ima en vir, `index.html`.** V HTML podstrani je samo osem povezav, podmenije doda `okvir/okvir.js`, zato sprememba podmenija ne prepiše arhiva. Po spremembi menija, sloga menija v `style.css` ali barv v `hod-sonca.js` poženi `node tools/okvir_build.mjs`; sprememba osmih razdelkov gre še v `GLAVNI` v `tools/okvir.py`.
+- **`okvir/zacni.js` mora teči v `<head>` brez `defer`**: nastavi temo (`wx-theme`, privzeto temna) in barve neba pred prvim izrisom. Nebo je barva po višini sonca v Rečici, ne meritev oblačnosti.
+- **`blog.css` in `vreme.css` se zaradi okvirja ne spreminjata** (sprememba prepiše 3240 strani). Novo barvo starega gradnika dodaj v `okvir/okvir.css`. Barve, zapisane v slogu posamezne strani, popravi ob prenovi te strani: `/vodostaj-savinje/` (`.vod-live-pill`, `.vod-pill`, `.vod-stale`) in `/zima/` (`.zh-stat-val`) sta v svetli temi še neberljivi.
+- **Povezava `/#tab-<ime>` odpre zavihek naslovnice** (`_tabIzNaslova()` v `app.js`).
+- Graf z besedilom v SVG: dve risbi, `ok-tel` (340 enot) in `ok-pc` (600 enot), izbere ju širina kartice.
+- Stran, ki riše na platno, ob menjavi teme posluša dogodek `ok-tema`.
+- Test: `tools/test_okvir.py` (v `parity.yml`). Pisavo 200 % preizkusi z nastavitvijo brskalnika, ne s CSS na `html`: `em` v `@media` se na CSS ne odzove.

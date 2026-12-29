@@ -46,7 +46,7 @@ css = open(os.path.join(ROOT, "blog", "blog.css"), encoding="utf-8").read()
 check(".skip-link:focus" in css, "blog.css ima slog .skip-link")
 
 # Nobene absolutne velikosti pisave pod 12 px v skupnih slogih (SVG besedilo je v enotah grafa).
-for rel in ("style.css", "blog/blog.css", "vreme/vreme.css", "snegofili/snegofili.css",
+for rel in ("style.css", "blog/blog.css", "vreme/vreme.css", "okvir/okvir.css", "snegofili/snegofili.css",
             "podjetja/podjetja.css", "weathernext/wn.css", "sola/sola.css"):
     text = re.sub(r"/\*.*?\*/", "", open(os.path.join(ROOT, rel), encoding="utf-8").read(), flags=re.S)
     for sel, body in re.findall(r"([^{}]*)\{([^{}]*)\}", text):
