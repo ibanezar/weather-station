@@ -2,7 +2,7 @@
 //   node tools/prvo_sonce_video.mjs <izhod.mp4> <širina> <višina> [od_s] [do_s] [fps=30]
 //   node tools/prvo_sonce_video.mjs --slika <izhod.jpg> <širina> <višina> <s>
 //   node tools/prvo_sonce_video.mjs --kraj <izhod.jpg> <širina> <višina> "Kranj"
-//   node tools/prvo_sonce_video.mjs --og og/prvo-sonce-2027.jpg 1200 630
+//   node tools/prvo_sonce_video.mjs --og og/prvo-sonce.jpg 1200 630
 //   --stran tools/brez_sonca_video.html (prvi argument): isti snemalnik za drugo montažo (/brez-sonca/)
 // Daljši posnetek razdeli na kose (od–do) in jih združi z ffmpeg concat: izris v programskem WebGL je počasen.
 import { spawn } from "node:child_process";

@@ -3,7 +3,7 @@
 | Datoteka | Format | Vsebina |
 |---|---|---|
 | `/prvo-sonce/` | stran | jutro 1. januarja, ura za 292 krajev, 1. 1. od 7.22 v živo |
-| `og/prvo-sonce-2027.jpg` | OG 1200×630 | slika za objavo s povezavo (se potegne sama) |
+| `og/prvo-sonce.jpg` | OG 1200×630 | slika za objavo s povezavo (se potegne sama) |
 | `prvo-sonce/ure-po-krajih.csv` | preglednica | vse ure z razponom po naselju, za medije |
 
 Videa ni v repozitoriju. Posname ga `node tools/prvo_sonce_video.mjs <izhod.mp4> 1080 1350` (zgodba `1080 1920`), zadnji argumenti so od, do in sličice na sekundo (`0 41.5 24`). Glasbo doda `tools/prvo_sonce_glasba.sh izvirnik.ogg nemi.mp4 izhod.mp4` (Grieg, Jutro, Musopen Symphony Orchestra, javna last). Sliko posameznega kraja naredi `--kraj <izhod.jpg> 1080 1350 "Kranj"`.

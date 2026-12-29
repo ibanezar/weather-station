@@ -73,9 +73,9 @@ def main():
   <p class="archive-intro">Božiček je lučke prižgal, novoletno sonce jih ugasne. Poiščite svoj kraj in preverite, kdaj ga 1. januarja doseže prvi žarek.</p>
 <div class="ps" id="ps" {data} data-vreme="{URL}vreme.json">
   <section class="ps-oder" id="ps-oder" aria-label="Animacija prvega jutra leta nad Slovenijo">
+    <canvas id="ps-gl" aria-hidden="true"></canvas><canvas id="ps-ov" role="img" aria-label="Pokrajina Slovenije ob sončnem vzhodu: svetloba se širi z vrhov v doline, lučke krajev ugašajo"></canvas>
     <div class="ps-zg"><div><div class="ps-ura" id="ps-ura">7.22</div><div class="ps-stanje" id="ps-stanje">1. januar 2027</div></div>
       <div class="ps-st"><b><span id="ps-n">0</span> od {n}</b>krajev že ima sonce<strong id="ps-kdo"></strong></div></div>
-    <div class="ps-slika" id="ps-slika"><canvas id="ps-gl" aria-hidden="true"></canvas><canvas id="ps-ov" role="img" aria-label="Pokrajina Slovenije ob sončnem vzhodu: svetloba se širi z vrhov v doline, lučke krajev ugašajo"></canvas></div>
     <div class="ps-sp"><input class="ps-cas" id="ps-cas" type="range" min="442" max="780" value="442" step="1" aria-label="Ura">
       <div class="ps-gumbi"><button type="button" id="ps-play">{ic('<path d="M8 5l11 7-11 7z"/>')}<span>Predvajaj</span></button><button type="button" id="ps-zivo" hidden>V živo</button>
         <button type="button" id="ps-vsa" hidden>{ic('<path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5zM9 4v13.5M15 6.5V20"/>', line)}<span>Vsa Slovenija</span></button>
@@ -114,7 +114,7 @@ def main():
   <p class="archive-intro">Sonce je 1. januarja nizko, zato hrib na jugu zadrži jutro tudi do poldneva.</p>
   {tab(ima[-12:][::-1])}</div></div>
   <h2>Kaj je izračunano in kaj ponazorjeno</h2>
-  <p class="archive-intro">Ure, relief, sence in lega sonca so izračunani. Lučke stojijo na mestih, kjer so v resnici hiše. Megla v kotlinah je ponazorjena in ni napoved. Barve so plakatne: modra je senca, rumena in krem sta osončeni deli, rdeč rob pa kaže, kje je sonce posijalo pred nekaj minutami. Snežna meja v gorah je približno tam, kjer so sneg 23. decembra izmerile postaje ARSO. Hribi so v animaciji {"2,2"}-krat višji kot v resnici, sonce pa je temu prilagojeno, zato vzide za pravim grebenom.</p>
+  <p class="archive-intro">Ure, relief, sence in lega sonca so izračunani. Lučke stojijo na mestih, kjer so v resnici hiše. Megla v kotlinah je ponazorjena in ni napoved. Barve pokrajine so s satelitskega posnetka, ki smo ga prebarvali v zimo, snežna meja v gorah pa je približno tam, kjer so sneg 23. decembra izmerile postaje ARSO. Hribi so v animaciji {"2,2"}-krat višji kot v resnici, sonce pa je temu prilagojeno, zato vzide za pravim grebenom.</p>
   <h2>Pogosta vprašanja</h2>
   <div class="faq">
 {chr(10).join(f"    <details><summary>{esc(q)}</summary><p>{esc(t)}</p></details>" for q, t in faq)}
@@ -134,7 +134,7 @@ def main():
   <a class="back-link" href="/">← Nazaj na trenutno vreme</a>
 <script src="{URL}prizor.js?v={ver("prizor.js")}" defer></script>
 <script src="{URL}sonce.js?v={ver("sonce.js")}" defer></script>'''
-    img = f"{seo.SITE}/og/prvo-sonce-2027.jpg"
+    img = f"{seo.SITE}/og/prvo-sonce.jpg"
     head = "\n".join([
         seo.webpage_schema(URL, title, desc, date_published=PUBLISHED, date_modified=MODIFIED, image=img),
         seo.crumbs_schema([("Meteorec", "/"), ("Zima", "/zima/"), ("Prvo sonce leta 2027", None)]),
