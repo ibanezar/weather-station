@@ -39,7 +39,9 @@ def ikona(ime, razred="ok-ic"):
 
 def v_glavi():
     """Vrstice za <head>: tema in nebo pred prvim izrisom, nato slogi. Skripta namenoma ni `defer` (sicer stran utripne)."""
-    return f'<script src="{asset_href("okvir/zacni.js")}"></script>\n' + css_links("fonts/fonts.css", "blog/blog.css", "vreme/vreme.css", "okvir/okvir.css")
+    # pisavi kot na naslovnici: brez prednaložitve se gumbi in stavek ob njenem prihodu prelomijo na novo (CLS do 0,10 pri 1280 px)
+    pisavi = "".join(f'<link rel="preload" href="/fonts/Inter-{x}-normal-400.woff2" as="font" type="font/woff2" crossorigin>\n' for x in ("latin", "sl"))
+    return f'<script src="{asset_href("okvir/zacni.js")}"></script>\n' + pisavi + css_links("fonts/fonts.css", "blog/blog.css", "vreme/vreme.css", "okvir/okvir.css")
 
 
 def skripta():
@@ -71,12 +73,27 @@ def vrh(drobtine, naslov, velika=None, cipi=(), odgovor="", merilo=""):
     Brez `velika` je vrh samo naslov (besedilne strani); z njo za njim sledijo kartice."""
     if not velika:
         return f'<div class="ok-vrh sam">\n{drobtine}\n<h1>{naslov}</h1>\n{f"<p class=\"ok-odg\">{odgovor}</p>" if odgovor else ""}</div>'
+    desno = f'{f"<p class=\"ok-odg\">{odgovor}</p>" if odgovor else ""}{merilo}'
+    return vrh_dela(drobtine, naslov, velika_html(velika, cipi), desno)
+
+
+def velika_html(velika, cipi=()):
+    """Velika številka z enoto in oznake pod njo; `cipi` [(besedilo ali <span>, žeton barve pike | None)]."""
     v, enota = velika
     beseda = " b" if not re.search(r"\d", str(v)) else ""
-    c = "".join(f'<span class="ok-cip{" st" if b else ""}">{f"<i style=\"--c:var({b})\"></i>" if b else ""}{t}</span>' for t, b in cipi)
-    desno = f'<div>{f"<p class=\"ok-odg\">{odgovor}</p>" if odgovor else ""}{merilo}</div>'
-    return (f'<div class="ok-vrh pod">\n{drobtine}\n<h1>{naslov}</h1>\n<div><div class="ok-velika{beseda}">{v}{f"<small>{enota}</small>" if enota else ""}</div>'
-            f'{f"<div class=\"ok-cipi\">{c}</div>" if c else ""}</div>\n{desno}\n</div>')
+    c = "".join(f'<span class="ok-cip{" st" if b else ""}">{f"<i style=\"--c:var({b})\"></i>" if b else ""}{t if t.startswith("<span") and t.count("<span") == 1 else f"<span>{t}</span>"}</span>' for t, b in cipi)
+    return f'<div class="ok-velika{beseda}">{v}{f"<small>{enota}</small>" if enota else ""}</div>{f"<div class=\"ok-cipi\">{c}</div>" if c else ""}'
+
+
+def vrh_dela(drobtine, naslov, levo, desno):
+    """Vrh iz že sestavljenih delov: krajevne strani imajo v obeh markerje urnih injektorjev (kraji_okvir.py)."""
+    return f'<div class="ok-vrh pod">\n{drobtine}\n<h1>{naslov}</h1>\n<div>{levo}</div>\n<div>{desno}</div>\n</div>'
+
+
+def povezave(*p):
+    """Vrstica povezav z ikonami: (naslov, ikona, besedilo)."""
+    return '<ul class="ok-gumbi">' + "".join(
+        f'<li><a href="{h}"{" target=\"_blank\" rel=\"noopener\"" if h.startswith("http") else ""}>{ikona(i)}{t}</a></li>' for h, i, t in p) + "</ul>"
 
 
 def merilo(meje, zdaj, zdaj_txt, enota="", vrh_=None):

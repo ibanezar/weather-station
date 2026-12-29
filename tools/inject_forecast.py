@@ -45,10 +45,11 @@ Usage:
   python3 tools/inject_forecast.py [--dry-run]
 """
 import json, os, re, sys, time, urllib.parse, urllib.request
-from datetime import datetime, timezone
+from datetime import datetime
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import kraji_okvir as KO  # noqa: E402
 import town_blocks  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -117,7 +118,7 @@ def fetch_open_meteo(lat=LAT, lon=LON, elevation=None):
     params = urllib.parse.urlencode({
         "latitude": lat, "longitude": lon,
         "daily": ("temperature_2m_max,temperature_2m_min,precipitation_sum,"
-                  "precipitation_probability_max,wind_speed_10m_max"),
+                  "precipitation_probability_max,wind_speed_10m_max,weather_code"),
         "hourly": "temperature_2m,precipitation,precipitation_probability,wind_speed_10m,snowfall",
         "timezone": "Europe/Ljubljana",
         "forecast_days": 7,
@@ -142,6 +143,11 @@ def fetch_open_meteo(lat=LAT, lon=LON, elevation=None):
     return None
 
 
+def _zdaj():
+    """Ljubljanski čas brez pasu, kot ga imajo žigi v napovedi."""
+    return datetime.now(ZoneInfo("Europe/Ljubljana")).replace(tzinfo=None)
+
+
 def load_mos():
     """MTR napoved po datumih + prikazno ime različice. ({}, None) če je ni."""
     try:
@@ -152,113 +158,6 @@ def load_mos():
     ver = d.get("model_version")
     label = f"MTR v{ver.split('.')[0]}" if ver else "MTR"
     return by_date, label
-
-
-def _svg_esc(s):
-    return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-
-
-# Grafa (temperatura + padavine) sta statičen SVG, izrisan tu v Pythonu ob
-# vsakem urnem teku — ista utemeljitev kot v generate_vodostaj_page.py in
-# ostalih: podatki so že tu, stran se tako ali tako prepiše vsako uro, JS-graf
-# bi bil brez JS prazen na strani, ki je namenoma JS-neodvisna (crawlable, glej
-# docstring na vrhu datoteke). Ker ta skript samo vbrizga BODY med markerja in
-# ne ureja <head>, graf uporablja izključno CSS spremenljivke, ki jih blog.css
-# že postavi globalno (--muted, --cyan …) — brez lastnega <style> bloka.
-def temp_chart_svg(days, tmax, tmin, mos=None):
-    n = len(days)
-    if n < 2:
-        return ""
-    W, H = 640, 190
-    pad_l, pad_r, pad_t, pad_b = 28, 14, 16, 24
-    plot_w, plot_h = W - pad_l - pad_r, H - pad_t - pad_b
-    vals = [v for v in tmax + tmin if v is not None]
-    if mos:
-        vals += [v for m in mos if m for v in (m.get("tmax"), m.get("tmin")) if v is not None]
-    lo, hi = min(vals), max(vals)
-    span = hi - lo or 1
-    lo -= span * 0.1
-    hi += span * 0.15
-
-    def x(i):
-        return pad_l + plot_w * (i / (n - 1))
-
-    def y(v):
-        return pad_t + plot_h * (1 - (v - lo) / (hi - lo))
-
-    parts = [f'<svg viewBox="0 0 {W} {H}" style="width:100%;height:auto;display:block" preserveAspectRatio="xMidYMid meet">']
-    for f in (0, .5, 1):
-        v = lo + (hi - lo) * f
-        parts.append(f'<line x1="{pad_l}" y1="{y(v):.1f}" x2="{W - pad_r}" y2="{y(v):.1f}" stroke="rgba(255,255,255,.08)"/>')
-        parts.append(f'<text x="{pad_l - 6}" y="{y(v) + 3:.1f}" text-anchor="end" font-size="9" fill="var(--muted)">{round(v)}°</text>')
-
-    def series(vals_i, color, label_fmt):
-        pts = [(i, v) for i, v in enumerate(vals_i) if v is not None]
-        if len(pts) < 2:
-            return
-        poly = " ".join(f"{x(i):.1f},{y(v):.1f}" for i, v in pts)
-        parts.append(f'<polyline points="{poly}" fill="none" stroke="{color}" stroke-width="2.2" '
-                     f'stroke-linecap="round" stroke-linejoin="round"/>')
-        for i, v in pts:
-            parts.append(f'<circle cx="{x(i):.1f}" cy="{y(v):.1f}" r="2.6" fill="{color}"/>')
-            parts.append(f'<text x="{x(i):.1f}" y="{label_fmt(y(v)):.1f}" text-anchor="middle" font-size="8.5" '
-                         f'font-weight="700" fill="{color}">{round(v)}°</text>')
-
-    series(tmax, "#fb923c", lambda y_: y_ - 7)
-    series(tmin, "#60a5fa", lambda y_: y_ + 13)
-    if mos:
-        mos_tmax = [m.get("tmax") if m else None for m in mos]
-        mos_tmin = [m.get("tmin") if m else None for m in mos]
-        for vals_i in (mos_tmax, mos_tmin):
-            pts = [(i, v) for i, v in enumerate(vals_i) if v is not None]
-            if len(pts) < 2:
-                continue
-            poly = " ".join(f"{x(i):.1f},{y(v):.1f}" for i, v in pts)
-            parts.append(f'<polyline points="{poly}" fill="none" stroke="#059669" stroke-width="1.6" '
-                         f'stroke-dasharray="4,3" stroke-linecap="round"/>')
-    for i, day in enumerate(days):
-        parts.append(f'<text x="{x(i):.1f}" y="{H - 6}" text-anchor="middle" font-size="9" fill="var(--muted)">{_svg_esc(day)}</text>')
-    parts.append("</svg>")
-
-    legend = ('<div style="display:flex;flex-wrap:wrap;gap:.8rem;margin-top:.4rem;font-size:.78rem;color:var(--muted)">'
-              '<span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:.3rem;'
-              'vertical-align:middle;background:#fb923c"></i>Maks. T</span>'
-              '<span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:.3rem;'
-              'vertical-align:middle;background:#60a5fa"></i>Min. T</span>')
-    if mos:
-        legend += ('<span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:.3rem;'
-                   'vertical-align:middle;background:#059669"></i>MTR (črtkano)</span>')
-    legend += '</div>'
-    return f'  <div style="margin:1rem 0">{"".join(parts)}{legend}</div>'
-
-
-def precip_chart_svg(days, precip, pop):
-    n = len(days)
-    if n < 2:
-        return ""
-    W, H = 640, 170
-    pad_l, pad_r, pad_t, pad_b = 24, 14, 22, 24
-    plot_w, plot_h = W - pad_l - pad_r, H - pad_t - pad_b
-    max_v = max([v for v in precip if v is not None] + [1]) * 1.3
-    bar_w = plot_w / n * 0.5
-
-    def y(v):
-        return pad_t + plot_h * (1 - v / max_v)
-
-    parts = [f'<svg viewBox="0 0 {W} {H}" style="width:100%;height:auto;display:block" preserveAspectRatio="xMidYMid meet">']
-    for i, (day, v, p) in enumerate(zip(days, precip, pop)):
-        gx = pad_l + (plot_w / n) * i + (plot_w / n - bar_w) / 2
-        v = v or 0
-        by = y(v)
-        parts.append(f'<rect x="{gx:.1f}" y="{by:.1f}" width="{bar_w:.1f}" height="{max(y(0) - by, 1):.1f}" fill="#60a5fa" rx="2"/>')
-        if p is not None:
-            parts.append(f'<text x="{gx + bar_w / 2:.1f}" y="{pad_t - 6}" text-anchor="middle" font-size="8.5" fill="var(--muted)">{round(p)} %</text>')
-        parts.append(f'<text x="{gx + bar_w / 2:.1f}" y="{by - 5:.1f}" text-anchor="middle" font-size="9" font-weight="700" fill="#60a5fa">{num(v, 1)}</text>')
-        parts.append(f'<text x="{gx + bar_w / 2:.1f}" y="{H - 6}" text-anchor="middle" font-size="9" fill="var(--muted)">{_svg_esc(day)}</text>')
-    parts.append("</svg>")
-    return (f'  <div style="margin:1rem 0">{"".join(parts)}'
-            f'<div style="font-size:.78rem;color:var(--muted);margin-top:.3rem">Stolpec: napovedana '
-            f'količina (mm) · številka zgoraj: verjetnost padavin — vira se ne zlivata v eno število.</div></div>')
 
 
 def build_fc7_station(om, mos, mos_label):
@@ -287,15 +186,12 @@ def build_fc7_station(om, mos, mos_label):
                 if have_mos else
                 f"{mos_label} za te dni trenutno nima napovedi, zato je stolpec prazen.")
 
-    days = [daylabel(day) for day in d["time"]]
-    mos_days = [mos.get(day) for day in d["time"]]
-    temp_chart = temp_chart_svg(days, d["temperature_2m_max"], d["temperature_2m_min"], mos_days if have_mos else None)
-    precip_chart = precip_chart_svg(days, d["precipitation_sum"], d["precipitation_probability_max"])
+    graf = KO.graf_dni(om, _zdaj(), mos)
 
     return (f'{FC7_START}\n'
             f'  <h2 id="napoved">Napoved za Rečico ob Savinji, 7 dni</h2>\n'
-            f'{temp_chart}\n'
-            f'{precip_chart}\n'
+            f'  {graf}\n'
+            f'  <details class="ok-tab"><summary>Tabela po dnevih: decimalke in veter</summary>\n'
             f'  <div class="table-scroll" tabindex="0">\n'
             f'  <table class="data-table">\n'
             f'    <caption>Najvišja / najnižja temperatura (°C), padavine (mm), verjetnost '
@@ -303,7 +199,7 @@ def build_fc7_station(om, mos, mos_label):
             f'Osveženo vsako uro.</caption>\n'
             f'    <thead><tr><th>Dan</th><th>{mos_label} (°C)</th><th>Open-Meteo (°C)</th>'
             f'<th>Padavine (mm)</th><th>Verjetnost</th><th>Veter (km/h)</th></tr></thead>\n'
-            f'    <tbody>\n' + "\n".join(rows) + f'\n    </tbody>\n  </table>\n  </div>\n'
+            f'    <tbody>\n' + "\n".join(rows) + f'\n    </tbody>\n  </table>\n  </div>\n  </details>\n'
             f'  {FC7_END}')
 
 
@@ -321,14 +217,12 @@ def build_fc7_town(om, town, subject=None):
             f"<td>{num(pop, 0) if pop is not None else '—'} %</td>"
             f"<td>{num(d['wind_speed_10m_max'][i], 0)}</td></tr>")
 
-    days = [daylabel(day) for day in d["time"]]
-    temp_chart = temp_chart_svg(days, d["temperature_2m_max"], d["temperature_2m_min"])
-    precip_chart = precip_chart_svg(days, d["precipitation_sum"], d["precipitation_probability_max"])
+    graf = KO.graf_dni(om, _zdaj())
 
     return (f'{FC7_START}\n'
             f'  <h2 id="napoved">Napoved, {town} — 7 dni</h2>\n'
-            f'{temp_chart}\n'
-            f'{precip_chart}\n'
+            f'  {graf}\n'
+            f'  <details class="ok-tab"><summary>Tabela po dnevih: decimalke in veter</summary>\n'
             f'  <div class="table-scroll" tabindex="0">\n'
             f'  <table class="data-table">\n'
             f'    <caption>Open-Meteo napoved za {subject or "koordinate kraja " + town} — modelska ocena, '
@@ -336,17 +230,17 @@ def build_fc7_town(om, town, subject=None):
             f'verjetnost padavin in najmočnejši veter (km/h). Osveženo vsako uro.</caption>\n'
             f'    <thead><tr><th>Dan</th><th>Temperatura (°C)</th>'
             f'<th>Padavine (mm)</th><th>Verjetnost</th><th>Veter (km/h)</th></tr></thead>\n'
-            f'    <tbody>\n' + "\n".join(rows) + f'\n    </tbody>\n  </table>\n  </div>\n'
+            f'    <tbody>\n' + "\n".join(rows) + f'\n    </tbody>\n  </table>\n  </div>\n  </details>\n'
             f'  {FC7_END}')
 
 
-def build_fch(om, heading, caption_tail):
+def build_fch(om, heading, caption_tail, pod_grafom="Napoved Open-Meteo za naslednjih 24 ur, ne meritev."):
     """Napoved po urah za naslednjih ~24 ur, v 3-urnih korakih. Skupna za
     postajo in vaške strani — le naslov in opomba v napisu se razlikujeta."""
     h = om["hourly"]
-    now = datetime.now(timezone.utc).astimezone()
-    idx = [i for i, t in enumerate(h["time"])
-           if datetime.fromisoformat(t).astimezone(now.tzinfo) >= now.replace(minute=0, second=0, microsecond=0)]
+    # ure v odgovoru so ljubljanske brez pasu; prej jih je tek na strežniku (UTC) bral kot UTC in začel uro ali dve prezgodaj
+    now = _zdaj()
+    idx = [i for i, t in enumerate(h["time"]) if datetime.fromisoformat(t) >= now.replace(minute=0, second=0, microsecond=0)]
     if not idx:
         idx = list(range(len(h["time"])))
     pick = idx[:24:3]
@@ -356,21 +250,25 @@ def build_fch(om, heading, caption_tail):
         t = datetime.fromisoformat(h["time"][i])
         pop = h["precipitation_probability"][i]
         rows.append(
-            f"      <tr><td>{daylabel(h['time'][i])}, {t.strftime('%H:%M')}</td>"
+            f"      <tr><td>{daylabel(h['time'][i])} ob {t.hour}.00</td>"
             f"<td>{num(h['temperature_2m'][i])}</td>"
             f"<td>{num(h['precipitation'][i])}</td>"
             f"<td>{num(pop, 0) if pop is not None else '—'} %</td>"
             f"<td>{num(h['wind_speed_10m'][i], 0)}</td></tr>")
 
+    ure = [(datetime.fromisoformat(h["time"][i]), h["temperature_2m"][i], h["precipitation"][i]) for i in idx[:25] if h["temperature_2m"][i] is not None]
+    aria = ("Napoved temperature po urah: " + ", ".join(f"ob {t.hour}. uri {town_blocks._num(v, 0)} °C" for t, v, _ in ure[::3])
+            + f"; padavin skupaj {num(sum(p or 0 for *_, p in ure))} mm")
     return (f'{FCH_START}\n'
-            f'  <h2 id="po-urah">{heading}</h2>\n'
+            f'  <h2 id="po-urah">{heading}</h2>\n  {KO.graf_ur(ure, aria)}\n  <p class="ok-pj">{pod_grafom}</p>\n'
+            f'  <details class="ok-tab"><summary>Tabela po urah: verjetnost padavin in veter</summary>\n'
             f'  <div class="table-scroll" tabindex="0">\n'
             f'  <table class="data-table">\n'
             f'    <caption>Naslednjih 24 ur v 3-urnih korakih (Open-Meteo, časovni pas '
             f'Europe/Ljubljana). {caption_tail}</caption>\n'
             f'    <thead><tr><th>Ura</th><th>Temperatura (°C)</th><th>Padavine (mm)</th>'
             f'<th>Verjetnost</th><th>Veter (km/h)</th></tr></thead>\n'
-            f'    <tbody>\n' + "\n".join(rows) + f'\n    </tbody>\n  </table>\n  </div>\n'
+            f'    <tbody>\n' + "\n".join(rows) + f'\n    </tbody>\n  </table>\n  </div>\n  </details>\n'
             f'  {FCH_END}')
 
 
@@ -379,7 +277,7 @@ def replace_block(html, start, end, block):
                   html, flags=re.S)
 
 
-def inject_page(page_path, fc7_html, fch_html):
+def inject_page(page_path, fc7_html, fch_html, om=None, mos=None):
     """Vbrizga oba bloka v eno stran. Vrne 'ok' | 'no-markers' | 'unchanged' | 'updated'."""
     if not os.path.exists(page_path):
         print(f"ERROR: {page_path} ne obstaja.", file=sys.stderr)
@@ -391,8 +289,13 @@ def inject_page(page_path, fc7_html, fch_html):
         print(f"ERROR: markerjev ni v strani {page_path}: {', '.join(missing)} — "
               f"poženi najprej tools/generate_seo_pages.py.", file=sys.stderr)
         return "no-markers"
+    if not KO.je_okvir(html):
+        print(f"{page_path}: stran še ni v okvirju, napoved ostane; zgradi jo tools/generate_seo_pages.py.")
+        return "unchanged"
     new = replace_block(html, FC7_START, FC7_END, fc7_html)
     new = replace_block(new, FCH_START, FCH_END, fch_html)
+    if om:
+        new = KO.napolni_model(new, om, _zdaj(), mos)
     if new == html:
         print(f"{page_path}: napoved brez sprememb.")
         return "unchanged"
@@ -468,16 +371,17 @@ def main():
                             "modelska ocena, ne meritev.")
         if dry:
             print(f"--dry-run: {HUB_PAGE} bi se posodobil.")
-        elif inject_page(HUB_PAGE, hub_fc7, hub_fch) == "no-markers":
+        elif inject_page(HUB_PAGE, hub_fc7, hub_fch, om) == "no-markers":
             exit_code = 1
         mos, mos_label = load_mos()
         fc7 = build_fc7_station(om, mos, mos_label)
         fch = build_fch(om, "Vreme po urah za Rečico ob Savinji",
-                         'Podrobnejši urni prikaz je na <a href="/">naslovni strani</a>.')
+                         'Podrobnejši urni prikaz je na <a href="/">naslovni strani</a>.',
+                         "Napoved Open-Meteo za naslednjih 24 ur, brez popravka MTR za dno doline, zato se lahko od napovedi po dnevih razlikuje.")
         if dry:
             print(f"--dry-run: {STATION_PAGE} bi se posodobil.")
         else:
-            if inject_page(STATION_PAGE, fc7, fch) == "no-markers":
+            if inject_page(STATION_PAGE, fc7, fch, om, mos) == "no-markers":
                 exit_code = 1
     # Nedosegljiv Open-Meteo za postajo ni napaka — pusti staro napoved (glej docstring).
 
@@ -497,7 +401,7 @@ def main():
         if dry:
             print(f"--dry-run: {page_path} bi se posodobil.")
             continue
-        if inject_page(page_path, fc7, fch) == "no-markers":
+        if inject_page(page_path, fc7, fch, om) == "no-markers":
             exit_code = 1
 
     if not dry:

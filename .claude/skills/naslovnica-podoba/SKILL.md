@@ -269,4 +269,7 @@ Filip je za podstrani izbral različico C: mirna glava z velikim podatkom in neb
 - **Povezava `/#tab-<ime>` odpre zavihek naslovnice** (`_tabIzNaslova()` v `app.js`).
 - Graf z besedilom v SVG: dve risbi, `ok-tel` (340 enot) in `ok-pc` (600 enot), izbere ju širina kartice.
 - Stran, ki riše na platno, ob menjavi teme posluša dogodek `ok-tema`.
+- **Kartici za pol vrste** (`ok-2`) v isti vrsti naj bosta podobno visoki; kratko besedilo gre skupaj s povezavami (`povezave()`) ali čez vso širino (`ok-sir`), graf nikoli čez vso širino (se preveč poveča).
+- Pisavi se prednaložita (`v_glavi()`), sicer se gumbi po njenem prihodu prelomijo na novo (CLS do 0,10 pri 1280 px).
+- Prenovljeno: `/vodostaj-savinje/` in 13 krajevnih strani (korak 2, podrobnosti v skillu `meritve-prikaz`).
 - Test: `tools/test_okvir.py` (v `parity.yml`). Pisavo 200 % preizkusi z nastavitvijo brskalnika, ne s CSS na `html`: `em` v `@media` se na CSS ne odzove.

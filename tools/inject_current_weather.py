@@ -32,6 +32,7 @@ from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import kraji_okvir  # noqa: E402
 import town_blocks  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -69,7 +70,7 @@ TARGETS = [(INDEX, TAIL_INDEX, CLS_INDEX), (RECICA, TAIL_RECICA, CLS_RECICA)]
 # `data-where` (razdalja, smer, višinska razlika), tu ju preberemo -- podatki o
 # kraju so tako samo na enem mestu. Brez teh atributov stran ni krajevna.
 TAIL_TOWN = ('Meritev se osveži vsako uro. Urna napoved in napoved za 7 dni sta '
-             'spodaj, pretekli dnevi so v <a href="/vreme/">vremenskem arhivu</a>, '
+             'na tej strani, pretekli dnevi so v <a href="/vreme/">vremenskem arhivu</a>, '
              'vrednosti v živo pa na <a href="/">naslovni strani</a>.')
 PLACE_RE = re.compile(r'data-loc="([^"]*)"\s+data-where="([^"]*)"')
 
@@ -189,7 +190,7 @@ def build_block_live(obs, tail=TAIL_INDEX, cls=CLS_INDEX, place=None):
     # obsTimeLocal e.g. "2026-06-27 14:35:00"
     local = obs.get("obsTimeLocal", "")
     dt = datetime.strptime(local, "%Y-%m-%d %H:%M:%S") if local else datetime.now()
-    iso, hhmm = dt.strftime("%Y-%m-%dT%H:%M"), dt.strftime("%H:%M")
+    iso, hhmm = dt.strftime("%Y-%m-%dT%H:%M"), f"{dt.hour}.{dt.minute:02d}"
 
     parts = [f"temperatura {num(m.get('temp'))} °C"]
     if m.get("dewpt") is not None:
@@ -764,8 +765,10 @@ def main():
             continue
         new = re.sub(re.escape(START) + r".*?" + re.escape(END), block, html, flags=re.S)
 
-        if live:
+        if live and kraji_okvir.je_okvir(new):     # krajevne strani; naslovna stran teh blokov nima
             new = town_blocks.patch_24h(new, hourly, place)
+            dez = _strip_rain_test_offset(obs["metric"].get("precipTotal"), (obs.get("obsTimeLocal") or "")[:10]) if has_temp else None
+            new = kraji_okvir.napolni_izmerjeno(new, obs if has_temp else None, dez)
 
         if path == INDEX:
             new = patch_hero_snow(new)

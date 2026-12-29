@@ -167,6 +167,7 @@ html[data-theme=dark] .ok-luna,html:not([data-theme=dark]) .ok-sonce{display:non
 .ok-mr{display:grid;gap:.55rem;grid-template-columns:repeat(2,minmax(0,1fr))}
 .ok-k{min-width:0;padding:.9rem .95rem 1rem;background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--r-lg)}
 .ok-k.v1{padding:1rem 1.1rem 1.1rem;background:var(--k1-bg);border-color:var(--k1-bd);box-shadow:var(--k1-sh)}
+.ok-mr+.ok-mr{margin-top:.55rem}
 .ok-sir,.ok-2{grid-column:1/-1}
 .ok-kn{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .8rem;margin:0}
 .okvir .ok-kn :is(h2,h3){margin:0;font-size:1rem;font-weight:700;line-height:1.35;letter-spacing:-.005em;color:var(--text)}
@@ -184,7 +185,25 @@ html[data-theme=dark] .ok-luna,html:not([data-theme=dark]) .ok-sonce{display:non
 .ok-k.v1{container-type:inline-size}
 .okvir svg.ok-pc{display:none}
 @container (min-width:480px){.okvir svg.ok-pc{display:block}.okvir svg.ok-tel{display:none}}
-.ok-gr text{font:500 12px 'Inter','Inter Fallback',sans-serif;fill:var(--muted)}.ok-gr .m{font-weight:700;fill:var(--text)}
+.ok-gr text{font:500 12px 'Inter','Inter Fallback',sans-serif;fill:var(--muted)}.ok-gr .m{font-weight:700;fill:var(--text);stroke:var(--k1-bg);stroke-width:3px;paint-order:stroke;stroke-linejoin:round}
+
+/* krajevne strani: bloki urnih injektorjev imajo svoj <h2> v kartici, tabela pod grafom se odpre na klik */
+.ok-vir{margin:.5rem 0 0;font-size:.8125rem;line-height:1.4}
+.okvir main .ok-k>h2{margin:0;font-size:1rem;line-height:1.35;letter-spacing:-.005em}
+.okvir .ok-k>:is(p:not([class]),.wx-now,.archive-intro){max-width:44rem;margin:.55rem 0 0;font-size:.9375rem;line-height:1.55}
+.okvir .ok-k>p.muted-note{font-size:.8125rem;line-height:1.45}
+.ok-tab{margin-top:.6rem}
+.ok-tab summary{width:fit-content;cursor:pointer;font-size:.8125rem;font-weight:600;color:var(--text)}
+.ok-leg{display:flex;flex-wrap:wrap;gap:.2rem 1rem;font-size:.8125rem;color:var(--muted)}
+.ok-leg i{display:inline-block;width:10px;height:10px;margin-right:.4rem;border-radius:3px;background:var(--c)}
+.ok-gumbi{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 0;padding:0;list-style:none}
+.okvir .ok-gumbi a{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:.35rem 1rem;border:1px solid var(--card-border);border-radius:var(--r-lg);background:var(--card-bg);color:var(--text);font-size:.875rem;font-weight:600;line-height:1.3;text-decoration:none}
+.okvir .ok-gumbi a:hover{border-color:currentColor}
+.kraj-pod{container-type:inline-size}.okvir .kraj-pod h3{margin:1.4rem 0 0;font-size:1rem}
+.okvir .ok-mr~.ok-dvoje{margin-top:1.6rem}.okvir .ok-dvoje>:first-child>:first-child{margin-top:0}
+.okvir .partial-note{margin:1.1rem 0;color:var(--text);font-size:.875rem;line-height:1.55}
+.okvir .data-table{min-width:0}.okvir .data-table thead th{letter-spacing:0;text-transform:none;white-space:normal;vertical-align:bottom}
+@media (max-width:480px){.okvir .data-table{font-size:.8125rem}.okvir .data-table :is(th,td){padding:.5rem .3rem}.okvir .data-table :is(th,td):first-child{padding-left:0}}
 
 /* ── besedilo in razdelki ── */
 .okvir main>:is(h2,section>h2),.okvir main h2{margin:2.4rem 0 .5rem;font-size:1.3125rem;font-weight:700;line-height:1.3;letter-spacing:-.015em;color:var(--text)}
@@ -192,12 +211,12 @@ html[data-theme=dark] .ok-luna,html:not([data-theme=dark]) .ok-sonce{display:non
 .ok-bes,.okvir main>p,.okvir main>:is(ul,ol),.okvir main>.archive-intro{max-width:44rem}
 .ok-bes p{margin:.8rem 0 0;line-height:1.65}
 .ok-uv{max-width:44rem;margin:0 0 .9rem;color:var(--muted);font-size:.9375rem}
-.ok-dvoje{display:grid;gap:0 3rem;align-items:start}
+.ok-dvoje{display:grid;grid-template-columns:minmax(0,1fr);gap:0 3rem;align-items:start}
 .ok-ozko>:not(.ok-vrh){max-width:46rem}
 .okvir main a:not([class]){text-underline-offset:.18em}
 
 @media (min-width:761px) and (min-width:47.5em){
-  .ok-mr{grid-template-columns:repeat(4,minmax(0,1fr))}.ok-2{grid-column:span 2}.ok-v2{grid-row:span 2}
+  .ok-mr{grid-template-columns:repeat(4,minmax(0,1fr))}.ok-2{grid-column:span 2}.ok-v2{grid-row:span 2}.ok-v3{grid-row:span 3}
   html.okvir{--ok-rob:13rem}
 }
 /* Pogoj v em poleg px: pri povečani pisavi meni ne gre v vrsto z logotipom, zato ostane pod njim. */
@@ -216,8 +235,8 @@ html[data-theme=dark] .ok-luna,html:not([data-theme=dark]) .ok-sonce{display:non
   .ok-odg{margin:0;font-size:1.75rem;line-height:1.22;letter-spacing:-.015em;font-weight:500;text-wrap:balance}
   .ok-mer{margin-top:1.4rem}
   .ok-k{padding:1rem 1.05rem}.ok-k.v1{padding:1.05rem 1.25rem 1.2rem}
-  .ok-mr{gap:.7rem}
-  .ok-dvoje{grid-template-columns:minmax(0,44rem) minmax(0,1fr)}
+  .ok-mr{gap:.7rem}.ok-mr+.ok-mr{margin-top:.7rem}
+  .ok-dvoje{grid-template-columns:minmax(0,44rem) minmax(0,1fr)}.okvir .ok-dvoje>*>:first-child{margin-top:0}
 }
 @media (min-width:1600px) and (min-width:100em){
   .okvir .tab-nav-wrap{left:17.2rem}.okvir .tab-nav{gap:.5rem}
@@ -236,6 +255,13 @@ html[data-theme=dark] .ok-luna,html:not([data-theme=dark]) .ok-sonce{display:non
 /* povečana pisava na telefonu */
 @media (max-width:22.49em){.ok-velika{display:block}.ok-velika small{display:block}.ok-mr,.okvir .stat-grid{grid-template-columns:minmax(0,1fr)}.okvir .stats :is(td,th){white-space:normal;overflow-wrap:anywhere}}
 .okvir .stats tr:hover{background:color-mix(in srgb,var(--text) 4%,transparent)}
+.okvir .faq{max-width:46rem;border-top:1px solid var(--card-border)}
+.okvir .faq details{border-bottom:1px solid var(--card-border)}
+.okvir .faq summary{display:flex;justify-content:space-between;gap:1rem;padding:.85rem 0;font-weight:600;line-height:1.4;cursor:pointer;list-style:none}
+.okvir .faq summary::-webkit-details-marker{display:none}
+.okvir .faq summary::after{content:"";flex:none;width:.5rem;height:.5rem;margin:.3rem .3rem 0 0;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s}
+.okvir .faq details[open] summary::after{margin-top:.55rem;transform:rotate(225deg)}
+.okvir .faq p{margin:0 0 1rem;color:var(--muted);line-height:1.6}
 .okvir .site-foot{margin-top:3.4rem}
 .okvir .app-bottomnav{background:var(--c-surface);-webkit-backdrop-filter:none;backdrop-filter:none}
 .okvir :is(a,button,summary,input):focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:var(--r-sm)}
@@ -255,4 +281,4 @@ html.okvir:not([data-theme=dark]) :is(.cmt-star,.cmt-star-btn,.post-rating .pr-s
 html.okvir:not([data-theme=dark]) :is(.cmt-submit,.sub-btn,.side-sub,.toca-form-btn){color:#fff}
 html.okvir:not([data-theme=dark]) :is(.cmt-input,.side-sub-input,.toca-form input,.toca-form select,.toca-form textarea){background:var(--polje)}
 html.okvir:not([data-theme=dark]) .share-btn.native{background:rgba(28,42,34,.07);color:var(--text);border-color:var(--card-border)}
-@media (prefers-reduced-motion:reduce){.okvir .tab-dd-menu,.okvir .tab-nav.open{animation:none}.okvir .tab-btn::after,.okvir .tab-ch{transition:none}}
+@media (prefers-reduced-motion:reduce){.okvir .tab-dd-menu,.okvir .tab-nav.open{animation:none}.okvir .tab-btn::after,.okvir .tab-ch,.okvir .faq summary::after{transition:none}}

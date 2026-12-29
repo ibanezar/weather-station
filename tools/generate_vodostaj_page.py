@@ -20,6 +20,7 @@ import xml.etree.ElementTree as ET
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import generate_seo_pages as seo  # noqa: E402 — shared template helpers
+import okvir as ok  # noqa: E402 — glava, vrh in kartice v podobi naslovnice
 
 ROOT = seo.ROOT
 SITE = seo.SITE
@@ -79,6 +80,36 @@ def trib_key(reka):
     return k if k in TRIB_RIVERS else None
 
 
+def tok(s):
+    """Lega postaje po toku Savinje (samo za vrstni red). Do Celja teče Savinja proti vzhodu, zato je merodajna zemljepisna dolžina;
+    pod Celjem zavije proti jugu (Laško, Veliko Širje), tam šteje širina. Podvojitev: tok() v reka.js (test_parity.vodostaj_reka)."""
+    return s["lon"] if s["lat"] >= 46.225 else 15.27 + (46.225 - s["lat"])
+
+
+KJE = {"6060": "pri Nazarjah", "6068": "pri Letušu", "6020": "pri Solčavi"}   # za stavek na vrhu; najbližja postaja je praviloma Nazarje
+PRAG = ["prvim", "drugim", "tretjim, najvišjim"]
+
+
+def kje(s):
+    return KJE.get(str(s.get("sifra")), f"na postaji {short_name(s)}")
+
+
+def odgovor(s, kje_):
+    """Stavek pod naslovom: stanje najbližje postaje proti njenim pragovom ARSO. Podvojitev: odgovor() v reka.js."""
+    q, meje = s.get("pretok"), [s.get("vv1"), s.get("vv2"), s.get("vv3")]
+    if q is None:
+        return "<b>Pretok trenutno ni izmerjen.</b>"
+    lvl = station_level(q, s)
+    if None in meje:
+        return f"<b>Savinja ima {kje_} {seo.num(q, 1)} m³/s.</b> Pragov visokih voda ARSO za to postajo ne objavlja."
+    if lvl == 0:
+        zn = s.get("znacilni")
+        prvi = "Savinja teče običajno." if zn == "običajni pretok" else f"Savinja ima {zn}." if zn else "Savinja je pod opozorilnimi pragovi."
+        return f"<b>{prvi}</b> Prvi opozorilni prag {kje_} je {'šele ' if q < meje[0] / 2 else ''}pri {seo.num(meje[0], 0)} m³/s."
+    nad = f"<b>Savinja je {kje_} nad {PRAG[lvl - 1]} pragom visokih voda.</b> "
+    return nad + ("" if lvl == 3 else f"Naslednji prag je pri {seo.num(meje[lvl], 0)} m³/s. ") + "Spremljajte opozorila ARSO in upoštevajte navodila URSZR."
+
+
 def short_name(s):
     """»Savinja - Nazarje« -> »Nazarje« (reka je že v oznaki skupine)."""
     n = s["name"]
@@ -123,46 +154,28 @@ def _svg_esc(s):
     return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def outlook_chart_svg(rows, mean_q):
-    """Linijski graf 7-dnevne GloFAS napovedi z gradientno podlago in črto tipičnega pretoka."""
-    W, H = 640, 240
-    pad_l, pad_r, pad_t, pad_b = 38, 16, 24, 30
-    plot_w, plot_h = W - pad_l - pad_r, H - pad_t - pad_b
-    vals = [v for _, v in rows]
-    max_v = max(vals + ([mean_q] if mean_q else [])) * 1.25 or 1
-
-    def x(i):
-        return pad_l + plot_w * (i / (len(rows) - 1) if len(rows) > 1 else 0)
-
-    def y(v):
-        return pad_t + plot_h * (1 - max(0, v) / max_v)
-
-    base = pad_t + plot_h
-    parts = [f'<svg viewBox="0 0 {W} {H}" class="vod-svg" role="img" '
-             f'aria-label="Napoved pretoka GloFAS za naslednjih {len(rows)} dni" preserveAspectRatio="xMidYMid meet">',
-             '<defs><linearGradient id="vodArea" x1="0" y1="0" x2="0" y2="1">'
-             '<stop offset="0" stop-color="#60a5fa" stop-opacity=".38"/>'
-             '<stop offset="1" stop-color="#60a5fa" stop-opacity=".02"/></linearGradient></defs>']
-    for f in (0, .25, .5, .75, 1):
-        v = max_v * f
-        parts.append(f'<line class="vg" x1="{pad_l}" y1="{y(v):.1f}" x2="{W - pad_r}" y2="{y(v):.1f}"/>')
-        parts.append(f'<text class="vm" x="{pad_l - 6}" y="{y(v) + 3:.1f}" text-anchor="end" font-size="10">{seo.num(v, 0)}</text>')
+def outlook_chart_svg(rows, mean_q, w=600, h=300, razred="ok-pc"):
+    """7-dnevna napoved GloFAS s črto običajnega pretoka. `rows` je [(dan, datum, m³/s)]; risbi za telefon in računalnik izbere kartica."""
+    top = max([v for *_, v in rows] + [mean_q or 0]) * 1.16 or 1
+    dno = h - 40
+    x = lambda i: 26 + (w - 52) * i / max(1, len(rows) - 1)  # noqa: E731
+    y = lambda v: 24 + (dno - 24) * (1 - max(0, v) / top)  # noqa: E731
+    pt = [(x(i), y(v)) for i, (*_, v) in enumerate(rows)]
+    crta = "M" + "L".join(f"{a:.1f} {b:.1f}" for a, b in pt)
+    opis = ", ".join(f"{d} {dat} {seo.num(v, 1)}".replace("  ", " ") for d, dat, v in rows)
+    p = [f'<svg viewBox="0 0 {w} {h}" class="ok-gr {razred}" role="img" aria-label="Napoved pretoka GloFAS v m³/s za naslednjih {len(rows)} dni: {opis}">'
+         f'<path d="M8 {dno}H{w - 8}" stroke="var(--mreza)"/>'
+         f'<path d="{crta}L{pt[-1][0]:.1f} {dno}L{pt[0][0]:.1f} {dno}Z" fill="var(--blue)" opacity=".16"/>']
     if mean_q:
-        parts.append(f'<line x1="{pad_l}" y1="{y(mean_q):.1f}" x2="{W - pad_r}" y2="{y(mean_q):.1f}" '
-                     f'stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="5,4"/>')
-        parts.append(f'<text x="{W - pad_r}" y="{y(mean_q) - 6:.1f}" text-anchor="end" font-size="10" fill="#a78bfa">'
-                     f'tipičen pretok ({seo.num(mean_q, 1)})</text>')
-    line = " ".join(f"{x(i):.1f},{y(v):.1f}" for i, (_, v) in enumerate(rows))
-    parts.append(f'<polygon points="{x(0):.1f},{base:.1f} {line} {x(len(rows) - 1):.1f},{base:.1f}" fill="url(#vodArea)"/>')
-    parts.append(f'<polyline points="{line}" fill="none" stroke="#60a5fa" stroke-width="2.6" '
-                 f'stroke-linecap="round" stroke-linejoin="round"/>')
-    for i, (lbl, v) in enumerate(rows):
-        parts.append(f'<circle cx="{x(i):.1f}" cy="{y(v):.1f}" r="4" fill="#60a5fa" class="vdot"/>')
-        parts.append(f'<text class="vt" x="{x(i):.1f}" y="{y(v) - 10:.1f}" text-anchor="middle" font-size="10" '
-                     f'font-weight="700">{seo.num(v, 1)}</text>')
-        parts.append(f'<text class="vm" x="{x(i):.1f}" y="{H - 9}" text-anchor="middle" font-size="10">{_svg_esc(lbl)}</text>')
-    parts.append("</svg>")
-    return "".join(parts)
+        p.append(f'<path d="M8 {y(mean_q):.1f}H{w - 8}" stroke="var(--purple)" stroke-width="1.6" stroke-dasharray="5 4"/>')
+    p.append(f'<path d="{crta}" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>')
+    for (a, b), (d, dat, v) in zip(pt, rows):
+        p.append(f'<circle cx="{a:.1f}" cy="{b:.1f}" r="3.8" fill="var(--blue)"/><text class="m" x="{a:.1f}" y="{b - 11:.1f}" text-anchor="middle">{seo.num(v, 1)}</text>'
+                 f'<text x="{a:.1f}" y="{h - 22}" text-anchor="middle">{d}</text><text x="{a:.1f}" y="{h - 6}" text-anchor="middle">{dat}</text>')
+    return "".join(p) + "</svg>"
+
+
+MIN_RAZMIK = 22   # px med stebloma pritokov; ista vrednost v reka.js
 
 
 def river_schema_svg(main, tribs):
@@ -172,7 +185,7 @@ def river_schema_svg(main, tribs):
     pts = [s for s in main if s.get("pretok") is not None or s.get("vodostaj") is not None]
     if len(pts) < 2:
         return ""
-    pts = sorted(pts, key=lambda s: s["lon"])
+    pts = sorted(pts, key=tok)
     W = 840
     x0, x1 = 54, W - 170
     n = len(pts)
@@ -184,10 +197,10 @@ def river_schema_svg(main, tribs):
     H = 200  # začasno; dokončna višina sledi razporeditvi pritokov
 
     def main_x(lon):
-        if lon <= pts[0]["lon"]:
+        if lon <= tok(pts[0]):
             return xs[0]
         for i in range(n - 1):
-            a, b = pts[i]["lon"], pts[i + 1]["lon"]
+            a, b = tok(pts[i]), tok(pts[i + 1])
             if a <= lon <= b:
                 return xs[i] + (xs[i + 1] - xs[i]) * ((lon - a) / (b - a) if b > a else 0)
         return xs[-1]
@@ -200,13 +213,15 @@ def river_schema_svg(main, tribs):
                  f'stroke-linecap="round" fill="none" opacity=".9"/>')
     parts.append(f'<path d="M{x1 + 28},{ym - 6} L{x1 + 38},{ym} L{x1 + 28},{ym + 6}" stroke="#2563eb" '
                  f'stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
-    parts.append(f'<text class="vm" x="{x0 - 34}" y="{ym - 46}" font-size="10">← gorvodno</text>')
-    parts.append(f'<text class="vm" x="{x1 + 34}" y="{ym - 46}" font-size="10" text-anchor="end">dolvodno →</text>')
+    parts.append(f'<text class="vm" x="{x0 - 34}" y="{ym - 46}" font-size="12">← gorvodno</text>')
+    parts.append(f'<text class="vm" x="{x1 + 34}" y="{ym - 46}" font-size="12" text-anchor="end">dolvodno →</text>')
 
     # pritoki (veja navzdol od glavne črte). Razporeditev po vrsticah od desne proti levi:
     # vsak je za eno vrstico globlje od najglobljega bližnjega soseda desno, zato steblo
     # nobenega pritoka ne seka oznake drugega.
     tl = sorted(((main_x(t["lon"]), t) for t in tribs), key=lambda a: -a[0])
+    for i in range(1, len(tl)):      # pritoka pri Celju sta skoraj skupaj: steblo ne sme skozi sosednji krog
+        tl[i] = (min(tl[i][0], tl[i - 1][0] - MIN_RAZMIK), tl[i][1])
     rows_of, placed = {}, []
     for tx, t in tl:
         near = [r for px, r in placed if 0 <= px - tx < LABEL_W + 14]
@@ -226,17 +241,17 @@ def river_schema_svg(main, tribs):
         parts.append(f'<circle cx="{tx:.1f}" cy="{ty}" r="8" fill="{c}" class="vnode"/>')
         q = t.get("pretok")
         val = f"{seo.num(q, 1)} m³/s" if q is not None else (f"{seo.num(t['vodostaj'], 0)} cm" if t.get("vodostaj") is not None else "—")
-        parts.append(f'<text class="vt" x="{tx + 14:.1f}" y="{ty - 1}" font-size="11.5" font-weight="700">{_svg_esc(short_name(t))}</text>')
-        parts.append(f'<text class="vm" x="{tx + 14:.1f}" y="{ty + 12}" font-size="10.5">{_svg_esc(t["reka"])} · {val}</text>')
+        parts.append(f'<text class="vt" x="{tx + 14:.1f}" y="{ty - 1}" font-size="12.5" font-weight="700">{_svg_esc(short_name(t))}</text>')
+        parts.append(f'<text class="vm" x="{tx + 14:.1f}" y="{ty + 12}" font-size="12">{_svg_esc(t["reka"])} · {val}</text>')
 
     for s, sx in zip(pts, xs):
         c = card_color(s)
         q = s.get("pretok")
-        top = f"{seo.num(q, 0)}" if q is not None else (f"{seo.num(s['vodostaj'], 0)} cm" if s.get("vodostaj") is not None else "—")
+        top = f"{seo.num(q, 1 if q < 10 else 0)}" if q is not None else (f"{seo.num(s['vodostaj'], 0)} cm" if s.get("vodostaj") is not None else "—")
         parts.append(f'<circle cx="{sx:.1f}" cy="{ym}" r="13" fill="{c}" class="vnode" />')
         parts.append(f'<circle cx="{sx:.1f}" cy="{ym}" r="4.5" fill="#fff" opacity=".9"/>')
         parts.append(f'<text class="vt" x="{sx:.1f}" y="{ym - 22}" text-anchor="middle" font-size="14" font-weight="800">{top}</text>')
-        parts.append(f'<text class="vt" x="{sx:.1f}" y="{ym + 34}" text-anchor="middle" font-size="11.5" font-weight="600">{_svg_esc(short_name(s))}</text>')
+        parts.append(f'<text class="vt" x="{sx:.1f}" y="{ym + 34}" text-anchor="middle" font-size="12" font-weight="600">{_svg_esc(short_name(s))}</text>')
     parts.append("</svg>")
     return "".join(parts)
 
@@ -268,7 +283,7 @@ def station_card_html(s):
     if t is not None:
         facts.append(f'<span>voda <b>{seo.num(t, 1)} °C</b></span>')
     facts_html = "".join(facts) or '<span>brez dodatnih meritev</span>'
-    return (f'<article class="vod-card" data-sid="{_svg_esc(str(s.get("sifra") or s["name"]))}" style="--c:{c}">'
+    return (f'<article class="ok-k vod-card" data-sid="{_svg_esc(str(s.get("sifra") or s["name"]))}" style="--c:{c}">'
             f'<header><span class="vod-river">{_svg_esc(s["reka"])}</span>'
             f'<h3>{_svg_esc(short_name(s))}</h3></header>'
             f'{big}'
@@ -312,124 +327,95 @@ def live_json(stations):
 
 
 def live_html(main, tribs, schema_svg):
-    """Živa struga (hero) + merilna lata. Brez JS ostane statična shema (ki jo vidijo tudi iskalniki)."""
-    return f'''  <div class="vod-chart-block" id="vod-live">
-  <div class="vod-chart-title">Živa struga — pretok na postajah (m³/s)</div>
-  <div class="vod-live-bar"><span class="vod-live-pill" id="vod-live-pill" data-state="load">Dnevni posnetek</span>
-    <span class="vod-note">Klikni postajo, da jo izbereš na merilni lati spodaj.</span></div>
-  <div class="vod-live-scroll" tabindex="0"><div class="vod-live-stage" id="vod-live-stage">{schema_svg}</div></div>
-  <p class="vod-note">Animacija je prikaz, ne simulacija: hitrost delcev in širina struge sta ocena iz izmerjenega pretoka ARSO, ne izmerjena hitrost vode.
+    """Živa struga + merilna lata kot kartici. Brez JS ostane statična shema (ki jo vidijo tudi iskalniki)."""
+    return f'''  <section class="ok-k v1 ok-sir" id="vod-live">
+  <div class="ok-kn"><h2>Živa struga: pretok na postajah (m³/s)</h2><span class="vod-live-pill" id="vod-live-pill" data-state="load">Zadnji posnetek</span></div>
+  <p class="ok-pj">Klikni postajo, da jo izbereš na merilni lati spodaj.</p>
+  <div class="vod-live-scroll" tabindex="0" role="region" aria-label="Shema postaj na Savinji in pritokih"><div class="vod-live-stage" id="vod-live-stage">{schema_svg}</div></div>
+  <details class="vod-kako"><summary>Kako brati sliko</summary><p>Animacija je prikaz, ne simulacija: hitrost delcev in širina struge sta ocena iz izmerjenega pretoka ARSO, ne izmerjena hitrost vode.
   Če je meritev starejša od dveh ur ali živih podatkov ni mogoče prebrati, voda miruje. Postaje so razporejene enakomerno po toku Savinje, pritoki so pripeti približno
-  glede na zemljepisno dolžino (shema, ne zemljevid). Barva kroga je stanje glede na prage ARSO za tisto postajo, siva pomeni, da ARSO pragov ne objavlja.</p>
-  </div>
-  <div class="vod-chart-block vod-lata" id="vod-lata">
-  <div class="vod-chart-title">Merilna lata — kje je voda glede na prage ARSO</div>
-  <p class="vod-lata-ph">Merilna lata potrebuje JavaScript. Vrednosti za vse postaje so v kartici in tabeli spodaj.</p>
+  glede na zemljepisno dolžino (shema, ne zemljevid). Barva kroga je stanje glede na prage ARSO za tisto postajo, siva pomeni, da ARSO pragov ne objavlja.</p></details>
+  </section>
+  <section class="ok-k v1 ok-sir vod-lata" id="vod-lata">
+  <div class="ok-kn"><h2>Merilna lata: kje je voda glede na prage ARSO</h2></div>
+  <p class="vod-lata-ph">Merilna lata potrebuje JavaScript. Vrednosti za vse postaje so na karticah in v tabeli spodaj.</p>
   <div class="vod-lata-chips" id="vod-lata-chips" role="tablist" aria-label="Izberi postajo"></div>
   <div class="vod-lata-body"><div class="vod-lata-info" id="vod-lata-info"></div><div class="vod-lata-cv" id="vod-lata-cv"></div></div>
-  </div>
+  </section>
   <script type="application/json" id="vod-data">{live_json(main + tribs)}</script>
   <script src="/vodostaj-savinje/reka.js?v={reka_ver()}" defer></script>'''
 
 
 CHART_CSS = """<style>
-.vod-hero{display:grid;grid-template-columns:1.25fr 1fr;gap:1rem;margin:1.2rem 0 1.6rem}
-.vod-hero-main{position:relative;overflow:hidden;border-radius:18px;padding:1.3rem 1.4rem;
-  background:linear-gradient(135deg,rgba(56,189,248,.20),rgba(37,99,235,.10) 55%,rgba(37,99,235,.02));
-  border:1px solid var(--card-border)}
-.vod-hero-main:after{content:"";position:absolute;right:-30px;bottom:-34px;width:190px;height:190px;border-radius:50%;
-  background:radial-gradient(circle,rgba(56,189,248,.28),transparent 68%);pointer-events:none}
-.vod-eyebrow{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--cyan,#22d3ee)}
-.vod-big{font-size:clamp(2.6rem,9vw,3.8rem);font-weight:800;line-height:1.05;margin:.3rem 0 .5rem;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.vod-big small{font-size:1.1rem;font-weight:600;color:var(--muted);letter-spacing:0}
-.vod-hero-meta{color:var(--muted);font-size:.86rem;margin-top:.55rem;position:relative;z-index:1}
-.vod-hero-side{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
-.vod-mini{border-radius:14px;padding:.85rem .95rem;background:var(--card-bg);border:1px solid var(--card-border)}
-.vod-mini span{display:block;font-size:.72rem;color:var(--muted);line-height:1.35}
-.vod-mini b{display:block;font-size:1.55rem;font-weight:800;margin:.15rem 0;font-variant-numeric:tabular-nums}
-.vod-mini em{font-style:normal;font-size:.72rem;color:var(--muted)}
-.vod-pill{display:inline-block;padding:.22rem .7rem;border-radius:999px;font-size:.78rem;font-weight:700;
-  color:color-mix(in srgb,var(--c,#94a3b8) 65%,#fff);background:color-mix(in srgb,var(--c,#94a3b8) 16%,transparent);
-  border:1px solid color-mix(in srgb,var(--c,#94a3b8) 45%,transparent)}
-.vod-h-pill{position:relative;z-index:1}
-.vod-section-t{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
-.vod-count{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--muted)}
-.vod-chart-block{margin:1.2rem 0 1.8rem;padding:1rem 1rem .8rem;border-radius:16px;background:var(--card-bg);border:1px solid var(--card-border)}
-.vod-chart-title{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.06em;
-  text-transform:uppercase;color:var(--cyan,#22d3ee);margin-bottom:.4rem}
-.vod-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.vod-scroll .vod-schema{min-width:600px}
+.vod-pill,.vod-live-pill{display:inline-flex;align-items:center;gap:.4rem;padding:.24rem .7rem;border-radius:var(--r-pill);font-size:.8125rem;font-weight:600;line-height:1.35;
+  color:var(--text);background:color-mix(in srgb,var(--c,#94a3b8) 15%,transparent);border:1px solid color-mix(in srgb,var(--c,#94a3b8) 45%,transparent)}
+.vod-pill:before,.vod-live-pill:before{content:"";width:9px;height:9px;flex:none;border-radius:50%;background:var(--c,#94a3b8)}
+.ok-kn .vod-live-pill{margin-left:auto;color:var(--text)}
+.vod-live-pill[data-state="ok"]{--c:var(--s0)}
+.vod-live-pill[data-state="ok"]:before{animation:vodpulse 1.8s ease-in-out infinite}
+.vod-live-pill[data-state="warn"]{--c:var(--s1)}
+@keyframes vodpulse{50%{opacity:.25}}
 .vod-svg{width:100%;height:auto;display:block}
-.vod-svg .vg{stroke:var(--text);stroke-opacity:.1}
+.vod-svg text{font-family:'Inter','Inter Fallback',sans-serif}
 .vod-svg .vt{fill:var(--text)}
 .vod-svg .vm{fill:var(--muted)}
-.vod-svg .vnode{stroke:var(--card-bg);stroke-width:3}
-.vod-svg .vdot{stroke:var(--card-bg);stroke-width:2}
-.vod-note{font-size:.76rem;color:var(--muted);margin:.5rem 0 0;line-height:1.5}
-.vod-group-t{font-size:1.02rem;margin:1.5rem 0 .6rem;display:flex;align-items:center;gap:.5rem}
-.vod-group-t:before{content:"";width:9px;height:9px;border-radius:50%;background:#38bdf8}
-.vod-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.85rem}
-.vod-card{position:relative;border-radius:16px;padding:1rem 1.05rem .8rem;background:var(--card-bg);
-  border:1px solid var(--card-border);border-top:3px solid var(--c);overflow:hidden}
-.vod-card header{display:flex;flex-direction:column;gap:.1rem;margin-bottom:.4rem}
-.vod-river{font-family:'JetBrains Mono',monospace;font-size:.66rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
-.vod-card h3{margin:0;font-size:1.08rem}
-.vod-q{font-size:2rem;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;margin:.15rem 0 .45rem}
-.vod-q small{font-size:.8rem;font-weight:600;color:var(--muted)}
-.vod-facts{display:flex;gap:.9rem;flex-wrap:wrap;margin:.55rem 0 .7rem;font-size:.8rem;color:var(--muted)}
+.vod-svg .vnode{stroke:var(--k1-bg);stroke-width:3}
+.vod-note{max-width:44rem;margin:.6rem 0 0;font-size:.8125rem;line-height:1.5;color:var(--muted)}
+.vod-note:empty{display:none}
+.vod-kako{margin-top:.5rem;font-size:.8125rem;color:var(--muted)}
+.vod-kako summary{width:fit-content;cursor:pointer;font-weight:600;color:var(--text)}
+.vod-kako p{max-width:44rem;margin:0 0 .3rem;line-height:1.55}
+.vod-group-t{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .7rem;margin:1.6rem 0 .7rem;font-size:1rem}
+.vod-count{font-size:.8125rem;font-weight:500;color:var(--muted)}
+.vod-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15.5rem),1fr));gap:.6rem}
+.vod-card h3{margin:.05rem 0 0;font-size:1.0625rem;line-height:1.3}
+.vod-river{font-size:.8125rem;color:var(--muted)}
+.vod-q{margin:.35rem 0 .5rem;font-size:var(--fs-val-wide);font-weight:700;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.vod-q small{margin-left:.15rem;font-size:.8125rem;font-weight:500;letter-spacing:0;color:var(--muted)}
+.vod-facts{display:flex;flex-wrap:wrap;gap:.2rem .9rem;margin:.65rem 0 .75rem;font-size:.8125rem;color:var(--muted)}
 .vod-facts b{color:var(--text)}
-.vod-gauge{position:relative;height:9px;border-radius:5px;overflow:visible;background:rgba(127,127,127,.18)}
-.vod-gauge i{position:absolute;top:0;bottom:0;opacity:.85}
+.vod-gauge{position:relative;height:9px;border-radius:5px;background:var(--proga)}
+.vod-gauge i{position:absolute;top:0;bottom:0}
 .vod-gauge i:first-child{border-radius:5px 0 0 5px}
 .vod-gauge i:last-of-type{border-radius:0 5px 5px 0}
 .vod-gauge b{position:absolute;top:-4px;width:4px;height:17px;margin-left:-2px;border-radius:2px;background:var(--text);box-shadow:0 0 0 2px var(--card-bg)}
-.vod-gauge-t{margin-top:.35rem;font-size:.66rem;color:var(--muted);font-family:'JetBrains Mono',monospace}
-.vod-nogauge{font-size:.72rem;color:var(--muted);padding:.4rem 0;border-top:1px dashed var(--card-border)}
-.vod-card footer{margin-top:.6rem;font-size:.7rem;color:var(--muted)}
-.vod-legend{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:.7rem;font-size:.78rem;color:var(--muted)}
-.vod-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:.3rem;vertical-align:middle}
-.vod-floods{display:grid;gap:.7rem;margin:1rem 0}
-.vod-fl{padding:.75rem .95rem;border-radius:14px;background:var(--card-bg);border:1px solid var(--card-border)}
-.vod-fl.rec{border-color:#ef4444;background:color-mix(in srgb,#ef4444 8%,var(--card-bg))}
-.vod-fl-h{display:flex;justify-content:space-between;gap:.6rem;font-weight:700}
-.vod-fl-q{font-variant-numeric:tabular-nums}
-.vod-fl-bar{height:7px;border-radius:4px;background:rgba(127,127,127,.18);margin:.45rem 0 .5rem;overflow:hidden}
-.vod-fl-bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#60a5fa,#2563eb)}
-.vod-fl.rec .vod-fl-bar i{background:linear-gradient(90deg,#fb923c,#ef4444)}
-.vod-fl p{margin:0;font-size:.85rem;color:var(--muted);line-height:1.55}
-.vod-live-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .9rem;margin:.2rem 0 .6rem}
-.vod-live-pill{display:inline-flex;align-items:center;gap:.4rem;padding:.2rem .65rem;border-radius:999px;font-size:.76rem;font-weight:700;
-  color:var(--muted);background:rgba(127,127,127,.14);border:1px solid var(--card-border)}
-.vod-live-pill:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
-.vod-live-pill[data-state="ok"]{color:#10b981}
-.vod-live-pill[data-state="ok"]:before{animation:vodpulse 1.8s ease-in-out infinite}
-.vod-live-pill[data-state="warn"]{color:#f59e0b}
-@keyframes vodpulse{50%{opacity:.25}}
-.vod-live-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px}
-.vod-live-stage{position:relative;height:410px;min-width:660px;border-radius:12px;
-  background:linear-gradient(180deg,rgba(56,189,248,.05),rgba(37,99,235,.02))}
+.vod-gauge-t,.vod-nogauge,.vod-card footer{margin-top:.45rem;font-size:.75rem;line-height:1.45;color:var(--muted)}
+.okvir .vod-tab :is(th,td){padding:.55rem .5rem;font-size:.875rem;white-space:nowrap}
+.vod-crta{margin-top:.5rem}
+.vod-legend{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin-top:1rem;font-size:.8125rem;color:var(--muted)}
+.vod-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:.35rem}
+.vod-floods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr));gap:.6rem;margin:1rem 0}
+.vod-fl{padding:.9rem 1rem;border-radius:var(--r-lg);background:var(--card-bg);border:1px solid var(--card-border)}
+.vod-fl.rec{border-color:var(--s3);background:color-mix(in srgb,var(--s3) 7%,var(--card-bg))}
+.vod-fl-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem;font-weight:700}
+.vod-fl-q{font-variant-numeric:tabular-nums;white-space:nowrap}
+.vod-fl-bar{height:7px;margin:.5rem 0 .55rem;border-radius:4px;background:var(--proga);overflow:hidden}
+.vod-fl-bar i{display:block;height:100%;border-radius:4px;background:var(--blue)}
+.vod-fl.rec .vod-fl-bar i{background:var(--s3)}
+.vod-fl p{margin:0;font-size:.875rem;line-height:1.55;color:var(--muted)}
+.vod-opozorilo{margin:.9rem 0 0;padding:.9rem 1rem;border:1px solid var(--s2);border-radius:var(--r-md);background:color-mix(in srgb,var(--s2) 10%,var(--card-bg))}
+.vod-live-scroll{margin-top:.5rem;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--r-md)}
+.vod-live-stage{position:relative;height:460px;min-width:760px;border-radius:var(--r-md);background:color-mix(in srgb,var(--blue) 6%,transparent)}
 .vod-live-stage>svg{position:absolute;inset:0;width:100%;height:100%}
 .vod-live-stage.is-live>svg{display:none}
 .vod-live-cv{display:block;position:absolute;left:0;top:0}
 .vod-lata{min-height:470px}
-.vod-lata-ph{margin:.4rem 0;font-size:.85rem;color:var(--muted)}
+.vod-lata-ph{margin:.4rem 0;font-size:.875rem;color:var(--muted)}
 .vod-lata.is-live .vod-lata-ph{display:none}
-.vod-lata-chips{display:flex;gap:.45rem;overflow-x:auto;padding:.1rem 0 .55rem;margin-bottom:.5rem;min-height:44px;-webkit-overflow-scrolling:touch}
-.vod-lata-chips button{flex:0 0 auto;font:inherit;font-size:.78rem;font-weight:600;cursor:pointer;color:var(--text);
-  padding:.4rem .75rem;border-radius:999px;background:var(--card-bg);border:1px solid var(--card-border);border-left:4px solid var(--c,#94a3b8);white-space:nowrap}
-.vod-lata-chips button[aria-selected="true"]{background:color-mix(in srgb,var(--c,#94a3b8) 18%,var(--card-bg));border-color:var(--c,#94a3b8)}
-.vod-lata-chips button:focus-visible{outline:2px solid var(--cyan,#22d3ee);outline-offset:2px}
-.vod-lata-body{display:grid;grid-template-columns:minmax(220px,.8fr) 1.6fr;gap:1rem;align-items:start}
+.vod-lata-chips{display:flex;gap:.45rem;min-height:52px;margin:.6rem 0 .6rem;padding:.2rem 0 .5rem;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.vod-lata-chips button{display:inline-flex;align-items:center;gap:.45rem;flex:0 0 auto;min-height:44px;padding:0 .9rem;border:1px solid var(--card-border);border-radius:var(--r-pill);background:var(--card-bg);color:var(--text);font:600 .8125rem/1 'Inter','Inter Fallback',sans-serif;white-space:nowrap;cursor:pointer}
+.vod-lata-chips button:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c,#94a3b8)}
+.vod-lata-chips button[aria-selected="true"]{background:var(--text);border-color:var(--text);color:var(--k1-bg)}
+.vod-lata-body{display:grid;grid-template-columns:minmax(13rem,.55fr) 1.6fr;gap:1.4rem;align-items:start}
 .vod-lata-info{min-height:340px}
-.vod-lata-info h3{margin:.15rem 0 .2rem;font-size:1.3rem}
+.vod-lata-info h3{margin:0;font-size:1.25rem}
 .vod-lata-info .vod-q{font-size:2.6rem}
-.vod-lata-cv{position:relative;min-height:340px;border-radius:12px;overflow:hidden;border:1px solid var(--card-border)}
+.vod-lata-cv{position:relative;min-height:340px;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--card-border)}
 .vod-lata-canvas{display:block}
-.vod-stale{color:#f59e0b}
+.vod-stale{color:var(--amber)}
 @media(prefers-reduced-motion:reduce){.vod-live-pill[data-state="ok"]:before{animation:none}}
-@media(max-width:760px){.vod-hero{grid-template-columns:1fr}.vod-cards{grid-template-columns:1fr 1fr}
-  .vod-lata{min-height:720px}.vod-lata-body{grid-template-columns:1fr}.vod-lata-info{min-height:300px}}
-@media(max-width:480px){.vod-cards{grid-template-columns:1fr}.vod-hero-side{grid-template-columns:1fr 1fr}}
+@media(max-width:760px) and (min-width:22.5em){.vod-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.vod-card{padding:.8rem .8rem .75rem}}
+@media(max-width:760px){.vod-lata{min-height:720px}.vod-lata-body{grid-template-columns:minmax(0,1fr)}.vod-lata-info{min-height:300px}}
 </style>"""
 
 
@@ -529,7 +515,7 @@ def fetch_arso_basin():
             tribs.append(s)
         elif in_box:
             other.append(s)
-    main.sort(key=lambda s: s["lon"])           # od izvira proti Celju
+    main.sort(key=tok)           # od izvira do izliva
     tribs.sort(key=lambda s: (_norm(s["reka"]), s["lon"]))
     return main, tribs, other
 
@@ -618,7 +604,7 @@ def build_body(flood, main, tribs):
         trib_txt = " Pritoki: " + ", ".join(
             f'{t["reka"]} ({short_name(t)}) {seo.num(t["pretok"], 1)} m³/s' for t in tq) + "."
     if meritev is not None:
-        answer = (f'  <p class="archive-intro"><strong>Na kratko:</strong> Savinja pri Rečici ob Savinji ima danes izmerjen pretok '
+        answer = (f'  <p class="archive-intro">Savinja pri Rečici ob Savinji ima danes izmerjen pretok '
                   f'<strong data-sid="{_svg_esc(str(nearest.get("sifra") or nearest["name"]))}" data-f="q">{seo.num(meritev, 1)} m³/s</strong>'
                   + (f' in vodostaj <span data-sid="{_svg_esc(str(nearest.get("sifra") or nearest["name"]))}" data-f="h">{seo.num(nearest["vodostaj"], 0)} cm</span>' if nearest.get("vodostaj") is not None else '')
                   + f' — najbližja merilna postaja ARSO je {nearest["name"]} '
@@ -627,45 +613,36 @@ def build_body(flood, main, tribs):
                   f'Vir: meritve ARSO (Agencija Republike Slovenije za okolje) in modelska napoved GloFAS (Open-Meteo); '
                   f'to ni uradno opozorilo, za ukrepanje veljata ARSO in URSZR.</p>')
     else:
-        answer = (f'  <p class="archive-intro"><strong>Na kratko:</strong> meritev ARSO trenutno ni na voljo. {model_txt} '
+        answer = (f'  <p class="archive-intro">Meritev ARSO trenutno ni na voljo. {model_txt} '
                   f'Meritve ARSO se osvežujejo vsako uro (čas meritve je naveden pri postaji), model GloFAS enkrat na dan. '
                   f'Vir: meritve ARSO (Agencija Republike Slovenije za okolje) in modelska napoved GloFAS (Open-Meteo); '
                   f'to ni uradno opozorilo, za ukrepanje veljata ARSO in URSZR.</p>')
 
+    # ── Vrh: izmerjena vrednost najbližje postaje; model je na svojih ploščicah ─────────
+    n = nearest or {}
+    sid = _svg_esc(str(n.get("sifra") or n.get("name") or ""))
+    f = lambda polje, txt: f'<span data-sid="{sid}" data-f="{polje}">{txt}</span>'  # noqa: E731 — reka.js vrednost osveži v živo
+    crumbs = seo.crumbs_html([("Meteorec", "/"), ("Vodostaj Savinje", None)])
+    trib_names = sorted({t["reka"] for t in tribs})
+    present = {trib_key(r) for r in trib_names}
+    trib_gen = [g for k, g in TRIB_RIVERS.items() if k in present]  # Dreta prva, ne abecedno
+    h1 = "Vodostaj in pretok Savinje" + (f" in {trib_gen[0]}" if trib_gen else "") + " — Zgornja Savinjska dolina"
+    if meritev is not None or n.get("vodostaj") is not None:
+        lvl = card_level(n)
+        velika = (f("qn", seo.num(meritev, 1)), "m³/s") if meritev is not None else (f("hn", seo.num(n["vodostaj"], 0)), "cm")
+        cipi = [(f("stanje", _svg_esc(card_label(n))), f"--s{lvl}" if lvl is not None else "--muted"),
+                (f'izmerjeno {_svg_esc(kje(n))}, {f("cas", fmt_meas(n.get("datum")))} · ARSO', None)]
+        meje = [(f"{i}. prag", n.get(k)) for i, k in enumerate(("vv1", "vv2", "vv3"), 1)]
+        lestvica = (ok.merilo(meje, meritev, seo.num(meritev, 1), "m³/s") if meritev is not None and all(v for _, v in meje) else "")
+        vrh = ok.vrh(crumbs, h1, velika, cipi, f'<span data-sid="{sid}" data-f="odgovor" data-kje="{_svg_esc(kje(n))}">{odgovor(n, kje(n))}</span>', lestvica)
+    else:
+        vrh = ok.vrh(crumbs, h1, ("Ni meritve", ""), [("ARSO trenutno ni dosegljiv", "--muted")],
+                     f"<b>Izmerjenega pretoka trenutno ni.</b> Model GloFAS za danes kaže {seo.num(today_q, 1)} m³/s, a pretok v dolini praviloma podceni.")
+
     warn_box = ""
     if ratio >= 2.5:
-        warn_box = ('  <div class="partial-note">⚠️ Pretok znatno presega normalo — spremljaj uradna opozorila ARSO '
-                    'in URSZR. Avgusta 2023 je Savinja pri Letušu dosegla 1100 m³/s.</div>')
-
-    # ── Hero: izmerjena vrednost najbližje postaje + model ob strani ─────────
-    if nearest is not None and (meritev is not None or nearest.get("vodostaj") is not None):
-        hc = card_color(nearest)
-        hv = (f'{seo.num(meritev, 1)}<small> m³/s</small>' if meritev is not None
-              else f'{seo.num(nearest["vodostaj"], 0)}<small> cm</small>')
-        meta = []
-        if meritev is not None and nearest.get("vodostaj") is not None:
-            meta.append(f'vodostaj {seo.num(nearest["vodostaj"], 0)} cm')
-        if nearest.get("temp") is not None:
-            meta.append(f'voda {seo.num(nearest["temp"], 1)} °C')
-        meta.append(f'meritev {fmt_meas(nearest.get("datum"))}')
-        hero_main = (f'<div class="vod-hero-main" data-sid="{_svg_esc(str(nearest.get("sifra") or nearest["name"]))}" style="--c:{hc}">'
-                     f'<div class="vod-eyebrow">Izmerjeno · {_svg_esc(nearest["name"])} · ARSO</div>'
-                     f'<div class="vod-big">{hv}</div>'
-                     f'<span class="vod-pill vod-h-pill">{_svg_esc(card_label(nearest))}</span>'
-                     f'<div class="vod-hero-meta">{" · ".join(meta)}</div></div>')
-    else:
-        hero_main = ('<div class="vod-hero-main"><div class="vod-eyebrow">Izmerjeno · ARSO</div>'
-                     '<div class="vod-big">—</div><div class="vod-hero-meta">meritev trenutno ni na voljo</div></div>')
-    quick = f'''  <div class="vod-hero">
-    {hero_main}
-    <div class="vod-hero-side">
-      <div class="vod-mini"><span>Največ v napovedi (7 dni)</span><b>{seo.num(max7, 1)}</b><em>m³/s · model GloFAS</em></div>
-      <div class="vod-mini"><span>Tipičen pretok za ta čas</span><b>{seo.num(mean_q, 1)}</b><em>m³/s · model GloFAS</em></div>
-      <div class="vod-mini"><span>Merilnih postaj</span><b>{len(all_st)}</b><em>{len(main)} na Savinji{f", {len(tribs)} na pritokih" if tribs else ""}</em></div>
-      <div class="vod-mini"><span>Model proti meritvi</span><b>{round(ratio * 100)} %</b><em>današnji model glede na tipičen pretok</em></div>
-    </div>
-  </div>
-{warn_box}'''
+        warn_box = ('  <p class="vod-opozorilo"><strong>Model danes kaže precej več vode kot običajno.</strong> Spremljaj uradna opozorila ARSO '
+                    'in URSZR. Avgusta 2023 je Savinja pri Letušu dosegla 1100 m³/s.</p>')
 
     # ── Postaje: shema, kartice, tabela ─────────────────────────────────────
     if all_st:
@@ -673,7 +650,7 @@ def build_body(flood, main, tribs):
         schema = live_html(main, tribs, schema_svg) if schema_svg else ""
         cards_main = "".join(station_card_html(s) for s in main)
         cards_trib = "".join(station_card_html(s) for s in tribs)
-        cards = f'  <h3 class="vod-group-t">Savinja <span class="vod-count">{len(main)} postaj, od izvira proti Celju</span></h3>\n  <div class="vod-cards">{cards_main}</div>\n'
+        cards = f'  <h3 class="vod-group-t">Savinja <span class="vod-count">{len(main)} postaj, po toku navzdol</span></h3>\n  <div class="vod-cards">{cards_main}</div>\n'
         if tribs:
             names = ", ".join(sorted({t["reka"] for t in tribs}))
             cards += (f'  <h3 class="vod-group-t">Pritoki <span class="vod-count">{len(tribs)} postaj · {names}</span></h3>\n'
@@ -691,7 +668,7 @@ def build_body(flood, main, tribs):
             f'<td>{_svg_esc(card_label(s))}</td></tr>'
             for s in all_st
         )
-        st_table = ('  <div class="table-scroll" tabindex="0"><table class="stats">\n'
+        st_table = ('  <div class="table-scroll" tabindex="0" role="region" aria-label="Vse postaje v tabeli"><table class="stats vod-tab">\n'
                     '    <tr><th>Postaja</th><th>Reka</th><th>Vodostaj</th><th>Pretok</th><th>Voda</th><th>Stanje</th></tr>\n'
                     f'{st_rows}\n  </table></div>')
     else:
@@ -704,26 +681,34 @@ def build_body(flood, main, tribs):
     for k, q in enumerate(discharge[:FORECAST_DAYS]):
         if k < len(times):
             dt = datetime.date.fromisoformat(times[k])
-            lbl = "danes" if k == 0 else DAN_KRATKO[dt.weekday()] + f" {dt.day}. {dt.month}."
+            out_rows.append(("danes" if k == 0 else DAN_KRATKO[dt.weekday()], f"{dt.day}. {dt.month}.", q))
         else:
-            lbl = f"+{k} d"
-        out_rows.append((lbl, q))
-    outlook_chart = (
-        '  <div class="vod-chart-block" id="vod-chart-outlook">\n'
-        '  <div class="vod-chart-title">Napoved pretoka GloFAS, naslednjih 7 dni</div>\n'
-        f'  {outlook_chart_svg(out_rows, mean_q)}\n  </div>'
-    )
+            out_rows.append((f"+{k} d", "", q))
+    naj = max(out_rows, key=lambda r: r[2])
+    kart = [ok.kartica(f"Napoved pretoka, {len(out_rows)} dni", "model GloFAS · m³/s",
+                       outlook_chart_svg(out_rows, mean_q, 340, 220, "ok-tel") + outlook_chart_svg(out_rows, mean_q)
+                       + f'<p class="ok-pj vod-crta">Črtkano: običajni pretok za ta čas po modelu, {seo.num(mean_q, 1)} m³/s.</p>', "ok-2 ok-v3")]
+    if n.get("vodostaj") is not None:
+        kart.append(ok.ploscica("ruler", "--blue", "Vodostaj", f("hn", seo.num(n["vodostaj"], 0)), "cm", f"Savinja, {_svg_esc(short_name(n))} · ARSO"))
+    if n.get("temp") is not None:
+        kart.append(ok.ploscica("thermometer", "--green", "Temperatura vode", f("tn", seo.num(n["temp"], 1)), "°C", f"Savinja, {_svg_esc(short_name(n))} · ARSO"))
+    if tq:
+        t = next((x for x in tq if trib_key(x["reka"]) == "dreta"), tq[0])
+        kart.append(ok.ploscica("waves", "--cyan", _svg_esc(t["reka"]), f'<span data-sid="{_svg_esc(str(t.get("sifra") or t["name"]))}" data-f="qn">{seo.num(t["pretok"], 1)}</span>', "m³/s",
+                                f"{_svg_esc(short_name(t))} · ARSO" + (f" · prvi prag je pri {seo.num(t['vv1'], 0)}\u00a0m³/s" if t.get("vv1") else "")))
+    kart += [ok.ploscica("trending-up", "--purple", "Največ v napovedi", seo.num(max7, 1), "m³/s", f"{naj[0]} {naj[1]} · model GloFAS"),
+             ok.ploscica("calendar", "--purple", "Običajno za ta čas", seo.num(mean_q, 1), "m³/s", "po modelu GloFAS, ne po meritvah"),
+             ok.ploscica("chart-column", "--purple", "Model za danes", seo.num(today_q, 1), "m³/s", f"{round(ratio * 100)}\u00a0% običajnega po modelu"
+                         + (f"; izmerjeno je {f('q', seo.num(meritev, 1) + ' m³/s')}" if meritev is not None else ""))]
+    glavne = ok.kartice(*kart)
     outlook_table = '  <div class="table-scroll" tabindex="0"><table class="stats">\n' + "\n".join(
-        f'      <tr><th>{lbl}</th><td>{seo.num(q, 1)} m³/s</td></tr>' for lbl, q in out_rows
+        f'      <tr><th>{d} {dat}</th><td>{seo.num(q, 1)} m³/s</td></tr>' for d, dat, q in out_rows
     ) + "\n  </table></div>"
 
     # ── Zgodovina poplav: vodoravni stolpci ─────────────────────────────────
     hist_bars = flood_bars_html(FLOOD_HISTORY)
 
     # ── Opis in FAQ ─────────────────────────────────────────────────────────
-    trib_names = sorted({t["reka"] for t in tribs})
-    present = {trib_key(r) for r in trib_names}
-    trib_gen = [g for k, g in TRIB_RIVERS.items() if k in present]  # Dreta prva, ne abecedno
     where = (f"Savinje in pritokov ({', '.join(trib_names)})" if trib_names else "Savinje")
     qa = [
         ("Kakšen je trenutni pretok Savinje pri Rečici ob Savinji?",
@@ -764,34 +749,25 @@ def build_body(flood, main, tribs):
         f'    <details><summary>{q}</summary><p>{a}</p></details>' for q, a in qa
     ) + "\n  </div>"
 
-    h1 = "Vodostaj in pretok Savinje" + (f" in {trib_gen[0]}" if trib_gen else "") + " — Zgornja Savinjska dolina"
-    intro_st = (f"Trenutno izmerjeni vodostaj, pretok in temperatura vode na postajah ARSO: {len(main)} na Savinji od Solčave do Celja"
+    intro_st = (f"Trenutno izmerjeni vodostaj, pretok in temperatura vode na postajah ARSO: {len(main)} na Savinji od Solčave do izliva v Savo"
                 + (f" in {len(tribs)} na pritokih ({', '.join(trib_names)})." if tribs else "."))
 
-    body = f'''{seo.crumbs_html([("Meteorec", "/"), ("Vodostaj Savinje", None)])}
-{seo.stn_badge()}
-  <h1 class="page-title">{h1}</h1>
-  <p class="post-meta">GloFAS napoved (Open-Meteo) + meritve ARSO · ARSO vsako uro, GloFAS dnevno · {TODAY.isoformat()}</p>
-{answer}
-{quick}
+    body = f'''{vrh}
+{warn_box}
+{glavne}
+<div class="ok-mr vod-zivo">
+{schema}
+</div>
   <h2>Merilne postaje ARSO: {where}</h2>
   <p class="archive-intro">{intro_st}</p>
-  <p class="archive-intro">Savinja izvira v Logarski dolini in teče skozi Luče, Ljubno, Mozirje in Nazarje; napoved po urah in za 7 dni je na straneh <a href="/vreme-logarska-dolina/">vreme v Logarski dolini</a>, <a href="/vreme-luce/">vreme v Lučah</a>, <a href="/vreme-ljubno-ob-savinji/">vreme v Ljubnem ob Savinji</a>, <a href="/vreme-mozirje/">vreme v Mozirju</a> in <a href="/vreme-nazarje/">vreme v Nazarjah</a>.</p>
-{schema}
 {cards}
   {legend}
 {note}
-  <h2>Vse postaje v tabeli</h2>
-{st_table}
-  <h2>Napoved pretoka — naslednjih {FORECAST_DAYS} dni</h2>
-  <p class="archive-intro">GloFAS napoved pretoka Savinje pri Rečici ob Savinji. Model je grob (mreža približno 5 km): kaže potek, ne točne vrednosti.</p>
-{outlook_chart}
-{outlook_table}
-  <h2>Zgodovina poplav Savinje</h2>
-  <p class="archive-intro">Največje zabeležene poplave Savinje po ocenjenem vršnem pretoku pri postaji Letuš.
-  Podroben pregled poplav avgusta 2023 — vzroki, hidrološki rekordi, škoda in obnova — je v
-  <a href="/blog/poplave-2023.html">ločenem članku na blogu</a>.</p>
-{hist_bars}
+<div class="ok-dvoje">
+<div class="ok-bes">
+  <h2>Na kratko</h2>
+{answer}
+  <p class="archive-intro">Savinja izvira v Logarski dolini in teče skozi Luče, Ljubno, Mozirje in Nazarje; napoved po urah in za 7 dni je na straneh <a href="/vreme-logarska-dolina/">vreme v Logarski dolini</a>, <a href="/vreme-luce/">vreme v Lučah</a>, <a href="/vreme-ljubno-ob-savinji/">vreme v Ljubnem ob Savinji</a>, <a href="/vreme-mozirje/">vreme v Mozirju</a> in <a href="/vreme-nazarje/">vreme v Nazarjah</a>.</p>
   <h2>Kako brati pragove pretoka</h2>
   <p class="archive-intro">Stanje posamezne postaje se primerja z njenimi lastnimi pragovi
   visokih voda, kot jih objavi ARSO (prvi, drugi in tretji prag). Ti se med postajami močno razlikujejo, ker
@@ -799,17 +775,27 @@ def build_body(flood, main, tribs):
   Celju prenizek. Kjer ARSO pragov ne objavi, je stanje Savinje izrecno označeno kot ocena po enotnem približku,
   umerjenem na Letuš, pritoki pa so brez ocene. Nobena od teh oznak ni uradno opozorilo: pri dejanski nevarnosti
   vedno štejejo objave ARSO in URSZR. Vir meritev: Agencija Republike Slovenije za okolje (ARSO).</p>
-  <div class="card" style="margin-bottom:1rem">
-    <div class="clabel">🚨 Uradni viri in opozorila</div>
-    <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.65rem">
-      <a href="https://meteo.arso.gov.si/met/sl/warning/" target="_blank" rel="noopener" class="mtn-avk-link">🌊 ARSO — hidrološka opozorila</a>
-      <a href="https://www.gov.si/drzavni-organi/organi-v-sestavi/uprava-za-zascito-in-resevanje/" target="_blank" rel="noopener" class="mtn-avk-link">🛟 URSZR</a>
-      <a href="https://vode.arso.gov.si/hidarhiv/" target="_blank" rel="noopener" class="mtn-avk-link">📈 ARSO — hidrološki arhiv</a>
-    </div>
-  </div>
+  <h2>Uradni viri in opozorila</h2>
+  {ok.povezave(("https://meteo.arso.gov.si/met/sl/warning/", "triangle-alert", "ARSO: hidrološka opozorila"),
+               ("https://www.gov.si/drzavni-organi/organi-v-sestavi/uprava-za-zascito-in-resevanje/", "shield", "URSZR"),
+               ("https://vode.arso.gov.si/hidarhiv/", "book-open", "ARSO: hidrološki arhiv"))}
 {faq_html}
+</div>
+<div>
+  <h2>Vse postaje v tabeli</h2>
+{st_table}
+  <h2>Napoved pretoka — naslednjih {FORECAST_DAYS} dni</h2>
+  <p class="archive-intro">GloFAS napoved pretoka Savinje pri Rečici ob Savinji. Model je grob (mreža približno 5 km): kaže potek, ne točne vrednosti.</p>
+{outlook_table}
+</div>
+</div>
+  <h2>Zgodovina poplav Savinje</h2>
+  <p class="archive-intro">Največje zabeležene poplave Savinje po ocenjenem vršnem pretoku pri postaji Letuš.
+  Podroben pregled poplav avgusta 2023 — vzroki, hidrološki rekordi, škoda in obnova — je v
+  <a href="/blog/poplave-2023.html">ločenem članku na blogu</a>.</p>
+{hist_bars}
   <p class="muted-note">Model pretoka uporablja iste vhodne podatke (GloFAS/Open-Meteo, ARSO) kot živi pripomoček
-  na <a href="/">naslovni strani Meteorec</a> (zavihek »Vodostaj«).</p>
+  na <a href="/">naslovni strani Meteorec</a> (zavihek »Vodostaj«). GloFAS napoved (Open-Meteo) in meritve ARSO: ARSO vsako uro, GloFAS dnevno. Stran je sestavljena {TODAY.day}. {TODAY.month}. {TODAY.year}.</p>
   <a class="back-link" href="/">← Nazaj na trenutno vreme</a>'''
 
     return body, today_q, status, ratio, meritev, trib_gen
@@ -863,7 +849,7 @@ def main():
         seo.crumbs_schema([("Meteorec", "/"), ("Vodostaj Savinje", None)]),
     ]) + "\n" + CHART_CSS
 
-    html = seo.page_shell(title, desc, url, schema, body)
+    html = seo.page_shell(title, desc, url, schema, body, okvir="okolje")
     seo.write_page("vodostaj-savinje/index.html", html, force=True)
     print(f"  → vodostaj-savinje/index.html (izmerjeno {seo.num(meritev, 1)} m³/s, model {seo.num(today_q, 1)} m³/s, {status})")
 

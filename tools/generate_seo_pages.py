@@ -2333,6 +2333,27 @@ def _forecast_markers(name):
     return fch, fc7
 
 
+def kraj_vrh(crumbs, h1, vir, kje=""):
+    """Vrh krajevne strani; vsebino med markerji urno polnita injektorja (tools/kraji_okvir.py). `vir`: »postaja« ali »model«."""
+    import kraji_okvir as KO
+    import okvir as ok
+    return ok.vrh_dela(crumbs_html(crumbs), h1, "\n" + KO.vrh_brez(vir, kje) + "\n", "\n" + KO.odgovor_brez() + "\n")
+
+
+def kraj_kartice(fch, fc7, *druge):
+    """Urna napoved s ploščicami, 7 dni, nato `druge` [(blok, širina)] kot kartice iste mreže."""
+    import kraji_okvir as KO
+    k = lambda blok, sir: f'<section class="ok-k v1 {sir}">\n{blok}\n</section>'  # noqa: E731
+    return ('<div class="ok-mr kraj">\n' + k(fch, "ok-2 ok-v2") + "\n" + KO.ploscice_brez() + "\n" + k(fc7, "ok-2") + "\n"
+            + "\n".join(k(b, w) for b, w in druge if b) + "\n</div>")
+
+
+def kraj_telo(besedilo, podatki):
+    """Daljše besedilo (levo, berljiva širina) in tabele z grafi (desno); na telefonu drugo pod drugim."""
+    besedilo, podatki = (re.sub(r"(?<=[>\s(])-(?=\d)", "−", x) for x in (besedilo, podatki))   # pravi minus
+    return f'<div class="ok-dvoje">\n<div class="ok-bes">\n{besedilo}\n</div>\n<div class="kraj-pod">\n{podatki}\n</div>\n</div>'
+
+
 def monthly_climate(hist):
     """Mesečno podnebje postaje IREICA1 (samo meritve, brez ERA5): povprečna temperatura in
     povprečna mesečna vsota padavin. Mesec brez dovolj dni (< 20 na temperaturo; < 25 dni
@@ -2360,40 +2381,24 @@ def monthly_climate(hist):
 
 
 def _month_bars_svg(vals, fmt, color, label):
-    """Stolpčni graf 12 mesecev (strežniški SVG, številke so v aria-label in nad stolpci)."""
-    W, H = 640, 200
-    pad_l, pad_r, pad_t, pad_b = 12, 12, 22, 36
-    pw, ph = W - pad_l - pad_r, H - pad_t - pad_b
-    lo, hi = min(list(vals.values()) + [0]), max(list(vals.values()) + [0])
-    if hi == lo:
-        hi = lo + 1
-    span = hi - lo
-    lo2, hi2 = lo - (span * 0.04 if lo < 0 else 0), hi + span * 0.12
-
-    def y(v):
-        return pad_t + ph * (1 - (v - lo2) / (hi2 - lo2))
-
-    zero = y(0)
-    bw = pw / 12 * 0.62
+    """Stolpčni graf 12 mesecev v dveh risbah (telefon, računalnik); številke so nad stolpci in v aria-label.
+    `color` je žeton okvirja (»--blue«)."""
     aria = html.escape(label + ": " + ", ".join(f"{MES_NOM[m]} {fmt(vals[m])}" for m in range(1, 13)))
-    parts = [f'<svg viewBox="0 0 {W} {H}" style="width:100%;height:auto;display:block" '
-             f'role="img" aria-label="{aria}" preserveAspectRatio="xMidYMid meet">']
-    if lo < 0:
-        parts.append(f'<line x1="{pad_l}" y1="{zero:.1f}" x2="{W - pad_r}" y2="{zero:.1f}" '
-                     f'stroke="rgba(148,163,184,.5)"/>')
-    for m in range(1, 13):
-        v = vals[m]
-        gx = pad_l + pw / 12 * (m - 1) + (pw / 12 - bw) / 2
-        top, bh = min(y(v), zero), abs(y(v) - zero)
-        parts.append(f'<rect x="{gx:.1f}" y="{top:.1f}" width="{bw:.1f}" height="{max(bh, 1):.1f}" '
-                     f'fill="{color}" rx="3"/>')
-        ly = y(v) - 5 if v >= 0 else y(v) + 12
-        parts.append(f'<text x="{gx + bw / 2:.1f}" y="{ly:.1f}" text-anchor="middle" font-size="10" '
-                     f'font-weight="700" fill="#cbd5e1">{html.escape(fmt(v))}</text>')
-        parts.append(f'<text x="{gx + bw / 2:.1f}" y="{H - 6}" text-anchor="middle" font-size="10" '
-                     f'fill="#94a3b8">{MES_NOM[m][:3]}</text>')
-    parts.append('</svg>')
-    return "".join(parts)
+    lo, hi = min(list(vals.values()) + [0]), max(list(vals.values()) + [0])
+    span = (hi - lo) or 1
+
+    def risba(W, H, razred):
+        zg, dno = 20, H - 24 - (18 if lo < 0 else 0)
+        y = lambda v: zg + (dno - zg) * (1 - (v - lo) / span)  # noqa: E731
+        sir = (W - 8) / 12
+        p = [f'<path d="M4 {y(0):.1f}H{W - 4}" stroke="var(--mreza)"/>']
+        for m in range(1, 13):
+            v, c = vals[m], 4 + sir * (m - .5)
+            p.append(f'<rect x="{c - sir * .32:.1f}" y="{min(y(v), y(0)):.1f}" width="{sir * .64:.1f}" height="{max(abs(y(v) - y(0)), 1.5):.1f}" rx="3" fill="var({color})"/>'
+                     f'<text class="m" x="{c:.1f}" y="{y(v) - 6 if v >= 0 else y(v) + 15:.1f}" text-anchor="middle">{html.escape(fmt(v))}</text>'
+                     f'<text x="{c:.1f}" y="{H - 6}" text-anchor="middle">{MES_NOM[m][:3]}</text>')
+        return f'<svg viewBox="0 0 {W} {H}" class="ok-gr {razred}" role="img" aria-label="{aria}">{"".join(p)}</svg>'
+    return risba(340, 180, "ok-tel") + risba(600, 200, "ok-pc")
 
 
 def day_normal(hist, d, half=7):
@@ -2423,43 +2428,30 @@ def recent_days_block(hist, n=14):
     if len(days) < 7:
         return "", ""
     norm = {d: day_normal(hist, d) for d in days}
-    W, H = 640, 230
-    pad_l, pad_r, pad_t, pad_b = 14, 14, 22, 30
-    pw, ph = W - pad_l - pad_r, H - pad_t - pad_b
-    lo = min(hist[d]["tempLow"] for d in days)
-    hi = max(hist[d]["tempHigh"] for d in days)
+    lo, hi = min(hist[d]["tempLow"] for d in days), max(hist[d]["tempHigh"] for d in days)
     span = (hi - lo) or 1
-    lo2, hi2 = lo - span * 0.1, hi + span * 0.1
-
-    def y(v):
-        return pad_t + ph * (1 - (v - lo2) / (hi2 - lo2))
-
-    mn = lambda v: num(v).replace("-", "−")
-    bw = pw / len(days) * 0.46
+    mn = lambda v, k=1: num(v, k).replace("-0", "0").replace("-", "−") if k == 0 else num(v).replace("-", "−")  # noqa: E731
     aria = html.escape("Izmerjena najnižja in najvišja temperatura po dnevih: " + ", ".join(
         f"{int(d[8:10])}. {int(d[5:7])}. {mn(hist[d]['tempLow'])} do {mn(hist[d]['tempHigh'])} °C" for d in days))
-    parts = [f'<svg viewBox="0 0 {W} {H}" style="width:100%;height:auto;display:block" role="img" '
-             f'aria-label="{aria}" preserveAspectRatio="xMidYMid meet">']
-    if lo < 0 < hi:
-        parts.append(f'<line x1="{pad_l}" y1="{y(0):.1f}" x2="{W - pad_r}" y2="{y(0):.1f}" '
-                     f'stroke="rgba(148,163,184,.45)" stroke-dasharray="3 3"/>')
-    for i, d in enumerate(days):
-        v = hist[d]
-        cx = pad_l + pw / len(days) * (i + .5)
-        top, bot = y(v["tempHigh"]), y(v["tempLow"])
-        parts.append(f'<rect x="{cx - bw / 2:.1f}" y="{top:.1f}" width="{bw:.1f}" '
-                     f'height="{max(bot - top, 2):.1f}" rx="4" fill="#60a5fa" fill-opacity=".55"/>')
-        if norm[d] is not None:
-            parts.append(f'<line x1="{cx - bw / 2 - 3:.1f}" y1="{y(norm[d]):.1f}" x2="{cx + bw / 2 + 3:.1f}" '
-                         f'y2="{y(norm[d]):.1f}" stroke="#94a3b8" stroke-width="2"/>')
-        parts.append(f'<circle cx="{cx:.1f}" cy="{y(v["tempAvg"]):.1f}" r="3.6" fill="#f59e0b"/>')
-        parts.append(f'<text x="{cx:.1f}" y="{top - 4:.1f}" text-anchor="middle" font-size="9" font-weight="700" '
-                     f'fill="#cbd5e1" stroke="#0a0f1c" stroke-width="3" paint-order="stroke">{html.escape(mn(v["tempHigh"]))}</text>')
-        parts.append(f'<text x="{cx:.1f}" y="{bot + 11:.1f}" text-anchor="middle" font-size="9" '
-                     f'fill="#94a3b8" stroke="#0a0f1c" stroke-width="3" paint-order="stroke">{html.escape(mn(v["tempLow"]))}</text>')
-        parts.append(f'<text x="{cx:.1f}" y="{H - 6}" text-anchor="middle" font-size="9" '
-                     f'fill="#94a3b8">{int(d[8:10])}.{int(d[5:7])}.</text>')
-    parts.append('</svg>')
+
+    def risba(W, H, razred):
+        zg, dno = 22, H - 44
+        y = lambda v: zg + (dno - zg) * (1 - (v - lo) / span)  # noqa: E731
+        sir = (W - 8) / len(days)
+        b = sir * .44
+        p = [f'<path d="M4 {y(0):.1f}H{W - 4}" stroke="var(--mreza)" stroke-dasharray="3 3"/>'] if lo < 0 < hi else []
+        for k, d in enumerate(days):
+            v, c = hist[d], 4 + sir * (k + .5)
+            top, bot = y(v["tempHigh"]), y(v["tempLow"])
+            p.append(f'<rect x="{c - b / 2:.1f}" y="{top:.1f}" width="{b:.1f}" height="{max(bot - top, 2):.1f}" rx="{b / 2:.1f}" fill="var(--blue)" opacity=".5"/>')
+            if norm[d] is not None:
+                p.append(f'<path d="M{c - b / 2 - 3:.1f} {y(norm[d]):.1f}h{b + 6:.1f}" stroke="var(--muted)" stroke-width="2"/>')
+            p.append(f'<circle cx="{c:.1f}" cy="{y(v["tempAvg"]):.1f}" r="3.6" fill="var(--amber)"/>'
+                     f'<text class="m" x="{c:.1f}" y="{top - 6:.1f}" text-anchor="middle">{html.escape(mn(v["tempHigh"], 0))}</text>'
+                     f'<text x="{c:.1f}" y="{bot + 14:.1f}" text-anchor="middle">{html.escape(mn(v["tempLow"], 0))}</text>'
+                     f'<text x="{c:.1f}" y="{H - 6}" text-anchor="middle">{int(d[8:10])}.</text>')
+        return f'<svg viewBox="0 0 {W} {H}" class="ok-gr {razred}" role="img" aria-label="{aria}">{"".join(p)}</svg>'
+    svg = risba(340, 210, "ok-tel") + risba(600, 230, "ok-pc")
     dev = [hist[d]["tempAvg"] - norm[d] for d in days if norm[d] is not None]
     last = days[-1]
     sent = ""
@@ -2474,7 +2466,7 @@ def recent_days_block(hist, n=14):
                 f'({int(last[8:10])}. {MES_GEN[int(last[5:7])]}) je bil s povprečjem {mn(hist[last]["tempAvg"])} °C '
                 f'za {num(abs(dl_))} °C {"nad" if dl_ > 0 else "pod"} običajnim '
                 f'({mn(norm[last])} °C, povprečje istega dne ±7 dni v prejšnjih letih).')
-    return sent, "".join(parts)
+    return sent, svg
 
 
 def town_climate_blocks(hist, t, lapse_corr, f, station=False):
@@ -2503,9 +2495,9 @@ def town_climate_blocks(hist, t, lapse_corr, f, station=False):
                  f'  <p class="muted-note">Povprečja meritev postaje IREICA1 po koledarskih mesecih '
                  f'(brez ERA5, brez tekočega meseca).</p>\n'
                  f'  <h3>Povprečna temperatura (°C)</h3>\n  '
-                 + _month_bars_svg(tm, lambda v: mn(v), "#60a5fa", "Povprečna temperatura po mesecih, postaja IREICA1")
+                 + _month_bars_svg(tm, lambda v: mn(v), "--amber", "Povprečna temperatura po mesecih, postaja IREICA1")
                  + f'\n  <h3>Povprečne padavine na mesec (mm)</h3>\n  '
-                 + _month_bars_svg(pm, lambda v: num(v, 0), "#34d399", "Povprečne padavine po mesecih, postaja IREICA1")
+                 + _month_bars_svg(pm, lambda v: num(v, 0), "--blue", "Povprečne padavine po mesecih, postaja IREICA1")
                  + '\n')
         qa = [
             (f"Kateri mesec je v {loc} najtoplejši in kateri najhladnejši?",
@@ -2527,9 +2519,9 @@ def town_climate_blocks(hist, t, lapse_corr, f, station=False):
              f'prilagojena nadmorski višini {t["gen"]} ({"+" if lapse_corr >= 0 else "−"}{num(abs(lapse_corr), 1)} °C), '
              f'padavine so izmerjene na postaji in niso prilagojene kraju (v {t["loc"]} jih je lahko več ali manj).</p>\n'
              f'  <h3>Povprečna temperatura (ocena, °C)</h3>\n  '
-             + _month_bars_svg(tm, lambda v: mn(v), "#60a5fa", f"Ocenjena povprečna temperatura po mesecih, {town}")
+             + _month_bars_svg(tm, lambda v: mn(v), "--amber", f"Ocenjena povprečna temperatura po mesecih, {town}")
              + f'\n  <h3>Povprečne padavine na mesec (mm, postaja)</h3>\n  '
-             + _month_bars_svg(pm, lambda v: num(v, 0), "#34d399", "Povprečne padavine po mesecih, postaja IREICA1")
+             + _month_bars_svg(pm, lambda v: num(v, 0), "--blue", "Povprečne padavine po mesecih, postaja IREICA1")
              + '\n')
     qa = [
         (f"Kateri mesec je v {loc} najtoplejši in kateri najhladnejši?",
@@ -2550,6 +2542,9 @@ def gen_nearby_town_pages(hist, sitemap_urls):
     coordinates, a lapse-rate-adjusted temperature estimate, and a
     geography-specific microclimate note, so pages are genuinely
     differentiated rather than a template with the town name swapped."""
+    import kraji_okvir as KO
+    import okvir as ok
+    from town_blocks import _acc
     f = climate_facts(hist)
     lastmod = max(hist.keys())
 
@@ -2588,8 +2583,8 @@ def gen_nearby_town_pages(hist, sitemap_urls):
                   (f"Vreme {town}", None)]
 
         disclaimer = (f'  <div class="partial-note">Pomembno: {town} nima lastne uradne '
-                      f'meteorološke postaje. Spodnji podatki so dejanske meritve postaje '
-                      f'<strong>IREICA1 v Rečici ob Savinji</strong> ({ELEV} m n. m.) — najbližje '
+                      f'meteorološke postaje. Napoved na tej strani je izračunana za koordinate kraja, meritve pa so s postaje '
+                      f'<strong>IREICA1 v Rečici ob Savinji</strong> ({ELEV} m n. m.): to so najbližje '
                       f'neprekinjene meritve, približno <strong>{num(km,0)} km {dirn_st}</strong> od {t["gen"]}. '
                       f'{town} leži na {t["elev"]} m n. m., '
                       f'kar je <strong>{abs(elev_diff):.0f} m {"više" if elev_diff > 0 else "niže"}</strong> '
@@ -2635,17 +2630,8 @@ def gen_nearby_town_pages(hist, sitemap_urls):
         else:
             comparison = ""
 
-        cta = f'''  <div class="stat-grid" style="margin-top:1.5rem">
-    <a class="stat-card c-temp" href="/" style="text-decoration:none">
-      <div class="sc-label">Trenutno vreme</div><div class="sc-val">V živo →</div>
-      <div class="sc-sub">Postaja IREICA1</div></a>
-    <a class="stat-card c-rain" href="/vreme-recica-ob-savinji/" style="text-decoration:none">
-      <div class="sc-label">Mikroklima doline</div><div class="sc-val">Več →</div>
-      <div class="sc-sub">Megla, inverzija, veter</div></a>
-    <a class="stat-card c-up" href="/vreme/" style="text-decoration:none">
-      <div class="sc-label">Vremenski arhiv</div><div class="sc-val">Po dnevih →</div>
-      <div class="sc-sub">Od 2019</div></a>
-  </div>'''
+        cta = ok.povezave(("/", "thermometer", "Trenutno vreme v živo"), ("/vreme-recica-ob-savinji/", "cloud-fog", "Mikroklima doline: megla, inverzija, veter"),
+                          ("/vreme/", "calendar", "Vremenski arhiv po dnevih od 2019"))
 
         # Napoved: markerja + preprost rezervni zapis. Za razliko od postaje
         # (ki ima MTR kot rezervo iz committanega napoved-modela.json) vaške
@@ -2705,7 +2691,8 @@ def gen_nearby_town_pages(hist, sitemap_urls):
              f"{t['microclimate']} Temperaturna ocena zgoraj upošteva višinsko razliko, a ostaja ocena, "
              f"ne meritev na kraju samem — dejanske lokalne razlike (osončenost, veter, megla) so mogoče."),
             (f"Kje najdem trenutno vreme za {town}?",
-             f"Na vrhu te strani je zadnja meritev postaje IREICA1, osvežena vsako uro; vrednosti iz "
+             ("Na vrhu te strani je" if km <= KO.NAJDLJE_KM else f"Na vrhu te strani je napoved za {_acc(town)} za tekočo uro, nižje pa") +
+             f" zadnja meritev postaje IREICA1, osvežena vsako uro; vrednosti iz "
              f"minute v minuto so na naslovni strani Meteorec (meteorec.si). Meritev je z najbližje "
              f"postaje, {num(km,0)} km {dirn_st} od {t['gen']}, ne iz kraja samega."),
         ]
@@ -2736,29 +2723,30 @@ def gen_nearby_town_pages(hist, sitemap_urls):
             place_about,
         ])
 
-        body = f'''{crumbs_html(crumbs)}
-{stn_badge()}
-  <h1 class="page-title">Vreme {town}</h1>
-  <p class="post-meta">Najbližja postaja IREICA1 · {num(km,1)} km {dirn_st} · {t["elev"]} m n. m. · Zgornja Savinjska dolina</p>
-{wx_now}
-{sum_block}{disclaimer}
-{h24}{kratko}
+        blizu = km <= KO.NAJDLJE_KM
+        vrh = kraj_vrh(crumbs, f"Vreme {town}", "postaja" if blizu else "model", f"{num(km,0)} km stran")
+        zdaj = f'  <h2 id="meritev">Zadnja meritev najbližje postaje</h2>\n{wx_now}'
+        kart = (kraj_kartice(fch, fc7, (h24, "ok-2"), (cmp_block, "ok-2"), (zdaj + chr(10) + kratko + chr(10) + cta, "ok-2")) if t.get("blocks")
+                else kraj_kartice(fch, fc7, (sum_block, "ok-2"), (zdaj, "ok-sir")))
+        blok = bool(t.get("blocks"))
+        levo = f'''{"" if blok else kratko}
+{disclaimer}
 {intro}
-{cta}
-{fch}
-{fc7}
+  <p class="muted-note">Najbližja postaja IREICA1 · {num(km,1)} km {dirn_st} · {t["elev"]} m n. m. · Zgornja Savinjska dolina</p>
 {relief_link(town, t["slug"])}
-{cmp_block}{facts}
-{month_charts}
+{"" if blok else cta}
 {comparison}
+{faq_html}'''
+        body = f'''{vrh}
+{kart}
+{kraj_telo(levo, facts + chr(10) + month_charts)}
 {nearby_links}
-{faq_html}
   <p class="muted-note">Vir meritev: postaja IREICA1, Rečica ob Savinji ({ELEV} m n. m.).
   Vrednosti niso izmerjene v {t["loc"]}, temveč na najbližji postaji in po potrebi višinsko prilagojene.
   Zadnja posodobitev: {fmtd(lastmod)}.</p>
   <a class="back-link" href="/vreme-recica-ob-savinji/">← Vreme Rečica ob Savinji</a>'''
 
-        html = page_shell(title, desc, url, schema, body)
+        html = page_shell(title, desc, url, schema, body, okvir="kraji")
         write_page(rel, html, force=True)
         # V CORE (tools/seo_audit.py) — core_sitemap_entries() jo doda v sitemap.xml.
         # Tu je NAMENOMA ne dodajamo v sitemap_urls (sitemap-weather.xml): če je URL
@@ -2898,6 +2886,7 @@ def gen_valley_hub_page(hist, sitemap_urls):
     url = "/vreme-zgornja-savinjska-dolina/"
     rel = "vreme-zgornja-savinjska-dolina/index.html"
     lastmod = max(hist.keys())
+    import okvir as ok
     f = climate_facts(hist)
     trend, full_years = f["trend"], f["full_years"]
     trend_txt = (f"+{num(trend, 2)} °C na leto" if trend and trend > 0
@@ -2913,12 +2902,12 @@ def gen_valley_hub_page(hist, sitemap_urls):
     intro = f'''  <p class="archive-intro">
   <strong>Zgornja Savinjska dolina</strong> se razteza od Nazarij in Mozirja na vzhodu do
   Solčave in Logarske doline na zahodu, ob reki Savinji pod Kamniško-Savinjskimi Alpami.
-  Če iščeš <em>vreme Savinjska</em>, je to stran za zgornji del doline: spodaj sta meritev v
-  živo in napoved, nižje pa pojasnilo, katere dele Savinjske regije pokrivamo in katerih ne.
+  Če iščeš <em>vreme Savinjska</em>, je to stran za zgornji del doline: na vrhu sta meritev in
+  napoved, nižje pa pojasnilo, katere dele Savinjske regije pokrivamo in katerih ne.
   Edina postaja z neprekinjenimi meritvami v dolini je <strong>IREICA1</strong> v Rečici ob
   Savinji ({ELEV} m n. m.), ki od {fmtd(f["first_date"])} meri temperaturo, padavine, vlago
-  in veter — skupaj že <strong>{f["n_days"]} dni</strong> podatkov. Spodaj je vreme in ocena
-  razmer za vseh sedem krajev doline na enem mestu.</p>'''
+  in veter — skupaj že <strong>{f["n_days"]} dni</strong> podatkov. Na tej strani so povezave
+  do vremena v vseh sedmih krajih doline.</p>'''
 
     climate = f'''  <h2>Podnebje doline v številkah</h2>
   <p>Povprečna letna temperatura na postaji IREICA1 znaša <strong>{num(f["mean_t"])} °C</strong>,
@@ -2963,23 +2952,8 @@ def gen_valley_hub_page(hist, sitemap_urls):
   uporabi uradno napoved <a href="https://meteo.arso.gov.si/" rel="noopener">Agencije
   Republike Slovenije za okolje (ARSO)</a>.</p>'''
 
-    cta = '''  <div class="stat-grid" style="margin-top:1.5rem">
-    <a class="stat-card c-temp" href="/vreme-recica-ob-savinji/" style="text-decoration:none">
-      <div class="sc-label">Trenutno vreme</div>
-      <div class="sc-val">V živo →</div>
-      <div class="sc-sub">Postaja IREICA1, Rečica ob Savinji</div>
-    </a>
-    <a class="stat-card c-rain" href="/vreme/" style="text-decoration:none">
-      <div class="sc-label">Vremenski arhiv</div>
-      <div class="sc-val">Po dnevih →</div>
-      <div class="sc-sub">Od novembra 2019</div>
-    </a>
-    <a class="stat-card c-up" href="/rekord/" style="text-decoration:none">
-      <div class="sc-label">Rekordi doline</div>
-      <div class="sc-val">Ekstremi →</div>
-      <div class="sc-sub">Temperatura, padavine, veter</div>
-    </a>
-  </div>'''
+    cta = ok.povezave(("/vreme-recica-ob-savinji/", "thermometer", "Trenutno vreme v Rečici ob Savinji"), ("/vreme/", "calendar", "Vremenski arhiv po dnevih od novembra 2019"),
+                      ("/rekord/", "trophy", "Rekordi doline: temperatura, padavine, veter"))
 
     qa = [
         ("Kakšno je vreme v Savinjski dolini danes?",
@@ -3014,25 +2988,21 @@ def gen_valley_hub_page(hist, sitemap_urls):
         faq_schema(qa),
     ])
 
-    body = f'''{crumbs_html(crumbs)}
-{stn_badge()}
-  <h1 class="page-title">Vreme Zgornja Savinjska dolina</h1>
-  <p class="post-meta">Rečica ob Savinji · Mozirje · Nazarje · Ljubno ob Savinji · Gornji Grad · Luče · Solčava</p>
-{intro}
-{wx_now}
-{cta}
-{fch_m}
-{fc7_m}
+    levo = f'''{intro}
+  <p class="muted-note">Rečica ob Savinji · Mozirje · Nazarje · Ljubno ob Savinji · Gornji Grad · Luče · Solčava</p>
 {climate}
+{regija}'''
+    zdaj = f'  <h2 id="meritev">Zadnja meritev v dolini</h2>\n{wx_now}'
+    body = f'''{kraj_vrh(crumbs, "Vreme Zgornja Savinjska dolina", "postaja")}
+{kraj_kartice(fch_m, fc7_m, (zdaj + chr(10) + cta, "ok-2"))}
 {towns_html}
-{regija}
-{faq_html}
+{kraj_telo(levo, faq_html)}
   <p class="muted-note">Vir: meteorološka postaja IREICA1, Rečica ob Savinji ({ELEV} m n. m.).
   Za kraje brez lastne postaje so vrednosti ocene, izpeljane iz meritev IREICA1.
   Zadnja posodobitev: {fmtd(lastmod)}.</p>
   <a class="back-link" href="/vreme-recica-ob-savinji/">← Vreme Rečica ob Savinji</a>'''
 
-    html = page_shell(title, desc, url, schema, body)
+    html = page_shell(title, desc, url, schema, body, okvir="kraji")
     write_page(rel, html, force=True)
     # V CORE (tools/seo_audit.py) — core_sitemap_entries() jo doda v sitemap.xml.
     # Tu je NAMENOMA ne dodajamo v sitemap_urls (sitemap-weather.xml): če je URL
@@ -3080,6 +3050,7 @@ def gen_camp_menina_page(hist, sitemap_urls):
     trend_txt = (f"+{num(trend, 2)} °C na leto" if trend and trend > 0
                  else f"{num(trend, 2)} °C na leto")
 
+    import okvir as ok
     import town_blocks as TB
     title = "Vreme Kamp Menina danes, po urah in 7 dni"
     desc = (f"Vreme za Kamp Menina: napoved po urah in za 7 dni ter meritve postaje IREICA1, "
@@ -3109,17 +3080,8 @@ def gen_camp_menina_page(hist, sitemap_urls):
   znaša <strong>{num(prec_v)} mm</strong> ({dl(prec_d)}). Za kopanje, kajak ali SUP v Savinji ob
   kampu je poleg vremena smiseln tudi pogled na vodostaj reke.</p>'''
 
-    cta = '''  <div class="stat-grid" style="margin-top:1.5rem">
-    <a class="stat-card c-temp" href="/" style="text-decoration:none">
-      <div class="sc-label">Trenutno vreme</div><div class="sc-val">V živo →</div>
-      <div class="sc-sub">Postaja IREICA1</div></a>
-    <a class="stat-card c-rain" href="/vodostaj-savinje/" style="text-decoration:none">
-      <div class="sc-label">Vodostaj Savinje</div><div class="sc-val">Preveri →</div>
-      <div class="sc-sub">Kopanje, kajak, SUP</div></a>
-    <a class="stat-card c-up" href="/vreme/" style="text-decoration:none">
-      <div class="sc-label">Vremenski arhiv</div><div class="sc-val">Po dnevih →</div>
-      <div class="sc-sub">Od 2019</div></a>
-  </div>'''
+    cta = ok.povezave(("/", "thermometer", "Trenutno vreme v živo"), ("/vodostaj-savinje/", "waves", "Vodostaj Savinje: kopanje, kajak, SUP"),
+                      ("/vreme/", "calendar", "Vremenski arhiv po dnevih od 2019"))
 
     from inject_current_weather import build_block_history as _bbh, TAIL_TOWN, CLS_RECICA
     wx_now = _bbh(TAIL_TOWN, CLS_RECICA, (
@@ -3164,33 +3126,29 @@ def gen_camp_menina_page(hist, sitemap_urls):
         place_about,
     ])
 
-    body = f'''{crumbs_html(crumbs)}
-{stn_badge()}
-  <h1 class="page-title">Vreme Kamp Menina</h1>
-  <p class="post-meta">Postaja IREICA1 · {num(km,1)} km {dirn_st} · isto dolinsko dno · Rečica ob Savinji</p>
+    fch_m, fc7_m = _forecast_markers("Kamp Menina")
+    levo = f'''{kratko}
   <div class="partial-note">Ta stran ni uradna stran kampa, temveč vremenski pregled Meteorec za
   okolico Kampa Menina, izpeljan iz meritev postaje IREICA1 ({num(km,1)} km {dirn_st}). Za rezervacije
   in informacije o kampu se obrni neposredno na Kamp Menina.</div>
-{wx_now}
-{TB.fallback_sum("v Kampu Menina")}
-{kratko}
 {intro}
+  <p class="muted-note">Postaja IREICA1 · {num(km,1)} km {dirn_st} · isto dolinsko dno · Rečica ob Savinji</p>
 {cta}
-{_forecast_markers("Kamp Menina")[0]}
-{_forecast_markers("Kamp Menina")[1]}
 {camping}
-{month_charts}
   <h2>Podnebje se segreva</h2>
   <p>Iz arhiva postaje je razviden trend naraščanja povprečne letne temperature za približno
   <strong>{trend_txt}</strong> (obdobje {full_years[0]}–{full_years[-1]}), kar velja tudi za okolico
   Kampa Menina.</p>
-  <p>Vreme za druge kraje v dolini: <a href="/vreme-zgornja-savinjska-dolina/">pregled vseh krajev</a>.</p>
-{faq_html}
+  <p>Vreme za druge kraje v dolini: <a href="/vreme-zgornja-savinjska-dolina/">pregled vseh krajev</a>.</p>'''
+    zdaj = f'  <h2 id="meritev">Zadnja meritev najbližje postaje</h2>\n{wx_now}'
+    body = f'''{kraj_vrh(crumbs, "Vreme Kamp Menina", "postaja", f"{num(km,0)} km stran")}
+{kraj_kartice(fch_m, fc7_m, (TB.fallback_sum("v Kampu Menina"), "ok-2"), (zdaj, "ok-sir"))}
+{kraj_telo(levo, month_charts + faq_html)}
   <p class="muted-note">Vir: meteorološka postaja IREICA1, Rečica ob Savinji ({ELEV} m n. m.), Zgornja
   Savinjska dolina. Vrednosti so dnevni povzetki, izračunani iz {n_days} dni meritev.</p>
   <a class="back-link" href="/vreme-recica-ob-savinji/">← Vreme Rečica ob Savinji</a>'''
 
-    html = page_shell(title, desc, url, schema, body)
+    html = page_shell(title, desc, url, schema, body, okvir="kraji")
     write_page(rel, html, force=True)
     # V CORE (tools/seo_audit.py) — core_sitemap_entries() jo doda v sitemap.xml.
     # Tu je NAMENOMA ne dodajamo v sitemap_urls (sitemap-weather.xml): če je URL
@@ -3233,6 +3191,8 @@ def gen_valley_camp_pages(hist, sitemap_urls):
     anchor town's lapse-rate estimate (recomputed identically here) rather
     than deriving a second, spuriously more precise number for a site a few
     km away on the same valley floor."""
+    import kraji_okvir as KO
+    import okvir as ok
     f = climate_facts(hist)
     lastmod = max(hist.keys())
     anchors = {t["slug"]: t for t in NEARBY_TOWNS}
@@ -3277,7 +3237,7 @@ def gen_valley_camp_pages(hist, sitemap_urls):
 
         est_row = (f'    <tr><th>Ocenjena povprečna letna temperatura</th>'
                    f'<td>{num(est_mean_t)} °C <span class="muted-note" style="display:inline">'
-                   f'(enako kot ocena za {t["gen"]})</span></td></tr>'
+                   f'(enako kot ocena za {t["town"]})</span></td></tr>'
                    if est_mean_t is not None else "")
 
         facts = f'''  <h2>Ocenjeno podnebje pri {name}</h2>
@@ -3289,17 +3249,8 @@ def gen_valley_camp_pages(hist, sitemap_urls):
   <p class="muted-note">Zmrzal, padavine in drugi arhivski podatki za to podnebje so na strani
   <a href="/{t['slug']}/">vreme {t["town"]}</a> — enaki kot tukaj, ker gre za isto oceno.</p>'''
 
-        cta = f'''  <div class="stat-grid" style="margin-top:1.5rem">
-    <a class="stat-card c-temp" href="/" style="text-decoration:none">
-      <div class="sc-label">Trenutno vreme</div><div class="sc-val">V živo →</div>
-      <div class="sc-sub">Postaja IREICA1</div></a>
-    <a class="stat-card c-rain" href="/vodostaj-savinje/" style="text-decoration:none">
-      <div class="sc-label">Vodostaj Savinje</div><div class="sc-val">Preveri →</div>
-      <div class="sc-sub">{c["activity"][0].upper()}{c["activity"][1:]}</div></a>
-    <a class="stat-card c-up" href="/{t['slug']}/" style="text-decoration:none">
-      <div class="sc-label">Vreme {t["town"]}</div><div class="sc-val">Polna ocena →</div>
-      <div class="sc-sub">{num(km_anchor,1)} km stran</div></a>
-  </div>'''
+        cta = ok.povezave(("/", "thermometer", "Trenutno vreme v živo"), ("/vodostaj-savinje/", "waves", f"Vodostaj Savinje: {c['activity']}"),
+                          (f"/{t['slug']}/", "map-pin", f"Vreme {t['town']}, polna ocena ({num(km_anchor,1)} km stran)"))
 
         qa1_variants = [
             (f"Ima {name} svojo vremensko postajo?",
@@ -3345,23 +3296,19 @@ def gen_valley_camp_pages(hist, sitemap_urls):
         wx_now = _bbh(TAIL_TOWN, CLS_RECICA, (
             f"okolici {name}", f"{num(km_station,0)} km {dir_station_st} od {name}"))
 
-        body = f'''{crumbs_html(crumbs)}
-{stn_badge()}
-  <h1 class="page-title">Vreme {name}</h1>
-  <p class="post-meta">Postaja IREICA1 · {num(km_station,1)} km {dir_station_st} · {c["addr"]}</p>
-  <div class="partial-note">{disclaimer}</div>
-{wx_now}
-{intro}
-{cta}
-{_forecast_markers(name)[0]}
-{_forecast_markers(name)[1]}
-{facts}
-{faq_html}
+        fch_m, fc7_m = _forecast_markers(name)
+        levo = f'''{intro}
+  <p class="muted-note">Postaja IREICA1 · {num(km_station,1)} km {dir_station_st} · {c["addr"]}</p>
+  <div class="partial-note">{disclaimer}</div>'''
+        zdaj = f'  <h2 id="meritev">Zadnja meritev najbližje postaje</h2>\n{wx_now}'
+        body = f'''{kraj_vrh(crumbs, f"Vreme {name}", "postaja" if km_station <= KO.NAJDLJE_KM else "model", f"{num(km_station,0)} km stran")}
+{kraj_kartice(fch_m, fc7_m, (zdaj + chr(10) + cta, "ok-2"))}
+{kraj_telo(levo, facts + chr(10) + faq_html)}
   <p class="muted-note">Vir: meteorološka postaja IREICA1, Rečica ob Savinji ({ELEV} m n. m.), Zgornja
   Savinjska dolina.</p>
   <a class="back-link" href="/{t['slug']}/">← Vreme {t['town']}</a>'''
 
-        html = page_shell(title, desc, url, schema, body)
+        html = page_shell(title, desc, url, schema, body, okvir="kraji")
         write_page(rel, html, force=True)
         # V CORE (tools/seo_audit.py) — core_sitemap_entries() jo doda v sitemap.xml.
         # Tu je NAMENOMA ne dodajamo v sitemap_urls (sitemap-weather.xml): če je URL
@@ -3396,6 +3343,7 @@ def gen_logarska_dolina_page(hist, sitemap_urls):
     dir_station_st = _opposite_compass(dir_station)
     km_solcava = _haversine_km(solcava["lat"], solcava["lon"], LOGARSKA_LAT, LOGARSKA_LON)
 
+    import okvir as ok
     import town_blocks as TB
     title = "Vreme Logarska dolina danes, po urah in 7 dni"
     desc = ("Napoved za Logarsko dolino po urah in za 7 dni ter vreme na Okrešlju po dnevih: temperatura, padavine in sneg. "
@@ -3431,17 +3379,8 @@ def gen_logarska_dolina_page(hist, sitemap_urls):
   dolini, vključno z visokogorjem — a natančne količine v samem visokogorju presegajo, kar lahko pošteno
   ocenimo iz dolinske postaje.</p>'''
 
-    cta = f'''  <div class="stat-grid" style="margin-top:1.5rem">
-    <a class="stat-card c-temp" href="{ARSO_MOUNTAIN_FORECAST}" style="text-decoration:none" rel="nofollow">
-      <div class="sc-label">Gorska napoved</div><div class="sc-val">ARSO →</div>
-      <div class="sc-sub">Uradna, za visokogorje</div></a>
-    <a class="stat-card c-rain" href="/vreme-solcava/" style="text-decoration:none">
-      <div class="sc-label">Vreme Solčava</div><div class="sc-val">Najbližji kraj →</div>
-      <div class="sc-sub">{num(km_solcava,1)} km od doline</div></a>
-    <a class="stat-card c-up" href="/vodostaj-savinje/" style="text-decoration:none">
-      <div class="sc-label">Vodostaj Savinje</div><div class="sc-val">Dolvodno →</div>
-      <div class="sc-sub">Postaja IREICA1</div></a>
-  </div>'''
+    cta = ok.povezave((ARSO_MOUNTAIN_FORECAST, "mountain", "Uradna gorska napoved ARSO"), ("/vreme-solcava/", "map-pin", f"Vreme Solčava, najbližji kraj ({num(km_solcava,1)} km od doline)"),
+                      ("/vodostaj-savinje/", "waves", "Vodostaj Savinje dolvodno"))
 
     qa = [
         ("Ima Meteorec meritve za Logarsko dolino?",
@@ -3477,24 +3416,20 @@ def gen_logarska_dolina_page(hist, sitemap_urls):
         place_about,
     ])
 
-    body = f'''{crumbs_html(crumbs)}
-{stn_badge()}
-  <h1 class="page-title">Vreme Logarska dolina</h1>
-  <p class="post-meta">Postaja IREICA1 · {num(km_station,1)} km {dir_station_st} · Kamniško-Savinjske Alpe</p>
-{TB.fallback_sum('v Logarski dolini')}
-{disclaimer}
+    fch_m, fc7_m = _forecast_markers("Logarska dolina")
+    levo = f'''{disclaimer}
 {intro}
+  <p class="muted-note">Postaja IREICA1 · {num(km_station,1)} km {dir_station_st} · Kamniško-Savinjske Alpe</p>
 {cta}
-{_forecast_markers('Logarska dolina')[0]}
-{_forecast_markers('Logarska dolina')[1]}
-{TB.fallback_okr()}
-{nearest}
-{faq_html}
+{nearest}'''
+    body = f'''{kraj_vrh(crumbs, "Vreme Logarska dolina", "model", f"{num(km_station,0)} km stran")}
+{kraj_kartice(fch_m, fc7_m, (TB.fallback_sum('v Logarski dolini'), "ok-2"), (TB.fallback_okr(), "ok-sir"))}
+{kraj_telo(levo, faq_html)}
   <p class="muted-note">Vir: meteorološka postaja IREICA1, Rečica ob Savinji ({ELEV} m n. m.). Za gorske
   razmere v Logarski dolini glej uradno gorsko napoved ARSO (povezava zgoraj).</p>
   <a class="back-link" href="/vreme-solcava/">← Vreme Solčava</a>'''
 
-    html = page_shell(title, desc, url, schema, body)
+    html = page_shell(title, desc, url, schema, body, okvir="kraji")
     write_page(rel, html, force=True)
     # V CORE (tools/seo_audit.py) — core_sitemap_entries() jo doda v sitemap.xml.
     # Tu je NAMENOMA ne dodajamo v sitemap_urls (sitemap-weather.xml): če je URL
@@ -3724,6 +3659,7 @@ def gen_landing_page(hist, sitemap_urls):
     lastmod = max(hist.keys())
 
     # ── Climate facts (shared with nearby-town pages) ────────────────────────
+    import okvir as ok
     f = climate_facts(hist)
     mean_t, mean_hum, frost_days = f["mean_t"], f["mean_hum"], f["frost_days"]
     tmax_d, tmax_v = f["tmax_d"], f["tmax_v"]
@@ -3793,23 +3729,8 @@ def gen_landing_page(hist, sitemap_urls):
   približno <strong>{trend_txt}</strong> (obdobje {full_years[0]}–{full_years[-1]}). Najtoplejše leto doslej je
   bilo 2024 s povprečjem nad 11 °C.</p>'''
 
-    cta = '''  <div class="stat-grid" style="margin-top:1.5rem">
-    <a class="stat-card c-temp" href="/" style="text-decoration:none">
-      <div class="sc-label">Trenutno vreme</div>
-      <div class="sc-val">V živo →</div>
-      <div class="sc-sub">Meritve postaje IREICA1</div>
-    </a>
-    <a class="stat-card c-rain" href="/vreme/" style="text-decoration:none">
-      <div class="sc-label">Vremenski arhiv</div>
-      <div class="sc-val">Po dnevih →</div>
-      <div class="sc-sub">Od novembra 2019</div>
-    </a>
-    <a class="stat-card c-up" href="/rekord/" style="text-decoration:none">
-      <div class="sc-label">Rekordi</div>
-      <div class="sc-val">Ekstremi →</div>
-      <div class="sc-sub">Temperatura, padavine, veter</div>
-    </a>
-  </div>'''
+    cta = ok.povezave(("/", "thermometer", "Trenutno vreme v živo"), ("/vreme/", "calendar", "Vremenski arhiv po dnevih od novembra 2019"),
+                      ("/rekord/", "trophy", "Rekordi: temperatura, padavine, veter"))
 
     # »Na kratko«, graf zadnjih 14 izmerjenih dni proti običajnemu in grafa po mesecih (vse iz history.json).
     _rec = {"town": "Rečica ob Savinji", "loc": "Rečici ob Savinji", "gen": "Rečice ob Savinji", "elev": ELEV}
@@ -3819,7 +3740,7 @@ def gen_landing_page(hist, sitemap_urls):
     if recent_svg:
         recent_html = (f'  <h2 id="zadnji-dnevi">Zadnjih 14 izmerjenih dni v Rečici</h2>\n'
                        f'  <p>{recent_sent}</p>\n  {recent_svg}\n'
-                       f'  <p class="muted-note">Stolpec: najnižja do najvišja dnevna temperatura, rumena pika: '
+                       f'  <p class="muted-note">Stolpec: najnižja do najvišja dnevna temperatura, pika: '
                        f'povprečje dneva, siva črtica: običajno povprečje za ta čas. Meritve postaje IREICA1; '
                        f'dnevni arhiv zaostaja za največ nekaj ur, zadnja znana meritev je zgoraj. '
                        f'Podrobneje po dnevih: <a href="/vreme/">vremenski arhiv</a>.</p>\n')
@@ -3937,30 +3858,23 @@ def gen_landing_page(hist, sitemap_urls):
            f'  <p>Napoved po urah se osveži vsako uro; podrobnejši urni prikaz je na '
            f'<a href="/">naslovni strani</a>.</p>\n  {IF.FCH_END}')
 
-    body = f'''{crumbs_html(crumbs)}
-{stn_badge()}
-  <h1 class="page-title">Vreme Rečica ob Savinji</h1>
-  <p class="post-meta">Meritve v živo · postaja IREICA1 · Zgornja Savinjska dolina · {ELEV} m n. m.</p>
-  <h2 id="zdaj">Trenutno vreme v Rečici ob Savinji</h2>
-{wx_now}
-{TB.fallback_24h()}
-{kratko}
-{recent_html}{fch}
-{fc7}
-{relief_link("Rečica ob Savinji")}
-{TB.fallback_cmp()}
-{cta}
+    levo = f'''{kratko}
 {intro}
-{micro}
-{month_charts}
+  <p class="muted-note">Meritve v živo · postaja IREICA1 · Zgornja Savinjska dolina · {ELEV} m n. m.</p>
+{relief_link("Rečica ob Savinji")}
+{cta}
+{micro}'''
+    zdaj = f'  <h2 id="zdaj">Trenutno vreme v Rečici ob Savinji</h2>\n{wx_now}'
+    body = f'''{kraj_vrh(crumbs, "Vreme Rečica ob Savinji", "postaja")}
+{kraj_kartice(fch, fc7, (TB.fallback_24h(), "ok-2"), (TB.fallback_cmp(), "ok-2"), (recent_html, "ok-2"), (zdaj, "ok-sir"))}
+{kraj_telo(levo, month_charts + faq_html)}
 {nearby_html}
-{faq_html}
   <p class="muted-note">Vir: meteorološka postaja IREICA1, Rečica ob Savinji ({ELEV} m n. m.), Zgornja
   Savinjska dolina. Vrednosti so dnevni povzetki, izračunani iz {n_days} dni meritev.
   Zadnja posodobitev: {fmtd(lastmod)}.</p>
   <a class="back-link" href="/">← Trenutno vreme v živo</a>'''
 
-    html = page_shell(title, desc, url, schema, body)
+    html = page_shell(title, desc, url, schema, body, okvir="kraji")
     write_page(rel, html, force=True)
     sitemap_urls.append(sitemap_entry(SITE + url, lastmod, "weekly", "0.9"))
 

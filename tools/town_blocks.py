@@ -127,55 +127,14 @@ def last_24h(observations, now=None):
 
 
 def _chart_24h(rows):
-    """Črta temperature; pod njo, če je deževalo, stolpci dežja s svojo lestvico."""
-    wet = any((r["rain"] or 0) > 0 for r in rows)
-    W, L, R, top, plot = 400, 32, 8, 16, 120
-    rain_h = 54 if wet else 0
-    H = top + plot + rain_h + 24
-    lo, hi = min(r["t"] for r in rows), max(r["t"] for r in rows)
-    pad = max(hi - lo, 1) * 0.12
-    lo, hi = lo - pad, hi + pad
-    t0 = rows[0]["h"]
-    step = (W - L - R) / 24
-
-    def x(r):
-        return L + step * ((r["h"] - t0).total_seconds() / 3600 + 0.5)
-
-    def y(v):
-        return top + plot * (1 - (v - lo) / (hi - lo))
-
+    """Črta temperature; pod njo, če je deževalo, stolpci dežja (graf_ur v kraji_okvir.py)."""
+    from kraji_okvir import graf_ur   # uvaža ta modul, zato šele ob klicu
     warm, cold = max(rows, key=lambda r: r["t"]), min(rows, key=lambda r: r["t"])
     aria = (f"Urna povprečja temperature v zadnjih 24 urah: od {_num(cold['t'])} °C "
             f"do {_num(warm['t'])} °C")
-    if wet:
+    if any((r["rain"] or 0) > 0 for r in rows):
         aria += "; pod črto so stolpci padavin po urah"
-    p = [f'<svg viewBox="0 0 {W} {H}" style="width:100%;max-width:600px;height:auto;display:block" role="img" '
-         f'aria-label="{aria}" preserveAspectRatio="xMidYMid meet">']
-    for v in (lo, (lo + hi) / 2, hi):
-        p.append(f'<line x1="{L}" y1="{y(v):.1f}" x2="{W - R}" y2="{y(v):.1f}" stroke="rgba(255,255,255,.08)"/>'
-                 f'<text x="{L - 5}" y="{y(v) + 3:.1f}" text-anchor="end" font-size="11" '
-                 f'fill="var(--muted)">{_num(v, 0)}°</text>')
-    pts = " ".join(f"{x(r):.1f},{y(r['t']):.1f}" for r in rows)
-    p.append(f'<polyline points="{pts}" fill="none" stroke="#fb923c" stroke-width="2.2" '
-             f'stroke-linecap="round" stroke-linejoin="round"/>')
-    if wet:
-        top_r = max(r["rain"] or 0 for r in rows)
-        base, labelled = top + plot + rain_h, False
-        for r in rows:
-            if r["rain"]:
-                bh = max((rain_h - 18) * r["rain"] / top_r, 1)
-                p.append(f'<rect x="{x(r) - step * .35:.1f}" y="{base - bh:.1f}" width="{step * .7:.1f}" '
-                         f'height="{bh:.1f}" fill="#60a5fa" rx="2"/>')
-                if r["rain"] == top_r and not labelled:
-                    labelled = True
-                    p.append(f'<text x="{x(r):.1f}" y="{base - bh - 3:.1f}" text-anchor="middle" '
-                             f'font-size="11" fill="#60a5fa">{_num(top_r)} mm</text>')
-    for r in rows:
-        if r["h"].hour % 3 == 0:
-            p.append(f'<text x="{x(r) - step / 2:.1f}" y="{H - 6}" text-anchor="middle" font-size="11" '
-                     f'fill="var(--muted)">{r["h"].hour}h</text>')
-    p.append("</svg>")
-    return "".join(p)
+    return graf_ur([(r["h"], r["t"], r["rain"]) for r in rows], aria, dec=0)
 
 
 def build_24h(data, town=None, where=None):
@@ -222,13 +181,13 @@ def build_24h(data, town=None, where=None):
     return (f'{H24_START}\n{_heading24(town)}\n'
             f'  <p id="wx-24h" data-utc="{iso}">Od {_when(data["start"])} do {_when(data["end"])}: '
             f'{text[0].lower() + text[1:]}</p>\n'
-            f'  <div style="margin:1rem 0">{_chart_24h(rows)}</div>\n'
-            f'  <div class="table-scroll" tabindex="0">\n  <table class="data-table">\n'
+            f'  {_chart_24h(rows)}\n'
+            f'  <details class="ok-tab"><summary>Tabela po treh urah</summary>\n  <div class="table-scroll" tabindex="0">\n  <table class="data-table">\n'
             f'    <caption>Meritve postaje IREICA1 po treh urah: povprečna temperatura in vlaga, '
             f'vsota padavin, najmočnejši sunek vetra. Osveženo vsako uro.</caption>\n'
             f'    <thead><tr><th>Ura</th><th>Temperatura (°C)</th><th>Padavine (mm)</th>'
             f'<th>Sunek (km/h)</th><th>Vlaga (%)</th></tr></thead>\n    <tbody>\n'
-            + "\n".join(trs) + f'\n    </tbody>\n  </table>\n  </div>\n  {H24_END}')
+            + "\n".join(trs) + f'\n    </tbody>\n  </table>\n  </div>\n  </details>\n  {H24_END}')
 
 
 def patch_24h(html, observations, place=None, now=None):

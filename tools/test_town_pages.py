@@ -64,7 +64,7 @@ for t in g.NEARBY_TOWNS:
     lapse = -g.LAPSE_RATE_C_PER_100M * (t["elev"] - g.ELEV) / 100
     kratko, chart, qa = g.town_climate_blocks(hist, t, lapse, g.climate_facts(hist))
     check(f"{t['slug']} Na kratko", "Na kratko:" in kratko and t["loc"] in kratko)
-    check(f"{t['slug']} grafa", chart.count("<svg") == 2 and chart.count('role="img"') == 2)
+    check(f"{t['slug']} grafa", chart.count("<svg") == 4 and chart.count('role="img"') == 4)   # vsak graf ima risbo za telefon in za računalnik
     check(f"{t['slug']} FAQ", len(qa) == 2 and all(q.strip() and a.strip() for q, a in qa))
     check(f"{t['slug']} pravi minus", "okrog -" not in kratko and "okrog -" not in qa[0][1])
     check(f"{t['slug']} brez notranjih meritev", "indoor" not in (kratko + chart).lower())
@@ -82,7 +82,7 @@ syn[last]["tempAvg"] = 15.0
 syn[(_dt.date.fromisoformat(last) - _dt.timedelta(days=1)).isoformat()]["src"] = "era5"
 sent, svg = g.recent_days_block(syn)
 check("zadnjih dni: stavek in SVG", sent and "<svg" in svg and "nad običajnim" in sent)
-check("zadnjih dni: ERA5 izpuščen", svg.count("<circle") == 14)
+check("zadnjih dni: ERA5 izpuščen", svg.count("<circle") == 28)   # 14 dni × dve risbi
 check("običajno ≈ 10", abs(g.day_normal(syn, last) - 10.0) < 0.5)
 
 # 6) Zadnjih 24 ur (WX-24H): dež je razlika kumulative, ki se ob polnoči ponastavi; stara meritev,
@@ -197,6 +197,61 @@ for t in g.NEARBY_TOWNS:
     check(f"{t['slug']} povezava na relief", m and f'data-kraj="{m.group(1)}"' in relief)
 check("Rečica: povezava na relief brez kraja", 'href="/zivi-relief/"' in g.relief_link("Rečica ob Savinji"))
 check("neznan kraj nima povezave", g.relief_link("X", "vreme-x") == "")
+
+# 9) Vrh strani v okvirju (kraji_okvir.py): izmerjeno in napoved se ne zlivata, kraj daleč od postaje meritve ne dobi.
+import kraji_okvir as KO  # noqa: E402
+
+
+def _vrh(vir="postaja", kje="3 km stran"):
+    return "\n".join([KO.vrh_brez(vir, kje), KO.odgovor_brez(), KO.ploscice_brez()])
+
+
+def _omv():
+    om = _omh(wet=_w)
+    n = len(om["daily"]["time"])
+    om["daily"].update(precipitation_probability_max=[30] * n, wind_speed_10m_max=[12.0] * n, weather_code=[3] * n)
+    om["hourly"]["wind_speed_10m"] = [5.0] * len(om["hourly"]["time"])
+    return om
+
+
+OBS = {"obsTimeLocal": "2026-12-22 10:05:12", "humidity": 88, "metric": {"temp": -1.6, "dewpt": -3.0, "windSpeed": 2, "windGust": 5, "pressure": 1019.2}}
+iz = KO.napolni_izmerjeno(_vrh(), OBS, 0.4)
+check("vrh: izmerjeno, z razdaljo in uro", KO.stanje_vrha(iz)[2] == "izmerjeno" and "−1,6" in iz and "izmerjeno v Rečici, 3 km stran" in iz and "22. 12. ob 10.05" in iz)
+check("vrh: ob mrazu dežemer ne obljublja snega", "snega dežemer skoraj ne zazna" in iz)
+oba = KO.napolni_model(iz, _omv(), n10)
+check("vrh: napoved izmerjene številke in ploščic ne prepiše", KO.stanje_vrha(oba)[2] == "izmerjeno" and "Padlo danes" in oba and "napoved za cel dan" not in oba)
+check("stavek: danes in jutri", "Danes do 6\u00a0°C, brez padavin." in oba and "Jutri do 6\u00a0°C, dež med 15. in 18. uro." in oba, oba)
+vroce = KO.napolni_izmerjeno(_vrh(), {**OBS, "metric": {**OBS["metric"], "temp": 9.6}}, 0)
+check("stavek: višek ni pod izmerjeno temperaturo", "Danes do 10\u00a0°C" in KO.napolni_model(vroce, _omv(), n10))
+check("stavek: od 15. ure govori o noči", "Ponoči se ohladi na −1\u00a0°C" in KO.odgovor(_omv(), _dt.datetime(2026, 12, 22, KO.VECER_H, 0))
+      and "Danes do" in KO.odgovor(_omv(), _dt.datetime(2026, 12, 22, KO.VECER_H - 1, 59)))
+check("stavek: MTR samo, če ga dobi", "temperatura MTR" not in oba and "temperatura MTR" in KO.odgovor(_omv(), n10, {"2026-12-23": 8.0}))
+check("stavek: premalo ur", KO.odgovor(_omh(n=30), n10) is None)
+mo = KO.napolni_model(_vrh("model", ""), _omv(), n10)
+check("vrh: daleč od postaje je napoved, ne meritev", KO.stanje_vrha(mo)[2] == "model" and "napoved za 22. 12. ob 10.00" in mo and "ni meritev" in mo and "izmerjeno" not in mo)
+check("vrh: meritev iz Rečice ne pride na daljno stran", KO.napolni_izmerjeno(mo, OBS, 0.4) == mo)
+izp = KO.napolni_model(KO.napolni_izmerjeno(iz, None, None), _omv(), n10)
+check("vrh: ob izpadu postaje označena napoved", KO.stanje_vrha(izp)[2] == "model" and "postaja trenutno ne oddaja" in izp and "−1,6" not in izp)
+check("vrh: ko se postaja vrne, spet meritev", KO.stanje_vrha(KO.napolni_izmerjeno(izp, OBS, 0.4))[2] == "izmerjeno")
+check("vrh: stran brez okvirja nespremenjena", KO.napolni_model("x", _omv(), n10) == "x" and KO.napolni_izmerjeno("x", OBS, 0) == "x")
+for t in g.NEARBY_TOWNS:
+    km = g._haversine_km(g.LAT, g.LON, t["lat"], t["lon"]) if hasattr(g, "_haversine_km") else None
+    if km is not None:
+        check(f"{t['slug']} vir vrha", (km <= KO.NAJDLJE_KM) == (t["slug"] in ("vreme-mozirje", "vreme-nazarje")), str(km))
+gd = KO.graf_dni(_omv(), n10)
+check("graf dni: dve risbi z opisom, brez MTR legende", gd.count("<svg") == 2 and gd.count('role="img"') == 2 and "MTR" not in gd and "danes" in gd)
+check("graf dni: MTR z legendo", "MTR, naš model za Rečico" in KO.graf_dni(_omv(), n10, {"2026-12-22": {"tmax": 5.0, "tmin": -4.0}}))
+check("grafi: pravi minus in vejica", not re.search(r">-\d|\d\.\d+(?:°| mm)", re.sub(r"\d+\. \d+\.", "", gd + KO.graf_ur([(n10 + _dt.timedelta(hours=i), -2.5 + i, 0.2) for i in range(12)], "x", 1))))
+
+# 10) Ura injektorja je ljubljanska tudi na strežniku v UTC (prej se je napoved po urah začela uro ali dve prezgodaj).
+_pas = os.environ.get("TZ")
+os.environ["TZ"] = "UTC"
+import time as _time  # noqa: E402
+_time.tzset()
+raz = (IF._zdaj().replace(tzinfo=None) - _dt.datetime.now(_dt.timezone.utc).replace(tzinfo=None)).total_seconds() / 3600
+check("injektor: ljubljanski čas", 0.99 < raz < 2.01, f"{raz:.2f} h")
+os.environ.pop("TZ") if _pas is None else os.environ.__setitem__("TZ", _pas)
+_time.tzset()
 
 print(f"{ok} preverjanj, {fail} napak")
 sys.exit(1 if fail else 0)
