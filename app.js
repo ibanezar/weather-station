@@ -14247,7 +14247,9 @@ function beaufortGust(g){
   if(g>=118)return{bf:12,name:'orkan'};if(g>=103)return{bf:11,name:'silovit vihar'};
   if(g>=89)return{bf:10,name:'vihar'};if(g>=75)return{bf:9,name:'viharni veter'};
   if(g>=62)return{bf:8,name:'hud veter'};if(g>=50)return{bf:7,name:'zelo močan veter'};
-  if(g>=39)return{bf:6,name:'močan veter'};return{bf:5,name:'precej močan veter'};
+  if(g>=39)return{bf:6,name:'močan veter'};if(g>=29)return{bf:5,name:'precej močan veter'};
+  if(g>=20)return{bf:4,name:'zmeren veter'};if(g>=12)return{bf:3,name:'slab veter'};
+  if(g>=6)return{bf:2,name:'vetrič'};if(g>=1)return{bf:1,name:'lahek vetrič'};return{bf:0,name:'brezvetrje'};
 }
 // Risk of damaging / hurricane-force gusts. Driven mainly by forecast gusts,
 // with a convective downburst enhancement (high CAPE + shear).

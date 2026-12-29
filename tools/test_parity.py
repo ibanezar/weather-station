@@ -828,6 +828,20 @@ def precip_vrsta():
 
 
 @test
+def beaufort_sunki():
+    """Stopnja sunkov na /nevihte/: beaufort() v generate_nevihte_page.py ↔ beaufortGust() v app.js, stopnja enaka kot v slovarju.
+    29. 12. 2026 je stran ob 2 km/h pisala »5. stopnja, precej močan veter«, ker nižjih stopenj ni bilo."""
+    import generate_nevihte_page as gn
+    import generate_seo_pages as seo
+    g = [0, 0.9, 1, 2, 5.9, 6, 11.9, 12, 19.9, 20, 28.9, 29, 38.9, 39, 49.9, 50, 62, 75, 89, 103, 118, 150]
+    got = js("app.js", ["beaufortGust"], [{"expr": "%s.map(beaufortGust)" % g}])[0]
+    for v, r in zip(g, got):
+        check(gn.beaufort(v) == (r["bf"], r["name"]), "beaufort: /nevihte/ = app.js", f"{v}: {gn.beaufort(v)} {r}")
+    check([gn.beaufort(v)[0] for v in (0, 2, 8, 15, 25, 35)] == [0, 1, 2, 3, 4, 5], "beaufort: nizke stopnje")
+    check(all(gn.beaufort(v)[0] == seo.beaufort(v) for v in (0, 2, 8, 15, 25, 35, 45)), "beaufort: /nevihte/ = slovar")
+
+
+@test
 def hero_sneg_cip():
     """Čip »Sneg na tleh« (ročna meritev lastnika) v glavni ploščici: heroSnowChipHtml() v app.js ↔ hero_snow_chip_html() v
     inject_current_weather.py (statični izris, da čipa ne odkrije šele JS: CLS). Pogoj: zadnja veljavna meritev, mlajša od 72 h, > 0;

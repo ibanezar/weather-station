@@ -163,5 +163,15 @@ try:
 finally:
     nj.urllib.request.urlopen = pravi
 
+# Redna gradnja /nevihte/ blok z opozorili prepiše z rezervnim besedilom: isti tek jih mora vgraditi nazaj, pred commitom.
+wf = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".github/workflows/nevihte-forecast.yml"), encoding="utf-8").read()
+check(0 < wf.find("generate_nevihte_page.py\n") < wf.find("run: python3 tools/inject_arso_warnings.py") < wf.find("git commit"),
+      "nevihte-forecast.yml vgradi uradna opozorila pred objavo")
+# Odgovor z napako iz Open-Meteo ne sme prepisati strežniškega izpisa vetra z »NaN km/h«.
+src = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools/generate_gasilec_page.py"), encoding="utf-8").read()
+telo = src[src.index("function render(json,label,lat,lon)"):]
+check(0 < telo.find("throw new Error('odgovor brez napovedi')") < telo.find("getElementById('gf-interv-loc')"),
+      "intervencija: odgovor brez ur ne spremeni strani")
+
 print(f"\n{CHECKS} preverjanj, {len(FAILS)} napak")
 sys.exit(1 if FAILS else 0)

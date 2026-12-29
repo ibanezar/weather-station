@@ -633,6 +633,8 @@ def build_intervencija_page(payload, arso_alerts, arso_ok, arso_checked_at):
     }}
     function render(json,label,lat,lon){{
       var h=json.hourly||{{}};
+      // odgovor z napako (429 ipd.) je tudi JSON: brez ur naj ostane strežniški izpis, ne »NaN km/h«
+      if(!h.time||!h.time.length||!h.wind_speed_10m||!h.wind_direction_10m)throw new Error('odgovor brez napovedi');
       var times=h.time||[],temp=h.temperature_2m||[],rh=h.relative_humidity_2m||[],
           precip=h.precipitation||[],spd=h.wind_speed_10m||[],gust=h.wind_gusts_10m||[],wdir=h.wind_direction_10m||[];
       // ure iz Open-Meteo so ljubljanske; toISOString() bi bil UTC, torej uro ali dve prezgodaj
