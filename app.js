@@ -3594,7 +3594,7 @@ function wmoInfo(code){
 
 let _historyLoaded=false;
 // Tabs in each dropdown group
-const DD_TABS={fc:['forecast2','srednja','dolgorocna','stormmap','modelmaps'],data:['history','analysis','climate','nerd','records','extremes','surroundings','trivia','glossary'],okolje:['life','water','oceanologija','zrak','agro'],skupnost:['gallery','community']};
+const DD_TABS={fc:['forecast2','srednja','dolgorocna','po-meri','modelmaps','ai'],nevihte:['storm','stormmap'],data:['history','analysis','climate','nerd','records','extremes','surroundings','trivia','glossary'],okolje:['life','water','oceanologija','zrak','agro'],skupnost:['gallery','community']};
 function toggleTabDD(group){
   const menu=document.getElementById('tab-dd-'+group+'-menu');
   const isOpen=menu?.classList.contains('open');
@@ -6070,25 +6070,14 @@ document.addEventListener('visibilitychange',()=>{
   if(!document.hidden)_resumeAnims();
 });
 
-// Tab nav scroll-fade indicator + bounce arrow
+// Trak glavnega menija na telefonu: zabrisan desni rob izgine, ko je trak pomaknjen do konca
 (function(){
   const nav=document.querySelector('.tab-nav');
-  const wrap=document.querySelector('.tab-nav-wrap');
-  const arrow=document.getElementById('tab-nav-arrow');
-  if(!nav||!wrap)return;
-  function _updateFade(){
-    const atEnd=nav.scrollLeft+nav.clientWidth>=nav.scrollWidth-4;
-    wrap.classList.toggle('at-end',atEnd);
-    wrap.classList.toggle('scrolled',nav.scrollLeft>4);
-  }
+  if(!nav)return;
+  const _updateFade=()=>nav.classList.toggle('at-end',nav.scrollLeft+nav.clientWidth>=nav.scrollWidth-4);
   nav.addEventListener('scroll',_updateFade,{passive:true});
   window.addEventListener('resize',_updateFade,{passive:true});
   window.addEventListener('resize',_syncAlertBarHeight,{passive:true});
-  if(arrow){
-    arrow.addEventListener('click',()=>nav.scrollBy({left:140,behavior:'smooth'}));
-    // Hide arrow permanently after user scrolls manually (they know about it)
-    nav.addEventListener('scroll',()=>arrow.classList.add('hidden'),{once:true,passive:true});
-  }
   _updateFade();
 })();
 

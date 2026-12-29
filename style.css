@@ -1573,71 +1573,53 @@ footer{margin-top:2.5rem;border:1px solid var(--card-border);border-radius:16px;
 @keyframes star-wink {0%,100%{opacity:.8;transform:scale(1)}50%{opacity:.1;transform:scale(.4)}}
 @keyframes lightning {0%,88%,100%{opacity:0}90%,95%{opacity:1}93%{opacity:.2}}
 
-/* Tabs */
-.tab-nav-wrap{position:relative;z-index:100;margin-bottom:1.5rem;background:var(--card-bg);border:1px solid var(--card-border);border-radius:16px;padding:.45rem .5rem;backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);box-shadow:0 4px 20px rgba(0,0,0,.10),0 1px 4px rgba(0,0,0,.05),inset 0 1px 0 rgba(255,255,255,.10)}
-/* Desktop: tabs wrap into one or two rows — no scroll affordances */
-.tab-nav-wrap::after,.tab-nav-wrap::before{display:none}
-.tab-nav{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
-.tab-nav-arrow{display:none}
-@keyframes tab-arr{0%,60%,100%{transform:translateY(-50%) translateX(0)}30%{transform:translateY(-50%) translateX(5px)}}
-/* Dropdown container */
-.tab-dropdown{position:relative}
-.tab-dd-trigger{display:flex;align-items:center;gap:.3rem}
-.tab-dd-trigger.dd-active{background:linear-gradient(135deg,var(--blue),#2563eb);color:#fff;border-color:transparent;font-weight:600;box-shadow:0 4px 14px rgba(29,78,216,.4)}
-/* Dropdown menu */
-.tab-dd-menu{display:none;position:absolute;top:calc(100% + 6px);left:0;z-index:500;
-  background:var(--card-bg);border:1px solid var(--card-border);border-radius:14px;
-  backdrop-filter:blur(24px) saturate(200%);-webkit-backdrop-filter:blur(24px) saturate(200%);
-  padding:.5rem .45rem;min-width:210px;box-shadow:var(--card-shadow-h);
-  animation:dd-in .15s ease}
-.tab-dd-menu.open{display:block}
+/* ── Glavni meni v glavi (29. 12. 2026, Filip je izbral izmed treh) ────────────────────────────────────────
+   Besedilo brez podlage in brez gumbov; izbrani razdelek je podčrtan. Prej 11 kapsul v temni škatli čez vso širino.
+   · od 1280 px stoji v vrsti z logotipom (absolutno v .wrap: v DOM je v <main>, ker je na telefonu pod vrstico postaje) in ne
+     vzame svoje vrstice; do 1599 px od izdelkov desno ostanejo logotipi (ime pove title in sr besedilo);
+   · 761–1279 px je vrstica pod vrstico postaje;
+   · do 760 px je trak od roba do roba, ki se pomika vstran, plošča pa se odpre pod njim čez vso širino. Njen obsegajoči blok je
+     .tab-nav-wrap, zato je pomik traku ne odreže; maska roba jo bi, zato se ob odprtju umakne (:has).
+   Barva je na nebu --nb-ink (izračunana iz neba, ≥ 4,5 : 1), drugje --text. */
+.tab-nav-wrap{position:relative;z-index:100;margin-bottom:.9rem;color:var(--text)}
+html[data-nebo] .tab-nav-wrap{color:var(--nb-ink)}
+.tab-nav{display:flex;align-items:center;gap:0}
+.tab-dropdown{position:relative;flex:none}
+.tab-btn{position:relative;flex:none;display:inline-flex;align-items:center;gap:.28rem;min-height:44px;padding:0 .6rem;border:0;background:none;color:inherit;
+  font:500 1rem/1.35 'Inter','Inter Fallback',sans-serif;white-space:nowrap;cursor:pointer}
+.tab-btn::after{content:"";position:absolute;left:.6rem;right:.6rem;bottom:5px;height:3px;border-radius:2px;background:currentColor;transform:scaleX(0);transition:transform .18s ease-out}
+.tab-btn:hover::after,.tab-btn[aria-expanded="true"]::after{transform:scaleX(.35)}
+.tab-btn.active::after,.tab-btn.dd-active::after{transform:none}
+.tab-btn.active,.tab-btn.dd-active{-webkit-text-stroke:.035em currentColor}   /* krepkeje brez spremembe širine: z font-weight bi se sosednji napisi ob kliku premaknili */
+.tab-ch{width:12px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:.8;transition:transform .15s}
+[aria-expanded="true"]>.tab-ch{transform:rotate(180deg)}
+.tab-dd-menu{display:none;position:absolute;top:calc(100% + 6px);left:-.1rem;z-index:500;gap:.25rem;padding:.5rem;color:var(--text);
+  background:var(--c-surface);border:1px solid var(--card-border);border-radius:var(--r-md);box-shadow:var(--card-shadow-h);animation:dd-in .15s ease}
+.tab-dd-menu.open{display:flex}
 @keyframes dd-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-.tab-dd-group-lbl{font-size:.75rem;text-transform:uppercase;letter-spacing:.13em;color:var(--muted);
-  padding:.3rem .6rem .15rem;margin-top:.1rem}
-.tab-dd-divider{height:1px;background:var(--border);margin:.35rem .4rem}
-.tab-dd-menu button,.tab-dd-menu a{display:block;width:100%;text-align:left;background:none;border:none;border-radius:8px;
-  padding:.42rem .65rem;font-size:.75rem;color:var(--text);cursor:pointer;text-transform:uppercase;letter-spacing:.04em;
-  transition:background .12s;font-family:'Inter','Inter Fallback',sans-serif;font-weight:600;white-space:nowrap;text-decoration:none;box-sizing:border-box}
-.tab-dd-menu button:hover,.tab-dd-menu a:hover{background:var(--fc-bg)}
-.tab-dd-menu button.active{background:var(--blue);color:#fff}
-/* Kraji dropdown: plain links to other pages, grouped under sub-labels smaller
-   than .tab-dd-group-lbl so "Vasi / Kampi in turizem / Aktivnosti" read as
-   sub-groups of one menu, not three separate menus. */
-.tab-dd-sub-lbl{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);
-  opacity:.75;padding:.3rem .65rem .1rem;white-space:nowrap}
-@media(max-width:760px){
-  .tab-nav-wrap{border-radius:14px;padding:.3rem .35rem}
-  /* On mobile the nav is a horizontal slider instead of wrapping rows */
-  .tab-nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-snap-type:x proximity}
-  .tab-nav::-webkit-scrollbar{display:none}
-  .tab-btn{scroll-snap-align:start;font-size:.75rem;padding:.5rem .85rem;min-height:34px}
-  /* Scroll affordances: edge fades + bouncing arrow */
-  .tab-nav-wrap::after{display:block;content:'';position:absolute;top:0;right:0;width:56px;height:100%;background:linear-gradient(to right,transparent,var(--card-bg) 72%);pointer-events:none;border-radius:0 14px 14px 0;transition:opacity .3s;z-index:2}
-  .tab-nav-wrap::before{display:block;content:'';position:absolute;top:0;left:0;width:34px;height:100%;background:linear-gradient(to left,transparent,var(--card-bg) 78%);pointer-events:none;border-radius:14px 0 0 14px;opacity:0;transition:opacity .3s;z-index:2}
-  .tab-nav-wrap.scrolled::before{opacity:1}
-  .tab-nav-wrap.at-end::after{opacity:0}
-  .tab-nav-arrow{display:flex;position:absolute;right:.5rem;top:50%;transform:translateY(-50%);z-index:11;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--blue),#2563eb);color:#fff;border:none;font-size:1.05rem;line-height:1;padding:0;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(29,78,216,.5);animation:tab-arr 1.3s ease-in-out infinite;transition:opacity .25s}
-  .tab-nav-wrap.at-end .tab-nav-arrow,.tab-nav-arrow.hidden{opacity:0;pointer-events:none}
-  /* Nad spodnjo navigacijo, ne pod njo: ta je fixed na korenu (z-index 150),
-     meni pa živi v .wrap (z-index 1), zato ga vedno prekrije — razmik mora
-     vključiti varni rob iPhona, za katerega je spodnja vrstica višja. Dolga
-     menija (Kraji, Podatki, ~500 px) bi brez max-height na nižjem zaslonu
-     segla čez vrh pod trak z opozorili; zato se znotraj sebe pomikata. */
-  .tab-dd-menu{position:fixed;top:auto;left:50%;transform:translateX(-50%);
-    bottom:calc(4.5rem + env(safe-area-inset-bottom));width:260px;
-    max-height:calc(100vh - 4.5rem - env(safe-area-inset-bottom) - var(--ticker-h,0px) - 1.5rem);
-    max-height:calc(100dvh - 4.5rem - env(safe-area-inset-bottom) - var(--ticker-h,0px) - 1.5rem);
-    overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.tab-dd-sec{flex:1;min-width:11.5rem}
+.tab-dd-group-lbl{font-size:.8125rem;font-weight:500;color:var(--muted);padding:.45rem .7rem .3rem}
+.tab-dd-menu button,.tab-dd-menu a{display:block;width:100%;padding:.55rem .7rem;border:0;border-radius:8px;background:none;color:inherit;text-align:left;text-decoration:none;
+  font:500 .9375rem/1.25 'Inter','Inter Fallback',sans-serif;white-space:nowrap;cursor:pointer}
+.tab-dd-menu button:hover,.tab-dd-menu a:hover{background:color-mix(in srgb,currentColor 9%,transparent)}
+.tab-dd-menu button.active{background:var(--text);color:var(--bg)}
+:root:not([data-theme="dark"]) .tab-dd-menu button.active{color:#fff}
+@media (min-width:761px) and (max-width:950px){
+  #tab-dd-okolje-menu,#tab-dd-data-menu,#tab-dd-skupnost-menu{left:auto;right:0}
 }
-.tab-btn{flex-shrink:0;white-space:nowrap;display:inline-flex;align-items:center;gap:.4rem;padding:.46rem .85rem;border-radius:999px;border:1px solid var(--border);background:var(--fc-bg);color:var(--muted);font-family:'Inter','Inter Fallback',sans-serif;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.045em;cursor:pointer;transition:background .15s,color .15s,border-color .15s,box-shadow .15s,transform .1s;line-height:1.35;opacity:1}
-/* Line-icon set replacing the old emoji-only tab labels (was a branding
-   inconsistency: the mushroom-forecast page already banned emoji icons for
-   exactly this reason — different rendering per platform, can't be
-   recolored — while the site's own primary nav was built entirely from
-   them). .tab-btn is flex, so the SVG sits inline via gap; .tab-dd-menu
-   items are block-level, so the SVG needs its own margin instead. */
-.tab-btn svg{width:14px;height:14px;flex-shrink:0}
-.tab-dd-menu svg{width:14px;height:14px;flex-shrink:0;margin-right:.5rem;vertical-align:-3px}
+@media (max-width:760px){
+  .tab-nav-wrap{margin:0 calc(50% - 50vw) .7rem}
+  .tab-nav{padding:0 40px 0 .6rem;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 46px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 46px),transparent)}
+  .tab-nav::-webkit-scrollbar{display:none}
+  .tab-nav.at-end,.tab-nav:has(.open){-webkit-mask-image:none;mask-image:none}
+  .tab-btn{padding:0 .8rem;font-size:1.0625rem}
+  .tab-btn::after{left:.8rem;right:.8rem}
+  .tab-dropdown{position:static}
+  .tab-dd-menu{left:14px;right:14px;max-height:min(30rem,62vh);overflow-y:auto;overscroll-behavior:contain}
+  .tab-dd-sec{min-width:0}
+  .tab-dd-menu button,.tab-dd-menu a{padding:.7rem .6rem;white-space:normal}
+}
 
 /* Essentials-vs-everything-else fold, between the radar/cameras and the
    deep advanced-content cards (see index.html for why it's placed there). */
@@ -1645,15 +1627,6 @@ footer{margin-top:2.5rem;border:1px solid var(--card-border);border-radius:16px;
 .section-fold-line{flex:1;height:1px;background:var(--border)}
 .section-fold-lbl{font-size:.75rem;text-transform:uppercase;letter-spacing:.07em;white-space:nowrap;flex-shrink:0}
 @media(max-width:560px){.section-fold-lbl{white-space:normal;text-align:center;font-size:.75rem;max-width:60%}}
-.tab-btn.active{background:linear-gradient(135deg,var(--blue),#2563eb);color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(29,78,216,.4),0 1px 3px rgba(0,0,0,.15)}
-.tab-btn:hover:not(.active){background:var(--border);color:var(--text);border-color:var(--card-border);transform:translateY(-1px)}
-.tab-btn:active:not(.active){transform:scale(.97)}
-/* Desktop: kompaktnejši gumbi, da se glavni meni (10 gumbov) ujame v eno vrstico */
-@media(min-width:769px){.tab-nav{gap:.2rem}.tab-nav .tab-btn{padding:.46rem .5rem;gap:.3rem;letter-spacing:.02em}}
-/* Na širokem zaslonu (vsebina je tam fiksnih 1120 px) vseh 11 zavihkov z Interjem stane v eno vrstico. Z rezervno pisavo, ki jo brskalnik uporabi do prihoda Interja,
-   so gumbi skupaj ~2 px preširoki: zadnji se je zalomil (nav 84 px) in ob prihodu pisav skočil nazaj (49 px), vse pod njim pa 34 px navzgor (CLS 0,16 na namizju, 5. 11. 2026).
-   Brez preloma ta presežek pade v notranji odmik ovoja (.5rem). Enota em, ne px: pri večji privzeti pisavi brskalnika se meja premakne skupaj z gumbi. */
-@media(min-width:75em){.tab-nav{flex-wrap:nowrap}}
 .tab-pane{display:none}.tab-pane.active{display:block}
 
 /* History table */
@@ -3538,7 +3511,7 @@ html[data-mode="simple"] .mca-in-advanced{display:none}
 
 /* Global prefers-reduced-motion fallback. The stylesheet has ~100 individual
    animation/transition declarations (hero float, skeleton shimmer, dropdown
-   open, hover lifts, the tab-nav-arrow pulse…) and only a handful were
+   open, hover lifts…) and only a handful were
    already gated per-component (search "prefers-reduced-motion" above for
    those — this doesn't replace them, it's the safety net for everything
    they don't cover). Auditing every declaration individually isn't
@@ -4124,7 +4097,6 @@ html[data-mode-intro="1"] .mode-switch-wrap{display:none}
 .insight-card .ic-head{font-size:.75rem;letter-spacing:.1em;font-weight:600;color:var(--text);opacity:.9;margin-bottom:.8rem}
 .insight-card .ic-head .ic-badge{opacity:1;color:var(--muted)}
 .inv-status .ic{width:1em;height:1em;vertical-align:-.12em}
-a.tab-btn{text-decoration:none}
 
 /* Ploščice hero kartice na ozkih telefonih (≤ 360 px): manjši odmiki, razpon min–maks se ne prelomi (26. 10. 2026) */
 @media (max-width:360px){
@@ -5076,7 +5048,7 @@ main .subscribe-box .sub-desc{font-size:var(--fs-sm);line-height:1.5}
 @media (pointer:coarse){
   .cookie-btn,.qn-mode-btn,.share-btn,.notif-btn,.radar-btn,.mode-cta-btn,.mtr-seg-btn,.sub-btn,.sskj-toggle{position:relative}
   .cookie-btn::after,.qn-mode-btn::after,.share-btn::after,.notif-btn::after,.radar-btn::after,.mode-cta-btn::after,.mtr-seg-btn::after,
-  .sub-btn::after,.mode-intro-close::after,.tab-nav-arrow::after,.theme-btn::after{content:"";position:absolute;inset:-9px -3px}
+  .sub-btn::after,.mode-intro-close::after,.theme-btn::after{content:"";position:absolute;inset:-9px -3px}
   .sskj-toggle::after{content:"";position:absolute;inset:-16px}
 }
 
@@ -5241,7 +5213,6 @@ main .subscribe-box .sub-desc{font-size:var(--fs-sm);line-height:1.5}
   .quick-nav{margin:0;justify-content:flex-start}
   .status{min-height:44px;padding:.15rem 0 .6rem;gap:.6rem 1rem}
   .countdown-wrap{clear:both;margin:0 0 .8rem}
-  .tab-nav-wrap{margin-bottom:.9rem}
   .mode-intro{display:flex;align-items:center;justify-content:center;gap:1rem;max-width:none;margin:.2rem 0 .6rem;padding:.55rem 3rem .55rem 1.1rem}
   .mode-intro[hidden]{display:none}
   html[data-mode-intro="1"] .mode-intro[hidden]{display:flex}
@@ -5309,7 +5280,6 @@ main .subscribe-box .sub-desc{font-size:var(--fs-sm);line-height:1.5}
   html:not([data-mode="simple"]) .hero-b .hb-foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(30rem,1fr))}
   html:not([data-mode="simple"]) .hero-b .sc-bar{justify-content:flex-start;gap:.6rem}
   html:not([data-mode="simple"]) header .sskj-entry{max-width:none}
-  html:not([data-mode="simple"]) .tab-nav{justify-content:space-between}
   html:not([data-mode="simple"]) #tab-current.active{grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-flow:row dense}
   html:not([data-mode="simple"]) #tab-current.active>.day-summary{grid-column:8/13;grid-template-columns:repeat(2,minmax(0,1fr))}
   html:not([data-mode="simple"]) #tab-current.active>#relief-card{grid-column:1/8;grid-row:span 2}
@@ -5396,6 +5366,24 @@ html[data-ura] .hero-b .condition-badge{visibility:hidden}
 .hero-b .hero-spark-now::after{transform:rotate(135deg)}
 html:not([data-mode="simple"]) .hero-b .hb-namig{display:inline;margin-right:auto;font-size:var(--fs-xs)}
 @media (max-width:359.98px){html:not([data-mode="simple"]) .hero-b .hb-namig{display:none}}
+
+/* Pogoj v em poleg px: pri povečani pisavi brskalnika meni ne bi šel več v vrsto z logotipom, zato ostane pod vrstico postaje. */
+@media (min-width:1280px) and (min-width:80em){
+  /* glavni meni v vrsti z logotipom (glej »Glavni meni v glavi«); vrh je isti kot vrh glave: odmik .wrap je pasica ali .75rem */
+  html:not([data-mode="simple"]) .tab-nav-wrap{position:absolute;top:calc(max(.75rem,var(--ticker-h,0px)) + .95rem);left:calc(clamp(2rem,2.6vw,4rem) + 14.6rem);margin:0}
+  html:not([data-mode="simple"]) .tab-nav .tab-btn{padding:0 .52rem;font-size:.9375rem}
+  html:not([data-mode="simple"]) .tab-nav .tab-btn::after{left:.52rem;right:.52rem}
+  html:not([data-mode="simple"]) .quick-nav>a{width:44px;height:44px;padding:0;gap:0;justify-content:center;font-size:0}
+  html:not([data-mode="simple"]) .quick-nav>a .qn-logo{width:24px;height:24px}
+}
+@media (min-width:1600px) and (min-width:100em){
+  html:not([data-mode="simple"]) .tab-nav-wrap{left:calc(clamp(2rem,2.6vw,4rem) + 16.6rem)}
+  html:not([data-mode="simple"]) .tab-nav{gap:.5rem}
+  html:not([data-mode="simple"]) .tab-nav .tab-btn{padding:0 .6rem;font-size:1rem}
+  html:not([data-mode="simple"]) .tab-nav .tab-btn::after{left:.6rem;right:.6rem}
+  html:not([data-mode="simple"]) .quick-nav>a{width:auto;height:auto;padding:.4rem .9rem;gap:.38rem;font-size:.8rem}
+  html:not([data-mode="simple"]) .quick-nav>a .qn-logo{width:20px;height:20px}
+}
 
 /* ── Podrobnosti v treh stolpcih po temah (28. 12. 2026, Filip: »preveč prostora praznega«) ──
    Kartice so prej stale v parih .g2, raztegnjenih na isto višino, grafi pa so bili sredi 1820 px široke kartice.
