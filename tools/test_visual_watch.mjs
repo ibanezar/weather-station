@@ -1,6 +1,6 @@
 // Test odločitvene logike čuvaja videza (tools/visual_watch.mjs): mediana, meje, razliv, axe.
 // Brez brskalnika in omrežja; meritve same so na živi strani (visual-watch.yml).
-import { median, evaluate, worstInteraction, CLS_MAX, AXE_BAD, INP_MAX, INP_POOR, INP_STEPS } from './visual_watch.mjs';
+import { median, evaluate, worstInteraction, CLS_MAX, AXE_BAD, INP_MAX, INP_POOR, INP_STEPS, INP_STEPS_TEL } from './visual_watch.mjs';
 let fails = 0, checks = 0;
 const ok = (c, name, d = '') => { checks++; if (!c) { fails++; console.log('  ✗', name, d); } };
 
@@ -35,6 +35,8 @@ ok(evaluate({ ...good, inp: { mobile: [], desktop: [500] } }).some(f => /INP mob
 ok(evaluate(good).length === 0, 'brez podatka o INP (staro klicanje) ne pade');
 ok(INP_POOR < INP_MAX && INP_POOR === 500, 'CWV meja »slabo« je 500 ms in pod varovalko');
 ok(INP_STEPS.includes('#tab-btn-mtr') && INP_STEPS.includes('#more-toggle'), 'dotiki merijo zavihek MTR in preklop podrobnosti');
+const html = (await import('node:fs')).readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+for (const sel of [...INP_STEPS, ...INP_STEPS_TEL].filter(s => s[0] === '#')) ok(html.includes(`id="${sel.slice(1)}"`), 'dotik kaže na obstoječ gumb', sel);
 
 console.log(`${checks} preverjanj, ${fails} napak`);
 process.exit(fails ? 1 : 0);

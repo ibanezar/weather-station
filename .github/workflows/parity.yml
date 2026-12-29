@@ -9,6 +9,8 @@ on:
   pull_request:
     paths:
       - 'app.js'
+      - 'index.html'
+      - 'tools/test_glavni_meni.py'
       - 'style.css'
       - 'blog/blog.css'
       - 'vreme/vreme.css'
@@ -148,6 +150,8 @@ jobs:
         run: python3 tools/test_naslovnica_skladnost.py
       - name: Čas postaje v tujem časovnem pasu (Date kot v Ljubljani)
         run: python3 tools/test_cas_postaje.py
+      - name: Glavni meni naslovnice (meniji ↔ DD_TABS, povezave, kritični CSS)
+        run: python3 tools/test_glavni_meni.py
       - name: Megla na naslovnici (vlaga jo nakaže, podnevi odloči kamera)
         run: python3 tools/test_megla_kamera.py
       - name: Preverjanje povezav (hosti, ki zavračajo robote, niso mrtvi)

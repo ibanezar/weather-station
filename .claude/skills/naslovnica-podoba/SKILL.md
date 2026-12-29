@@ -245,3 +245,14 @@ Filip: »spodaj preveč prostora praznega«. `#more-wrap` ni več niz parov `.g2
 - Okrasna »vremenska umetnost« je `hidden` (velik prazen okvir brez podatka); vrnitev: odstrani atribut.
 - Popravljeno spotoma: lok Sončnega dneva po poldnevu, ura »05:60«, »Značaj postaje« (napačna imena polj, vedno »Umirjeno«), »0 h« sončnih ur ob izpadu vira, enota pri intenziteti. Vse zaklene `tools/test_podrobnosti.py`.
 - Kartici »Tekoča vsota padavin« in »Tekoči seštevek sončnih ur«: letni čas da `_seasonNow()` (decembra tekoča zima, npr. »Zima 2026/27«), norma padavin je povprečje obdobij z ≥ 90 % izmerjenih dni (`_precipPeriods()`; leto 2019 ima samo dva meseca). Norma meseca in letnega časa je za CELO obdobje, zato je odstotek na začetku nizek. Test: `tools/test_sezonske_vsote.mjs`.
+
+## Glavni meni v glavi (29. 12. 2026)
+
+Filip: »meni mi ni všeč«. Izbral je »V glavi« izmed treh predlogov (druga dva: kapsula na sredini z »Vse«, ikone na levem robu). Prej 11 kapsul z velikimi črkami v temni škatli čez vso širino.
+
+- **Osem postavk, besedilo brez podlage**, izbrani razdelek je podčrtan: Zdaj, Napoved, MTR, Nevihte, Kraji, Okolje, Podatki, Skupnost. »Po meri« in »AI napoved« sta v Napovedi, »Lovec na nevihte« in nevihtni zemljevid v Nevihtah, Šola v Skupnosti. **Vrsta je pri 1280 px polna: nov razdelek gre v spustni meni** (`index.html` in `DD_TABS` v `app.js`, sicer se nadrejeni razdelek ne podčrta), ne v vrsto.
+- **Od 1280 px (in 80em) stoji v vrsti z logotipom**: `.tab-nav-wrap` je v `<main>`, a absolutno v `.wrap`, ker je na telefonu pod vrstico postaje. Vrh sledi pasici opozoril (`--ticker-h`). Do 1599 px so od izdelkov desno samo logotipi. Pogoj v `em` poskrbi, da se pri povečani pisavi meni vrne pod vrstico postaje.
+- **Telefon (≤ 760 px): kapsula** (Filip, isti dan, namesto traku, ki se pomika vstran). `.tab-cap` ima Zdaj, Napoved, Nevihte in »Vse«; plošča »Vse« je isti `.tab-nav` kot na namizju (brez podvojenega seznama) z iskanjem brez strešic (`filterTabVse()`). MTR ima tam svoj gumb v Napovedi (`#tab-mob-mtr`). Kapsula označi razdelek odprtega zavihka, česar v njej ni, je pod »Vse« (`_syncKapsula()`). Nova skupina rabi naslov `.tab-dd-t` in svojo vrstico v mreži (`grid-area`), sicer pristane na vrhu plošče. Višino plošče do spodnje vrstice izračuna `toggleTabVse()`.
+- `visual_watch.mjs` ima za telefon svoje dotike (`INP_STEPS_TEL`), ker so gumbi z namizja tam skriti.
+- Barva je na nebu `--nb-ink`, drugje `--text`. Izbrani napis je krepkejši z `-webkit-text-stroke`, ne s `font-weight`, da se sosednji napisi ob kliku ne premaknejo.
+- Temperatura je na namizju 63 px višje. CLS z zakasnjenim `style.min.css`: 0,002 (telefon), 0,000 (1280 px). Test: `tools/test_glavni_meni.py` (v `parity.yml`).

@@ -3642,7 +3642,7 @@ function wmoInfo(code){
 
 let _historyLoaded=false;
 // Tabs in each dropdown group
-const DD_TABS={fc:['forecast2','srednja','dolgorocna','stormmap','modelmaps'],data:['history','analysis','climate','nerd','records','extremes','surroundings','trivia','glossary'],okolje:['life','water','oceanologija','zrak','agro'],skupnost:['gallery','community']};
+const DD_TABS={fc:['forecast2','srednja','dolgorocna','po-meri','modelmaps','ai'],nevihte:['storm','stormmap'],data:['history','analysis','climate','nerd','records','extremes','surroundings','trivia','glossary'],okolje:['life','water','oceanologija','zrak','agro'],skupnost:['gallery','community']};
 function toggleTabDD(group){
   const menu=document.getElementById('tab-dd-'+group+'-menu');
   const isOpen=menu?.classList.contains('open');
@@ -3650,17 +3650,52 @@ function toggleTabDD(group){
   if(!isOpen)menu?.classList.add('open');
   _syncDDAria();
 }
-function closeTabDDs(){document.querySelectorAll('.tab-dd-menu').forEach(m=>m.classList.remove('open'));_syncDDAria();}
+function closeTabDDs(){document.querySelectorAll('.tab-dd-menu,.tab-nav').forEach(m=>m.classList.remove('open'));_syncDDAria();}
+// Telefon: kapsula in plošča »Vse« (isti .tab-nav kot na namizju, z iskanjem)
+function toggleTabVse(){
+  const nav=document.getElementById('tab-nav'),odpri=!nav.classList.contains('open');
+  closeTabDDs();
+  if(!odpri)return;
+  document.getElementById('tab-find').value='';filterTabVse('');
+  nav.classList.add('open');nav.scrollTop=0;_syncDDAria();
+  // do spodnje vrstice, da zadnji razdelek ni pod njo
+  const dno=document.querySelector('.app-bottomnav')?.getBoundingClientRect().top||innerHeight;
+  nav.style.setProperty('--vse-h',Math.max(240,dno-nav.getBoundingClientRect().top-10)+'px');
+}
+function filterTabVse(q){
+  const n=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),t=n(q.trim());
+  let vsi=0;
+  document.querySelectorAll('.tab-nav .tab-dropdown').forEach(d=>{
+    const cela=n(d.querySelector('.tab-dd-t').textContent).includes(t);   // »kraji« pokaže ves razdelek
+    let k=0;
+    d.querySelectorAll('.tab-dd-sec').forEach(s=>{
+      let m=0;
+      s.querySelectorAll('button,a').forEach(x=>{const da=cela||n(x.textContent).includes(t);x.hidden=!da;m+=da;});
+      s.hidden=!m;k+=m;
+    });
+    d.hidden=!k;vsi+=k;
+  });
+  document.getElementById('tab-nav').classList.toggle('isce',!!t);
+  document.getElementById('tab-none').hidden=!!vsi;
+}
+// V kapsuli je označen razdelek, v katerem je zavihek; česar v njej ni, je pod »Vse«. MTR je na telefonu v Napovedi.
+function _syncKapsula(tab){
+  const g=tab==='mtr'?'fc':tab==='current'?tab:Object.keys(DD_TABS).find(k=>DD_TABS[k].includes(tab)),
+    v=document.querySelector(`.tab-cap [data-g="${g}"]`)?g:'vse';
+  document.querySelectorAll('.tab-cap button').forEach(b=>b.classList.toggle('active',b.dataset.g===v));
+  document.getElementById('tab-mob-mtr')?.classList.toggle('active',tab==='mtr');
+}
 // aria-expanded na sprožilcih sledi razredu .open menija (tab-dd-<skupina>-btn -> tab-dd-<skupina>-menu)
 function _syncDDAria(){
   document.querySelectorAll('.tab-dd-trigger').forEach(b=>{
     const m=document.getElementById(b.id.replace(/-btn$/,'-menu'));
     b.setAttribute('aria-expanded',m&&m.classList.contains('open')?'true':'false');
   });
+  document.getElementById('tab-vse')?.setAttribute('aria-expanded',String(document.getElementById('tab-nav').classList.contains('open')));
 }
 // aria-current na aktivnem zavihku (ne tablist: v istem traku so tudi povezave)
 function _syncTabCurrent(){
-  document.querySelectorAll('.tab-btn, .tab-dd-menu button').forEach(b=>{
+  document.querySelectorAll('.tab-btn, .tab-dd-menu button, .tab-cap button').forEach(b=>{
     if(b.classList.contains('active'))b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');
   });
 }
@@ -3668,11 +3703,12 @@ function _syncTabCurrent(){
 document.addEventListener('keydown',e=>{
   const dd=e.target.closest&&e.target.closest('.tab-dropdown');
   if(e.key==='Escape'){
+    if(document.querySelector('.tab-nav.open')){closeTabDDs();document.getElementById('tab-vse').focus();return;}
     const open=document.querySelector('.tab-dd-menu.open');
     if(open){const trg=document.getElementById(open.id.replace(/-menu$/,'-btn'));closeTabDDs();if(trg)trg.focus();}
     return;
   }
-  if(!dd||(e.key!=='ArrowDown'&&e.key!=='ArrowUp'))return;
+  if(!dd||document.querySelector('.tab-nav.open')||(e.key!=='ArrowDown'&&e.key!=='ArrowUp'))return;
   const menu=dd.querySelector('.tab-dd-menu');
   if(!menu)return;
   if(!menu.classList.contains('open')){
@@ -3687,7 +3723,7 @@ document.addEventListener('keydown',e=>{
   items[next].focus();
 });
 // Close on outside click
-document.addEventListener('click',e=>{if(!e.target.closest('.tab-dropdown'))closeTabDDs();});
+document.addEventListener('click',e=>{if(!e.target.closest('.tab-dropdown,.tab-cap,.tab-nav.open'))closeTabDDs();});
 
 // ══════════════════════════════════════════════════════
 // GALLERY
@@ -4248,6 +4284,7 @@ function switchTab(tab){
       if(directBtn)directBtn.classList.add('active');
     }
   }
+  _syncKapsula(tab);
   _syncTabCurrent();
   if(tab==='history'){  showHistory7(); drawHeatmap(); applyYearRecords(); }
   if(tab==='analysis'){
@@ -6118,27 +6155,7 @@ document.addEventListener('visibilitychange',()=>{
   if(!document.hidden)_resumeAnims();
 });
 
-// Tab nav scroll-fade indicator + bounce arrow
-(function(){
-  const nav=document.querySelector('.tab-nav');
-  const wrap=document.querySelector('.tab-nav-wrap');
-  const arrow=document.getElementById('tab-nav-arrow');
-  if(!nav||!wrap)return;
-  function _updateFade(){
-    const atEnd=nav.scrollLeft+nav.clientWidth>=nav.scrollWidth-4;
-    wrap.classList.toggle('at-end',atEnd);
-    wrap.classList.toggle('scrolled',nav.scrollLeft>4);
-  }
-  nav.addEventListener('scroll',_updateFade,{passive:true});
-  window.addEventListener('resize',_updateFade,{passive:true});
-  window.addEventListener('resize',_syncAlertBarHeight,{passive:true});
-  if(arrow){
-    arrow.addEventListener('click',()=>nav.scrollBy({left:140,behavior:'smooth'}));
-    // Hide arrow permanently after user scrolls manually (they know about it)
-    nav.addEventListener('scroll',()=>arrow.classList.add('hidden'),{once:true,passive:true});
-  }
-  _updateFade();
-})();
+window.addEventListener('resize',_syncAlertBarHeight,{passive:true});
 
 
 
