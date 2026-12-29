@@ -84,6 +84,15 @@ Filip: »najbolj mi je všeč full width«. Od 1280 px (`html:not([data-mode="si
 - **Ime vrha** se umakne poti in dejanskim številkam ur (`ure`), ne pasu pod celo potjo: pri 360 px je »Tolsti vrh« sicer odpadel. Preverjaj tudi pri 360 px.
 - **Spodnja vrstica nima maske** (`mask-image` bi naredil prosojno tudi podlago); zabrisan rob je `::after`.
 
+### Megla: vlaga jo nakaže, podnevi odloči kamera (29. 12. 2026)
+
+Filip: »megle trenutno sploh ni, lahko bi pogledal kamero«. Pravilo vlaga > 91 %, veter < 5 km/h, UV < 1 je na 14 decembrskih dneh zajelo 854 od 1497 dnevnih posnetkov, zabrisanih je bilo kvečjemu ~50 (6 %). Zato `_meglaZdaj()` v `app.js`:
+
+- **Podnevi** `_poglejKamero()` prenese `latest.jpg` (samo, ko pravilo meglo nakazuje, največ enkrat na 5 min; isti naslov in `crossOrigin` kot kartica kamere, torej en prenos) in `_meglaIzSlike()` primerja oddaljena drevesa z nebom tik nad njimi: kontrast < 0,62 in sivo nebo = megla. **Brez sveže slike** (noč, izpad, > 30 min) mora meglo poleg vlage kazati tudi model (koda 45/48 za tekočo uro).
+- **Kamera meglo samo potrdi ali ovrže, sama je ne razglasi** (kaplje na leči, sonce v objektiv). Ko vidi daleč (`_kamMegla() === false`), odpadejo tudi »Pogoji za meglo«, »Megleni kotel«, »Megla se dvigne« in modelska megla za tekočo uro v ploščici. Novo besedilo o trenutni megli naj uporabi `_meglaZdaj()` ali `_kamMegla()`, ne lastnega praga vlage.
+- **Izreza dreves in neba sta umerjena na lego telefona** (`KAM_IZREZ`, slika 640 × 480). Če telefon premakneš, umeri znova in zamenjaj vzorce `tools/megla_kamera_vzorci.json`. Prag je umerjen na eni pravi megli (24. 12.) in enem deževnem dnevu; goste megle v posnetkih ni bilo. Test: `tools/test_megla_kamera.py`.
+- V prizoru je megla tanjša (`dist` 5, tančica 0,34; prej 2,6 in 0,75) in meglica brez padavin redkejša (`dist` 13, prej 7): planine morajo ostati vidne.
+
 ### Hero B: ploščice namesto ene škatle (1. 11. 2026)
 
 Filip je hero kartico imel za »veliko zmedo« (pred prvo meritvijo devet blokov petih slogov, podvojene informacije). Izbral je varianto B iz štirih predlogov. Samo videz in razporeditev, id-ji so ostali:
