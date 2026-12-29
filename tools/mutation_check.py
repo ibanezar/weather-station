@@ -51,6 +51,7 @@ MUTACIJE = [
     ("nebo.js: okno Kp +24 h", "nebo-nocoj/nebo.js", "ts <= now + 24 * 3600e3 && (mx == null || k > mx)) mx = k;", "ts <= now + 48 * 3600e3 && (mx == null || k > mx)) mx = k;", "test_nebo.mjs"),
     ("dispatch: padalci brez force false", "worker.js", '"padalci-forecast.yml", { force: "false" })', '"padalci-forecast.yml")', "test_dispatch_force.py"),
     ("dispatch: zima brez force false", "worker.js", '"zima-forecast.yml", { force: "false" })', '"zima-forecast.yml")', "test_dispatch_force.py"),
+    ("dispatch: časovni zdrs vsako uro [29.12.]", "worker.js", "if ([2, 3].includes(new Date(event.scheduledTime).getUTCHours())) {", "if (true) {", "test_dispatch_force.py"),
     ("dispatch: urnik naslovnice brez veje [29.12.]", "worker.js", 'if (event.cron === "18 * * * *") {', 'if (event.cron === "19 * * * *") {', "test_dispatch_force.py"),
     ("dispatch: pasica preživi izpadel tek [29.12.]", "tools/inject_current_weather.py", "PASICA_VELJA_MIN = 150", "PASICA_VELJA_MIN = 60", "test_dispatch_force.py"),
     ("zima vrata: UTC namesto lokalnega datuma", "tools/zima_gate.py", "gen_local.date() == now.astimezone(TZ).date()", "generated.date() == now.date()", "test_zima_gate.py"),
@@ -161,7 +162,8 @@ MUTACIJE = [
     ("ARSO sneg: brez ponovnega poskusa", "tools/refresh_arso_sneg.py", "        if st == 200 and text:\n            break", "        break", "test_freshness.py"),
     ("svežina: csvcol loči datum od ISO časa", "tools/check_freshness.py", 'return end_of_day(v) if len(v) == 10 else parse_ts(v)', 'return end_of_day(v[:10])', "test_freshness.py"),
     ("svežina: prag starosti", "tools/check_freshness.py", '"stale" if age > max_h else "ok"', '"stale" if age > max_h * 100 else "ok"', "test_freshness.py"),
-    ("zdravje: čakanje na prvi tek", "worker.js", "const waiting = !rec && since != null && (now - since) / 60000 <= maxMin;", "const waiting = false;", "test_freshness.py"),
+    ("zdravje: čakanje na prvi tek", "worker.js", "const waiting = !rec && since != null && ((now - since) / 60000 <= maxMin || now < (CRON_PRVIC[name] || 0));", "const waiting = false;", "test_freshness.py"),
+    ("zdravje: novo opravilo je takoj zastarelo [29.12.]", "worker.js", " || now < (CRON_PRVIC[name] || 0)", "", "test_freshness.py"),
     ("zdravje: zapis prvega časa", "worker.js", 'if (!(await kv.get("cron:health:_since"))) await kv.put("cron:health:_since", String(t0));', "", "test_freshness.py"),
     # ── posnetek rr24h (test_precip_snapshot.py) ──────────────────────────────
     ("rr24h: neberljivo število ni postaja", "worker.js", "if (!isFinite(mm)) continue;", "", "test_precip_snapshot.py"),

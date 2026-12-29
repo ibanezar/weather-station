@@ -2,8 +2,9 @@ name: Časovni zdrs kamere
 
 # Vsak dan iz arhiva slik vremenske kamere (R2, archive/LETO/MESEC/DAN/HHMM.jpg) sestavi posnetek
 # zaključenega dne in ga naloži nazaj (timelapse/YYYY-MM-DD.mp4); stran (cam/cam.js) ga predvaja po kliku.
-# Poskusi zadnje tri zaključene dneve, zato en zamujen ali padel tek popravi naslednji (GitHubov cron
-# zamuja ure: za »včerajšnji dan« to ne moti). Nič se ne commita v repozitorij.
+# Poskusi zadnje tri zaključene dneve, zato en zamujen ali padel tek popravi naslednji. Ob 02:18 in 03:18 UTC ga
+# sproži Cloudflare (worker.js, 29. 12. 2026); GitHubov cron spodaj zamuja 6–7 ur in je rezerva. Dan, ki posnetek
+# že ima, vsak naslednji tek preskoči. Nič se ne commita v repozitorij.
 #
 # Potrebuje secret CAM_ADMIN_TOKEN (isti niz kot na workerju: `wrangler secret put CAM_ADMIN_TOKEN` v cam-worker/).
 # Ločen je od žetona telefona (CAM_TOKEN): kdor ukrade telefon, ne more brati arhiva ali pisati posnetkov.

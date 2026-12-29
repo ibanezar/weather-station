@@ -4059,8 +4059,10 @@ async function _cronDispatchGithubWorkflow(env, workflowFile, inputs) {
 const CRON_JOBS = {           // ime → največja dovoljena starost zadnjega teka (min)
   thresholds: 20, nowcast: 20, rain_start_stop: 20, fc_thresholds: 20, aurora: 20, crnivec: 20, migrena: 20, nebo: 20, snegofili: 20, ocene: 20,
   lightning: 20, radar_composite: 20, radar_vrh: 20, icon_cells: 20, varpolje_solar: 20, napoved_om: 20,
-  score_napovej: 30 * 60, dispatch: 30 * 60, rr24h_snapshot: 30 * 60, dispatch_precip: 30 * 60, dispatch_prerender: 130,
+  score_napovej: 30 * 60, dispatch: 30 * 60, rr24h_snapshot: 30 * 60, dispatch_precip: 30 * 60, dispatch_prerender: 130, dispatch_zdrs: 30 * 60,
 };
+// Novo dnevno opravilo: do tega časa brez zapisa »čaka na prvi tek«, sicer bi varuh isti dan javil lažen izpad (`_since` je že star).
+const CRON_PRVIC = { dispatch_zdrs: Date.UTC(2026, 11, 31) };
 const CRON_BEAT_WRITE_MS = 15 * 60000;
 async function _cronBeat(env, name, fn) {
   const t0 = Date.now();
@@ -4101,7 +4103,7 @@ async function _cronHealth(env) {
     try { rec = kv ? JSON.parse((await kv.get("cron:health:" + name)) || "null") : null; } catch (_) {}
     const age = rec ? Math.round((now - rec.ts) / 60000) : null;
     // brez zapisa: čakamo na prvi tek, dokler ni minil njegov rok od prvega zapisa kateregakoli opravila
-    const waiting = !rec && since != null && (now - since) / 60000 <= maxMin;
+    const waiting = !rec && since != null && ((now - since) / 60000 <= maxMin || now < (CRON_PRVIC[name] || 0));
     jobs[name] = { ok: waiting ? true : !!rec && rec.ok, err: rec ? rec.err : (waiting ? "čaka na prvi tek" : "ni zapisa"),
                    age_min: age, max_min: maxMin, stale: waiting ? false : (age == null || age > maxMin),
                    waiting, ms: rec ? rec.ms : null };
@@ -4909,6 +4911,11 @@ export default {
       // Meritev v HTML je bila zato stara, prostor za pasico opozoril (data-pasica, velja 150 min) pa je potekel
       // in stran se je med nalaganjem premaknila (CLS 0,05–0,07). Workflow nima vrat in ničesar ne objavlja drugam.
       ctx.waitUntil(_cronBeat(env, "dispatch_prerender", () => _cronDispatchGithubWorkflow(env, "prerender-current.yml")));
+      // Časovni zdrs kamere za včeraj: GitHubov cron (02:20 UTC) je tekel šele ob 8:40–9:50 UTC, ko je kamera že dolgo vidna.
+      // Dvakrat (2. in 3. ura UTC), ker že sestavljen dan drugi tek preskoči: drugi je ponovni poskus.
+      if ([2, 3].includes(new Date(event.scheduledTime).getUTCHours())) {
+        ctx.waitUntil(_cronBeat(env, "dispatch_zdrs", () => _cronDispatchGithubWorkflow(env, "cam-timelapse.yml")));
+      }
       return;
     }
     if (event.cron === "2-59/5 * * * *") {

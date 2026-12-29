@@ -123,7 +123,7 @@ IDENTIFY_DAILY_CAP = "50"
 # karta ne more več čakati na GitHubov cron, ki zamuja 5-7 ur. Glej
 # _cronSnapshotArsoRr24h() v worker.js.
 # Šesti urnik (vsako uro ob :18, 29. 12. 2026): sproži prerender-current.yml (meritev in napoved v HTML, prostor za
-# pasico opozoril), ker GitHubov urni cron teče na 4–8 ur. Vsak urnik tu mora imeti svojo vejo v scheduled():
+# pasico opozoril), ker GitHubov urni cron teče na 4–8 ur, ob 02:18 in 03:18 pa tudi cam-timelapse.yml. Vsak urnik tu mora imeti svojo vejo v scheduled():
 # brez nje bi pognal vsa petminutna opravila (tools/test_dispatch_force.py).
 # Workers Logs (vklopljeno 15. 12. 2026 za razčlenitev zahtev po poti, zaradi znižanja stroškov Workers).
 # Brez tega bi vsak `wrangler deploy` prepisal nastavitev iz nadzorne plošče. Vzorčenje 10 %: pri ~1 M zahtev

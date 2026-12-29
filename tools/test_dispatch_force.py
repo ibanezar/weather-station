@@ -63,6 +63,13 @@ hourly = [c for c, b in branches.items() if '"prerender-current.yml"' in b]
 check(len(hourly) == 1 and re.fullmatch(r"\d+ \* \* \* \*", hourly[0]) is not None, "prerender-current.yml se sproži vsako uro", str(hourly))
 m = re.search(r"dispatch_prerender: (\d+)", worker)
 check(m is not None and 60 < int(m.group(1)) <= 180, "dispatch_prerender je v CRON_JOBS (/health)")
+# Časovni zdrs kamere: samo ponoči (UTC 0–4: včerajšnji ljubljanski dan je zaključen), ne vsako uro.
+veja = branches.get(hourly[0], "") if hourly else ""
+m = re.search(r'if \(\[([\d, ]+)\]\.includes\(new Date\(event\.scheduledTime\)\.getUTCHours\(\)\)\) \{\s*'
+              r'ctx\.waitUntil\(_cronBeat\(env, "dispatch_zdrs", \(\) => _cronDispatchGithubWorkflow\(env, "cam-timelapse\.yml"\)\)\);', veja)
+ure = [int(x) for x in m.group(1).split(",")] if m else []
+check(1 <= len(ure) <= 3 and all(0 <= u <= 4 for u in ure), "časovni zdrs se sproži ponoči, ne vsako uro", str(ure))
+check(re.search(r"dispatch_zdrs: 30 \* 60\b", worker) is not None, "dispatch_zdrs je v CRON_JOBS (/health)")
 inject = open(os.path.join(ROOT, "tools", "inject_current_weather.py"), encoding="utf-8").read()
 velja = int(re.search(r"^PASICA_VELJA_MIN = (\d+)", inject, re.M).group(1))
 check(velja >= 130, "prostor za pasico mora preživeti en izpadel urni tek", str(velja))
