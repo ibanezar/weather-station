@@ -321,13 +321,13 @@ html.okvir:not([data-theme=dark]) .share-btn.native{background:rgba(28,42,34,.07
 .okvir a.ok-cip{color:var(--nb-ink);text-decoration:underline;text-underline-offset:.2em;min-height:24px}
 .okvir .record-val{font-size:1rem;font-weight:700;letter-spacing:-.005em}.okvir .record-val a{white-space:nowrap}
 .okvir main .ok-k:is(.ok-sam,.ok-st>*)>:first-child:not(h2),.okvir main .ok-k:is(.ok-sam,.ok-st>*)>:first-child>:first-child:not(h2){margin-top:0}
-.okvir .ok-k .card-grid{grid-template-columns:repeat(auto-fill,minmax(min(11rem,45%),1fr));gap:.5rem;margin:.9rem 0 0}
-.okvir :is(.year-card,.month-card,.phenom-card){padding:.75rem .9rem;transform:none;box-shadow:none}
+.okvir .ok-k .card-grid:has(.ph-icon,.yc-year,.mc-month){grid-template-columns:repeat(auto-fill,minmax(min(11rem,45%),1fr));gap:.5rem;margin:.9rem 0 0}
+.okvir :is(.year-card,.month-card,.phenom-card:has(>.ph-icon)){padding:.75rem .9rem;transform:none;box-shadow:none}
 .okvir :is(.yc-year,.mc-month){font-size:1.0625rem;font-weight:700;line-height:1.3;margin:0}
-.okvir :is(.yc-range,.mc-days,.yc-stats,.mc-stats,.phenom-card .ph-count){margin:.1rem 0 0;font-size:.8125rem;font-weight:500;line-height:1.45;color:var(--muted)}
-.okvir .ok-k .phenom-card{padding:.7rem .7rem;font-size:.875rem}@container (max-width:290px){.okvir .ok-k .card-grid{grid-template-columns:1fr}}
-.okvir .phenom-card{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.1rem .5rem;overflow-wrap:break-word;font-size:.9375rem;line-height:1.35;text-align:left;animation:none}
-.okvir .phenom-card .ph-icon{margin:0;font-size:1.125rem;line-height:1;color:var(--c-accent)}.okvir .phenom-card .ph-count{grid-column:2}
+.okvir :is(.yc-range,.mc-days,.yc-stats,.mc-stats,.ph-icon~.ph-count){margin:.1rem 0 0;font-size:.8125rem;font-weight:500;line-height:1.45;color:var(--muted)}
+.okvir .ok-k .phenom-card:has(>.ph-icon){padding:.7rem .7rem;font-size:.875rem}@container (max-width:290px){.okvir .ok-k .card-grid:has(.ph-icon,.yc-year,.mc-month){grid-template-columns:1fr}}
+.okvir .phenom-card:has(>.ph-icon){display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.1rem .5rem;overflow-wrap:break-word;font-size:.9375rem;line-height:1.35;text-align:left;animation:none}
+.okvir .phenom-card .ph-icon{margin:0;font-size:1.125rem;line-height:1;color:var(--c-accent)}.okvir .phenom-card>.ph-icon~.ph-count{grid-column:2}
 .okvir .ok-k .stats thead th{padding:.4rem .6rem .4rem 0;font-size:.8125rem;font-weight:500;white-space:nowrap;text-align:right;vertical-align:bottom}
 .okvir .ok-k .stats:has(thead) td{padding:.5rem .6rem .5rem 0;font-size:.875rem;font-weight:500;text-align:right;white-space:nowrap}
 .okvir .ok-k .stats:has(thead) tr>:first-child{text-align:left;white-space:normal}.okvir .ok-k .stats:has(thead) tr>:last-child{padding-right:0}

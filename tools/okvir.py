@@ -243,7 +243,7 @@ EMOJI = {"❄": "snowflake", "🌡": "thermometer", "🚗": "map", "📚": "book
          "📋": "clipboard-list", "📤": "share-2", "🏔": "mountain", "💧": "droplet", "🚒": "droplets", "🧯": "flask-conical", "⬆": "trending-up", "⏱": "timer", "📞": "smartphone",
          "🧮": "scale", "🛟": "shield", "📷": "camera", "👇": None, "✅": "circle-check", "🚫": "circle-x", "ℹ": "info", "🌧": "cloud-rain", "💨": "wind", "🏆": "trophy", "📈": "trending-up",
          "🔴": "--s3", "🟠": "--s2", "🟡": "--s1", "🟢": "--s0", "⚪": "--muted", "🔵": "--blue", "🌪": "tornado", "🎯": "target", "📅": "calendar", "🔎": "search", "📝": "clipboard-list",
-         "💡": "lightbulb", "↕": "trending-up", "🌿": "leaf", "🔗": "link", "📖": "book-open", "🌾": "wheat", "🫁": "heart-pulse", "🌦": "cloud-drizzle", "🌱": "sprout", "⛅": "cloud-sun", "🌤": "cloud-sun",
+         "💡": "lightbulb", "🌿": "leaf", "🔗": "link", "📖": "book-open", "🌾": "wheat", "🫁": "heart-pulse", "🌦": "cloud-drizzle", "🌱": "sprout", "⛅": "cloud-sun", "🌤": "cloud-sun",
          "🌀": "refresh-cw", "🪂": "plane", "🌳": "tree-palm", "🌲": "tree-pine", "🌺": "flower", "🌍": "globe", "🏥": "pill", "🎉": "sprout", "🌽": "wheat", "🥔": "leafy-green", "💦": "droplets",
          "🫧": "droplets", "🌊": "waves", "⛈": "cloud-lightning", "🚿": "cloud-rain", "🫚": "droplet", "🧊": "snowflake", "🌨": "snowflake", "🌥": "cloud-sun", "💥": "cloud-lightning", "✂": "wind",
          "🦅": "wind", "📏": "ruler", "🤔": "thermometer", "🔄": "rotate-cw", "🎈": "trending-up", "📉": "trending-down", "🥶": "thermometer-snowflake", "🕶": "sun", "🌅": "sunrise", "🪞": "sun",

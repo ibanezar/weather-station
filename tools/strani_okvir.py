@@ -178,7 +178,7 @@ def _dogodek(b):
 
 
 def _velike(t):
-    return {"IREICA1": "Postaja IREICA1", "REČICA OB SAVINJI": "Rečica ob Savinji", "ARSO": "ARSO", "GORNJI GRAD": "Gornji Grad"}.get(t, t)
+    return {"IREICA1": "Postaja IREICA1", "REČICA OB SAVINJI": "Rečica ob Savinji", "ARSO": "ARSO", "GORNJI GRAD": "Gornji Grad"}.get(t, re.sub(r"^(\d+) M$", "\\1\u00a0m", t))
 
 
 def _ocena(b):
@@ -242,7 +242,8 @@ def _razveji(b):
     b = re.sub(r'(<div (?:class="ov-alert[^"]*"|id="mig-alarm")[^>]*>)(?=(?:\s*<[^>]+>)*?\s*<h2)', r"<!--ok-->\1", b)   # kartica opozoril ima <h2> znotraj ovoja
     b = re.sub(r'<div class="hub-section">', r'<!--ok--><div class="hub-section">', b)
     b = re.sub(r'<a class="novosti-card".*</a>', lambda m: f'<div class="ok-dogodki">\n  {m.group(0)}\n  </div>', b, count=1, flags=re.S) if 'class="novosti-card"' in b else b
-    b = re.sub(r"(?<=>)([^<>]*)Evapotranspiracija(?=\s*</a>)", r"\1Evapo&shy;transpiracija", b)
+    b = re.sub(r"(?<=>)([^<>]*)Evapotranspiracija(?=\s*</a>)", r"\1Evapo&shy;transpiracija", b).replace("(Cumulonimbus)</", "(Cumulo&shy;nimbus)</")
+    b = b.replace('<div class="ph-icon">↕️<', '<div class="ph-icon">📈<')
     m = re.search(r'<div class="all-time-grid">', b)
     if m:                        # skrajnosti arhiva v ploščice
         k = _blok(b, m.start())

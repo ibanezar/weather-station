@@ -3498,7 +3498,7 @@ def gen_month_climatology(hist, sitemap_urls):
     <div class="stat-card c-temp">
       <div class="sc-label">Povpr. temperatura</div>
       <div class="sc-val">{num(norm_tavg)} °C</div>
-      <div class="sc-sub">dnevni razpon ~{num(norm_tmin, 0)}–{num(norm_tmax, 0)} °C</div>
+      <div class="sc-sub">dnevni razpon od {num(norm_tmin, 0)} do {num(norm_tmax, 0)} °C</div>
     </div>
     <div class="stat-card c-rain">
       <div class="sc-label">Povpr. padavine</div>
