@@ -370,8 +370,9 @@
         video.playsInline = true;
         video.setAttribute('playsinline', '');
         video.preload = 'metadata';
+        const v = video;
         video.addEventListener('error', () => {
-          if (!tl.open) return;
+          if (!tl.open || v !== video) return;
           closeVideo();
           timeEl.textContent = 'Posnetka ni mogoče predvajati';
         });
@@ -399,7 +400,8 @@
       tl.open = false;
       delete root.dataset.wxcamVideo;
       tlBar.hidden = true;
-      if (video) { video.pause(); video.removeAttribute('src'); video.load(); }
+      // Predvajalnik se odstrani: prazen <video> bi ostal nad živo sliko kot siva ploskev (29. 12. 2026).
+      if (video) { video.pause(); video.removeAttribute('src'); video.load(); video.remove(); video = null; }
       render();
       if (!tlBtn.hidden) tlBtn.focus();
     }
