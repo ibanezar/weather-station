@@ -35,6 +35,10 @@ globalThis.__run = (async function () {
   out.since_set = _store['cron:health:_since'] !== undefined;
   _store['cron:health:_since'] = String(Date.now() - 31 * 3600000);   // prvi zapis je star > 30 h
   out.long_missing = (await _cronHealth(env)).jobs.score_napovej;
+  CRON_PRVIC.score_napovej = Date.now() + 3600000;   // novo opravilo: prvi tek šele pride
+  out.novo = (await _cronHealth(env)).jobs.score_napovej;
+  CRON_PRVIC.score_napovej = Date.now() - 3600000;   // rok za prvi tek je minil
+  out.novo_zamuja = (await _cronHealth(env)).jobs.score_napovej;
   return out;
 })();`, ctx);
 process.stdout.write(JSON.stringify(await ctx.__run));

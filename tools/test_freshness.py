@@ -159,6 +159,8 @@ if r:
           "/health: opravilo brez zapisa znotraj roka od prvega zapisa čaka (ni lažnega izpada)", str(jobs["crnivec"]))
     check(r["long_missing"]["stale"] and not r["long_missing"]["waiting"] and r["long_missing"]["err"] == "ni zapisa",
           "/health: opravilo, ki ga ni > rok od prvega zapisa, je zastarelo", str(r["long_missing"]))
+    check(r["novo"]["waiting"] and not r["novo"]["stale"] and r["novo_zamuja"]["stale"] and not r["novo_zamuja"]["waiting"],
+          "/health: novo opravilo do CRON_PRVIC čaka, potem je zastarelo", str((r["novo"], r["novo_zamuja"])))
     check(r["since_set"] and r["waiting"]["waiting"] and not r["waiting"]["stale"], "/health: dnevno opravilo po deployu čaka na prvi tek")
     check(r["health"]["ok"] is False, "/health: celota ni ok, če je eno opravilo slabo")
 
