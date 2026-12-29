@@ -5,6 +5,10 @@ description: Prikaz meritev na naslovni in pristajalni: WX-STATIC, junaška kart
 
 # meritve-prikaz
 
+## Časovni pas obiskovalca (29. 12. 2026)
+
+`_casPostaje()` na vrhu `app.js` v tujem časovnem pasu prestavi `Date` na ljubljanski čas (branje, pisanje, nizi brez pasu, `toLocale…`), ker meritve in napovedi nosijo ljubljansko uro brez pasu: v New Yorku je bila napoved za »zdaj« 6 ur napačna, v Tokiu sveža meritev »stara 8 h«. V Sloveniji se ne zgodi nič. Zato v `app.js` ostane običajen `new Date(o.obsTimeLocal…)`; popravkov po mestih ne dodajaj. Izjema je `Intl.DateTimeFormat`: vedno navedi `timeZone`. Velja samo za naslovnico: podstrani z lastno skripto tega nimajo. Test: `tools/test_cas_postaje.py`.
+
 Pravila in stanje za to področje, prepisano iz CLAUDE.md (prej en dokument). Splošna pravila (zasebnost, lektura, wire_all, git add) ostanejo v CLAUDE.md.
 
 ## Statična meritev (WX-STATIC) — dve strani, ne ena
