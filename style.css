@@ -1578,8 +1578,8 @@ footer{margin-top:2.5rem;border:1px solid var(--card-border);border-radius:16px;
    · od 1280 px stoji v vrsti z logotipom (absolutno v .wrap: v DOM je v <main>, ker je na telefonu pod vrstico postaje) in ne
      vzame svoje vrstice; do 1599 px od izdelkov desno ostanejo logotipi (ime pove title in sr besedilo);
    · 761–1279 px je vrstica pod vrstico postaje;
-   · do 760 px je trak od roba do roba, ki se pomika vstran, plošča pa se odpre pod njim čez vso širino. Njen obsegajoči blok je
-     .tab-nav-wrap, zato je pomik traku ne odreže; maska roba jo bi, zato se ob odprtju umakne (:has).
+   · do 760 px je kapsula (.tab-cap: Zdaj, Napoved, Nevihte, Vse; Filip, 29. 12. 2026), .tab-nav pa je plošča »Vse« pod njo z vsemi
+     razdelki in iskanjem. Isti elementi kot na namizju, da se seznam razdelkov ne podvaja.
    Barva je na nebu --nb-ink (izračunana iz neba, ≥ 4,5 : 1), drugje --text. */
 .tab-nav-wrap{position:relative;z-index:100;margin-bottom:.9rem;color:var(--text)}
 html[data-nebo] .tab-nav-wrap{color:var(--nb-ink)}
@@ -1607,19 +1607,47 @@ html[data-nebo] .tab-nav-wrap{color:var(--nb-ink)}
 @media (min-width:761px) and (max-width:950px){
   #tab-dd-okolje-menu,#tab-dd-data-menu,#tab-dd-skupnost-menu{left:auto;right:0}
 }
+.tab-cap,.tab-find,.tab-none,.tab-dd-t,.tab-mob{display:none}
+@media (min-width:760.02px){.tab-dd-menu .tab-mob{display:none}}
 @media (max-width:760px){
-  .tab-nav-wrap{margin:0 calc(50% - 50vw) .7rem}
-  .tab-nav{padding:0 40px 0 .6rem;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
-    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 46px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 46px),transparent)}
-  .tab-nav::-webkit-scrollbar{display:none}
-  .tab-nav.at-end,.tab-nav:has(.open){-webkit-mask-image:none;mask-image:none}
-  .tab-btn{padding:0 .8rem;font-size:1.0625rem}
-  .tab-btn::after{left:.8rem;right:.8rem}
-  .tab-dropdown{position:static}
-  .tab-dd-menu{left:14px;right:14px;max-height:min(30rem,62vh);overflow-y:auto;overscroll-behavior:contain}
+  .tab-nav-wrap{margin-bottom:.7rem}
+  .tab-cap{display:flex;gap:.2rem;padding:5px;border-radius:var(--r-pill);background:rgba(9,26,32,.68);color:#fff}
+  .tab-cap button{position:relative;flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:.3rem;min-height:44px;padding:0 clamp(3px,2vw,9px);border:0;border-radius:var(--r-pill);
+    background:none;color:inherit;font:500 1rem/1.35 'Inter','Inter Fallback',sans-serif;white-space:nowrap;cursor:pointer}
+  .tab-cap button.active{background:#fff;color:#0c2329;font-weight:600}
+  .tab-cap button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  #tab-vse{margin-left:.35rem}
+  #tab-vse::before{content:"";position:absolute;left:-.3rem;top:12px;bottom:12px;width:1px;background:rgba(255,255,255,.28)}
+  #tab-vse[aria-expanded="true"]:not(.active){background:rgba(255,255,255,.16)}
+  .tab-nav{display:none}
+  .tab-nav.open{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto 1fr;align-items:start;gap:0 .2rem;
+    position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:500;max-height:var(--vse-h,60vh);overflow-y:auto;overscroll-behavior:contain;
+    padding:0 .8rem .6rem;color:var(--text);background:var(--c-surface);border:1px solid var(--card-border);border-radius:var(--r-md);box-shadow:var(--card-shadow-h);animation:dd-in .15s ease}
+  .tab-nav.open.isce{display:block}
+  .tab-nav>.tab-btn,.tab-nav .tab-dd-trigger{display:none}
+  .tab-find{display:flex;align-items:center;gap:.6rem;grid-column:1/-1;position:sticky;top:0;z-index:1;margin:0 -.8rem;padding:.8rem .8rem .5rem;background:var(--c-surface)}
+  .tab-find .ic{position:absolute;left:1.7rem;width:18px;height:18px;color:var(--muted);pointer-events:none}
+  .tab-find input{flex:1;min-width:0;height:46px;padding:0 .8rem 0 2.7rem;border:1px solid var(--muted);border-radius:10px;background:none;color:inherit;font:500 1rem 'Inter','Inter Fallback',sans-serif}
+  .tab-find input::placeholder{color:var(--muted);opacity:1}
+  .tab-find input::-webkit-search-cancel-button{filter:grayscale(1) brightness(1.6)}
+  .tab-find input:focus{outline:2px solid var(--c-accent);outline-offset:0;border-color:transparent}
+  .tab-none:not([hidden]){display:block;grid-column:1/-1;margin:0;padding:.6rem .5rem 1rem;color:var(--muted)}
+  .tab-dropdown{position:static;padding-bottom:.6rem}
+  #tab-dd-fc{grid-area:3/1/5/2}
+  #tab-dd-nevihte{grid-area:3/2}
+  #tab-dd-okolje{grid-area:4/2}
+  #tab-dd-kraji{grid-area:5/1/6/-1}
+  #tab-dd-data{grid-area:6/1/7/-1}
+  #tab-dd-skupnost{grid-area:7/1/8/-1}
+  .tab-dd-t{display:block;padding:.6rem .5rem .3rem;font-size:.9375rem;font-weight:700}
+  .tab-dd-menu{display:flex;position:static;gap:0 .2rem;padding:0;border:0;background:none;box-shadow:none;animation:none}
+  #tab-dd-fc-menu,.isce .tab-dd-menu{display:block}
+  #tab-dd-fc-menu .tab-dd-group-lbl{display:none}
   .tab-dd-sec{min-width:0}
-  .tab-dd-menu button,.tab-dd-menu a{padding:.7rem .6rem;white-space:normal}
+  .tab-dd-group-lbl{padding:.1rem .5rem .3rem}
+  .tab-dd-menu button,.tab-dd-menu a,.tab-dd-menu .tab-mob{display:block;min-height:44px;padding:.75rem .5rem;white-space:normal}
 }
+.tab-nav [hidden]{display:none!important}
 
 /* Essentials-vs-everything-else fold, between the radar/cameras and the
    deep advanced-content cards (see index.html for why it's placed there). */

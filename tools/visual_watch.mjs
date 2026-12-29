@@ -35,6 +35,8 @@ export const AXE_BAD = ['serious', 'critical'];
 export const INP_MAX = 800;
 export const INP_POOR = 500;
 export const INP_STEPS = ['#more-toggle', '#tab-btn-mtr', '#tab-btn-current', '#more-toggle'];
+// Na telefonu so razdelki v kapsuli in pod »Vse« (glavni meni, 29. 12. 2026): gumbov z namizja tam ni.
+export const INP_STEPS_TEL = ['#more-toggle', '#tab-vse', '#tab-mob-mtr', '.tab-cap [data-g="current"]', '#more-toggle'];
 
 export function median(a) { const s = [...a].sort((x, y) => x - y); const n = s.length; return n ? (n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2) : NaN; }
 
@@ -156,7 +158,7 @@ async function main() {
       try {
         await p.goto(BASE + '/', { waitUntil: 'load', timeout: 60000 });
         await p.waitForTimeout(6000);
-        for (const sel of INP_STEPS) {
+        for (const sel of name === 'mobile' ? INP_STEPS_TEL : INP_STEPS) {
           try { await p.locator(sel).scrollIntoViewIfNeeded({ timeout: 3000 }); await p.locator(sel).click({ timeout: 5000 }); } catch (e) { console.log('INP klik', name, sel, 'napaka', e.message.slice(0, 60)); }
           await p.waitForTimeout(1200);
         }

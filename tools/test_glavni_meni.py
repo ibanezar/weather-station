@@ -22,12 +22,19 @@ def nav(html):
 def check(html, js):
     errs, n, dd = [], nav(html), dd_tabs(js)
     parts = re.split(r'<div class="tab-dropdown" id="tab-dd-', n)
-    menus = {p[:p.index('"')]: re.findall(r"switchTab\('([\w-]+)'\);closeTabDDs", p) for p in parts[1:]}
+    # gumbi samo za telefon (.tab-mob) so bližnjice do razdelkov izven menija
+    menus = {p[:p.index('"')]: re.findall(r"switchTab\('([\w-]+)'\);closeTabDDs", re.sub(r'<button class="tab-mob".*', '', p)) for p in parts[1:]}
     for g, tabs in menus.items():
         if set(tabs) != set(dd.get(g, [])):
             errs.append(f'meni »{g}«: index.html {sorted(tabs)} ≠ DD_TABS {sorted(dd.get(g, []))}')
     for g in set(dd) - set(menus):
         errs.append(f'DD_TABS ima skupino »{g}«, ki je v meniju ni')
+    for g in re.findall(r'data-g="([\w-]+)"', n):
+        if g not in ('current', 'vse') and g not in dd:
+            errs.append(f'kapsula: razdelka »{g}« ni v DD_TABS')
+    for g in menus:
+        if f'id="tab-dd-{g}">\n      <div class="tab-dd-t">' not in n:
+            errs.append(f'meni »{g}« nima naslova za ploščo »Vse« na telefonu')
     for t in re.findall(r"switchTab\('([\w-]+)'\)", n):
         if not re.search(rf'<div[^>]*\bid="tab-{t}"', html):
             errs.append(f'zavihek #tab-{t} ne obstaja')
@@ -44,6 +51,8 @@ def main():
     crit = crit[:crit.index('</style>')]
     if not re.search(r'\.tab-nav-wrap\{position:absolute', crit):
         errs.append('kritični CSS nima lege menija v glavi: poženi npm run minify && node tools/critical_css.mjs')
+    if '.tab-cap{display:flex' not in crit:
+        errs.append('kritični CSS nima kapsule za telefon: poženi npm run minify && node tools/critical_css.mjs')
     # test mora napako tudi najti
     for name, h2, j2 in [('odvzet zavihek', html, js.replace(",'ai'],nevihte", "],nevihte")),
                          ('neobstoječ zavihek', html.replace("switchTab('mtr')\">MTR", "switchTab('mtrx')\">MTR"), js)]:
