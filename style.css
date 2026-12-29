@@ -5347,6 +5347,8 @@ html[data-nebo] .status .live-pill,html[data-nebo] .status button{background:rgb
 html[data-nebo] .status .live-pill *{color:#eaf3ef}
 html[data-nebo] .hero-b .hero-chips{margin-top:.55rem}
 html[data-nebo] h1,html[data-nebo] h1 em,html[data-nebo] main>.hero-station:not(.is-stale),html[data-nebo] .status{color:var(--nb-ink);text-shadow:none;-webkit-text-fill-color:currentColor;background-image:none}
+/* zastarela meritev: jantarno besedilo se na nebu (svetlem ali temnem) ne bere, zato nosi svojo podlago; senca namesto odmika, da se višina ne spremeni */
+html[data-nebo] main>.hero-station.is-stale{width:fit-content;margin-left:.3rem;padding:0 .15rem;background:#fdf0d5;color:#6b3c00;border-radius:4px;box-shadow:0 0 0 .22rem #fdf0d5}
 html[data-nebo] .hero-b .hero-top.hb-tile{background:none;border-color:transparent;box-shadow:none;overflow:visible;min-height:392px;padding:.6rem .3rem 0;align-content:start}
 html[data-nebo] .hero-b .hero-top::before,html[data-nebo] #hero-canvas{display:none}
 html[data-nebo] .hero-b .temp-huge{font-size:clamp(5.4rem,27vw,7rem);letter-spacing:-.05em}
@@ -5368,6 +5370,7 @@ html[data-nebo] .hero-b .yesterday-delta span,html[data-nebo] .hero-b .hero-snow
   html[data-nebo]:not([data-mode="simple"]) .hero-b .qa-tiles{flex:1 1 auto}
   /* stavek dneva je velik desno na nebu; v kartici »Danes« bi se ponovil */
   html[data-nebo]:not([data-mode="simple"]) .hero-b .nb-say{display:block;position:absolute;right:.3rem;top:1.6rem;margin:0;width:25rem;text-align:right;color:var(--nb-ink);font-size:var(--fs-val-wide);font-weight:500;line-height:1.2;letter-spacing:-.015em;text-wrap:balance}
+  html[data-nebo] .hero-b .nb-say,html[data-nebo] .hero-b .condition-badge span{text-shadow:0 0 .7em var(--nb-senca),0 0 .25em var(--nb-senca)!important}   /* sij sonca lahko seže pod belo besedilo */
   html[data-nebo]:not([data-mode="simple"]) .hero-b .nb-say strong{font-weight:700}
   html[data-nebo]:not([data-mode="simple"]) .hero-b .hero-briefing,html[data-nebo]:not([data-mode="simple"]) .hero-b .hero-right{display:none}
 }
