@@ -35,9 +35,10 @@ ok(Math.abs(S.moon(Date.parse('2026-12-24T01:28Z')).faza - 0.5) < 0.01, 'polna l
 // berljivost besedila na vsakem nebu
 const icons = ['clear-day', 'clear-night', 'partly-cloudy-day', 'overcast-day', 'overcast-night', 'fog-day', 'fog-night', 'rain', 'snow', 'thunderstorms-day-rain', 'sleet', ''];
 for (const ic of icons) for (let alt = -30; alt <= 67; alt++) { const q = S.skyColors(alt, S.weather(ic)), w = Math.min(S.contrast(q.ink, q.c[0]), S.contrast(q.ink, q.c[1])); ok(w >= 4.5, `kontrast ${w.toFixed(2)} pri ${ic || 'brez ikone'}, sonce ${alt}°`); }
-// sonce in prehojena pot morata biti vidna na vsakem dnevnem nebu (Filip, 28. 12. 2026: »sonce je slabo kontrastno«);
-// pot leži na spodnjih dveh barvah neba, pod ~4° pa sonce skrije greben
-for (const ic of icons.filter(q => !/night/.test(q))) for (let alt = 4; alt <= 67; alt++) { const q = S.skyColors(alt, S.weather(ic)), e = S.sunEdge(q), two = e[2] > 100, w = Math.min(...q.c.slice(1).map(c => Math.max(S.contrast(e, c), two ? S.contrast(S.UMBER, c) : 0))); ok(w >= 3, `sonce ${w.toFixed(2)} : 1 pri ${ic || 'brez ikone'}, višina ${alt}°`); }
+// prehojena pot in rob sonca (Filip, 28. 12. 2026: »sonce je slabo kontrastno«): črta sama izbere barvo po višini, zato mora biti vidna povsod od vrha do grebena
+for (const ic of icons.filter(q => !/night/.test(q))) for (let alt = 1; alt <= 67; alt++) { const q = S.skyColors(alt, S.weather(ic)); let w = 99, v = 99; for (let f = 0; f <= 1.001; f += 0.05) { const c = S.skyAt(q, f); w = Math.min(w, S.contrast(S.sunEdge(c), c)); v = Math.min(v, S.contrast(S.inkOn(c), c)); } ok(w >= 3, `pot ${w.toFixed(2)} : 1 pri ${ic || 'brez ikone'}, višina ${alt}°`); ok(v >= 4.2, `ure in vrhovi ${v.toFixed(2)} : 1 pri ${ic || 'brez ikone'}, višina ${alt}°`); }
+{ const q = S.skyColors(18, S.weather('clear-day')); ok(!q.dark && S.sunEdge(S.skyAt(q, 0.5))[0] > 240 && S.sunEdge(S.skyAt(q, 1))[0] < 200, 'naravna svetloba: na jasnem nebu je besedilo belo, pot zgoraj bela, ob svetlem grebenu temnejša'); }
+ok(S.skyAt(S.skyColors(18, S.weather('clear-day')), 0).join() === S.skyColors(18, S.weather('clear-day')).c[0].join() && /addColorStop\(SREDA/.test(read('hod-sonca.js')), 'skyAt() mora biti isti preliv, kot ga riše sky()');
 ok(S.weather('rain').rain && !S.weather('snow').rain && S.weather('overcast-snow').snow && S.weather('fog-day').fog && S.weather('clear-night').cover === 0, 'vreme iz imena ikone');
 for (let e = -1; e < 70; e += 0.7) ok(S.lift(e + 0.1) > S.lift(e) && Math.abs(S.unlift(S.lift(e)) - e) < 1e-6, 'stisnjena višina mora biti naraščajoča in obrnljiva');
 // vrhovi: samo preverjeni na DEM (build_razgled.py), na grebenu ali tik pod njim
@@ -71,4 +72,6 @@ ok(htm.indexOf("classList.add('pasica')") > 0 && htm.indexOf("classList.add('pas
 ok(/CRITICAL-CSS:START[\s\S]*\.alert-ticker\{[^}]*height:40px[\s\S]*CRITICAL-CSS:END/.test(htm), 'pasica opozoril nima pravil v kritičnem CSS (pred celotnim CSS bi bila višja od rezerviranega prostora)');
 ok(/<footer style="content-visibility:auto/.test(htm), 'noga nima content-visibility: ikoni v njej ob prihodu CSS povečata premik strani');
 ok(!/\.app-bottomnav\{[^}]*mask-image/.test(read('style.css')), 'maska cele spodnje vrstice: skoznjo proseva kartica');
+ok(/inkY = \(x, y\) => css\(inkOn\(vz\(x, y\)\)\)/.test(src), 'ure in vrhovi morajo barvo brati iz narisanega neba (oblaki, sij)');
+ok(/hero-station\.is-stale\{[^}]*background:#fdf0d5/.test(read('style.min.css')), 'zastarela meritev na temnem nebu rabi svojo podlago');
 console.log(bad ? `${bad} napak od ${n}` : `Vse v redu (${n} preverjanj).`); process.exit(bad ? 1 : 0);
