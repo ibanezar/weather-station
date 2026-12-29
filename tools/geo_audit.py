@@ -246,8 +246,10 @@ def content_text(html):
 
 
 def changed_chars(a, b):
+    # po besedah: po znakih je primerjava celega članka trajala več sekund
+    a, b = a.split(), b.split()
     sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
-    return sum(max(i2 - i1, j2 - j1) for op, i1, i2, j1, j2 in sm.get_opcodes() if op != "equal")
+    return sum(max(len(" ".join(a[i1:i2])), len(" ".join(b[j1:j2]))) for op, i1, i2, j1, j2 in sm.get_opcodes() if op != "equal")
 
 
 def last_content_change(rel):
