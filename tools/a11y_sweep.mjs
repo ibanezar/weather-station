@@ -53,6 +53,13 @@ for (const path of paths) {
         });
         if (over) issues.push(`razliv ${over.sw}>${over.W}: ${over.els.join('; ')}`);
       }
+      // Okvir podstrani: nebo riše .ok-vrh::before, axe pa podlage iz psevdoelementa soseda ne vidi (belo besedilo glave bi meril na
+      // barvi strani). Zato dobi pravo barvo neba, tisto s slabšim kontrastom; vse višine sonca preveri tools/test_okvir.py.
+      await p.evaluate(() => {
+        const d = document.documentElement; if (!d.classList.contains('okvir')) return;
+        const temno = getComputedStyle(d).getPropertyValue('--nb-ink').trim() !== '#fff';
+        document.querySelectorAll('.ok-glava,.ok-vrh').forEach(e => { e.style.backgroundColor = `var(${temno ? '--nb-c0' : '--nb-c1'})`; });
+      });
       if (TARGETS && scheme === 'light') {
         // Samostojni gumbi, vnosi in povezave (ne povezave sredi besedila: WCAG 2.5.8 jih izvzema). Manjši od 44 px po višini ali širini.
         const small = await p.evaluate(() => {

@@ -11,6 +11,12 @@ on:
       - 'app.js'
       - 'index.html'
       - 'tools/test_glavni_meni.py'
+      - 'okvir/**'
+      - 'lab/okvir/**'
+      - 'tools/okvir.py'
+      - 'tools/okvir_build.mjs'
+      - 'tools/test_okvir.py'
+      - 'tools/generate_seo_pages.py'
       - 'style.css'
       - 'blog/blog.css'
       - 'vreme/vreme.css'
@@ -66,6 +72,12 @@ on:
   push:
     branches: [main]
     paths:
+      - 'okvir/**'
+      - 'lab/okvir/**'
+      - 'tools/okvir.py'
+      - 'tools/okvir_build.mjs'
+      - 'tools/test_okvir.py'
+      - 'tools/generate_seo_pages.py'
       - 'app.js'
       - 'style.css'
       - 'blog/blog.css'
@@ -152,6 +164,8 @@ jobs:
         run: python3 tools/test_cas_postaje.py
       - name: Glavni meni naslovnice (meniji ↔ DD_TABS, povezave, kritični CSS)
         run: python3 tools/test_glavni_meni.py
+      - name: Skupni okvir podstrani (meni in nebo iz naslovnice, kontrast, glava)
+        run: python3 tools/test_okvir.py
       - name: Megla na naslovnici (vlaga jo nakaže, podnevi odloči kamera)
         run: python3 tools/test_megla_kamera.py
       - name: Preverjanje povezav (hosti, ki zavračajo robote, niso mrtvi)
