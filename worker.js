@@ -4059,7 +4059,7 @@ async function _cronDispatchGithubWorkflow(env, workflowFile, inputs) {
 const CRON_JOBS = {           // ime → največja dovoljena starost zadnjega teka (min)
   thresholds: 20, nowcast: 20, rain_start_stop: 20, fc_thresholds: 20, aurora: 20, crnivec: 20, migrena: 20, nebo: 20, snegofili: 20, ocene: 20,
   lightning: 20, radar_composite: 20, radar_vrh: 20, icon_cells: 20, varpolje_solar: 20, napoved_om: 20,
-  score_napovej: 30 * 60, dispatch: 30 * 60, rr24h_snapshot: 30 * 60, dispatch_precip: 30 * 60,
+  score_napovej: 30 * 60, dispatch: 30 * 60, rr24h_snapshot: 30 * 60, dispatch_precip: 30 * 60, dispatch_prerender: 130,
 };
 const CRON_BEAT_WRITE_MS = 15 * 60000;
 async function _cronBeat(env, name, fn) {
@@ -4902,6 +4902,13 @@ export default {
     }
     if (event.cron === "10,40 4-5 * * *") {
       ctx.waitUntil(_cronBeat(env, "dispatch", () => _cronDispatchScheduledWorkflows(env)));
+      return;
+    }
+    if (event.cron === "18 * * * *") {
+      // Osvežitev naslovnice (29. 12. 2026): prerender-current.yml ima urni GitHubov cron, ki dejansko teče na 4–8 ur.
+      // Meritev v HTML je bila zato stara, prostor za pasico opozoril (data-pasica, velja 150 min) pa je potekel
+      // in stran se je med nalaganjem premaknila (CLS 0,05–0,07). Workflow nima vrat in ničesar ne objavlja drugam.
+      ctx.waitUntil(_cronBeat(env, "dispatch_prerender", () => _cronDispatchGithubWorkflow(env, "prerender-current.yml")));
       return;
     }
     if (event.cron === "2-59/5 * * * *") {
