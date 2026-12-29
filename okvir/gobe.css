@@ -1,0 +1,260 @@
+/* MeteoGobar v skupnem okviru (razred `gobe` na <html>, okvir.ZNAMKE): zeleno nebo, svetla in temna gozdna paleta, vrh s
+   gobarskim indeksom, SOS in spodnja navigacija. Naloži se za PAGE_CSS iz generate_gobe_page.py in za okvir.css. */
+html.gobe{--bg:#f3f6ee;--c-accent:#2f6b4f;--k1-bg:#fff}
+html.gobe[data-theme=dark]{--bg:#070f0a;--card-bg:#0f1a14;--card-border:rgba(214,236,214,.12);--k1-bg:#142219;--k1-bd:rgba(214,236,214,.16);--c-surface:#14221a;--muted:#b4c4b4}
+/* nebo ostane vezano na uro, le v gozdnih odtenkih; besedilo je zato vedno belo (kontrast preverja test_okvir.py) */
+html.gobe .ok-glava,html.gobe .ok-vrh{--nb-ink:#fff;--nb-pill:rgb(6 26 16/.52);--nb-senca:rgb(6 30 18/.5)}
+html.gobe .ok-vrh{--g0:color-mix(in srgb,var(--nb-c0) 22%,#123526);--g1:color-mix(in srgb,var(--nb-c1) 22%,#1b4a33);--g2:color-mix(in srgb,var(--nb-c2) 45%,#5b9468)}
+html.gobe .ok-vrh::before{background:linear-gradient(var(--g0) calc(60rem - var(--ok-glava)),var(--g1) calc(100% - var(--ok-rob)),var(--g2) calc(100% + 4rem))}
+html.gobe .ok-vrh::after{opacity:calc(.12*var(--nb-obl))}
+.gobe .ok-znak em{font-style:normal;color:#a9dc8c}
+
+/* ── paleta strani: --blue je tu listna zelena, --cyan rjava (imeni sta iz skupnega sloga) ── */
+html.gobe body{--blue:#2b6a3c;--cyan:#8a5a22;--green:#047857;--amber:#8a5300;--red:#b91c1c;
+  --stn-bg:rgba(47,107,79,.09);--stn-border:rgba(47,107,79,.32);--fc-bg:#f7f9f3;--fc-border:rgba(28,42,34,.12);--badge-bg:rgba(47,107,79,.09);
+  --t0:#047857;--t1:#8a5300;--t2:#a8430c;--t3:#b91c1c;--prim:#2b6a3c;--prim-t:#fff;--ploskev:rgba(28,42,34,.05);--ton:9%;
+  --gp-fs-xs:.8125rem;--gp-fs-sm:.875rem;--gp-r-card:var(--r-md);--gp-r-panel:var(--r-lg)}
+html.gobe[data-theme=dark] body{--blue:#8fd07c;--cyan:#dca468;--green:#34d399;--amber:#f2b04a;--red:#f87171;
+  --stn-bg:rgba(143,208,124,.13);--stn-border:rgba(143,208,124,.36);--fc-bg:#14221a;--fc-border:rgba(214,236,214,.12);--badge-bg:rgba(214,236,214,.09);
+  --t0:#34d399;--t1:#f2b04a;--t2:#fb9a5a;--t3:#f87171;--prim:#8fd07c;--prim-t:#0c2214;--ploskev:rgba(255,255,255,.05);--ton:15%}
+
+/* ── ikone iz sklada namesto emoji: <i class=gi-…> zapiše ikone_v_html() v generate_gobe_page.py ── */
+i[class^=gi-],.gp-top-sp-ph.ph::after{display:inline-block;flex:none;width:1.15em;height:1.15em;vertical-align:-.2em;background:currentColor;-webkit-mask:var(--gi) 50%/contain no-repeat;mask:var(--gi) 50%/contain no-repeat}
+.gi-goba{--gi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 12a8.5 8 0 0 1 17 0z'/%3E%3Cpath d='M9.5 12v6a2.5 2.5 0 0 0 5 0v-6'/%3E%3C/svg%3E")}
+.gi-zvonec{--gi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.268 21a2 2 0 0 0 3.464 0'/%3E%3Cpath d='M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326'/%3E%3C/svg%3E")}
+.gi-tehtnica{--gi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v18'/%3E%3Cpath d='m19 8 3 8a5 5 0 0 1-6 0zV7'/%3E%3Cpath d='M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1'/%3E%3Cpath d='m5 8 3 8a5 5 0 0 1-6 0zV7'/%3E%3Cpath d='M7 21h10'/%3E%3C/svg%3E")}
+.gi-kosara{--gi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 11h16l-1.7 8.4H5.7zM8 11a4 5 0 0 1 8 0'/%3E%3C/svg%3E")}
+.gi-noz{--gi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.5 3.5 9 14l2.4 2.4L21 9zM9 14l-5 5 2 2 5.4-4.6'/%3E%3C/svg%3E")}
+.gi-koledar{--gi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2v3'/%3E%3Cpath d='M16 2v3'/%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Cpath d='M3 9h18'/%3E%3C/svg%3E")}
+.gi-foto{--gi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z'/%3E%3Ccircle cx='12' cy='13' r='3'/%3E%3C/svg%3E")}
+.gi-kljucavnica{--gi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='11' x='3' y='11' rx='2' ry='2'/%3E%3Cpath d='M7 11V7a5 5 0 0 1 10 0v4'/%3E%3C/svg%3E")}
+.gi-kaplja{--gi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z'/%3E%3C/svg%3E")}
+.gi-smreka{--gi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z'/%3E%3Cpath d='M12 22v-3'/%3E%3C/svg%3E")}
+.gi-gora{--gi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8 3 4 8 5-5 5 15H2L8 3z'/%3E%3C/svg%3E")}
+.gi-opozorilo{--gi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3'/%3E%3Cpath d='M12 9v4'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E")}
+.gi-rast{--gi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 7h6v6'/%3E%3Cpath d='m22 7-8.5 8.5-5-5L2 17'/%3E%3C/svg%3E")}
+.gi-karta{--gi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z'/%3E%3Cpath d='M15 5.764v15'/%3E%3Cpath d='M9 3.236v15'/%3E%3C/svg%3E")}
+.gi-kos{--gi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 11v6'/%3E%3Cpath d='M14 11v6'/%3E%3Cpath d='M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6'/%3E%3Cpath d='M3 6h18'/%3E%3Cpath d='M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'/%3E%3C/svg%3E")}
+.gi-kraj{--gi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E")}
+.gi-oblak{--gi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z'/%3E%3C/svg%3E")}
+.gi-pokal{--gi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2'/%3E%3Cpath d='M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2'/%3E%3Cpath d='M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3'/%3E%3Cpath d='M4 22h16'/%3E%3Cpath d='M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z'/%3E%3Cpath d='M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3'/%3E%3C/svg%3E")}
+.gi-strup{--gi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12.5 17-.5-1-.5 1h1z'/%3E%3Cpath d='M15 22a1 1 0 0 0 1-1v-1a2 2 0 0 0 1.56-3.25 8 8 0 1 0-11.12 0A2 2 0 0 0 8 20v1a1 1 0 0 0 1 1z'/%3E%3Ccircle cx='15' cy='12' r='1'/%3E%3Ccircle cx='9' cy='12' r='1'/%3E%3C/svg%3E")}
+.gi-zapis{--gi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='8' height='4' x='8' y='2' rx='1' ry='1'/%3E%3Cpath d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/%3E%3Cpath d='M12 11h4'/%3E%3Cpath d='M12 16h4'/%3E%3Cpath d='M8 11h.01'/%3E%3Cpath d='M8 16h.01'/%3E%3C/svg%3E")}
+.gi-info{--gi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4'/%3E%3Cpath d='M12 8h.01'/%3E%3C/svg%3E")}
+.gi-list{--gi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 20a10 10 0 0010-10 25.9 25.9 0 00-1.04-7.281 1 1 0 00-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0011 20'/%3E%3Cpath d='M2 21a5 5 0 012.911-4.544C7.613 15.212 8.351 15.24 11 13'/%3E%3C/svg%3E")}
+.gi-lupa{--gi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21 21-4.34-4.34'/%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3C/svg%3E")}
+.gi-iskrice{--gi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z'/%3E%3Cpath d='M20 2v4'/%3E%3Cpath d='M22 4h-4'/%3E%3Ccircle cx='4' cy='20' r='2'/%3E%3C/svg%3E")}
+.gi-telefon{--gi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='14' height='20' x='5' y='2' rx='2' ry='2'/%3E%3Cpath d='M12 18h.01'/%3E%3C/svg%3E")}
+.gi-slika{--gi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='18' x='3' y='3' rx='2' ry='2'/%3E%3Ccircle cx='9' cy='9' r='2'/%3E%3Cpath d='m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21'/%3E%3C/svg%3E")}
+.gi-kljukica{--gi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m16 9-5.5 5.5L8 12'/%3E%3C/svg%3E")}
+.gp-top-sp-ph.ph{--gi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 12a8.5 8 0 0 1 17 0z'/%3E%3Cpath d='M9.5 12v6a2.5 2.5 0 0 0 5 0v-6'/%3E%3C/svg%3E")}
+.gp-top-sp-ph.ph::after{content:"";width:100%;height:100%;-webkit-mask-size:55%;mask-size:55%}
+.gp-forest-sp i[class^=gi-],.gp-cal-tag i[class^=gi-]{margin-right:.15em;color:var(--cyan)}
+
+@media (min-width:1280px) and (min-width:80em){.gobe .ok-znak{gap:.55rem;font-size:1.72rem}.gobe .ok-znak img{width:42px;height:42px}}
+@media (min-width:1600px) and (min-width:100em){.gobe .ok-znak{font-size:2rem}}
+
+/* ── vrh prve strani ── */
+.gobe .gp-kaj{margin:.7rem 0 -.2rem;font-size:.9375rem;font-weight:600;line-height:1.35;text-shadow:0 0 .7em var(--nb-senca)}
+.gobe main .ok-k .gp-potek{width:100%;height:auto;margin:.5rem 0 .2rem;overflow:visible}
+.gp-potek text{font:500 12px 'Inter','Inter Fallback',sans-serif;fill:var(--muted);font-variant-numeric:tabular-nums}
+.gp-potek .zdaj{fill:var(--text);font-weight:600}
+.gp-potek :is(.mer,.nap){fill:none;stroke:var(--blue);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.gp-potek .nap{stroke-dasharray:1 6}
+.gp-potek circle{fill:var(--blue);stroke:var(--k1-bg);stroke-width:1.5}
+.gobe .ok-odg .gp-best-meta{display:block;margin-top:.25rem;font-size:.9375rem;font-weight:500;line-height:1.4;letter-spacing:0}
+.gobe .gp-dej{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.okvir.gobe .gp-dej a{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:46px;padding:.35rem 1.1rem;border-radius:var(--r-pill);background:var(--nb-pill);color:#fff;font-size:.9375rem;font-weight:600;line-height:1.25;text-decoration:none;box-shadow:inset 0 0 0 1px rgb(255 255 255/.3)}
+.okvir.gobe .gp-dej a:hover{box-shadow:inset 0 0 0 2px #fff}
+.okvir.gobe .gp-dej a.prvi{background:#fff;color:#14402b;box-shadow:none;font-weight:700}
+.okvir.gobe .gp-dej a.prvi:hover{background:#e6f3df}
+.gp-dej svg{width:1.3rem;height:1.3rem;flex:none}
+.gobe #gp-hero-fresh.stale{background:#7a3b06}
+.gp-pod{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.4rem;margin:.6rem 0 0;color:var(--text)}
+.gobe .gp-pod :is(a,button){display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:0;border:0;background:none;color:var(--blue);font:600 .9375rem/1.3 'Inter','Inter Fallback',sans-serif;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.gobe .gp-pod .gp-msg{margin:0}
+.gobe .gp-kr>*{max-width:46rem}
+.gobe .gp-kr p{margin:0 0 .8rem;font-size:1rem;line-height:1.6;color:var(--text)}
+
+/* ── kartice: naslov razdelka v kartici je velikosti kartice ── */
+.gobe main .ok-k .gp-h2{margin:0 0 .2rem;padding:0;border:0;font-size:1rem;line-height:1.35}
+.gobe .ok-k.gp-picker,.gobe .ok-k.gp-mini-map,.gobe .ok-k.gp-top-species{margin:0}
+.gobe .ok-k .gp-hero-sub{margin:.1rem 0 .6rem;font-size:.8125rem;line-height:1.45}
+.gobe .ok-k .gp-forests{margin:.4rem 0 .8rem;gap:.5rem;grid-template-columns:minmax(0,1fr)}
+.gobe .ok-k .gp-forest,.gobe .gp-top-sp{border-radius:var(--r-md);background:var(--fc-bg);border-color:var(--fc-border)}
+.gobe .ok-k .gp-picker{margin:0;padding:0;border:0;background:none}
+.gobe .ok-k .gp-alarm{margin-top:1.2rem;border-top:1px solid var(--card-border)}
+.gobe .gp-top-sp-list{grid-template-columns:minmax(0,1fr)}.gobe .gp-top-sp{box-sizing:border-box;max-width:100%}
+.gobe .gp-pct-hi{--t:var(--t0)}.gobe .gp-pct-mid{--t:var(--t1)}.gobe .gp-pct-low{--t:var(--t2)}.gobe .gp-pct-none{--t:var(--t3)}
+.gobe :is(.gp-pct-hi,.gp-pct-mid,.gp-pct-low,.gp-pct-none){color:var(--t);background:color-mix(in srgb,var(--t) var(--ton),transparent)}
+.gobe :is(.gp-prem,.gp-dvoje,.gp-feat-sk){display:grid;grid-template-columns:minmax(0,1fr);gap:.8rem 2.2rem}
+.gobe .gp-prem{gap:.8rem}.gobe .gp-prem>*{margin:0}
+.gobe .gp-feat-group{margin:0}.gobe .gp-feat-group-title{margin:.6rem 0 .5rem}.gobe .gp-feat{margin:0}
+@media (min-width:1100px) and (min-width:68em){
+  .gobe .gp-prem{grid-template-columns:repeat(2,minmax(0,1fr))}.gobe .gp-prem>:is(#gp-content,#gp-premium-status){grid-column:1/-1}
+  .gobe .gp-dvoje{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gobe .gp-feat-sk{grid-template-columns:repeat(12,minmax(0,1fr));gap:1rem .7rem}
+  .gobe .gp-feat-group{grid-column:span 7}.gobe .gp-feat-group:nth-child(2){grid-column:span 5}
+  .gobe .gp-feat-group:nth-child(3){grid-column:span 8}.gobe .gp-feat-group:nth-child(4){grid-column:span 4}
+  .gobe .gp-feat-sk .gp-feat{grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr))}
+}
+.gobe .gp-h2{margin-top:2.4rem;padding-bottom:0;border-bottom:0;font-size:1.3125rem}
+.gobe .gp-h2,.gobe [id]{scroll-margin-top:5rem}
+.gobe .gp-secnav{top:0;z-index:50;margin:1rem calc(-1*var(--ok-odmik)) 1rem;padding:.5rem var(--ok-odmik);border-bottom:1px solid var(--card-border)}
+.gobe .gp-secnav a{min-height:44px;padding:0 1.1rem;color:var(--text);font-size:.875rem;text-decoration:none}
+.gobe .gp-secnav a:is(:hover,:focus-visible){border-color:var(--blue)}
+
+/* ── gradniki gobarskih strani v obeh temah (prej trdo zapisane barve za temno podlago) ── */
+.gobe :is(.gp-cta,.gp-map-hint .gp-map-load){background:var(--prim);color:var(--prim-t);border-radius:var(--r-pill)}
+.gobe .gp-cta{min-height:46px;padding:.6rem 1.3rem;font-size:.9375rem}
+.gobe .gp-cta.alt{background:none;color:var(--blue);border:1px solid var(--blue)}
+.gobe .gp-chip-action{min-height:44px;border-color:color-mix(in srgb,var(--text) 26%,transparent)}
+.gobe .gp-chip-action:hover{border-color:var(--blue)}
+.gobe .gp-chip-action.hi{background:var(--prim);border-color:var(--prim);color:var(--prim-t);border-radius:var(--r-pill)}
+.gobe .gp-chip-action:disabled,.gobe .gp-cta:disabled{opacity:1;background:var(--badge-bg);border-color:transparent;color:var(--muted);cursor:default}
+.gobe :is(.gp-chip.active){background:var(--badge-bg);color:var(--blue)}
+.gobe :is(.gp-sp-chip){min-height:40px;display:inline-flex;align-items:center;gap:.35rem;padding:0 .95rem;color:var(--text);font-size:.875rem}
+.gobe .gp-sp-chip.on{background:var(--prim);border-color:var(--prim);color:var(--prim-t)}
+.gobe :is(.e-tox,.e-tox2,.gp-id-conf.lo){color:var(--t3);background:color-mix(in srgb,var(--t3) var(--ton),transparent)}
+.gobe .e-death{color:#fff;background:#b91c1c}
+.gobe .e-ok{background:color-mix(in srgb,var(--green) 13%,transparent)}.gobe .e-cond{background:color-mix(in srgb,var(--amber) 14%,transparent)}
+.gobe .gp-id-warn{color:var(--text);border-color:var(--t3);background:color-mix(in srgb,var(--t3) 12%,transparent)}
+.gobe .gp-sp-top{background:var(--badge-bg)}
+.gobe .gp-sp-top .gp-sp-emoji{color:var(--muted)}
+.gobe .gp-sp-fav{width:2.75rem;height:2.75rem;top:.3rem;right:.3rem;color:#fff}.gobe .gp-sp-fav.on{color:#ff9d9d}
+.gobe .gp-sp-tools{position:static;padding:0;margin:1rem 0 .6rem;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.gobe .gp-sp-search{min-height:48px;border-radius:var(--r-md);font-size:1rem}
+.gobe .gp-sptable th{background:var(--card-bg)}
+.gobe .gp-sptable tbody tr:nth-child(odd){background:var(--ploskev)}.gobe .gp-sptable tbody tr:hover{background:var(--badge-bg)}
+.gobe :is(.gp-factor-bar,.gp-val-track){background:var(--ploskev)}
+.gobe .gp-soil-ring-bg{stroke:color-mix(in srgb,var(--text) 14%,transparent)}
+.gobe :is(.gp-eco,.gp-explain-photo){background:var(--ploskev)}
+.gobe .gp-loadskel{background:linear-gradient(90deg,var(--card-bg) 25%,var(--badge-bg) 37%,var(--card-bg) 63%);background-size:400% 100%}
+.gobe .gp-lock{background:var(--fc-bg);border-radius:var(--r-lg)}
+.gobe .gp-map-legend i{border-color:color-mix(in srgb,var(--text) 45%,transparent)}
+.gobe .gp-map-hint{background:color-mix(in srgb,var(--card-bg) 88%,transparent)}
+.gobe .gp-map{height:min(70vh,640px);border-radius:var(--r-lg)}
+.gobe :is(.leaflet-popup-content-wrapper,.leaflet-popup-tip){background:var(--c-surface);color:var(--text)}
+.gobe .gp-map-pop .terr{color:var(--muted)}
+.gobe :is(.gp-forest-pct){box-shadow:none;min-width:4.6rem;border-radius:12px}
+.gobe .gp-forest-pct .n{font-size:1rem}.gobe .gp-forest-pct .lvl{font-size:.75rem;text-transform:none;letter-spacing:0;font-weight:600;opacity:1;margin-top:.2rem}
+.gobe .gp-forest-prot{opacity:1}
+.gobe .gp-terr{text-transform:none;letter-spacing:0}
+.gobe :is(.gp-forest-sp,.gp-sp-lat,.gp-sp-season,.gp-sp-dbl,.gp-sp-unver,.gp-sp-alert-link,.gp-sp-count,.gp-top-sp-lat,.gp-vs-lat,.gp-diary-meta,.gp-diary-priv,.gp-legend,.gp-map-legend,.gp-map-attr,.gp-forest-meta,.gp-forest-more,.gp-explain-more summary,.gp-explain-more p,.gp-factor-lbl,.gp-factor-val,.gp-soil-trend-lbl,.gp-soil-trend-range,.gp-id-lat,.gp-id-conf,.gp-sos-call small,.gp-photo-card figcaption,.gp-eco,.gp-badge,.gp-tag,.gp-spark-empty,.gp-map-pop .terr,.gp-map-pop .sp-more){font-size:.8125rem}
+.gobe .gp-sp-unver{opacity:1}
+.gobe .gp-factor-lbl{flex-basis:7.6rem}.gobe .gp-factor-val{flex-basis:3.2rem}
+.gobe .gp-sp-alert-link{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;margin-top:auto}
+.gobe .gp-diary-btn,.gobe .gp-diary-row :is(input,select){min-height:46px;font-size:1rem}
+.gobe :is(.gp-diary,.gp-alert-card,.gp-ai-card,.gp-trend-wrap,.gp-cal-panel,.gp-picker,.gp-vs-card,.gp-sp-card,.gp-plan,.gp-feat-card,.gp-explain-card,.gp-soil-card,.gp-photo-card,.gp-banner,.gp-terrmap .t){box-shadow:none}
+.gobe :is(.gp-diary-del,.gp-alert-del){min-width:44px;min-height:44px;font-size:1.1rem}
+.gobe .gp-alarm-list .gp-chip-action{min-height:40px}
+.gobe .gp-picker-field{text-transform:none;letter-spacing:0;font-size:.875rem}
+.gobe .gp-picker-field select{min-height:48px;font-size:1rem;background:var(--fc-bg);border-radius:var(--r-md)}
+.gobe .gp-loc-select{min-height:48px;border-radius:var(--r-md)}
+.gobe .gp-picker-geo{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem}
+.gobe .gp-trend-svg text{font:500 12px 'Inter','Inter Fallback',sans-serif}
+/* orodja: brez barvnih trakov; barva ikone pove skupino */
+.gobe .gp-feat{grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr))}
+.gobe .gp-feat-card{border-radius:var(--r-lg)}
+.gobe .gp-feat-card::before,.gobe .gp-feat-card::after{content:none}
+.gobe .gp-feat-card:hover{transform:none;border-color:var(--blue)}
+.gobe .gp-feat-ic,.gobe .gp-feat-badge{color:color-mix(in srgb,var(--fa) 45%,#0b2314);background:color-mix(in srgb,var(--fa) 20%,transparent)}
+.gobe[data-theme=dark] .gp-feat-ic,.gobe[data-theme=dark] .gp-feat-badge{color:color-mix(in srgb,var(--fa) 80%,#fff)}
+.gobe .gp-feat-badge{position:static;order:3;width:fit-content;font-size:.75rem;letter-spacing:0}
+.gobe .gp-feat-sub{font-size:.875rem}
+.gobe .gp-feat-group-title{font-size:1rem;color:var(--text)}
+.gobe .gp-feat-more a{display:inline-block;padding:.35rem 0;color:var(--text)}
+.gobe .gp-terrmap .t{border-left-width:1px;border-radius:var(--r-lg)}
+.gobe .gp-ai-banner-title{margin:0;color:#fff}.gobe .gp-ai-icon,.gobe .gp-ai-badge{color:#fff}
+.gobe .gp-ai-badge{font-size:.75rem;-webkit-backdrop-filter:none;backdrop-filter:none}
+.gobe .gp-ai-banner{background:linear-gradient(120deg,rgba(18,53,38,.72),rgba(9,28,19,.9)),url('/gobarska-napoved/img/vrste/boletus_edulis.jpg') center 35%/cover}
+.gobe .gp-vs-name i,.gobe .gp-vs-photo i{color:var(--green)}.gobe .gp-vs-photo i{width:2.4rem;height:2.4rem;color:var(--muted)}
+.gobe .gp-banner figcaption{color:#fff;font-size:.8125rem;background:linear-gradient(0deg,rgba(6,14,8,.86),transparent)}
+.gobe :is(.gp-photo-card,.gp-banner){border-radius:var(--r-lg)}
+.gobe .gp-list{margin:.4rem 0 0;padding:0;list-style:none}
+.gobe .gp-list li{display:flex;gap:.8rem;padding:.7rem 0;border-top:1px solid var(--card-border);line-height:1.5}
+.gobe .gp-list li:first-child{border-top:0}
+.gobe .gp-list i{margin-top:.15rem;width:1.3rem;height:1.3rem;color:var(--blue)}
+
+/* ── SOS in spodnja navigacija ── */
+.gobe .gp-sos-fab{right:1.1rem;bottom:1.1rem;width:auto;min-width:3.4rem;height:3.4rem;padding:0 .9rem;border-radius:var(--r-pill);background:#b91c1c;border:2px solid #fff;color:#fff;font:800 1rem/1 'Inter','Inter Fallback',sans-serif;box-shadow:0 4px 16px rgba(80,10,10,.35)}
+.gobe .gp-sos-fab:hover{background:#991b1b}
+.gobe .gp-sos-panel{bottom:5.2rem;width:min(22rem,calc(100vw - 2.2rem));background:var(--c-surface);box-shadow:var(--card-shadow-h)}
+.gobe .gp-sos-panel p{font-size:.9375rem;color:var(--text)}
+.gobe .gp-sos-call{min-height:52px;background:#b91c1c;border-color:#b91c1c;color:#fff}.gobe .gp-sos-call small{color:#fff}
+.gobe .gp-sos-call.alt{background:none;border-color:var(--t3);color:var(--text)}.gobe .gp-sos-call.alt small{color:var(--muted)}
+.gobe .app-bottomnav{display:none!important}
+@media (max-width:760px){
+  .gobe body .wrap{padding-bottom:calc(var(--gp-bnh) + env(safe-area-inset-bottom) + 5.4rem)}
+  .gobe .gp-bottomnav{background:var(--c-surface);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .gobe .gp-bottomnav a{min-width:0;font-size:max(12px,min(.75rem,3.4vw));color:var(--muted);font-weight:500}
+  .gobe .gp-bottomnav a.active{color:var(--blue);font-weight:700}
+  .gobe .gp-bottomnav a.hl{color:var(--text)}
+  .gobe .gp-bottomnav a.hl .ic{color:#fff;background:#2b6a3c;box-shadow:none;border-color:var(--c-surface)}
+  .gobe .gp-sos-fab{top:auto;right:.8rem;bottom:calc(var(--gp-bnh) + env(safe-area-inset-bottom) + .9rem);height:3rem}
+  .gobe .gp-sos-panel{top:auto;right:.8rem;bottom:calc(var(--gp-bnh) + env(safe-area-inset-bottom) + 4.6rem)}
+  .gobe .gp-forest{padding-right:.7rem}.gobe .gp-forest-premium{padding-right:.8rem}
+  .gobe .gp-dej a.prvi{flex:1 1 100%}.gobe .gp-dej a{flex:1 1 40%}
+  .gobe .gp-feat{grid-template-columns:repeat(auto-fill,minmax(min(100%,9.4rem),1fr))}
+}
+
+/* fotografija je pod vsebino; razmik pod vrhom je na vrhu, ker prvi element podstrani ni vedno odstavek */
+.gobe .ok-vrh:is(.sam,.kratek){margin-bottom:4rem}.gobe .ok-vrh:is(.sam,.kratek)+*{margin-top:0}
+.gobe .gp-photo-card{float:none;max-width:22rem;margin:2.2rem 0 1.4rem}.gobe .gp-banner{margin:2.2rem 0 1.2rem}
+.gobe .ok-vrh+.gp-banner{margin-top:0}
+.gobe .post-meta{margin:0 0 1rem;padding:0;border:0;font-size:1rem;line-height:1.6;color:var(--text)}
+.gobe .gp-hub-meta{font-size:.875rem;color:var(--muted)}
+.gobe :is(input,select,textarea,button){font-family:'Inter','Inter Fallback',sans-serif}
+.gobe :is(.gp-diary,.gp-alert-card) :is(input,select,textarea){background-color:var(--fc-bg)}
+.gobe .gp-prem{align-items:start}.gobe .gp-dvoje{margin-top:2.4rem}.gobe .gp-dvoje .gp-h2{margin-top:0}.gobe .gp-dvoje>*{margin:0}
+.gobe .gp-vs-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr))}
+.gobe .gp-radar{max-width:44rem}
+.gobe .gp-collapse>summary{justify-content:flex-start;gap:.5rem}.gobe .gp-collapse>summary::after{margin-left:auto}
+.gobe .gp-pv-chip .gp-val-ico{margin-right:0}
+.gobe .gp-danes #gp-seznam{margin-top:0}
+@media (min-width:1100px) and (min-width:68em){.gobe main>.gp-sp-tools{display:flex;flex-wrap:wrap;gap:.6rem 1.8rem;align-items:center}.gobe main>.gp-sp-tools>:is(.gp-sp-search,.gp-sp-count){flex:0 0 100%;margin:0}.gobe main>.gp-sp-tools>.gp-sp-chips{margin:0}}
+.gobe main>ul{padding-left:1.25rem}
+.gobe #gp-trend{min-height:25rem;max-width:72rem}.gobe .gp-trend-svg{max-width:1100px}
+.gobe .gp-scroll .gp-sptable{margin:0}.gobe .gp-sptable tbody tr:last-child td{border-bottom:0}
+.gobe .gp-plan p{font-size:.95rem}
+.gobe .gp-chip-pct{opacity:1}html.gobe:not([data-theme=dark]) .gp-chip{background-color:var(--card-bg)}
+.gobe .gp-forest-more{display:block;font-size:.8125rem;line-height:1.5}.gobe :is(.gp-cta,.gp-chip-action)>i[class^=gi-]{margin-right:.4rem}
+@media (min-width:1100px) and (min-width:68em){.gobe .gp-forests-premium{grid-template-columns:repeat(3,minmax(0,1fr))}.gobe .gp-forest-premium{padding-right:.8rem}.gobe .gp-explain-grid{align-items:start}}
+/* ── /danes/: seznam in obrazec za opažanje; na telefonu je obrazec pod povezavo v vrhu ── */
+.gp-danes{display:grid;gap:1.6rem 2.2rem;grid-template-columns:minmax(0,1fr)}
+.gobe .gp-danes .gp-forests{grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));margin-top:.4rem}
+.gobe .gp-danes .gp-diary{margin:0;align-self:start;border-radius:var(--r-lg)}
+.gobe .gp-danes .gp-diary .gp-h2{margin-top:0}
+@media (min-width:1100px) and (min-width:68em){.gp-danes{grid-template-columns:minmax(0,1fr) 25rem}.gobe .gp-danes .gp-diary{position:sticky;top:1rem}.gobe .gp-danes .gp-sp-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.gobe .gp-danes .gp-sp-count{grid-column:1/-1;margin:0}}
+
+/* ── kalkulator /valovi/: svoj logotip, barve po temi ── */
+html.gobe:not([data-theme=dark]) body{--pv-surf:#fff;--pv-bd:rgba(28,42,34,.15);--pv-acc:#1c7048;--pv-acc2:#1c7048;--e-razkrojevalka:#0b6b62;--e-lesna:#86500f;--e-mikorizna:#5b3fc4}
+.gobe .gp-val-card{padding-bottom:1rem}.gobe :is(.gp-val-card,.gp-pv-hero,.gp-pv-chips){margin-left:0;margin-right:0}
+@media (min-width:1100px) and (min-width:68em){.gobe .gp-val-card{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2.6rem;max-width:80rem}}
+.gobe .gp-val-card :is(.gp-pv-q,.gp-pv-p,.gp-pv-sg,.gp-val-date,.gp-pv-sb,.gp-val-clear,.gp-val-chip){background-color:var(--pv-polje,var(--ploskev))}
+.gobe .gp-val-card :is(.gp-pv-q.on,.gp-pv-p.on,.gp-pv-sg.on){background-color:color-mix(in srgb,var(--pv-acc) 13%,transparent)}.gobe .gp-val-card .gp-pv-sg.on small{color:inherit}
+.gobe :is(.gp-pv-mm,.gp-pv-stat){background:var(--ploskev)}
+.gobe .gp-pv-track{background:color-mix(in srgb,var(--text) 14%,transparent)}
+.gobe .gp-pv-k{letter-spacing:0;text-transform:none}
+.gobe :is(.gp-pv-k,.gp-vlab,.gp-pv-chip,.gp-val-tnote,.gp-val-suggest,.gp-pv-switch small,.gp-val-hint,.gp-val-status,.gp-val-chip,.gp-val-credit,.gp-val-legend,.gp-val-cmp,.gp-pv-statnote,.gp-pv-prl,.gp-val-axis,.gp-val-fcchip,.gp-val-fcchip b,.gp-val-more>summary,.gp-val-name small,.gp-val-rm){font-size:.8125rem}
+.gobe :is(.gp-pv-stat span,.gp-pv-stat small,.gp-pv-sg small){font-size:.75rem;letter-spacing:0;text-transform:none}
+.gobe .gp-vlab,.gobe .gp-val-fcchip b{letter-spacing:0;text-transform:none}
+html.gobe:not([data-theme=dark]) .gp-val-card{color-scheme:light}
+html.gobe:not([data-theme=dark]) .gp-pv-hero{background:linear-gradient(135deg,#dff0dc,#fff 70%)}
+html.gobe:not([data-theme=dark]) :is(.gp-val-sel select,#gvalWhat,#gvalWhat option,#gvalWhat optgroup){background-color:#fff;color:var(--text);color-scheme:light}
+html.gobe:not([data-theme=dark]) .gp-val-result{color:var(--text)}
+html.gobe:not([data-theme=dark]) .gp-val-result strong{color:var(--strong)}
+html.gobe:not([data-theme=dark]) .gp-val-mm::placeholder{color:rgba(28,42,34,.45)}
+html.gobe:not([data-theme=dark]) .gp-val-rm{color:var(--t3);background:none}
+html.gobe:not([data-theme=dark]) .gp-val-fcchip.big em{color:#1d4ed8}
+html.gobe:not([data-theme=dark]) .gp-val-play{background:var(--text);box-shadow:none}
+html.gobe:not([data-theme=dark]) :is(.gp-val-meaning h3 .gp-val-ico,.gp-val-why summary .gp-val-ico){color:var(--pv-acc)}
+.gobe .gp-skel{opacity:.72}.gobe .gp-val-events:empty{min-height:26rem}.gobe .gp-val-fc:empty{min-height:7.9rem}
+html.gobe[data-theme=dark] body{--pv-acc2-t:#06170e}
+.gobe .gp-val-calc{background:var(--pv-acc2);color:var(--pv-acc2-t,#fff);box-shadow:none}
+
+/* ── povečana pisava (200 %) na ozkem telefonu: vrstice se prelomijo, nič ne sega čez rob ── */
+.gobe .gp-sp-row{flex-wrap:wrap}.gobe .gp-vs-side .gp-badge{white-space:normal}.gobe :is(.gp-vs-nm,.gp-vs-lat,.gp-pv-n,.gp-sp-nm,.t-h,.mtn-avk-link,.gp-disc){overflow-wrap:anywhere}
+@media (max-width:19.9em){.gobe .gp-top-sp{flex-wrap:wrap}.gobe .gp-top-sp>.gp-top-sp-body{flex:1 0 100%;order:3}.gobe .gp-top-sp-lat{white-space:normal}.gobe .ok-znak{font-size:5.6vw;gap:.15rem}.gobe .ok-znak img{width:28px;height:28px}.gobe .gp-terrmap,.gobe .gp-diary-row{grid-template-columns:minmax(0,1fr);flex-wrap:wrap}.gobe .gp-diary-row>*{min-width:0;max-width:100%}
+  .gobe .gp-val-head,.gobe .gp-pv-step{flex-wrap:wrap}.gobe .gp-val-status{white-space:normal}.gobe .gp-pv-mm{flex-basis:100%;order:-1}.gobe .gp-forest{flex-wrap:wrap}.gobe .gp-forest-info{flex-basis:100%}.gobe .gp-forest-nm{white-space:normal}
+  .gobe .gp-pv-quick{grid-template-columns:repeat(2,minmax(0,1fr))}.gobe .gp-pv-hero{flex-wrap:wrap}.gobe :is(.gp-vs-grid,.gp-picker-row){grid-template-columns:minmax(0,1fr)}.gobe .gp-vs-pair{flex-wrap:wrap}.gobe .gp-vs-side{flex-basis:100%}}

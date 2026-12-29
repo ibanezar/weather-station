@@ -14,6 +14,7 @@ on:
       - vreme/vreme.css
       - fonts/fonts.css
       - okvir/okvir.css
+      - okvir/gobe.css
       - okvir/zacni.js
       - okvir/okvir.js
       - sola/sola.css

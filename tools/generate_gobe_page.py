@@ -40,6 +40,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import generate_seo_pages as seo  # noqa: E402 — shared template helpers
+import okvir                      # noqa: E402 — skupni okvir podstrani (glava, vrh, kartice)
 import gobe_model as gm           # noqa: E402 — species model + DB loader
 
 ROOT = seo.ROOT
@@ -326,48 +327,26 @@ def season_months(sp):
 
 # ── page CSS (scoped, appended in <head>) ─────────────────────────────────────
 
-# Sub-brand swap: gobarska-napoved/ and its subpages show "MeteoGobar" with its
-# own mushroom mark instead of the site-wide Meteorec logo/name. Done via a tiny
-# synchronous script (runs immediately after the shared header markup is
-# parsed) rather than touching generate_seo_pages.py's shared HEADER template —
-# every other generated page keeps the plain Meteorec header untouched.
-# Samo glavna stran: na telefonu je krovna vsebina (drobtinice, značka postaje,
-# podnaslov) skrita, da so indeks, najboljši teren in primarni
-# gumb v prvem zaslonu (PDF »Vizualna prenova«: »glavna informacija brez dolgega
-# drsenja«). Spodnja navigacija ostane, zgornje aplikacijske vrstice (.gp-topbar)
-# glavna stran nima; glava z logotipom MeteoGobar je vidna. h1 ostane viden, a manjši. Subpage_shell tega sloga
-# ne dobi, zato podstrani ostanejo nespremenjene.
-HUB_MOBILE_CSS = """<style>
-@media (max-width:760px){
-  body .crumbs,body .stn-badge,body .gp-hub-meta{display:none}
-  /* Glavna stran nima zgornje aplikacijske vrstice (.gp-topbar) — vidna je glava z logotipom
-     MeteoGobar, zato ni odmika zanjo in se lepljiva navigacija prilepi na rob. */
-  body .wrap{padding-top:1rem}
-  .gp-secnav{top:0}
-  body .wrap .page-title{font-size:1.3rem;line-height:1.25;margin:.1rem 0 .7rem}
-  /* gumb SOS je na telefonu prilepljen na zgornji desni rob (top:9.2rem) */
-  /* Vrstica »Gobarski indeks danes · …« je na telefonu odveč (kartica je že pod glavo MeteoGobar);
-     ostane v HTML za aria-labelledby in speakable. */
-  .gp-hero-kicker{display:none}
-  /* Glava in naslov na telefonu na sredini (logotip nad menijem, h1 centriran) */
-  body .site-head{flex-direction:column;justify-content:center;gap:.5rem;text-align:center}
-  body .site-head .brand{justify-content:center}
-  body .site-head .site-nav{display:flex;justify-content:center;gap:1.3rem}
-  body .site-head .site-nav a{margin-left:0}
-  /* h1 ostane v HTML (SEO, bralniki zaslona), vidno pa ga ne kažemo: naslovno vlogo ima
-     vrstica na vrhu hero kartice (»Gobarski indeks danes · …«). */
-  body .wrap .page-title{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;
-    clip:rect(0 0 0 0);white-space:nowrap;border:0}
-  body .site-head{margin-bottom:.8rem}
-}
-</style>"""
+# Podoba (30. 12. 2026): glava, nebo, vrh in kartice so iz skupnega okvira (tools/okvir.py, znamka "gobe"), barve obeh tem in
+# popravki gradnikov spodaj pa v okvir/gobe.css, ki se naloži za PAGE_CSS.
+#
+# Emoji v predlogah in v JS tega generatorja so OZNAKE: ikone_v_html() jih pred zapisom strani zamenja z ikonami iz sklada
+# (`<i class=gi-…>`, maska v okvir/gobe.css). Atribut je brez narekovajev, da zamenjava velja tudi v JS nizih. Nov emoji =
+# vnos v IKONE in razred `.gi-…` (test_okvir.py najde neznane). `textContent` in `createTextNode` z emojijem ikone ne pokažeta.
+IKONE = {"🍄": "goba", "📅": "koledar", "🔔": "zvonec", "📷": "foto", "🔒": "kljucavnica", "💧": "kaplja", "🌲": "smreka", "⛰": "gora",
+         "⚠": "opozorilo", "📈": "rast", "🔝": "rast", "🗺": "karta", "🗑": "kos", "📍": "kraj", "☁": "oblak", "🏆": "pokal", "☠": "strup",
+         "📝": "zapis", "⚖": "tehtnica", "🧺": "kosara", "🔪": "noz", "🌱": "list", "🔍": "lupa", "✨": "iskrice", "🖼": "slika",
+         "📱": "telefon", "✅": "kljukica", "👉": None, "💾": None, "📲": None, "🇸🇮": None, "🆘": None, "🚨": None, "☎": None}
 
-BRAND_SWAP = '''<script>(function(){
-  var img=document.querySelector(".site-head .brand-logo");
-  var nm=document.querySelector(".site-head .brand-name");
-  if(img){img.src="/gobarska-napoved/logo-gobar.svg";img.alt="MeteoGobar";}
-  if(nm){nm.innerHTML="Meteo<em>Gobar</em>";}
-})();</script>'''
+
+def ikone_v_html(html):
+    html = html.replace("\ufe0f", "")
+    html = _re.sub(r"document\.createTextNode\('🍄 ?'\)", "Object.assign(document.createElement('i'),{className:'gi-goba'})", html)
+    html = _re.sub(r"createElement\('span'\),\{textContent:'(🍄|☠)'\}", lambda m: "createElement('i'),{className:'gi-%s'}" % IKONE[m[1]], html)
+    for znak, ime in IKONE.items():
+        html = html.replace(znak, f"<i class=gi-{ime}></i>") if ime else html.replace(znak + " ", "").replace(znak, "")
+    return html
+
 
 # MeteoGobar kot namestljiva aplikacija: ločen manifest (obseg /gobarska-napoved/), da namestitev s te strani
 # ne postane aplikacija Meteorec s korena. Ikone: gobarska-napoved/icon-*.png (iz logo-gobar.svg na #183B2C).
@@ -397,26 +376,9 @@ PAGE_CSS = """<style>
   @keyframes gp-vt-out{to{opacity:0;transform:translateY(-6px)}}
   @keyframes gp-vt-in{from{opacity:0;transform:translateY(6px)}}
 }
-.gp-topbar{view-transition-name:gp-topbar}
 .gp-bottomnav{view-transition-name:gp-bottomnav}
-/* Earthy sub-theme for this landing page only — scoped to .wrap so it never
-   leaks into the shared header/footer markup used by other generated pages.
-   CSS custom properties resolve by inheritance (nearest ancestor that sets
-   them), so this wins regardless of stylesheet load order. */
-/* Set on body (the shared ancestor of both #bg's ambient blobs and .wrap's
-   content) so the whole page — including the drifting background glows,
-   which were still blue/purple/cyan — moves to a warm brown/green earthy
-   palette. Complementary pairing: warm amber-brown base + forest-green
-   accent sit roughly opposite on the wheel, so they read as "forest at
-   dusk" instead of clashing. */
+/* Barvi obeh tem sta v okvir/gobe.css. */
 body{
-  --blue:#6fae55; --cyan:#c17f3e; --muted:#a9a08c;
-  --bg:#0b0906;
-  --card-bg:rgba(19,15,11,.94);
-  --stn-bg:rgba(111,174,85,.16); --stn-border:rgba(111,174,85,.45);
-  --fc-today-bg:rgba(193,127,62,.14); --fc-today-border:rgba(193,127,62,.35);
-  --blob-1:rgba(201,150,80,.20); --blob-2:rgba(111,174,85,.16);
-  --blob-3:rgba(140,168,90,.13); --blob-4:rgba(180,110,70,.11);
   /* Bottom nav's own rendered height (icon+label+padding, measured ~3.65rem)
      with a little headroom — single source of truth shared by the nav's
      own box and the page's bottom padding compensation below, so the two
@@ -441,70 +403,6 @@ body{
   --gp-fs-lg:1.35rem; --gp-fs-xl:1.9rem; --gp-fs-display:2.7rem;
   --gp-r-control:.625rem; --gp-r-card:.875rem; --gp-r-panel:1.125rem; --gp-r-pill:999px;
 }
-/* Hero (prenova 15. 10. 2026, PDF »Vizualna prenova«): temno gozdna podlaga
-   #183B2C brez fotografije, ki bi potisnila podatke pod pregib; listna zelena
-   #78A95F samo za primarni gumb. Barve ravni indeksa (level_color) ostanejo
-   iste kot po vsej strani — ista semantika povsod, vedno z besedno oznako. */
-.gp-hero{position:relative;border:1px solid rgba(120,169,95,.38);border-radius:18px;
-  padding:1.4rem;margin:.6rem 0 .8rem;box-shadow:var(--card-shadow);color:#E9F0E4;scroll-margin-top:6.5rem;
-  background:linear-gradient(165deg,#1d4634 0%,#183B2C 55%,#122e22 100%)}
-.gp-hero a{color:inherit}
-.gp-hero-top{display:flex;align-items:center;gap:1.2rem}
-.gp-gauge-wrap{position:relative;width:132px;height:132px;flex:0 0 auto}
-/* No width/height attrs on the <svg> itself — those are fixed pixel values
-   that ignore .gp-gauge-wrap's own size, so the ring silently overflowed its
-   104px mobile box (still rendering at its old 132px intrinsic size) while
-   the number, correctly scoped via inset:0, stayed centered on the real
-   (smaller) box. Filling 100% here keeps the ring locked to whatever size
-   the wrapper actually is at every breakpoint. */
-.gp-ring{display:block;width:100%;height:100%}
-.gp-ring-bg{fill:none;stroke:rgba(233,240,228,.14);stroke-width:11}
-.gp-ring-fg{fill:none;stroke-width:11;stroke-linecap:round;transform:rotate(-90deg);transform-origin:64px 64px}
-/* /100 pod številko (ne ob njej): vsak sosednji zapis je na eni strani
-   daljši, zato obe vrstici centriramo vsako zase. */
-.gp-gauge-num{position:absolute;inset:0;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;line-height:1}
-.gp-gauge-num .num{font-size:var(--gp-fs-display);font-weight:800;color:#E9F0E4}
-.gp-gauge-num small{display:block;margin-top:.15rem;font-size:var(--gp-fs-sm);color:#b9c9b0;font-weight:600}
-.gp-hero-body{flex:1;min-width:0}
-.gp-hero-kicker{font-size:var(--gp-fs-xs);text-transform:uppercase;letter-spacing:.06em;color:#b9c9b0;margin-bottom:.8rem}
-.gp-hero-lvl{font-size:var(--gp-fs-xl);font-weight:800;line-height:1.1;margin:.1rem 0 .45rem}
-.gp-hero-trend{display:flex;align-items:center;flex-wrap:wrap;gap:.2rem .6rem;margin:0 0 .45rem}
-.gp-hero-delta{font-size:.88rem;font-weight:700;color:#d3dfcb;font-variant-numeric:tabular-nums}
-.gp-hero-spark .gp-spark{width:84px;height:22px}
-.gp-hero-fresh{font-size:.82rem;color:#b9c9b0;margin-top:.8rem}
-.gp-hero-fresh.stale{color:#E5B861;font-weight:600}
-/* Najboljši teren: svoja kartica, da se dve številki (postaja proti
-   najboljšemu območju) ne berete kot ena. */
-.gp-hero-best-card{background:rgba(233,240,228,.08);border:1px solid rgba(233,240,228,.16);border-radius:14px;
-  padding:.85rem 1rem;margin:.8rem 0 1rem}
-.gp-hero-best-label{display:flex;align-items:center;gap:.4rem;font-size:var(--gp-fs-xs);text-transform:uppercase;
-  letter-spacing:.06em;color:#b9c9b0}
-.gp-hero-best-ic svg{display:block;width:1.15rem;height:1.15rem;color:#78A95F}
-.gp-hero-best-row{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
-  flex-wrap:wrap;margin-top:.3rem}
-.gp-hero-best-name{font-size:1.1rem;font-weight:700}
-.gp-hero-best-pct{display:inline-block;font-weight:700;font-size:.85rem;padding:.1rem .55rem;
-  border-radius:8px;font-variant-numeric:tabular-nums}
-.gp-hero-best-meta{font-size:.82rem;color:#b9c9b0;margin-top:.25rem}
-/* En primarni gumb; bližnjici sta mirnejši (obroba, brez polnila). */
-.gp-hero .gp-cta-primary{display:flex;width:100%;box-sizing:border-box;min-height:3.1rem;margin-top:0;
-  background:#78A95F;color:#0f2218;border-radius:14px;font-size:1rem;text-align:center}
-.gp-hero .gp-cta-primary:hover{background:#8bbb72}
-.gp-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.7rem}
-.gp-shortcut{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:3rem;
-  padding:.4rem .6rem;border-radius:14px;border:1px solid rgba(233,240,228,.28);
-  font-weight:600;font-size:.9rem;line-height:1.2;text-align:center;text-decoration:none}
-.gp-shortcut:hover{border-color:#78A95F}
-.gp-shortcut-ic svg{display:block;width:1.35rem;height:1.35rem}
-.gp-hero-access{font-size:.84rem;line-height:1.45;color:#d3dfcb;margin:.85rem 0 0}
-.gp-hero-links{display:flex;flex-wrap:wrap;gap:0 1.2rem;margin-top:.5rem;font-size:.88rem}
-.gp-hero-links a,.gp-linkbtn{display:inline-flex;align-items:center;min-height:2.75rem;padding:0;
-  background:none;border:0;font:inherit;font-size:.88rem;color:#cfe0c4;text-decoration:underline;
-  text-underline-offset:3px;cursor:pointer}
-.gp-hero-note{color:#b9c9b0;font-size:.82rem;line-height:1.55;margin-top:.3rem;
-  border-top:1px solid rgba(233,240,228,.12);padding-top:.7rem}
-.gp-hero-note a{color:#cfe0c4}
 /* Lepljiva navigacija po razdelkih: nizka, vodoravno drsi, brez spodnje
    fiksne vrstice. Na telefonu se prilepi pod zgornjo vrstico (3rem). */
 .gp-secnav{position:sticky;top:0;z-index:50;display:flex;gap:.45rem;overflow-x:auto;scrollbar-width:none;
@@ -1052,12 +950,6 @@ body .app-bottomnav{display:none}
 /* ── Bottom nav (mobile, app-style) — hidden on desktop, where the
    mreža .gp-feat already covers cross-page navigation ── */
 .gp-bottomnav{display:none}
-/* ── Top App Bar (mobile, Material 3 "small top app bar") — a NEW element
-   scoped to this page only, not a rework of the shared .site-head used by
-   every other generated page. It tells a user mid-scroll which of the
-   gobarska-napoved/ pages they're on
-   and has a 1-tap way back, without us touching the site-wide header. ── */
-.gp-topbar{display:none}
 @media (max-width:760px){
   /* body .wrap (not .wrap) — blog.css's own unconditional .wrap{padding:2rem 0 4rem}
      loads after this inline stylesheet and would otherwise win the tie on
@@ -1066,19 +958,8 @@ body .app-bottomnav{display:none}
      Bottom compensation = the nav's own height (--gp-bnh) + the device's
      safe-area inset, so content can always be scrolled clear of the fixed
      bar regardless of how tall that inset actually is on a given phone. */
-  body .wrap{padding-bottom:calc(var(--gp-bnh) + env(safe-area-inset-bottom) + 1rem);padding-top:3.5rem}
-  .gp-secnav{top:3rem}
-  .gp-topbar{display:flex;position:fixed;left:0;right:0;top:0;z-index:55;height:3rem;
-    align-items:center;gap:.5rem;padding:0 .5rem;background:var(--card-bg);
-    backdrop-filter:blur(10px);border-bottom:1px solid var(--card-border)}
-  .gp-topbar-back{flex:0 0 auto;width:2.2rem;height:2.2rem;display:flex;align-items:center;
-    justify-content:center;font-size:1.4rem;color:var(--text);text-decoration:none;border-radius:50%}
-  .gp-topbar-back:active{background:var(--badge-bg)}
-  .gp-topbar-brand{font-size:1.2rem}
-  .gp-topbar-title{flex:1;font-weight:700;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .gp-topbar-action{flex:0 0 auto;width:2.2rem;height:2.2rem;display:flex;align-items:center;
-    justify-content:center;font-size:1.1rem;text-decoration:none;border-radius:50%;background:var(--badge-bg)}
-  /* z-index:70 — the highest layer on the page (topbar 55, SOS FAB/panel 60)
+  body .wrap{padding-bottom:calc(var(--gp-bnh) + env(safe-area-inset-bottom) + 1rem)}
+  /* z-index:70 — the highest layer on the page (SOS FAB/panel 60)
      so the bottom nav always stays on top of everything else, never gets
      covered by other fixed/sticky elements. */
   .gp-bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;
@@ -1107,18 +988,6 @@ body .app-bottomnav{display:none}
     box-shadow:0 3px 12px rgba(109,40,217,.55);border:3px solid var(--bg)}
   .gp-bottomnav a.hl .ic svg{width:1.45rem;height:1.45rem}
   .gp-bottomnav a.hl.active .ic{transform:none}
-  /* Bottom-right is now owned by the bottom nav; move SOS out of the hero's
-     way rather than shrink its tap target to squeeze both in. Shifted a
-     further 3.5rem down from its old top:5.7rem to clear the new top bar. */
-  .gp-sos-fab{top:9.2rem;bottom:auto;right:.8rem;width:2.75rem;height:2.75rem;font-size:1.15rem}
-  .gp-sos-panel{top:12.3rem;bottom:auto;right:.8rem}
-  /* The free forest list is single-column here too (see the 560px rule
-     below), so its % badge sits in that same right-hand strip the fixed
-     SOS button occupies while scrolling past — same channel the premium
-     rows already reserve, just scoped to mobile since the free list's
-     multi-column desktop grid shouldn't lose width to a badge SOS never
-     overlaps there. */
-  .gp-forest{padding-right:3.4rem}
 }
 
 /* ── Interaktivni zemljevid (Leaflet, lazy-load ob kliku) ── */
@@ -1208,12 +1077,6 @@ body .app-bottomnav{display:none}
 /* ── Mobilne prilagoditve ── */
 @media (max-width:560px){
   .gp-h2{margin-top:2rem;font-size:1.18rem}
-  /* Hero: gauge in besedilo naj bosta poravnana levo, ne razpotegnjena. */
-  .gp-hero{padding:1.1rem}
-  .gp-hero-top{gap:.9rem}
-  .gp-gauge-wrap{width:104px;height:104px}
-  .gp-gauge-num .num{font-size:2.1rem}
-  .gp-hero-lvl{font-size:1.55rem}
   /* Kartice v enem stolpcu z malenkost večjim razmikom, da "dihajo". */
   .gp-forests,.gp-vs-grid,.gp-terrmap{grid-template-columns:1fr;gap:.7rem}
   /* Pregled zmožnosti ostane v dveh stolpcih — dvanajst kartic v enem stolpcu
@@ -1227,7 +1090,6 @@ body .app-bottomnav{display:none}
   .gp-feat-title{font-size:.88rem}
   .gp-feat-sub{display:none}
   .gp-feat-badge{top:.55rem;right:.55rem;font-size:.55rem}
-  .gp-hero-note{font-size:.82rem}
   .gp-pricing{grid-template-columns:1fr}
   /* CTA gumbi naj bodo polne širine za lažji dotik. */
   .gp-lockbar .gp-cta,.gp-plan .gp-cta{width:100%;text-align:center}
@@ -1358,13 +1220,14 @@ PAGE_JS = """<script>
   var content=document.getElementById("gp-content");
   var statusEl=document.getElementById("gp-premium-status");
   var TERR_ICON={kisla:"🌲",bazicna:"⛰️",vlazna:"💧"};
+  var TERR_SL={kisla:"kisla podlaga",bazicna:"bazična podlaga",vlazna:"vlažna podlaga"};
+  // žetoni --t0 … --t3 so v okvir/gobe.css (svoji za vsako temo, berljivi tudi kot besedilo)
   function levelColor(v){
-    if(v>=55)return"#34d399";if(v>=35)return"#f59e0b";if(v>=18)return"#fb923c";return"#f87171";
+    if(v>=55)return"var(--t0)";if(v>=35)return"var(--t1)";if(v>=18)return"var(--t2)";return"var(--t3)";
   }
   function levelClass(v){
     if(v>=55)return"gp-pct-hi";if(v>=35)return"gp-pct-mid";if(v>=18)return"gp-pct-low";return"gp-pct-none";
   }
-  function hexToRgb(h){h=h.replace('#','');return[parseInt(h.substr(0,2),16),parseInt(h.substr(2,2),16),parseInt(h.substr(4,2),16)];}
   // Small radial gauge for today's soil-moisture "fullness %" (same dry/full
   // normalisation the species scorer itself uses — see gobe_model.py).
   function soilRingSvg(pct){
@@ -1400,11 +1263,12 @@ PAGE_JS = """<script>
   // range as a week that swings wildly — without a number next to it, that
   // reads as "volatile" when it's actually "stable". This one-line caption
   // is the number the shape alone can't give you.
-  function sparkRangeHtml(vals){
+  // `enota`: vlaga tal je v odstotkih, gobarski indeks pa je vedno /100
+  function sparkRangeHtml(vals,enota){
     var known=vals.filter(function(v){return v!=null;});
     if(!known.length)return'';
     var mn=Math.min.apply(null,known),mx=Math.max.apply(null,known);
-    return '<span class="gp-soil-trend-range">'+(mn===mx?(mn+' %'):(mn+'–'+mx+' %'))+' ta teden</span>';
+    return '<span class="gp-soil-trend-range">'+(mn===mx?mn:(mn+'–'+mx))+enota+' ta teden</span>';
   }
   function soilCardHtml(loc){
     var d0=loc.days[0];
@@ -1412,13 +1276,13 @@ PAGE_JS = """<script>
     var idxVals=loc.days.map(function(d){return d.overall;});
     return '<div class="gp-soil-card">'+
       '<div class="gp-soil-gauge">'+soilRingSvg(d0.soil_moisture_pct)+
-      '<span class="gp-soil-num">'+(d0.soil_moisture_pct==null?'—':d0.soil_moisture_pct+'%')+'</span></div>'+
+      '<span class="gp-soil-num">'+(d0.soil_moisture_pct==null?'—':d0.soil_moisture_pct+'\u00a0%')+'</span></div>'+
       '<div class="gp-soil-body"><div class="gp-soil-label">💧 Vlaga tal danes <small>(polnost za vrste tega gozda)</small></div>'+
       '<div class="gp-soil-trends">'+
       '<div class="gp-soil-trend"><span class="gp-soil-trend-lbl">Vlaga tal · 7 dni</span>'+
-      sparklineSvg(soilVals,levelColor(d0.soil_moisture_pct==null?0:d0.soil_moisture_pct))+sparkRangeHtml(soilVals)+'</div>'+
+      sparklineSvg(soilVals,levelColor(d0.soil_moisture_pct==null?0:d0.soil_moisture_pct))+sparkRangeHtml(soilVals,'\u00a0%')+'</div>'+
       '<div class="gp-soil-trend"><span class="gp-soil-trend-lbl">Gobarski indeks · 7 dni</span>'+
-      sparklineSvg(idxVals,"#c17f3e")+sparkRangeHtml(idxVals)+'</div>'+
+      sparklineSvg(idxVals,"var(--cyan)")+sparkRangeHtml(idxVals,'/100')+'</div>'+
       '</div></div></div>';
   }
   // The blended index is 6 independently-scored 0-100 signals; this renders
@@ -1470,13 +1334,13 @@ PAGE_JS = """<script>
         <div class="gp-explain-body">
         <div class="gp-explain-name">${esc2(m.name_sl||s.id)}</div>
         <div class="gp-explain-idx" style="color:${levelColor(s.index)}">${s.index}/100</div>
-        <details class="gp-explain-more"><summary></summary><p>${esc2(explText(s))}${dblHtml}</p>${ecoBadgeHtml(m)}${factorsHtml}</details>
+        <details class="gp-explain-more"><summary aria-label="Zakaj tak indeks: ${esc2(m.name_sl||s.id)}"></summary><p>${esc2(explText(s))}${dblHtml}</p>${ecoBadgeHtml(m)}${factorsHtml}</details>
         </div></div>`;}).join('');
   }
   function dayLabel(day, isFirst){
     if(isFirst)return"Danes";
     var dt=new Date(day.date);
-    return dt.getDate()+'.'+(dt.getMonth()+1)+'.';
+    return dt.getDate()+'.\u00a0'+(dt.getMonth()+1)+'.';
   }
   // Best index anywhere in the 7-day window for this forest — null if the
   // day currently being shown (dayIdx) already is the peak, so the row
@@ -1511,12 +1375,12 @@ PAGE_JS = """<script>
       'aria-label="Odpri polno napoved za '+esc2(l.name)+'">'+
       '<div class="gp-forest-top"><div class="gp-forest-namewrap">'+
       '<span class="gp-forest-nm">'+(TERR_ICON[l.terrain]||"🌲")+' '+esc2(l.name)+'</span>'+
-      '<span class="gp-terr">'+(l.terrain||'')+' · '+l.elev_m+' m</span></div>'+
+      '<span class="gp-terr">'+(TERR_SL[l.terrain]?TERR_SL[l.terrain]+' · ':'')+l.elev_m+' m</span></div>'+
       '<div class="gp-forest-pct '+pctCls+'"><span class="n">'+o.overall+'/100</span><span class="lvl">'+o.level+'</span></div>'+
       '</div>'+
       '<div class="gp-forest-sp3">'+spHtml+'</div>'+
       '<div class="gp-forest-bottom"><div class="gp-forest-meta">'+metaHtml+'</div>'+
-      '<div class="gp-forest-spark">'+sparklineSvg(l.days.map(function(dd){return dd.overall;}),"#c17f3e")+'</div>'+
+      '<div class="gp-forest-spark">'+sparklineSvg(l.days.map(function(dd){return dd.overall;}),"var(--cyan)")+'</div>'+
       '</div>'+
       '<div class="gp-forest-more">🍄 napoved po vrstah · 🗺️ zemljevid · 7-dnevna napoved →</div>'+
       '</div>';
@@ -1550,18 +1414,17 @@ PAGE_JS = """<script>
       (total0<=gpExplainShown?' hidden':'')+'>Pokaži več vrst ('+(total0-gpExplainShown)+')</button></div>';
     html+=soilCardHtml(loc);
     html+='<details class="gp-collapse gp-matrix-toggle"><summary>Podrobna tabela vseh dni <small>(vseh 8 vrst)</small></summary>';
-    html+='<div class="gp-legend"><span><i style="background:#34d399"></i>Dobra/odlična (55–100)</span>'+
-      '<span><i style="background:#f59e0b"></i>Zmerna (35–54)</span>'+
-      '<span><i style="background:#fb923c"></i>Slaba (18–34)</span>'+
-      '<span><i style="background:#f87171"></i>Brez (0–17)</span></div>';
+    html+='<div class="gp-legend"><span><i style="background:var(--t0)"></i>Dobra/odlična (55–100)</span>'+
+      '<span><i style="background:var(--t1)"></i>Zmerna (35–54)</span>'+
+      '<span><i style="background:var(--t2)"></i>Slaba (18–34)</span>'+
+      '<span><i style="background:var(--t3)"></i>Brez (0–17)</span></div>';
     html+='<div class="gp-scroll" tabindex="0" role="region" aria-label="Matrika vrst in dni"><table class="gp-matrix"><thead><tr><th style="text-align:left">Vrsta</th>';
     loc.days.forEach(function(day,i){html+='<th>'+dayLabel(day,i===0)+'</th>';});
     html+='</tr></thead><tbody>';
     top.forEach(function(id){html+='<tr><td class="nm">'+(meta[id]?meta[id].name_sl:id)+'</td>';
       loc.days.forEach(function(day){var s=day.species.filter(function(x){return x.id===id;})[0];
-        var v=s?s.index:0;var c=levelColor(v);var rgb=hexToRgb(c);
-        var alpha=(0.12+0.55*Math.min(100,v)/100).toFixed(2);
-        html+='<td><span class="gp-cell" style="background:rgba('+rgb.join(',')+','+alpha+');color:'+c+'">'+v+'</span></td>';});
+        var v=s?s.index:0;
+        html+='<td><span class="gp-cell" style="background:color-mix(in srgb,'+levelColor(v)+' '+Math.round(10+0.3*Math.min(100,v))+'%,transparent);color:var(--text)">'+v+'</span></td>';});
       html+='</tr>';});
     html+='</tbody></table></div></details>';
     return html;
@@ -1698,22 +1561,22 @@ PAGE_JS = """<script>
     }).sort(function(a,b){return a.name.localeCompare(b.name,"sl");});
     var locs=d.locations||[];
     function speciesSelectHtml(sel){
-      return '<select class="gp-alert-sp"><option value=""'+(sel?"":" selected")+'>Katerakoli vrsta</option>'+
+      return '<select class="gp-alert-sp" aria-label="Vrsta za alarm"><option value=""'+(sel?"":" selected")+'>Katerakoli vrsta</option>'+
         speciesList.map(function(s){return '<option value="'+s.id+'"'+(sel===s.id?" selected":"")+'>'+esc2(s.name)+'</option>';}).join('')+
         '</select>';
     }
     function locSelectHtml(sel){
-      return '<select class="gp-alert-loc"><option value=""'+(sel?"":" selected")+'>Katerokoli območje</option>'+
+      return '<select class="gp-alert-loc" aria-label="Območje za alarm"><option value=""'+(sel?"":" selected")+'>Katerokoli območje</option>'+
         locs.map(function(l){return '<option value="'+esc2(l.name)+'"'+(sel===l.name?" selected":"")+'>'+esc2(l.name)+' ('+l.elev_m+' m)</option>';}).join('')+
         '</select>';
     }
     function rowHtml(rule){
       rule=rule||{};
       return '<div class="gp-alert-row">'+speciesSelectHtml(rule.species_id||"")+locSelectHtml(rule.location||"")+
-        '<input type="number" class="gp-alert-elev" placeholder="nad m n.v. (neobv.)" min="0" max="3000" value="'+
+        '<input type="number" class="gp-alert-elev" aria-label="Najmanjša nadmorska višina v metrih, neobvezno" placeholder="nad m n.v. (neobv.)" min="0" max="3000" value="'+
         (rule.min_elev_m!=null?rule.min_elev_m:"")+'">'+
-        '<div class="gp-alert-thr"><input type="number" class="gp-alert-th" min="1" max="100" value="'+
-        (rule.threshold!=null?rule.threshold:70)+'"><span>%</span></div>'+
+        '<div class="gp-alert-thr"><input type="number" class="gp-alert-th" aria-label="Prag gobarskega indeksa" min="1" max="100" value="'+
+        (rule.threshold!=null?rule.threshold:70)+'"><span>/100</span></div>'+
         '<button type="button" class="gp-alert-del" aria-label="Odstrani alarm">🗑</button></div>';
     }
     function wireDeletes(){
@@ -1976,7 +1839,7 @@ PAGE_JS = """<script>
         settings:{displayMode:"overlay",theme:"dark",locale:"sl"},
         eventCallback:function(ev){
           if(ev&&ev.name==="checkout.completed"){
-            checkoutMsg("✅ Hvala! Na tvoj e-naslov smo poslali povezavo za dostop — preveri tudi vsiljeno pošto.");
+            checkoutMsg("Hvala! Na tvoj e-naslov smo poslali povezavo za dostop — preveri tudi vsiljeno pošto.");
           }
         }
       });
@@ -2077,7 +1940,7 @@ DIARY_JS = """<script>
     geoStatus.textContent="Iščem lokacijo …";
     navigator.geolocation.getCurrentPosition(function(pos){
       pendingGeo={lat:pos.coords.latitude, lon:pos.coords.longitude};
-      geoStatus.textContent="📍 "+pendingGeo.lat.toFixed(4)+", "+pendingGeo.lon.toFixed(4)+" zabeleženo";
+      geoStatus.textContent="Lokacija "+pendingGeo.lat.toFixed(4)+", "+pendingGeo.lon.toFixed(4)+" zabeleženo";
     },function(err){
       geoStatus.textContent="Lokacije ni bilo mogoče pridobiti ("+(err&&err.message?err.message:"zavrnjeno")+").";
     },{enableHighAccuracy:true,timeout:10000});
@@ -2382,7 +2245,7 @@ DANES_JS = """<script>
       visible.sort(function(a,b){ return b._spVal-a._spVal; });
       visible.forEach(function(c){
         wrap.appendChild(c);
-        matchLabel(c).textContent="🍄 "+spName+": "+c._spVal+"/100";
+        matchLabel(c).textContent=spName+": "+c._spVal+"/100";
       });
     } else {
       cards.slice().sort(function(a,b){ return a.dataset.order-b.dataset.order; })
@@ -2577,7 +2440,8 @@ TREND_JS = """<script>
     var years=Object.keys(data.years||{}).sort();
     if(!years.length){wrap.innerHTML='<div class="gp-msg">Trend še ni na voljo.</div>';return;}
     var curYear=String(new Date().getFullYear());
-    var W=640,H=220,padL=32,padR=12,padT=10,padB=26;
+    // riše se v dejanski širini (1 enota = 1 px), da so oznake na telefonu in računalniku enako velike
+    var W=Math.round(Math.max(260,Math.min(1100,wrap.clientWidth-38))),H=W<600?220:300,padL=32,padR=14,padT=10,padB=28;
     var plotW=W-padL-padR, plotH=H-padT-padB;
     function x(mi){return padL+plotW*(mi/(MONTHS.length-1));}
     function y(v){return padT+plotH*(1-Math.max(0,Math.min(100,v))/100);}
@@ -2585,7 +2449,7 @@ TREND_JS = """<script>
     var svg='<svg class="gp-trend-svg" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet">';
     // gridlines + y labels
     [0,25,50,75,100].forEach(function(v){
-      svg+='<line x1="'+padL+'" y1="'+y(v)+'" x2="'+(W-padR)+'" y2="'+y(v)+'" stroke="rgba(255,255,255,.08)" stroke-width="1"/>';
+      svg+='<line x1="'+padL+'" y1="'+y(v)+'" x2="'+(W-padR)+'" y2="'+y(v)+'" stroke="var(--mreza)" stroke-width="1"/>';
       svg+='<text x="'+(padL-6)+'" y="'+(y(v)+3)+'" text-anchor="end" font-size="9" fill="var(--muted)">'+v+'</text>';
     });
     // month labels
@@ -2599,7 +2463,7 @@ TREND_JS = """<script>
       drawLine(yr, PAST_COLORS[pastIdx%PAST_COLORS.length], 1.6, .75);
       pastIdx++;
     });
-    if(years.indexOf(curYear)!==-1) drawLine(curYear, "#f59e0b", 3, 1);
+    if(years.indexOf(curYear)!==-1) drawLine(curYear, "var(--t1)", 3, 1);
     svg+='</svg>';
 
     function drawLine(yr, color, width, opacity){
@@ -2620,7 +2484,7 @@ TREND_JS = """<script>
     var pastIdx2=0;
     years.forEach(function(yr){
       var isCur=(yr===curYear);
-      var col=isCur?"#f59e0b":PAST_COLORS[pastIdx2%PAST_COLORS.length];
+      var col=isCur?"var(--t1)":PAST_COLORS[pastIdx2%PAST_COLORS.length];
       if(!isCur)pastIdx2++;
       legend+='<span><i style="background:'+col+'"></i>'+yr+(isCur?' (letos)':'')+'</span>';
     });
@@ -2639,7 +2503,7 @@ TREND_JS = """<script>
         fmtDate(allBest.b.date)+'</b> — '+allBest.b.overall+'/100 ('+esc3(allBest.b.top||'')+')';
       if(thisBest&&allBest.yr!==curYear){
         bestHtml+='<br>🍄 Letošnji vrh do zdaj: <b>'+fmtDate(thisBest.date)+'</b> — '+thisBest.overall+
-          ' % ('+esc3(thisBest.top||'')+')';
+          '/100 ('+esc3(thisBest.top||'')+')';
       }
       bestHtml+='</div>';
     }
@@ -2673,12 +2537,13 @@ def paddle_head():
 
 
 # Status ramp tied to the forecast level — green (good) → amber (moderate) → red.
+# Vrne žeton barve pike iz okvir/okvir.css (oznaka v vrhu strani).
 # The level word is always shown alongside, so colour is never the sole signal.
 def level_color(pct):
-    if pct >= 55: return "#34d399"   # Dobro / Odlično
-    if pct >= 35: return "#f59e0b"   # Zmerno
-    if pct >= 18: return "#fb923c"   # Slabo
-    return "#f87171"                  # Zelo neugodno
+    if pct >= 55: return "--s0"   # Dobro / Odlično
+    if pct >= 35: return "--s1"   # Zmerno
+    if pct >= 18: return "--s2"   # Slabo
+    return "--s3"                  # Zelo neugodno
 
 # Same ramp as level_color, mapped to the .gp-pct-* badge classes (gp-forest
 # row disc) instead of an inline colour.
@@ -2688,6 +2553,16 @@ def level_class(pct):
     if pct >= 18: return "gp-pct-low"   # Slabo
     return "gp-pct-none"                 # Zelo neugodno
 
+# Teren za bralca (id v species_rules.yaml je brez strešic); isti zapis je v PAGE_JS in na zemljevidu (TERR_SL).
+TERR_SL = {"kisla": "kisla podlaga", "bazicna": "bazična podlaga", "vlazna": "vlažna podlaga"}
+TERR_SL_JS = _json_mod.dumps(TERR_SL, ensure_ascii=False)
+
+
+def teren_txt(terr, elev):
+    """»bazična podlaga · 900 m«; za območje brez zapisanega terena samo višina."""
+    return " · ".join(x for x in (TERR_SL.get(terr, ""), f"{elev} m" if elev is not None else "") if x)
+
+
 # Terrain accent colour + icon (also used for the terrain cards).
 # Earthy palette for this page — greens/browns, no blue (vlazna reads as
 # "moist riverbank" via a mossy teal-brown + the water-drop icon, not hue).
@@ -2696,19 +2571,6 @@ TERRAIN_STYLE = {
     "bazicna": ("#c17f3e", "⛰️"),
     "vlazna":  ("#5c8374", "💧"),
 }
-
-
-def gauge_svg(pct):
-    """Radial progress ring for the headline index."""
-    import math
-    r = 54
-    circ = 2 * math.pi * r
-    off = circ * (1 - max(0, min(100, pct)) / 100)
-    color = level_color(pct)
-    return (f'<svg viewBox="0 0 128 128" class="gp-ring" aria-hidden="true">'
-            f'<circle cx="64" cy="64" r="{r}" class="gp-ring-bg"/>'
-            f'<circle cx="64" cy="64" r="{r}" class="gp-ring-fg" stroke="{color}" '
-            f'stroke-dasharray="{circ:.1f}" stroke-dashoffset="{off:.1f}"/></svg>')
 
 
 # ── Dnevna zgodovina hero indeksa (za delto "od včeraj" + 7-dnevni sparkline) ─
@@ -2738,30 +2600,6 @@ def update_index_history(pct):
     with open(INDEX_HISTORY_PATH, "w", encoding="utf-8") as f:
         _json_mod.dump(hist, f, ensure_ascii=False, indent=0)
     return hist
-
-
-def hero_sparkline_svg(vals, color):
-    """Same tiny auto-scaling polyline as the client-side sparklineSvg() in
-    PAGE_JS (forest rows), server-rendered here because the free-tier hero
-    has no client fetch to hang a JS version off of."""
-    w, h, pad = 140, 32, 3
-    n = len(vals)
-    known = [v for v in vals if v is not None]
-    if not known:
-        return ""
-    lo, hi = min(known), max(known)
-    if hi == lo:
-        hi, lo = hi + 1, lo - 1
-    pts = []
-    for i, v in enumerate(vals):
-        if v is None:
-            continue
-        x = pad + (w - 2 * pad) * (0 if n == 1 else i / (n - 1))
-        y = h - pad - (h - 2 * pad) * ((v - lo) / (hi - lo))
-        pts.append(f"{x:.1f},{y:.1f}")
-    return (f'<svg viewBox="0 0 {w} {h}" class="gp-spark" preserveAspectRatio="none" aria-hidden="true">'
-            f'<polyline points="{" ".join(pts)}" fill="none" stroke="{color}" stroke-width="2" '
-            'stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
 
 def _tocke(n):
@@ -2794,23 +2632,44 @@ def fmt_updated(iso_utc):
     return f"{d.day}. {d.month}. {d.year} ob {d.hour}.{d.minute:02d}"
 
 
-def hero_trend_html(pct):
-    """Delta vs. yesterday + 7-day sparkline under the hero level line.
-    Empty string until there's at least 2 days of history — no fabricated
-    trend on day one."""
-    hist = update_index_history(pct)
-    if len(hist) < 2:
-        return ""
-    yesterday_iso = (TODAY - _dt.timedelta(days=1)).isoformat()
-    yesterday = next((h["index"] for h in hist if h["date"] == yesterday_iso), None)
-    delta_html = ""
-    if yesterday is not None:
-        delta_html = f'<span class="gp-hero-delta">{_delta_text(pct - yesterday)}</span>'
-    spark = hero_sparkline_svg([h["index"] for h in hist[-7:]], "#c17f3e")
-    spark_html = f'<span class="gp-hero-spark">{spark}</span>' if spark else ""
-    if not delta_html and not spark_html:
-        return ""
-    return f'<div class="gp-hero-trend">{delta_html}{spark_html}</div>'
+STOPNJE = (("Slabo", 18), ("Zmerno", 35), ("Dobro", 55), ("Odlično", 75))   # isti pragovi kot gm.level()
+
+
+def merilo_indeksa(pct):
+    return okvir.merilo(STOPNJE, pct, str(pct), vrh_=100, barve=(3, 2, 1, 0, 0))
+
+
+def potek_html(hist, dnevi):
+    """Indeks po dnevih v eni krivulji: zadnjih 14 izračunanih dni (indeks-zgodovina.json) in napoved iz iste napovedi
+    kot številka v vrhu. Manjkajoč dan prekine črto, nič se ne dopolni. Dve risbi: ozka kartica in široka."""
+    d0 = TODAY - _dt.timedelta(days=13)
+    prej = [((_dt.date.fromisoformat(h["date"]) - d0).days, h["index"]) for h in hist if d0 <= _dt.date.fromisoformat(h["date"]) <= TODAY]
+    naprej = [((_dt.date.fromisoformat(d["date"]) - d0).days, d["overall"]) for d in dnevi if _dt.date.fromisoformat(d["date"]) >= TODAY]
+    n = max([13] + [i for i, _ in naprej])
+    dan = lambda i: "{0.day}. {0.month}.".format(d0 + _dt.timedelta(days=i))  # noqa: E731
+
+    def crta(tocke, x, y):
+        out, pred = "", None
+        for i, v in tocke:
+            out += f'{"L" if pred is not None and i - pred == 1 else "M"}{x(i):.1f} {y(v):.1f}'
+            pred = i
+        return out
+
+    def risba(w, h, cls):
+        l, r, t, b = 30, 12, 26, 26
+        x = lambda i: l + (w - l - r) * i / n  # noqa: E731
+        y = lambda v: t + (h - t - b) * (1 - v / 100)  # noqa: E731
+        s = "".join(f'<path d="M{l} {y(v):.1f}H{w - r}" stroke="var(--mreza)"/><text x="{l - 6}" y="{y(v) + 4:.1f}" text-anchor="end">{v}</text>' for v in (0, 25, 50, 75, 100))
+        s += f'<path d="M{x(13):.1f} {t - 6}V{h - b}" stroke="var(--proga)"/><text class="zdaj" x="{x(13):.1f}" y="{t - 12}" text-anchor="middle">danes</text>'
+        oznake = [0, 7, n] if n - 13 >= 3 else [0, 7]
+        s += "".join(f'<text x="{x(i):.1f}" y="{h - 7}" text-anchor="{"start" if i == 0 else "end" if i == n else "middle"}">{dan(i)}</text>' for i in oznake)
+        s += f'<path class="nap" d="{crta(naprej, x, y)}"/><path class="mer" d="{crta(prej, x, y)}"/>'
+        s += "".join(f'<circle cx="{x(i):.1f}" cy="{y(v):.1f}" r="{5 if i == 13 else 2.6}"/>' for i, v in prej)
+        return f'<svg class="gp-potek {cls}" viewBox="0 0 {w} {h}" role="img" aria-label="{opis}">{s}</svg>'
+
+    opis = ("Gobarski indeks po dnevih: " + ", ".join(f"{dan(i)} {v}" for i, v in prej)
+            + ("; napoved: " + ", ".join(f"{dan(i)} {v}" for i, v in naprej if i > 13) if len(naprej) > 1 else ""))
+    return risba(340, 216, "ok-tel") + risba(600, 300, "ok-pc")
 
 
 # ── Pregled zmožnosti (mreža .gp-feat pod junaško kartico) ──────────────────
@@ -3080,8 +2939,8 @@ def feature_cards_html(counts):
                  if PREMIUM_FREE_LAUNCH else '')
     return ('  <h2 class="gp-h2" id="zmoznosti">Orodja za gobarje</h2>\n'
             '  <p class="archive-intro">Zemljevid, baza vrst, dnevnik in drugo — vsaka kartica pelje naravnost na '
-            f'svojo stran ali razdelek.{free_note}</p>\n' + "\n".join(groups) +
-            f'\n  <p class="gp-feat-more">Več: {more_html}</p>')
+            f'svojo stran ali razdelek.{free_note}</p>\n  <div class="gp-feat-sk">\n' + "\n".join(groups) +
+            f'\n  </div>\n  <p class="gp-feat-more">Več: {more_html}</p>')
 
 
 # ── Lepljiva navigacija po razdelkih (samo sidra, brez JS) ───────────────────
@@ -3129,7 +2988,7 @@ def top_species_html(premium, total_species):
             f'<span class="lvl">{_esc(gm.level(sp["index"]))}</span></span></a>')
     body = ('    <div class="gp-top-sp-list">\n' + "\n".join(cards) + '\n    </div>' if cards else
             '    <p class="gp-hero-sub">Danes v Rečici ob Savinji nobena vrsta nima ugodnih pogojev.</p>')
-    return ('  <div class="gp-top-species" id="vrste">\n'
+    return ('  <div class="ok-k v1 ok-2 gp-top-species" id="vrste">\n'
             '    <h2 class="gp-h2">Najbolj obetavne vrste danes</h2>\n'
             f'    <p class="gp-hero-sub">Rečica ob Savinji · indeks po vrstah, od 0 do 100.</p>\n{body}\n'
             f'    <a class="gp-cta alt" href="/gobarska-napoved/baza-vrst/">Vse vrste v bazi ({total_species}) →</a>\n'
@@ -3190,22 +3049,12 @@ def bottom_nav_html(active_slug):
     return '  <nav class="gp-bottomnav" aria-label="Glavna navigacija">\n' + "\n".join(rows) + "\n  </nav>"
 
 
-def top_bar_html(title, back_href):
-    """Mobile Top App Bar (Material 3 "small" variant) — new, page-scoped
-    chrome (see .gp-topbar), not a rework of the shared .site-head. Hub page
-    gets a brand mark instead of a back arrow; the 5 subpages get a 1-tap
-    way back up to the hub."""
-    left = (f'<a class="gp-topbar-back" href="{back_href}" aria-label="Nazaj">‹</a>' if back_href
-            else '<span class="gp-topbar-back gp-topbar-brand" aria-hidden="true">🍄</span>')
-    return (f'  <div class="gp-topbar">{left}'
-            f'<span class="gp-topbar-title">{_esc(title)}</span>'
-            f'<a class="gp-topbar-action" href="/gobarska-napoved/#premium" aria-label="AI prepoznava gobe">🔍</a></div>')
-
-
 def subpage_shell(slug, title, desc, crumb_label, inner_html, extra_js="", parent=None, extra_schema="",
-                  brand=None):
+                  brand=None, ozko=False, vrh=None):
     """Shared chrome for the gobarska-napoved/<slug>/ reference subpages —
     same header/footer/brand/back-link as the main page, own URL + meta.
+
+    `ozko` je besedilna stran v berljivem stolpcu; `vrh` (levo, desno) je vrh z veliko številko (okvir.vrh_dela).
 
     `parent` je (naslov, pot, tožilnik) vmesne strani; strani po kategorijah
     pod /baza-vrst/ so eno raven globlje in morajo to pokazati v drobtinicah in
@@ -3223,18 +3072,17 @@ def subpage_shell(slug, title, desc, crumb_label, inner_html, extra_js="", paren
         seo.crumbs_schema(crumbs),
     ] + ([extra_schema] if extra_schema else []))
     head_extras = schema + "\n" + GOBE_PWA_HEAD + "\n" + PAGE_CSS + ("\n" + brand["head"] if brand else "")
-    body = f'''{brand["swap"] if brand else BRAND_SWAP}
-{top_bar_html(crumb_label, back_href)}
-{seo.crumbs_html(crumbs)}
-{seo.stn_badge()}
-  <h1 class="page-title">{title}</h1>
+    drob = seo.crumbs_html(crumbs).strip()
+    glava = okvir.vrh_dela(drob, title, *vrh, razred="kratek") if vrh else okvir.vrh(drob, title)
+    body = f'''{glava}
 {inner_html}
   <a class="back-link" href="{back_href}">← Nazaj na {_esc(back_label)}</a>
 {bottom_nav_html(slug)}
 {extra_js}'''
     html = seo.page_shell(f"{title} — Gobarska napoved", desc, url, head_extras, body,
-                           og_image=brand["og"] if brand else f"{seo.SITE}/og/gobarska-napoved.jpg")
-    seo.write_page(f"gobarska-napoved/{slug}/index.html", html, force=True)
+                           og_image=brand["og"] if brand else f"{seo.SITE}/og/gobarska-napoved.jpg",
+                           okvir="", ozko=ozko, znamka="gobe")
+    seo.write_page(f"gobarska-napoved/{slug}/index.html", ikone_v_html(html), force=True)
     return url
 
 
@@ -3335,13 +3183,9 @@ VALOVI_BRAND_CSS = """<link rel="icon" type="image/svg+xml" href="/gobarska-napo
 <meta name="theme-color" content="#07110c">
 <style>
 /* Aplikacijski mobilni videz: steklene površine, veliki dotični elementi, hitri izbirniki namesto obrazca. */
-body{--blue:#3fcf8e;--cyan:#a78bfa;--muted:#93a89a;--bg:#07110c;--card-bg:#0e1a13;--text:#eef6f0;
+body{--e-razkrojevalka:#2dd4bf;--e-lesna:#d69a5c;--e-mikorizna:#b09bfb;   /* barve skupin kot besedilo; svetle so v okvir/gobe.css */
   --pv-surf:rgba(255,255,255,.045);--pv-bd:rgba(255,255,255,.09);--pv-acc:#3fcf8e;--pv-acc2:#22a06b;
-  --stn-bg:rgba(63,207,142,.14);--stn-border:rgba(63,207,142,.4);
-  --blob-1:rgba(63,207,142,.16);--blob-2:rgba(111,174,85,.08);--blob-3:rgba(167,139,250,.07);--blob-4:rgba(63,207,142,.06)}
-body .crumbs,body .stn-badge{display:none}
-@media(max-width:700px){body .site-head{display:none}}
-.page-title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  }
 .gp-val-card{max-width:640px;margin:0 auto;background:none;border:0;box-shadow:none;padding:0 0 2rem;color-scheme:dark}
 .gp-val-card .gp-val-suggest{color:var(--muted)}
 
@@ -3359,7 +3203,6 @@ body .crumbs,body .stn-badge{display:none}
 .gp-pv-s{font-size:.9rem;color:var(--muted);margin:0}
 .gp-pv-chips{display:flex;gap:.4rem;flex-wrap:wrap;max-width:640px;margin:0 auto 1.1rem}
 .gp-pv-chip{display:inline-flex;align-items:center;gap:.3rem;font-size:.78rem;font-weight:700;padding:.4rem .75rem;border-radius:999px}
-.post-meta{max-width:640px;margin:0 auto 1rem!important;color:var(--muted)}
 
 /* ── koraki ── */
 .gp-vstep{display:flex;align-items:center;gap:.6rem;font-size:1.05rem;font-weight:800;letter-spacing:-.01em;margin:1.7rem 0 .75rem;color:var(--text);text-transform:none}
@@ -3513,12 +3356,6 @@ body .crumbs,body .stn-badge{display:none}
 </style>"""
 VALOVI_BRAND = {
     "head": VALOVI_BRAND_CSS,
-    "swap": '''<script>(function(){
-  var img=document.querySelector(".site-head .brand-logo");
-  var nm=document.querySelector(".site-head .brand-name");
-  if(img){img.src="/gobarska-napoved/valovi/logo-valovi.svg";img.alt="Gobji valovi";}
-  if(nm){nm.innerHTML="Gobji<em>valovi</em>";}
-})();</script>''',
     "og": "https://meteorec.si/og/valovi.jpg",
 }
 _VI_OPEN = ('<svg class="gp-val-ico" viewBox="0 0 24 24" width="{s}" height="{s}" fill="none" stroke="currentColor" '
@@ -4394,16 +4231,16 @@ VALOVI_JS = r"""(function(){
       var head = document.createElement('div'); head.className = 'gp-val-head';
       var title = document.createElement('span'); title.className = 'gp-val-title';
       title.style.opacity = tone === 'on' ? '1' : '.7';
-      title.innerHTML = '<span style="color:' + g.color + '">' + ICONS[g.eco] + '</span>';
+      title.innerHTML = '<span style="color:var(--e-' + g.eco + ')">' + ICONS[g.eco] + '</span>';
       title.appendChild(document.createTextNode(g.name));
       var badge = document.createElement('span'); badge.className = 'gp-val-status';
-      if (tone === 'on') { badge.style.background = g.color + '26'; badge.style.color = g.color; }
-      else { badge.style.background = 'rgba(255,255,255,.05)'; badge.style.color = 'var(--muted)'; }
+      if (tone === 'on') { badge.style.background = g.color + '26'; badge.style.color = 'var(--e-' + g.eco + ')'; }
+      else { badge.style.background = 'var(--ploskev)'; badge.style.color = 'var(--muted)'; }
       badge.innerHTML = ICONS[tone === 'on' ? 'ok' : tone === 'past' ? 'mimo' : 'cas'];
       badge.appendChild(document.createTextNode(tone === 'on' ? 'V časovnem oknu' : tone === 'past' ? 'Okno je mimo' : 'Pred oknom · čez ' + dni(x.st.start - T)));
       badge.setAttribute('role', 'status');
       head.appendChild(title); head.appendChild(badge); body.appendChild(head);
-      var big = document.createElement('div'); big.className = 'gp-val-big'; big.style.color = g.color;
+      var big = document.createElement('div'); big.className = 'gp-val-big'; big.style.color = 'var(--e-' + g.eco + ')';
       big.textContent = spanTextLong(x.wins);
       body.appendChild(big);
       body.appendChild(windowBar(x, T, g));
@@ -4596,7 +4433,7 @@ def valovi_widget_html():
         width = round((hi - lo) / VALOVI_MAXDAY * 100, 1)
         rows.append(
             f'      <div class="gp-val-row">\n'
-            f'        <div class="gp-val-name"><span style="color:{color}">{_vi(eco, 20)}</span>{_esc(name)}<small>{lo}–{hi} dni</small></div>\n'
+            f'        <div class="gp-val-name"><span style="color:var(--e-{eco})">{_vi(eco, 20)}</span>{_esc(name)}<small>{lo}–{hi} dni</small></div>\n'
             f'        <div class="gp-val-track"><div class="gp-val-range" data-eco="{eco}" '
             f'style="left:{left}%;width:{width}%;background:{color}"></div>'
             f'<div class="gp-val-play" id="gvalPlay-{eco}" hidden></div></div>\n'
@@ -4660,7 +4497,7 @@ def valovi_widget_html():
     measured_btn = (
         '      <button type="button" id="gvalMeasured" class="gp-val-clear">' + _vi('dez', 18) + '<span id="gvalMeasLab">Uporabi izmerjeni dež</span></button>\n')
     return (
-        '  <div class="gp-val-card">\n'
+        '  <div class="gp-val-card">\n  <div class="gp-val-stolp">\n'
         '    <div class="gp-vlab">Območje</div>\n'
         '    <div class="gp-val-sel"><select id="gvalLoc" aria-label="Območje v Sloveniji"></select></div>\n'
         '    <div class="gp-val-inrow"><button type="button" id="gvalGeo" class="gp-val-clear">' + _vi('plus', 18) + 'Najbližje območje</button></div>\n'
@@ -4691,7 +4528,7 @@ def valovi_widget_html():
         '    <div class="gp-val-fc" id="gvalFcStrip" aria-live="polite"></div>\n'
         '    <button type="button" id="gvalCalc" class="gp-val-calc">Izračunaj gobje valove</button>\n'
         '    <p class="gp-val-suggest" style="text-align:center;margin:0">Rezultat se posodablja sproti ob vsaki spremembi.</p>\n'
-        '    <p class="gp-val-hint" id="gvalHint"></p>\n'
+        '    <p class="gp-val-hint" id="gvalHint"></p>\n  </div>\n  <div class="gp-val-stolp">\n'
         '    <div class="gp-vstep"><b>3</b>Rezultat</div>\n'
         '    <p class="gp-val-result" id="gvalResult" aria-live="polite"></p>\n'
         '    <div class="gp-val-state" id="gvalStatePanel"></div>\n'
@@ -4703,7 +4540,7 @@ def valovi_widget_html():
         f'      <div class="gp-val-axis" id="gvalAxis">{axis}</div>\n'
         '      <div class="gp-val-bands">\n' + "\n".join(rows) + '\n      </div>\n'
         '      <p class="gp-val-legend">Barvni trak je okno po modelu za vsak vnesen dež, modra pika je dan dežja, '
-        'bela črta je <strong>danes</strong>. Brez vnosa je os v dneh po prvem dežju.</p>\n'
+        'navpična črta je <strong>danes</strong>. Brez vnosa je os v dneh po prvem dežju.</p>\n'
         '    </details>\n'
         '    <details class="gp-val-why"><summary>' + _vi('info', 20) + 'Kako deluje model?</summary>'
         '<p class="gp-val-tnote" style="margin-top:0">Isti dež ne prebudi vseh gob hkrati. Razkrojevalke stelje, lesne in '
@@ -4732,7 +4569,7 @@ def valovi_widget_html():
         '      <p class="gp-val-suggest" id="gvalShareMsg" aria-live="polite"></p>\n'
         '      <div id="gvalCompare"></div>\n'
         '    </details>\n'
-        '  </div>\n' + js)
+        '  </div></div>\n' + js)
 
 
 def _fmt_mm(mm):
@@ -4751,7 +4588,7 @@ def build_valovi_page():
     vezana objava (glej blog/trije-vali-gob-po-dezju-0911.html), ampak trajno
     orodje v slogu MeteoGobarja (isti vzorec kot koledar/trend)."""
     chips = "".join(
-        f'<span class="gp-pv-chip" style="background:{g["color"]}26;color:{g["color"]}">{_vi(g["eco"], 16)}'
+        f'<span class="gp-pv-chip" style="background:{g["color"]}26;color:var(--e-{g["eco"]})">{_vi(g["eco"], 16)}'
         f'{_esc(VALOVI_SHORT[g["eco"]])} · {g["min"]}–{g["max"]} dni</span>' for g in _valovi_groups())
     body = ('''  <header class="gp-pv-hero">
     <img src="/gobarska-napoved/valovi/logo-valovi.svg" width="74" height="74" alt="Logotip Gobji valovi">
@@ -4770,15 +4607,15 @@ def build_valovi_page():
         "Kalkulator rasti", body, brand=VALOVI_BRAND)
 
 
-BAZA_INTRO = (
+BAZA_UVOD = ('  <p class="post-meta">Referenčni pregled gob doline z oznako užitnosti in ključno razliko do nevarnih '
+             'dvojnic. <strong>Nikoli ne uživaj gobe, ki je ne poznaš 100 %.</strong></p>\n')
+BAZA_O_BAZI = (
     '''  <figure class="gp-banner">
     <img src="/gobarska-napoved/img/foto/megla-jutro-banner.jpg" loading="lazy" width="1400" height="600"
       alt="Jutranja megla nad gozdovi Zgornje Savinjske doline">
     <figcaption>📷 Avtorski posnetek — jutranja inverzija nad gozdovi doline</figcaption>
   </figure>
 '''
-    '  <p class="post-meta">Referenčni pregled gob doline z oznako užitnosti in ključno razliko do nevarnih '
-    'dvojnic. <strong>Nikoli ne uživaj gobe, ki je ne poznaš 100 %.</strong></p>\n'
     '  <p class="post-meta">Jedro baze je zbrano na terenu v Zgornji Savinjski dolini. Vrste z oznako '
     '<em>◌ ni terensko preverjeno</em> so dodane iz razširjenega seznama — izbrane so po dejanskih '
     'zapisih o pojavljanju v Sloveniji (GBIF), njihovi opisi pa so povzeti po literaturi in v dolini '
@@ -4859,8 +4696,9 @@ def build_baza_vrst_pages(species, vrste_credits_html):
         faq_html = ("\n  <h2>Pogosta vprašanja</h2>\n  <div class=\"faq\">\n" + "\n".join(
             f'    <details><summary>{_esc(q)}</summary><p>{_esc(a)}</p></details>' for q, a in qa
         ) + "\n  </div>\n") if qa else ""
-        body = BAZA_INTRO + kratko + guide + species_section_html(subset, species, current=path) + \
-            faq_html + ("\n" + vrste_credits_html if not path else "")
+        # iskanje in kartice so takoj pod uvodom; opis baze s fotografijo je za njimi
+        body = BAZA_UVOD + kratko + guide + species_section_html(subset, species, current=path) + "\n" + BAZA_O_BAZI + \
+            faq_html +("\n" + vrste_credits_html if not path else "")
         subpage_shell(slug, title, desc_t.format(n=len(subset)),
                       "Baza vrst" if not path else label, body, extra_js=SP_JS,
                       parent=None if not path else
@@ -4871,17 +4709,17 @@ def build_baza_vrst_pages(species, vrste_credits_html):
 
 
 def build_dvojnice_page(vs_html, vs_count, credits_html):
-    body = ('''  <figure class="gp-photo-card">
-    <img src="/gobarska-napoved/img/foto/sluzavka-portret.webp" fetchpriority="high" width="640" height="853"
+    foto = '''  <figure class="gp-photo-card">
+    <img src="/gobarska-napoved/img/foto/sluzavka-portret.webp" loading="lazy" width="640" height="853"
       alt="Avtorski makro posnetek sluzavke v gozdu">
     <figcaption>📷 Avtorski makro posnetek — tudi navidez podobne gobe znajo biti povsem različne vrste</figcaption>
   </figure>
 '''
-            '  <p class="post-meta">Užitna vrsta ob vrsti, s katero jo je mogoče zamenjati, s ključno razliko za '
+    body = ('  <p class="post-meta">Užitna vrsta ob vrsti, s katero jo je mogoče zamenjati, s ključno razliko za '
             'varno ločevanje. Dvojnica je pri večini parov strupena ali neužitna, ponekod pa prav tako užitna — '
             'oznaka pri njej pove, za kaj gre. <strong>Ob dvomu gobe nikoli ne uživaj.</strong></p>\n'
             + '  <p class="archive-intro">👉 <a href="/gobarska-napoved/strupene-gobe/">Vodnik po smrtno strupenih '
-            'gobah</a></p>\n' + vs_html + "\n" + credits_html)
+            'gobah</a></p>\n' + vs_html + "\n" + foto + credits_html)
     return subpage_shell(
         "dvojnice", "Nevarne dvojnice gob — primerjava s fotografijami",
         f"{vs_count} primerjav užitnih vrst z nevarnimi dvojnicami, s fotografijami in ključno razliko za varno "
@@ -4944,7 +4782,7 @@ def build_strupene_page(species):
             swap_html = f'<div class="gp-sp-dbl"><b>Opomba:</b> {_esc(s["doubles"])}</div>'
         else:
             swap_html = ""
-        now = ' <span class="gp-sp-season" style="color:#f87171">● zdaj v sezoni</span>' \
+        now = ' <span class="gp-sp-season" style="color:var(--t3)">● zdaj v sezoni</span>' \
             if now_m in season_months(s) else ""
         cards.append(f'''    <div class="gp-sp-card">
       <div class="gp-sp-top e-death{"" if has_photo else " ph"}">{img}<span class="gp-sp-emoji">☠️</span></div>
@@ -5129,20 +4967,23 @@ def opazovanje_section_html(indexed, area_names):
 def build_danes_page(forests_html, free, indexed, area_names):
     """Dnevni indeks po nabiralnih območjih — brezplačno jedro napovedi.
     Ker ta stran nosi vsakodnevno sveže število, je v sitemapu daily."""
-    body = (opazovanje_section_html(indexed, area_names)
+    levo = (f'<p class="gp-kaj">Rečica ob Savinji, {TODAY.day}. {TODAY.month}. {TODAY.year}</p>'
+            + okvir.velika_html((free["index"], "/100"), [(_esc(free["level"]), level_color(free["index"]))]))
+    desno = ('<p class="ok-odg">Indeks je ocena ugodnosti pogojev za rast, ne obljuba najdbe — gozd ima vedno zadnjo besedo.</p>'
+             + merilo_indeksa(free["index"])
+             + '<div class="gp-dej"><a class="prvi" href="#opazovanja">Dodaj opažanje</a><a href="/gobarska-napoved/zemljevid/">Zemljevid</a></div>')
+    body = ('  <div class="gp-danes">\n  <section aria-labelledby="gp-seznam"><h2 class="gp-h2" id="gp-seznam">Vsa območja, od najboljšega</h2>\n'
+            + forests_html
             + '\n  <p class="post-meta">Gobarski indeks za nabiralna območja Zgornje Savinjske doline za '
-            f'{TODAY.isoformat()}. Izračunan je iz vlage in temperature tal, kumulativnih padavin '
+            f'{TODAY.day}. {TODAY.month}. {TODAY.year}. Izračunan je iz vlage in temperature tal, kumulativnih padavin '
             '(lokalno iz postaje IREICA1), zračne vlage in nočne ohladitve — po vrstah in po geologiji '
-            'terena.</p>\n'
-            f'  <p class="archive-intro">Danes v Rečici ob Savinji: <strong>{free["index"]}/100 · '
-            f'{_esc(free["level"])}</strong>. Indeks je ocena ugodnosti pogojev za rast, ne obljuba '
-            'najdbe — gozd ima vedno zadnjo besedo.</p>\n'
-            + forests_html)
+            'terena.</p></section>\n'
+            + opazovanje_section_html(indexed, area_names) + '\n  </div>')
     return subpage_shell(
         "danes", "Danes po gozdovih — gobarski indeks po območjih",
         "Gobarski indeks po nabiralnih območjih Zgornje Savinjske doline za današnji dan — Golte, Menina, "
         "Smrekovec, Dleskovška planota in okolica.",
-        "Danes po gozdovih", body, extra_js=DANES_JS + OPZ_JS)
+        "Danes po gozdovih", body, extra_js=DANES_JS + OPZ_JS, vrh=(levo, desno))
 
 
 def build_tereni_page(terrain_html):
@@ -5161,14 +5002,14 @@ def build_tereni_page(terrain_html):
 NASVETI_HTML = '''  <p class="post-meta">Kratek povzetek pravil in navad, ki jih velja poznati, preden greš
   po gobe v Zgornji Savinjski dolini.</p>
   <div class="card" style="margin:1rem 0">
-    <div style="font-size:.9rem;color:var(--muted);line-height:1.9">
-      ⚖️ Do <b>2 kg gob na osebo na dan</b> (Uredba o varstvu samoniklih gliv).<br>
-      🧺 Gobe nosi v zračni košari, ne v vrečki — trosi se tako raznašajo.<br>
-      🔪 Gobo izvij ali odreži pri dnu in mesto rahlo prekrij.<br>
-      ☠️ <b>Nikoli ne uživaj gobe, ki je ne poznaš 100 %.</b> Ob dvomu vprašaj gobarsko društvo ali mikologa.<br>
-      🔒 Nekatera območja doline (npr. Logarska dolina) so zavarovana — pred nabiranjem preveri veljavne
-      omejitve na kraju samem, saj zavarovan status sam po sebi še ne pomeni splošne prepovedi nabiranja.
-    </div>
+    <ul class="gp-list">
+      <li>⚖️<span>Do <b>2 kg gob na osebo na dan</b> (Uredba o varstvu samoniklih gliv).</span></li>
+      <li>🧺<span>Gobe nosi v zračni košari, ne v vrečki — trosi se tako raznašajo.</span></li>
+      <li>🔪<span>Gobo izvij ali odreži pri dnu in mesto rahlo prekrij.</span></li>
+      <li>☠️<span><b>Nikoli ne uživaj gobe, ki je ne poznaš 100 %.</b> Ob dvomu vprašaj gobarsko društvo ali mikologa.</span></li>
+      <li>🔒<span>Nekatera območja doline (npr. Logarska dolina) so zavarovana — pred nabiranjem preveri veljavne
+      omejitve na kraju samem, saj zavarovan status sam po sebi še ne pomeni splošne prepovedi nabiranja.</span></li>
+    </ul>
     <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem">
       <a href="https://www.gobe.si/" target="_blank" rel="noopener" class="mtn-avk-link">🍄 Gobe.si</a>
       <a href="https://www.gobe-zveza.si/" target="_blank" rel="noopener" class="mtn-avk-link">🇸🇮 Mikološka zveza Slovenije</a>
@@ -5187,7 +5028,7 @@ def build_nasveti_page():
         "nasveti", "Nabiranje gob — nasveti in pravila",
         "Koliko gob smeš nabrati na dan, kje so zavarovana območja, kako gobe nositi in kam po pomoč ob "
         "sumu zastrupitve.",
-        "Nasveti in pravila", NASVETI_HTML)
+        "Nasveti in pravila", NASVETI_HTML, ozko=True)
 
 
 METODOLOGIJA_HTML = '''  <p class="post-meta">Kaj gobarski indeks pomeni, iz česa je izračunan in kje so njegove meje —
@@ -5242,7 +5083,7 @@ def build_metodologija_page():
         "metodologija", "Kako deluje gobarski indeks",
         "Kaj pomeni gobarski indeks 0–100, kateri podatki ga sestavljajo, kako model upošteva rastni zamik "
         "vrst in geologijo terena — ter kje so njegove meje.",
-        "Kako deluje model", METODOLOGIJA_HTML)
+        "Kako deluje model", METODOLOGIJA_HTML, ozko=True)
 
 
 def build_dnevnik_page(diary_html):
@@ -5410,7 +5251,7 @@ def build_zemljevid_page(premium, rules):
                 f'''    <div class="gp-forest">
       <div class="gp-forest-info">
         <span class="gp-forest-nm">{_esc(p["name"])}</span>
-        <span class="gp-terr">{_esc(p["terrain"] or "")} · {p["elev"]} m</span>
+        <span class="gp-terr">{teren_txt(p["terrain"], p["elev"])}</span>
       </div>
       <div class="gp-forest-pct {level_class(p["idx"])}"><span class="n">{p["idx"]}/100</span><span class="lvl">{_esc(p["lvl"])}</span></div>
     </div>''')
@@ -5434,12 +5275,7 @@ def build_zemljevid_page(premium, rules):
         for name, color in dict(ZGS_SPECIES_GROUPS.values()).items()
     )
 
-    inner = f'''  <figure class="gp-photo-card">
-    <img src="/gobarska-napoved/img/foto/gozdna-pot-dron.jpg" loading="lazy" width="640" height="853"
-      alt="Dronski posnetek gozdne poti v Zgornji Savinjski dolini">
-    <figcaption>📷 Avtorski dronski posnetek — gozdna pot skozi eno od nabiralnih območij</figcaption>
-  </figure>
-  <p class="post-meta">Vseh {pick_count} nabiralnih območij Zgornje Savinjske doline na eni karti,
+    inner = f'''  <p class="post-meta">Vseh {pick_count} nabiralnih območij Zgornje Savinjske doline na eni karti,
   obarvanih po <strong>današnjem gobarskem indeksu</strong>. Klikni oznako za podrobnosti. Zavarovana območja
   so označena posebej — pred nabiranjem preveri veljavne omejitve na kraju samem. Oznake so
   <strong>širša območja</strong>, ne točne najdbe.</p>
@@ -5472,12 +5308,18 @@ def build_zemljevid_page(premium, rules):
   contributors.
   Sestava sestojev: <a href="https://www.zgs.si/" target="_blank" rel="noopener">© Zavod za gozdove Slovenije</a>.
   Leaflet se naloži šele ob kliku (s storitve unpkg.com).</p>
-{fallback_html}'''
+{fallback_html}
+  <figure class="gp-photo-card">
+    <img src="/gobarska-napoved/img/foto/gozdna-pot-dron.jpg" loading="lazy" width="640" height="853"
+      alt="Dronski posnetek gozdne poti v Zgornji Savinjski dolini">
+    <figcaption>📷 Avtorski dronski posnetek — gozdna pot skozi eno od nabiralnih območij</figcaption>
+  </figure>'''
 
     map_js = '''<script>
 (function(){
   var PTS=''' + data_js + ''';
   var SESTOJI=''' + sestoji_js + ''';
+  var TERR_SL=''' + TERR_SL_JS + ''';
   var DAYS=''' + days_js + ''';
   var API="''' + WORKER_BASE + '''";
   var hint=document.getElementById("gp-map-hint");
@@ -5489,6 +5331,8 @@ def build_zemljevid_page(premium, rules):
     if(v==null)return"#a78bfa";
     if(v>=55)return"#34d399";if(v>=35)return"#f59e0b";if(v>=18)return"#fb923c";return"#f87171";
   }
+  // v oblačku je barva besedilo, zato žeton teme; oznake na karti (podlaga OSM je vedno svetla) ostanejo hex
+  function levelText(v){return"var(--t"+(v>=55?0:v>=35?1:v>=18?2:3)+")";}
   function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
   function loadCss(href){var l=document.createElement("link");l.rel="stylesheet";l.href=href;document.head.appendChild(l);}
   function loadScript(src){return new Promise(function(res,rej){var s=document.createElement("script");s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
@@ -5525,13 +5369,13 @@ def build_zemljevid_page(premium, rules):
   }
   function popupHtml(p){
     var h='<div class="gp-map-pop"><b>'+esc(p.name)+'</b><br>';
-    h+='<span class="terr">'+esc(p.terrain||"")+(p.elev?" · "+p.elev+" m":"")+'</span>';
+    h+='<span class="terr">'+[TERR_SL[p.terrain],p.elev?p.elev+" m":""].filter(Boolean).join(" · ")+'</span>';
     if(p.prot){
-      h+='<div class="sp" style="color:#c4b5fd;margin-top:.35rem">🔒 Zavarovano območje — preveri aktualne '+
+      h+='<div class="sp" style="color:var(--purple);margin-top:.35rem">🔒 Zavarovano območje — preveri aktualne '+
         'omejitve nabiranja na kraju samem</div>';
     }else{
       var di=p.ds&&p.ds[curDay]?p.ds[curDay]:[p.idx,p.lvl];
-      h+='<div style="margin-top:.35rem"><span class="idx" style="color:'+levelColor(di[0])+'">'+di[0]+' / 100</span> · '+esc(di[1])+' · '+dayLabel(curDay)+'</div>';
+      h+='<div style="margin-top:.35rem"><span class="idx" style="color:'+levelText(di[0])+'">'+di[0]+' / 100</span> · '+esc(di[1])+' · '+dayLabel(curDay)+'</div>';
       if(curDay===0&&p.sp&&p.sp.length){
         h+='<ul class="sp-list">'+p.sp.map(function(s){
           return'<li>🍄 '+esc(s.n)+' <span class="sp-pct">'+s.i+'/100</span></li>';
@@ -5673,11 +5517,11 @@ def mini_map_preview_html(premium):
             f'    <a class="gp-forest gp-mmap-card" href="/gobarska-napoved/zemljevid/?loc={urllib.parse.quote(loc["name"])}">'
             f'<div class="gp-forest-info">'
             f'<span class="gp-forest-nm">{t_icon} {_esc(loc["name"])}</span>'
-            f'<span class="gp-terr">{terr} · {loc["elev_m"]} m</span>'
+            f'<span class="gp-terr">{teren_txt(terr, loc["elev_m"])}</span>'
             f'<span class="gp-forest-sp">{top_ic}{_esc(top_nm)}</span></div>'
             f'<div class="gp-forest-pct {level_class(o["overall"])}">'
             f'<span class="n">{o["overall"]}/100</span><span class="lvl">{o["level"]}</span></div></a>')
-    return ('  <div class="gp-mini-map" id="obmocja">\n'
+    return ('  <div class="ok-k v1 ok-2 gp-mini-map" id="obmocja">\n'
             '    <h2 class="gp-h2">Najboljša območja danes</h2>\n'
             '    <p class="gp-hero-sub">Tri območja z najvišjim indeksom. Klik odpre zemljevid.</p>\n'
             '    <div class="gp-forests">\n' + "\n".join(chips) + '\n    </div>\n'
@@ -5742,7 +5586,7 @@ GOBE_ALARM_HTML = """
     function draw(){
       var rules=load();list.innerHTML="";
       rules.forEach(function(r,i){
-        var li=document.createElement("li");li.style.cssText="display:flex;gap:.6rem;align-items:center;justify-content:space-between;padding:.45rem 0;border-top:1px solid rgba(255,255,255,.08)";
+        var li=document.createElement("li");li.style.cssText="display:flex;gap:.6rem;align-items:center;justify-content:space-between;padding:.45rem 0;border-top:1px solid var(--card-border)";
         var t=document.createElement("span");t.textContent=spName(r.species_id)+" · "+r.location+" · od "+r.threshold;
         var b=document.createElement("button");b.type="button";b.className="gp-chip-action";b.textContent="Izbriši";b.setAttribute("aria-label","Izbriši alarm: "+t.textContent);
         b.addEventListener("click",function(){var x=load();x.splice(i,1);sync(x,"Alarm izbrisan.");});
@@ -5817,7 +5661,7 @@ def picker_section_html(picker, total_species, total_locations):
     data_json = _json_mod.dumps(picker, ensure_ascii=False, separators=(",", ":"))
 
     return f'''  <div class="gp-picker" id="gp-picker">
-    <h2 class="gp-h2" id="izbirnik" style="margin-top:1.5rem">Napoved za 7 dni: vrsta, dan, območje</h2>
+    <h2 class="gp-h2" id="izbirnik">Napoved za 7 dni: vrsta, dan, območje</h2>
     <p class="gp-hero-sub">{len(picker["species"])} najpogostejših vrst za naslednjih {len(picker["days"])} dni in
     {len(picker["locations"])} osrednjih območij doline — brez prijave.</p>
     <div class="gp-picker-row">
@@ -5978,69 +5822,52 @@ def build_body(rules, premium, free):
     # mirna vrstica povezav, ne gumbi. id-ji gp-share-btn / gp-share-msg ostanejo
     # (PAGE_JS jih bere).
     updated = fmt_updated(free["generated"])
-    fresh_html = (f'<div class="gp-hero-fresh" id="gp-hero-fresh" data-generated="{_esc(free["generated"])}">'
-                  f'Posodobljeno: <time datetime="{_esc(free["generated"])}">{updated}</time></div>'
+    fresh_html = (f'<span id="gp-hero-fresh" data-generated="{_esc(free["generated"])}">'
+                  f'Posodobljeno: <time datetime="{_esc(free["generated"])}">{updated}</time></span>'
                   if updated else "")
     if PREMIUM_FREE_LAUNCH:
-        shortcut_fc = ('<a class="gp-shortcut" href="#premium"><span class="gp-shortcut-ic" aria-hidden="true">'
-                       f'{_FI_7DNI}</span><span>7-dnevna napoved</span></a>')
-        access_note = ('<p class="gp-hero-access">Napoved po vrstah in prepoznava gob: <strong>brezplačno z e-pošto, '
+        shortcut_fc = f'<a href="#premium">{_FI_7DNI}7-dnevna napoved</a>'
+        access_note = ('<p>Napoved po vrstah in prepoznava gob: <strong>brezplačno z e-pošto, '
                        'brez gesla in plačila.</strong></p>')
     else:
-        shortcut_fc = ('<a class="gp-shortcut" href="#pricing"><span class="gp-shortcut-ic" aria-hidden="true">'
-                       f'{_FI_7DNI}</span><span>Odkleni 7-dnevno napoved</span></a>')
+        shortcut_fc = f'<a href="#pricing">{_FI_7DNI}Odkleni 7-dnevno napoved</a>'
         access_note = ""
-    shortcut_ai = ('<a class="gp-shortcut" href="#premium"><span class="gp-shortcut-ic" aria-hidden="true">'
-                   f'{_FI_AI}</span><span>Prepoznaj gobo</span></a>')
+    shortcut_ai = f'<a href="#premium">{_FI_AI}Prepoznaj gobo</a>'
     # »Obvesti me ob ugodnih pogojih« vodi na cenik za nastavitev alarma —
     # med brezplačnim zagonom cenika ni (glej PREMIUM_FREE_LAUNCH), zato gre
     # ta povezava ven šele, ko se cenik vrne.
     alert_link = ('' if PREMIUM_FREE_LAUNCH else '\n      <a href="#pricing">Obvesti me ob ugodnih pogojih</a>')
-    best_terr = best_loc.get("terrain") or ""
-    best_meta = " · ".join(x for x in (best_terr, f'{best_loc["elev_m"]} m') if x)
-    hero_trend = hero_trend_html(pct)
+    best_meta = teren_txt(best_loc.get("terrain"), best_loc["elev_m"])
+    hist = update_index_history(pct)
+    yesterday = next((h["index"] for h in hist if h["date"] == (TODAY - _dt.timedelta(days=1)).isoformat()), None)
+    cipi = [(_esc(lvl), level_color(pct))]
+    if yesterday is not None:
+        cipi.append((_delta_text(pct - yesterday), None))
+    if fresh_html:
+        cipi.append((fresh_html, None))
     # »Na kratko«: odgovor v enem odstavku z datumom osvežitve in virom -- besedilo za bralce, ki
     # kartice ne vidijo (iskalniki, AI asistenti, bralniki zaslona). Čas je `generated`, ne datum strani.
     short_when = f" Podatki so bili osveženi {updated}." if updated else ""
-    na_kratko = (f'  <p class="gp-short" style="margin:.9rem 0 0;font-size:.95rem;line-height:1.55;color:#d3dfcb">'
-                 f'<strong>Na kratko:</strong> gobarski indeks za {_esc(free["location"])} je danes {pct} od 100 ({_esc(lvl)}). '
+    na_kratko = (f'  <p class="gp-short">'
+                 f'<strong>Na kratko:</strong> gobarski indeks za {_esc(free["location"]).replace("Rečica ", "Rečico ")} je danes {pct} od 100 ({_esc(lvl)}). '
                  f'Najbolj obetavno območje je {_esc(best_loc["name"])} ({best_o["overall"]} od 100).{short_when} '
                  f'Indeks je ocena, kako ugodno je vreme za rast gob, ne verjetnost najdbe. '
                  f'Vir: model MeteoGobar iz napovedi Open-Meteo in pravil rasti za 300 vrst.</p>')
-    hero = f'''  <section class="gp-hero" id="danes" aria-labelledby="gp-hero-title">
-    <div class="gp-hero-kicker" id="gp-hero-title">Gobarski indeks danes<span class="gp-k-dot"> ·</span> <span class="gp-k-loc">{_esc(free["location"])}</span></div>
-    <div class="gp-hero-top">
-      <div class="gp-gauge-wrap" role="img" aria-label="Gobarski indeks {pct} od 100, {_esc(lvl)}">
-        {gauge_svg(pct)}
-        <div class="gp-gauge-num" aria-hidden="true"><span class="num">{pct}</span><small>/100</small></div>
-      </div>
-      <div class="gp-hero-body">
-        <div class="gp-hero-lvl" style="color:{level_color(pct)}">{lvl}</div>
-        {hero_trend}
-      </div>
-    </div>
-    {fresh_html}
-    <div class="gp-hero-best-card">
-      <div class="gp-hero-best-label"><span class="gp-hero-best-ic" aria-hidden="true">{_FI_GOZDOVI}</span>Najbolj obetavno območje</div>
-      <div class="gp-hero-best-row">
-        <strong class="gp-hero-best-name">{_esc(best_loc["name"])}</strong>
-        <span class="gp-hero-best-pct" style="background:{level_color(best_o["overall"])}22;color:{level_color(best_o["overall"])}">{best_o["overall"]}/100 · {best_o["level"]}</span>
-      </div>
-      <div class="gp-hero-best-meta">{_esc(best_meta)}</div>
-    </div>
-    <a class="gp-cta gp-cta-lg gp-cta-primary" href="/gobarska-napoved/danes/">Poglej najboljša območja →</a>
-    <div class="gp-shortcuts">{shortcut_fc}{shortcut_ai}</div>
-    {access_note}
-    <div class="gp-hero-links">
-      <button type="button" class="gp-linkbtn" id="gp-share-btn"
-        data-pct="{pct}" data-lvl="{_esc(lvl)}">Deli</button>
-      <a href="/gobarska-napoved/zemljevid/">Zemljevid</a>
-      <a href="/gobarska-napoved/danes/#opazovanja">Dodaj opažanje</a>{alert_link}
-    </div>
-    <span id="gp-share-msg" class="gp-msg" style="min-height:auto"></span>
-    <div class="gp-hero-note">Indeks je <strong>ocena ugodnosti pogojev</strong> za rast, ne obljuba najdbe.
-    <a href="/gobarska-napoved/metodologija/">Kako deluje indeks →</a></div>
-  </section>'''
+    levo = (f'<p class="gp-kaj" id="danes">Gobarski indeks danes, {_esc(free["location"])}</p>'
+            + okvir.velika_html((pct, "/100"), cipi))
+    desno = (f'<p class="ok-odg">Najbolj obetavno območje je <b>{_esc(best_loc["name"])}</b>: {best_o["overall"]}/100, {_esc(best_o["level"].lower())}.'
+             f' <span class="gp-best-meta">{_esc(best_meta)}</span></p>' + merilo_indeksa(pct)
+             + f'<div class="gp-dej"><a class="prvi" href="/gobarska-napoved/danes/">Poglej najboljša območja</a>{shortcut_fc}{shortcut_ai}</div>')
+    hero = okvir.vrh_dela(seo.crumbs_html([("Meteorec", "/"), ("Gobarska napoved", None)]).strip(),
+                          "Gobarska napoved — Zgornja Savinjska dolina", levo, desno)
+    pod_vrhom = f'''  <div class="gp-pod">
+    <button type="button" id="gp-share-btn" data-pct="{pct}" data-lvl="{_esc(lvl)}">{okvir.ikona("share-2")}Deli</button>
+    <a href="/gobarska-napoved/zemljevid/">{okvir.ikona("map")}Zemljevid</a>
+    <a href="/gobarska-napoved/danes/#opazovanja">{okvir.ikona("clipboard-list")}Dodaj opažanje</a>{alert_link}
+    <span id="gp-share-msg" class="gp-msg" role="status"></span>
+  </div>'''
+    potek = okvir.kartica("Indeks v zadnjih dveh tednih in v naslednjih dneh", "", potek_html(hist, home["days"])
+                          + '<p class="muted-note">Rečica ob Savinji. Polna črta je izračunani indeks preteklih dni, črtkana napoved modela.</p>', "ok-2")
 
     # ── interactive species/day/area picker (free) — right under the hero,
     # see CLAUDE.md "Glavna stran gobarja" for the documented exception.
@@ -6069,7 +5896,7 @@ def build_body(rules, premium, free):
             f'''    <div class="gp-forest" data-q="{data_q}" data-sp="{data_sp}">
       <div class="gp-forest-info">
         <span class="gp-forest-nm">{t_icon} {_esc(loc["name"])}</span>
-        <span class="gp-terr">{terr} · {loc["elev_m"]} m</span>
+        <span class="gp-terr">{teren_txt(terr, loc["elev_m"])}</span>
         <span class="gp-forest-sp">{top_ic}{_esc(top_nm)}</span>
       </div>
       <div class="gp-forest-pct {pct_cls}"><span class="n">{o["overall"]}/100</span><span class="lvl">{o["level"]}</span></div>
@@ -6171,7 +5998,7 @@ def build_body(rules, premium, free):
     <p class="gp-hero-sub">Za vsak dan naslednjega tedna in vsako od {len(premium["locations"])} nabiralnih območij:
     indeks po posameznih vrstah, plastovita razlaga (»talna temp. optimalna, sprožilni dež pred 8–16 dnevi pod pragom,
     nočna ohladitev zaznana«) in opozorila na nevarne dvojnice. Vključuje tudi <b>🔍 AI prepoznavo gobe iz fotografije</b>.
-    Ob zagonu sezone brezplačno za vse: brez gesla in plačila, vpiši samo e-naslov zgoraj.</p>
+    Ob zagonu sezone brezplačno za vse: brez gesla in plačila, vpiši samo e-naslov.</p>
     <div class="gp-skel">
 {skel_rows}
     </div>
@@ -6306,8 +6133,8 @@ def build_body(rules, premium, free):
                      if l.get("terrain") == t["id"] and not l.get("protected")]
         col, icon = TERRAIN_STYLE.get(t["id"], ("#5a8f3f", "🌲"))
         terr_items.append(
-            f'    <div class="t" style="border-left-color:{col}">'
-            f'<div class="t-h"><span class="t-ic" style="background:{col}22">{icon}</span>'
+            f'    <div class="t">'
+            f'<div class="t-h"><span class="t-ic" style="background:{col}33">{icon}</span>'
             f'<b>{_esc(t["name_sl"])}</b></div>'
             f'<span class="gp-hero-sub">{_esc(t.get("note",""))}</span><br>'
             f'<span class="gp-terr">Napovedne točke: {_esc(", ".join(locs_here) or "—")}</span></div>')
@@ -6400,27 +6227,30 @@ def build_body(rules, premium, free):
     premium_h2 = ("7-dnevna napoved po vrstah — brezplačno z e-pošto"
                   if PREMIUM_FREE_LAUNCH else "Premium: 7-dnevna napoved po vrstah")
 
-    body = f'''{BRAND_SWAP}
-{seo.crumbs_html([("Meteorec", "/"), ("Gobarska napoved", None)])}
-{seo.stn_badge()}
-  <h1 class="page-title">Gobarska napoved — Zgornja Savinjska dolina</h1>
-  <p class="post-meta gp-hub-meta">Model rasti gob po vrstah · lokalna baza {len(species)} vrst · osvežuje se dnevno</p>
-{hero}
-{na_kratko}
+    body = f'''{hero}
+{okvir.kartice(mini_map_html, potek)}
+{pod_vrhom}
 {section_nav_html()}
-{mini_map_html}
-{picker_html}
+{okvir.kartice(f'<div class="ok-k v1 ok-2">{picker_html}</div>', top_species_html(premium, len(species)))}
   <h2 class="gp-h2" id="premium">{premium_h2}</h2>
+  <div class="gp-prem">
 {premium_block}
+  </div>
 {pricing}
-{top_species_html(premium, len(species))}
 {features_html}
-{faq_html}
+  <div class="gp-dvoje"><section class="gp-kr"><h2 class="gp-h2">Kaj pove indeks</h2>
+{na_kratko}
+  <p>Indeks je <strong>ocena ugodnosti pogojev</strong> za rast, ne obljuba najdbe.
+  <a href="/gobarska-napoved/metodologija/">Kako deluje indeks</a></p>
+  {access_note}
+  <p class="post-meta gp-hub-meta">Model rasti gob po vrstah · lokalna baza {len(species)} vrst · osvežuje se dnevno</p>
   <p class="gp-disc">Napoved je <strong>indeks ugodnosti pogojev</strong>, ne obljuba najdbe. Pripravlja jo Filip Eremita
-  (gozdarstvo/mikologija) iz meritev postaje IREICA1 in podatkov Open-Meteo. Ni uradna napoved ARSO.</p>
+  (gozdarstvo/mikologija) iz meritev postaje IREICA1 in podatkov Open-Meteo. Ni uradna napoved ARSO.</p></section>
+  <section>
+{faq_html}</section></div>
   <a class="back-link" href="/">← Nazaj na trenutno vreme</a>
 {bottom_nav_html("")}
-  <button type="button" class="gp-sos-fab" id="gp-sos-btn" aria-label="Sum zastrupitve z gobami — pomoč">🆘</button>
+  <button type="button" class="gp-sos-fab" id="gp-sos-btn" aria-label="SOS: sum zastrupitve z gobami, pomoč">SOS</button>
   <div class="gp-sos-panel" id="gp-sos-panel">
     <h4>Sum zastrupitve z gobami?</h4>
     <p>Ob težavah z dihanjem, hudi omotici ali izgubi zavesti pokliči takoj <b>112</b>. Za posvet o zaužiti gobi
@@ -6492,15 +6322,15 @@ def main():
 
     schema = "\n".join([
         seo.webpage_schema(url, title, desc, date_published="2026-07-02",
-                           speakable=[".gp-hero-kicker", ".gp-hero-lvl", ".gp-hero-best-card"]),
+                           speakable=[".gp-kaj", ".ok-velika", ".ok-odg", ".gp-short"]),
         seo.crumbs_schema([("Meteorec", "/"), ("Gobarska napoved", None)]),
         seo.faq_schema(sub["qa"]),
     ])
-    head_extras = schema + "\n" + GOBE_PWA_HEAD + "\n" + PAGE_CSS + "\n" + HUB_MOBILE_CSS + "\n" + paddle_head()
+    head_extras = schema + "\n" + GOBE_PWA_HEAD + "\n" + PAGE_CSS + "\n" + paddle_head()
 
     og_image = f"{seo.SITE}/og/gobarska-napoved.jpg"
-    html = seo.page_shell(title, desc, url, head_extras, body, og_image=og_image)
-    seo.write_page("gobarska-napoved/index.html", html, force=True)
+    html = seo.page_shell(title, desc, url, head_extras, body, og_image=og_image, okvir="", znamka="gobe")
+    seo.write_page("gobarska-napoved/index.html", ikone_v_html(html), force=True)
     print(f"  → gobarska-napoved/index.html ({free['index']}/100, {free['level']})")
 
 

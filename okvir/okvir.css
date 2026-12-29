@@ -137,8 +137,8 @@ html[data-theme=dark] .ok-luna,html:not([data-theme=dark]) .ok-sonce{display:non
 .ok-vrh::before{background:linear-gradient(var(--nb-c0) calc(60rem - var(--ok-glava)),var(--nb-c1) calc(100% - var(--ok-rob)),var(--nb-c2) calc(100% + 4rem));-webkit-mask-image:linear-gradient(#000 calc(100% - var(--ok-rob)),transparent);mask-image:linear-gradient(#000 calc(100% - var(--ok-rob)),transparent)}
 /* oblaki so okras, ne podatek; najgostejši dosežejo 0,2 bele, kar je upoštevano v kontrastu besedila (tools/okvir_build.mjs) */
 .ok-vrh::after{background:url(/okvir/oblaki.webp) 50% 100%/max(100%,60rem) calc(100% - 60rem + var(--ok-glava)) no-repeat;opacity:calc(.2*var(--nb-obl));-webkit-mask-image:linear-gradient(#000 calc(100% - var(--ok-rob)),transparent);mask-image:linear-gradient(#000 calc(100% - var(--ok-rob)),transparent)}
-.ok-vrh.sam{padding-bottom:1.3rem;--ok-rob:3.4rem}   /* pod vrhom je besedilo, ne kartice: nebo se konča pred njim */
-.okvir .ok-vrh.sam+*{margin-top:4rem}
+.ok-vrh.sam{padding-bottom:1.3rem}.ok-vrh:is(.sam,.kratek){--ok-rob:3.4rem}   /* pod vrhom je besedilo, ne kartice: nebo se konča pred njim */
+.okvir .ok-vrh:is(.sam,.kratek)+*{margin-top:4rem}
 .okvir .ok-vrh .crumbs{margin:0;font-size:.8125rem;line-height:1.5;color:inherit}
 .okvir .ok-vrh .crumbs a{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:.2em}
 .okvir .ok-vrh .crumbs a:hover{text-decoration-color:currentColor}
