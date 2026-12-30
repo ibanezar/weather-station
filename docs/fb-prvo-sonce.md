@@ -18,7 +18,7 @@ Videa ni v repozitoriju. Posname ga `node tools/prvo_sonce_video.mjs <izhod.mp4>
 
 Za 292 krajev sem izračunal, kdaj 1. januarja sonce zares pogleda čez hrib.
 
-Napoved je za zdaj obetavna: ob uri prvega sonca bo jasno ali delno oblačno v približno šestih od desetih krajev. Za svoj kraj jo preverite na strani.
+Napoved se še spreminja, trenutno pa v večini krajev kaže na oblake ali dež. Za svoj kraj jo preverite na strani.
 
 Kdaj posije pri vas? Napišite kraj in uro v komentar.
 
