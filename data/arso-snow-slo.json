@@ -6,14 +6,14 @@
    "name": "Babno Polje",
    "alt_m": 756.0,
    "snow_cm": 0.0,
-   "valid_utc": "2026-12-29T22:30Z"
+   "valid_utc": "2026-12-30T12:50Z"
   },
   {
    "id": "BLEGOS_",
    "name": "Blegoš",
    "alt_m": 1188.0,
    "snow_cm": 0.0,
-   "valid_utc": "2026-12-29T22:30Z"
+   "valid_utc": "2026-12-30T12:50Z"
   },
   {
    "id": "BOHIN-CES_",
@@ -27,49 +27,49 @@
    "name": "Boršt Gorenja vas",
    "alt_m": 564.0,
    "snow_cm": 0.0,
-   "valid_utc": "2026-12-29T22:30Z"
+   "valid_utc": "2026-12-30T12:50Z"
   },
   {
    "id": "BREGINJ_",
    "name": "Breginj",
    "alt_m": 546.0,
    "snow_cm": 0.0,
-   "valid_utc": "2026-12-29T22:30Z"
+   "valid_utc": "2026-12-30T12:50Z"
   },
   {
    "id": "BUKOV-VRH_",
    "name": "Bukovski vrh",
    "alt_m": 780.0,
    "snow_cm": 0.0,
-   "valid_utc": "2026-12-29T22:30Z"
+   "valid_utc": "2026-12-30T12:50Z"
   },
   {
    "id": "CERKN-JEZ_",
    "name": "Cerkniško jezero",
    "alt_m": 586.0,
    "snow_cm": 0.0,
-   "valid_utc": "2026-12-29T22:30Z"
+   "valid_utc": "2026-12-30T12:50Z"
   },
   {
    "id": "GACNIK_",
    "name": "Gačnik",
    "alt_m": 292.0,
    "snow_cm": 0.0,
-   "valid_utc": "2026-12-29T22:30Z"
+   "valid_utc": "2026-12-30T12:50Z"
   },
   {
    "id": "GODNJE_",
    "name": "Godnje",
    "alt_m": 320.0,
    "snow_cm": 0.0,
-   "valid_utc": "2026-12-29T22:30Z"
+   "valid_utc": "2026-12-30T12:50Z"
   },
   {
    "id": "GORNJ-GRA_",
    "name": "Gornji Grad",
    "alt_m": 428.0,
    "snow_cm": 0.0,
-   "valid_utc": "2026-12-29T22:30Z"
+   "valid_utc": "2026-12-30T12:50Z"
   },
   {
    "id": "IDRIJA_CISTI-NAP_",
@@ -90,105 +90,105 @@
    "name": "Jeruzalem",
    "alt_m": 335.0,
    "snow_cm": 0.0,
-   "valid_utc": "2026-12-29T22:30Z"
+   "valid_utc": "2026-12-30T12:50Z"
   },
   {
    "id": "JEZERSKO_",
    "name": "Jezersko",
    "alt_m": 894.0,
    "snow_cm": 0.0,
-   "valid_utc": "2026-12-29T22:30Z"
+   "valid_utc": "2026-12-30T12:50Z"
   },
   {
    "id": "KAMNI-BIS_",
    "name": "Kamniška Bistrica",
    "alt_m": 549.0,
    "snow_cm": 0.0,
-   "valid_utc": "2026-12-29T22:30Z"
+   "valid_utc": "2026-12-30T12:50Z"
   },
   {
    "id": "KANIN_",
    "name": "Kanin",
    "alt_m": 2260.0,
-   "snow_cm": 150.0,
-   "valid_utc": "2026-12-29T22:30Z"
+   "snow_cm": 149.0,
+   "valid_utc": "2026-12-30T12:50Z"
   },
   {
    "id": "KOCEVJE_",
    "name": "Kočevje",
    "alt_m": 467.0,
    "snow_cm": 0.0,
-   "valid_utc": "2026-12-29T22:30Z"
+   "valid_utc": "2026-12-30T12:50Z"
   },
   {
    "id": "KOREN-SED_",
    "name": "Korensko sedlo",
    "alt_m": 1072.0,
    "snow_cm": 1.0,
-   "valid_utc": "2026-12-29T22:30Z"
+   "valid_utc": "2026-12-30T12:50Z"
   },
   {
    "id": "KRANJ_",
    "name": "Kranj",
    "alt_m": 403.0,
    "snow_cm": 0.0,
-   "valid_utc": "2026-12-29T22:30Z"
+   "valid_utc": "2026-12-30T12:50Z"
   },
   {
    "id": "KRN_",
    "name": "Krn",
    "alt_m": 918.0,
    "snow_cm": 0.0,
-   "valid_utc": "2026-12-29T22:30Z"
+   "valid_utc": "2026-12-30T12:50Z"
   },
   {
    "id": "KRVAVEC_",
    "name": "Krvavec",
    "alt_m": 1740.0,
    "snow_cm": 16.0,
-   "valid_utc": "2026-12-29T22:30Z"
+   "valid_utc": "2026-12-30T12:50Z"
   },
   {
    "id": "KUM_",
    "name": "Kum",
    "alt_m": 1211.0,
    "snow_cm": 0.0,
-   "valid_utc": "2026-12-29T22:30Z"
+   "valid_utc": "2026-12-30T12:50Z"
   },
   {
    "id": "LISCA_",
    "name": "Lisca",
    "alt_m": 947.0,
    "snow_cm": 0.0,
-   "valid_utc": "2026-12-29T22:30Z"
+   "valid_utc": "2026-12-30T12:50Z"
   },
   {
    "id": "LITIJA_GRBIN_",
    "name": "Litija",
    "alt_m": 272.0,
    "snow_cm": 0.0,
-   "valid_utc": "2026-12-29T22:30Z"
+   "valid_utc": "2026-12-30T12:50Z"
   },
   {
    "id": "LJUBL-ANA_BEZIGRAD_",
    "name": "Ljubljana",
    "alt_m": 299.0,
    "snow_cm": 0.0,
-   "valid_utc": "2026-12-29T22:30Z"
+   "valid_utc": "2026-12-30T12:50Z"
   },
   {
    "id": "LJUBL-ANA_BRNIK_",
    "name": "Letališče Jožeta Pučnika Ljubljana",
    "alt_m": 364.0,
    "snow_cm": 0.0,
-   "valid_utc": "2026-12-29T22:30Z"
+   "valid_utc": "2026-12-30T12:50Z"
   },
   {
    "id": "LOGAR-DOL_",
    "name": "Logarska dolina",
    "alt_m": 776.0,
    "snow_cm": 0.0,
-   "valid_utc": "2026-12-29T22:30Z"
+   "valid_utc": "2026-12-30T12:50Z"
   },
   {
    "id": "LOGATEC_",
@@ -202,21 +202,21 @@
    "name": "Letališče Edvarda Rusjana Maribor",
    "alt_m": 264.0,
    "snow_cm": 0.0,
-   "valid_utc": "2026-12-29T22:30Z"
+   "valid_utc": "2026-12-30T12:50Z"
   },
   {
    "id": "MARIBOR_VRBAN-PLA_",
    "name": "Maribor",
    "alt_m": 279.0,
    "snow_cm": 0.0,
-   "valid_utc": "2026-12-29T22:30Z"
+   "valid_utc": "2026-12-30T12:50Z"
   },
   {
    "id": "MARIN-VAS_",
    "name": "Marinča vas",
    "alt_m": 272.0,
    "snow_cm": 0.0,
-   "valid_utc": "2026-12-29T22:30Z"
+   "valid_utc": "2026-12-30T12:50Z"
   },
   {
    "id": "METLIKA_",
@@ -321,7 +321,7 @@
    "name": "Radegunda",
    "alt_m": 794.0,
    "snow_cm": 0.0,
-   "valid_utc": "2026-12-29T22:30Z"
+   "valid_utc": "2026-12-30T12:50Z"
   },
   {
    "id": "ROGAS-SLA_",
@@ -440,7 +440,7 @@
    "name": "Zadlog",
    "alt_m": 716.0,
    "snow_cm": 0.0,
-   "valid_utc": "2026-12-29T22:30Z"
+   "valid_utc": "2026-12-30T12:50Z"
   },
   {
    "id": "ZELENICA_",
@@ -460,15 +460,15 @@
    "id": "ZGORN-RAD_",
    "name": "Zgornja Radovna",
    "alt_m": 777.0,
-   "snow_cm": 1.0,
-   "valid_utc": "2026-12-29T22:30Z"
+   "snow_cm": 2.0,
+   "valid_utc": "2026-12-30T12:50Z"
   },
   {
    "id": "ZGORN-SOR_",
    "name": "Zgornja Sorica",
    "alt_m": 846.0,
    "snow_cm": 0.0,
-   "valid_utc": "2026-12-29T22:30Z"
+   "valid_utc": "2026-12-30T12:50Z"
   }
  ]
 }
