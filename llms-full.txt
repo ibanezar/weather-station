@@ -287,7 +287,7 @@ DMC — vlažnost srednje globoke organske plasti (odziv na teden).
 
 ## Vodostaj Savinje in Drete danes: Nazarje, Letuš | Meteorec
 https://meteorec.si/vodostaj-savinje/
-> Pretok Savinje danes: 11,9 m³/s, izmerjeno na najbližji postaji ARSO. Tudi Drete, Lučnice, Bolske, Pake, Ložnice, Hudinje, Voglajne in drugi pritoki, Nazarje, Letuš, Solčava, napoved za 7 dni in zgodovina poplav.
+> Pretok Savinje danes: 11,5 m³/s, izmerjeno na najbližji postaji ARSO. Tudi Drete, Lučnice, Bolske, Pake, Ložnice, Hudinje, Voglajne in drugi pritoki, Nazarje, Letuš, Solčava, napoved za 7 dni in zgodovina poplav.
 
 Savinja teče običajno. Prvi opozorilni prag pri Nazarjah je šele pri 310 m³/s.
 
@@ -303,7 +303,7 @@ https://meteorec.si/nevihte/
 
 Majhen potencial. Ob zadostnem sprožilcu posamezne nevihte niso povsem izključene.
 
-Za severovzhodno Slovenijo sta aktivni 2 opozorili ARSO. Vir: Agencija RS za okolje, izdano 29. 12. 2026 ob 07:56; preverjeno 29. 12. 2026 . Uradno besedilo in opozorila za vso Slovenijo so na strani ARSO .
+Za severovzhodno Slovenijo sta aktivni 2 opozorili ARSO. Vir: Agencija RS za okolje, izdano 29. 12. 2026 ob 07:56; preverjeno 30. 12. 2026 . Uradno besedilo in opozorila za vso Slovenijo so na strani ARSO .
 
 Pospravi ali pritrdi vse, kar veter lahko odnese (mize, senčnike, trampoline). Izogibaj se gozdu in vožnji skozi gozdnate odseke, dokler ne mine.
 
@@ -321,9 +321,9 @@ Si opazil točo, naliv, močan veter, strele ali tornado? Sporoči, kje — poma
 https://meteorec.si/padavine-karta/
 > Izmerjene padavine zadnjih 24 ur na 20 samodejnih postajah ARSO po vsej Sloveniji — največ danes Bilje (0 mm). Dnevno osvežena karta.
 
-Izmerjene padavine na samodejnih postajah ARSO · osvežuje se dnevno · 2026-12-29
+V zadnjih 24 urah na nobeni od 20 samodejnih postaj ARSO niso izmerili padavin.
 
-V zadnjih 24 urah je največ dežja po meritvah ARSO padlo v Bilje — 0 mm. Karta prikazuje izmerjeno (ne napovedano) 24-urno kumulativo padavin na 20 samodejnih postajah ARSO po vsej Sloveniji, izdano 29.12.2026 7:00 CET. Dodana je naša postaja IREICA1 v Rečici ob Savinji (0,2 mm v istem 24-urnem oknu).
+V zadnjih 24 urah na nobeni od prikazanih postaj ARSO niso izmerili padavin. Karta prikazuje izmerjeno (ne napovedano) 24-urno kumulativo padavin na 20 samodejnih postajah ARSO po vsej Sloveniji, izdano 30.12.2026 7:00 CET. Dodana je naša postaja IREICA1 v Rečici ob Savinji (0,0 mm v istem 24-urnem oknu).
 
 Dež pogosto prinese ciklon: kaj je ciklon in zakaj prinaša padavine . Kako se na dež odzove reka, pokaže vodostaj in pretok Savinje . Pozimi del padavin pade kot sneg: snežna karta Slovenije kaže, kje bo snežilo, zimske razmere in mejo sneženja za dolino pa spremljate v MeteoZimi. Po obilnejšem dežju gobarji pogledajo, kaj raste: vrste gob v Sloveniji z užitnostjo in dvojnicami .
 
@@ -335,7 +335,7 @@ https://meteorec.si/toca/
 
 ARSO za severovzhodno Slovenijo in Savinjsko trenutno nima izdanega opozorila pred točo.
 
-Trenutno ni aktivnega uradnega opozorila pred točo, a nevihtna sezona (maj–september) v Zgornji Savinjski dolini vsako leto prinese nekaj epizod toče. Urno napoved tveganja za naslednjih 12 ur najdeš na domači strani (zavihek Nevihte) . Spodaj je arhiv prijav uporabnikov iz doline (fotografija + lokacija) in orientacijski pregled dni z izrazito nevihtno aktivnostjo po meritvah postaje IREICA1. Zadnja osvežitev: 29. decembra 2026.
+Trenutno ni aktivnega uradnega opozorila pred točo, a nevihtna sezona (maj–september) v Zgornji Savinjski dolini vsako leto prinese nekaj epizod toče. Urno napoved tveganja za naslednjih 12 ur najdeš na domači strani (zavihek Nevihte) . Spodaj je arhiv prijav uporabnikov iz doline (fotografija + lokacija) in orientacijski pregled dni z izrazito nevihtno aktivnostjo po meritvah postaje IREICA1. Zadnja osvežitev: 30. decembra 2026.
 
 Orientacijski seznam toplih dni z močnim nalivom in visokimi sunki vetra — pogoji, v katerih je bila toča v dolini verjetna. Postaja nima senzorja za točo, zato to ni potrditev dogodka.
 
@@ -381,25 +381,25 @@ Prag poškodb je odvisen od razvojne faze — isto drevo je sredi cvetenja velik
 https://meteorec.si/zima/
 > Zimske razmere na enem mestu: meja sneženja, snežna karta, sneg po Alpah in kamere, poledica, žled in prelazi. Zgornja Savinjska dolina, posodobljeno dnevno.
 
-Snežna odeja v dolini. V dolini trenutno po oceni leži 0 cm snežne odeje (modelirano, ni meritev).
+Povečano zimsko tveganje. Danes je vsaj eden od zimskih indeksov na visoki stopnji — poglej razmere spodaj.
 
 Sneženje, meja sneženja in skupni novi sneg do +48 ur (model ICON-D2, ne uradna napoved).
 
-Meja sneženja Meja sneženja je danes pri 2280 m — nad vsemi spremljanimi višinami v dolini, sneg ni pričakovan.
+Meja sneženja Meja sneženja je danes pri 1870 m — nad vsemi spremljanimi višinami v dolini, sneg ni pričakovan.
 
 Poledica V naslednjih 36 h je najbolj izpostavljen kraj Rečica ob Savinji — Visoko tveganje .
 
 ## Meja sneženja danes in jutri: do katere višine bo snežilo
 https://meteorec.si/zima/meja-snezenja/
-> Meja sneženja je v Zgornji Savinjski dolini pri 2280 m. Do katere višine bo snežilo po Sloveniji, napoved za naslednje dni in sneg po višinah. Modelska ocena.
+> Meja sneženja je v Zgornji Savinjski dolini pri 1870 m. Do katere višine bo snežilo po Sloveniji, napoved za naslednje dni in sneg po višinah. Modelska ocena.
 
-Trenutna meja sneženja je pri 2280 m n. m. V naslednjih 24 h se pričakuje premik na 1755 m (spust).
+Trenutna meja sneženja je pri 1870 m n. m. V naslednjih 24 h se pričakuje premik na 1510 m (spust).
 
-Na kratko: meja sneženja v Zgornji Savinjski dolini je zdaj pri 2280 m n. m. , v naslednjih 24 h se spusti na 1755 m; v Rečici ob Savinji (366 m) zato pada dež, ne sneg; v nobenem od spremljanih višinskih pasov ni pričakovanega novega snega (≥ 0,5 cm v 24 h). Modelska ocena iz napovedi Open-Meteo, ne uradno opozorilo ARSO.
+Na kratko: meja sneženja v Zgornji Savinjski dolini je zdaj pri 1870 m n. m. , v naslednjih 24 h se spusti na 1510 m; v Rečici ob Savinji (366 m) zato pada dež, ne sneg; v nobenem od spremljanih višinskih pasov ni pričakovanega novega snega (≥ 0,5 cm v 24 h). Modelska ocena iz napovedi Open-Meteo, ne uradno opozorilo ARSO.
 
 Do katere višine bo snežilo in kdaj sneži tudi v dolini: meja sneženja po Sloveniji, za Zgornjo Savinjsko dolino pa tudi napoved za naslednje dni in pričakovan sneg po višinskih pasovih. Za sneženje po vsej Sloveniji po urah je snežna karta , za sneg po Alpah, kamere in izmerjeno odejo Snegofili , za vrhove nad dolino pa Vreme v gorah (Golte, Menina planina, Smrekovec, Raduha).
 
-Osveženo 29. 12. 2026 ob 21.24: meja sneženja na spremljanih točkah v Sloveniji je med 1840 in 2380 m. Na nobeni od 17 spremljanih slovenskih točk takrat po modelu ni snežilo.
+Osveženo 30. 12. 2026 ob 5.11: meja sneženja na spremljanih točkah v Sloveniji je med 760 in 2090 m. Na nobeni od 17 spremljanih slovenskih točk takrat po modelu ni snežilo.
 
 ## Poledica v Savinjski dolini: tveganje po krajih | Meteorec
 https://meteorec.si/zima/poledica/
@@ -433,7 +433,7 @@ Sneženje po urah · meja sneženja · skupni novi sneg — na eni karti, do +48
 
 Izberi prikaz, pritisni ▶ in poglej, kako sneženje potuje po državi (ali povleci drsnik po urah), nato se dotakni karte: pokaže, kje in kdaj bo snežilo, na kateri višini dež preide v sneg in koliko novega snega se nabere do izbrane ure. Gre za neposredni izhod modela ICON-D2, ne za uradno napoved.
 
-Na kratko (osveženo 29. 12. 2026 ob 21.24): Na nobeni od 17 spremljanih slovenskih točk takrat po modelu ni snežilo. V naslednjih 24 urah je največ novega snega napovedanega na točki Vogel (1535 m): 3,7 cm. Novejše stanje po urah pokaže karta, višino pa meja sneženja po Sloveniji .
+Na kratko (osveženo 30. 12. 2026 ob 5.11): Na nobeni od 17 spremljanih slovenskih točk takrat po modelu ni snežilo. V naslednjih 24 urah je največ novega snega napovedanega na točki Vogel (1535 m): 19,2 cm. Novejše stanje po urah pokaže karta, višino pa meja sneženja po Sloveniji .
 
 Kje sneži, pokaže prikaz »Sneženje po urah«: ura za uro do 48 ur naprej. Koliko novega snega bo zapadlo do izbranega roka, pokaže »Skupaj novega snega«. Višina snežne odeje ni na tej karti: za izmerjene vrednosti ARSO in kamere glej Snegofile , za višino, nad katero sneži, pa mejo sneženja danes in jutri .
 
@@ -477,7 +477,7 @@ Prostorninski meter (prm) je kubični meter zloženih polen. Račun predpostavlj
 
 Poraba za ogrevanje je približno sorazmerna s hladnostjo zime. Iz meritev postaje IREICA1 za pet popolnih zim izračunam tri scenarije: kot najtoplejša, povprečna in kot najhladnejša zima. Če poznate lansko porabo, jo preračunam; sicer ocenim iz hiše. To je ocena za načrtovanje nakupa, ne obračun. Več o stopinjskih dneh v članku ; za jutrišnje vreme poglejte zimske strani .
 
-Letošnja zima (2026/27) do 28. decembra: 1237 stopinjskih dni. V petih prejšnjih sezonah se jih je do tega dne nabralo povprečno 1136, letos je za 9 % več (hladneje).
+Letošnja zima (2026/27) do 29. decembra: 1258 stopinjskih dni. V petih prejšnjih sezonah se jih je do tega dne nabralo povprečno 1153, letos je za 9 % več (hladneje).
 
 ## Vreme Golte, Menina, Smrekovec in Raduha: veter, sneg
 https://meteorec.si/vreme-v-gorah/
@@ -487,7 +487,7 @@ Temperatura, občutena temperatura, veter in ničta izoterma na višini štirih 
 
 To je modelska ocena iz napovedi za Rečico, ne meritev in ne uradna gorska napoved — grebeni so navadno vetrovnejši od prikazanega, padavine pa so dolinske. Za ture glej tudi MeteoZimo ( meja sneženja , snežna odeja) in nevihtno napoved .
 
-Po modelu je na Golteh (1400 m) v zadnjih 24 urah zapadlo manj kot 1 cm novega snega, v naslednjih 24 urah ga bo manj kot 1 cm , v naslednjih 72 urah pa 7,4 cm . Meja sneženja ob tej točki je po modelu pri 2240 m. To je modelska ocena iz padavin, ne meritev; ne pove višine podlage in ne tega, ali je smučišče odprto. Več točk, kamere in izmerjeno odejo ARSO najdeš na Snegofilih .
+Po modelu je na Golteh (1400 m) v zadnjih 24 urah zapadlo manj kot 1 cm novega snega, v naslednjih 24 urah ga bo manj kot 1 cm , v naslednjih 72 urah pa 12 cm . Meja sneženja ob tej točki je po modelu pri 1820 m. To je modelska ocena iz padavin, ne meritev; ne pove višine podlage in ne tega, ali je smučišče odprto. Več točk, kamere in izmerjeno odejo ARSO najdeš na Snegofilih .
 
 Ničta izoterma je višina, kjer je temperatura 0 °C — nad njo je zrak hladnejši od 0 °C. Meja sneženja je navadno okoli 250 m pod njo (glej Mejo sneženja ). Občutena temperatura upošteva veter. Sneg je ocena novega snega iz padavin in višine ničte izoterme (približno 1 cm na 1 mm padavin).
 
@@ -531,11 +531,11 @@ Za izračun potrebuje stran JavaScript. Brez njega glejte tabelo ključnih dni s
 https://meteorec.si/dolzina-dneva/
 > Koliko je danes dolg dan, kdaj sonce vzide in zaide ter za koliko se dan daljša ali krajša. Tabela po mesecih in dnevih za 2027, izračun za Slovenijo.
 
-Sonce vzide ob 7.43 in zaide ob 16.22 , najvišje je ob 12.02 .
+Sonce vzide ob 7.43 in zaide ob 16.22 , najvišje je ob 12.03 .
 
 Ure veljajo za ravno obzorje. V ozki dolini sonce posije pozneje in se skrije prej: kdaj zares, kaže stran Sonce v dolini .
 
-Dan je za 36 s daljši kot včeraj . Od najkrajšega dneva v letu (21. decembra) je daljši za 2 min 27 s. Najdaljši dan bo 21. junija 2027: 15 h 48 min dnevne svetlobe.
+Dan je za 41 s daljši kot včeraj . Od najkrajšega dneva v letu (21. decembra) je daljši za 3 min 8 s. Najdaljši dan bo 21. junija 2027: 15 h 48 min dnevne svetlobe.
 
 Izberite mesec. Ure so v veljavnem času, poletni čas je že upoštevan.
 
@@ -549,13 +549,13 @@ Prvi žarek poznam iz terena, zamik pa sem izmeril na postaji.
 
 Po jasni, mirni noči se hladen zrak nabere na dnu doline. Ogreje se šele, ko sonce preseže grebene in pogleda do tal. Zato je ura drugačna kot po koledarju: v Rečici pride prvi žarek zjutraj pozneje, v Solčavi pa pozimi do tal ne pride več mesecev (glej Sonce v dolini ).
 
-Prvi žarek v Rečici ob 8.16 (koledarski vzhod 7.44). Model za jutro: najnižja temperatura ~2 °C ob 5. uri, oblačnost 42 %, veter 2,2 km/h.
+Prvi žarek v Rečici ob 8.16 (koledarski vzhod 7.44). Model za jutro: najnižja temperatura ~0 °C ob 4. uri, oblačnost 56 %, veter 1,7 km/h.
 
 ## Živi relief doline: inverzija in temperatura po višini
 https://meteorec.si/zivi-relief/
 > Relief Zgornje Savinjske doline, obarvan po temperaturi na višini: inverzija, ničta izoterma, meja sneženja in megla za 24 ur, tudi za Mozirje, Ljubno, Luče in Solčavo.
 
-Po napovedi modela, preneseni 29. 12. ob 21.24, bo v 24 urah na dnu doline od 2 do 9 °C, na višini 1500 m pa od 1 do 4 °C. Inverzija bo najizrazitejša 30. 12. ob 4. uri, ko bo zrak nad dolino do 2 °C toplejši kot na dnu. Ničta izoterma bo od 2000 do 2860 m.
+Po napovedi modela, preneseni 30. 12. ob 5.11, bo v 24 urah na dnu doline od 1 do 8 °C, na višini 1500 m pa od 1 do 3 °C. Inverzija bo najizrazitejša 30. 12. ob 8. uri, ko bo zrak nad dolino do 3 °C toplejši kot na dnu. Ničta izoterma bo od 1760 do 2840 m.
 
 Pogled čez Rečico ob Savinji proti severozahodu. Oblika hribov je resnična, višine so poudarjene 1,5-krat . Izmerjena je samo polna svetla točka na dnu, in to v dveh krajih: temperatura zunanjega zraka v Rečici (postaja IREICA1) in v Gornjem Gradu (cestna postaja DRSI). Drugod je točka votla in kaže model. Barve pobočij so model (Open-Meteo): temperatura pri tleh in na treh višinah v prostem zraku, vmes je prehod enakomeren. Tik ob pobočju je lahko drugače.
 
@@ -635,7 +635,7 @@ Saharski prah ne pomeni nujno slabega zraka pri tleh: velik del ga je v višinah
 https://meteorec.si/zima/kurilni-semafor/
 > Ocena prevetrenosti za kurjenje (temperaturna inverzija) za Zgornjo Savinjsko dolino, posodobljeno dnevno.
 
-Zmerna inverzija — po možnosti uporabi suha, dobro osušena drva in ne kuri več, kot je nujno. Najslabše je —: ocenjena jakost inverzije 1,0 °C, veter 1,1 km/h.
+Zmerna inverzija — po možnosti uporabi suha, dobro osušena drva in ne kuri več, kot je nujno. Najslabše je —: ocenjena jakost inverzije 2,5 °C, veter 2,9 km/h.
 
 Višji stolpec = močnejša inverzija tisti dan (izven poldanskih ur) — nizko · srednje · visoko tveganje.
 
@@ -645,7 +645,7 @@ Ocena Meteoreca iz javne napovedi Open-Meteo, ne uradno opozorilo ali predpis o 
 https://meteorec.si/zima/nad-meglo/
 > Ocena, kateri kraji v Zgornji Savinjski dolini bodo jutri zjutraj nad pričakovano meglo, posodobljeno dnevno.
 
-Jutri zjutraj je pričakovana zgornja meja megle/nizke oblačnosti pri približno 811 m n. m.
+Danes zjutraj je pričakovana zgornja meja megle/nizke oblačnosti pri približno 806 m n. m.
 
 Za dejanske razmere v gorah preveri tudi uradno gorsko napoved ARSO .
 
@@ -785,7 +785,7 @@ Gorenjska, goriška, obalno-kraška, primorsko-notranjska, osrednjeslovenska in 
 https://meteorec.si/zima/snezna-odeja/
 > Modelirana ocena snežne odeje v Zgornji Savinjski dolini po višinskih pasovih. Postaja snega ne meri; ocena je iz padavin in temperature, posodobljeno dnevno.
 
-Tekoča ocena na postaji: 0 cm . V naslednjih 7 dneh je pričakovanih še do 0,0 cm novega snega (brez upoštevanega taljenja).
+Tekoča ocena na postaji: 0 cm . V naslednjih 7 dneh je pričakovanih še do 1,6 cm novega snega (brez upoštevanega taljenja).
 
 Modelirana ocena Meteoreca (degree-day model iz javne napovedi Open-Meteo), NI meritev — postaja nima senzorja za sneg/tla. Vzemi kot grobo usmeritev, ne natančno število.
 
@@ -813,13 +813,13 @@ Ocena tveganja po vrsti cvetnega prahu za naslednjih 5 dni. Vir: Copernicus CAMS
 https://meteorec.si/biovreme/
 > Biovreme danes, jutri in pojutrišnjem za Ljubljano, Maribor, Celje, Koper in druge kraje: zračni tlak, toplotna obremenitev, UV in kakovost zraka.
 
-Biovreme danes v Rečici ob Savinji: zmerno (kakovost zraka ali cvetni prah).
+Biovreme danes v Rečici ob Savinji: obremenjujoče (sprememba zračnega tlaka).
 
-Jutri: obremenjujoče (sprememba zračnega tlaka). Obremenjujoče danes ni v nobenem od osmih krajev v tabeli.
+Jutri: obremenjujoče (sprememba zračnega tlaka). Danes je obremenjujoče v 7 od 8 krajev v tabeli: Rečica ob Savinji, Ljubljana, Maribor, Celje, Kranj, Novo mesto, Murska Sobota.
 
-Skupna ocena je enaka najslabšemu od štirih dejavnikov. Modelska napoved, osveženo 29. 12. 2026 ob 20.04.
+Skupna ocena je enaka najslabšemu od štirih dejavnikov. Modelska napoved, osveženo 30. 12. 2026 ob 8.11.
 
-Kakovost zraka ali cvetni prah danes nista optimalna — podrobnosti in priporočila za astmatike/alergike na strani o kakovosti zraka .
+Nekateri ljudje ob hitrih spremembah zračnega tlaka poročajo o glavobolu, utrujenosti ali težji koncentraciji — če ste občutljivi, si danes vzemite počasnejši dan in bodite previdni za volanom.
 
 ## Vreme in astma: napoved okoljskih sprožilcev za 5 dni
 https://meteorec.si/astma/
@@ -949,7 +949,7 @@ Klimatologija po datumih iz meritev postaje v Rečici · 7 let podatkov
 
 Izberite datum in vrsto dogodka: pokazal bom, v kolikšnem deležu dni okoli tega datuma je bilo vreme primerno (brez dežja in v ustrezni temperaturi), kaj se je zgodilo točno na ta dan v prejšnjih letih in kateri sosednji datumi so se obnesli bolje. To ni napoved: za zadnji teden pred dogodkom poglejte napoved za Rečico .
 
-Vsi dnevi meseca iz 7 let (7. 11. 2019 do 28. 12. 2026). »Primerni dnevi« so tisti, ko je padlo manj kot 0,2 mm in je bila najvišja med 18 in 30 °C.
+Vsi dnevi meseca iz 7 let (7. 11. 2019 do 29. 12. 2026). »Primerni dnevi« so tisti, ko je padlo manj kot 0,2 mm in je bila najvišja med 18 in 30 °C.
 
 Vir: postaja IREICA1, Rečica ob Savinji (366 m), zunanji senzor. Dan se ne šteje, če manjka katera od meritev (največja, najmanjša temperatura ali padavine). Merila za poroko, večerno prireditev in šport so moja izbira; spremenite jih lahko v obrazcu.
 
@@ -1047,11 +1047,11 @@ Ali vreme vpliva na ADHD? Trdnih dokazov, da bi vreme samo po sebi poslabšalo s
 
 ## Vreme za padalce — Zgornja Savinjska dolina | Meteorec
 https://meteorec.si/vreme-za-padalce/
-> Ocena primernosti za jadralno padalstvo danes: 90 %, 9 ur ugodnega okna. Konvekcijski strop, veter, CAPE in 7-dnevni pregled za Zgornjo Savinjsko dolino.
+> Ocena primernosti za jadralno padalstvo danes: 100 %, 9 ur ugodnega okna. Konvekcijski strop, veter, CAPE in 7-dnevni pregled za Zgornjo Savinjsko dolino.
 
-Ocena primernosti za letenje danes v Rečici / Savinjski dolini je 90 % .
+Ocena primernosti za letenje danes v Rečici / Savinjski dolini je 100 % .
 
-Odlični pogoji za letenje — okno kakovostne termike predvidoma 9 h. Konvekcijski strop (BL) doseže do 420 m, veter do 2 km/h, CAPE do 0 J/kg — nazadnje posodobljeno 2026-12-29.
+Odlični pogoji za letenje — okno kakovostne termike predvidoma 9 h. Konvekcijski strop (BL) doseže do 860 m, veter do 14 km/h, CAPE do 0 J/kg — nazadnje posodobljeno 2026-12-30.
 
 Ocena (0–100 %) upošteva veter na 10 m, verjetnost padavin, CAPE (nevihtni potencial) in višino konvekcijskega sloja. Nizek veter, malo padavin, zmeren CAPE (brez nevihtnega tveganja) in visok konvekcijski strop dajejo najvišjo oceno. Ocena ≥ 70 pomeni dobre pogoje za letenje, 40–69 mejne pogoje, pod 40 pa let odsvetuje.
 
@@ -1059,15 +1059,15 @@ Iste številke, ki jih bereš zgoraj, poganjajo tudi igro jadralnega padalca : v
 
 ## Termika — igra jadralnega padalca nad Savinjsko dolino
 https://meteorec.si/igra/
-> Igra jadralnega padalca nad Zgornjo Savinjsko dolino: vzleti z Golt in preleti čim več. Nivo se vsak dan sestavi iz dejanske napovedi — danes strop 625 m, dvigi 1,5 m/s.
+> Igra jadralnega padalca nad Zgornjo Savinjsko dolino: vzleti z Golt in preleti čim več. Nivo se vsak dan sestavi iz dejanske napovedi — danes strop 675 m, dvigi 1,1 m/s.
 
-Vzleti z Golt in preleti Savinjsko dolino. Nivo se vsak dan sestavi iz dejanske vremenske napovedi · 2026-12-29
+Vzleti z Golt in preleti Savinjsko dolino. Nivo se vsak dan sestavi iz dejanske vremenske napovedi · 2026-12-30
 
-Konvekcija seže le do 625 m, to je pod vzletiščem na Goltah (1400 m). Z Golt boš najprej samo padal; loviti se začne šele nižje, kjer je zrak sploh premešan. Baza kumulusov je na 625 m, zato oblaki kažejo, kje so dvigi. Veter vzdolž doline je šibek, zato stebri stojijo skoraj pokonci.
+Konvekcija seže le do 675 m, to je pod vzletiščem na Goltah (1400 m). Z Golt boš najprej samo padal; loviti se začne šele nižje, kjer je zrak sploh premešan. Baza kumulusov je na 675 m, zato oblaki kažejo, kje so dvigi. Veter na višini nosi po dolini navzdol (9 km/h v hrbet) — med kroženjem te zanaša proti Celju, kar je zastonj razdalja, a stebri se pri tem nagnejo in jih je težje zadržati.
 
-Smer dneva Čez Raduho na Koroško izbral jo je veter na 1500 m
+Smer dneva Savinjska dolina proti Celju izbral jo je veter na 1500 m
 
-Iste vrednosti poganjajo nivo. Ocena primernosti za letenje (90 %) je izračunana z istim modelom kot na strani Vreme za padalce — tam je tudi razlaga.
+Iste vrednosti poganjajo nivo. Ocena primernosti za letenje (100 %) je izračunana z istim modelom kot na strani Vreme za padalce — tam je tudi razlaga.
 
 ## Gobarski detektiv — igra prepoznavanja gob | Meteorec
 https://meteorec.si/igra/gobarski-detektiv/
@@ -1083,15 +1083,15 @@ Vsak par je resničen. Med njimi so jurček in žolčasti goban, navadna in laž
 
 ## Prehiti model — napovej jutrišnje vreme | Meteorec
 https://meteorec.si/napovej/
-> Napovej jutrišnjo najvišjo in najnižjo temperaturo za Rečico ob Savinji in se pomeri z ARSO, Open-Meteo, MTR in ECMWF AIFS. Oceni te meritev postaje — po istem pravilu kot njih. Krog za 30. 12. 2026.
+> Napovej jutrišnjo najvišjo in najnižjo temperaturo za Rečico ob Savinji in se pomeri z ARSO, Open-Meteo, MTR in ECMWF AIFS. Oceni te meritev postaje — po istem pravilu kot njih. Krog za 31. 12. 2026.
 
-Napovej jutrišnje vreme za Rečico ob Savinji in se pomeri z ARSO, Open-Meteo, MTR in ECMWF AIFS · krog za 30. 12. 2026
+Napovej jutrišnje vreme za Rečico ob Savinji in se pomeri z ARSO, Open-Meteo, MTR in ECMWF AIFS · krog za 31. 12. 2026
 
-Jutri naj bi bil povprečen dan za ta čas (mediana 8,0 °C). Modeli si niso enotni: med najhladnejšim in najtoplejšim je 3,6 °C razlike. Takrat ima človek, ki pozna dolino, največ možnosti — vsaj eden od njih se bo zmotil.
+Jutri naj bi bil povprečen dan za ta čas (mediana 7,9 °C). Modeli se razhajajo za 2,5 °C. Dovolj, da izbira med njimi nekaj šteje.
 
 Najboljši rezultat vsakega igralca — ocenjen na strežniku, ne v tvojem brskalniku, zato ga ni mogoče prirediti. Šteje samo napoved, oddana pred zaklepom.
 
-🟢 Krog za 30. 12. 2026 · 4 nasprotnikov · napovedi zabeležene 29. 12. 2026
+🟢 Krog za 31. 12. 2026 · 4 nasprotnikov · napovedi zabeležene 30. 12. 2026
 
 ## Zima v Rečici ob Savinji: kaj se zdaj dogaja v dolini
 https://meteorec.si/sezona/
@@ -1103,7 +1103,7 @@ Prva jesenska zmrzal (najnižja temperatura ≤ 0 °C) je v Rečici ob Savinji o
 
 Zima ima v dolini povprečno 65 dni z zmrzaljo (od 57 do 79 v 7 zimah).
 
-Najnižja napovedana temperatura v naslednjih dneh (model MTR ): −2,1 °C, 1. januarja 2027 — verjetnost zmrzali 85 % (najnižja temperatura ≤ 0 °C).
+Najnižja napovedana temperatura v naslednjih dneh (model MTR ): −0,5 °C, 2. januarja 2027 — verjetnost zmrzali 60 % (najnižja temperatura ≤ 0 °C).
 
 ## Vremenski trendi Rečice ob Savinji — 6+ let podatkov
 https://meteorec.si/trendi/
@@ -1119,13 +1119,13 @@ Interaktivni grafi meritev postaje IREICA1 od novembra 2019. Izberite obdobje al
 
 ## Točnost vremenske napovedi — Rečica ob Savinji | Meteorec
 https://meteorec.si/tocnost-napovedi/
-> Koliko točna je vremenska napoved za Zgornjo Savinjsko dolino? Dnevni scoreboard ARSO, Open-Meteo, MTR ter AI modelov ECMWF AIFS in Google WeatherNext 2 proti meritvam IREICA1 — 166 razrešenih dni.
+> Koliko točna je vremenska napoved za Zgornjo Savinjsko dolino? Dnevni scoreboard ARSO, Open-Meteo, MTR ter AI modelov ECMWF AIFS in Google WeatherNext 2 proti meritvam IREICA1 — 167 razrešenih dni.
 
 Napaka najboljše napovedi najvišje temperature, zadnjih 30 dni
 
 Za Rečico je bil pri najvišji temperaturi najbližje meritvi Open-Meteo , pri najnižji MTR v1 (±1,4 °C).
 
-Na kratko: v zadnjih 30 dneh, v katerih so napovedovali vsi viri (27 dni), je bil za Rečico ob Savinji najbolj natančen pri najvišji temperaturi Open-Meteo (±1,7 °C) (razlika do drugega ni statistično zanesljiva); za njim WeatherNext 3 ±1,8 °C, ECMWF AIFS ±1,9 °C, MTR v1 ±1,9 °C, WeatherNext 2 ±2,1 °C, ARSO ±3,0 °C; pri najnižji temperaturi MTR v1 (±1,4 °C) (razlika do drugega ni statistično zanesljiva); za njim WeatherNext 3 ±1,8 °C, ECMWF AIFS ±1,8 °C, Open-Meteo ±1,9 °C, WeatherNext 2 ±2,1 °C, ARSO ±3,1 °C.
+Na kratko: v zadnjih 30 dneh, v katerih so napovedovali vsi viri (27 dni), je bil za Rečico ob Savinji najbolj natančen pri najvišji temperaturi Open-Meteo (±1,6 °C) (razlika do drugega ni statistično zanesljiva); za njim WeatherNext 3 ±1,8 °C, ECMWF AIFS ±1,8 °C, MTR v1 ±1,9 °C, WeatherNext 2 ±2,1 °C, ARSO ±3,0 °C; pri najnižji temperaturi MTR v1 (±1,4 °C) (razlika do drugega ni statistično zanesljiva); za njim WeatherNext 3 ±1,8 °C, ECMWF AIFS ±1,8 °C, Open-Meteo ±2,0 °C, WeatherNext 2 ±2,1 °C, ARSO ±3,0 °C.
 
 Primerjani so samo dnevi, ko so napovedovali vsi viri (27 dni v zadnjih 30 dni). Napaka = absolutna razlika napovedi za jutri od meritve IREICA1. Pri majhnem vzorcu se vrstni red hitro zamenja.
 
@@ -1171,23 +1171,23 @@ https://meteorec.si/klima/
 
 Na leto pade povprečno 1342 mm padavin. Najtopleje je v juliju, najhladneje v januarju.
 
-Klimatološki povzetek meteorološke postaje IREICA1 v Rečici ob Savinji (366 m n. m., Zgornja Savinjska dolina) na osnovi 7 let meritev (2019–2026). Mesečna povprečja temperature in padavin, absolutni rekordi ter fenološki kazalniki. Posodobljeno: 29. decembra 2026.
+Klimatološki povzetek meteorološke postaje IREICA1 v Rečici ob Savinji (366 m n. m., Zgornja Savinjska dolina) na osnovi 7 let meritev (2019–2026). Mesečna povprečja temperature in padavin, absolutni rekordi ter fenološki kazalniki. Posodobljeno: 30. decembra 2026.
 
-Na kratko: v 7 polnih letih meritev (2020–2026) pade v Rečici ob Savinji povprečno 1342 mm padavin na leto; dni z mrazom (najnižja ≤ 0 °C) je povprečno 106, vročih dni (najvišja ≥ 30 °C) 33. Najtopleje je v juliju (povprečna dnevna temperatura 20,9 °C), najhladneje v januarju (1,0 °C). Meritev postaje IREICA1, ne modelska ocena. Posodobljeno: 29. decembra 2026.
+Na kratko: v 7 polnih letih meritev (2020–2026) pade v Rečici ob Savinji povprečno 1342 mm padavin na leto; dni z mrazom (najnižja ≤ 0 °C) je povprečno 106, vročih dni (najvišja ≥ 30 °C) 33. Najtopleje je v juliju (povprečna dnevna temperatura 20,9 °C), najhladneje v januarju (1,0 °C). Meritev postaje IREICA1, ne modelska ocena. Posodobljeno: 30. decembra 2026.
 
-Vir: meteorološka postaja IREICA1, Rečica ob Savinji, Zgornja Savinjska dolina. Vrednosti so izračunane iz meritev od 7. 11. 2019 do 28. decembra 2026. Strani se osvežujejo samodejno ob novih podatkih.
+Vir: meteorološka postaja IREICA1, Rečica ob Savinji, Zgornja Savinjska dolina. Vrednosti so izračunane iz meritev od 7. 11. 2019 do 29. decembra 2026. Strani se osvežujejo samodejno ob novih podatkih.
 
 ## Padavine Rečica ob Savinji — letni in mesečni podatki
 https://meteorec.si/padavine/
-> Koliko je letos deževalo v Rečici ob Savinji? 1128 mm do 28. dec. 2026. Letne in mesečne količine, rekordi — podatki postaje IREICA1 od 2019.
+> Koliko je letos deževalo v Rečici ob Savinji? 1128 mm do 29. dec. 2026. Letne in mesečne količine, rekordi — podatki postaje IREICA1 od 2019.
 
 To je 84 % povprečja za to obdobje leta: podpovprečno namočeno. Na leto pade povprečno 1342 mm.
 
 Klimatološki pregled padavin meteorološke postaje IREICA1 v Rečici ob Savinji (366 m n. m.). Letne skupne vrednosti, mesečne norme in rekordi na osnovi meritev od novembra 2019.
 
-Na kratko: v Rečici ob Savinji pade povprečno 1342 mm padavin na leto (najbolj mokro 2023: 1711 mm, najbolj suho 2022: 1110 mm). Najdeževnejši mesec je september (povprečno 165 mm). Letos je do 28. decembra 2026 padlo 1128 mm, to je 84 % povprečja za to obdobje leta. Posodobljeno: 29. decembra 2026.
+Na kratko: v Rečici ob Savinji pade povprečno 1342 mm padavin na leto (najbolj mokro 2023: 1711 mm, najbolj suho 2022: 1110 mm). Najdeževnejši mesec je september (povprečno 165 mm). Letos je do 29. decembra 2026 padlo 1128 mm, to je 84 % povprečja za to obdobje leta. Posodobljeno: 30. decembra 2026.
 
-Vir: meteorološka postaja IREICA1, Rečica ob Savinji. Zadnja posodobitev: 28. decembra 2026. Dnevi z nalivom (> 20 mm): arhiv nalivov .
+Vir: meteorološka postaja IREICA1, Rečica ob Savinji. Zadnja posodobitev: 29. decembra 2026. Dnevi z nalivom (> 20 mm): arhiv nalivov .
 
 ## Temperatura Rečica ob Savinji — mesečna povprečja in trendi
 https://meteorec.si/temperatura/
@@ -1197,21 +1197,21 @@ Najtopleje je v juliju, najhladneje v januarju, ko je najnižja dnevna temperatu
 
 Klimatološki pregled temperature meteorološke postaje IREICA1 v Rečici ob Savinji (366 m n. m., Zgornja Savinjska dolina). Mesečni profili, trend mrzlih in vročih dni ter absolutni rekordi od novembra 2019.
 
-Na kratko: najtopleje je v Rečici ob Savinji v juliju (povprečni dnevni maksimum 28,4 °C), najhladneje v januarju (povprečni dnevni minimum −3,4 °C). Na leto je povprečno 106 dni z mrazom (najnižja ≤ 0 °C) in 33 vročih dni (najvišja ≥ 30 °C). Rekordi postaje: 37,8 °C (5. avgusta 2026) in −16,5 °C (8. januarja 2026). Posodobljeno: 29. decembra 2026.
+Na kratko: najtopleje je v Rečici ob Savinji v juliju (povprečni dnevni maksimum 28,4 °C), najhladneje v januarju (povprečni dnevni minimum −3,4 °C). Na leto je povprečno 106 dni z mrazom (najnižja ≤ 0 °C) in 33 vročih dni (najvišja ≥ 30 °C). Rekordi postaje: 37,8 °C (5. avgusta 2026) in −16,5 °C (8. januarja 2026). Posodobljeno: 30. decembra 2026.
 
 * Leto še ni končano ali nima vseh meritev, zato ni v povprečju.
 
 ## Vreme ta teden v Rečici ob Savinji | Meteorec
 https://meteorec.si/teden/
-> Vremenski povzetek zadnjih 7 dni v Rečici ob Savinji: temp. -1,5–9,1 °C, padavine 6,3 mm (22. dec. 2026 – 28. dec. 2026).
+> Vremenski povzetek zadnjih 7 dni v Rečici ob Savinji: temp. -3,0–9,8 °C, padavine 3,0 mm (23. dec. 2026 – 29. dec. 2026).
 
-Povprečna temperatura, 22. decembra 2026 do 28. decembra 2026
+Povprečna temperatura, 23. decembra 2026 do 29. decembra 2026
 
-To je 1,4 °C nad povprečjem meseca. V sedmih dneh je padlo 6,3 mm padavin.
+To je 0,5 °C nad povprečjem meseca. V sedmih dneh je padlo 3,0 mm padavin.
 
-Povzetek se osveži vsak dan. Vse dnevne meritve so dostopne v arhivu vremena . Klimatološka norma za primerjavo: klima Rečice ob Savinji . Zadnja posodobitev: 28. decembra 2026.
+Povzetek se osveži vsak dan. Vse dnevne meritve so dostopne v arhivu vremena . Klimatološka norma za primerjavo: klima Rečice ob Savinji . Zadnja posodobitev: 29. decembra 2026.
 
-22. decembra 2026 — 28. decembra 2026 · postaja IREICA1 · 366 m n. m.
+23. decembra 2026 — 29. decembra 2026 · postaja IREICA1 · 366 m n. m.
 
 ## Rekordi Rečice ob Savinji: 37,8 °C / -16,5 °C | Meteorec
 https://meteorec.si/rekord/
@@ -1261,9 +1261,9 @@ Vsak pojem ima kratko razlago in zanimivost, pogosto vezano na Zgornjo Savinjsko
 https://meteorec.si/vreme-recica-ob-savinji/
 > Trenutno vreme v Rečici ob Savinji: temperatura, padavine in veter v živo (IREICA1). Napoved po urah, 7 dni naprej in radar za Zgornjo Savinjsko dolino.
 
-Ponoči se ohladi na 1 °C, brez padavin. Jutri do 7 °C, brez padavin.
+Danes do 8 °C, brez padavin. Jutri do 12 °C, dež med 8. in 24. uro.
 
-Napoved Open-Meteo, temperatura MTR, osveženo 29. 12. ob 23.25
+Napoved Open-Meteo, temperatura MTR, osveženo 30. 12. ob 9.19
 
 Napoved Open-Meteo za naslednjih 24 ur, brez popravka MTR za dno doline, zato se lahko od napovedi po dnevih razlikuje.
 
@@ -1273,7 +1273,7 @@ MTR, naš model za Rečico (številke za dneve, ki jih pokriva) Open-Meteo
 https://meteorec.si/vreme-kamp-menina/
 > Vreme za Kamp Menina: napoved po urah in za 7 dni ter meritve postaje IREICA1, 1,8 km severovzhodno. Nočne temperature, padavine in Savinja.
 
-Ponoči se ohladi na −3 °C, brez padavin. Jutri do 8 °C, brez padavin.
+Danes do 8 °C, brez padavin. Jutri do 11 °C, dež med 8. in 24. uro.
 
 Na kratko: v Kampu Menina je po meritvah postaje IREICA1 (od 7. novembra 2019) najhladnejši januar (povprečno 1,0 °C) in najtoplejši julij (20,9 °C). Padavin pade povprečno 1344 mm na leto: največ v septembru (165 mm), najmanj v februarju (62 mm). Vse vrednosti so izmerjene na postaji.
 
@@ -1285,7 +1285,7 @@ Postaja IREICA1 · 1,8 km severovzhodno · isto dolinsko dno · Rečica ob Savin
 https://meteorec.si/vreme-forest-camping-mozirje/
 > Vreme za Forest Camping Mozirje (Loke pri Mozirju 14 C, Mozirje): 5 km od postaje IREICA1, 2,8 km od Mozirje, na podobni nadmorski višini. Ocena temperature, padavine in vodostaj Savinje.
 
-Ponoči se ohladi na −1 °C, brez padavin. Jutri do 8 °C, brez padavin.
+Danes do 8 °C, brez padavin. Jutri do 11 °C, dež med 8. in 24. uro.
 
 Na naslovu Loke pri Mozirju 14 C, Mozirje leži Forest Camping Mozirje , 2,8 km od Mozirja v Zgornji Savinjski dolini. Razdalja je premajhna za lastno korekcijo, zato tu velja ocena podnebja za Mozirje — izpeljana iz meritev postaje IREICA1 v Rečici ob Savinji (5 km zahodno) in prilagojena nadmorski višini Mozirja (340 m).
 
@@ -1297,7 +1297,7 @@ Zmrzal, padavine in drugi arhivski podatki za to podnebje so na strani vreme Moz
 https://meteorec.si/vreme-glamping-savinja/
 > Vreme za Glamping Savinja (Juvanje 27a, Ljubno ob Savinji): 6 km od postaje IREICA1, 1,6 km od Ljubno ob Savinji, na podobni nadmorski višini. Ocena temperature, padavine in vodostaj Savinje.
 
-Ponoči se ohladi na 1 °C, brez padavin. Jutri do 8 °C, brez padavin.
+Danes do 9 °C, brez padavin. Jutri do 11 °C, dež med 8. in 24. uro.
 
 Glamping Savinja (Juvanje 27a, Ljubno ob Savinji) leži v Zgornji Savinjski dolini, 1,6 km od Ljubnega ob Savinji — dovolj blizu, da velja ista ocena podnebja kot za Ljubno ob Savinji , brez dodatne (in nezanesljive) korekcije za tako majhno razdaljo. Ta ocena izhaja iz meritev postaje IREICA1 v Rečici ob Savinji, 6 km vzhodno, prilagojenih nadmorski višini Ljubnega ob Savinji (434 m).
 
@@ -1309,7 +1309,7 @@ Zmrzal, padavine in drugi arhivski podatki za to podnebje so na strani vreme Lju
 https://meteorec.si/vreme-herbal-glamping-ljubno/
 > Vreme za Herbal Glamping Resort Ljubno (Ter 42, Ljubno ob Savinji): 8 km od postaje IREICA1, 2,5 km od Ljubno ob Savinji, na podobni nadmorski višini. Ocena temperature, padavine in vodostaj Savinje.
 
-Ponoči se ohladi na −1 °C, brez padavin. Jutri do 7 °C, padavine so mogoče (50 %).
+Danes do 8 °C, brez padavin. Jutri do 10 °C, dež med 8. in 24. uro.
 
 Na naslovu Ter 42, Ljubno ob Savinji leži Herbal Glamping Resort Ljubno , 2,5 km od Ljubnega ob Savinji v Zgornji Savinjski dolini. Razdalja je premajhna za lastno korekcijo, zato tu velja ocena podnebja za Ljubno ob Savinji — izpeljana iz meritev postaje IREICA1 v Rečici ob Savinji (8 km jugovzhodno) in prilagojena nadmorski višini Ljubnega ob Savinji (434 m).
 
@@ -1321,11 +1321,11 @@ Zmrzal, padavine in drugi arhivski podatki za to podnebje so na strani vreme Lju
 https://meteorec.si/vreme-logarska-dolina/
 > Napoved za Logarsko dolino po urah in za 7 dni ter vreme na Okrešlju po dnevih: temperatura, padavine in sneg. Modelska napoved, ne meritev.
 
-Ponoči se ohladi na −3 °C, brez padavin. Jutri do 8 °C, padavine so mogoče (55 %).
+Danes do 9 °C, brez padavin. Jutri do 9 °C, dež med 8. in 24. uro.
 
-Na Okrešlju (1378 m) bo jutri od −1 do 4 °C , padavine med 22. in 24. uro, skupaj 0,2 mm.
+Na Okrešlju (1378 m) bo jutri od −2 do 4 °C , padavine med 0. in 24. uro, skupaj 94 mm (od tega približno 3 cm snega).
 
-Napoved Open-Meteo, preračunana na višino Frischaufovega doma, ne meritev. Pri današnjem dnevu so upoštevane samo ure do polnoči. V krnici so veter, sneg in nevihte lahko precej drugačni, plazovne nevarnosti pa ta napoved ne zajema. Pred turo preverite gorsko napoved in plazovni bilten ARSO. Osveženo 29. decembra ob 23.25.
+Napoved Open-Meteo, preračunana na višino Frischaufovega doma, ne meritev. Pri današnjem dnevu so upoštevane samo ure do polnoči. V krnici so veter, sneg in nevihte lahko precej drugačni, plazovne nevarnosti pa ta napoved ne zajema. Pred turo preverite gorsko napoved in plazovni bilten ARSO. Osveženo 30. decembra ob 9.19.
 
 Logarska dolina je 7 km dolga ledeniška dolina v Kamniško-Savinjskih Alpah, zavarovana kot krajinski park, na zgornjem koncu Zgornje Savinjske doline. Postaja IREICA1 v Rečici ob Savinji je od nje 24 km jugovzhodno — predaleč in prenizko za zanesljivo oceno razmer v visokogorju, kjer se veter, sneg in nevihte pogosto močno razlikujejo od dolinskega dna.
 
@@ -1333,7 +1333,7 @@ Logarska dolina je 7 km dolga ledeniška dolina v Kamniško-Savinjskih Alpah, za
 https://meteorec.si/vreme-mozirje/
 > Vreme Mozirje: izmerjena temperatura, veter in padavine ter napoved po urah in za 7 dni. Najbližja meritev: IREICA1 v Rečici, 3 km jugozahodno, 26 m više.
 
-Ponoči se ohladi na −1 °C, brez padavin. Jutri do 8 °C, brez padavin.
+Danes do 8 °C, brez padavin. Jutri do 10 °C, dež med 8. in 24. uro.
 
 Na kratko: v Mozirju je po meritvah postaje IREICA1 (od 7. novembra 2019), preračunanih na 340 m n. m., najhladnejši januar (okrog 1,1 °C) in najtoplejši julij (okrog 21,1 °C). Padavin pade povprečno 1344 mm na leto: največ v septembru (165 mm), najmanj v februarju (62 mm). Temperatura je ocena, padavine so izmerjene v Rečici ob Savinji.
 
@@ -1343,7 +1343,7 @@ Mozirje je največji kraj in upravno središče spodnjega dela Zgornje Savinjske
 https://meteorec.si/vreme-nazarje/
 > Vreme Nazarje: izmerjena temperatura, veter in padavine ter napoved po urah in za 7 dni. Najbližja meritev: IREICA1 v Rečici, 3 km zahodno, 21 m niže.
 
-Ponoči se ohladi na −3 °C, brez padavin. Jutri do 8 °C, brez padavin.
+Danes do 8 °C, brez padavin. Jutri do 10 °C, dež med 8. in 24. uro.
 
 Na kratko: v Nazarjah je po meritvah postaje IREICA1 (od 7. novembra 2019), preračunanih na 387 m n. m., najhladnejši januar (okrog 0,8 °C) in najtoplejši julij (okrog 20,8 °C). Padavin pade povprečno 1344 mm na leto: največ v septembru (165 mm), najmanj v februarju (62 mm). Temperatura je ocena, padavine so izmerjene v Rečici ob Savinji.
 
@@ -1355,7 +1355,7 @@ Najbližja postaja IREICA1 · 2,5 km zahodno · 387 m n. m. · Zgornja Savinjska
 https://meteorec.si/vreme-ljubno-ob-savinji/
 > Vreme Ljubno ob Savinji: izmerjena temperatura, veter in padavine ter napoved po urah in za 7 dni. Najbližja meritev: IREICA1 v Rečici, 7 km vzhodno, 68 m niže.
 
-Ponoči se ohladi na 0 °C, brez padavin. Jutri do 8 °C, padavine so mogoče (50 %).
+Danes do 9 °C, brez padavin. Jutri do 10 °C, dež med 8. in 24. uro.
 
 Na kratko: v Ljubnem ob Savinji je po meritvah postaje IREICA1 (od 7. novembra 2019), preračunanih na 434 m n. m., najhladnejši januar (okrog 0,5 °C) in najtoplejši julij (okrog 20,5 °C). Padavin pade povprečno 1344 mm na leto: največ v septembru (165 mm), najmanj v februarju (62 mm). Temperatura je ocena, padavine so izmerjene v Rečici ob Savinji.
 
@@ -1367,7 +1367,7 @@ Najbližja postaja IREICA1 · 7,2 km vzhodno · 434 m n. m. · Zgornja Savinjska
 https://meteorec.si/vreme-luce/
 > Vreme Luče: izmerjena temperatura, veter in padavine ter napoved po urah in za 7 dni. Najbližja meritev: IREICA1 v Rečici, 14 km vzhodno, 156 m niže.
 
-Ponoči se ohladi na −2 °C, brez padavin. Jutri do 8 °C, skoraj brez padavin.
+Danes do 8 °C, brez padavin. Jutri do 9 °C, dež med 8. in 24. uro.
 
 Na kratko: v Lučah je po meritvah postaje IREICA1 (od 7. novembra 2019), preračunanih na 522 m n. m., najhladnejši januar (okrog −0,1 °C) in najtoplejši julij (okrog 19,9 °C). Padavin pade povprečno 1344 mm na leto: največ v septembru (165 mm), najmanj v februarju (62 mm). Temperatura je ocena, padavine so izmerjene v Rečici ob Savinji.
 
@@ -1379,7 +1379,7 @@ Najbližja postaja IREICA1 · 14,0 km vzhodno · 522 m n. m. · Zgornja Savinjsk
 https://meteorec.si/vreme-solcava/
 > Vreme Solčava: izmerjena temperatura, veter in padavine ter napoved po urah in za 7 dni. Najbližja meritev: IREICA1 v Rečici, 20 km jugovzhodno, 278 m niže.
 
-Ponoči se ohladi na −1 °C, brez padavin. Jutri do 8 °C, padavine so mogoče (55 %).
+Danes do 8 °C, brez padavin. Jutri do 9 °C, dež med 8. in 24. uro.
 
 Na kratko: v Solčavi je po meritvah postaje IREICA1 (od 7. novembra 2019), preračunanih na 644 m n. m., najhladnejši januar (okrog −0,8 °C) in najtoplejši julij (okrog 19,1 °C). Padavin pade povprečno 1344 mm na leto: največ v septembru (165 mm), najmanj v februarju (62 mm). Temperatura je ocena, padavine so izmerjene v Rečici ob Savinji.
 
@@ -1389,7 +1389,7 @@ Solčava je najvišje ležeč in najbolj alpski kraj v Zgornji Savinjski dolini,
 https://meteorec.si/vreme-gornji-grad/
 > Vreme Gornji Grad: izmerjena temperatura, veter in padavine ter napoved po urah in za 7 dni. Najbližja meritev: IREICA1 v Rečici, 9 km vzhodno, 65 m niže.
 
-Ponoči se ohladi na 6 °C, brez padavin. Jutri do 8 °C, dež med 22. in 24. uro.
+Danes do 9 °C, brez padavin. Jutri do 11 °C, dež med 8. in 24. uro.
 
 Na kratko: v Gornjem Gradu je po meritvah postaje IREICA1 (od 7. novembra 2019), preračunanih na 431 m n. m., najhladnejši januar (okrog 0,5 °C) in najtoplejši julij (okrog 20,5 °C). Padavin pade povprečno 1344 mm na leto: največ v septembru (165 mm), najmanj v februarju (62 mm). Temperatura je ocena, padavine so izmerjene v Rečici ob Savinji.
 
@@ -1399,7 +1399,7 @@ Gornji Grad je središče Zadrečke doline — stranske, bolj zaprte rečne doli
 https://meteorec.si/vreme-zgornja-savinjska-dolina/
 > Vreme Savinjska (Zgornja Savinjska dolina): meritev v živo, napoved po urah in za 7 dni. Rečica ob Savinji, Mozirje, Nazarje, Ljubno, Gornji Grad, Luče in Solčava. Postaja IREICA1.
 
-Ponoči se ohladi na 1 °C, brez padavin. Jutri do 8 °C, brez padavin.
+Danes do 8 °C, brez padavin. Jutri do 10 °C, dež med 8. in 24. uro.
 
 Vsak kraj ima svojo stran z lokalno mikroklimo, izpeljano iz meritev edine postaje v dolini.
 
