@@ -2751,6 +2751,7 @@ header{display:flex;flex-direction:column;align-items:center;text-align:center}
 .cu-detail .pd-detail-stats .ic{width:1em;height:1em}
 .cu-detail-mtr{margin-top:.7rem;font-size:.75rem;color:var(--muted)}
 .cu-detail-mtr b{color:var(--text)}
+.cu-detail-snow{margin:.2rem 0 .8rem;padding:.6rem .8rem;border-radius:var(--r-md);background:color-mix(in srgb,var(--blue) 12%,transparent);font-size:.84rem;line-height:1.5;color:var(--text)}
 .cu-detail-src{margin-top:.6rem;font-size:.75rem;color:var(--muted);opacity:.8}
 @media(prefers-reduced-motion:reduce){.cu-day.cu-click:hover{transform:none}}
 @media(max-width:380px){
@@ -4260,6 +4261,7 @@ html[data-mode="simple"] .hero .hm-spark{display:none}
 .cu-demo{display:flex;justify-content:center;margin:.05rem 0 0}
 .cu-demo .wx-icon{width:48px;height:48px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.22))}
 .cu-ddesc{min-height:2.7em;display:flex;align-items:center;justify-content:center;color:var(--text);opacity:.9;text-shadow:0 0 6px color-mix(in srgb,var(--fc-bg) 70%,transparent)}
+.cu-snow{align-self:center;padding:.15rem .5rem;border-radius:var(--r-md);background:color-mix(in srgb,var(--blue) 22%,var(--fc-bg));font-size:.75rem;font-weight:600;line-height:1.3;color:var(--text)}
 .cu-dtemp{display:flex;align-items:baseline;justify-content:center;gap:.4rem;margin-top:.15rem}
 .cu-dhi{font-size:1.45rem;font-weight:600;line-height:1}
 .cu-dtl{color:var(--muted);font-size:.95rem;font-weight:400}

@@ -246,3 +246,12 @@ Korak 2 prenove podstrani (okvir: skill `naslovnica-podoba`). Obe vrsti strani i
 - `inject_forecast.py` računa uro z `_zdaj()` (Ljubljana). Prej je strežnik v UTC začel napoved uro ali dve prezgodaj.
 - **Vodostaj:** velika številka je izmerjen pretok pri Nazarjah. Postaje so razvrščene po toku (`tok()`), ne po zemljepisni dolžini: Veliko Širje je zadnje. Ploščica modela primerja model z običajnim pretokom po modelu, meritev navede posebej. `tok()` in `odgovor()` sta podvojeni v `reka.js` (`test_parity.vodostaj_reka`).
 - Test: `tools/test_town_pages.py`, razdelka 9 in 10.
+
+## Možen sneg v »Naslednjih 7 dni« (30. 12. 2026)
+
+Kartica za 2. 1. 2027 je pisala samo »dež, 43 mm«, čeprav je model zvečer dal 22 mm pri 0,6–1,1 °C, ARSO pa »sneženje« (Filip: Windy kaže 15–30 cm). `cuSnow()` v `app.js` zato šteje **ure ob ledišču, ne povprečja dneva**; velja za obete na naslovnici in dnevne kartice v zavihku Napoved.
+
+- Šteje ure s padavinami do 2 °C ali s kodo snega, skupaj vsaj 1 mm; zmrzujoč dež ne šteje. »Verjeten sneg«: povprečje teh ur do 1,2 °C, koda snega ali strinjanje ARSO; sicer »možen sneg«. Zgornja meja 1 cm na mm, spodnja četrtina tega (0 pri »možen«).
+- Filip želi pri snegu odločnejšo napoved. **Praga slonita na eni noči** (26. 11. 2026: 9 cm pri 0,4–1,8 °C, dežemer 8,4 mm) in nista umerjena: po vsakem takem dogodku primerjaj z `data/snegofili-recica.json`.
+- ARSO je v podrobnostih vedno ločen vir (velja za Ljubno); kadar samo ARSO kaže sneg, piše »ARSO: sneg«.
+- **Ni narejeno:** `inject_forecast.py` (pristajalna in krajevne strani) in MTR sneg, ki še računa s povprečjem dneva in fronte z večerno ohladitvijo podceni. Test: `tools/test_naslovnica_skladnost.py`.

@@ -52,6 +52,43 @@ r = js("app.js", ["cuHourlyTemps", "ANCHOR_MAX_AGE_MIN"], [
 check(r[0] == [0.5, 2, 3], "»zdaj« je sveža meritev, ostalo zasidrana napoved", str(r[0]))
 check(r[1] == [1.4, 2, 3] and r[2] == [1.4, 2, 3], "brez sveže meritve ostane napoved", str(r[1:]))
 
+print("možen sneg v dnevu")
+SNOW = ["cuSnow", "arsoSnowText", "cuSnowCard", "cuSnowDetail", "cuSnowTag", "CU_SNOW_MAX_C", "CU_SNOW_LIKELY_C", "CU_SNOW_MIN_MM", "CU_SNOW_CODES", "CU_ICE_CODES"]
+PRE = "const _fmtN=(v,d)=>v.toFixed(d).replace('.',','),fmt=_fmtN,_ico=n=>'['+n+']',_galEsc=x=>x.replace(/</g,'&lt;');"
+
+
+def day(rows, date="2027-01-02"):
+    """rows: (ura, temperatura, mm, koda) -> urna napoved kot jo vrne Open-Meteo."""
+    return ("{time:[" + ",".join(f"'{date}T{x[0]:02d}:00'" for x in rows) + "],"
+            + ",".join(f"{k}:[" + ",".join(str(x[i]) for x in rows) + "]" for i, k in ((1, "temperature_2m"), (2, "precipitation"), (3, "weather_code"))) + "}")
+
+
+# prava napoved z 30. 12. 2026 za 2. 1. 2027: topel dan, zvečer 22 mm pri 0,6-1,1 °C, model vse šteje za dež
+REAL = day([(14, 11, 1.9, 61), (16, 6.8, 2.4, 61), (17, 5.4, 2.6, 63), (18, 1.1, 3.9, 63), (19, 1.1, 4.7, 63), (20, .6, 4.1, 63), (21, .7, 4.1, 63), (22, .8, 4.1, 63), (23, .8, 1.3, 61)])
+D = "'2027-01-02'"
+r = js("app.js", SNOW, [
+    {"expr": f"cuSnow({D},{REAL})"},
+    {"expr": f"cuSnowCard(cuSnow({D},{REAL}),63)"},
+    {"expr": f"cuSnowDetail(cuSnow({D},{REAL}),{{shortFcst_sl:'sneženje',precip:59.8}},'Ljubno')"},
+    {"expr": f"cuSnow({D}," + day([(10, 2.1, 9, 63), (11, 5, 9, 63)]) + ")"},           # pretoplo
+    {"expr": f"cuSnow({D}," + day([(10, .5, .9, 61)]) + ")"},                          # premalo
+    {"expr": f"cuSnow({D}," + day([(10, -1, 9, 66)]) + ")"},                           # zmrzujoč dež
+    {"expr": f"cuSnow({D}," + day([(2, 1, 9, 61)], "2027-01-03") + ")"},               # drug dan
+    {"expr": f"cuSnow({D}," + day([(4, 0, 8, 73), (5, 2, 2, 73)]) + ")"},              # sneg po modelu
+    {"expr": f"cuSnow({D},{REAL},'2027-01-02T23:00')"},                                # pretekle ure
+    {"expr": f"cuSnowCard(cuSnow({D}," + day([(4, 0, 8, 73)]) + "),73)"},              # opis sneg že omenja
+    {"expr": "[cuSnowDetail(null,{shortFcst_sl:'delno oblačno'},''),cuSnowDetail(null,undefined,''),arsoSnowText({shortFcst_sl:'snežne plohe'})]"},
+    {"expr": f"[null,{{shortFcst_sl:'sneženje'}}].map(a=>cuSnow({D}," + day([(10, 1.8, 8, 63)]) + ",null,a)).map(x=>[x.likely,x.lo,x.hi])"},
+], prelude=PRE)
+check(r[11] == [[False, 0, 10], [True, 2, 10]], "pri 1,8 °C možen, ob strinjanju ARSO verjeten", str(r[11]))
+check(r[0] and round(r[0]["mm"], 1) == 22.2 and (r[0]["lo"], r[0]["hi"], r[0]["when"]) == (5, 20, "zvečer"), "topel dan z večernim ohlajanjem", str(r[0]))
+check("zvečer verjeten sneg" in r[1], "kartica pove možen sneg", str(r[1]))
+check(all(x in r[2] for x in ("Verjeten sneg: 5 do 20", "22,2", "0,6 do 1,1", "Med 18. in 23. uro", "ARSO</b> (Ljubno): sneženje", "59,8")), "podrobnosti", str(r[2]))
+check(r[3:7] == [None] * 4, "brez lažnega snega (toplo, malo, zmrzujoč dež, drug dan)", str(r[3:7]))
+check((r[7]["lo"], r[7]["hi"], r[7]["when"]) == (5, 10, "ponoči"), "sneg po modelu ima spodnjo mejo", str(r[7]))
+check(round(r[8]["mm"], 1) == 1.3, "pretekle ure ne štejejo", str(r[8]))
+check(r[9] == "" and r[10] == ["", "", "snežne plohe"], "brez podvajanja in brez praznih vrstic", str(r[9:]))
+
 print("megla in zmrzal")
 NONE = "{state:'none',pill:'Ne',val:'Ne kaže',sub:'v 24 h'}"
 r = js("app.js", ["_qaFogNow"], [
