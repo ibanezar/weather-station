@@ -390,7 +390,7 @@ svg { display: block; }
 .gal-item { aspect-ratio: 4 / 3; background: #fff; border-radius: 22px; overflow: hidden; box-shadow: 0 6px 0 rgba(47, 62, 70, .16), 0 12px 20px rgba(47, 62, 70, .16); min-height: 80px; }
 .gal-item img { width: 100%; height: 100%; object-fit: contain; display: block; background: #fff; }
 .gal-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
-.gal-pik { width: min(36vh, 220px); aspect-ratio: 1; }
+.gal-pik { width: min(31vh, 220px); aspect-ratio: 1; }
 .gal-pik svg { width: 100%; height: 100%; }
 .gal-new { align-self: center; min-height: 84px; font-size: 38px; }
 .gal-big { flex: 1 1 0; min-height: 0; display: grid; place-items: center; container-type: size; padding-top: 8px; }
