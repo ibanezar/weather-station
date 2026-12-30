@@ -1843,6 +1843,55 @@ function _cuDayCode(d,h,i){
   }
   return worst==null?c:worst;
 }
+// Možen sneg v dnevu (30. 12. 2026). Model vrsto padavin zapiše z eno kodo: za 2. 1. 2027 je dal 22 mm dežja pri 0,6–1,1 °C in kartica
+// je pisala samo »dež«, čeprav pri taki temperaturi odloča že pol stopinje. Zato štejemo ure s padavinami, ki jim model pravi sneg ali
+// so ob ledišču (do CU_SNOW_MAX_C), ne povprečja dneva (dan je bil popoldne topel). Zmrzujoč dež ni sneg.
+// Zgornja meja je 1 cm na mm (kot winter_engine.py), spodnja polovica tega samo iz ur, ki jih za sneg šteje že model; sicer 0.
+// »Verjeten« (in spodnja meja četrtina zgornje), kadar je uteženo povprečje teh ur do CU_SNOW_LIKELY_C, sneg kaže že model ali ga
+// napoveduje tudi ARSO. Praga slonita na eni noči (26. 11. 2026: 9 cm pri 0,4–1,8 °C, dežemer 8,4 mm), nista umerjena. `from` = prva ura, ki še šteje (za dan, ki že teče).
+const CU_SNOW_MAX_C=2;
+const CU_SNOW_LIKELY_C=1.2;
+const CU_SNOW_MIN_MM=1;
+const CU_SNOW_CODES=[71,73,75,77,85,86];
+const CU_ICE_CODES=[56,57,66,67];
+function cuSnow(date,h,from,arso){
+  if(!h.precipitation)return null;
+  let mm=0,sure=0,tw=0,first=null,last=0,tMin=99,tMax=-99;
+  for(let k=0;k<h.time.length;k++){
+    if(h.time[k].slice(0,10)!==date||(from&&h.time[k]<from))continue;
+    const p=h.precipitation[k],t=h.temperature_2m[k],c=h.weather_code[k];
+    if(!(p>0)||t==null||CU_ICE_CODES.includes(c))continue;
+    const snow=CU_SNOW_CODES.includes(c);
+    if(!snow&&t>CU_SNOW_MAX_C)continue;
+    mm+=p;tw+=p*t;if(snow)sure+=p;
+    last=+h.time[k].slice(11,13);if(first===null)first=last;
+    tMin=Math.min(tMin,t);tMax=Math.max(tMax,t);
+  }
+  if(mm<CU_SNOW_MIN_MM)return null;
+  const r5=v=>v>=5?Math.round(v/5)*5:Math.round(v);
+  const when=last-first>=12?'':first>=18?'zvečer':first>=12?'popoldne':first>=6?'dopoldne':'ponoči';
+  const likely=sure>0||tw/mm<=CU_SNOW_LIKELY_C||!!arsoSnowText(arso);
+  return{mm,sure,likely,first,last,tMin,tMax,lo:r5(Math.max(sure*.5,likely?mm*.25:0)),hi:Math.max(1,r5(mm)),when};
+}
+// ARSO besedo o snegu navedemo kot ločen vir (ne spremeni naše ocene).
+function arsoSnowText(a){const t=(a&&a.shortFcst_sl||'').toLowerCase();return t.includes('snež')||t.includes('sneg')?t:'';}
+function cuSnowTag(txt){return'<span class="cu-snow">'+_ico('snowflake')+' '+txt+'</span>';}
+// Kartica: samo, če dnevni opis snega še ne omenja.
+function cuSnowCard(sn,code){return sn&&!CU_SNOW_CODES.includes(code)?cuSnowTag((sn.when?sn.when+' ':'')+(sn.likely?'verjeten sneg':'možen sneg')):'';}
+// Vrstica v podrobnostih dneva: koliko padavin je ob ledišču, koliko snega bi to bilo in kaj pravi ARSO.
+function cuSnowDetail(sn,arso,place){
+  const at=arsoSnowText(arso);
+  if(!sn&&!at)return'';
+  let s='';
+  if(sn){
+    const rng=Math.round(sn.tMin*10)===Math.round(sn.tMax*10)?_fmtN(sn.tMin,1):_fmtN(sn.tMin,1)+' do '+_fmtN(sn.tMax,1);
+    s='<b>'+_ico('snowflake')+' '+(sn.sure>0?'Sneg':sn.likely?'Verjeten sneg':'Možen sneg')+': '+sn.lo+' do '+sn.hi+'\u00A0cm.</b> '
+      +(sn.first===sn.last?'Ob '+sn.first+'. uri':'Med '+sn.first+'. in '+sn.last+'. uro')+' je napovedanih '+fmt(sn.mm,1)+'\u00A0mm padavin pri '+rng+'\u00A0°C. '
+      +(sn.sure>0?'Koliko se ga prime, je odvisno od temperature tal in zraka.':'Model jih šteje za dež, a pri taki temperaturi v dolini lahko tudi sneži. Zgornja številka velja, če ves čas sneži in se sneg prime; ob stopinji več bo dež.');
+  }
+  if(at)s+=(s?'<br>':'')+'<b>ARSO</b>'+(place?' ('+_galEsc(place)+')':'')+': '+_galEsc(at)+(Number.isFinite(arso.precip)&&arso.precip>0?', padavine '+fmt(arso.precip,1)+'\u00A0mm':'')+'.';
+  return'<div class="cu-detail-snow">'+s+'</div>';
+}
 // »Naslednjih 24 ur«: temperature so iste kot v krivulji na glavni kartici (_anchoredTemps), prvi stolpec »zdaj« je
 // meritev, kadar je sveža. Prej je trak bral surov model in ob izmerjenih 0,9 °C pisal »zdaj 4°« (24. 12. 2026).
 function cuHourlyTemps(hours,temps,obsT,obsAgeMin){
@@ -1960,6 +2009,7 @@ async function _fetchComingUpOnce(){
           '<span class="cu-dlbl">'+lbl+'</span>'+
           '<span class="cu-demo">'+_wmoImg(code,true,48)+'</span>'+
           '<span class="cu-ddesc">'+_wmoTxt(code)+(d.wind_speed_10m_max[i]>=30?' · '+Math.round(d.wind_speed_10m_max[i])+' km/h':'')+'</span>'+
+          cuSnowCard(cuSnow(d.time[i],h),code)+
           '<div class="cu-dtemp"'+(mt?' title="Temperatura po MTR, našem modelu. Open-Meteo: '+Math.round(d.temperature_2m_max[i])+'° / '+Math.round(d.temperature_2m_min[i])+'°"':'')+'>'
             +'<span class="cu-dhi" style="color:'+tempColor(tHi)+'">'+Math.round(tHi)+'°</span>'+
             '<span class="cu-dtl">'+Math.round(tLo)+'°</span></div>'+
@@ -1988,12 +2038,20 @@ async function _fetchComingUpOnce(){
         (mos?.days||[]).forEach(x=>{if(x.date)mosByDate[x.date]=x;});
         const arsoByDate={};
         (arso?.days||[]).forEach(x=>{if(x.valid_date)arsoByDate[x.valid_date]=x;});
+        _cuArso=arsoByDate;_cuArsoPlace=arso?.location?.title||'';
+        if(_cuOpenDate)_cuShowDetail(false);
         const agreeLabel=(spread)=>spread<1?'visoko soglasje':spread<2.5?'srednje soglasje':'nizko soglasje';
         for(let i=1;i<=7&&i<d.time.length;i++){
           const cell=daysEl.children[i-1];
           if(!cell)continue;
           const date=d.time[i];
           const m=mosByDate[date];
+          // ARSO se s snegom strinja (»možen« → »verjeten«) ali pa ga naš vir ne kaže: takrat povemo, čigava je beseda.
+          if(arsoSnowText(arsoByDate[date])){
+            const cd=_cuDayCode(d,h,i),sn=cuSnow(date,h,null,arsoByDate[date]),old=cell.querySelector('.cu-snow');
+            const tag=sn?cuSnowCard(sn,cd):CU_SNOW_CODES.includes(cd)?'':cuSnowTag('ARSO: sneg');
+            if(old)old.outerHTML=tag;else if(tag)cell.querySelector('.cu-ddesc')?.insertAdjacentHTML('afterend',tag);
+          }
           let capText=null,capTitle=null;
           if(m&&Number.isFinite(m.tmax_sd)){
             capText='± '+fmt(m.tmax_sd,1)+' °C · '+agreeLabel(m.tmax_sd);
@@ -2032,7 +2090,7 @@ async function _fetchComingUpOnce(){
 // Vse je iz že prenesene napovedi (_cuFull: urni in dnevni podatki Open-Meteo za 8 dni, isti odgovor kot za kartice):
 // nobenega novega klica. Urna krivulja, številke in 3-urni trak so Open-Meteo; MTR (naš model) je ločena vrstica,
 // kjer ima dan — vira se ne zlivata (isto kot na kartici). Vse je modelska napoved, ne meritev.
-let _cuFull=null,_cuMtrDays={},_cuOpenDate=null;
+let _cuFull=null,_cuMtrDays={},_cuOpenDate=null,_cuArso={},_cuArsoPlace='';
 function _cuDetailHtml(date){
   const d=_cuFull&&_cuFull.daily,h=_cuFull&&_cuFull.hourly;
   if(!d||!h)return'';
@@ -2086,6 +2144,7 @@ function _cuDetailHtml(date){
       +'<span class="pd-detail-title cu-detail-title">'+_wmoImg(code,true,32)+' '+title+' · '+_wmoTxt(code)+'</span>'
       +'<button type="button" class="pd-detail-close" data-cu-close aria-label="Zapri podrobnosti dneva">✕</button>'
     +'</div>'
+    +cuSnowDetail(cuSnow(date,h,null,_cuArso[date]),_cuArso[date],_cuArsoPlace)
     +chart
     +(strip?'<div class="cu-strip cu-detail-strip" role="group" aria-label="Napoved po 3 ure">'+strip+'</div>':'')
     +'<div class="pd-detail-stats">'+stats+'</div>'
@@ -4697,7 +4756,7 @@ function renderPastDays(){
 }
 
 // Skupna kartica dneva (.cu-day), enaka kot pri »Naslednjih 7 dni«: scena po vremenu, ikona, opis, temperatura, vrstica
-// razpona in padavine. o: {cls,attrs,wx,lbl,icon,desc,hi,lo,min,span,rain,extra}. rain===null: vrstice padavin ni.
+// razpona in padavine. o: {cls,attrs,wx,lbl,icon,desc,note,hi,lo,min,span,rain,extra}. rain===null: vrstice padavin ni.
 function _dayCardHtml(o){
   const hi=o.hi,lo=o.lo;
   let range='';
@@ -4713,7 +4772,7 @@ function _dayCardHtml(o){
     +'<span class="cu-scene" aria-hidden="true"></span>'
     +'<span class="cu-dlbl">'+o.lbl+'</span>'
     +'<span class="cu-demo">'+o.icon+'</span>'
-    +'<span class="cu-ddesc">'+o.desc+'</span>'
+    +'<span class="cu-ddesc">'+o.desc+'</span>'+(o.note||'')
     +'<div class="cu-dtemp">'+temp+'</div>'+range+rain+(o.extra||'')+'</div>';
 }
 
@@ -10793,7 +10852,7 @@ async function initForecast2(){
         const date=new Date(dt+'T12:00:00'),w=d.wind_speed_10m_max[i]||0;
         return _dayCardHtml({cls:(i===0?'cu-today':'')+((date.getDay()===0||date.getDay()===6)?' cu-we':''),wx:_wmoCat(d.weather_code[i]),
           lbl:i===0?'Danes':SL2[date.getDay()]+' '+date.getDate()+'.',icon:_wmoImg(d.weather_code[i],true,48),
-          desc:_wmoTxt(d.weather_code[i])+(w>=30?' · '+Math.round(w)+' km/h':''),hi:d.temperature_2m_max[i],lo:d.temperature_2m_min[i],
+          desc:_wmoTxt(d.weather_code[i])+(w>=30?' · '+Math.round(w)+' km/h':''),note:cuSnowCard(cuSnow(dt,h,i===0?h.time[hi]:null),d.weather_code[i]),hi:d.temperature_2m_max[i],lo:d.temperature_2m_min[i],
           min:dMin,span:dSpan,rain:d.precipitation_sum[i]||0,extra:'<span class="cu-uv">UV največ '+Math.round(d.uv_index_max[i]||0)+'</span>'});
       }).join('');
     }

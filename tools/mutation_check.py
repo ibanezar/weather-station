@@ -182,6 +182,9 @@ MUTACIJE = [
     # ── dolinski profil (test_valley_profile.py) ──────────────────────────────
     ("profil: prag inverzije", "app.js", "if(lapse>0){kind='inversion'", "if(lapse>0.5){kind='inversion'", "test_valley_profile.py"),
     ("profil: prag običajnega gradienta", "app.js", "else if(lapse>-0.9){kind='normal'", "else if(lapse>-1.2){kind='normal'", "test_valley_profile.py"),
+    # ── možen sneg v »Naslednjih 7 dni« (test_naslovnica_skladnost.py) ────────
+    ("možen sneg: prag temperature", "app.js", "const CU_SNOW_MAX_C=2;", "const CU_SNOW_MAX_C=2.5;", "test_naslovnica_skladnost.py"),
+    ("možen sneg: zmrzujoč dež ni sneg", "app.js", "||CU_ICE_CODES.includes(c))continue;", ")continue;", "test_naslovnica_skladnost.py"),
     # ── napoved ur zasidrana na meritev (test_anchor.py) ──────────────────────
     ("sidro: izzvenevanje", "app.js", "const w=Math.max(0,1-(h.t.getTime()-nowMs)/(ANCHOR_HOURS*3600000));", "const w=1;", "test_anchor.py"),
     ("sidro: omejitev popravka", "app.js", "Math.max(-ANCHOR_MAX_C,Math.min(ANCHOR_MAX_C,obsT-modelNow))", "obsT-modelNow", "test_anchor.py"),
