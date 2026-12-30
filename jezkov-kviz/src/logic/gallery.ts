@@ -1,6 +1,6 @@
 /** Galerija risb: shranjena samo v tej napravi (IndexedDB), brez strežnika.
  *  Če IndexedDB ni na voljo (npr. zasebni način), risbe ostanejo v pomnilniku do zaprtja strani. */
-export interface Drawing { id: string; ts: number; idea: string; blob: Blob }
+export interface Drawing { id: string; ts: number; idea: string; blob: Blob; /** vidnost predloge (0-2), da se ob nadaljevanju vrne */ help?: 0 | 1 | 2 }
 export const MAX_DRAWINGS = 60;
 
 const DB = 'jezkov-kviz-risbe', ST = 'risbe';
