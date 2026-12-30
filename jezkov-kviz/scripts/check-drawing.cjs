@@ -91,6 +91,28 @@ const bad = (m) => { fails++; console.log('NAPAKA', m); };
     await p.click('.gal-item'); await p.click('.gok'); await p.waitForSelector('.guide', { timeout: 4000 }).catch(() => bad(`${T}: ob nadaljevanju ni predloge`));
     if ((await ink()).sum !== prev.sum) bad(`${T}: shranjena risba ni enaka narisani`);
 
+    // polna galerija: opozorilo, risba ne izgine; stare risbe (brez podatka o predlogi) se odprejo
+    await p.evaluate(async () => {
+      const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 768; const x = cv.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 1024, 768); x.fillStyle = '#E8574A'; x.fillRect(100, 100, 300, 300);
+      const blob = await new Promise((r) => cv.toBlob(r)); const db = await new Promise((r) => { const q = indexedDB.open('jezkov-kviz-risbe', 1); q.onsuccess = () => r(q.result); });
+      const tx = db.transaction('risbe', 'readwrite'); for (let i = 0; i < 58; i++) tx.objectStore('risbe').put({ id: 'stara' + i, ts: i, idea: 'PSA', blob }); await new Promise((r) => { tx.oncomplete = r; }); db.close();
+    });
+    const count = () => p.evaluate(() => new Promise((res) => { const r = indexedDB.open('jezkov-kviz-risbe', 1); r.onsuccess = () => { const q = r.result.transaction('risbe').objectStore('risbe').count(); q.onsuccess = () => { res(q.result); r.result.close(); }; }; }));
+    await p.click('.gal'); await p.waitForSelector('.gal-item'); await p.locator('.gal-item').last().click(); await p.click('.gok'); await p.waitForSelector('.paper canvas'); await wait(400);
+    if ((await ink()).n !== 90000) bad(`${T}: stara risba se ne odpre pravilno`);
+    if (await p.$('.guide')) bad(`${T}: stara risba ima predlogo`);
+    await p.click('.home'); await p.click('.draw-btn'); await p.waitForSelector('.paper canvas'); await wait(300);
+    await line([[.2, .2], [.8, .8]]); const own = await ink();
+    const warned = async (sel, what) => { await p.click(sel); await p.waitForSelector('.lost').catch(() => bad(`${T}: ${what} ob polni galeriji ne opozori`)); };
+    await warned('.tnew', 'NOV LIST'); await wait(150); await layout('.lost button', 'opozorilo'); await shot('opozorilo');
+    await p.click('.lkeep'); if ((await ink()).sum !== own.sum) bad(`${T}: NAZAJ NA RISBO ni ohranil risbe`);
+    await warned('.home', 'DOMOV'); await p.click('.lkeep'); if ((await ink()).sum !== own.sum) bad(`${T}: DOMOV je izgubil risbo`);
+    await p.click('.idea'); await p.click('.ptab:nth-child(5)'); await warned('.pidea:nth-child(2)', 'nova predloga');
+    await p.click('.lgal'); await p.waitForSelector('.gal-item'); if ((await count()) !== 61) bad(`${T}: pot v galerijo ni ohranila risbe (${await count()})`);
+    await p.click('.gal-new'); await p.waitForSelector('.paper canvas'); await wait(300); await line([[.2, .2], [.8, .8]]);
+    await warned('.tnew', 'NOV LIST'); await p.click('.ldrop'); await wait(200);
+    if ((await ink()).n || (await count()) !== 61) bad(`${T}: ZAVRZI ne naredi novega lista`);
+
     // vse predloge dajo obris (enkrat zadošča)
     if (w === 360) {
       const urls = {};

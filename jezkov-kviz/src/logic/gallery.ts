@@ -49,10 +49,10 @@ export async function getDrawing(id: string): Promise<Drawing | undefined> {
 }
 export async function countDrawings(): Promise<number> { return (await all()).length; }
 
-/** 'ok' = shranjeno, 'full' = galerija je polna, 'fail' = shranjevanje ni uspelo. */
-export async function putDrawing(d: Drawing): Promise<'ok' | 'full' | 'fail'> {
+/** 'ok' = shranjeno, 'full' = galerija je polna, 'fail' = shranjevanje ni uspelo. `over` dovoli eno risbo čez mejo (pot v galerijo, kjer se naredi prostor). */
+export async function putDrawing(d: Drawing, over = false): Promise<'ok' | 'full' | 'fail'> {
   const cur = await all();
-  if (cur.length >= MAX_DRAWINGS && !cur.some((x) => x.id === d.id)) return 'full';
+  if (!over && cur.length >= MAX_DRAWINGS && !cur.some((x) => x.id === d.id)) return 'full';
   try {
     const r = await run('readwrite', (s) => s.put(d));
     if (r === undefined) mem.set(d.id, d);

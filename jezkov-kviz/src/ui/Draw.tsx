@@ -78,6 +78,7 @@ export function DrawScreen({ onHome, onGallery, editId }: { onHome: () => void; 
   const [brushes, setBrushes] = useState(false);
   const [picker, setPicker] = useState<IdeaGroup | null>(null);
   const [help, setHelp] = useState<Help>(lastHelp);
+  const [lost, setLost] = useState<{ why: 'full' | 'fail'; go: () => void } | null>(null); // risbe ni bilo mogoče shraniti: najprej vprašaj
   const [traced, setTraced] = useState(false); // predloga je na listu šele, ko jo otrok izbere
   const [guide, setGuide] = useState<string | null>(null);
   const source = useRef<HTMLDivElement>(null);
@@ -183,12 +184,12 @@ export function DrawScreen({ onHome, onGallery, editId }: { onHome: () => void; 
     dirty.current = true;
     redraw();
   };
-  const persist = async (): Promise<'ok' | 'full' | 'fail' | 'empty'> => {
+  const persist = async (over = false): Promise<'ok' | 'full' | 'fail' | 'empty'> => {
     if (strokes.current.length === 0 && !base.current) return 'empty';
     if (strokes.current.length === 0 && !dirty.current) return 'empty';
     const blob = await toBlob(cv.current!);
     if (!blob) return 'fail';
-    const r = await putDrawing({ id: docId.current, ts: Date.now(), idea: cur.text, blob, help: traced ? help : 0 });
+    const r = await putDrawing({ id: docId.current, ts: Date.now(), idea: cur.text, blob, help: traced ? help : 0 }, over);
     if (r === 'ok') dirty.current = false;
     return r;
   };
@@ -202,10 +203,10 @@ export function DrawScreen({ onHome, onGallery, editId }: { onHome: () => void; 
   const fresh = async () => {
     if (busy.current) return;
     busy.current = true;
-    if (dirty.current) await persist(); // nič ne izgine: stara risba gre v galerijo
+    const r = dirty.current ? await persist() : 'ok'; // nič ne izgine: stara risba gre v galerijo
     busy.current = false;
-    blank();
-    if (!showGuide) setIdea((i) => pickIdea(i)); // ob predlogi ostane ista: otrok lahko poskusi znova
+    const go = () => { blank(); if (!showGuide) setIdea((i) => pickIdea(i)); }; // ob predlogi ostane ista: otrok lahko poskusi znova
+    if (r === 'full' || r === 'fail') setLost({ why: r, go }); else go();
   };
   const blank = () => { strokes.current = []; base.current = null; docId.current = newId(); dirty.current = false; redraw(); };
   /** Izbira predloge: druga slika dobi nov list (prejšnja risba gre v galerijo), ista slika ostane na istem. */
@@ -216,18 +217,19 @@ export function DrawScreen({ onHome, onGallery, editId }: { onHome: () => void; 
       busy.current = true;
       const r = dirty.current ? await persist() : 'ok';
       busy.current = false;
-      if (r === 'ok' || r === 'empty') { blank(); if (r === 'ok') flash('RISBA JE SHRANJENA'); }
-      else { flash(r === 'full' ? 'GALERIJA JE POLNA' : 'NI ŠLO SHRANITI'); return; } // nič ne izgine: risba ostane na listu
+      if (r === 'full' || r === 'fail') { setLost({ why: r, go: () => { blank(); setIdea(i); setTraced(true); } }); return; }
+      blank();
+      if (r === 'ok') flash('RISBA JE SHRANJENA');
     }
     setIdea(i); setTraced(true);
   };
   const cycleHelp = () => { const n = ((help + 1) % 3) as Help; lastHelp = n; setHelp(n); if (n) setTraced(true); };
-  const leave = async (next: () => void) => {
+  const leave = async (next: () => void, over = false) => {
     if (busy.current) return;
     busy.current = true;
-    if (dirty.current && strokes.current.length > 0) await persist();
+    const r = dirty.current && strokes.current.length > 0 ? await persist(over) : 'ok';
     busy.current = false;
-    next();
+    if (r === 'full' || r === 'fail') setLost({ why: r, go: next }); else next();
   };
 
   const pickColor = (c: string) => { setColor(c); setErase(false); setPalette(false); if (brush === 'mavrica') setBrush('copic'); };
@@ -242,7 +244,7 @@ export function DrawScreen({ onHome, onGallery, editId }: { onHome: () => void; 
           <span className={`idea-text ${cur.text.split(' ').some((x) => x.length > 6) ? 'long' : ''}`}><small>NARIŠI</small><b>{cur.text}!</b></span>
           <span className="idea-dice">{I.trace}</span>
         </button>
-        <button className="tool gal" onClick={() => leave(onGallery)} aria-label="MOJE RISBE">{I.gallery}<span>RISBE</span></button>
+        <button className="tool gal" onClick={() => leave(onGallery, true)} aria-label="MOJE RISBE">{I.gallery}<span>RISBE</span></button>
       </div>
       <div className="draw-stage">
         <div className="paper" data-o={land ? 'l' : 'p'}>
@@ -302,6 +304,17 @@ export function DrawScreen({ onHome, onGallery, editId }: { onHome: () => void; 
                 <span className="pidea-art">{x.art ? <Art id={x.art} /> : <Svg vb="0 0 200 200"><Pik pose="think" /></Svg>}</span><span className="pidea-text">{x.text}</span>
               </button>
             ))}
+          </div>
+        </div>
+      )}
+      {lost && (
+        <div className="palette-wrap" role="alertdialog" aria-label="RISBA NI SHRANJENA">
+          <div className="lost">
+            <div className="lost-title">{lost.why === 'full' ? 'GALERIJA JE POLNA!' : 'NI ŠLO SHRANITI!'}</div>
+            <div className="lost-text">{lost.why === 'full' ? 'TA RISBA ŠE NI SHRANJENA. V GALERIJI IZBRIŠI KAKŠNO STARO RISBO.' : 'TA RISBA ŠE NI SHRANJENA.'}</div>
+            <button className="tool lkeep" onClick={() => setLost(null)}>NAZAJ NA RISBO</button>
+            {lost.why === 'full' && <button className="tool lgal" onClick={() => { setLost(null); leave(onGallery, true); }}>POJDI V GALERIJO</button>}
+            <button className="tool ldrop" onClick={() => { const { go } = lost; setLost(null); go(); }}>ZAVRZI RISBO</button>
           </div>
         </div>
       )}

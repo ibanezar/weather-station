@@ -369,6 +369,12 @@ svg { display: block; }
 /* ozek telefon: dolga beseda (KROKODILA) se ne sme prelomiti, ker jo otrok bere */
 @media (max-width: 480px) and (orientation: portrait) { .idea { gap: 6px; padding: 0 4px 0 6px; } .idea-art { width: 42px; height: 42px; border-radius: 14px; } .idea-text.long b { font-size: clamp(11.5px, 3.3vw, 17px); } }
 
+/* opozorilo, ko risbe ni mogoče shraniti */
+.lost { width: min(92%, 560px); background: var(--cream); border-radius: 30px; padding: 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; text-align: center; box-shadow: 0 10px 0 rgba(47, 62, 70, .2); }
+.lost-title { flex: 1 1 100%; font-weight: 900; font-size: 26px; line-height: 1.1; } .lost-text { flex: 1 1 100%; font-size: 18px; line-height: 1.2; }
+.lost .tool { flex: 1 1 150px; font-size: 17px; padding: 0 8px; }
+.lost .lkeep { background: var(--green); box-shadow: 0 6px 0 #35764D; } .lost .lgal { background: #9B7EDE; box-shadow: 0 6px 0 #7658BC; } .lost .ldrop { background: #8C9AA2; box-shadow: 0 6px 0 #66747C; }
+
 /* izbira predloge: zavihki in gumbi, pod njimi (ali desno) sličice */
 .picker { background: var(--cream); display: flex; align-items: stretch; flex-direction: column; gap: var(--gap); padding: max(var(--edge), env(safe-area-inset-top)) var(--edge) 0; }
 .pick-side { flex: none; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
