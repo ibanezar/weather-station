@@ -1,23 +1,23 @@
 {
- "generated_at": "2026-12-30T02:59:09Z",
+ "generated_at": "2026-12-30T12:14:18Z",
  "live": {
   "target": 20,
   "classes": {
    "0–6 h": 41,
-   "6–12 h": 45,
+   "6–12 h": 46,
    "12–18 h": 17,
-   "18–24 h": 46,
-   "24–36 h": 56,
-   ">36 h": 62
+   "18–24 h": 47,
+   "24–36 h": 57,
+   ">36 h": 63
   },
-  "best": 62,
+  "best": 63,
   "best_class": ">36 h",
-  "log_rows": 474
+  "log_rows": 477
  },
  "profile": {
   "target": 120,
-  "days": 65,
-  "winter_days": 57,
-  "snow_days": 13
+  "days": 66,
+  "winter_days": 58,
+  "snow_days": 14
  }
 }
