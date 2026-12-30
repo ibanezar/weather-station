@@ -197,14 +197,14 @@ async function openZivali(p, sub) {
     const ink1 = await ink(); if (ink1 < 500) bad(`risanje ${w}x${h}: potez ni viden (${ink1})`);
     await d.click('.tcol'); await d.waitForTimeout(250); await layoutChecks(d, 'paleta', w, h);
     await d.click('.pcol:nth-child(5)'); await d.waitForTimeout(200);
-    await d.click('.tsize'); await stroke(1);
+    await d.click('.tbrush'); await d.waitForTimeout(250); await layoutChecks(d, 'čopiči', w, h); await d.click('.bsize:nth-child(3)'); await stroke(1);
     const ink2 = await ink(); if (ink2 <= ink1) bad(`risanje ${w}x${h}: drugi potez ni viden`);
     await d.click('.tundo'); await d.waitForTimeout(100);
     const ink3 = await ink(); if (Math.abs(ink3 - ink1) > ink1 * 0.03) bad(`risanje ${w}x${h}: nazaj ne vrne stanja (${ink1} / ${ink3})`);
     await d.click('.terase'); await stroke(0); await d.click('.terase'); // guma čez prvi potez
     const ink4 = await ink(); if (ink4 >= ink1 * 0.5) bad(`risanje ${w}x${h}: guma ne briše (${ink1} -> ${ink4})`);
     await d.click('.tundo'); await d.waitForTimeout(100);
-    for (let k = 0; k < 12; k++) await d.evaluate(() => document.querySelector('.idea')?.click()); // hitro tapkanje po ideji
+    await d.click('.idea'); await d.waitForTimeout(250); await layoutChecks(d, 'predloge', w, h, true); await d.click('.pclose'); // podrobno: check-drawing.cjs
     await d.click('.tsave'); await d.waitForSelector('.draw-toast'); await layoutChecks(d, 'risanje-shranjeno', w, h);
     await d.waitForTimeout(1700);
     await d.click('.gal'); await d.waitForSelector('.gal-item'); await d.waitForTimeout(300);

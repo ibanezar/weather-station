@@ -1,6 +1,6 @@
 /** Galerija risb: shranjena samo v tej napravi (IndexedDB), brez strežnika.
  *  Če IndexedDB ni na voljo (npr. zasebni način), risbe ostanejo v pomnilniku do zaprtja strani. */
-export interface Drawing { id: string; ts: number; idea: string; blob: Blob }
+export interface Drawing { id: string; ts: number; idea: string; blob: Blob; /** vidnost predloge (0-2), da se ob nadaljevanju vrne */ help?: 0 | 1 | 2 }
 export const MAX_DRAWINGS = 60;
 
 const DB = 'jezkov-kviz-risbe', ST = 'risbe';
@@ -49,10 +49,10 @@ export async function getDrawing(id: string): Promise<Drawing | undefined> {
 }
 export async function countDrawings(): Promise<number> { return (await all()).length; }
 
-/** 'ok' = shranjeno, 'full' = galerija je polna, 'fail' = shranjevanje ni uspelo. */
-export async function putDrawing(d: Drawing): Promise<'ok' | 'full' | 'fail'> {
+/** 'ok' = shranjeno, 'full' = galerija je polna, 'fail' = shranjevanje ni uspelo. `over` dovoli eno risbo čez mejo (pot v galerijo, kjer se naredi prostor). */
+export async function putDrawing(d: Drawing, over = false): Promise<'ok' | 'full' | 'fail'> {
   const cur = await all();
-  if (cur.length >= MAX_DRAWINGS && !cur.some((x) => x.id === d.id)) return 'full';
+  if (!over && cur.length >= MAX_DRAWINGS && !cur.some((x) => x.id === d.id)) return 'full';
   try {
     const r = await run('readwrite', (s) => s.put(d));
     if (r === undefined) mem.set(d.id, d);

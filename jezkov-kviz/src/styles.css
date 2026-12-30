@@ -331,7 +331,12 @@ svg { display: block; }
   box-shadow: 0 6px 0 rgba(47, 62, 70, .16), 0 14px 24px rgba(47, 62, 70, .18);
 }
 .paper[data-o='p'] { width: min(100cqw, 75cqh); aspect-ratio: 3 / 4; }
-.paper canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+/* Platno je belo in neprosojno, zato se množi s predlogo pod njim: predloga se vidi, v shranjeni risbi pa je ni. */
+.paper { isolation: isolate; }
+.guide { position: absolute; inset: 4%; width: 92%; height: 92%; object-fit: contain; opacity: .24; pointer-events: none; }
+.guide[data-help='2'] { opacity: .55; }
+.guide-src { position: absolute; width: 0; height: 0; overflow: hidden; visibility: hidden; }
+.paper canvas { position: relative; mix-blend-mode: multiply; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
 .draw-tools { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
 .tool {
   position: relative; min-width: 80px; min-height: 80px; border-radius: 26px; background: var(--blue); color: #fff; font-weight: 900; font-size: 13px; line-height: 1;
@@ -355,13 +360,43 @@ svg { display: block; }
 .pcol.on { border-color: var(--ink); }
 .pcol:active { transform: translateY(4px); }
 
+@media (orientation: landscape) { .palette { grid-template-columns: none !important; grid-template-rows: repeat(3, auto); grid-auto-flow: column; } }
+.bicon { width: 34px; height: 34px; }
+.brushes .tool { width: 80px; }
+.brushes .bsize { background: var(--green); box-shadow: 0 6px 0 #35764D, 0 10px 16px rgba(47, 62, 70, .2); }
+.brushes .tool.on, .picker .tool.on { background: #E8776F; box-shadow: 0 6px 0 #BF524A, 0 10px 16px rgba(47, 62, 70, .2); }
+
+/* ozek telefon: dolga beseda (KROKODILA) se ne sme prelomiti, ker jo otrok bere */
+@media (max-width: 480px) and (orientation: portrait) { .idea { gap: 6px; padding: 0 4px 0 6px; } .idea-art { width: 42px; height: 42px; border-radius: 14px; } .idea-text.long b { font-size: clamp(11.5px, 3.3vw, 17px); } }
+
+/* opozorilo, ko risbe ni mogoče shraniti */
+.lost { width: min(92%, 560px); background: var(--cream); border-radius: 30px; padding: 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; text-align: center; box-shadow: 0 10px 0 rgba(47, 62, 70, .2); }
+.lost-title { flex: 1 1 100%; font-weight: 900; font-size: 26px; line-height: 1.1; } .lost-text { flex: 1 1 100%; font-size: 18px; line-height: 1.2; }
+.lost .tool { flex: 1 1 150px; font-size: 17px; padding: 0 8px; }
+.lost .lkeep { background: var(--green); box-shadow: 0 6px 0 #35764D; } .lost .lgal { background: #9B7EDE; box-shadow: 0 6px 0 #7658BC; } .lost .ldrop { background: #8C9AA2; box-shadow: 0 6px 0 #66747C; }
+
+/* izbira predloge: zavihki in gumbi, pod njimi (ali desno) sličice */
+.picker { background: var(--cream); display: flex; align-items: stretch; flex-direction: column; gap: var(--gap); padding: max(var(--edge), env(safe-area-inset-top)) var(--edge) 0; }
+.pick-side { flex: none; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+.ptab-art { width: 42px; height: 42px; background: rgba(255, 255, 255, .92); border-radius: 13px; padding: 3px; }
+.ptab-art svg { width: 100%; height: 100%; }
+.pick-side .phelp { background: var(--green); box-shadow: 0 6px 0 #35764D; } .pick-side .phelp[data-help='0'] { background: #7C8A92; box-shadow: 0 6px 0 #5D6A71; }
+.pick-side .prand { background: #9B7EDE; box-shadow: 0 6px 0 #7658BC; }
+.pick-side .pclose { background: var(--orange); box-shadow: 0 6px 0 #C97A2C; }
+.pick-list { flex: 1 1 0; min-height: 0; width: 100%; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: var(--gap); align-content: start; padding: 4px 4px 18px; }
+.pidea { background: #fff; border-radius: 24px; padding: 8px 4px 8px; min-height: 116px; display: flex; flex-direction: column; align-items: center; gap: 4px; box-shadow: 0 5px 0 rgba(47, 62, 70, .16); border: 4px solid transparent; min-width: 0; }
+.pidea.on { border-color: var(--orange); }
+.pidea:active { transform: translateY(3px); }
+.pidea-art { width: 68px; height: 68px; flex: none; } .pidea-art svg { width: 100%; height: 100%; }
+.pidea-text { font-weight: 900; font-size: 12px; line-height: 1.05; text-align: center; flex: 1; display: grid; place-items: center; }
+
 /* galerija */
 .gal-body { flex: 1 1 0; min-height: 0; width: 100%; max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--gap); padding-top: 8px; }
 .gal-grid { flex: 1 1 0; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--gap); align-content: start; padding: 4px 4px 8px; overscroll-behavior: contain; touch-action: pan-y; }
 .gal-item { aspect-ratio: 4 / 3; background: #fff; border-radius: 22px; overflow: hidden; box-shadow: 0 6px 0 rgba(47, 62, 70, .16), 0 12px 20px rgba(47, 62, 70, .16); min-height: 80px; }
 .gal-item img { width: 100%; height: 100%; object-fit: contain; display: block; background: #fff; }
 .gal-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
-.gal-pik { width: min(40vh, 220px); aspect-ratio: 1; }
+.gal-pik { width: min(31vh, 220px); aspect-ratio: 1; }
 .gal-pik svg { width: 100%; height: 100%; }
 .gal-new { align-self: center; min-height: 84px; font-size: 38px; }
 .gal-big { flex: 1 1 0; min-height: 0; display: grid; place-items: center; container-type: size; padding-top: 8px; }
@@ -394,7 +429,9 @@ svg { display: block; }
   .gal-body { gap: 10px; padding-top: 0; }
   .start-actions { gap: 14px; order: 2; }
   .start .play.draw-btn { min-height: 80px; font-size: 32px; padding: 0 26px; }
-  .palette { grid-template-columns: repeat(3, 80px); padding: 14px; }
+  .palette { padding: 14px; }
+  .picker { flex-direction: row; padding-bottom: 0; }
+  .pick-side { width: 272px; grid-auto-rows: 80px; align-content: start; }
 }
 
 /* ---------- tablica (največ uporabljena naprava): večji gumbi, večje črke, več prostora ---------- */
@@ -466,6 +503,13 @@ svg { display: block; }
   .palette { grid-template-columns: repeat(3, 120px); gap: 22px; padding: 30px; border-radius: 44px; }
   .pcol { width: 120px; height: 120px; border-radius: 36px; }
   .pcol svg { width: 52px; height: 52px; }
+  .brushes .tool { width: 120px; min-height: 112px; }
+  .bicon { width: 50px; height: 50px; }
+  .pick-side { grid-template-columns: repeat(6, 1fr); } .phelp, .prand, .pclose { grid-column: span 2; }
+  .pick-side .tool { min-width: 0; }
+  .ptab-art { width: 58px; height: 58px; }
+  .pick-list { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .pidea { border-radius: 32px; min-height: 180px; } .pidea-art { width: 116px; height: 116px; } .pidea-text { font-size: 18px; }
   .gal-actions .tool { min-height: 104px; min-width: 170px; font-size: 20px; }
   .gal-new { min-height: 108px; min-width: 300px; font-size: 50px; }
   .gal-grid { grid-template-columns: repeat(3, 1fr); }
@@ -486,6 +530,8 @@ svg { display: block; }
   .draw-stage { grid-column: 1; grid-row: 2; }
   .draw-tools { grid-column: 2; grid-row: 1 / span 2; grid-template-columns: repeat(2, 120px); grid-auto-rows: 120px; align-content: center; justify-content: end; }
   .tool { min-width: 0; }
+  .picker { flex-direction: row; gap: 24px; }
+  .pick-side { width: 360px; grid-template-columns: repeat(3, 1fr); align-content: start; } .phelp, .prand, .pclose { grid-column: auto; }
   /* začetni zaslon: naslov, ježek in gumbi v vrsti */
   .start { flex-direction: row; gap: clamp(20px, 3vw, 48px); padding: 0 var(--edge) 70px; }
   .start .sign { order: 0; padding: 14px 40px 22px; }
