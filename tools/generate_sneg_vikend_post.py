@@ -14,12 +14,13 @@ import datetime
 import json
 import math
 import os
+import re
 import statistics
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from generate_slane_se_ni_post import STYLE, num, fig, tiles  # noqa: E402
+from generate_slane_se_ni_post import STYLE, num, fig  # noqa: E402
 from sneg_nizine_data import q  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -100,9 +101,7 @@ ANIM_CSS = (
     ".sv-b.is-pause .i-a{display:none}.sv-b.is-pause .i-p{display:block}.sv-b.is-again .i-a{display:none}.sv-b.is-again .i-r{display:block}"
     ".sv-ctl input[type=range]{flex:1;min-width:0;accent-color:#93c5fd;height:44px;margin:0}.sv-time{flex:none;font-variant-numeric:tabular-nums;opacity:.8;font-size:.8rem;min-width:4.6rem;text-align:right}"
     ".sv-cap{max-width:540px;margin:.8rem auto 0;font-size:.85rem;opacity:.85}"
-    ".sv-t{width:100%;border-collapse:collapse;margin:1.2rem 0;font-size:.95rem}.sv-t th,.sv-t td{text-align:left;padding:.5rem .4rem;border-bottom:1px solid var(--border)}"
-    ".sv-t th{color:var(--muted);font-weight:500;font-size:.82rem}.sv-t td:nth-child(3){font-weight:700;white-space:nowrap}"
-)
+    )
 
 ANIM_JS = r"""
 (function(){
@@ -241,6 +240,48 @@ def anim_html(S):
     )
 
 
+# pasovi doline za pregled po krajih
+PASOVI = [
+    ("Dolina", ["Rečica ob Savinji", "Gornji Grad", "Luče"]),
+    ("Proti Logarski dolini", ["Solčava", "Logarska dolina"]),
+    ("Gore", ["Golte", "Raduha"]),
+]
+LESTVICA = 130  # cm, skupna linearna lestvica vseh črt
+
+KRAJI_CSS = (
+    ".sk{margin:1.4rem 0;padding:0}.sk-h{margin:0 0 .15rem;font-weight:700;font-size:1.05rem}"
+    ".sk-s{margin:0 0 .9rem;color:var(--muted);font-size:.85rem}"
+    ".sk-z{margin:1.1rem 0 .45rem;font-family:'JetBrains Mono',monospace;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}"
+    ".sk ul{list-style:none;margin:0;padding:0;border:1px solid var(--card-border);border-radius:14px;background:var(--card-bg)}"
+    ".sk li{margin:0;padding:.8rem .9rem .75rem}.sk li+li{border-top:1px solid var(--border)}"
+    ".sk-top{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem}"
+    ".sk-n{font-weight:600;line-height:1.3}.sk-n small{display:block;font-weight:400;font-size:.78rem;color:var(--muted)}"
+    ".sk-v{font-weight:800;font-size:1.55rem;line-height:1.1;white-space:nowrap}.sk-v small{font-size:.85rem;font-weight:600;color:var(--muted);margin-left:.2rem}"
+    ".sk-b{position:relative;height:10px;margin:.55rem 0 .4rem;border-radius:5px;background:rgba(255,255,255,.08)}"
+    ".sk-b i{position:absolute;top:0;bottom:0;border-radius:5px;background:#93c5fd}"
+    ".sk-w{margin:0;font-size:.82rem;line-height:1.45;color:var(--muted)}"
+    ".sk-x{display:flex;justify-content:space-between;margin:.4rem .9rem 0;font-size:.75rem;color:var(--muted)}"
+)
+
+
+def fig_kraji(S, when):
+    out = [f'<figure class="sk"><style>{KRAJI_CSS}</style>'
+           '<p class="sk-h">Novi sneg do nedelje do 24. ure</p>'
+           '<p class="sk-s">Moja ocena. Modra črta kaže razpon od najmanj do največ, na isti lestvici za vse kraje.</p>']
+    for pas, kraji in PASOVI:
+        out.append(f'<p class="sk-z">{pas}</p><ul>')
+        for n in kraji:
+            _, lo, _, hi = RAZPONI[n]
+            out.append(
+                f'<li><div class="sk-top"><span class="sk-n">{n}<small>{S.alt[n]}{NB}m</small></span>'
+                f'<span class="sk-v">{lo}–{hi}<small>cm</small></span></div>'
+                f'<div class="sk-b" aria-hidden="true"><i style="left:{100 * lo / LESTVICA:.1f}%;width:{100 * (hi - lo) / LESTVICA:.1f}%"></i></div>'
+                f'<p class="sk-w">{when[n]}</p></li>')
+        out.append("</ul>")
+    out.append(f'<div class="sk-x" aria-hidden="true"><span>0{NB}cm</span><span>{LESTVICA // 2}{NB}cm</span><span>{LESTVICA}{NB}cm</span></div></figure>')
+    return "".join(out)
+
+
 def fig_models(S):
     W, L, R, top, rh = 360, 100, 14, 16, 40
     H = top + rh * len(RAZPONI) + 44
@@ -283,12 +324,11 @@ def build(S):
     mtr = d["mtr"]["2027-01-03"]
     mm = {n: S.det_med(n, "mm", S.n - 1) for n in ("Rečica ob Savinji", "Luče")}
     pct = lambda v: f"{round(v * 100)}{NB}%"
-    when = {"Rečica ob Savinji": "v soboto zvečer", "Gornji Grad": "v soboto zvečer", "Luče": "v soboto zvečer",
-            "Solčava": "v soboto popoldne ali zvečer", "Logarska dolina": "v soboto popoldne",
-            "Golte": "sneži že v četrtek in petek, največ od sobote opoldne", "Raduha": "sneži že v četrtek, največ od sobote opoldne"}
-    table = ('<table class="sv-t"><thead><tr><th>Kraj</th><th>Višina</th><th>Novi sneg</th><th>Začetek sneženja</th></tr></thead><tbody>'
-             + "".join(f"<tr><td>{n}</td><td>{S.alt[n]}{NB}m</td><td>{rng(n)}</td><td>{when[n]}</td></tr>" for n in RAZPONI)
-             + "</tbody></table>")
+    when = {"Rečica ob Savinji": "Začne snežiti v soboto zvečer", "Gornji Grad": "Začne snežiti v soboto zvečer",
+            "Luče": "Začne snežiti v soboto zvečer", "Solčava": "Začne snežiti v soboto popoldne ali zvečer",
+            "Logarska dolina": "Začne snežiti v soboto popoldne",
+            "Golte": "Sneži že v četrtek in petek, največ od sobote opoldne", "Raduha": "Sneži že v četrtek, največ od sobote opoldne"}
+    assert [n for _, k in PASOVI for n in k] == list(RAZPONI)
 
     lead = (f"Do nedelje, 3. januarja, do 24. ure bo po moji oceni v Rečici ob Savinji zapadlo od 0 do 15{NB}cm mokrega snega. "
             f"V Logarski dolini ga bo od 20 do 45{NB}cm, na Golteh pa okoli pol metra. V dolini bo večina snega zapadla v noči na nedeljo.")
@@ -297,11 +337,7 @@ def build(S):
         f"<strong>Kratek odgovor:</strong> v dolini lahko zapade nekaj centimetrov snega, ob neugodnem razpletu pa nič ali do 15{NB}cm. "
         "Višje ob Savinji ga bo precej več. Navedene količine pomenijo novozapadli sneg, ne višine snežne odeje. "
         "Pred prehodom dežja v sneg bo v dolini dolgo deževalo, zato se bo na mokrih tleh obdržal le del zapadlega snega.",
-        table,
-        tiles([("0–15", "cm", "novi sneg v Rečici do nedelje do 24. ure.", False),
-               ("20–45", "cm", "novi sneg v Logarski dolini.", False),
-               ("30–70", "cm", "novi sneg na Golteh na nadmorski višini 1400 m.", False),
-               (num(mm["Rečica ob Savinji"], 0), "mm", "skupna količina padavin v Rečici od četrtka do nedelje (mediana modelov).", True)]),
+        fig_kraji(S, when),
     ]
     p2 = [
         "Animacija prikazuje, kako se meja sneženja od četrtka do nedelje dviga in spušča ter kje se nabira sneg. Animacijo lahko ustavite ali premikate z drsnikom.",
@@ -382,12 +418,18 @@ def main():
         print(f"blog/{SLUG}.html že obstaja (--force za prepis).")
         return
     import generate_forecast_test_post as ftp
-    today = datetime.date.today()
-    ftp.TODAY = today.isoformat()
+    now = datetime.datetime.now(datetime.timezone.utc)
+    published = now
+    if os.path.exists(path):  # ponovna gradnja ohrani prvotni čas objave
+        m = re.search(r'"datePublished": "([^"]+)"', open(path, encoding="utf-8").read())
+        if m:
+            published = datetime.datetime.fromisoformat(m.group(1))
+    ftp.TODAY = published.date().isoformat()
     slug, html, entry, og_meta = ftp.build_html(
-        article, today.year, today.month, datetime.datetime.now(datetime.timezone.utc), slug=SLUG,
+        article, published.year, published.month, published, slug=SLUG,
         back=("/blog/", "← Vsi članki"), og_title="Koliko snega\ndo nedelje?", meta_note="napoved",
         nav_label="O postaji", nav_href="/o-postaji.html")
+    html = html.replace(f'"dateModified": "{published.isoformat()}"', f'"dateModified": "{now.isoformat()}"')
     lead = f'<p class="lead">{article["lead"]}</p>'
     assert html.count(lead) == 1
     html = html.replace(lead, STYLE + "\n" + lead, 1)
@@ -404,6 +446,9 @@ def main():
         from generate_monthly_post import wire_all
         wire_all(entry, entry["url"])
         print("✓ wire_all")
+        if published.date() != now.date():
+            from generate_monthly_post import touch_existing
+            touch_existing(slug)
 
 
 if __name__ == "__main__":
