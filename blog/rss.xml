@@ -5,8 +5,21 @@
     <link>https://meteorec.si/blog/</link>
     <description>Vremenski povzetki, rekordi in analize iz Rečice ob Savinji (postaja IREICA1).</description>
     <language>sl</language>
-    <lastBuildDate>Wed, 23 Dec 2026 08:26:50 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 09:17:02 +0000</lastBuildDate>
     <atom:link href="https://meteorec.si/blog/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Sneg do nedelje: v Rečici do 15 cm, na Golteh okoli 50 cm</title>
+      <link>https://meteorec.si/blog/koliko-snega-do-nedelje-1231.html</link>
+      <guid isPermaLink="true">https://meteorec.si/blog/koliko-snega-do-nedelje-1231.html</guid>
+      <pubDate>Thu, 31 Dec 2026 08:00:00 +0000</pubDate>
+      <description>Ocena novega snega do nedelje do 24. ure: Rečica 0–15 cm, Logarska dolina 20–45 cm, Golte 30–70 cm. Z animacijo, ki prikazuje, kdaj dež preide v sneg.</description>
+      <category>sneg</category>
+      <category>napoved</category>
+      <category>meja sneženja</category>
+      <category>Golte</category>
+      <category>Logarska dolina</category>
+      <category>januar</category>
+    </item>
     <item>
       <title>Mrzel začetek decembra in obeti za naslednji teden</title>
       <link>https://meteorec.si/blog/mrzel-zacetek-decembra-obeti-1206.html</link>
