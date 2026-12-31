@@ -184,6 +184,8 @@ MUTACIJE = [
     ("profil: prag običajnega gradienta", "app.js", "else if(lapse>-0.9){kind='normal'", "else if(lapse>-1.2){kind='normal'", "test_valley_profile.py"),
     # ── možen sneg v »Naslednjih 7 dni« (test_naslovnica_skladnost.py) ────────
     ("možen sneg: prag temperature", "app.js", "const CU_SNOW_MAX_C=2;", "const CU_SNOW_MAX_C=2.5;", "test_naslovnica_skladnost.py"),
+    ("sneg v opisu dneva: delež padavin", "app.js", "if(share<.25)return own;", "", "test_naslovnica_skladnost.py"),
+    ("sneg po urah: prag temperature", "app.js", "const CU_SNOW_LIKELY_C=1.6;", "const CU_SNOW_LIKELY_C=1.8;", "test_naslovnica_skladnost.py"),
     ("možen sneg: zmrzujoč dež ni sneg", "app.js", "||CU_ICE_CODES.includes(c))continue;", ")continue;", "test_naslovnica_skladnost.py"),
     # ── napoved ur zasidrana na meritev (test_anchor.py) ──────────────────────
     ("sidro: izzvenevanje", "app.js", "const w=Math.max(0,1-(h.t.getTime()-nowMs)/(ANCHOR_HOURS*3600000));", "const w=1;", "test_anchor.py"),

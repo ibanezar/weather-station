@@ -251,7 +251,9 @@ Korak 2 prenove podstrani (okvir: skill `naslovnica-podoba`). Obe vrsti strani i
 
 Kartica za 2. 1. 2027 je pisala samo »dež, 43 mm«, čeprav je model zvečer dal 22 mm pri 0,6–1,1 °C, ARSO pa »sneženje« (Filip: Windy kaže 15–30 cm). `cuSnow()` v `app.js` zato šteje **ure ob ledišču, ne povprečja dneva**; velja za obete na naslovnici in dnevne kartice v zavihku Napoved.
 
-- Šteje ure s padavinami do 2 °C ali s kodo snega, skupaj vsaj 1 mm; zmrzujoč dež ne šteje. »Verjeten sneg«: povprečje teh ur do 1,2 °C, koda snega ali strinjanje ARSO; sicer »možen sneg«. Zgornja meja 1 cm na mm, spodnja četrtina tega (0 pri »možen«).
+- Šteje ure s padavinami do 2 °C ali s kodo snega, skupaj vsaj 1 mm; zmrzujoč dež ne šteje. »Verjeten sneg«: povprečje teh ur do 1,6 °C (do 31. 12. 1,2), koda snega ali strinjanje ARSO; sicer »možen sneg«. Zgornja meja 1 cm na mm, spodnja četrtina tega (0 pri »možen«).
 - Filip želi pri snegu odločnejšo napoved. **Praga slonita na eni noči** (26. 11. 2026: 9 cm pri 0,4–1,8 °C, dežemer 8,4 mm) in nista umerjena: po vsakem takem dogodku primerjaj z `data/snegofili-recica.json`.
+- **Opis in ikona dneva (31. 12. 2026):** `cuDaySky()` ob verjetnem snegu z vsaj četrtino padavin napiše »Dež, nato sneg«, nad 60 % sneg; oznaka takrat pove centimetre. `cuHourCode()` uri do 1,6 °C da snežno ikono (trak 24 ur, graf »Danes«, hitri odgovori, zavihek Napoved).
+- **Open-Meteo ostane glavni vir.** Meritve IREICA1, 58 dni od 1. 11. 2026, D+3: napaka Tmax/Tmin je 1,4/1,8 °C pri Open-Meteo (best_match), 2,9/2,7 pri ARSO (Ljubno, v povprečju 2 °C prehladen), 2,0/2,4 pri Yr, 2,0/2,2 pri ECMWF. Slaba je bila vrsta padavin, ne temperatura.
 - ARSO je v podrobnostih vedno ločen vir (velja za Ljubno); kadar samo ARSO kaže sneg, piše »ARSO: sneg«.
 - **Ni narejeno:** `inject_forecast.py` (pristajalna in krajevne strani) in MTR sneg, ki še računa s povprečjem dneva in fronte z večerno ohladitvijo podceni. Test: `tools/test_naslovnica_skladnost.py`.
