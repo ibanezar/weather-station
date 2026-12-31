@@ -1,8 +1,13 @@
 {
+  "koliko-snega-do-nedelje-1231": [
+    "sneg-prihodnji-teden-sreda-cetrtek-1121",
+    "sneg-dolina-in-gore-petek-sobota-1112",
+    "sneg-v-nizinah-cetrtek-dez-sobota-1109"
+  ],
   "mrzel-zacetek-decembra-obeti-1206": [
-    "mraz-in-inverzija-ta-teden-1201",
     "dez-8-9-oktobra-koliko-ga-bo-padlo-1007",
-    "gobe-se-ena-priloznost-modeli-dez-1017"
+    "gobe-se-ena-priloznost-modeli-dez-1017",
+    "mraz-in-inverzija-ta-teden-1201"
   ],
   "zima-2026-2027-el-nino-napoved": [
     "el-nino-2026",
@@ -17,17 +22,17 @@
   "ursidi-luna-radiant-1222": [
     "vpliv-lune-na-rast-gob-0921",
     "sonce-v-dolini-najkrajsi-dan-1221",
-    "krajsanje-dneva-recica-ob-savinji-1005"
+    "nebo-po-nevihti-1118"
   ],
   "sonce-v-dolini-najkrajsi-dan-1221": [
-    "krajsanje-dneva-recica-ob-savinji-1005",
     "koliko-sonca-smo-dejansko-ujeli-v-zgornji-savinjski-dolini-t-0722",
+    "krajsanje-dneva-recica-ob-savinji-1005",
     "ursidi-luna-radiant-1222"
   ],
   "jug-ogrel-dolino-v-eni-uri-1213": [
     "juzni-veter-ze-drugi-dan-1118",
-    "dez-82-mm-v-dveh-dneh-v-nedeljo-mraz-1114",
-    "nebo-po-nevihti-1118"
+    "nebo-po-nevihti-1118",
+    "dez-82-mm-v-dveh-dneh-v-nedeljo-mraz-1114"
   ],
   "gobe-pod-snegom-zakaj-rastejo-1207": [
     "temperature-za-gobe-se-ustrezajo-1109",
@@ -46,8 +51,8 @@
   ],
   "mraz-in-inverzija-ta-teden-1201": [
     "16-noci-pod-5-c-slane-se-ni-1021",
-    "dez-82-mm-v-dveh-dneh-v-nedeljo-mraz-1114",
-    "mrzel-zacetek-decembra-obeti-1206"
+    "mrzel-zacetek-decembra-obeti-1206",
+    "dez-82-mm-v-dveh-dneh-v-nedeljo-mraz-1114"
   ],
   "vreme-golte-sneg-razmere": [
     "prvi-sneg-golte-solcava-menina-1027",
@@ -56,8 +61,8 @@
   ],
   "sneg-prihodnji-teden-sreda-cetrtek-1121": [
     "sneg-v-nizinah-cetrtek-dez-sobota-1109",
-    "sneg-dolina-in-gore-petek-sobota-1112",
-    "crnivec-pozimi-sneg-verige-1027"
+    "koliko-snega-do-nedelje-1231",
+    "sneg-dolina-in-gore-petek-sobota-1112"
   ],
   "mega-el-nino-10-c-je-konica-rekordi-so-resnicni-1124": [
     "zima-2026-2027-el-nino-napoved",
@@ -87,12 +92,12 @@
   "dez-82-mm-v-dveh-dneh-v-nedeljo-mraz-1114": [
     "16-noci-pod-5-c-slane-se-ni-1021",
     "mraz-in-inverzija-ta-teden-1201",
-    "tedenska-napoved-11-17-avgust-2026"
+    "vremenski-povzetek-november-2026"
   ],
   "sneg-dolina-in-gore-petek-sobota-1112": [
     "sneg-prihodnji-teden-sreda-cetrtek-1121",
-    "prvi-sneg-golte-solcava-menina-1027",
-    "sneg-v-nizinah-cetrtek-dez-sobota-1109"
+    "koliko-snega-do-nedelje-1231",
+    "prvi-sneg-golte-solcava-menina-1027"
   ],
   "martinovo-vreme-recica-sest-let-1111": [
     "pregovori-o-svetnikih-test-postaja-1118",
@@ -112,7 +117,7 @@
   "sneg-v-nizinah-cetrtek-dez-sobota-1109": [
     "sneg-prihodnji-teden-sreda-cetrtek-1121",
     "sneg-dolina-in-gore-petek-sobota-1112",
-    "gobe-se-ena-priloznost-modeli-dez-1017"
+    "koliko-snega-do-nedelje-1231"
   ],
   "zled-ali-poledica-razlika-1027": [
     "prvi-sneg-golte-solcava-menina-1027",
@@ -177,7 +182,7 @@
   "gobe-se-ena-priloznost-modeli-dez-1017": [
     "dez-8-9-oktobra-koliko-ga-bo-padlo-1007",
     "sneg-v-nizinah-cetrtek-dez-sobota-1109",
-    "gobe-po-dezju-8-10-oktobra-kdaj-in-kje-1007"
+    "mrzel-zacetek-decembra-obeti-1206"
   ],
   "smrdljivci-inaturalist-vreme-1011": [
     "vrh-gobarske-sezone-oktober-1014",
@@ -341,8 +346,8 @@
   ],
   "oktober-2026-v-recici-kaj-kazejo-podatki-postaje-1001": [
     "2-1-c-najhladnejse-jesensko-jutro-kdaj-prva-slana-0923",
-    "temperaturni-trend-ireica1-2020-2025",
-    "vremenski-povzetek-oktober-2026"
+    "vremenski-povzetek-oktober-2026",
+    "temperaturni-trend-ireica1-2020-2025"
   ],
   "invazivka-tedenski-pregled-20260920": [
     "invazivka-tedenski-pregled-20260815",
@@ -431,8 +436,8 @@
   ],
   "kdaj-popusti-vrocina-po-vrhuncu-35-6-c-0816": [
     "vrocinski-val-se-stopnjuje-v-zgornji-savinjski-dolini-jutri-0730",
-    "31-1-c-danes-na-recici-vrocina-se-vraca-a-le-za-kratek-cas-0714",
-    "danes-vrh-vrocine-32-4-c-v-zgornji-savinjski-dolini-nato-ohl-0717"
+    "danes-vrh-vrocine-32-4-c-v-zgornji-savinjski-dolini-nato-ohl-0717",
+    "31-1-c-danes-na-recici-vrocina-se-vraca-a-le-za-kratek-cas-0714"
   ],
   "invazivka-tedenski-pregled-20260815": [
     "invazivka-tedenski-pregled-20260830",
@@ -501,8 +506,8 @@
   ],
   "recica-in-svet-segrevanje-v-podatkih": [
     "temperaturni-trend-ireica1-2020-2025",
-    "podnebna-zgodovina-recica-savinji-1950-2025",
-    "koliko-je-letos-dezevalo-v-recici-ob-savinji-0808"
+    "koliko-je-letos-dezevalo-v-recici-ob-savinji-0808",
+    "podnebna-zgodovina-recica-savinji-1950-2025"
   ],
   "kdaj-pade-temperatura-pod-20-c-nocno-ohlajanje-kljub-vrocins-0802": [
     "prva-tropska-noc-recica-julij-2026",
@@ -552,7 +557,7 @@
   "anketa-android-aplikacija-meteorec": [
     "julij-2026-v-zgornji-savinjski-dolini-je-letosnje-vreme-res-0723",
     "med-dvema-vrocinskima-valoma-ireica1",
-    "vrocinski-val-konec-julija-2026"
+    "napoved-julij-2026"
   ],
   "napoved-avgust-2026-zgornja-savinjska-dolina": [
     "poplave-2023-kaj-je-izmerila-postaja",
@@ -650,8 +655,8 @@
     "zakaj-po-dezju-gobe-ne-zrastejo-takoj"
   ],
   "zakaj-ni-bilo-neurja-14-julij-2026": [
-    "medtem-ko-istro-pustosi-5-centimetrska-toca-pri-nas-velja-or-0721",
     "nevihtni-pas-14-julij-2026",
+    "medtem-ko-istro-pustosi-5-centimetrska-toca-pri-nas-velja-or-0721",
     "nevihte-toca-hudourniki-julij-2026"
   ],
   "31-1-c-danes-na-recici-vrocina-se-vraca-a-le-za-kratek-cas-0714": [
@@ -716,8 +721,8 @@
   ],
   "primerjava-krajev-vrocinski-val-julij-2026": [
     "med-dvema-vrocinskima-valoma-ireica1",
-    "kako-se-vreme-v-recici-ob-savinji-razlikuje-od-sosednjih-kra-0725",
-    "podnebna-zgodovina-recica-savinji-1950-2025"
+    "podnebna-zgodovina-recica-savinji-1950-2025",
+    "julij-skozi-zgodovino-recica-savinji"
   ],
   "prva-tropska-noc-recica-julij-2026": [
     "tropske-noci-inverzija-savinjska-dolina",
@@ -780,9 +785,9 @@
     "prva-tropska-noc-recica-julij-2026"
   ],
   "anatomija-poletne-nevihte-recica-savinji": [
+    "med-dvema-vrocinskima-valoma-ireica1",
     "zakaj-ni-bilo-neurja-14-julij-2026",
-    "nevihte-toca-hudourniki-julij-2026",
-    "med-dvema-vrocinskima-valoma-ireica1"
+    "nevihte-toca-hudourniki-julij-2026"
   ],
   "vremenski-povzetek-junij-2026": [
     "vremenski-povzetek-julij-2026",

@@ -1,0 +1,410 @@
+#!/usr/bin/env python3
+"""
+tools/generate_sneg_vikend_post.py -- »Koliko snega bo padlo do nedelje« (31. 12. 2026), z animacijo.
+
+Ročno napisan članek. Številke iz modelov so iz posnetka data/sneg-vikend-1231.json (tools/sneg_vikend_data.py).
+RAZPONI (ocena po krajih) so avtorjeva presoja iz tega posnetka, ne izračun; assert-i zahtevajo, da se ujemajo
+z modeli. Če se napoved obrne, generator pade in je treba članek prenoviti.
+
+Usage:
+    python3 tools/sneg_vikend_data.py
+    python3 tools/generate_sneg_vikend_post.py [--wire] [--force]
+"""
+import datetime
+import json
+import math
+import os
+import statistics
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from generate_slane_se_ni_post import STYLE, num, fig, tiles  # noqa: E402
+from sneg_nizine_data import q  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, "data", "sneg-vikend-1231.json")
+SLUG = "koliko-snega-do-nedelje-1231"
+NB = "\u00a0"
+LINK = 'style="color:var(--blue)"'
+
+# kraj -> (kratko ime za animacijo, spodnja meja, ocena sredine, zgornja meja) v cm
+RAZPONI = {
+    "Rečica ob Savinji": (["Rečica"], 0, 7, 15),
+    "Gornji Grad": (["Gornji Grad"], 0, 8, 15),
+    "Luče": (["Luče"], 5, 11, 20),
+    "Solčava": (["Solčava"], 10, 18, 30),
+    "Logarska dolina": (["Logarska", "dolina"], 20, 30, 45),
+    "Golte": (["Golte"], 30, 50, 70),
+    "Raduha": (["Raduha"], 60, 90, 130),
+}
+ANIM = ["Rečica ob Savinji", "Luče", "Solčava", "Logarska dolina", "Golte", "Raduha"]
+
+
+def a(href, text):
+    return f'<a href="{href}" {LINK}>{text}</a>'
+
+
+def rng(n):
+    _, lo, _, hi = RAZPONI[n]
+    return f"{lo}–{hi}{NB}cm"
+
+
+class Snap:
+    def __init__(self):
+        self.d = d = json.load(open(DATA, encoding="utf-8"))
+        self.alt = {p[0]: p[3] for p in d["places"]}
+        self.n = len(next(iter(d["det"].values()))["places"]["Golte"]["cm"])
+        assert d["start"] == "2026-12-31T10:00" and self.n == 86, (d["start"], self.n)
+        assert len(d["det"]) >= 6 and sum(len(e["places"]["Golte"]) for e in d["ens"].values()) == 143
+        for name, (_, lo, est, hi) in RAZPONI.items():
+            e = self.ens_end(name)
+            assert lo <= est <= hi and q(e, .1) <= hi and q(e, .9) >= lo and lo <= q(e, .5) <= hi + 20, (name, e[14], e[71], e[128])
+
+    def members(self, n):
+        return [m for e in self.d["ens"].values() for m in e["places"][n]]
+
+    def ens_end(self, n):
+        return sorted(m[-1] for m in self.members(n))
+
+    def det_end(self, n):
+        return [(v["label"], v["places"][n]["cm"][-1]) for v in self.d["det"].values()]
+
+    def det_med(self, n, key, i):
+        return statistics.median(v["places"][n][key][i] for v in self.d["det"].values())
+
+
+def anim_data(S):
+    places = []
+    for n in ANIM:
+        lab, lo, est, hi = RAZPONI[n]
+        mem = S.members(n)
+        med = [statistics.median(m[i] for m in mem) for i in range(S.n)]
+        end = med[-1]
+        places.append({
+            "n": lab, "alt": S.alt[n], "lo": lo, "hi": hi,
+            "cm": [round(est * v / end, 1) for v in med],
+            "t": [round(S.det_med(n, "t", i), 2) for i in range(S.n)],
+        })
+    mm = [round(S.det_med(ANIM[0], "mm", i), 2) for i in range(S.n)]
+    inc = [round(max(0.0, mm[i] - (mm[i - 1] if i else 0)), 2) for i in range(S.n)]
+    return {"places": places, "p": inc, "n": S.n}
+
+
+ANIM_CSS = (
+    ".sv{margin:1.2rem 0 .6rem}.sv[hidden]{display:none}.sv-stage{max-width:540px;margin:0 auto;border-radius:16px;overflow:hidden;border:1px solid rgba(148,163,184,.25);background:#0b1220;line-height:0}"
+    ".sv-stage svg{display:block;width:100%;height:auto}"
+    ".sv-ctl{max-width:540px;margin:.6rem auto 0;display:flex;align-items:center;gap:.7rem;font-size:.85rem}"
+    ".sv-b{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#93c5fd;color:#0b1220;cursor:pointer;display:grid;place-items:center;padding:0}"
+    ".sv-b:focus-visible{outline:3px solid #fff;outline-offset:2px}.sv-b svg{width:20px;height:20px}.sv-b .i-p,.sv-b .i-r{display:none}"
+    ".sv-b.is-pause .i-a{display:none}.sv-b.is-pause .i-p{display:block}.sv-b.is-again .i-a{display:none}.sv-b.is-again .i-r{display:block}"
+    ".sv-ctl input[type=range]{flex:1;min-width:0;accent-color:#93c5fd;height:44px;margin:0}.sv-time{flex:none;font-variant-numeric:tabular-nums;opacity:.8;font-size:.8rem;min-width:4.6rem;text-align:right}"
+    ".sv-cap{max-width:540px;margin:.8rem auto 0;font-size:.85rem;opacity:.85}"
+    ".sv-t{width:100%;border-collapse:collapse;margin:1.2rem 0;font-size:.95rem}.sv-t th,.sv-t td{text-align:left;padding:.5rem .4rem;border-bottom:1px solid var(--border)}"
+    ".sv-t th{color:var(--muted);font-weight:500;font-size:.82rem}.sv-t td:nth-child(3){font-weight:700;white-space:nowrap}"
+)
+
+ANIM_JS = r"""
+(function(){
+'use strict';
+var D=window.SV_D,NS='http://www.w3.org/2000/svg',TOT=38;
+var svg=document.getElementById('sv-svg'); if(!svg) return;
+function el(n,at,p){var e=document.createElementNS(NS,n);for(var k in at)e.setAttribute(k,at[k]);(p||svg).appendChild(e);return e}
+function tx(p,x,y,s,at){var e=el('text',{x:x,y:y},p);for(var k in at)e.setAttribute(k,at[k]);e.textContent=s;return e}
+function cl(v,a,b){return v<a?a:v>b?b:v}
+function sm(x){x=cl(x,0,1);return x*x*(3-2*x)}
+function seg(t,a,b){return sm((t-a)/(b-a))}
+function at(A,h){var i=Math.floor(h),f=h-i;return i>=A.length-1?A[A.length-1]:A[i]+(A[i+1]-A[i])*f}
+function ya(m){return 1000-(m-200)/2100*640}
+function rnd(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+var R=rnd(20261231),P=D.places,X=[110,268,426,590,765,955];
+
+el('rect',{x:0,y:0,width:1080,height:1350,fill:'#0b1220'});
+/* tla: shematski prerez skozi kraje (višine prave, razdalje niso) */
+var pts=[[0,ya(345)],[60,ya(366)],[150,ya(366)],[190,ya(560)],[228,ya(520)],[308,ya(520)],[348,ya(720)],[386,ya(644)],[466,ya(644)],[508,ya(830)],[550,ya(760)],[630,ya(760)],[680,ya(1150)],[735,ya(1400)],[800,ya(1400)],[850,ya(1180)],[900,ya(1750)],[955,ya(2062)],[1000,ya(1960)],[1080,ya(1700)]];
+var gnd='M'+pts.map(function(p){return p[0]+','+p[1].toFixed(0)}).join(' L');
+function gy(x){for(var i=1;i<pts.length;i++)if(x<=pts[i][0]){var a=pts[i-1],b=pts[i];return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])}return pts[pts.length-1][1]}
+var flakes=el('g',{fill:'#f1f5f9'}),drops=el('g',{stroke:'#60a5fa','stroke-width':3,'stroke-linecap':'round'});
+el('path',{d:gnd+' L1080,1085 L0,1085 Z',fill:'#16233a',stroke:'#33486e','stroke-width':3});
+var fl=[],dr=[],i;
+for(i=0;i<190;i++)fl.push({x:R()*1080,y:R()*720,v:55+R()*45,ph:R()*6.28,e:el('circle',{r:(2.6+R()*3).toFixed(1),opacity:0},flakes)});
+for(i=0;i<190;i++)dr.push({x:R()*1080,y:R()*720,v:380+R()*180,e:el('line',{opacity:0},drops)});
+
+var sl=el('line',{x1:0,x2:1080,stroke:'#c4b5fd','stroke-width':3,'stroke-dasharray':'14 10'});
+var slt=tx(svg,40,256,'',{fill:'#c4b5fd','font-size':32,'font-weight':700,class:'sv-f',style:'paint-order:stroke;stroke:#0b1220;stroke-width:8px'});
+
+var bars=P.map(function(p,k){
+  var y=ya(p.alt),g=el('g',{});
+  var r=el('rect',{x:X[k]-30,y:y,width:60,height:0,rx:6,fill:'#e8eefc',stroke:'#93c5fd','stroke-width':2},g);
+  var v=tx(g,X[k],y-14,'0',{fill:'#fff','font-size':34,'font-weight':800,'text-anchor':'middle',class:'sv-f',style:'paint-order:stroke;stroke:#0b1220;stroke-width:8px'});
+  p.n.forEach(function(s,j){tx(g,X[k],y+36+j*27,s,{fill:'#dbe7ff','font-size':23,'font-weight':700,'text-anchor':'middle',class:'sv-f',style:'paint-order:stroke;stroke:#16233a;stroke-width:6px'})});
+  tx(g,X[k],y+36+p.n.length*27,p.alt+' m',{fill:'#8da2c9','font-size':20,'text-anchor':'middle',class:'sv-f'});
+  return {r:r,v:v,y:y};
+});
+
+/* glava */
+tx(svg,40,66,'KOLIKO SNEGA DO NEDELJE?',{fill:'#93c5fd','font-size':28,'font-weight':800,'letter-spacing':2.5,class:'sv-f'});
+tx(svg,1040,66,'METEOREC',{fill:'#f1f5ff','font-size':28,'font-weight':800,'text-anchor':'end',class:'sv-f'});
+var day=tx(svg,40,150,'',{fill:'#f1f5ff','font-size':66,'font-weight':800,class:'sv-f'});
+var clk=tx(svg,1040,150,'',{fill:'#f1f5ff','font-size':66,'font-weight':800,'text-anchor':'end',class:'sv-f'});
+var sub=tx(svg,40,204,'',{fill:'#cbd7ee','font-size':34,class:'sv-f'});
+
+/* časovnica z urnimi padavinami v Rečici */
+el('rect',{x:0,y:1085,width:1080,height:265,fill:'#0f1a31'});
+var x0=60,x1=1020,cw=(x1-x0)/D.n;
+tx(svg,x0,1118,'Padavine v Rečici: modro – dež, belo – sneg',{fill:'#8da2c9','font-size':22,class:'sv-f'});
+var mx=Math.max.apply(null,D.p);
+D.p.forEach(function(v,i){var hh=v/mx*90,snow=P[0].t[i]<=1.5;
+  if(v>0.05)el('rect',{x:(x0+i*cw).toFixed(1),y:(1232-hh).toFixed(1),width:(cw-1.5).toFixed(1),height:hh.toFixed(1),fill:snow?'#f1f5f9':'#2f6fd6'});});
+el('line',{x1:x0,x2:x1,y1:1233,y2:1233,stroke:'#33486e','stroke-width':2});
+[[0,14,'čet 31.'],[14,38,'pet 1.'],[38,62,'sob 2.'],[62,86,'ned 3.']].forEach(function(d){
+  if(d[0])el('line',{x1:x0+d[0]*cw,x2:x0+d[0]*cw,y1:1135,y2:1250,stroke:'#33486e','stroke-width':2});
+  tx(svg,x0+(d[0]+d[1])/2*cw,1264,d[2],{fill:'#cbd7ee','font-size':24,'text-anchor':'middle',class:'sv-f'});});
+var cur=el('line',{y1:1135,y2:1240,stroke:'#fbbf24','stroke-width':4});
+tx(svg,40,1316,'Modelska ocena z 31. 12., ne meritev. Novozapadli sneg, ne višina snežne odeje.',{fill:'#7f93b8','font-size':23,class:'sv-f'});
+var prog=el('rect',{x:0,y:1342,width:0,height:8,fill:'#93c5fd'});
+
+/* povzetek */
+var sum=el('g',{opacity:0});
+el('rect',{x:0,y:0,width:1080,height:1350,fill:'#0b1220'},sum);
+tx(sum,60,130,'Do nedelje do 24. ure',{fill:'#f1f5ff','font-size':68,'font-weight':800,class:'sv-f'});
+tx(sum,60,190,'moja ocena novega snega',{fill:'#93c5fd','font-size':36,class:'sv-f'});
+P.slice().reverse().forEach(function(p,k){var y=300+k*150;
+  el('line',{x1:60,x2:1020,y1:y+55,y2:y+55,stroke:'#25365a','stroke-width':2},sum);
+  tx(sum,60,y,p.n.join(' '),{fill:'#f1f5ff','font-size':46,'font-weight':700,class:'sv-f'});
+  tx(sum,60,y+36,p.alt+' m',{fill:'#8da2c9','font-size':28,class:'sv-f'});
+  tx(sum,1020,y+18,p.lo+'–'+p.hi+' cm',{fill:'#fff','font-size':66,'font-weight':800,'text-anchor':'end',class:'sv-f'});});
+tx(sum,540,1250,'meteorec.si',{fill:'#93c5fd','font-size':40,'font-weight':800,'text-anchor':'middle',class:'sv-f'});
+
+var DAYS=['četrtek','petek','sobota','nedelja'];
+function hourAt(t){if(t<1.5)return 0;if(t<11)return 50*(t-1.5)/9.5;if(t<27)return 50+24*(t-11)/16;if(t<30)return 74+12*(t-27)/3;return 85}
+function snowline(h){ /* najnižja višina, kjer je T <= 1,5 °C (isti prag kot v izračunu) */
+  var T=P.map(function(p){return at(p.t,h)}),i;
+  if(T[0]<=1.5)return Math.max(200,P[0].alt-(1.5-T[0])*150);
+  for(i=1;i<P.length;i++)if(T[i]<=1.5){var f=(T[i-1]-1.5)/(T[i-1]-T[i]);return P[i-1].alt+f*(P[i].alt-P[i-1].alt)}
+  return 2300}
+function render(t){
+  t=cl(t,0,TOT);var h=cl(hourAt(t),0,D.n-1),abs=10+h,dn=Math.min(3,Math.floor(abs/24)),hr=Math.floor(abs-dn*24);
+  day.textContent=DAYS[dn];clk.textContent=(hr<10?'0':'')+hr+'.00';
+  var line=snowline(h),mm=at(D.p,h),ys=ya(line);
+  sl.setAttribute('y1',ys);sl.setAttribute('y2',ys);
+  slt.textContent='- - -  '+(line<=P[0].alt?'meja sneženja: dno doline':(line>=2250?'meja sneženja: nad gorami':'meja sneženja ≈ '+(Math.round(line/50)*50)+' m'));
+  var k=mm<0.05?0:cl(0.2+mm/3,0,1),nshow=Math.round(k*190);
+  sub.textContent=mm<0.05?'večinoma suho':(mm>2?'močne padavine':'rahle do zmerne padavine');
+  fl.forEach(function(f,i){var y=280+((f.y+f.v*t)%690),x=(f.x+22*Math.sin(t*1.4+f.ph)+1080)%1080;
+    var on=i<nshow&&y<ys&&y<gy(x)-4;f.e.setAttribute('cx',x.toFixed(1));f.e.setAttribute('cy',y.toFixed(1));f.e.setAttribute('opacity',on?0.95:0)});
+  dr.forEach(function(d,i){var y=280+((d.y+d.v*t)%690),x=d.x;
+    var on=i<nshow&&y>=ys&&y<gy(x)-16;d.e.setAttribute('x1',x.toFixed(1));d.e.setAttribute('x2',(x-4).toFixed(1));d.e.setAttribute('y1',y.toFixed(1));d.e.setAttribute('y2',(y+15).toFixed(1));d.e.setAttribute('opacity',on?0.85:0)});
+  P.forEach(function(p,i){var v=at(p.cm,h),hh=v*1.7,b=bars[i];
+    b.r.setAttribute('y',(b.y-hh).toFixed(1));b.r.setAttribute('height',hh.toFixed(1));b.r.setAttribute('opacity',v<0.3?0:1);
+    b.v.setAttribute('y',(b.y-hh-14).toFixed(1));b.v.textContent=Math.round(v)+' cm'});
+  cur.setAttribute('x1',x0+h*cw);cur.setAttribute('x2',x0+h*cw);
+  sum.setAttribute('opacity',seg(t,30.3,31.3).toFixed(3));
+  prog.setAttribute('width',(1080*t/TOT).toFixed(1));
+}
+window.svSeek=render;
+var btn=document.getElementById('sv-play'),scr=document.getElementById('sv-scrub'),tim=document.getElementById('sv-time'),figEl=document.getElementById('sv-fig');
+var playing=false,c=0,last=0,started=false,userPaused=false;
+function mmss(s){s=Math.floor(s);return '0:'+(s<10?'0':'')+s}
+function ui(){btn.setAttribute('aria-label',playing?'Premor':(c>=TOT?'Še enkrat':'Predvajaj'));btn.className=playing?'sv-b is-pause':(c>=TOT?'sv-b is-again':'sv-b');
+  scr.value=String(Math.round(c*10));tim.textContent=mmss(c)+' / '+mmss(TOT)}
+function tick(ts){if(!playing)return;c+=cl((ts-last)/1000,0,0.1);last=ts;if(c>=TOT){c=TOT;playing=false}render(c);ui();if(playing)requestAnimationFrame(tick)}
+function play(){if(c>=TOT)c=0;playing=true;started=true;last=performance.now();ui();requestAnimationFrame(tick)}
+function pause(){playing=false;ui()}
+btn.addEventListener('click',function(){if(playing){userPaused=true;pause()}else{userPaused=false;play()}});
+scr.addEventListener('input',function(){playing=false;started=true;userPaused=true;c=scr.value/10;render(c);ui()});
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+c=TOT;render(c);ui();figEl.hidden=false;
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){
+  if(e.isIntersecting){if(!started&&!reduce){c=0;play()}else if(started&&!userPaused&&!playing&&c<TOT&&!reduce){play()}}else if(playing){pause()}})},{threshold:0.6}).observe(figEl);}
+})();
+"""
+
+
+def anim_html(S):
+    icons = ('<svg viewBox="0 0 24 24" aria-hidden="true" class="i-a"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>'
+             '<svg viewBox="0 0 24 24" aria-hidden="true" class="i-p"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>'
+             '<svg viewBox="0 0 24 24" aria-hidden="true" class="i-r"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" fill="currentColor"/></svg>')
+    aria = ("Animacija od četrtka do nedelje: meja sneženja se dviga in spušča, v krajih od Rečice do Raduhe pa raste kupček novega snega. "
+            "Na koncu so prikazane naslednje količine: " + "; ".join(f"{n} {rng(n)}" for n in ANIM) + ".")
+    data = json.dumps(anim_data(S), ensure_ascii=False, separators=(",", ":"))
+    return (
+        f"<div><style>{ANIM_CSS}</style>"
+        '<figure class="sv" id="sv-fig" hidden><div class="sv-stage">'
+        f'<svg id="sv-svg" viewBox="0 0 1080 1350" role="img" aria-label="{aria}"><style>.sv-f{{font-family:Inter,Arial,sans-serif;font-variant-numeric:tabular-nums}}</style></svg></div>'
+        f'<div class="sv-ctl"><button type="button" class="sv-b" id="sv-play" aria-label="Predvajaj">{icons}</button>'
+        '<input type="range" id="sv-scrub" min="0" max="380" value="0" step="1" aria-label="Premik po animaciji">'
+        '<span class="sv-time" id="sv-time" aria-hidden="true"></span></div>'
+        '<figcaption class="sv-cap">Shematski prerez: nadmorske višine krajev so prikazane pravilno, razdalje med njimi pa ne. Časovni potek temelji na modelih, '
+        'količine snega ob koncu animacije pa so sredina moje ocene. Brez zvoka.</figcaption></figure>'
+        f"<script>window.SV_D={data};{ANIM_JS}</script></div>"
+    )
+
+
+def fig_models(S):
+    W, L, R, top, rh = 360, 100, 14, 16, 40
+    H = top + rh * len(RAZPONI) + 44
+    mx = 230.0
+    x = lambda v: L + (W - L - R) * math.sqrt(min(v, mx) / mx)
+    g = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Novi sneg po krajih: posamezni modeli, ansambel in moja ocena.">']
+    for v in (0, 5, 10, 20, 40, 80, 160):
+        g.append(f'<line x1="{x(v):.1f}" x2="{x(v):.1f}" y1="{top - 6}" y2="{H - 36}" stroke="rgba(255,255,255,.1)"/>'
+                 f'<text x="{x(v):.1f}" y="{H - 20}" fill="#adc0d8" font-size="11" text-anchor="middle">{v}</text>')
+    g.append(f'<text x="{(L + W - R) / 2:.0f}" y="{H - 4}" fill="#adc0d8" font-size="11" text-anchor="middle">cm novega snega (korenska lestvica)</text>')
+    for i, (n, (_, lo, _, hi)) in enumerate(RAZPONI.items()):
+        y = top + i * rh + rh / 2
+        e = S.ens_end(n)
+        g.append(f'<text x="{L - 10}" y="{y + 4}" fill="#e8edf8" font-size="12" text-anchor="end">{n.replace(" ob Savinji", "")}</text>')
+        g.append(f'<rect x="{x(lo):.1f}" y="{y - 13}" width="{x(hi) - x(lo):.1f}" height="26" rx="6" fill="#fbbf24" fill-opacity=".22" stroke="#fbbf24" stroke-opacity=".55"/>')
+        g.append(f'<line x1="{x(q(e, .1)):.1f}" x2="{x(q(e, .9)):.1f}" y1="{y + 7}" y2="{y + 7}" stroke="#93c5fd" stroke-width="3"/>')
+        g.append(f'<rect x="{x(q(e, .5)) - 1.5:.1f}" y="{y + 1}" width="3" height="12" fill="#fff"/>')
+        for _, v in S.det_end(n):
+            g.append(f'<circle cx="{x(v):.1f}" cy="{y - 4}" r="3.5" fill="#e8edf8" stroke="#0a0f1c"/>')
+    g.append("</svg>")
+    names = ", ".join(v["label"] for v in S.d["det"].values())
+    leg = ('<p class="vs-leg"><span><i style="background:#e8edf8;border-radius:50%"></i>posamezen model</span>'
+           '<span><i style="background:#93c5fd"></i>ansambel: razpon 8 od 10 izračunov, črtica označuje mediano</span>'
+           '<span><i style="background:#fbbf24;opacity:.5"></i>moja ocena</span></p>')
+    return fig("Koliko snega kažejo modeli od četrtka ob 10. uri do nedelje ob 24. uri?", leg + "".join(g),
+               f"Modeli: {names}. Ansambel: 143 izračunov (ECMWF, ICON, GEFS, GEM). Količina snega je izračunana na podlagi padavin in temperature "
+               "na nadmorski višini posameznega kraja: vse padavine so upoštevane kot sneg pri temperaturi 0,5 °C ali manj, vse kot dež pri 2,5 °C ali več. "
+               "Pri preračunu velja razmerje 1 mm padavin = 1 cm snega. To je poenostavitev tega izračuna, ne splošno pravilo: "
+               "iz mokrega snega ga nastane manj, iz suhega in mrzlega več.")
+
+
+def build(S):
+    d = S.d
+    det_rec = dict(S.det_end("Rečica ob Savinji"))
+    e_rec = S.ens_end("Rečica ob Savinji")
+    native = {k: v["Rečica ob Savinji"] for k, v in d["native"].items() if v["Rečica ob Savinji"] is not None}
+    zero = [k for k, v in native.items() if v < 0.5]
+    big = [(k, v) for k, v in native.items() if v >= 5]
+    assert len(native) == 5 and len(zero) == 3 and len(big) == 2, native
+    mtr = d["mtr"]["2027-01-03"]
+    mm = {n: S.det_med(n, "mm", S.n - 1) for n in ("Rečica ob Savinji", "Luče")}
+    pct = lambda v: f"{round(v * 100)}{NB}%"
+    when = {"Rečica ob Savinji": "v soboto zvečer", "Gornji Grad": "v soboto zvečer", "Luče": "v soboto zvečer",
+            "Solčava": "v soboto popoldne ali zvečer", "Logarska dolina": "v soboto popoldne",
+            "Golte": "sneži že v četrtek in petek, največ od sobote opoldne", "Raduha": "sneži že v četrtek, največ od sobote opoldne"}
+    table = ('<table class="sv-t"><thead><tr><th>Kraj</th><th>Višina</th><th>Novi sneg</th><th>Začetek sneženja</th></tr></thead><tbody>'
+             + "".join(f"<tr><td>{n}</td><td>{S.alt[n]}{NB}m</td><td>{rng(n)}</td><td>{when[n]}</td></tr>" for n in RAZPONI)
+             + "</tbody></table>")
+
+    lead = (f"Do nedelje, 3. januarja, do 24. ure bo po moji oceni v Rečici ob Savinji zapadlo od 0 do 15{NB}cm mokrega snega. "
+            f"V Logarski dolini ga bo od 20 do 45{NB}cm, na Golteh pa okoli pol metra. V dolini bo večina snega zapadla v noči na nedeljo.")
+
+    p1 = [
+        f"<strong>Kratek odgovor:</strong> v dolini lahko zapade nekaj centimetrov snega, ob neugodnem razpletu pa nič ali do 15{NB}cm. "
+        "Višje ob Savinji ga bo precej več. Navedene količine pomenijo novozapadli sneg, ne višine snežne odeje. "
+        "Pred prehodom dežja v sneg bo v dolini dolgo deževalo, zato se bo na mokrih tleh obdržal le del zapadlega snega.",
+        table,
+        tiles([("0–15", "cm", "novi sneg v Rečici do nedelje do 24. ure.", False),
+               ("20–45", "cm", "novi sneg v Logarski dolini.", False),
+               ("30–70", "cm", "novi sneg na Golteh na nadmorski višini 1400 m.", False),
+               (num(mm["Rečica ob Savinji"], 0), "mm", "skupna količina padavin v Rečici od četrtka do nedelje (mediana modelov).", True)]),
+    ]
+    p2 = [
+        "Animacija prikazuje, kako se meja sneženja od četrtka do nedelje dviga in spušča ter kje se nabira sneg. Animacijo lahko ustavite ali premikate z drsnikom.",
+        anim_html(S),
+    ]
+    p3 = [
+        "<strong>Četrtek in petek:</strong> v dolini bo deževalo ali bo suho. Snežilo bo predvsem v gorah. "
+        "V petek zjutraj se bo meja sneženja po napovedi ARSO spustila do okoli 800" + NB + "m.",
+        "<strong>Sobota čez dan:</strong> pričakujejo se izdatne padavine ob južnem vetru. V nižjem delu doline bo večinoma deževalo, "
+        "meja sneženja pa se bo po napovedi ARSO najprej dvignila, nato pa proti večeru znova spuščala.",
+        "<strong>Noč na nedeljo:</strong> hladnejši zrak bo dosegel dno doline, dež pa bo prehajal v sneg. "
+        "Večina modelov prehod v Rečici in Lučah napoveduje med 16. in 21. uro v soboto.",
+        "<strong>Nedelja:</strong> padavine bodo zjutraj oslabele in čez dan ponehale. Zapihal bo veter severnih smeri.",
+        f"Padavin bo veliko: v Rečici okoli {num(mm['Rečica ob Savinji'], 0)}{NB}mm, v Lučah pa okoli {num(mm['Luče'], 0)}{NB}mm. "
+        f"Ob tako velikih količinah spremljajte tudi {a('/vodostaj-savinje/', 'vodostaj Savinje')}.",
+    ]
+    p4 = [
+        "V dolini lahko odloča že stopinja ali dve. Če se bo zrak v soboto zvečer dovolj zgodaj ohladil, padavine pa bodo še trajale, bo snega več. "
+        "Če bo hladen zrak prišel prepozno, bo večina padavin padla v obliki dežja.",
+        fig_models(S),
+        f"Za Rečico posamezni modeli po uporabljenem pragu kažejo od {num(min(det_rec.values()), 0)} do {num(max(det_rec.values()), 0)}{NB}cm snega. "
+        f"Pri ansamblu je mediana {num(q(e_rec, .5), 0)}{NB}cm, 8 od 10 izračunov pa se giblje med {num(q(e_rec, .1), 0)} in {num(q(e_rec, .9), 0)}{NB}cm.",
+        f"Svoj razpon sem postavil nižje od mediane. Trije od petih modelov, ki podajajo tudi lasten izračun snega ({', '.join(zero[:-1])} in {zero[-1]}), "
+        f"za Rečico kažejo 0{NB}cm. Preostala dva ({' in '.join(k for k, _ in big)}) napovedujeta okoli "
+        f"{num(min(v for _, v in big), 0)}–{num(max(v for _, v in big), 0)}{NB}cm. Spodnja meja moje ocene, 0{NB}cm, izhaja iz teh lastnih izračunov modelov "
+        f"in ne iz izračuna po pragu, pri katerem je najnižja vrednost {num(min(det_rec.values()), 0)}{NB}cm.",
+        f"Previden je tudi naš poskusni model MTR sneg. Možnost, da bo ob nedeljskem jutranjem merjenju vsaj 1{NB}cm novega snega, "
+        f"ocenjuje na {pct(mtr['Gornji Grad'])} v Gornjem Gradu, {pct(mtr['Luče'])} v Lučah in {pct(mtr['Solčava'])} v Solčavi. "
+        "Ta verjetnost velja samo za sneg, ki ga pokaže nedeljsko jutranje merjenje, moja ocena in graf pa za ves sneg do nedelje do 24. ure.",
+        "Tudi za Golte sem ocenil manj snega, kot ga kaže večina posameznih modelov. Višinski izračun ARSO z dne 30. decembra za soboto čez dan "
+        "napoveduje mejo sneženja med približno 1200 in 1500" + NB + "m. Zato lahko del padavin na Golteh pade tudi v obliki dežja s snegom.",
+    ]
+    p5 = [
+        '<ul style="padding-left:1.2rem">'
+        f"<li><strong>Vozniki:</strong> računajte na moker in težek sneg od sobote zvečer. Zimsko opremo imejte pripravljeno, še posebej za vožnjo proti Solčavi, v Logarsko dolino in čez {a('https://crnivec.si/', 'Črnivec')}.</li>"
+        f"<li><strong>Nedelja zvečer:</strong> ohladilo se bo, zato lahko mokre ceste in sneg pomrznejo. Spremljajte opozorila in razmere na cestah zaradi {a('/zima/poledica/', 'nevarnosti poledice')}.</li>"
+        "<li><strong>Gorniki:</strong> v gorah bo zapadlo veliko novega snega, pihal pa bo tudi močan veter. Pred turo preverite plazovni bilten ARSO.</li>"
+        f"<li><strong>V petek in soboto:</strong> znova preverite napoved. {a('/zima/meja-snezenja/', 'Meja sneženja')} in {a('/zima/snezna-karta/', 'ocena količine snega')} se lahko še spremenita, uradna opozorila pa izdaja ARSO.</li>"
+        "</ul>",
+    ]
+    p6 = [
+        '<ul style="padding-left:1.2rem">'
+        "<li>Razponi po krajih so moja presoja na podlagi modelov, ne neposreden izračun in ne uradna napoved.</li>"
+        "<li>Postaja IREICA1 snega ne meri.</li>"
+        "<li>Modeli ozkih dolin in senčnih leg ne zajamejo dovolj dobro. V Solčavi in Logarski dolini se lahko hladen zrak obdrži dlje, kot kažejo modeli.</li>"
+        "<li>Napoved temelji na podatkih iz četrtka dopoldne, sneg pa naj bi prišel šele v soboto zvečer. Do takrat se lahko napoved precej spremeni.</li>"
+        "</ul>",
+        '<p class="vs-note" style="margin-top:1.5rem"><strong>Uporaba vsebine:</strong> Besedilo, grafe in podatke lahko povzemate le ob navedbi avtorja (Filip Eremita, Meteorec) in neposredne povezave na ta članek. '
+        'Za prepis ali vdelavo grafov in izračunov se predhodno dogovorite z avtorjem.</p>',
+    ]
+    title = "Sneg do nedelje: v Rečici do 15 cm, na Golteh okoli 50 cm"
+    desc = "Ocena novega snega do nedelje do 24. ure: Rečica 0–15 cm, Logarska dolina 20–45 cm, Golte 30–70 cm. Z animacijo, ki prikazuje, kdaj dež preide v sneg."
+    assert len(title) <= 60 and len(desc) <= 160, (len(title), len(desc))
+    sec = lambda lab, head, i, ps: {"label": lab, "heading": head, "id": i, "paragraphs": ps}
+    return {
+        "title": title, "meta_description": desc,
+        "tags": ["sneg", "napoved", "meja sneženja", "Golte", "Logarska dolina", "januar"],
+        "section_label": "Napoved", "og_photo": "misty-valley", "og_accent_hex": "#93c5fd",
+        "lead": lead, "callout": None,
+        "sections": [
+            sec("01 — odgovor", "Koliko snega bo padlo?", "odgovor", p1),
+            sec("02 — animacija", "Od dežja do snega v 38 sekundah", "animacija", p2),
+            sec("03 — kdaj", "V dolini bo odločilna noč na nedeljo", "kdaj", p3),
+            sec("04 — razpon", "Zakaj je v dolini razpon tako velik?", "razpon", p4),
+            sec("05 — praktično", "Na kaj se pripraviti?", "prakticno", p5),
+            sec("06 — omejitve", "Česa napoved ne pove?", "omejitve", p6),
+        ],
+        "sources_note": ("Viri: napovedi modelov prek Open-Meteo (CC BY 4.0), pripravljene 31. 12. 2026 dopoldne; besedilna in višinska napoved ARSO "
+                         "(Vir: Agencija Republike Slovenije za okolje); poskusni model MTR sneg (Meteorec). Podatki za članek: data/sneg-vikend-1231.json."),
+    }
+
+
+def main():
+    wire, force = "--wire" in sys.argv, "--force" in sys.argv
+    article = build(Snap())
+    path = os.path.join(ROOT, "blog", f"{SLUG}.html")
+    if os.path.exists(path) and not force:
+        print(f"blog/{SLUG}.html že obstaja (--force za prepis).")
+        return
+    import generate_forecast_test_post as ftp
+    today = datetime.date.today()
+    ftp.TODAY = today.isoformat()
+    slug, html, entry, og_meta = ftp.build_html(
+        article, today.year, today.month, datetime.datetime.now(datetime.timezone.utc), slug=SLUG,
+        back=("/blog/", "← Vsi članki"), og_title="Koliko snega\ndo nedelje?", meta_note="napoved",
+        nav_label="O postaji", nav_href="/o-postaji.html")
+    lead = f'<p class="lead">{article["lead"]}</p>'
+    assert html.count(lead) == 1
+    html = html.replace(lead, STYLE + "\n" + lead, 1)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(html)
+    print(f"✓ blog/{slug}.html ({round(len(html) / 1024)} kB)")
+    if wire:
+        try:
+            from generate_og_images import make_og
+            make_og({"slug": slug, **og_meta})
+            print(f"✓ og/{slug}.jpg")
+        except Exception as e:  # noqa: BLE001
+            print(f"⚠ OG slika preskočena: {e}")
+        from generate_monthly_post import wire_all
+        wire_all(entry, entry["url"])
+        print("✓ wire_all")
+
+
+if __name__ == "__main__":
+    main()
