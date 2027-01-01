@@ -3,13 +3,14 @@ import { ANIMALS } from './index';
 import { THINGS, Bubble, Dots } from './things';
 import { THINGS2, F } from './things2';
 import { HEROES } from './things3';
+import { DRAWABLE } from './things4';
 import { MONSTERS } from './posasti';
 import { Svg, INK } from './parts';
 import bbox from './bbox.json';
 import { Portrait } from './portrait';
 import { isWho } from '../data/family';
 
-const ALL: Record<string, () => ReactNode> = { ...THINGS, ...THINGS2, ...HEROES };
+const ALL: Record<string, () => ReactNode> = { ...THINGS, ...THINGS2, ...HEROES, ...DRAWABLE };
 const SCENES = new Set(['led', 'puscava', 'dzungla', 'dan', 'zima', 'poletje', 'gozd', 'ladja', 'morje', 'cesta', 'jutro', 'opoldne', 'razgled', 'prehod', 'ovinek', 'med-avti', 'letalo', 'colnic', 'tir', 'stena', 'nebo', 'mesto', 'vesolje', 'pod-zemljo', 'letenje', 'oblak', 'sneg']);
 
 /** Mala skupina pik (za računanje). */

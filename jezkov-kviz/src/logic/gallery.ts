@@ -4,6 +4,8 @@ export interface Drawing {
   id: string; ts: number; idea: string; blob: Blob;
   /** vidnost predloge (0-2), da se ob nadaljevanju vrne */
   help?: 0 | 1 | 2;
+  /** ozadje lista (`sheets.ts`), da guma po nadaljevanju odkrije pravo ozadje */
+  bg?: string;
   /** `ts` zadnje različice, ki je že v oblaku (drugačen od `ts` = čaka na pošiljanje) */
   up?: number;
   /** oznaka različice v oblaku, iz katere je nastala ta risba */

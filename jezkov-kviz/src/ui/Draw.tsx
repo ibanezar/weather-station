@@ -5,22 +5,35 @@ import { Svg } from '../art/parts';
 import { Art } from '../art/art';
 import { IDEAS, IDEA_GROUPS, traceArt, type IdeaGroup } from '../data/ideas';
 import { outline } from '../logic/outline';
-import { drawStamp, isStamp, minStep, paintPoint, paintStroke, redrawAll, type Brush, type Stroke } from '../logic/paint';
+import { copies, drawStamp, isPart, isStamp, minStep, paintPoint, paintStroke, redrawAll, wholeLive, type Brush, type Mirror, type Stroke } from '../logic/paint';
+import { isDark, isSheet, paintSheet, SHEETS, type Sheet } from '../logic/sheets';
 import { emitGallery, getDrawing, listDrawings, newId, onGallery as onGalleryChange, openDoc, putDrawing, removeDrawing, type Drawing } from '../logic/gallery';
 
 /** Platno ima stalno velikost (ležeče 1024 × 768 ali pokončno 768 × 1024, izbrano ob začetku risbe); na zaslonu se samo poveča ali pomanjša. */
 export const LONG_SIDE = 1024, SHORT_SIDE = 768;
 export const paperSize = (land: boolean) => (land ? { w: LONG_SIDE, h: SHORT_SIDE } : { w: SHORT_SIDE, h: LONG_SIDE });
 export const COLORS = ['#E8574A', '#F29E4C', '#FFD166', '#4F9D69', '#5BA8D9', '#9B7EDE', '#F28AAE', '#8A5A32', '#2F3E46',
-  '#A9DDF5', '#2B4C9B', '#2BB5A6', '#A4D65E', '#F6CFA8', '#9AA5AB'];
-const COLOR_NAMES = ['RDEČA', 'ORANŽNA', 'RUMENA', 'ZELENA', 'MODRA', 'VIJOLIČNA', 'ROŽNATA', 'RJAVA', 'ČRNA', 'SVETLO MODRA', 'TEMNO MODRA', 'TURKIZNA', 'SVETLO ZELENA', 'KOŽNA', 'SIVA'];
+  '#A9DDF5', '#2B4C9B', '#2BB5A6', '#A4D65E', '#F6CFA8', '#9AA5AB', '#FFFFFF', '#2F6B4A', '#D63A8A'];
+const COLOR_NAMES = ['RDEČA', 'ORANŽNA', 'RUMENA', 'ZELENA', 'MODRA', 'VIJOLIČNA', 'ROŽNATA', 'RJAVA', 'ČRNA', 'SVETLO MODRA', 'TEMNO MODRA', 'TURKIZNA', 'SVETLO ZELENA', 'KOŽNA', 'SIVA', 'BELA', 'TEMNO ZELENA', 'MALINASTA'];
 export const SIZES = [7, 16, 34];
 const SIZE_NAMES = ['TANKA', 'SREDNJA', 'DEBELA'];
 
-const BRUSHES: { id: Brush; label: string }[] = [
-  { id: 'copic', label: 'ČOPIČ' }, { id: 'mavrica', label: 'MAVRICA' }, { id: 'pikice', label: 'PIKICE' }, { id: 'kanta', label: 'KANTA' },
-  { id: 'zvezda', label: 'ZVEZDA' }, { id: 'srce', label: 'SRCE' }, { id: 'cvet', label: 'CVET' }, { id: 'smesko', label: 'SMEŠKO' }, { id: 'snezinka', label: 'SNEŽINKA' },
+/** Tri strani izbirnika: čopiči (z debelino in zrcalom), nalepke, dodatki. Gumb na koncu obrne stran. */
+type Page = 0 | 1 | 2;
+const PAGES: { label: string; list: { id: Brush; label: string }[] }[] = [
+  { label: 'ČOPIČI', list: [
+    { id: 'copic', label: 'ČOPIČ' }, { id: 'voscenka', label: 'VOŠČENKA' }, { id: 'akvarel', label: 'VODENKA' }, { id: 'sijaj', label: 'SIJAJ' },
+    { id: 'mavrica', label: 'MAVRICA' }, { id: 'pikice', label: 'PIKICE' }, { id: 'kanta', label: 'KANTA' }] },
+  { label: 'NALEPKE', list: [
+    { id: 'zvezda', label: 'ZVEZDA' }, { id: 'srce', label: 'SRCE' }, { id: 'cvet', label: 'CVET' }, { id: 'smesko', label: 'SMEŠKO' }, { id: 'snezinka', label: 'SNEŽINKA' }, { id: 'metulj', label: 'METULJ' },
+    { id: 'tacka', label: 'TAČKA' }, { id: 'balon', label: 'BALON' }, { id: 'luna', label: 'LUNA' }, { id: 'strela', label: 'STRELA' }, { id: 'sonce', label: 'SONCE' }] },
+  { label: 'DODATKI', list: [
+    { id: 'oci', label: 'OČI' }, { id: 'oko', label: 'OKO' }, { id: 'usta', label: 'USTA' }, { id: 'rogovi', label: 'ROGOVI' }, { id: 'krila', label: 'KRILA' }, { id: 'maska', label: 'MASKA' },
+    { id: 'plasc', label: 'PLAŠČ' }, { id: 'krona', label: 'KRONA' }, { id: 'klobuk', label: 'KLOBUK' }, { id: 'ocala', label: 'OČALA' }, { id: 'brki', label: 'BRKI' }] },
 ];
+const BRUSHES = PAGES.flatMap((p) => p.list);
+const pageOf = (b: Brush): Page => (isStamp(b) ? 1 : isPart(b) ? 2 : 0);
+const MIRRORS: Record<Mirror, string> = { 1: 'BREZ ZRCALA', 2: 'ZRCALO', 6: 'VZOREC' };
 /** Vidnost predloge: 0 = brez, 1 = rahla, 2 = močna. Izbira velja do zaprtja aplikacije. */
 type Help = 0 | 1 | 2;
 const HELP_NAMES = ['BREZ', 'RAHLA', 'MOČNA'];
@@ -47,17 +60,35 @@ function BrushIcon({ b }: { b: Brush }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const c = ref.current?.getContext('2d');
-    if (c && isStamp(b)) { c.clearRect(0, 0, 80, 80); drawStamp(c, b, 40, 40, 68, '#FFFFFF'); }
+    if (c && (isStamp(b) || isPart(b))) { c.clearRect(0, 0, 80, 80); drawStamp(c, b, 40, 40, 68, isPart(b) ? '#FFD166' : '#FFFFFF'); }
   }, [b]);
-  if (isStamp(b)) return <canvas key={b} className="bicon" ref={ref} width={80} height={80} aria-hidden="true" />;
+  if (isStamp(b) || isPart(b)) return <canvas key={b} className="bicon" ref={ref} width={80} height={80} aria-hidden="true" />;
   return (
     <svg viewBox="0 0 40 40" width={34} height={34} aria-hidden="true">
       {b === 'copic' && <><path d="M17 21 L31 5 Q36 4 35 9 L21 24Z" fill="#FFD166" /><path d="M16 21 Q9 22 9 29 Q8 34 4 35 Q18 38 21 25Z" fill="#fff" /></>}
+      {b === 'voscenka' && <><path d="M12 22 L26 8 L33 15 L19 29Z" fill="#fff" /><path d="M12 22 L19 29 L9 32Z" fill="#FFD166" /><path d="M5 36 L10 34 L14 37 L19 34 L24 37 L30 34" fill="none" stroke="#fff" strokeWidth={2.6} strokeDasharray="3 2" /></>}
+      {b === 'akvarel' && <><circle cx={15} cy={16} r={11} fill="#fff" opacity={0.55} /><circle cx={25} cy={18} r={11} fill="#FFD166" opacity={0.6} /><circle cx={19} cy={26} r={11} fill="#7ED492" opacity={0.6} /></>}
+      {b === 'sijaj' && <><path d="M8 30 Q14 6 21 20 T34 10" fill="none" stroke="#FFF3A8" strokeWidth={12} strokeLinecap="round" opacity={0.45} /><path d="M8 30 Q14 6 21 20 T34 10" fill="none" stroke="#fff" strokeWidth={4.5} strokeLinecap="round" /></>}
       {b === 'mavrica' && ['#E8574A', '#FFD166', '#7ED492', '#fff'].map((c, i) => <path key={c} d={`M${4 + i * 4} 31 A${16 - i * 4} ${16 - i * 4} 0 0 1 ${36 - i * 4} 31`} fill="none" stroke={c} strokeWidth={4.2} />)}
       {b === 'pikice' && [[12, 10, 4], [24, 8, 3], [31, 17, 4], [19, 19, 5], [8, 23, 3], [28, 29, 5], [15, 32, 4]].map(([x, y, r]) => <circle key={x} cx={x} cy={y} r={r} fill="#fff" />)}
       {b === 'kanta' && <><path d="M8 18 L20 6 L33 19 L20 32 Q17 34 14 31 L8 25 Q5 21 8 18Z" fill="#fff" /><path d="M8 19 H33 L20 32 Q17 34 14 31 L8 25Z" fill="#FFD166" /><path d="M35 24 Q39 31 35 33 Q31 31 35 24Z" fill="#FFD166" /></>}
     </svg>
   );
+}
+
+function MirrorIcon({ m }: { m: Mirror }) {
+  return (
+    <svg viewBox="0 0 40 40" width={34} height={34} aria-hidden="true">
+      {m === 6 ? [0, 60, 120, 180, 240, 300].map((a) => <ellipse key={a} cx={20} cy={10} rx={4.5} ry={8} fill="#fff" transform={`rotate(${a} 20 20)`} />)
+        : <><path d="M17 8 V32 L4 32Z" fill="#fff" /><path d="M23 8 V32 L36 32Z" fill="#fff" opacity={m === 2 ? 1 : 0.4} /><path d="M20 4 V36" stroke="#FFD166" strokeWidth={2.6} strokeDasharray="4 3" /></>}
+    </svg>
+  );
+}
+/** Pomanjšan list za izbiro ozadja (nariše ga ista koda kot na list). */
+function SheetThumb({ id }: { id: Sheet }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => { const c = ref.current?.getContext('2d'); if (c) paintSheet(c, id, 160, 120); }, [id]);
+  return <canvas ref={ref} width={160} height={120} aria-hidden="true" />;
 }
 
 export function DrawScreen({ onHome, onGallery, editId }: { onHome: () => void; onGallery: () => void; editId?: string }) {
@@ -75,7 +106,11 @@ export function DrawScreen({ onHome, onGallery, editId }: { onHome: () => void; 
   const [erase, setErase] = useState(false);
   const [brush, setBrush] = useState<Brush>('copic');
   const [palette, setPalette] = useState(false);
-  const [brushes, setBrushes] = useState(false);
+  const [brushes, setBrushes] = useState<Page | null>(null);
+  const [mirror, setMirror] = useState<Mirror>(1);
+  const [sheets, setSheets] = useState(false);
+  const [sheet, setSheet] = useState<Sheet>('bel');
+  const bg = useRef<Sheet>('bel');
   const [picker, setPicker] = useState<IdeaGroup | null>(null);
   const [help, setHelp] = useState<Help>(lastHelp);
   const [lost, setLost] = useState<{ why: 'full' | 'fail'; go: () => void } | null>(null); // risbe ni bilo mogoče shraniti: najprej vprašaj
@@ -85,8 +120,8 @@ export function DrawScreen({ onHome, onGallery, editId }: { onHome: () => void; 
   const [canUndo, setCanUndo] = useState(false);
   const [idea, setIdea] = useState(() => pickIdea(-1));
   const [toast, setToast] = useState<string | null>(null);
-  const tool = useRef({ color, size, erase, brush });
-  tool.current = { color, size, erase, brush };
+  const tool = useRef({ color, size, erase, brush, mirror });
+  tool.current = { color, size, erase, brush, mirror };
   const busy = useRef(false);
 
   const ctx = () => cv.current!.getContext('2d')!;
@@ -95,7 +130,7 @@ export function DrawScreen({ onHome, onGallery, editId }: { onHome: () => void; 
     if (s.width !== c.width || s.height !== c.height) { s.width = c.width; s.height = c.height; }
     s.getContext('2d')!.drawImage(c, 0, 0);
   }, []);
-  const redraw = useCallback(() => { redrawAll(ctx(), strokes.current, base.current); keep(); setCanUndo(strokes.current.length > 0); }, [keep]);
+  const redraw = useCallback(() => { redrawAll(ctx(), strokes.current, base.current, bg.current); keep(); setCanUndo(strokes.current.length > 0); }, [keep]);
 
   // risba na listu: oblak je med risanjem ne zamenja; ob odhodu se lahko uskladi
   useEffect(() => { openDoc.id = editId ?? docId.current; return () => { openDoc.id = null; emitGallery('local'); }; }, [editId]);
@@ -110,6 +145,7 @@ export function DrawScreen({ onHome, onGallery, editId }: { onHome: () => void; 
       img.onload = () => {
         if (dead) return;
         base.current = img; docId.current = d.id;
+        bg.current = isSheet(d.bg) ? d.bg : 'bel'; setSheet(bg.current);
         const i = IDEAS.findIndex((x) => x.text === d.idea);
         if (i >= 0) { setIdea(i); if (d.help) { setHelp(d.help); setTraced(true); } }
         setLand(img.naturalWidth >= img.naturalHeight);
@@ -151,7 +187,7 @@ export function DrawScreen({ onHome, onGallery, editId }: { onHome: () => void; 
     try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* ni podprto */ }
     const t = tool.current;
     const [x, y] = pos(e);
-    const s: Stroke = { c: t.erase ? '#FFFFFF' : t.color, w: t.erase ? SIZES[t.size] * 1.8 : SIZES[t.size], pts: [x, y], b: t.erase ? 'copic' : t.brush };
+    const s: Stroke = { c: t.erase ? '#FFFFFF' : t.color, w: t.erase ? SIZES[t.size] * 1.8 : SIZES[t.size], pts: [x, y], b: t.erase ? 'copic' : t.brush, m: t.mirror, e: t.erase ? bg.current : undefined };
     paintStroke(ctx(), s);
     if (s.b === 'kanta') { commit(s); return; } // kanta je en dotik
     live.current = { id: e.pointerId, s, len: 0 };
@@ -166,9 +202,13 @@ export function DrawScreen({ onHome, onGallery, editId }: { onHome: () => void; 
       const [x, y] = pos(ev);
       const p = l.s.pts, n = p.length;
       if (Math.hypot(x - p[n - 2], y - p[n - 1]) < step) continue;
+      if (l.s.b && isPart(l.s.b)) { p[0] = x; p[1] = y; continue; } // dodatek se premika s prstom
       p.push(x, y);
-      l.len = paintPoint(c, l.s, n / 2, l.len); // med risanjem ravni odsek (hitro); ob koncu gladka krivulja
+      if (wholeLive(l.s)) continue;
+      const at = l.len;
+      for (const k of copies({ ...l.s, pts: p.slice(-4) }, c.canvas.width, c.canvas.height)) l.len = paintPoint(c, k, 1, at); // med risanjem ravni odsek (hitro); ob koncu gladka krivulja
     }
+    if (wholeLive(l.s)) { c.drawImage(snap.current!, 0, 0); paintStroke(c, l.s); }
   };
   const up = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const l = live.current;
@@ -191,7 +231,7 @@ export function DrawScreen({ onHome, onGallery, editId }: { onHome: () => void; 
     if (strokes.current.length === 0 && !dirty.current) return 'empty';
     const blob = await toBlob(cv.current!);
     if (!blob) return 'fail';
-    const r = await putDrawing({ id: docId.current, ts: Date.now(), idea: cur.text, blob, help: traced ? help : 0 }, over);
+    const r = await putDrawing({ id: docId.current, ts: Date.now(), idea: cur.text, blob, help: traced ? help : 0, bg: bg.current }, over);
     if (r === 'ok') dirty.current = false;
     return r;
   };
@@ -202,12 +242,13 @@ export function DrawScreen({ onHome, onGallery, editId }: { onHome: () => void; 
     busy.current = false;
     flash(r === 'ok' ? 'SHRANJENO!' : r === 'full' ? 'GALERIJA JE POLNA' : r === 'empty' ? 'NAJPREJ NARIŠI' : 'NI ŠLO SHRANITI');
   };
-  const fresh = async () => {
+  const fresh = async (s: Sheet) => {
+    setSheets(false);
     if (busy.current) return;
     busy.current = true;
     const r = dirty.current ? await persist() : 'ok'; // nič ne izgine: stara risba gre v galerijo
     busy.current = false;
-    const go = () => { blank(); if (!showGuide) setIdea((i) => pickIdea(i)); }; // ob predlogi ostane ista: otrok lahko poskusi znova
+    const go = () => { bg.current = s; setSheet(s); blank(); if (!showGuide) setIdea((i) => pickIdea(i)); }; // ob predlogi ostane ista: otrok lahko poskusi znova
     if (r === 'full' || r === 'fail') setLost({ why: r, go }); else go();
   };
   const blank = () => { strokes.current = []; base.current = null; docId.current = openDoc.id = newId(); dirty.current = false; redraw(); };
@@ -235,7 +276,7 @@ export function DrawScreen({ onHome, onGallery, editId }: { onHome: () => void; 
   };
 
   const pickColor = (c: string) => { setColor(c); setErase(false); setPalette(false); if (brush === 'mavrica') setBrush('copic'); };
-  const pickBrush = (b: Brush) => { setBrush(b); setErase(false); setBrushes(false); };
+  const pickBrush = (b: Brush) => { setBrush(b); setErase(false); setBrushes(null); };
   const brushName = BRUSHES.find((b) => b.id === brush)!.label;
 
   return (
@@ -250,7 +291,8 @@ export function DrawScreen({ onHome, onGallery, editId }: { onHome: () => void; 
       </div>
       <div className="draw-stage">
         <div className="paper" data-o={land ? 'l' : 'p'}>
-          {guide && <img className="guide" data-help={help} src={guide} alt="" draggable={false} />}
+          {mirror > 1 && <svg className="axis" data-dark={isDark(sheet)} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{mirror === 2 ? <path d="M50 0 V100" /> : <path d="M50 0 V100 M0 50 H100" />}</svg>}
+          {guide && <img className="guide" data-dark={isDark(sheet)} data-help={help} src={guide} alt="" draggable={false} />}
           <canvas ref={cv} width={paperSize(land).w} height={paperSize(land).h} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} aria-label="LIST ZA RISANJE" />
           {toast && <div className="draw-toast" role="status"><div className="draw-toast-pik"><Svg vb="0 0 200 200"><Pik pose="happy" /></Svg></div>{toast}</div>}
         </div>
@@ -259,10 +301,10 @@ export function DrawScreen({ onHome, onGallery, editId }: { onHome: () => void; 
         <button className="tool tcol" onClick={() => setPalette(true)} aria-label="BARVA" style={{ ['--sw' as string]: color }}>
           <span className="swatch-dot" />{I.palette}<span>BARVA</span>
         </button>
-        <button className="tool tbrush" onClick={() => setBrushes(true)} aria-label={`ČOPIČ: ${brushName}, ${SIZE_NAMES[size]}`}><BrushIcon b={brush} /><span>{brushName}</span></button>
+        <button className="tool tbrush" onClick={() => setBrushes(pageOf(brush))} aria-label={`ČOPIČ: ${brushName}, ${SIZE_NAMES[size]}`}><BrushIcon b={brush} /><span>{brushName}</span></button>
         <button className={`tool terase ${erase ? 'on' : ''}`} onClick={() => setErase((v) => !v)} aria-pressed={erase} aria-label="GUMA">{I.eraser}<span>GUMA</span></button>
         <button className="tool tundo" onClick={undo} disabled={!canUndo} aria-label="NAZAJ">{I.undo}<span>NAZAJ</span></button>
-        <button className="tool tnew" onClick={fresh} aria-label="NOV LIST">{I.fresh}<span>NOV LIST</span></button>
+        <button className="tool tnew" onClick={() => setSheets(true)} aria-label="NOV LIST">{I.fresh}<span>NOV LIST</span></button>
         <button className="tool tsave" onClick={save} aria-label="SHRANI">{I.save}<span>SHRANI</span></button>
       </div>
       {palette && (
@@ -276,17 +318,26 @@ export function DrawScreen({ onHome, onGallery, editId }: { onHome: () => void; 
           </div>
         </div>
       )}
-      {brushes && (
-        <div className="palette-wrap" onClick={() => setBrushes(false)} role="dialog" aria-label="IZBERI ČOPIČ">
+      {brushes !== null && (
+        <div className="palette-wrap" onClick={() => setBrushes(null)} role="dialog" aria-label={`IZBERI: ${PAGES[brushes].label}`}>
           <div className="palette brushes" onClick={(e) => e.stopPropagation()}>
-            {SIZES.map((_, i) => (
-              <button key={i} className={`tool bsize ${i === size ? 'on' : ''}`} onClick={() => { setSize(i); setBrushes(false); }} aria-pressed={i === size}>
+            {brushes === 0 && SIZES.map((_, i) => (
+              <button key={i} className={`tool bsize ${i === size ? 'on' : ''}`} onClick={() => { setSize(i); setBrushes(null); }} aria-pressed={i === size}>
                 <svg viewBox="0 0 40 40" width={34} height={34} aria-hidden="true"><circle cx={20} cy={20} r={[4, 8, 14][i]} fill="#fff" /></svg><span>{SIZE_NAMES[i]}</span>
               </button>
             ))}
-            {BRUSHES.map((b) => (
+            {PAGES[brushes].list.map((b) => (
               <button key={b.id} className={`tool bkind ${b.id === brush && !erase ? 'on' : ''}`} data-b={b.id} onClick={() => pickBrush(b.id)} aria-pressed={b.id === brush && !erase}><BrushIcon b={b.id} /><span>{b.label}</span></button>
             ))}
+            {brushes === 0 && <button className={`tool bmirror ${mirror > 1 ? 'on' : ''}`} data-m={mirror} onClick={() => setMirror(mirror === 1 ? 2 : mirror === 2 ? 6 : 1)} aria-pressed={mirror > 1}><MirrorIcon m={mirror} /><span>{MIRRORS[mirror]}</span></button>}
+            <button className="tool bpage" onClick={() => setBrushes(((brushes + 1) % 3) as Page)}><BrushIcon b={(['zvezda', 'oci', 'copic'] as const)[brushes]} /><span>{PAGES[(brushes + 1) % 3].label}</span></button>
+          </div>
+        </div>
+      )}
+      {sheets && (
+        <div className="palette-wrap" onClick={() => setSheets(false)} role="dialog" aria-label="IZBERI NOV LIST">
+          <div className="palette sheets" onClick={(e) => e.stopPropagation()}>
+            {SHEETS.map((s) => <button key={s.id} className="psheet" data-s={s.id} onClick={() => fresh(s.id)}><SheetThumb id={s.id} /><span>{s.label}</span></button>)}
           </div>
         </div>
       )}
@@ -297,10 +348,10 @@ export function DrawScreen({ onHome, onGallery, editId }: { onHome: () => void; 
               <button key={x.id} className={`tool ptab ${x.id === picker ? 'on' : ''}`} onClick={() => setPicker(x.id)} aria-pressed={x.id === picker}><span className="ptab-art"><Art id={x.art} /></span><span>{x.label}</span></button>
             ))}
             <button className="tool phelp" data-help={help} onClick={cycleHelp} aria-label={`POMOČ S ČRTAMI: ${HELP_NAMES[help]}`}>{I.trace}<span>POMOČ:<br />{HELP_NAMES[help]}</span></button>
-            <button className="tool prand" onClick={() => choose(pickIdea(idea))}>{I.dice}<span>PRESENETI</span></button>
             <button className="tool pclose" onClick={() => setPicker(null)}>{I.back}<span>ZAPRI</span></button>
           </div>
           <div className="pick-list" key={picker}>
+            <button className="pidea prand" onClick={() => { const own = IDEAS.flatMap((x, i) => (x.group === picker && i !== idea ? [i] : [])); choose(own[Math.floor(Math.random() * own.length)]); }}><span className="pidea-art"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x={5} y={5} width={30} height={30} rx={7} fill="#fff" />{[[14, 14], [26, 26], [26, 14], [14, 26], [20, 20]].map(([x, y]) => <circle key={x * 40 + y} cx={x} cy={y} r={2.8} fill="#7658BC" />)}</svg></span><span className="pidea-text">PRESENETI ME</span></button>
             {IDEAS.map((x, i) => x.group === picker && (
               <button key={x.text} className={`pidea ${i === idea ? 'on' : ''}`} onClick={() => choose(i)} aria-label={x.text}>
                 <span className="pidea-art">{x.art ? <Art id={x.art} /> : <Svg vb="0 0 200 200"><Pik pose="think" /></Svg>}</span><span className="pidea-text">{x.text}</span>
@@ -333,6 +384,9 @@ export function GalleryScreen({ onHome, onDraw, onEdit }: { onHome: () => void; 
   const [open, setOpen] = useState<string | null>(null);
   const [confirm, setConfirm] = useState(false);
   const [shown, setShown] = useState(PAGE);
+  const [show, setShow] = useState<'play' | 'stop' | null>(null); // risba čez cel zaslon
+  const [dir, setDir] = useState(0);
+  const from = useRef<number | null>(null);
   const urls = useRef<string[]>([]);
 
   const load = useCallback(async () => {
@@ -344,20 +398,56 @@ export function GalleryScreen({ onHome, onDraw, onEdit }: { onHome: () => void; 
   }, []);
   useEffect(() => { load(); const off = onGalleryChange((w) => { if (w === 'cloud') load(); }); return () => { off(); urls.current.forEach((u) => URL.revokeObjectURL(u)); }; }, [load]);
 
-  const sel = items?.find((d) => d.id === open);
+  const at = items?.findIndex((d) => d.id === open) ?? -1;
+  const sel = items?.[at], many = (items?.length ?? 0) > 1;
+  const step = useCallback((k: number) => {
+    if (!items?.length || at < 0) return;
+    setDir(k); setConfirm(false); setOpen(items[(at + k + items.length) % items.length].id);
+  }, [items, at]);
+  // predstavitev: naslednja risba po 4 sekundah
+  useEffect(() => { if (show !== 'play' || !many) return; const h = window.setTimeout(() => step(1), 4000); return () => window.clearTimeout(h); }, [show, many, step]);
+  const swipe = {
+    onPointerDown: (e: React.PointerEvent) => { from.current = e.clientX; },
+    onPointerUp: (e: React.PointerEvent) => {
+      const d = from.current === null ? 0 : e.clientX - from.current; from.current = null;
+      if (Math.abs(d) > 45) { if (many) step(d < 0 ? 1 : -1); } else if (!show) setShow('stop');
+    },
+    onPointerCancel: () => { from.current = null; },
+  };
+  const arrow = (k: 1 | -1) => <button className={`tool ${k > 0 ? 'gnext' : 'gprev'}`} disabled={!many} onClick={() => step(k)} aria-label={k > 0 ? 'NASLEDNJA RISBA' : 'PREJŠNJA RISBA'}><svg viewBox="0 0 40 40" width={34} height={34} aria-hidden="true"><path d={k > 0 ? 'M14 7 L27 20 L14 33' : 'M26 7 L13 20 L26 33'} fill="none" stroke="#fff" strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" /></svg></button>;
+  const playIcon = (on: boolean) => <svg viewBox="0 0 40 40" width={34} height={34} aria-hidden="true"><path d={on ? 'M10 7 H17 V33 H10Z M23 7 H30 V33 H23Z' : 'M11 6 L33 20 L11 34Z'} fill="#fff" /></svg>;
   if (sel) {
+    const pic = <img key={sel.id} className={dir > 0 ? 'from-r' : dir < 0 ? 'from-l' : ''} src={sel.url} alt={`RISBA: ${sel.idea}`} draggable={false} />;
+    if (show) {
+      return (
+        <div className="screen show" role="dialog" aria-label="PREDSTAVITEV RISB">
+          <div className="gal-big" {...swipe}>{pic}</div>
+          <div className="show-actions">
+            {arrow(-1)}
+            <button className="tool splay" disabled={!many} onClick={() => setShow(show === 'play' ? 'stop' : 'play')}>{playIcon(show === 'play')}<span>{show === 'play' ? 'USTAVI' : 'PREDVAJAJ'}</span></button>
+            {arrow(1)}
+            <button className="tool sclose" onClick={() => setShow(null)}>{I.back}<span>ZAPRI</span></button>
+          </div>
+        </div>
+      );
+    }
     return (
       <div className="screen gallery view">
-        <div className="band"><div className="band-title">MOJA RISBA</div></div>
-        <div className="gal-big"><img src={sel.url} alt={`RISBA: ${sel.idea}`} /></div>
+        <div className="band"><div className="band-title">RISBA {at + 1} OD {items!.length}</div></div>
+        <div className="gal-big" {...swipe}>{pic}</div>
         <div className="gal-actions">
-          <button className="tool gok" onClick={() => onEdit(sel.id)}>{I.undo}<span>NADALJUJ</span></button>
-          <button className="tool gback" onClick={() => { setOpen(null); setConfirm(false); }}>{I.gallery}<span>RISBE</span></button>
-          {!confirm
-            ? <button className="tool gdel" onClick={() => setConfirm(true)}>IZBRIŠI</button>
-            : <>
+          {confirm
+            ? <>
                 <button className="tool gdel yes" onClick={async () => { await removeDrawing(sel.id); setConfirm(false); setOpen(null); load(); }}>DA, IZBRIŠI</button>
                 <button className="tool gno" onClick={() => setConfirm(false)}>NE</button>
+              </>
+            : <>
+                {arrow(-1)}
+                <button className="tool splay" disabled={!many} onClick={() => setShow('play')}>{playIcon(false)}<span>PREDVAJAJ</span></button>
+                {arrow(1)}
+                <button className="tool gok" onClick={() => onEdit(sel.id)}>{I.trace}<span>NADALJUJ</span></button>
+                <button className="tool gback" onClick={() => setOpen(null)}>{I.gallery}<span>RISBE</span></button>
+                <button className="tool gdel" onClick={() => setConfirm(true)}>{I.back}<span>IZBRIŠI</span></button>
               </>}
         </div>
         <HomeButton onHome={onHome} />
@@ -374,7 +464,7 @@ export function GalleryScreen({ onHome, onDraw, onEdit }: { onHome: () => void; 
         {items && items.length > 0 && (
           <div className="gal-grid">
             {items.slice(0, shown).map((d) => (
-              <button key={d.id} className="gal-item" onClick={() => setOpen(d.id)} aria-label={`RISBA: ${d.idea}`}><img src={d.url} alt="" loading="lazy" decoding="async" /></button>
+              <button key={d.id} className="gal-item" onClick={() => { setDir(0); setOpen(d.id); }} aria-label={`RISBA: ${d.idea}`}><img src={d.url} alt="" loading="lazy" decoding="async" /></button>
             ))}
             {items.length > shown && <button className="tool gmore" onClick={() => setShown((n) => n + PAGE)}>POKAŽI VEČ</button>}
           </div>
