@@ -23,6 +23,8 @@ Notranjih meritev tu ni: bereta se samo zunanja temperatura in vlaga, dež in ve
 import re
 from datetime import datetime, timedelta, timezone
 
+import sneg_napoved
+
 H24_START = "<!-- WX-24H:START (auto: tools/inject_current_weather.py) -->"
 H24_END = "<!-- WX-24H:END -->"
 CMP_START = "<!-- WX-CMP:START (auto: tools/inject_forecast.py) -->"
@@ -313,12 +315,13 @@ def _hours(om, lo, hi):
     """Urne vrednosti z lo < žig <= hi. Padavine z žigom T veljajo za uro pred T."""
     h = om["hourly"]
     snow = h.get("snowfall") or [None] * len(h["time"])
+    code = h.get("weather_code") or [None] * len(h["time"])
     out = []
     for i, iso in enumerate(h["time"]):
         t = datetime.fromisoformat(iso)
         if lo < t <= hi and h["temperature_2m"][i] is not None:
             out.append({"h": t, "t": h["temperature_2m"][i], "p": h["precipitation"][i] or 0,
-                        "pop": h["precipitation_probability"][i] or 0, "snow": snow[i] or 0})
+                        "pop": h["precipitation_probability"][i] or 0, "snow": snow[i] or 0, "c": code[i]})
     return out
 
 
@@ -335,7 +338,17 @@ def _rain_text(rows):
     snow = sum(r["snow"] for r in rows)
     if snow >= 0.5:
         txt += f" (od tega približno {_num(snow, 0) if snow >= 1.5 else '1'} cm snega)"
+    else:
+        sn = _sneg(rows)
+        if sn:
+            txt += f" (od tega verjetno {sneg_napoved.razpon(sn)} snega)"
     return txt
+
+
+def _sneg(rows):
+    """Verjeten sneg, ki ga model šteje za dež (sneg_napoved.py); None, če ga ni ali ga ima že model."""
+    sn = sneg_napoved.oceni([(r["h"], r["t"], r["p"], r["c"]) for r in rows if r["c"] is not None])
+    return sn if sn and sn["likely"] and sum(r["snow"] for r in rows) < 0.5 else None
 
 
 def build_sum(om, kraj, base, now):
@@ -407,7 +420,7 @@ def build_okr(om, now):
     c = ' style="padding:.5rem .4rem;font-size:.85rem;width:auto"'   # brez drsnika pri 360 px
     trs = "".join(
         f"<tr><th{c}>{name(d)}</th><td{c}>{_num(min(r['t'] for r in h), 0)} do {_num(max(r['t'] for r in h), 0)} °C</td>"
-        f"<td{c}>{_num(sum(r['p'] for r in h))} mm</td><td{c}>{_num(sum(r['snow'] for r in h), 0)} cm</td></tr>" for d, h in days)
+        f"<td{c}>{_num(sum(r['p'] for r in h))} mm</td><td{c}>{sneg_napoved.razpon(_sneg(h)) if _sneg(h) else _num(sum(r['snow'] for r in h), 0) + ' cm'}</td></tr>" for d, h in days)
     d, h = next(x for x in days if x[0] > first)
     snow = sum(r["snow"] for r in h)
     lead = (f"<strong>Na Okrešlju ({OKR_ELEV} m) bo {'jutri' if (d - first).days == 1 else name(d).lower()} od {_num(min(r['t'] for r in h), 0)} do "

@@ -50,6 +50,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kraji_okvir as KO  # noqa: E402
+import sneg_napoved as SN  # noqa: E402
 import town_blocks  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -119,7 +120,7 @@ def fetch_open_meteo(lat=LAT, lon=LON, elevation=None):
         "latitude": lat, "longitude": lon,
         "daily": ("temperature_2m_max,temperature_2m_min,precipitation_sum,"
                   "precipitation_probability_max,wind_speed_10m_max,weather_code"),
-        "hourly": "temperature_2m,precipitation,precipitation_probability,wind_speed_10m,snowfall",
+        "hourly": "temperature_2m,precipitation,precipitation_probability,wind_speed_10m,snowfall,weather_code",
         "timezone": "Europe/Ljubljana",
         "forecast_days": 7,
         **({"elevation": elevation} if elevation is not None else {}),
@@ -160,7 +161,22 @@ def load_mos():
     return by_date, label
 
 
-def build_fc7_station(om, mos, mos_label):
+ARSO_URL = "https://api.meteorec.si/arso-forecast"
+
+
+def fetch_arso():
+    """({datum: dan}, kraj) uradne napovedi za dolino (Ljubno); ob napaki prazno: sneg ostane naša ocena brez ARSO."""
+    try:
+        req = urllib.request.Request(ARSO_URL, headers={"User-Agent": "meteorec-inject-forecast/1.0", "Accept": "application/json"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            j = json.load(r)
+        return {x["valid_date"]: x for x in j.get("days") or [] if x.get("valid_date")}, (j.get("location") or {}).get("title") or ""
+    except Exception as e:
+        print(f"ARSO napoved ni dosegljiva ({e}); sneg brez nje.", file=sys.stderr)
+        return {}, ""
+
+
+def build_fc7_station(om, mos, mos_label, arso=None, kraj_arso=""):
     """7-dnevna tabela za postajo. MTR ima svoj stolpec in se z Open-Meteo ne zliva."""
     d = om["daily"]
     rows = []
@@ -186,7 +202,7 @@ def build_fc7_station(om, mos, mos_label):
                 if have_mos else
                 f"{mos_label} za te dni trenutno nima napovedi, zato je stolpec prazen.")
 
-    graf = KO.graf_dni(om, _zdaj(), mos)
+    graf = KO.graf_dni(om, _zdaj(), mos, arso) + KO.sneg_odstavek(om, _zdaj(), arso, kraj_arso)
 
     return (f'{FC7_START}\n'
             f'  <h2 id="napoved">Napoved za Rečico ob Savinji, 7 dni</h2>\n'
@@ -203,7 +219,7 @@ def build_fc7_station(om, mos, mos_label):
             f'  {FC7_END}')
 
 
-def build_fc7_town(om, town, subject=None):
+def build_fc7_town(om, town, subject=None, arso=None, kraj_arso=""):
     """7-dnevna tabela za vaško stran — samo Open-Meteo, za koordinate kraja
     samega (ne postaje), zato brez MTR stolpca (glej opombo na vrhu datoteke)."""
     d = om["daily"]
@@ -217,7 +233,7 @@ def build_fc7_town(om, town, subject=None):
             f"<td>{num(pop, 0) if pop is not None else '—'} %</td>"
             f"<td>{num(d['wind_speed_10m_max'][i], 0)}</td></tr>")
 
-    graf = KO.graf_dni(om, _zdaj())
+    graf = KO.graf_dni(om, _zdaj(), None, arso) + KO.sneg_odstavek(om, _zdaj(), arso, kraj_arso)
 
     return (f'{FC7_START}\n'
             f'  <h2 id="napoved">Napoved, {town} — 7 dni</h2>\n'
@@ -257,10 +273,14 @@ def build_fch(om, heading, caption_tail, pod_grafom="Napoved Open-Meteo za nasle
             f"<td>{num(h['wind_speed_10m'][i], 0)}</td></tr>")
 
     ure = [(datetime.fromisoformat(h["time"][i]), h["temperature_2m"][i], h["precipitation"][i]) for i in idx[:25] if h["temperature_2m"][i] is not None]
+    kode = h.get("weather_code") or [None] * len(h["time"])
+    vidne = [i for i in idx[:25] if h["temperature_2m"][i] is not None]
+    sneg = {k for k, i in enumerate(vidne) if SN.ura_sneg(kode[i], h["precipitation"][i], h["temperature_2m"][i])}
     aria = ("Napoved temperature po urah: " + ", ".join(f"ob {t.hour}. uri {town_blocks._num(v, 0)} °C" for t, v, _ in ure[::3])
-            + f"; padavin skupaj {num(sum(p or 0 for *_, p in ure))} mm")
+            + f"; padavin skupaj {num(sum(p or 0 for *_, p in ure))} mm"
+            + (f", od tega verjetno kot sneg {num(sum(ure[k][2] for k in sneg))} mm" if sneg else ""))
     return (f'{FCH_START}\n'
-            f'  <h2 id="po-urah">{heading}</h2>\n  {KO.graf_ur(ure, aria)}\n  <p class="ok-pj">{pod_grafom}</p>\n'
+            f'  <h2 id="po-urah">{heading}</h2>\n  {KO.graf_ur(ure, aria, sneg=sneg)}\n  <p class="ok-pj">{pod_grafom}</p>\n'
             f'  <details class="ok-tab"><summary>Tabela po urah: verjetnost padavin in veter</summary>\n'
             f'  <div class="table-scroll" tabindex="0">\n'
             f'  <table class="data-table">\n'
@@ -277,7 +297,7 @@ def replace_block(html, start, end, block):
                   html, flags=re.S)
 
 
-def inject_page(page_path, fc7_html, fch_html, om=None, mos=None):
+def inject_page(page_path, fc7_html, fch_html, om=None, mos=None, arso=None):
     """Vbrizga oba bloka v eno stran. Vrne 'ok' | 'no-markers' | 'unchanged' | 'updated'."""
     if not os.path.exists(page_path):
         print(f"ERROR: {page_path} ne obstaja.", file=sys.stderr)
@@ -295,7 +315,7 @@ def inject_page(page_path, fc7_html, fch_html, om=None, mos=None):
     new = replace_block(html, FC7_START, FC7_END, fc7_html)
     new = replace_block(new, FCH_START, FCH_END, fch_html)
     if om:
-        new = KO.napolni_model(new, om, _zdaj(), mos)
+        new = KO.napolni_model(new, om, _zdaj(), mos, arso)
     if new == html:
         print(f"{page_path}: napoved brez sprememb.")
         return "unchanged"
@@ -362,26 +382,27 @@ def main():
     exit_code = 0
 
     # ── Postaja: nespremenjeno vedenje (MTR stolpec, lastne koordinate) ──
+    arso, kraj_arso = fetch_arso()
     station_om = om = fetch_open_meteo(LAT, LON)
     if om is not None:
         # Pregled doline dobi isto Open-Meteo napoved za dno doline (postajne koordinate).
-        hub_fc7 = build_fc7_town(om, HUB_NAME, "dno doline pri Rečici ob Savinji")
+        hub_fc7 = build_fc7_town(om, HUB_NAME, "dno doline pri Rečici ob Savinji", arso, kraj_arso)
         hub_fch = build_fch(om, f"Vreme po urah, {HUB_NAME}",
                             "Za dno doline pri Rečici ob Savinji (koordinate postaje IREICA1), "
                             "modelska ocena, ne meritev.")
         if dry:
             print(f"--dry-run: {HUB_PAGE} bi se posodobil.")
-        elif inject_page(HUB_PAGE, hub_fc7, hub_fch, om) == "no-markers":
+        elif inject_page(HUB_PAGE, hub_fc7, hub_fch, om, None, arso) == "no-markers":
             exit_code = 1
         mos, mos_label = load_mos()
-        fc7 = build_fc7_station(om, mos, mos_label)
+        fc7 = build_fc7_station(om, mos, mos_label, arso, kraj_arso)
         fch = build_fch(om, "Vreme po urah za Rečico ob Savinji",
                          'Podrobnejši urni prikaz je na <a href="/">naslovni strani</a>.',
                          "Napoved Open-Meteo za naslednjih 24 ur, brez popravka MTR za dno doline, zato se lahko od napovedi po dnevih razlikuje.")
         if dry:
             print(f"--dry-run: {STATION_PAGE} bi se posodobil.")
         else:
-            if inject_page(STATION_PAGE, fc7, fch, om, mos) == "no-markers":
+            if inject_page(STATION_PAGE, fc7, fch, om, mos, arso) == "no-markers":
                 exit_code = 1
     # Nedosegljiv Open-Meteo za postajo ni napaka — pusti staro napoved (glej docstring).
 
@@ -395,13 +416,13 @@ def main():
         if om is None:
             continue
         town_oms[slug] = om
-        fc7 = build_fc7_town(om, town)
+        fc7 = build_fc7_town(om, town, None, arso, kraj_arso)
         fch = build_fch(om, f"Vreme po urah, {town}",
                          f'Za koordinate kraja {town}, ne za postajo IREICA1.')
         if dry:
             print(f"--dry-run: {page_path} bi se posodobil.")
             continue
-        if inject_page(page_path, fc7, fch, om) == "no-markers":
+        if inject_page(page_path, fc7, fch, om, None, arso) == "no-markers":
             exit_code = 1
 
     if not dry:

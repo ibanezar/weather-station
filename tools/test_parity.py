@@ -74,6 +74,34 @@ def test(fn):
 
 # ── FWI: app.js ↔ meteogasilec/gasilec.js ↔ tools/gasilec_model.py ───────────
 @test
+def sneg_v_obetih():
+    """Ocena snega na naslovnici (app.js) in krajevnih straneh (sneg_napoved.py): isti dan mora povsod pisati isto."""
+    from datetime import datetime
+    import sneg_napoved as SN
+    rnd = random.Random(11)
+    iso, dni = "2027-01-02", []
+    for _ in range(400):
+        t0, korak = rnd.uniform(-2, 7), rnd.uniform(-.5, .3)
+        ure = [(h, round(t0 + korak * h, 1), rnd.choice([0, 0, round(rnd.uniform(.1, 6), 1)]),
+                rnd.choice([3, 61, 61, 63, 63, 65, 80, 81, 66, 73] if rnd.random() < .5 else [61, 63, 80])) for h in range(24)]
+        dni.append((ure, rnd.choice([3, 61, 63, 73, 80, 95, 66]), rnd.choice([None, {"shortFcst_sl": "sneženje"}, {"shortFcst_sl": "plohe"}])))
+    calls = []
+    for ure, kod, arso in dni:
+        h = {"time": [f"{iso}T{u[0]:02d}:00" for u in ure], "temperature_2m": [u[1] for u in ure],
+             "precipitation": [u[2] for u in ure], "weather_code": [u[3] for u in ure]}
+        calls.append({"expr": f"(()=>{{const h={json.dumps(h)},s=cuSnow('{iso}',h,null,{json.dumps(arso)}),o=cuDaySky({kod},s);"
+                              "return [s&&[s.lo,s.hi,s.likely,s.when],o.snow?(o.txt.includes('nato')?o.txt.toLowerCase():'sneg'):'',"
+                              "h.time.map((_,k)=>CU_SNOW_CODES.includes(cuHourCode(h.weather_code[k],h.precipitation[k],h.temperature_2m[k]))&&h.precipitation[k]>0)]})()"})
+    res = js("app.js", ["cuSnow", "arsoSnowText", "cuDaySky", "cuHourCode", "CU_RAIN_TO_SNOW", "CU_SNOW_MAX_C", "CU_SNOW_LIKELY_C", "CU_SNOW_MIN_MM",
+                        "CU_SNOW_CODES", "CU_ICE_CODES"], calls, prelude="const _wmoCat=c=>''+c,_wmoImg=_wmoCat,_wmoTxt=_wmoCat;")
+    for (ure, kod, arso), r in zip(dni, res):
+        sn = SN.oceni([(datetime(2027, 1, 2, u[0]), *u[1:]) for u in ure], arso)
+        check(r[0] == (sn and [sn["lo"], sn["hi"], sn["likely"], sn["when"]]), "sneg: razpon in del dneva", f"{r[0]} {sn}")
+        check(r[1] == SN.opis(kod, sn), "sneg: opis dneva", f"{r[1]} {SN.opis(kod, sn)}")
+        check(r[2] == [SN.ura_sneg(u[3], u[2], u[1]) for u in ure], "sneg: ure")
+
+
+@test
 def fwi():
     """Tri kopije kanadskega FWI (glej opombo na vrhu gasilec_model.py)."""
     import gasilec_model as gm

@@ -243,6 +243,38 @@ check("graf dni: dve risbi z opisom, brez MTR legende", gd.count("<svg") == 2 an
 check("graf dni: MTR z legendo", "MTR, naš model za Rečico" in KO.graf_dni(_omv(), n10, {"2026-12-22": {"tmax": 5.0, "tmin": -4.0}}))
 check("grafi: pravi minus in vejica", not re.search(r">-\d|\d\.\d+(?:°| mm)", re.sub(r"\d+\. \d+\.", "", gd + KO.graf_ur([(n10 + _dt.timedelta(hours=i), -2.5 + i, 0.2) for i in range(12)], "x", 1))))
 
+# 9b) Sneg ob ledišču, ki ga model šteje za dež (sneg_napoved.py; enako kot na naslovnici)
+def _oms():
+    """Jutri (23. 12.) do 15. ure 12 mm dežja pri 5 °C, zvečer 12 mm pri 1,2 °C; model snega nima."""
+    om = _omv()
+    h = om["hourly"]
+    h["weather_code"] = [3] * len(h["time"])
+    for i, iso in enumerate(h["time"]):
+        ura = int(iso[11:13])
+        if iso.startswith("2026-12-23") and 10 <= ura:
+            h["precipitation"][i], h["weather_code"][i] = (2.0, 61) if ura < 16 else (1.5, 63)
+            h["temperature_2m"][i] = 5.0 if ura < 16 else 1.2
+        elif iso.startswith("2026-12-23"):
+            h["precipitation"][i] = 0.0
+    om["daily"]["weather_code"][1] = 80
+    return om
+
+
+ARSO = {"2026-12-23": {"shortFcst_sl": "sneženje"}, "2026-12-24": {"shortFcst_sl": "snežne plohe"}}
+sm = KO.napolni_model(_vrh("model", ""), _oms(), n10, None, ARSO)
+check("sneg: stavek na vrhu", "dež, nato verjetno sneg med 9. in 23. uro" in sm, sm)
+check("sneg: ploščica jutri", "sneg 3–10\u00a0cm" in sm, sm)
+gs = KO.graf_dni(_oms(), n10, None, ARSO)
+check("sneg: graf pove vrstni red in nariše svojo ikono", "dež, nato sneg od" in gs and gs.count(KO.DEZ_SNEG) == 2)
+os_ = KO.sneg_odstavek(_oms(), n10, ARSO, "Ljubno ob Savinji")
+check("sneg: odstavek loči našo oceno in ARSO", "sre. 23. 12. popoldne 3–10\u00a0cm" in os_ and "naša ocena" in os_
+      and "ARSO</b> (Ljubno ob Savinji) napoveduje sneg: sre. 23. 12., čet. 24. 12." in os_, os_)
+check("sneg: brez snega ni odstavka", KO.sneg_odstavek(_omv(), n10) == "" and "sneg" not in KO.napolni_model(_vrh("model", ""), _omv(), n10))
+check("sneg: povzetek v stavkih", "od tega verjetno 3–10\u00a0cm snega" in TB.build_sum(_oms(), "v Lučah", None, n10))
+fh_ = KO.graf_ur([(n10 + _dt.timedelta(hours=i), 1.0, 1.0) for i in range(6)], "x", sneg={2, 3})
+check("sneg: graf po urah ima svojo barvo in legendo", fh_.count('fill="var(--cyan)"') == 4 and "verjetno sneg" in fh_)
+check("sneg: toplo ali zmrzujoč dež ni sneg", IF.SN.oceni([(n10, 2.1, 9, 63)]) is None and IF.SN.oceni([(n10, -1, 9, 66)]) is None)
+
 # 10) Ura injektorja je ljubljanska tudi na strežniku v UTC (prej se je napoved po urah začela uro ali dve prezgodaj).
 _pas = os.environ.get("TZ")
 os.environ["TZ"] = "UTC"

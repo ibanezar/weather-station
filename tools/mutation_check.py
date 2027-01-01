@@ -72,6 +72,8 @@ MUTACIJE = [
     ("vodostaj: stavek na vrhu (reka.js)", "vodostaj-savinje/reka.js", "'tretjim, najvišjim'", "'tretjim'"),
     ("vodostaj: vrstni red po toku (reka.js)", "vodostaj-savinje/reka.js", "p.lat >= 46.225 ? p.lon", "p.lat >= 46.0 ? p.lon"),
     ("kraji: prag razdalje za izmerjeno", "tools/kraji_okvir.py", "NAJDLJE_KM = 5 ", "NAJDLJE_KM = 8 ", "test_town_pages.py"),
+    ("kraji: prag snega po urah", "tools/sneg_napoved.py", "MAX_C, LIKELY_C, MIN_MM = 2, 1.6, 1", "MAX_C, LIKELY_C, MIN_MM = 2, 1.2, 1", "test_parity.py"),
+    ("kraji: zmrzujoč dež ni sneg", "tools/sneg_napoved.py", " or c in ICE_CODES:", ":", "test_town_pages.py"),
     ("kraji: stavek od 15. ure", "tools/kraji_okvir.py", "now.hour < VECER_H and", "now.hour <= VECER_H and", "test_town_pages.py"),
     ("kraji: meritev na daljni strani", "tools/kraji_okvir.py", 'if not s or s[0] != "postaja":', "if not s:", "test_town_pages.py"),
     ("kraji: napoved prepiše meritev", "tools/kraji_okvir.py", 'if stanje == "izmerjeno":', 'if stanje == "x":', "test_town_pages.py"),
