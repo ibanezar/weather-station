@@ -16,7 +16,8 @@ import re
 from datetime import datetime, timedelta
 
 import okvir as ok
-from town_blocks import SNOW_T, WET_H, WET_SUM, _hours, _num, replace_block
+import sneg_napoved as SN
+from town_blocks import SNOW_T, WET_H, WET_SUM, _hours, _num, _sneg, replace_block
 
 VRH_START, VRH_END = "<!-- WX-VRH:START (auto: inject_current_weather.py, inject_forecast.py) -->", "<!-- WX-VRH:END -->"
 ODG_START, ODG_END = "<!-- WX-ODG:START (auto: tools/inject_forecast.py) -->", "<!-- WX-ODG:END -->"
@@ -101,6 +102,9 @@ def _dez(rows):
     a, b = (wet[0] - timedelta(hours=1)).hour, wet[-1].hour or 24
     sneg = sum(r["snow"] for r in rows)
     kaj = "sneg" if sneg >= 0.5 and max(r["t"] for r in rows if r["p"] >= WET_H) <= SNOW_T else "sneg in dež" if sneg >= 0.5 else "dež"
+    sn = _sneg(rows)
+    if sn:                                  # model šteje za dež, pri tej temperaturi pa verjetno sneži
+        kaj = {"sneg": "verjetno sneg", "dež, nato sneg": "dež, nato verjetno sneg", "sneg, nato dež": "verjetno sneg, nato dež"}.get(SN.opis(61, sn), kaj)
     return f"{kaj} med {a}. in {b}. uro"
 
 
@@ -157,7 +161,7 @@ def ploscice_izmerjene(obs, dez):
     ])
 
 
-def ploscice_model(om, now):
+def ploscice_model(om, now, arso=None):
     d = om["daily"]
     try:
         i = d["time"].index(now.strftime("%Y-%m-%d"))
@@ -168,10 +172,14 @@ def ploscice_model(om, now):
     a, b = dan
     raz = lambda x: f"{_cel(x['lo'])} do {_cel(x['hi'])}"  # noqa: E731
     pop = lambda x: f", verjetnost {_cel(x['pop'])}\u00a0%" if x["pop"] is not None else ""  # noqa: E731
+    sneg = []
+    for j in (i, i + 1):
+        sn = sneg_dne(om, d["time"][j], now, arso)
+        sneg.append(f", sneg {SN.razpon(sn)}" if sn and sn["likely"] else "")
     return _plo([
         ok.ploscica("thermometer", "--amber", "Danes", raz(a), "°C", "napoved za cel dan"),
-        ok.ploscica("cloud-rain", "--blue", "Padavine danes", _num(a["p"]), "mm", "napoved za cel dan" + pop(a)),
-        ok.ploscica("calendar", "--amber", "Jutri", raz(b), "°C", f"napoved; padavine {_num(b['p'])}\u00a0mm{pop(b)}"),
+        ok.ploscica("cloud-rain", "--blue", "Padavine danes", _num(a["p"]), "mm", "napoved za cel dan" + pop(a) + sneg[0]),
+        ok.ploscica("calendar", "--amber", "Jutri", raz(b), "°C", f"napoved; padavine {_num(b['p'])}\u00a0mm{pop(b)}{sneg[1]}"),
         ok.ploscica("wind", "--green", "Veter danes", _cel(a["v"]), "km/h", "najmočnejši po napovedi (brez sunkov)"),
     ])
 
@@ -194,7 +202,7 @@ def _t(x, y, s, m=False, sidro="middle"):
     return f'<text{" class=\"m\"" if m else ""} x="{x:.1f}" y="{y:.1f}" text-anchor="{sidro}">{s}</text>'
 
 
-def _graf_ur(w, razred, ure, aria, dec):
+def _graf_ur(w, razred, ure, aria, dec, sneg=()):
     """Črta temperature z oznako na vsake 3 ure, pod njo stolpci padavin (samo, če so)."""
     moker = any((p or 0) > 0 for _, _, p in ure)
     T, D = 118, 46 if moker else 0
@@ -212,7 +220,7 @@ def _graf_ur(w, razred, ure, aria, dec):
         for i, (_, _, mm) in enumerate(ure):
             if mm:
                 v = max((D - 18) * mm / top, 1.5)
-                p.append(f'<rect x="{x(i) - sir / 2:.1f}" y="{T + D - v:.1f}" width="{sir:.1f}" height="{v:.1f}" rx="2" fill="var(--blue)"/>')
+                p.append(f'<rect x="{x(i) - sir / 2:.1f}" y="{T + D - v:.1f}" width="{sir:.1f}" height="{v:.1f}" rx="2" fill="var({"--cyan" if i in sneg else "--blue"})"/>')
                 if mm == top and not zapisan:
                     zapisan = True
                     p.append(_t(min(max(x(i), 26), w - 26), T + D - v - 4, f"{_num(mm)}\u00a0mm", True))
@@ -224,12 +232,21 @@ def _graf_ur(w, razred, ure, aria, dec):
     return _svg(w, h, razred, aria, "".join(p))
 
 
-def graf_ur(ure, aria, dec=0):
-    """`ure`: [(datetime, °C, mm ali None)] po vrsti."""
-    return _dve(_graf_ur, ure, aria, dec)
+def graf_ur(ure, aria, dec=0, sneg=()):
+    """`ure`: [(datetime, °C, mm ali None)] po vrsti; `sneg`: zaporedne številke ur, ki jih štejemo za sneg (svoja barva in legenda)."""
+    legenda = ('<p class="ok-leg"><span><i style="--c:var(--cyan)"></i>verjetno sneg (mm vode)</span><span><i style="--c:var(--blue)"></i>dež</span></p>' if sneg else "")
+    return _dve(_graf_ur, ure, aria, dec, sneg) + legenda
+
+
+# oblak s kapljami in zrni (Lucide cloud-hail): dež, nato sneg
+DEZ_SNEG = ('<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v2"/><path d="M8 14v2"/><path d="M12 16v2"/>'
+            '<path d="M16 20h.01"/><path d="M8 20h.01"/><path d="M12 22h.01"/>')
 
 
 def _ikona(kod, x, y, v=22):
+    if kod == "mes":
+        return (f'<g transform="translate({x - v / 2:.1f} {y:.1f}) scale({v / 24:.3f})" fill="none" stroke="var(--cyan)" stroke-width="2" '
+                f'stroke-linecap="round" stroke-linejoin="round">{DEZ_SNEG}</g>')
     for kode, ime, _ in WMO:
         if kod in kode:
             ok.ikona(ime)
@@ -268,23 +285,51 @@ def _graf_dni(w, razred, dni, aria):
     return _svg(w, h, razred, aria, "".join(p))
 
 
-def graf_dni(om, now, mos=None):
+def graf_dni(om, now, mos=None, arso=None):
     d, dni = om["daily"], []
     kode = d.get("weather_code") or [None] * len(d["time"])
     for i, iso in enumerate(d["time"]):
         if None in (d["temperature_2m_max"][i], d["temperature_2m_min"][i]):
             continue
         m = (mos or {}).get(iso) or {}
+        o = SN.opis(kode[i], sneg_dne(om, iso, now, arso))
         dni.append({"dt": datetime.fromisoformat(iso), "danes": iso == now.strftime("%Y-%m-%d"), "hi": d["temperature_2m_max"][i], "lo": d["temperature_2m_min"][i],
-                    "p": d["precipitation_sum"][i] or 0, "pop": d["precipitation_probability_max"][i], "wmo": kode[i], "mhi": m.get("tmax"), "mlo": m.get("tmin")})
+                    "p": d["precipitation_sum"][i] or 0, "pop": d["precipitation_probability_max"][i], "wmo": "mes" if "nato" in o else 73 if o else kode[i], "opis": o, "mhi": m.get("tmax"), "mlo": m.get("tmin")})
     if len(dni) < 2:
         return ""
     ime = {k: b for kk, _, b in WMO for k in kk}
     aria = "Napoved po dnevih: " + "; ".join(
-        f"{DNEVI[x['dt'].weekday()]} {_dat(x['dt'])} {ime.get(x['wmo'], '')} od {_cel(x['lo'])} do {_cel(x['hi'])} °C, {_num(x['p'])} mm".replace("  ", " ") for x in dni)
+        f"{DNEVI[x['dt'].weekday()]} {_dat(x['dt'])} {x['opis'] or ime.get(x['wmo'], '')} od {_cel(x['lo'])} do {_cel(x['hi'])} °C, {_num(x['p'])} mm".replace("  ", " ") for x in dni)
     legenda = ('<p class="ok-leg"><span><i style="--c:var(--green)"></i>MTR, naš model za Rečico (številke za dneve, ki jih pokriva)</span><span><i style="--c:var(--amber)"></i>Open-Meteo</span></p>'
                if any(x["mhi"] is not None for x in dni) else "")
     return _dve(_graf_dni, dni, aria) + legenda
+
+
+def sneg_dne(om, iso, now, arso=None):
+    """Ocena snega za dan; pretekle ure današnjega dne ne štejejo."""
+    return SN.dan(om, iso, (arso or {}).get(iso), now.strftime("%Y-%m-%dT%H:00") if iso == now.strftime("%Y-%m-%d") else None)
+
+
+def sneg_odstavek(om, now, arso=None, kraj_arso=""):
+    """Pod grafom po dnevih: koliko snega in kdaj (naša ocena), ločeno pa dnevi, ko ga napoveduje ARSO. »«, če snega ni."""
+    nase, po_arso = [], []
+    for iso in om["daily"]["time"]:
+        if iso < now.strftime("%Y-%m-%d"):
+            continue
+        dt, sn = datetime.fromisoformat(iso), sneg_dne(om, iso, now, arso)
+        ime = f"{DNEVI[dt.weekday()]}. {_dat(dt)}"
+        if sn:
+            nase.append(f"{ime} {sn['when'] + ' ' if sn['when'] else ''}{'' if sn['likely'] else 'možen, '}{SN.razpon(sn)}")
+        if SN.arso_sneg((arso or {}).get(iso)):
+            po_arso.append(ime)
+    p = ""
+    if nase:
+        p += ("<b>Sneg:</b> " + "; ".join(nase) + ". To je naša ocena iz padavin in temperature po urah: ob ledišču model še piše dež, čeprav lahko že sneži. "
+              "Zgornja številka velja, če ves čas sneži in se sneg prime.")
+    if po_arso:
+        p += (" " if p else "") + f"<b>ARSO</b>{f' ({kraj_arso})' if kraj_arso else ''} napoveduje sneg: {', '.join(po_arso)}"
+        p += "" if p.endswith(".") else "."
+    return f'<p class="ok-pj">{p}</p>' if p else ""
 
 
 def tabela(povzetek, html):
@@ -292,7 +337,7 @@ def tabela(povzetek, html):
     return f'<details class="ok-tab"><summary>{povzetek}</summary>\n{html}\n  </details>'
 
 
-def napolni_model(html, om, now, mos=None):
+def napolni_model(html, om, now, mos=None, arso=None):
     """Vrh, stavek in ploščice iz napovedi; izmerjenih vrednosti ne prepiše."""
     s = stanje_vrha(html)
     if not s:
@@ -304,7 +349,7 @@ def napolni_model(html, om, now, mos=None):
         m = re.search(r'data-stanje="izmerjeno"><div class="ok-velika">([−\d,]+)', html)
         izm = float(m.group(1).replace("−", "-").replace(",", ".")) if m else None
     else:
-        for a, b, blok in ((VRH_START, VRH_END, vrh_model(vir, kje, om, now)), (PLO_START, PLO_END, ploscice_model(om, now))):
+        for a, b, blok in ((VRH_START, VRH_END, vrh_model(vir, kje, om, now)), (PLO_START, PLO_END, ploscice_model(om, now, arso))):
             html = replace_block(html, a, b, blok) if blok else html
     odg = odgovor(om, now, {k: v.get("tmax") for k, v in (mos or {}).items()}, izm)
     return replace_block(html, ODG_START, ODG_END, odg) if odg else html
