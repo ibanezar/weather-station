@@ -825,6 +825,13 @@
     <image:image><image:loc>https://meteorec.si/og/poplave-2023.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://meteorec.si/blog/vremenski-povzetek-december-2026.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://meteorec.si/og/vremenski-povzetek-december-2026.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://meteorec.si/blog/koliko-snega-do-nedelje-1231.html</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>

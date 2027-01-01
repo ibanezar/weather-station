@@ -5,8 +5,18 @@
     <link>https://meteorec.si/blog/</link>
     <description>Vremenski povzetki, rekordi in analize iz Rečice ob Savinji (postaja IREICA1).</description>
     <language>sl</language>
-    <lastBuildDate>Fri, 01 Jan 2027 09:27:20 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 10:28:09 +0000</lastBuildDate>
     <atom:link href="https://meteorec.si/blog/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Vremenski povzetek — december 2026</title>
+      <link>https://meteorec.si/blog/vremenski-povzetek-december-2026.html</link>
+      <guid isPermaLink="true">https://meteorec.si/blog/vremenski-povzetek-december-2026.html</guid>
+      <pubDate>Fri, 01 Jan 2027 08:00:00 +0000</pubDate>
+      <description>Povprečno 2,1 °C (0,5 °C nad dolgoletnim povprečjem) in 60,7 mm padavin.</description>
+      <category>povzetek</category>
+      <category>december</category>
+      <category>2026</category>
+    </item>
     <item>
       <title>Najprej močan veter, nato sneg: kaj čaka našo dolino</title>
       <link>https://meteorec.si/blog/koliko-snega-do-nedelje-1231.html</link>
