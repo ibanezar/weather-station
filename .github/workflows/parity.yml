@@ -72,6 +72,9 @@ on:
       - 'zivi-relief/**'
       - 'radar-3d/**'
       - '404.html'
+      - 'nevihte/opozorila.js'
+      - '.github/workflows/monthly-post.yml'
+      - '.github/workflows/storm-watch.yml'
       - '.github/workflows/parity.yml'
   push:
     branches: [main]
@@ -129,6 +132,9 @@ on:
       - 'tools/**'
       - 'zivi-relief/**'
       - 'radar-3d/**'
+      - 'nevihte/opozorila.js'
+      - '.github/workflows/monthly-post.yml'
+      - '.github/workflows/storm-watch.yml'
       - '.github/workflows/parity.yml'
   workflow_dispatch: {}
 

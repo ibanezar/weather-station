@@ -3161,7 +3161,8 @@ setInterval(updateHeroStationTime,30000);
 // Preostanek dneva iz _forecastHours (isti podatki, ki jih uporablja tudi
 // drsnik/sparkline) — namenoma NE podvaja "Naslednjih 45 minut" (to je
 // nowcast iz radarja, ločen vir): tu gre za grobo napoved do konca dneva,
-// samo najvišja temperatura in prva ura z resno verjetnostjo dežja.
+// najvišja temperatura in padavine (obilne ali sneg v 24 urah, sicer prva ura z resno verjetnostjo).
+const FC_HEAVY_MM=20;   // enak prag kot obvestilo »Jutri obilne padavine«
 function forecastPhrase(){
   if(!_forecastHours||!_forecastHours.length)return '';
   const todayStr=new Date().toDateString();
@@ -3176,15 +3177,26 @@ function forecastPhrase(){
   const tomorrowPeak=Math.round(nMax)>Math.round(tMaxToday)&&next24.some(x=>x.temp===nMax&&x.t.toDateString()!==todayStr);
   const hrs=tomorrowPeak?next24:todayHours;
   const maxT=tomorrowPeak?nMax:tMaxToday;
-  const rainHour=hrs.find(x=>x.prob>=50);
   let s=(tomorrowPeak?'V naslednjih 24 urah do približno ':'Danes do približno ')+Math.round(maxT)+' °C';
+  // Sneg in obilne padavine iščemo v vseh 24 urah, ne le do prve ure z dežjem: 1. 1. 2027 je stavek pravil
+  // »zvečer možnost dežja«, naslednji dan pa so sledili 43 mm in sneg.
+  const sum=a=>a.reduce((v,x)=>v+(x.mm||0),0);
+  const isToday=x=>x.t.toDateString()===todayStr;
+  const part=h=>h>=18?'zvečer':h>=12?'popoldne':h>=6?'dopoldne':'ponoči';
+  const snowHours=next24.filter(x=>x.mm>0&&_QA_SNOW.includes(x.wmo));
+  const snow=sum(snowHours)>=CU_SNOW_MIN_MM?snowHours[0]:null;
+  if(sum(next24)>=FC_HEAVY_MM){
+    const tmr=sum(next24.filter(x=>!isToday(x)))>sum(next24.filter(isToday));
+    s+='. '+(tmr?'Jutri':'Danes')+' obilne padavine';
+    if(snow)s+=', '+(isToday(snow)===tmr?(tmr?'danes ':'jutri '):'')+part(snow.t.getHours())+' sneg';
+    return s+'.';
+  }
+  const rainHour=snow||hrs.find(x=>x.prob>=50);
   if(rainHour){
-    const hh=rainHour.t.getHours();
-    const dw=rainHour.t.toDateString()===todayStr?'':'jutri ';
-    // Vrsta padavin kot pri hitrem vprašanju (_qaRainRun): koda vremena za sneg, sicer temperatura ure. Pri ledišču je »dež« napačna beseda
-    // (26. 11. 2026: stavek je pisal »možnost dežja«, ploščica ob njem »Sneg«).
+    const dw=isToday(rainHour)?'':'jutri ';
+    // Vrsta padavin kot pri hitrem vprašanju (_qaRainRun): koda vremena za sneg, sicer temperatura ure (ob ledišču »dež« ni prava beseda).
     const pk=(_QA_SNOW.includes(rainHour.wmo))?'snow':precipKind(rainHour.temp);
-    s+=', '+dw+(hh>=18?'zvečer':hh>=12?'popoldne':hh>=6?'dopoldne':'ponoči')+' možnost '+(pk==='snow'?'snega':pk==='sleet'?'dežja s snegom':'dežja')+'.';
+    s+=', '+dw+part(rainHour.t.getHours())+' možnost '+(pk==='snow'?'snega':pk==='sleet'?'dežja s snegom':'dežja')+'.';
   }else s+='.';
   return s;
 }
