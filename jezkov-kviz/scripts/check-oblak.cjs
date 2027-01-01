@@ -17,6 +17,7 @@ async function pack() {
   return JSON.stringify({ v: 1, iter: 1000, salt: b64(salt), check: { iv: b64(iv), data: b64(await c.subtle.encrypt({ name: 'AES-GCM', iv }, key, Buffer.from('JEZKOV-KVIZ'))) }, files: {} });
 }
 
+setTimeout(() => { console.log('NAPAKA  preizkus traja predolgo'); process.exit(1); }, 90000).unref();
 (async () => {
   const { jkWorker } = await import(pathToFileURL(path.join(__dirname, '../../tools/_jk_worker.mjs')).href);
   const w = await jkWorker(), enc = await pack(), b = await chromium.launch();
@@ -52,7 +53,7 @@ async function pack() {
     }, seed);
     const d = { p, net, name,
       unlock: async (pw = PW) => { await p.fill('.lock-input', pw); await p.click('.lock-go'); },
-      rows: () => p.evaluate(() => new Promise((res) => { const q = indexedDB.open('jezkov-kviz-risbe', 1); q.onsuccess = () => { const g = q.result.transaction('risbe').objectStore('risbe').getAll(); g.onsuccess = async () => { q.result.close(); const o = []; for (const d of g.result) { const h = await crypto.subtle.digest('SHA-256', await d.blob.arrayBuffer()); o.push({ id: d.id, clean: d.up === d.ts, sv: d.sv, idea: d.idea, h: [...new Uint8Array(h)].slice(0, 6).join('-') }); } res(o.sort((a, b) => (a.id < b.id ? -1 : 1))); }; }; })),
+      rows: () => p.evaluate(() => new Promise((res) => { const q = indexedDB.open('jezkov-kviz-risbe', 1); q.onupgradeneeded = () => q.result.createObjectStore('risbe', { keyPath: 'id' }); q.onsuccess = () => { const g = q.result.transaction('risbe').objectStore('risbe').getAll(); g.onsuccess = async () => { q.result.close(); const o = []; for (const d of g.result) { const h = await crypto.subtle.digest('SHA-256', await d.blob.arrayBuffer()); o.push({ id: d.id, clean: d.up === d.ts, sv: d.sv, idea: d.idea, h: [...new Uint8Array(h)].slice(0, 6).join('-') }); } res(o.sort((a, b) => (a.id < b.id ? -1 : 1))); }; }; })),
       until: async (f, m) => { let r; for (let i = 0; i < 60; i++) { r = await d.rows(); if (f(r)) return ok(true, m), r; await p.waitForTimeout(150); } ok(false, `${m}: ${JSON.stringify(r.slice(0, 4))} (${r.length})`); return r; },
       wake: () => p.evaluate(() => window.dispatchEvent(new Event('online'))),
       home: async () => { if (await p.$('.home')) { await p.click('.home'); await p.waitForSelector('.draw-btn'); } },
@@ -111,7 +112,8 @@ async function pack() {
   const txt = await a.p.evaluate(() => document.querySelector('.parent').innerText); ok(!/[a-zčšž]/.test(txt), 'samo velike črke');
   ok(await a.p.evaluate(() => [...document.querySelectorAll('.art-parent button')].every((x) => { const r = x.getBoundingClientRect(); return r.height >= 79.5 && x.scrollWidth <= x.clientWidth + 1; })), 'gumbi vsaj 80 px, napisi niso odrezani');
 
-  // prenos
+  // prenos (šele ko se usklajevanje umiri: nova risba pripravljeno datoteko razveljavi)
+  await a.p.waitForFunction(() => !document.querySelector('.cloud-sync')?.disabled); await a.p.waitForTimeout(1500);
   await a.p.waitForFunction(() => !document.querySelector('.zip-make')?.disabled); await a.p.click('.zip-make'); await a.p.waitForSelector('.zip-save');
   const [dl] = await Promise.all([a.p.waitForEvent('download'), a.p.click('.zip-save')]); const zip = await dl.path();
   const py = `import zipfile,sys\nz=zipfile.ZipFile(sys.argv[1]);assert z.testzip() is None\nn=z.namelist();assert len(set(n))==len(n) and all(z.read(x)[:4]==b"\\x89PNG" for x in n);print(len(n))`;
