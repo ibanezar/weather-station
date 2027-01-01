@@ -1038,6 +1038,107 @@ async function _ipLimited(env, request, name, max, ttl) {
   await kv.put(key, String(n + 1), { expirationTtl: ttl });
   return false;
 }
+// ── /jk-risbe/* — skupna galerija risb Ježkovega kviza (1. 1. 2027) ───────────
+// Strežnik hrani samo ŠIFRIRANE zapise (ključ nastane iz gesla na napravi; glej jezkov-kviz/src/logic/cloud.ts) in
+// zgoščeno vrednost žetona lastnika. Galerija je ena: prva naprava z geslom jo prevzame, vsi drugi žetoni dobijo 403.
+//   GET/PUT /kljuc            zavit ključ galerije (PUT z `novi` = menjava gesla, samo s starim žetonom)
+//   GET /seznam               [[id, različica, izbrisana]], število risb v košu
+//   GET/PUT/DELETE /d/<id>    PUT ?v=&base=, DELETE ?base=: 409, če različica v oblaku ni `base` (nič se ne povozi)
+//   POST /obnovi              vrne risbe iz koša (30 dni, čisti _jkPocistiKos)
+const JK_PRE = "jk-risbe/", JK_D = JK_PRE + "d/", JK_KOS = JK_PRE + "kos/", JK_LASTNIK = JK_PRE + "lastnik.json";
+const JK_MAX_BYTES = 3_000_000, JK_MAX_RISB = 600, JK_KOS_MS = 30 * 86400_000;
+async function _jkList(r2, prefix) {
+  const out = []; let cursor;
+  do {
+    const p = await r2.list({ prefix, cursor, include: ["customMetadata"] });
+    out.push(...p.objects); cursor = p.truncated ? p.cursor : undefined;
+  } while (cursor);
+  return out;
+}
+async function _jkHash(s) {
+  return [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))].map(x => x.toString(16).padStart(2, "0")).join("");
+}
+async function _jkPocistiKos(env, now = Date.now()) {
+  const r2 = env?.PHOTOS_R2; if (!r2) return 0;
+  let n = 0;
+  for (const o of await _jkList(r2, JK_KOS)) if (now - Number(o.customMetadata?.izbrisana || 0) > JK_KOS_MS) { await r2.delete(o.key); n++; }
+  return n;
+}
+async function _jkRisbe(request, env, url) {
+  const j = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { ...CORS_ALLOWED, "Content-Type": "application/json", "Cache-Control": "no-store" } });
+  const r2 = env?.PHOTOS_R2; if (!r2) return j({ error: "ni shrambe" }, 503);
+  const token = (request.headers.get("Authorization") || "").replace(/^Bearer /, "");
+  if (!/^[0-9a-f]{64}$/.test(token)) return j({ error: "Nedovoljeno" }, 401);
+  const h = await _jkHash(token), sub = url.pathname.slice("/jk-risbe".length), m = request.method;
+  const lo = await r2.get(JK_LASTNIK), lastnik = lo ? JSON.parse(await lo.text()) : null;
+  if (lastnik && !_safeEq(lastnik.h, h)) return j({ error: "Nedovoljeno" }, 403);
+
+  if (sub === "/kljuc" && m === "GET") return lastnik ? j({ w: lastnik.w }) : j({ error: "prosto" }, 404);
+  if (sub === "/kljuc" && m === "PUT") {
+    let b = null; try { b = JSON.parse((await request.text()).slice(0, 2000)); } catch (_) {}
+    if (typeof b?.w?.iv !== "string" || typeof b?.w?.data !== "string") return j({ error: "Neveljavno" }, 400);
+    const w = { iv: b.w.iv, data: b.w.data };
+    if (lastnik) {
+      if (!/^[0-9a-f]{64}$/.test(b.novi || "")) return j({ ok: true });      // že prevzeta: ključa se brez menjave gesla ne zamenja
+      await r2.put(JK_LASTNIK, JSON.stringify({ h: b.novi, w }));
+      return j({ ok: true });
+    }
+    if (await _ipLimited(env, request, "jk_prevzem_rl", 5, 3600)) return j({ error: "Preveč poskusov" }, 429);
+    await r2.put(JK_LASTNIK, JSON.stringify({ h, w }), { onlyIf: new Headers({ "If-None-Match": "*" }) });
+    return j({ ok: true });
+  }
+  if (!lastnik) return j({ error: "Nedovoljeno" }, 403);
+
+  if (sub === "/seznam" && m === "GET") {
+    const d = (await _jkList(r2, JK_D)).map(o => [o.key.slice(JK_D.length), o.customMetadata?.v || "", o.customMetadata?.izbrisana ? 1 : 0]);
+    return j({ d, kos: (await _jkList(r2, JK_KOS)).length });
+  }
+  if (sub === "/obnovi" && m === "POST") {
+    let n = 0;
+    for (const k of await _jkList(r2, JK_KOS)) {
+      const key = JK_D + k.key.slice(JK_KOS.length), cur = await r2.head(key);
+      if (!cur || cur.customMetadata?.izbrisana) {
+        const o = await r2.get(k.key); if (!o) continue;
+        await r2.put(key, await o.arrayBuffer(), { customMetadata: { v: o.customMetadata.v } }); n++;
+      }
+      await r2.delete(k.key);
+    }
+    return j({ n });
+  }
+  const id = (sub.match(/^\/d\/([a-z0-9]{6,40})$/) || [])[1];
+  if (!id) return j({ error: "Ni najdeno" }, 404);
+  const key = JK_D + id;
+  if (m === "GET") {
+    const o = await r2.get(key);
+    if (!o || o.customMetadata?.izbrisana) return j({ error: "Ni najdeno" }, 404);
+    return new Response(o.body, { headers: { ...CORS_ALLOWED, "Content-Type": "application/octet-stream", "Cache-Control": "no-store" } });
+  }
+  if (m !== "PUT" && m !== "DELETE") return j({ error: "Ni dovoljeno" }, 405);
+  const base = url.searchParams.get("base") || "", cur = await r2.head(key);
+  const curV = cur?.customMetadata?.v || "", izbrisana = !!cur?.customMetadata?.izbrisana;
+  const pogoj = cur ? { etagMatches: cur.etag } : new Headers({ "If-None-Match": "*" });
+  if (m === "DELETE") {
+    if (!cur || izbrisana) return j({ ok: true });
+    if (curV !== base) return j({ error: "Spremenjena drugje", v: curV }, 409);
+    const o = await r2.get(key); if (!o) return j({ ok: true });
+    if (o.etag !== cur.etag) return j({ error: "Spremenjena drugje" }, 409);
+    const cas = String(Date.now());
+    await r2.put(JK_KOS + id, await o.arrayBuffer(), { customMetadata: { v: curV, izbrisana: cas } });
+    // nagrobnik: druge naprave iz njega vedo, da risbo odstranijo in je ne pošljejo znova
+    const ok = await r2.put(key, "", { customMetadata: { v: curV, izbrisana: cas }, onlyIf: pogoj });
+    return ok ? j({ ok: true }) : j({ error: "Spremenjena drugje" }, 409);
+  }
+  const v = url.searchParams.get("v") || "";
+  if (!/^[a-z0-9-]{5,40}$/.test(v)) return j({ error: "Neveljavno" }, 400);
+  if (cur && !izbrisana && curV === v) return j({ ok: true });                // ponovitev: odgovor se je prvič izgubil
+  if (izbrisana || curV !== base) return j({ error: "Spremenjena drugje", v: curV }, 409);
+  if (Number(request.headers.get("Content-Length") || 0) > JK_MAX_BYTES) return j({ error: "Prevelika" }, 413);
+  const body = await request.arrayBuffer();
+  if (body.byteLength < 40 || body.byteLength > JK_MAX_BYTES) return j({ error: "Prevelika ali prazna" }, 413);
+  if (!cur && (await _jkList(r2, JK_D)).filter(o => !o.customMetadata?.izbrisana).length >= JK_MAX_RISB) return j({ error: "Polno" }, 507);
+  const ok = await r2.put(key, body, { customMetadata: { v }, onlyIf: pogoj });
+  return ok ? j({ ok: true }) : j({ error: "Spremenjena drugje" }, 409);
+}
 // Slovar igralcev na lestvici ima zgornjo mejo: sicer bi ga skripta z naključnimi id-ji napihnila do meje KV.
 function _capPlayers(obj, max, better) {
   const keys = Object.keys(obj);
@@ -4916,6 +5017,8 @@ export default {
       if ([2, 3].includes(new Date(event.scheduledTime).getUTCHours())) {
         ctx.waitUntil(_cronBeat(env, "dispatch_zdrs", () => _cronDispatchGithubWorkflow(env, "cam-timelapse.yml")));
       }
+      // Koš galerije Ježkovega kviza: izbrisane risbe po 30 dneh dokončno izginejo.
+      if (new Date(event.scheduledTime).getUTCHours() === 1) ctx.waitUntil(_jkPocistiKos(env).catch(() => 0));
       return;
     }
     if (event.cron === "2-59/5 * * * *") {
@@ -5052,6 +5155,7 @@ export default {
     }
 
     try {
+      if (path.startsWith("/jk-risbe/")) return await _jkRisbe(request, env, url);
 
       // ── /napoved-om ────────────────────────────────────────
       // Rezerva za klic Open-Meteo iz brskalnika (app.js fetchComingUp): ob 429 zaradi omejitve po IP

@@ -10,7 +10,8 @@ import { DEFAULTS, LEVEL_NAMES, today, type Saved, type Settings } from '../logi
 import { FAMILY } from '../data/family';
 import { HomeButton, PikHero, Stars } from './common';
 import { useLock } from './Lock';
-import { clearDrawings, countDrawings } from '../logic/gallery';
+import { countDrawings, onGallery } from '../logic/gallery';
+import { ArtParent } from './ArtParent';
 
 /* ---------- gozd z nagradami ---------- */
 export interface Item { kind: RewardKind; v: number; x: number; y: number }
@@ -204,10 +205,9 @@ function Toggle({ label, on, set }: { label: string; on: boolean; set: (v: boole
 
 export function ParentScreen({ saved, setSaved, onHome, used, bonus }: { saved: Saved; setSaved: (s: Saved) => void; onHome: () => void; used: number; bonus: number }) {
   const [confirm, setConfirm] = useState(false);
-  const [confirmArt, setConfirmArt] = useState(false);
   const { canLock, lock } = useLock();
   const [nDraw, setNDraw] = useState<number | null>(null);
-  useEffect(() => { countDrawings().then(setNDraw).catch(() => setNDraw(0)); }, []);
+  useEffect(() => { const f = () => { countDrawings().then(setNDraw).catch(() => setNDraw(0)); }; f(); return onGallery(f); }, []);
   const d = saved.days[today()] ?? 0;
   const seen = new Set(saved.seen);
   const set = (p: Partial<Settings>) => setSaved({ ...saved, settings: { ...saved.settings, ...p } });
@@ -277,21 +277,7 @@ export function ParentScreen({ saved, setSaved, onHome, used, bonus }: { saved: 
             <p className="pnote">PO ZAKLEPU JE TREBA ZNOVA VNESTI GESLO. FOTOGRAFIJE DRUŽINE SO SHRANJENE V ŠIFRIRANI OBLIKI.</p>
           </section>
         )}
-        <section className="psec">
-          <h2>RISBE</h2>
-          {!confirmArt
-            ? <button className="danger" onClick={() => setConfirmArt(true)} disabled={!nDraw}>IZBRIŠI VSE RISBE</button>
-            : (
-              <div className="confirm">
-                <div className="pnote strong">ALI RES ŽELIŠ IZBRISATI VSE RISBE?</div>
-                <div className="confirm-row">
-                  <button className="danger" onClick={async () => { await clearDrawings(); setNDraw(0); setConfirmArt(false); }}>DA, IZBRIŠI</button>
-                  <button className="plain" onClick={() => setConfirmArt(false)}>NE</button>
-                </div>
-              </div>
-            )}
-          <p className="pnote">RISBE SO SHRANJENE SAMO V TEJ NAPRAVI. UKAZ »IZBRIŠI NAPREDEK« JIH NE IZBRIŠE.</p>
-        </section>
+        <ArtParent />
         <section className="psec">
           <h2>NAPREDEK</h2>
           {!confirm
@@ -305,7 +291,7 @@ export function ParentScreen({ saved, setSaved, onHome, used, bonus }: { saved: 
                 </div>
               </div>
             )}
-          <p className="pnote">PODATKI SO SHRANJENI SAMO V TEJ NAPRAVI. NIČ SE NE POŠILJA NIKAMOR.</p>
+          <p className="pnote">NAPREDEK JE SHRANJEN SAMO V TEJ NAPRAVI IN SE NE POŠILJA NIKAMOR.</p>
         </section>
       </div>
       <HomeButton onHome={onHome} />
