@@ -806,5 +806,13 @@
     "heating_level": "nizko",
     "black_ice_level": "visoko",
     "fog_top_m": null
+  },
+  {
+    "date": "2027-01-01",
+    "snow_line_m": 990,
+    "snow_cm_at_station": 0.0,
+    "heating_level": "nizko",
+    "black_ice_level": "visoko",
+    "fog_top_m": null
   }
 ]
