@@ -67,7 +67,7 @@ async function galleryKey(): Promise<CryptoKey> {
 
 /** Zapis v oblaku: iv (12) + šifrirano [dolžina glave (4) | glava JSON | PNG]; id je vezan na vsebino (AAD). */
 async function seal(key: CryptoKey, d: Drawing, v: string): Promise<Bytes> {
-  const head = utf(JSON.stringify({ v, ts: d.ts, idea: d.idea, help: d.help ?? 0 })), img = new Uint8Array(await d.blob.arrayBuffer());
+  const head = utf(JSON.stringify({ v, ts: d.ts, idea: d.idea, help: d.help ?? 0, bg: d.bg })), img = new Uint8Array(await d.blob.arrayBuffer());
   const plain = new Uint8Array(4 + head.length + img.length);
   new DataView(plain.buffer).setUint32(0, head.length); plain.set(head, 4); plain.set(img, 4 + head.length);
   const iv = crypto.getRandomValues(new Uint8Array(12));
@@ -78,8 +78,8 @@ async function seal(key: CryptoKey, d: Drawing, v: string): Promise<Bytes> {
 async function unseal(key: CryptoKey, id: string, buf: ArrayBuffer): Promise<Drawing> {
   const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: new Uint8Array(buf, 0, 12), additionalData: utf(id) }, key, new Uint8Array(buf, 12));
   const n = new DataView(plain).getUint32(0);
-  const h = JSON.parse(new TextDecoder().decode(new Uint8Array(plain, 4, n))) as { v: string; ts: number; idea: string; help: 0 | 1 | 2 };
-  return { id, ts: h.ts, idea: h.idea, help: h.help, blob: new Blob([new Uint8Array(plain, 4 + n)], { type: 'image/png' }), up: h.ts, sv: h.v };
+  const h = JSON.parse(new TextDecoder().decode(new Uint8Array(plain, 4, n))) as { v: string; ts: number; idea: string; help: 0 | 1 | 2; bg?: string };
+  return { id, ts: h.ts, idea: h.idea, help: h.help, bg: h.bg, blob: new Blob([new Uint8Array(plain, 4 + n)], { type: 'image/png' }), up: h.ts, sv: h.v };
 }
 
 async function pass1(): Promise<void> {
