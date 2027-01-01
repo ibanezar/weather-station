@@ -43,5 +43,23 @@
     "mtr_tmin": 0.7,
     "om_tmax": 11.0,
     "om_tmin": 1.5
+  },
+  {
+    "target_date": "2027-01-02",
+    "lead": 1,
+    "made_at": "2027-01-01",
+    "mtr_tmax": 8.3,
+    "mtr_tmin": 1.3,
+    "om_tmax": 8.1,
+    "om_tmin": 1.7
+  },
+  {
+    "target_date": "2027-01-03",
+    "lead": 2,
+    "made_at": "2027-01-01",
+    "mtr_tmax": 2.5,
+    "mtr_tmin": -2.0,
+    "om_tmax": 2.9,
+    "om_tmin": 0.5
   }
 ]
