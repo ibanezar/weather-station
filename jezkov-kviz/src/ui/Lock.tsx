@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { Pik } from '../art/pik';
 import { Svg } from '../art/parts';
 import { Forest } from './Forest';
+import { startCloud, stopCloud } from '../logic/cloud';
 import { decryptPortraits, deriveKey, forgetKey, loadPack, rememberKey, restoreKey, verifyKey, type Pack } from '../logic/lock';
 
 const PortraitCtx = createContext<Record<string, string>>({});
@@ -75,7 +76,7 @@ export function LockGate({ children }: { children: ReactNode }) {
       pack.current = p;
       const k = await restoreKey(p);
       if (dead) return;
-      if (k) { show(await decryptPortraits(k, p)); if (!dead) setState('open'); } else setState('locked');
+      if (k) { void startCloud(k); show(await decryptPortraits(k, p)); if (!dead) setState('open'); } else setState('locked');
     })();
     return () => { dead = true; };
   }, [show]);
@@ -87,13 +88,14 @@ export function LockGate({ children }: { children: ReactNode }) {
       const k = await deriveKey(pw, p);
       if (!(await verifyKey(k, p))) return false;
       if (remember) await rememberKey(k); else forgetKey();
+      void startCloud(k);
       show(await decryptPortraits(k, p));
       setState('open');
       return true;
     } catch { return false; }
   }, [show]);
 
-  const lock = useCallback(() => { forgetKey(); show({}); setState('locked'); }, [show]);
+  const lock = useCallback(() => { forgetKey(); stopCloud(); show({}); setState('locked'); }, [show]);
   /** Preveri geslo (npr. za podaljšanje časa igranja), ne da bi karkoli odklenilo ali shranilo. */
   const verify = useCallback(async (pw: string) => {
     const p = pack.current;

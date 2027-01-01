@@ -5,8 +5,8 @@ export interface Pack { v: number; iter: number; salt: string; check: Sealed; fi
 
 const KEY_STORE = 'jezkov-kviz-kljuc';
 const CHECK_TEXT = 'JEZKOV-KVIZ';
-const b64d = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
-const b64e = (u: Uint8Array) => btoa(String.fromCharCode(...u));
+export const b64d = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+export const b64e = (u: Uint8Array) => btoa(String.fromCharCode(...u));
 
 /** Naloži šifrirane slike. Brez datoteke (razvoj) ni zaklepa. */
 export async function loadPack(): Promise<Pack | null> {

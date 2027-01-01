@@ -6,7 +6,7 @@ import { Art } from '../art/art';
 import { IDEAS, IDEA_GROUPS, traceArt, type IdeaGroup } from '../data/ideas';
 import { outline } from '../logic/outline';
 import { drawStamp, isStamp, minStep, paintPoint, paintStroke, redrawAll, type Brush, type Stroke } from '../logic/paint';
-import { clearDrawings, getDrawing, listDrawings, newId, putDrawing, removeDrawing, type Drawing } from '../logic/gallery';
+import { emitGallery, getDrawing, listDrawings, newId, onGallery as onGalleryChange, openDoc, putDrawing, removeDrawing, type Drawing } from '../logic/gallery';
 
 /** Platno ima stalno velikost (ležeče 1024 × 768 ali pokončno 768 × 1024, izbrano ob začetku risbe); na zaslonu se samo poveča ali pomanjša. */
 export const LONG_SIDE = 1024, SHORT_SIDE = 768;
@@ -97,6 +97,8 @@ export function DrawScreen({ onHome, onGallery, editId }: { onHome: () => void; 
   }, []);
   const redraw = useCallback(() => { redrawAll(ctx(), strokes.current, base.current); keep(); setCanUndo(strokes.current.length > 0); }, [keep]);
 
+  // risba na listu: oblak je med risanjem ne zamenja; ob odhodu se lahko uskladi
+  useEffect(() => { openDoc.id = editId ?? docId.current; return () => { openDoc.id = null; emitGallery('local'); }; }, [editId]);
   // začetek: bel list ali nadaljevanje stare risbe
   useEffect(() => {
     if (!editId) return;
@@ -208,7 +210,7 @@ export function DrawScreen({ onHome, onGallery, editId }: { onHome: () => void; 
     const go = () => { blank(); if (!showGuide) setIdea((i) => pickIdea(i)); }; // ob predlogi ostane ista: otrok lahko poskusi znova
     if (r === 'full' || r === 'fail') setLost({ why: r, go }); else go();
   };
-  const blank = () => { strokes.current = []; base.current = null; docId.current = newId(); dirty.current = false; redraw(); };
+  const blank = () => { strokes.current = []; base.current = null; docId.current = openDoc.id = newId(); dirty.current = false; redraw(); };
   /** Izbira predloge: druga slika dobi nov list (prejšnja risba gre v galerijo), ista slika ostane na istem. */
   const choose = async (i: number) => {
     if (busy.current) return;
@@ -324,10 +326,13 @@ export function DrawScreen({ onHome, onGallery, editId }: { onHome: () => void; 
   );
 }
 
+/** Koliko risb se nariše naenkrat (nekaj sto velikih slik bi napolnilo pomnilnik tablice). */
+const PAGE = 24;
 export function GalleryScreen({ onHome, onDraw, onEdit }: { onHome: () => void; onDraw: () => void; onEdit: (id: string) => void }) {
   const [items, setItems] = useState<(Drawing & { url: string })[] | null>(null);
   const [open, setOpen] = useState<string | null>(null);
   const [confirm, setConfirm] = useState(false);
+  const [shown, setShown] = useState(PAGE);
   const urls = useRef<string[]>([]);
 
   const load = useCallback(async () => {
@@ -337,7 +342,7 @@ export function GalleryScreen({ onHome, onDraw, onEdit }: { onHome: () => void; 
     urls.current = withUrl.map((d) => d.url);
     setItems(withUrl);
   }, []);
-  useEffect(() => { load(); return () => { urls.current.forEach((u) => URL.revokeObjectURL(u)); }; }, [load]);
+  useEffect(() => { load(); const off = onGalleryChange((w) => { if (w === 'cloud') load(); }); return () => { off(); urls.current.forEach((u) => URL.revokeObjectURL(u)); }; }, [load]);
 
   const sel = items?.find((d) => d.id === open);
   if (sel) {
@@ -368,9 +373,10 @@ export function GalleryScreen({ onHome, onDraw, onEdit }: { onHome: () => void; 
         )}
         {items && items.length > 0 && (
           <div className="gal-grid">
-            {items.map((d) => (
-              <button key={d.id} className="gal-item" onClick={() => setOpen(d.id)} aria-label={`RISBA: ${d.idea}`}><img src={d.url} alt="" /></button>
+            {items.slice(0, shown).map((d) => (
+              <button key={d.id} className="gal-item" onClick={() => setOpen(d.id)} aria-label={`RISBA: ${d.idea}`}><img src={d.url} alt="" loading="lazy" decoding="async" /></button>
             ))}
+            {items.length > shown && <button className="tool gmore" onClick={() => setShown((n) => n + PAGE)}>POKAŽI VEČ</button>}
           </div>
         )}
         <button className="play alt gal-new" onClick={onDraw}>RISAJ</button>
@@ -379,5 +385,3 @@ export function GalleryScreen({ onHome, onDraw, onEdit }: { onHome: () => void; 
     </div>
   );
 }
-
-export async function deleteAllDrawings() { await clearDrawings(); }

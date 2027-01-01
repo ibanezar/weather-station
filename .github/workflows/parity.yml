@@ -378,6 +378,9 @@ jobs:
       - name: Test avtorizacije končnih točk (premium, webhook, admin, skrivnosti)
         run: node tools/test_worker_auth.mjs
 
+      - name: Skupna galerija risb Ježkovega kviza (lastništvo, spori, koš, meje)
+        run: node tools/test_jk_risbe.mjs
+
       - name: Izpad radarskega vira OPERA je viden v /health
         run: node tools/test_opera_vir.mjs
 
