@@ -5,17 +5,18 @@
     <link>https://meteorec.si/blog/</link>
     <description>Vremenski povzetki, rekordi in analize iz Rečice ob Savinji (postaja IREICA1).</description>
     <language>sl</language>
-    <lastBuildDate>Thu, 31 Dec 2026 10:55:08 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 09:27:20 +0000</lastBuildDate>
     <atom:link href="https://meteorec.si/blog/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>Sneg do nedelje: v Rečici do 15 cm, na Golteh okoli 50 cm</title>
+      <title>Najprej močan veter, nato sneg: kaj čaka našo dolino</title>
       <link>https://meteorec.si/blog/koliko-snega-do-nedelje-1231.html</link>
       <guid isPermaLink="true">https://meteorec.si/blog/koliko-snega-do-nedelje-1231.html</guid>
-      <pubDate>Thu, 31 Dec 2026 08:00:00 +0000</pubDate>
-      <description>Ocena novega snega do nedelje do 24. ure: Rečica 0–15 cm, Logarska dolina 20–45 cm, Golte 30–70 cm. Z animacijo, ki prikazuje, kdaj dež preide v sneg.</description>
+      <pubDate>Fri, 01 Jan 2027 08:00:00 +0000</pubDate>
+      <description>V noči na soboto oranžno opozorilo za veter, sunki ponekod nad 70 km/h. Nato sneg: Rečica 0–15 cm, Logarska dolina 10–35 cm, Golte 30–60 cm.</description>
+      <category>veter</category>
       <category>sneg</category>
       <category>napoved</category>
-      <category>meja sneženja</category>
+      <category>opozorilo ARSO</category>
       <category>Golte</category>
       <category>Logarska dolina</category>
       <category>januar</category>
