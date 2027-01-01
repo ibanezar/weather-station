@@ -1,4 +1,9 @@
 {
+  "test-napovedi-2026-12": [
+    "test-napovedi-2026-09",
+    "test-napovedi-2026-10",
+    "test-napovedi-2026-11"
+  ],
   "vremenski-povzetek-december-2026": [
     "vremenski-povzetek-julij-2026",
     "vremenski-povzetek-november-2026",
@@ -186,8 +191,8 @@
   ],
   "gobe-se-ena-priloznost-modeli-dez-1017": [
     "dez-8-9-oktobra-koliko-ga-bo-padlo-1007",
-    "sneg-v-nizinah-cetrtek-dez-sobota-1109",
-    "mrzel-zacetek-decembra-obeti-1206"
+    "mrzel-zacetek-decembra-obeti-1206",
+    "sneg-v-nizinah-cetrtek-dez-sobota-1109"
   ],
   "smrdljivci-inaturalist-vreme-1011": [
     "vrh-gobarske-sezone-oktober-1014",
@@ -497,7 +502,7 @@
   "podnebno-povprecje-kako-vroc-je-res-ta-avgust-0806": [
     "danes-vrh-vrocine-32-4-c-v-zgornji-savinjski-dolini-nato-ohl-0717",
     "kdaj-popusti-vrocina-po-vrhuncu-35-6-c-0816",
-    "31-5-c-danes-v-recici-ob-savinji-nato-obrat-dez-in-ohladitev-0713"
+    "31-1-c-danes-na-recici-vrocina-se-vraca-a-le-za-kratek-cas-0714"
   ],
   "je-letosnja-susa-rekordna-kaj-pravi-spi": [
     "podnebna-zgodovina-recica-savinji-1950-2025",
@@ -591,8 +596,8 @@
   ],
   "razmere-za-pohod-v-savinjske-alpe-ta-konec-tedna-kdaj-veter-0724": [
     "vreme-golte-sneg-razmere",
-    "juzni-veter-ze-drugi-dan-1118",
-    "napoved-za-ta-teden-v-savinjski-dolini-vroca-sobota-dez-se-v-0720"
+    "napoved-za-ta-teden-v-savinjski-dolini-vroca-sobota-dez-se-v-0720",
+    "juzni-veter-ze-drugi-dan-1118"
   ],
   "julij-2026-v-zgornji-savinjski-dolini-je-letosnje-vreme-res-0723": [
     "napoved-julij-2026",

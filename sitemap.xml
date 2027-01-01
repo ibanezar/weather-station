@@ -387,7 +387,7 @@
   </url>
   <url>
     <loc>https://meteorec.si/snezak/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
@@ -823,6 +823,13 @@
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
     <image:image><image:loc>https://meteorec.si/og/poplave-2023.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://meteorec.si/blog/test-napovedi-2026-12.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://meteorec.si/og/test-napovedi-2026-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://meteorec.si/blog/vremenski-povzetek-december-2026.html</loc>
