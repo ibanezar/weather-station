@@ -5,11 +5,22 @@
  * lažen fetch, ki na Ecowitt in Varpolje odgovarja z blokom `indoor` (tudi
  * vgnezdenim), pokliče javne končne točke in izpiše, kaj bi dobil brskalnik.
  * stdout: {"<pot>": {"status": n, "body": "<besedilo>"}, ...}
+ * PRIVACY_NOW=<ISO čas> ustavi uro na tem trenutku (preizkus, da čas ni videti kot meritev).
  */
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+
+if (process.env.PRIVACY_NOW) {
+  const RealDate = Date;
+  const fixed = RealDate.parse(process.env.PRIVACY_NOW);
+  if (Number.isNaN(fixed)) throw new Error('PRIVACY_NOW ni veljaven čas');
+  globalThis.Date = class extends RealDate {
+    constructor(...a) { if (a.length) super(...a); else super(fixed); }
+    static now() { return fixed; }
+  };
+}
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 let src = fs.readFileSync(path.join(ROOT, 'worker.js'), 'utf8');
