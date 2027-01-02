@@ -6,7 +6,7 @@ Ročni podatkovni članek, ne del nobenega workflowa. Vse številke računa iz p
 IREICA1 in ARSO, višinski veter ERA5 1,5° do 10. 1. 2023 in ICON-EU od 3. 12. 2023) in ročnih meritev snega data/snegofili-recica.json.
 Trditve varujejo assert-i: če se podatki zamenjajo in trditev ne drži, prenovi besedilo, asserta ne zaobidi.
 
-  --wire (blog.json, sitemap ..., OG slika) | --force (prepis) | --text (besedilo za lekturo)
+  --wire (blog.json, sitemap ..., OG slika) | --force (prepis; vedno skupaj z --wire, ker wire_all() doda okvir strani in sorodne članke) | --text (besedilo za lekturo)
 """
 import datetime
 import json
@@ -225,6 +225,7 @@ def main():
     if os.path.exists(path) and "--force" not in sys.argv:
         print(f"blog/{SLUG}.html že obstaja (--force za prepis).")
         return
+    assert "--wire" in sys.argv, "brez --wire stran nima okvira (test_blog_okvir.py pade)"
     import generate_forecast_test_post as ftp
     today = datetime.date.today()
     ftp.TODAY = today.isoformat()
@@ -233,11 +234,10 @@ def main():
     lead = f'<p class="lead">{art["lead"]}</p>'
     assert html.count(lead) == 1
     open(path, "w", encoding="utf-8").write(html.replace(lead, STYLE + "\n" + lead, 1))
-    if "--wire" in sys.argv:
-        from generate_og_images import make_og
-        make_og({"slug": slug, **og})
-        from generate_monthly_post import wire_all
-        wire_all(entry, entry["url"])
+    from generate_og_images import make_og
+    make_og({"slug": slug, **og})
+    from generate_monthly_post import wire_all
+    wire_all(entry, entry["url"])
     print("✓", slug)
 
 
