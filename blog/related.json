@@ -1,8 +1,13 @@
 {
+  "nevihtni-opazovalec-2027-01-02-0012": [
+    "nevihtni-opazovalec-2026-07-17-1205",
+    "nevihtni-opazovalec-2026-08-25-0236",
+    "nevihtni-opazovalec-2026-11-22-1153"
+  ],
   "test-napovedi-2026-12": [
-    "test-napovedi-2026-09",
+    "test-napovedi-2026-11",
     "test-napovedi-2026-10",
-    "test-napovedi-2026-11"
+    "test-napovedi-2026-09"
   ],
   "vremenski-povzetek-december-2026": [
     "vremenski-povzetek-julij-2026",
@@ -52,7 +57,7 @@
   "test-napovedi-2026-11": [
     "test-napovedi-2026-10",
     "test-napovedi-2026-09",
-    "test-napovedi-2026-07"
+    "test-napovedi-2026-12"
   ],
   "vremenski-povzetek-november-2026": [
     "vremenski-povzetek-julij-2026",
@@ -82,7 +87,7 @@
   "nevihtni-opazovalec-2026-11-22-1153": [
     "nevihtni-opazovalec-2026-07-17-1205",
     "nevihtni-opazovalec-2026-08-25-0236",
-    "kaj-gibanje-zracnega-tlaka-in-vetra-pove-o-vremenu-ki-prihaj-0712"
+    "nevihtni-opazovalec-2027-01-02-0012"
   ],
   "nebo-po-nevihti-1118": [
     "juzni-veter-ze-drugi-dan-1118",
@@ -356,8 +361,8 @@
   ],
   "oktober-2026-v-recici-kaj-kazejo-podatki-postaje-1001": [
     "2-1-c-najhladnejse-jesensko-jutro-kdaj-prva-slana-0923",
-    "vremenski-povzetek-oktober-2026",
-    "temperaturni-trend-ireica1-2020-2025"
+    "temperaturni-trend-ireica1-2020-2025",
+    "vremenski-povzetek-oktober-2026"
   ],
   "invazivka-tedenski-pregled-20260920": [
     "invazivka-tedenski-pregled-20260815",
@@ -407,7 +412,7 @@
   "nevihtni-opazovalec-2026-08-25-0236": [
     "nevihtni-opazovalec-2026-07-17-1205",
     "nevihtni-opazovalec-2026-11-22-1153",
-    "kaj-gibanje-zracnega-tlaka-in-vetra-pove-o-vremenu-ki-prihaj-0712"
+    "nevihtni-opazovalec-2027-01-02-0012"
   ],
   "koliko-dezja-bo-jutri-arso-in-open-meteo-narazen-0824": [
     "tedenska-napoved-24-28-avgust-2026",
@@ -502,7 +507,7 @@
   "podnebno-povprecje-kako-vroc-je-res-ta-avgust-0806": [
     "danes-vrh-vrocine-32-4-c-v-zgornji-savinjski-dolini-nato-ohl-0717",
     "kdaj-popusti-vrocina-po-vrhuncu-35-6-c-0816",
-    "31-1-c-danes-na-recici-vrocina-se-vraca-a-le-za-kratek-cas-0714"
+    "31-5-c-danes-v-recici-ob-savinji-nato-obrat-dez-in-ohladitev-0713"
   ],
   "je-letosnja-susa-rekordna-kaj-pravi-spi": [
     "podnebna-zgodovina-recica-savinji-1950-2025",
@@ -642,7 +647,7 @@
   "nevihtni-opazovalec-2026-07-17-1205": [
     "nevihtni-opazovalec-2026-08-25-0236",
     "nevihtni-opazovalec-2026-11-22-1153",
-    "kaj-gibanje-zracnega-tlaka-in-vetra-pove-o-vremenu-ki-prihaj-0712"
+    "nevihtni-opazovalec-2027-01-02-0012"
   ],
   "danes-vrh-vrocine-32-4-c-v-zgornji-savinjski-dolini-nato-ohl-0717": [
     "31-5-c-danes-v-recici-ob-savinji-nato-obrat-dez-in-ohladitev-0713",

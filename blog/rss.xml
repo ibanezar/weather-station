@@ -5,8 +5,19 @@
     <link>https://meteorec.si/blog/</link>
     <description>Vremenski povzetki, rekordi in analize iz Rečice ob Savinji (postaja IREICA1).</description>
     <language>sl</language>
-    <lastBuildDate>Fri, 01 Jan 2027 13:35:50 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 00:12:27 +0000</lastBuildDate>
     <atom:link href="https://meteorec.si/blog/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Nevihtni opazovalec, 2. januarja 2027 ob 00:59: hiter padec zračnega tlaka</title>
+      <link>https://meteorec.si/blog/nevihtni-opazovalec-2027-01-02-0012.html</link>
+      <guid isPermaLink="true">https://meteorec.si/blog/nevihtni-opazovalec-2027-01-02-0012.html</guid>
+      <pubDate>Sat, 02 Jan 2027 08:00:00 +0000</pubDate>
+      <description>Zračni tlak na postaji IREICA1 je v zadnjih treh urah padel za 3,8 hPa (zdaj 995 hPa) — znak hitre spremembe vremena, pogosto pred frontalnim prehodom ali nevihto.</description>
+      <category>nevihtni-opazovalec</category>
+      <category>samodejno</category>
+      <category>pritisk</category>
+      <category>2027</category>
+    </item>
     <item>
       <title>Test napovedi: december 2026 — zmagal ICON</title>
       <link>https://meteorec.si/blog/test-napovedi-2026-12.html</link>
