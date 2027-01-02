@@ -40,6 +40,15 @@ omenjajo `indoor`. Ko dodaš nov vir ali odjemalca, ga dodaj v test. Prvi zagon 
 našel, da korenska kopija `generate_daily_post.py` (ne teče v nobenem workflowu)
 bloka ni rezala; zdaj ga.
 
+## Rečica: vedno »na Rečici«
+
+Rečica ob Savinji je **»na Rečici«**, nikoli »v Rečici« (Filipovo pravilo, 2. 1. 2027). Velja **povsod**: članki, strani, naslovi, metapodatki, kartice in slike,
+objave na FB/IG, obvestila, e-pošta, koda, dokumentacija in odgovori v seji. V naštevanju drugi kraj dobi svoj predlog: »na Rečici in v Mozirju«.
+Ime kraja, sestavljeno v kodi (`'v ' + kraj`), mora za Rečico dati »na«, za druge kraje ostane »v«.
+
+Preverja `python3 tools/test_na_recici.py` (`--write` popravi), workflow `na-recici.yml` ob vsakem PR, pushu na `main` in enkrat na dan. Test vidi samo
+besedilo: v slikah in dinamično sestavljenih nizih napake ne ujame.
+
 ## Lektura je OBVEZNA za vsak članek
 
 Vsak blog članek — ne glede na to, ali ga generira avtomatika ali je napisan
