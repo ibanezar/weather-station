@@ -39,6 +39,7 @@ import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODEL_PATH = os.path.join(ROOT, "model", "sneg-mos.json")
 ARCHIVE_PATH = os.path.join(ROOT, "data", "forecast-archive.csv")
+HOURLY_ARCHIVE_PATH = os.path.join(ROOT, "data", "sneg-hourly-archive.csv")
 HISTORY_PATH = os.path.join(ROOT, "history.json")
 
 MODEL_VERSION = "0.5"   # 0.5 (25. 11. 2026): krčenje iz preslikave na sneg, ne iz proksija (D+1/D+2 brez krčenja)
@@ -58,10 +59,10 @@ MIN_TRAIN_EVENTS = 5
 # Višina je zapisana samo, kjer jo je mogoče preveriti v ARSO viru (observationAms_si_latest.xml): Gornji Grad 428 m, Radegunda 794 m.
 # Gornji Grad je glavna postaja: dolina, 9 km od Rečice (366 m), najbližja po višini.
 VALLEY_STATIONS = {
-    "1748": {"name": "Gornji Grad", "alt_m": 428},
-    "1749": {"name": "Luče", "alt_m": None},
-    "1747": {"name": "Radegunda", "alt_m": 794},
-    "1750": {"name": "Solčava", "alt_m": None},
+    "1748": {"name": "Gornji Grad", "alt_m": 428, "lat": 46.2987, "lon": 14.8063},
+    "1749": {"name": "Luče", "alt_m": None, "lat": 46.3561, "lon": 14.7467},      # središče kraja, ne lega dežemera
+    "1747": {"name": "Radegunda", "alt_m": 794, "lat": 46.3664, "lon": 14.9336},
+    "1750": {"name": "Solčava", "alt_m": None, "lat": 46.4194, "lon": 14.6936},   # središče kraja
 }
 OBS_PRIMARY = "1748"
 # Prejšnja izbira (v0.3): pet postaj brez znanih imen, izbranih po korelaciji padavin; ostaja samo za eval_snowfall_openmeteo.py.
@@ -120,6 +121,31 @@ def load_archive(path=ARCHIVE_PATH):
             except (ValueError, TypeError):
                 continue
     return by
+
+
+WINDOW_FIELDS = ("mm", "mm_cold1", "mm_cold2", "t_wet", "t_min", "snow_cm")
+READ_HOUR = 7
+
+
+def window_sums(times, temp, prec, snow):
+    """{dan: vsote v oknu jutranjega odčitka} -- dan d zajema ure od 7.00 dne d do 7.00 dne d+1 (žig T velja za T-1..T).
+    mm_cold1/2 = padavine v urah s temperaturo <= 1 / 2 °C, t_wet = temperatura, utežena s padavinami (suho: povprečje okna).
+    Okno z manj kot 20 urami se izpusti. Ista funkcija za arhiv in živo napoved."""
+    win = defaultdict(list)
+    for t, a, p, s in zip(times, temp, prec, snow):
+        if a is None or p is None:
+            continue
+        day = (dt.datetime.fromisoformat(t) - dt.timedelta(hours=READ_HOUR + 1)).date().isoformat()
+        win[day].append((a, p, s or 0.0))
+    out = {}
+    for day, h in win.items():
+        if len(h) < 20:
+            continue
+        mm = sum(p for _, p, _ in h)
+        out[day] = {"mm": mm, "mm_cold1": sum(p for a, p, _ in h if a <= 1), "mm_cold2": sum(p for a, p, _ in h if a <= 2),
+                    "t_wet": sum(a * p for a, p, _ in h) / mm if mm > 0 else sum(a for a, _, _ in h) / len(h),
+                    "t_min": min(a for a, _, _ in h), "snow_cm": sum(s for _, _, s in h)}
+    return out
 
 
 def day_features(models):
