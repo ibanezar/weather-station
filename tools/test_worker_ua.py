@@ -14,10 +14,12 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-WORKER_HINT = re.compile(r"WORKER|workers\.dev|PROXY")
+WORKER_HINT = re.compile(r"WORKER|workers\.dev|PROXY|api\.meteorec\.si")
 bad = []
 checked = 0
-for path in sorted(glob.glob(os.path.join(ROOT, "*.py"))):
+# tudi Python, vgrajen v delovne tokove (1. 1. 2027: razpošiljanje naročnikom je v monthly-post.yml padalo s 403)
+WORKFLOWS = os.path.join(os.path.dirname(ROOT), ".github", "workflows", "*.yml")
+for path in sorted(glob.glob(os.path.join(ROOT, "*.py"))) + sorted(glob.glob(WORKFLOWS)):
     if os.path.basename(path) == "test_worker_ua.py":
         continue
     src = open(path, encoding="utf-8").read()

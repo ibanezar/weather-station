@@ -22,6 +22,7 @@ import datetime, json, math, os, sys, urllib.request, urllib.parse, urllib.error
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import generate_seo_pages as seo  # noqa: E402
 import okvir  # noqa: E402 — shared template helpers
+import inject_arso_warnings  # noqa: E402 — ogrodje bloka z opozorili ARSO
 
 ROOT = seo.ROOT
 SITE = seo.SITE
@@ -370,13 +371,10 @@ def build_body(data):
     # Tu je le rezervni zapis, da stran med generiranjem in prvim zagonom ni
     # prazna; opozorila so stanje in ne trdimo, da jih ni — samo, da še niso
     # preverjena.
-    arso_block = (
-        '<!-- WX-ARSO:START (auto: tools/inject_arso_warnings.py) -->\n'
-        '  <h2 id="opozorila">Aktivna opozorila ARSO</h2>\n'
+    arso_block = inject_arso_warnings.frame(
         '  <p class="archive-intro">Stanje opozoril se osvežuje samodejno; '
         'uradni vir so <a href="https://meteo.arso.gov.si/met/sl/warning/" '
-        'target="_blank" rel="noopener">opozorila ARSO</a>.</p>\n'
-        '  <!-- WX-ARSO:END -->')
+        'target="_blank" rel="noopener">opozorila ARSO</a>.</p>')
 
     # Dnevno nevihtno karto Slovenije piše tools/inject_storm_map.py med
     # markerja (glej tools/generate_storm_map.py) — isti vzorec kot WX-ARSO

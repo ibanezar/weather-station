@@ -95,17 +95,27 @@ function shortName(p) { const i = p.name.indexOf(' - '); return i >= 0 ? p.name.
 function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
 function flowNorm(q) { return q == null ? 0 : clamp01(Math.log10(1 + q) / Math.log10(1 + 500)); }
 
+// Odmik Ljubljane od UTC. Intl.DateTimeFormat je drag, ageMin() pa teče za vsako postajo v vsaki sličici (na telefonu je to
+// zaseglo glavno nit za več sekund), zato se izračuna enkrat na uro: prehod na poletni/zimski čas je vedno na polni uri UTC.
+let _odmik = '+01:00', _odmikUra = null;
+function odmikLj() {
+  const ura = Math.floor(Date.now() / 3600000);
+  if (ura === _odmikUra) return _odmik;
+  _odmikUra = ura;
+  try {
+    const part = new Intl.DateTimeFormat('en', { timeZone: 'Europe/Ljubljana', timeZoneName: 'longOffset' })
+      .formatToParts(new Date(Date.now())).find(x => x.type === 'timeZoneName');
+    const mm = part && /GMT([+-]\d\d):?(\d\d)?/.exec(part.value);
+    if (mm) _odmik = mm[1] + ':' + (mm[2] || '00');
+  } catch (_) { /* ostane prejšnji odmik (privzeto +01:00) */ }
+  return _odmik;
+}
+
 // ARSO »2026-11-13 15:30« je lokalni čas (Ljubljana). Vrne starost v minutah ali null.
 function ageMin(datum) {
   const m = /^(\d{4})-(\d\d)-(\d\d)[ T](\d\d):(\d\d)/.exec(datum || '');
   if (!m) return null;
-  let off = '+01:00';
-  try {
-    const part = new Intl.DateTimeFormat('en', { timeZone: 'Europe/Ljubljana', timeZoneName: 'longOffset' })
-      .formatToParts(new Date()).find(x => x.type === 'timeZoneName');
-    const mm = part && /GMT([+-]\d\d):?(\d\d)?/.exec(part.value);
-    if (mm) off = mm[1] + ':' + (mm[2] || '00');
-  } catch (_) { /* ostane +01:00 */ }
+  const off = odmikLj();
   const t = Date.parse(m[1] + '-' + m[2] + '-' + m[3] + 'T' + m[4] + ':' + m[5] + ':00' + off);
   return isNaN(t) ? null : (Date.now() - t) / 60000;
 }
