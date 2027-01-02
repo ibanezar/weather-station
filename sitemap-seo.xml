@@ -2,25 +2,25 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://meteorec.si/klima/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://meteorec.si/padavine/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://meteorec.si/temperatura/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://meteorec.si/teden/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -33,12 +33,6 @@
   <url>
     <loc>https://meteorec.si/novosti/rekord-dneva-vrocina-2026-12-20/</loc>
     <lastmod>2026-12-20</lastmod>
-    <changefreq>never</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://meteorec.si/novosti/rekord-dneva-mraz-2026-12-02/</loc>
-    <lastmod>2026-12-02</lastmod>
     <changefreq>never</changefreq>
     <priority>0.6</priority>
   </url>
@@ -63,6 +57,18 @@
   <url>
     <loc>https://meteorec.si/novosti/susa-2026-11-29/</loc>
     <lastmod>2026-11-29</lastmod>
+    <changefreq>never</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://meteorec.si/novosti/nevihta-2026-12-31/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>never</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://meteorec.si/novosti/rekord-dneva-mraz-2026-12-02/</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>never</changefreq>
     <priority>0.6</priority>
   </url>
@@ -488,7 +494,7 @@
   </url>
   <url>
     <loc>https://meteorec.si/novosti/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
