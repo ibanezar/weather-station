@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-tools/generate_sneg_vikend_post.py -- veter in sneg do nedelje (31. 12. 2026, posodobljeno 1. 1. 2027), z animacijo.
+tools/generate_sneg_vikend_post.py -- veter in sneg do nedelje (31. 12. 2026, posodobljeno 1. in 2. 1. 2027), z animacijo.
 
-Ročno napisan članek. Številke iz modelov so iz posnetka data/sneg-vikend-0101.json (tools/sneg_vikend_data.py + sunki vetra in opozorilo ARSO).
+Ročno napisan članek. Številke iz modelov so iz posnetka data/sneg-vikend-0102.json (tools/sneg_vikend_data.py + sunki vetra in opozorilo ARSO).
 RAZPONI (ocena po krajih) so avtorjeva presoja iz tega posnetka, ne izračun; assert-i zahtevajo, da se ujemajo
 z modeli. Če se napoved obrne, generator pade in je treba članek prenoviti.
 
@@ -24,20 +24,20 @@ from generate_slane_se_ni_post import STYLE, num, fig  # noqa: E402
 from sneg_nizine_data import q  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA = os.path.join(ROOT, "data", "sneg-vikend-0101.json")
+DATA = os.path.join(ROOT, "data", "sneg-vikend-0102.json")
 SLUG = "koliko-snega-do-nedelje-1231"
 NB = "\u00a0"
 LINK = 'style="color:var(--blue)"'
 
 # kraj -> (kratko ime za animacijo, spodnja meja, ocena sredine, zgornja meja) v cm
 RAZPONI = {
-    "Rečica ob Savinji": (["Rečica"], 0, 6, 15),
-    "Gornji Grad": (["Gornji Grad"], 0, 7, 15),
-    "Luče": (["Luče"], 5, 11, 20),
-    "Solčava": (["Solčava"], 5, 15, 25),
-    "Logarska dolina": (["Logarska", "dolina"], 10, 20, 35),
-    "Golte": (["Golte"], 30, 45, 60),
-    "Raduha": (["Raduha"], 40, 65, 100),
+    "Rečica ob Savinji": (["Rečica"], 5, 12, 20),
+    "Gornji Grad": (["Gornji Grad"], 5, 10, 20),
+    "Luče": (["Luče"], 5, 15, 25),
+    "Solčava": (["Solčava"], 15, 25, 40),
+    "Logarska dolina": (["Logarska", "dolina"], 25, 35, 50),
+    "Golte": (["Golte"], 45, 60, 80),
+    "Raduha": (["Raduha"], 60, 80, 110),
 }
 VETER_OD, VETER_DO = 35, 50  # ure od začetka serije: pet. 1. 1. ob 21h -- sob. 2. 1. ob 12h (opozorilo ARSO)
 ANIM = ["Rečica ob Savinji", "Luče", "Solčava", "Logarska dolina", "Golte", "Raduha"]
@@ -58,7 +58,7 @@ class Snap:
         self.alt = {p[0]: p[3] for p in d["places"]}
         self.n = len(next(iter(d["det"].values()))["places"]["Golte"]["cm"])
         assert d["start"] == "2026-12-31T10:00" and self.n == 86, (d["start"], self.n)
-        assert len(d["det"]) >= 6 and len(d["wind"]) >= 6 and d["arso"]["wind"]["level"] == "orange" and sum(len(e["places"]["Golte"]) for e in d["ens"].values()) == 143
+        assert len(d["det"]) >= 6 and len(d["wind"]) >= 6 and d["arso"]["snow"]["level"] == "orange" and sum(len(e["places"]["Golte"]) for e in d["ens"].values()) == 143
         for name, (_, lo, est, hi) in RAZPONI.items():
             e = self.ens_end(name)
             assert lo <= est <= hi and q(e, .1) <= hi and q(e, .9) >= lo and lo <= q(e, .5) <= hi + 20, (name, e[14], e[71], e[128])
@@ -146,7 +146,7 @@ var bars=P.map(function(p,k){
 });
 
 /* glava */
-tx(svg,40,66,'VETER IN SNEG DO NEDELJE',{fill:'#93c5fd','font-size':28,'font-weight':800,'letter-spacing':2.5,class:'sv-f'});
+tx(svg,40,66,'SNEG DO NEDELJE',{fill:'#93c5fd','font-size':28,'font-weight':800,'letter-spacing':2.5,class:'sv-f'});
 tx(svg,1040,66,'METEOREC',{fill:'#f1f5ff','font-size':28,'font-weight':800,'text-anchor':'end',class:'sv-f'});
 var day=tx(svg,40,150,'',{fill:'#f1f5ff','font-size':66,'font-weight':800,class:'sv-f'});
 var clk=tx(svg,1040,150,'',{fill:'#f1f5ff','font-size':66,'font-weight':800,'text-anchor':'end',class:'sv-f'});
@@ -166,7 +166,7 @@ el('line',{x1:x0,x2:x1,y1:1233,y2:1233,stroke:'#33486e','stroke-width':2});
   if(d[0])el('line',{x1:x0+d[0]*cw,x2:x0+d[0]*cw,y1:1135,y2:1250,stroke:'#33486e','stroke-width':2});
   tx(svg,x0+(d[0]+d[1])/2*cw,1264,d[2],{fill:'#cbd7ee','font-size':24,'text-anchor':'middle',class:'sv-f'});});
 var cur=el('line',{y1:1135,y2:1240,stroke:'#fbbf24','stroke-width':4});
-tx(svg,40,1316,'Modelska ocena z 1. 1., ne meritev. Novi sneg, ne višina snežne odeje.',{fill:'#7f93b8','font-size':23,class:'sv-f'});
+tx(svg,40,1316,'Modelska ocena z 2. 1., ne meritev. Novi sneg, ne višina snežne odeje.',{fill:'#7f93b8','font-size':23,class:'sv-f'});
 var prog=el('rect',{x:0,y:1342,width:0,height:8,fill:'#93c5fd'});
 
 /* veter: črte in oranžni pas med veljavnostjo opozorila ARSO */
@@ -181,9 +181,9 @@ var sum=el('g',{opacity:0});
 el('rect',{x:0,y:0,width:1080,height:1350,fill:'#0b1220'},sum);
 tx(sum,60,110,'Do nedelje do 24. ure',{fill:'#f1f5ff','font-size':68,'font-weight':800,class:'sv-f'});
 el('rect',{x:60,y:148,width:960,height:150,rx:20,fill:'#c2410c'},sum);
-tx(sum,92,210,'Najprej veter v noči na soboto',{fill:'#fff','font-size':46,'font-weight':800,class:'sv-f'});
-tx(sum,92,264,'po nižinah sunki ponekod nad 70 km/h (ARSO)',{fill:'#ffedd5','font-size':34,class:'sv-f'});
-tx(sum,60,362,'nato sneg: moja ocena novega snega',{fill:'#93c5fd','font-size':36,class:'sv-f'});
+tx(sum,92,210,'Oranžno opozorilo ARSO za sneg',{fill:'#fff','font-size':46,'font-weight':800,class:'sv-f'});
+tx(sum,92,264,'od sobote ob 19. do nedelje do 8. ure',{fill:'#ffedd5','font-size':34,class:'sv-f'});
+tx(sum,60,362,'moja ocena novega snega od četrtka',{fill:'#93c5fd','font-size':36,class:'sv-f'});
 P.slice().reverse().forEach(function(p,k){var y=450+k*132;
   el('line',{x1:60,x2:1020,y1:y+55,y2:y+55,stroke:'#25365a','stroke-width':2},sum);
   tx(sum,60,y,p.n.join(' '),{fill:'#f1f5ff','font-size':46,'font-weight':700,class:'sv-f'});
@@ -244,7 +244,7 @@ def anim_html(S):
     icons = ('<svg viewBox="0 0 24 24" aria-hidden="true" class="i-a"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>'
              '<svg viewBox="0 0 24 24" aria-hidden="true" class="i-p"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>'
              '<svg viewBox="0 0 24 24" aria-hidden="true" class="i-r"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" fill="currentColor"/></svg>')
-    aria = ("Animacija od četrtka do nedelje: v noči na soboto zapiha močan veter, meja sneženja se dviga in spušča, v krajih od Rečice do Raduhe pa raste kupček novega snega. "
+    aria = ("Animacija od četrtka do nedelje: v noči na soboto zapiha veter, meja sneženja se dviga in spušča, v krajih od Rečice do Raduhe pa raste kupček novega snega. "
             "Na koncu so prikazane naslednje količine: " + "; ".join(f"{n} {rng(n)}" for n in ANIM) + ".")
     data = json.dumps(anim_data(S), ensure_ascii=False, separators=(",", ":"))
     return (
@@ -266,7 +266,7 @@ PASOVI = [
     ("Proti Logarski dolini", ["Solčava", "Logarska dolina"]),
     ("Gore", ["Golte", "Raduha"]),
 ]
-LESTVICA = 100  # cm, skupna linearna lestvica vseh črt
+LESTVICA = 110  # cm, skupna linearna lestvica vseh črt
 
 KRAJI_CSS = (
     ".sk{margin:1.4rem 0;padding:0}.sk-h{margin:0 0 .15rem;font-weight:700;font-size:1.05rem}"
@@ -287,7 +287,7 @@ KRAJI_CSS = (
 def fig_kraji(S, when):
     out = [f'<figure class="sk"><style>{KRAJI_CSS}</style>'
            '<p class="sk-h">Novi sneg do nedelje do 24. ure</p>'
-           '<p class="sk-s">Moja ocena z 1. januarja. Modra črta kaže razpon od najmanj do največ, na isti lestvici za vse kraje.</p>']
+           '<p class="sk-s">Moja ocena z 2. januarja. Modra črta kaže razpon od najmanj do največ, na isti lestvici za vse kraje.</p>']
     for pas, kraji in PASOVI:
         out.append(f'<p class="sk-z">{pas}</p><ul>')
         for n in kraji:
@@ -299,24 +299,6 @@ def fig_kraji(S, when):
                 f'<p class="sk-w">{when[n]}</p></li>')
         out.append("</ul>")
     out.append(f'<div class="sk-x" aria-hidden="true"><span>0{NB}cm</span><span>{LESTVICA // 2}{NB}cm</span><span>{LESTVICA}{NB}cm</span></div></figure>')
-    return "".join(out)
-
-
-def fig_veter(S):
-    """Najmočnejši sunek v času opozorila po modelih: razpon in sredina za vsak kraj."""
-    top = 130
-    out = [f'<figure class="sk sk-veter"><style>{KRAJI_CSS}.sk-veter .sk-b i{{background:#fb923c;opacity:.65}}'
-           '.sk-veter .sk-b b{position:absolute;top:-3px;width:3px;height:16px;background:#fff;border-radius:2px}</style>'
-           '<p class="sk-h">Najmočnejši sunki po modelih</p>'
-           f'<p class="sk-s">Od petka ob 21. uri do sobote do 12. ure, {len(S.d["wind"])} modelov. Oranžna črta kaže razpon med modeli, bela črtica sredino.</p><ul>']
-    for n in RAZPONI:
-        v = sorted(max(m[n]) for m in S.d["wind"].values())
-        lo, mid, hi = v[0], round(statistics.median(v)), v[-1]
-        out.append(f'<li><div class="sk-top"><span class="sk-n">{n}<small>sredina {mid}{NB}km/h</small></span>'
-                   f'<span class="sk-v">{lo}–{hi}<small>km/h</small></span></div>'
-                   f'<div class="sk-b" aria-hidden="true"><i style="left:{100 * lo / top:.1f}%;width:{100 * (min(hi, top) - lo) / top:.1f}%"></i>'
-                   f'<b style="left:{100 * mid / top:.1f}%"></b></div></li>')
-    out.append(f'</ul><div class="sk-x" aria-hidden="true"><span>0{NB}km/h</span><span>{top // 2}{NB}km/h</span><span>{top}{NB}km/h</span></div></figure>')
     return "".join(out)
 
 
@@ -359,128 +341,115 @@ def build(S):
     zero = [k for k, v in native.items() if v < 0.5]
     small = [k for k, v in native.items() if 0.5 <= v < 5]
     big = [k for k, v in native.items() if v >= 5]
-    assert len(native) == 8 and len(zero) == 4 and small == ["ICON", "ICON-2I"] and big == ["ECMWF IFS", "ECMWF AIFS"], native
+    assert len(native) == 8 and len(zero) == 3 and len(small) == 2 and len(big) == 3, native
     mtr = d["mtr"]["2027-01-03"]
-    mm = {n: S.det_med(n, "mm", S.n - 1) for n in ("Rečica ob Savinji", "Luče")}
+    po = d["postaja"]
+    mm_konec = S.det_med("Rečica ob Savinji", "mm", S.n - 1)
     golte_med = statistics.median(v for _, v in S.det_end("Golte"))
     assert golte_med > RAZPONI["Golte"][2]
-    raduha_ze = statistics.median(m[23] for m in S.members("Raduha"))
+    ze = {n: statistics.median(m[47] for m in S.members(n)) for n in ("Golte", "Raduha")}  # do sobote ob 9h
     pct = lambda v: f"{round(v * 100)}{NB}%"
-    when = {"Rečica ob Savinji": "Začne snežiti v soboto zvečer", "Gornji Grad": "Začne snežiti v soboto zvečer",
-            "Luče": "Začne snežiti v soboto zvečer", "Solčava": "Začne snežiti v soboto proti večeru",
-            "Logarska dolina": "Začne snežiti v soboto popoldne",
-            "Golte": "Sneži že v soboto čez dan, največ od popoldneva", "Raduha": "Sneži že v soboto čez dan, nekaj ga je padlo že prej"}
+    zv = "Začne snežiti v soboto proti večeru"
+    when = {"Rečica ob Savinji": zv, "Gornji Grad": zv, "Luče": zv,
+            "Solčava": "Začne snežiti v soboto popoldne", "Logarska dolina": "Začne snežiti v soboto popoldne",
+            "Golte": "Sneži od sobote dopoldne", "Raduha": "Sneži od sobote dopoldne, nekaj ga je padlo že prej"}
     assert [n for _, k in PASOVI for n in k] == list(RAZPONI)
 
-    lead = (f"Najprej bo težava veter: od petka, 1. januarja, ob 21. uri do sobote do 12. ure velja oranžno opozorilo ARSO. "
-            f"Po nižinah so ponekod možni sunki nad 70{NB}km/h, v nekoliko višjih legah okoli 100{NB}km/h. "
-            f"Sneg pride v soboto zvečer: do nedelje do 24. ure ga bo po moji oceni v Rečici ob Savinji od 0 do 15{NB}cm, "
-            f"v Logarski dolini od 10 do 35{NB}cm, na Golteh od 30 do 60{NB}cm.")
+    lead = (f"V soboto popoldne in zvečer bo dež prešel v sneg. ARSO je razglasil oranžno opozorilo za sneg od sobote ob 19. uri "
+            f"do nedelje do 8. ure. Po moji oceni bo do konca nedelje v Rečici ob Savinji od 5 do 20{NB}cm novega snega, "
+            f"v Logarski dolini od 25 do 50{NB}cm, na Golteh od 45 do 80{NB}cm.")
 
     opozorilo = (
         '<div style="margin:1.2rem 0;padding:1rem 1.1rem;border:2px solid #fb923c;border-radius:14px;background:rgba(251,146,60,.12)">'
-        '<p style="margin:0 0 .3rem;font-weight:800;font-size:1.05rem;color:#fdba74">Oranžno opozorilo ARSO za veter</p>'
-        '<p style="margin:0 0 .3rem;font-weight:700">Od petka, 1. 1., ob 21. uri do sobote, 2. 1., do 12. ure</p>'
-        f'<p style="margin:0 0 .5rem">»Sunki vetra bodo nevarno močni. Možna je škoda na objektih. Ne hodite v gozd.«</p>'
-        '<p style="margin:0;font-size:.8rem;color:var(--muted)">Vir: Agencija Republike Slovenije za okolje, opozorilo izdano 1. 1. 2027 ob 9.20. '
+        '<p style="margin:0 0 .3rem;font-weight:800;font-size:1.05rem;color:#fdba74">Oranžno opozorilo ARSO za sneg</p>'
+        '<p style="margin:0 0 .3rem;font-weight:700">Od sobote, 2. 1., ob 19. uri do nedelje, 3. 1., do 8. ure</p>'
+        f'<p style="margin:0 0 .5rem">ARSO pričakuje zimske razmere od sobote popoldne do nedelje dopoldne. V večjem delu države lahko po nižinah zapade '
+        f'od 10 do 20{NB}cm, v višjih legah do okoli 40{NB}cm snega.</p>'
+        '<p style="margin:0;font-size:.8rem;color:var(--muted)">Vir: Agencija Republike Slovenije za okolje, opozorilo izdano 2. 1. 2027 ob 6.35. '
         f'Veljavno stanje preverite na {a("https://meteo.arso.gov.si/met/sl/warning/", "strani opozoril ARSO")}.</p></div>')
 
-    posod = ('<p class="vs-note"><strong>Posodobljeno 1. januarja 2027 dopoldne:</strong> dodan je veter, razponi za Solčavo, Logarsko dolino, '
-             'Golte in Raduho so nižji, sneg v dolini pa po novih izračunih pride nekoliko pozneje.</p>')
+    posod = ('<p class="vs-note"><strong>Zadnja posodobitev: sobota, 2. januarja 2027 dopoldne.</strong> ARSO je opozorilo za sneg dvignil na oranžno '
+             'stopnjo, moji razponi za vse kraje pa so po novih izračunih višji.</p>')
 
-    p0 = [
-        posod,
-        "<strong>Po moji presoji zna biti veter ta konec tedna večja težava kot sneg.</strong> Sneg v dolini lahko izostane, "
-        "veter pa napovedujejo že za noč na soboto.",
-        opozorilo,
-        f"ARSO v napovedi z dne 1. januarja piše, da bo v noči na soboto in v soboto zjutraj pihal močan jugozahodnik. Po nižinah bo ponekod "
-        f"v sunkih presegel 70{NB}km/h, v nekoliko višjih legah okoli 100{NB}km/h. Dopoldne bo slabel, popoldne zapiha veter vzhodnih smeri, "
-        "v noči na nedeljo pa severni.",
-        fig_veter(S),
-        "Za Rečico, Solčavo in Logarsko dolino je sredina modelov nižja od 70" + NB + "km/h, ki jih navaja ARSO. Ozke doline modeli slabo zajamejo, "
-        "posamezni pa tudi za Rečico kažejo sunke nad 80" + NB + "km/h. Zato se ravnajte po opozorilu ARSO.",
-        '<ul style="padding-left:1.2rem">'
-        "<li><strong>Še danes pospravite</strong> vse, kar lahko odnese: kante, vrtno pohištvo, cerade, okraske.</li>"
-        "<li><strong>Ne hodite v gozd</strong> in ne parkirajte pod drevesi.</li>"
-        "<li><strong>Napolnite telefon</strong> in pripravite svetilko, če bi zmanjkalo elektrike.</li>"
-        "<li><strong>Na cesti</strong> računajte na veje na vozišču, predvsem v soboto zjutraj.</li>"
-        "</ul>",
-    ]
     p1 = [
-        f"<strong>Kratek odgovor:</strong> v dolini lahko zapade nekaj centimetrov snega, ob neugodnem razpletu pa nič ali do 15{NB}cm. "
-        "Višje ob Savinji ga bo precej več. Navedene količine pomenijo novi sneg, ne višine snežne odeje. "
-        "Pred prehodom dežja v sneg bo v dolini deževalo, zato se bo na mokrih tleh obdržal le del.",
+        posod,
+        opozorilo,
         fig_kraji(S, when),
-        f"Seštevek teče od četrtka ob 10. uri, zato je v številkah za gore tudi sneg, ki je že padel (na Raduhi po ansamblu okoli {num(raduha_ze, 0)}{NB}cm).",
+        f"<strong>Kako brati številke:</strong> to je novi sneg, ne višina snežne odeje. Na mokrih tleh se ga bo obdržal le del. "
+        f"Moj seštevek teče od četrtka ob 10. uri, zato je v številkah za gore tudi sneg, ki je že padel "
+        f"(po ansamblu na Golteh okoli {num(ze['Golte'], 0)}{NB}cm, na Raduhi okoli {num(ze['Raduha'], 0)}{NB}cm). "
+        f"ARSO napoved za višje lege velja samo za obdobje od sobote popoldne.",
     ]
     p2 = [
-        "Animacija prikazuje, kdaj zapiha, kako se meja sneženja dviga in spušča ter kje se nabira sneg. Lahko jo ustavite ali premikate z drsnikom.",
-        anim_html(S),
+        f"Včeraj sem pričakoval, da bo veter večja težava. Na postaji v Rečici je bil najmočnejši sunek ponoči {num(po['sunek_ponoci_kmh'], 1)}{NB}km/h, "
+        "med 1. in 2. uro. Drugje, predvsem na grebenih, je lahko pihalo močneje.",
+        "Oranžno opozorilo ARSO za veter velja še v soboto od 8. do 12. ure. Popoldne zapiha veter vzhodnih smeri, v ponedeljek in torek pa ARSO "
+        "na Štajerskem napoveduje okrepljen severni veter.",
     ]
     p3 = [
-        "<strong>Petek:</strong> čez dan se bo ponekod delno razjasnilo, popoldne se bo začel krepiti južni veter.",
-        "<strong>Noč na soboto:</strong> močan jugozahodni veter in padavine. Meja sneženja bo po napovedi ARSO v severni Sloveniji sprva "
-        "okoli 700" + NB + "m, nato se bo dvignila nad 1200" + NB + "m.",
-        "<strong>Sobota:</strong> dopoldne veter slabi, čez dan se padavine od juga znova krepijo. Proti večeru se bo meja sneženja hitro spuščala.",
-        "<strong>Noč na nedeljo:</strong> dež bo tudi po nižinah prešel v sneg. Večina modelov prehod v Rečici postavlja med 19. in 22. uro v soboto, "
-        "v Lučah okoli 18. ali 19. ure.",
-        "<strong>Nedelja:</strong> padavine bodo zjutraj oslabele in čez dan večinoma ponehale. Hladneje bo.",
-        f"Padavin bo v Rečici od četrtka do nedelje okoli {num(mm['Rečica ob Savinji'], 0)}{NB}mm, v Lučah okoli {num(mm['Luče'], 0)}{NB}mm. "
-        f"ARSO je za soboto in nedeljo izdal tudi rumeno opozorilo za dež. Spremljajte {a('/vodostaj-savinje/', 'vodostaj Savinje')}.",
+        "Animacija prikazuje, kako se meja sneženja od četrtka do nedelje dviga in spušča ter kje se nabira sneg. Lahko jo ustavite ali premikate z drsnikom.",
+        anim_html(S),
     ]
     p4 = [
-        "V dolini lahko odloča že stopinja ali dve. Če se bo zrak v soboto zvečer dovolj zgodaj ohladil, padavine pa bodo še trajale, bo snega več. "
-        "Če bo hladen zrak prišel prepozno, bo večina padavin padla v obliki dežja.",
+        "<strong>Sobota dopoldne:</strong> oblačno in deževno, južni veter slabi.",
+        "<strong>Sobota popoldne in zvečer:</strong> meja sneženja se bo hitro spustila do nižin. Večina modelov prehod v sneg v Rečici postavlja "
+        "med 16. in 20. uro, največkrat okoli 18. ure.",
+        "<strong>Noč na nedeljo:</strong> po nižinah bo snežilo. Večino snega v dolini pričakujem še pred polnočjo.",
+        "<strong>Nedelja:</strong> padavine bodo dopoldne postopno ponehale. Temperature bodo večinoma od –1 do 3" + NB + "°C.",
+        f"Na postaji je od četrtka do sobote ob 9. uri padlo {num(po['padavine_mm'], 1)}{NB}mm, modeli pa do konca nedelje skupaj kažejo okoli "
+        f"{num(mm_konec, 0)}{NB}mm. ARSO za soboto in nedeljo opozarja tudi na dež. Spremljajte {a('/vodostaj-savinje/', 'vodostaj Savinje')}.",
+    ]
+    p5 = [
         fig_models(S),
         f"Za Rečico posamezni modeli po uporabljenem pragu kažejo od {num(min(det_rec.values()), 0)} do {num(max(det_rec.values()), 0)}{NB}cm snega. "
         f"Pri ansamblu je mediana {num(q(e_rec, .5), 0)}{NB}cm, 8 od 10 izračunov pa se giblje med {num(q(e_rec, .1), 0)} in {num(q(e_rec, .9), 0)}{NB}cm.",
-        f"Sredino svoje ocene sem postavil nižje od mediane. Od osmih modelov z lastnim izračunom snega štirje ({', '.join(zero[:-1])} in {zero[-1]}) "
-        f"za Rečico kažejo 0{NB}cm, ICON in ICON-2I od {num(min(native[k] for k in small), 0)} do {num(max(native[k] for k in small), 0)}{NB}cm, "
-        f"ECMWF IFS in ECMWF AIFS pa od {num(min(native[k] for k in big), 0)} do {num(max(native[k] for k in big), 0)}{NB}cm. Od tod tudi spodnja meja 0{NB}cm.",
-        f"Previden je tudi naš poskusni model MTR sneg. Možnost, da bo ob nedeljskem jutranjem merjenju vsaj 1{NB}cm novega snega, "
-        f"ocenjuje na {pct(mtr['Gornji Grad'])} v Gornjem Gradu, {pct(mtr['Luče'])} v Lučah in {pct(mtr['Solčava'])} v Solčavi. "
-        "Ta verjetnost velja samo za sneg, ki ga pokaže nedeljsko jutranje merjenje, moja ocena in graf pa za ves sneg do nedelje do 24. ure.",
-        f"Za Golte sem ocenil nekoliko manj, kot kaže sredina posameznih modelov (okoli {num(golte_med, 0)}{NB}cm), "
-        "ker bo meja sneženja po napovedi ARSO del noči na soboto nad 1200" + NB + "m.",
-    ]
-    p5 = [
-        '<ul style="padding-left:1.2rem">'
-        f"<li><strong>Vozniki:</strong> računajte na moker in težek sneg od sobote zvečer. Zimsko opremo imejte pripravljeno, še posebej za vožnjo proti Solčavi, v Logarsko dolino in čez {a('https://crnivec.si/', 'Črnivec')}.</li>"
-        f"<li><strong>Nedelja zvečer:</strong> ohladilo se bo, zato lahko mokre ceste in sneg pomrznejo. Spremljajte razmere na cestah zaradi {a('/zima/poledica/', 'nevarnosti poledice')}.</li>"
-        "<li><strong>Gorniki:</strong> ARSO za petek in soboto opozarja z oranžno stopnjo na snežne plazove. Ob močnem vetru in novem snegu odložite turo.</li>"
-        f"<li><strong>V soboto:</strong> znova preverite napoved. {a('/zima/meja-snezenja/', 'Meja sneženja')} in {a('/zima/snezna-karta/', 'ocena količine snega')} se lahko še spremenita.</li>"
-        "</ul>",
+        f"Od osmih modelov z lastnim izračunom snega trije za Rečico še vedno kažejo 0{NB}cm, dva od {num(min(native[k] for k in small), 0)} do "
+        f"{num(max(native[k] for k in small), 0)}{NB}cm, trije pa od {num(min(native[k] for k in big), 0)} do {num(max(native[k] for k in big), 0)}{NB}cm. "
+        f"Zato je moja spodnja meja za Rečico (5{NB}cm) nižja od ARSO napovedi za nižine.",
+        f"Naš poskusni model MTR sneg ostaja previden. Možnost, da bo ob nedeljskem jutranjem merjenju vsaj 1{NB}cm novega snega, ocenjuje na "
+        f"{pct(mtr['Gornji Grad'])} v Gornjem Gradu, {pct(mtr['Luče'])} v Lučah in {pct(mtr['Solčava'])} v Solčavi. Pri tem ga ne upoštevam: "
+        "drugi modeli in ARSO kažejo precej več.",
+        f"Za Golte sem ocenil manj, kot kaže sredina posameznih modelov (okoli {num(golte_med, 0)}{NB}cm), ker se bo meja sneženja spustila šele popoldne.",
     ]
     p6 = [
         '<ul style="padding-left:1.2rem">'
+        f"<li><strong>Vozniki:</strong> od popoldneva računajte na zimske razmere. Če pot ni nujna, jo prestavite, še posebej proti Solčavi, v Logarsko dolino in čez {a('https://crnivec.si/', 'Črnivec')}.</li>"
+        "<li><strong>Doma:</strong> moker sneg lahko lomi veje in povzroči izpade elektrike. Napolnite telefon in pripravite svetilko.</li>"
+        f"<li><strong>Nedelja zvečer:</strong> mokre ceste in sneg lahko pomrznejo. Spremljajte razmere zaradi {a('/zima/poledica/', 'nevarnosti poledice')}.</li>"
+        "<li><strong>Gorniki:</strong> za snežne plazove velja oranžno opozorilo ARSO do nedelje zvečer. V gore ne hodite.</li>"
+        "</ul>",
+    ]
+    p7 = [
+        '<ul style="padding-left:1.2rem">'
         "<li>Razponi po krajih so moja presoja na podlagi modelov, ne neposreden izračun in ne uradna napoved. Uradna opozorila izdaja ARSO.</li>"
         "<li>Postaja IREICA1 snega ne meri.</li>"
-        "<li>Modeli ozkih dolin in senčnih leg ne zajamejo dovolj dobro, to velja za sneg in za veter.</li>"
-        "<li>Napoved temelji na podatkih iz petka dopoldne, sneg pa naj bi prišel šele v soboto zvečer. Do takrat se lahko napoved še spremeni.</li>"
+        "<li>Modeli ozkih dolin in senčnih leg ne zajamejo dovolj dobro.</li>"
+        "<li>Napoved temelji na podatkih iz sobote zjutraj in je zadnja posodobitev tega članka.</li>"
         "</ul>",
         '<p class="vs-note" style="margin-top:1.5rem"><strong>Uporaba vsebine:</strong> Besedilo, grafe in podatke lahko povzemate le ob navedbi avtorja (Filip Eremita, Meteorec) in neposredne povezave na ta članek. '
         'Za prepis ali vdelavo grafov in izračunov se predhodno dogovorite z avtorjem.</p>',
     ]
-    title = "Najprej močan veter, nato sneg: kaj čaka našo dolino"
-    desc = "V noči na soboto oranžno opozorilo za veter, sunki ponekod nad 70 km/h. Nato sneg: Rečica 0–15 cm, Logarska dolina 10–35 cm, Golte 30–60 cm."
+    title = "Sneg v soboto zvečer: v Rečici od 5 do 20 cm"
+    desc = "Oranžno opozorilo ARSO za sneg od sobote zvečer. Moja ocena do konca nedelje: Rečica 5–20 cm, Logarska dolina 25–50 cm, Golte 45–80 cm."
     assert len(title) <= 60 and len(desc) <= 160, (len(title), len(desc))
     sec = lambda lab, head, i, ps: {"label": lab, "heading": head, "id": i, "paragraphs": ps}
     return {
         "title": title, "meta_description": desc,
-        "tags": ["veter", "sneg", "napoved", "opozorilo ARSO", "Golte", "Logarska dolina", "januar"],
+        "tags": ["sneg", "opozorilo ARSO", "napoved", "veter", "Golte", "Logarska dolina", "januar"],
         "section_label": "Napoved", "og_photo": "misty-valley", "og_accent_hex": "#fb923c",
         "lead": lead, "callout": None,
         "sections": [
-            sec("01 — veter", "Najprej veter v noči na soboto", "veter", p0),
-            sec("02 — sneg", "Koliko snega bo padlo?", "odgovor", p1),
-            sec("03 — animacija", "Od vetra do snega v 38 sekundah", "animacija", p2),
-            sec("04 — kdaj", "Kako se bo vreme razvijalo", "kdaj", p3),
-            sec("05 — razpon", "Zakaj je v dolini razpon tako velik?", "razpon", p4),
-            sec("06 — praktično", "Na kaj se pripraviti pri snegu?", "prakticno", p5),
-            sec("07 — omejitve", "Česa napoved ne pove?", "omejitve", p6),
+            sec("01 — sneg", "Koliko snega bo padlo?", "odgovor", p1),
+            sec("02 — veter", "Kaj je prinesel veter?", "veter", p2),
+            sec("03 — animacija", "Potek v 38 sekundah", "animacija", p3),
+            sec("04 — kdaj", "Kdaj dež preide v sneg?", "kdaj", p4),
+            sec("05 — razpon", "Zakaj je razpon še vedno velik?", "razpon", p5),
+            sec("06 — praktično", "Na kaj se pripraviti?", "prakticno", p6),
+            sec("07 — omejitve", "Česa napoved ne pove?", "omejitve", p7),
         ],
-        "sources_note": ("Viri: napovedi modelov prek Open-Meteo (CC BY 4.0), pripravljene 1. 1. 2027 dopoldne; napoved in opozorila ARSO "
-                         "(Vir: Agencija Republike Slovenije za okolje); poskusni model MTR sneg (Meteorec). Podatki za članek: data/sneg-vikend-0101.json."),
+        "sources_note": ("Viri: napovedi modelov prek Open-Meteo (CC BY 4.0), pripravljene 2. 1. 2027 dopoldne; napoved in opozorila ARSO "
+                         "(Vir: Agencija Republike Slovenije za okolje); meritve postaje IREICA1; poskusni model MTR sneg (Meteorec). "
+                         "Podatki za članek: data/sneg-vikend-0102.json."),
     }
 
 
@@ -501,7 +470,7 @@ def main():
     ftp.TODAY = published.date().isoformat()
     slug, html, entry, og_meta = ftp.build_html(
         article, published.year, published.month, published, slug=SLUG,
-        back=("/blog/", "← Vsi članki"), og_title="Najprej veter,\nnato sneg", meta_note="napoved",
+        back=("/blog/", "← Vsi članki"), og_title="Sneg v soboto\nzvečer", meta_note="napoved",
         nav_label="O postaji", nav_href="/o-postaji.html")
     html = html.replace(f'"dateModified": "{published.isoformat()}"', f'"dateModified": "{now.isoformat()}"')
     lead = f'<p class="lead">{article["lead"]}</p>'
