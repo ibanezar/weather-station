@@ -161,6 +161,7 @@ CORE = {
     "rojstnodnevno-vreme/":      ("monthly", "0.6"),
     "nebo-nocoj/":               ("monthly", "0.6"),
     "sonce-elektrarna/":         ("monthly", "0.6"),
+    "elektrika/":                ("monthly", "0.7"),
     "vreme-na-fotografiji/":     ("monthly", "0.5"),
     # Vreme in ADHD: pogoji za gibanje, spanje, vročino (tools/generate_adhd_page.py; ne trdi vpliva na simptome).
     "adhd/":                     ("daily",   "0.6"),

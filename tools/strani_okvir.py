@@ -35,7 +35,7 @@ STRANI = (
     (r"/kakovost-zraka/", "okolje", {"ikone": ("cloud-fog", "cloud-fog", "flower")}),
     (r"/invazivke/", "okolje", {"ikone": ("map-pin", "map-pin")}),
     (r"/test-napovedi/", "data", {"ikone": ("target",) * 9, "kaj": "Najmanjša povprečna napaka za jutri: {}"}),
-    (r"/(?:agrometeo|biovreme|kakovost-zraka|opozorilo-pred-pozebo|dolzina-dneva|sonce-v-dolini|jutro-v-dolini|sonce-elektrarna|nebo-nocoj|sezona|invazivke|prah)/", "okolje", {}),
+    (r"/(?:agrometeo|biovreme|kakovost-zraka|opozorilo-pred-pozebo|dolzina-dneva|sonce-v-dolini|jutro-v-dolini|sonce-elektrarna|elektrika|nebo-nocoj|sezona|invazivke|prah)/", "okolje", {}),
     (r"/vreme-v-gorah/", "kraji", {}),
     (r"/(?:ekstremno-vreme|podatki|test-napovedi|vreme-2026|zgresitve|dolina-v-tednu)/", "data", {}),
     (r"/mtr/", "mtr", {}),

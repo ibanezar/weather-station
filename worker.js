@@ -1728,6 +1728,135 @@ async function _cronCheckNebo(env) {
   return out && out.skipped ? { ok: false, reason: out.skipped } : true;
 }
 
+// ── Elektrika (/elektrika/): cena za dan vnaprej in obvestilo o najcenejšem oknu ──
+// Vir: Energy-Charts (Fraunhofer ISE), cona SI. Licenca je zapisana v odgovoru in se razlikuje po conah: cene objavimo SAMO, če je CC BY 4.0
+// (»private and internal use« ne sme ven). Meja vira je 2 klica na minuto; cron kliče le, ko manjka danes ali (od 13. ure) jutri, največ na 15 min.
+// Obiskovalec vira nikoli ne sproži. Okno je strnjenih 1–4 ur z najnižjo vsoto borza + omrežnina za energijo (brez DDV in pribitka dobavitelja).
+const EL_KEY = "cache/elektrika.json";
+const EL_PUSH_KEY = "push/elektrika-subs.json";
+const EL_PAGE_URL = "https://meteorec.si/elektrika/";
+const EL_UR = [1, 2, 3, 4];
+const EL_POSKUS_MS = 14 * 60 * 1000;
+const EL_VECER_OD = 18, EL_VECER_DO = 22;                       // obvestilo za jutri
+const EL_PRED_MS = 20 * 60 * 1000, EL_PO_MS = 10 * 60 * 1000;   // obvestilo ob začetku okna
+// <elektrika-jedro> Isti blok je v elektrika/elektrika.js in worker.js: spremeni oba (tools/test_elektrika.mjs primerja besedilo).
+// Časovni bloki omrežnine od 1. 1. 2027 (Ur. l. RS 76/25) in postavke za energijo za leto 2027 (Agencija za energijo, c/kWh brez DDV).
+const EL_BLOKI = [[6, 3, 5, 4, 5], [12, 1, 3, 3, 4], [17, 2, 4, 4, 5], [20, 1, 3, 3, 4], [22, 2, 3, 3, 4], [24, 3, 5, 4, 5]];   // [do ure, delavnik višja, delavnik nižja, prost višja, prost nižja]
+const EL_POSTAVKE = { 2027: [0, 2.174, 2.114, 1.969, 1.626, 1.886] };   // leto → [_, blok 1 … blok 5]; novo leto = nova vrstica
+const EL_PRAZNIKI = ["01-01", "01-02", "02-08", "04-27", "05-01", "05-02", "06-25", "08-15", "10-31", "11-01", "12-25", "12-26"];
+function _elPlusDan(d, n) { return new Date(Date.parse(d + "T12:00:00Z") + n * 864e5).toISOString().slice(0, 10); }
+function _elVelikaNoc(l) {
+  const a = l % 19, b = Math.floor(l / 100), c = l % 100, e = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+  const f = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - e - (c % 4)) % 7, g = e + f - 7 * Math.floor((a + 11 * e + 22 * f) / 451) + 114;
+  return l + "-" + String(Math.floor(g / 31)).padStart(2, "0") + "-" + String(g % 31 + 1).padStart(2, "0");
+}
+function _elProst(d) {
+  const t = new Date(d + "T12:00:00Z").getUTCDay();
+  return t === 0 || t === 6 || EL_PRAZNIKI.includes(d.slice(5)) || d === _elPlusDan(_elVelikaNoc(Number(d.slice(0, 4))), 1);
+}
+function _elBlok(d, h) {
+  const m = Number(d.slice(5, 7)), visja = m >= 11 || m <= 2;
+  return EL_BLOKI.find(v => h < v[0])[(_elProst(d) ? 3 : 1) + (visja ? 0 : 1)];
+}
+// Postavka omrežnine za energijo; za leto brez vpisanih postavk 0 (takrat šteje samo cena na borzi).
+function _elOmreznina(d, h) { const p = EL_POSTAVKE[d.slice(0, 4)]; return p ? p[_elBlok(d, h)] : 0; }
+function _elLokalno(ms) {
+  const s = new Date(ms).toLocaleString("sv-SE", { timeZone: "Europe/Ljubljana" });
+  return { d: s.slice(0, 10), h: Number(s.slice(11, 13)) };
+}
+// [[unix s, EUR/MWh], …] (15 ali 60 min) → ure {ms, d, h, borza, cena} v c/kWh; cena = borza + omrežnina za energijo.
+function _elUre(tocke) {
+  const m = new Map();
+  for (const [s, p] of tocke || []) {
+    if (typeof s !== "number" || typeof p !== "number" || !isFinite(p)) continue;
+    const k = Math.floor(s / 3600) * 3600e3, x = m.get(k) || [0, 0];
+    x[0] += p; x[1]++; m.set(k, x);
+  }
+  return [...m].sort((a, b) => a[0] - b[0]).map(([ms, x]) => {
+    const l = _elLokalno(ms), borza = x[0] / x[1] / 10;
+    return { ms, d: l.d, h: l.h, borza, cena: borza + _elOmreznina(l.d, l.h) };
+  });
+}
+// Cel dan ima 24 ur, ob premiku ure 23 ali 25.
+function _elImaDan(ure, d) { return ure.filter(u => u.d === d).length >= 23; }
+// Najcenejše strnjeno okno `n` ur v dnevu `d`; noc = false: samo med 6. in 22. uro; odMs: ure, ki so že mimo, ne štejejo.
+function _elOkno(ure, d, n, noc, odMs) {
+  const u = ure.filter(x => x.d === d && (noc || (x.h >= 6 && x.h < 22)) && !(odMs && x.ms + 3600e3 <= odMs));
+  let naj = null;
+  for (let i = 0; i + n <= u.length; i++) {
+    if (u[i + n - 1].ms - u[i].ms !== (n - 1) * 3600e3) continue;
+    let s = 0, b = 0;
+    for (let j = i; j < i + n; j++) { s += u[j].cena; b += u[j].borza; }
+    if (!naj || s / n < naj.cena - 1e-9) naj = { od: u[i].ms, do: u[i].ms + n * 3600e3, hOd: u[i].h, hDo: u[i + n - 1].h + 1, cena: s / n, borza: b / n };
+  }
+  return naj;
+}
+function _elRazpon(o) { return "od " + o.hOd + ". do " + o.hDo + ". ure"; }
+function _elSt(x) { return (Math.round(x * 10) / 10).toFixed(1).replace(".", ",").replace("-", "−"); }
+// </elektrika-jedro>
+async function _elBeri(env, kljuc, prazno) { try { const o = await env?.PHOTOS_R2?.get(kljuc); return o ? JSON.parse(await o.text()) : prazno; } catch (_) { return prazno; } }
+async function _elPisi(env, kljuc, v) { await env.PHOTOS_R2.put(kljuc, JSON.stringify(v), { httpMetadata: { contentType: "application/json" } }); }
+function _elLicencaOk(s) { return /CC[ -]BY[ -]4\.0|creativecommons\.org\/licenses\/by\/4\.0/i.test(String(s || "")) && !/private|internal/i.test(String(s)); }
+// Odgovor v1 /price: { license_info, unix_seconds: […], price: […], unit }.
+function _elPreberi(j) {
+  const t = (j && j.unix_seconds) || [], p = (j && j.price) || [];
+  if (!t.length || t.length !== p.length || !/^EUR ?\/ ?MWh$/i.test(String(j.unit || ""))) throw new Error("nepričakovana oblika odgovora");
+  return { licenca: String(j.license_info || ""), tocke: t.map((s, i) => [s, p[i]]).filter(x => typeof x[0] === "number" && typeof x[1] === "number") };
+}
+async function _elOsvezi(env, now) {
+  const k = await _elBeri(env, EL_KEY, {}), z = _elLokalno(now), jutri = _elPlusDan(z.d, 1);
+  const ure = _elUre(k.tocke);
+  if (_elImaDan(ure, z.d) && (_elImaDan(ure, jutri) || z.h < 13)) return k;
+  if (now - (k.poskus || 0) < EL_POSKUS_MS) return k;
+  k.poskus = now;
+  try {
+    const ctrl = new AbortController(), tid = setTimeout(() => ctrl.abort(), 15000);
+    const r = await fetch(`https://api.energy-charts.info/price?bzn=SI&start=${z.d}&end=${z.h < 13 ? z.d : jutri}`, { signal: ctrl.signal, headers: { "Accept": "application/json" } }).finally(() => clearTimeout(tid));
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const n = _elPreberi(await r.json());
+    k.licenca = n.licenca; k.ok = _elLicencaOk(n.licenca); k.tocke = k.ok ? n.tocke : []; k.ts = now; k.napaka = k.ok ? null : "licenca ne dovoli objave";
+  } catch (e) { k.napaka = String((e && e.message) || e).slice(0, 160); }
+  await _elPisi(env, EL_KEY, k);
+  return k;
+}
+async function _elNotify(env, ure, now) {
+  if (!env?.PHOTOS_R2 || !env.VAPID_PRIVATE) return { sent: 0, skipped: "ni shrambe ali VAPID" };
+  const z = _elLokalno(now), jutri = _elPlusDan(z.d, 1), vecer = z.h >= EL_VECER_OD && z.h < EL_VECER_DO && _elImaDan(ure, jutri);
+  const subs = await _elBeri(env, EL_PUSH_KEY, []), novo = new Map(), dead = new Set(); let sent = 0;
+  for (const sub of subs) {
+    const st = Object.assign({}, sub.st), poslji = [];
+    if (sub.jutri && vecer && st.jutri !== jutri) {
+      const o = _elOkno(ure, jutri, sub.ur, sub.noc);
+      if (o) poslji.push(["jutri", jutri, { title: "Jutri najceneje " + _elRazpon(o), body: "Povprečno " + _elSt(o.cena) + " c/kWh (borza in omrežnina, brez DDV in pribitka dobavitelja).", tag: "elektrika-jutri" }]);
+    }
+    if (sub.zacetek) for (const d of [z.d, jutri]) {
+      if (st.zacetek === d || !_elImaDan(ure, d)) continue;
+      const o = _elOkno(ure, d, sub.ur, sub.noc);
+      if (o && now >= o.od - EL_PRED_MS && now <= o.od + EL_PO_MS) poslji.push(["zacetek", d, { title: "Najcenejša elektrika " + _elRazpon(o), body: "Povprečno " + _elSt(o.cena) + " c/kWh. Čas za pranje, bojler ali polnjenje.", tag: "elektrika-zacetek" }]);
+    }
+    for (const [vrsta, d, p] of poslji) {
+      try {
+        const code = await _sendPush(env, sub, { ...p, url: EL_PAGE_URL, icon: "/icon-192.png" });
+        if (code === 404 || code === 410) { dead.add(sub.endpoint); break; }
+        sent++; st[vrsta] = d; novo.set(sub.endpoint, st);
+      } catch (_) {}
+    }
+  }
+  if (dead.size || novo.size) {
+    // Seznam preberemo znova: prijava ali odjava med pošiljanjem se ne sme izgubiti.
+    const svez = await _elBeri(env, EL_PUSH_KEY, subs);
+    await _elPisi(env, EL_PUSH_KEY, svez.filter(x => !dead.has(x.endpoint)).map(x => (novo.has(x.endpoint) ? { ...x, st: novo.get(x.endpoint) } : x)));
+  }
+  return { sent, pruned: dead.size };
+}
+async function _cronElektrika(env, now = Date.now()) {
+  if (!env?.PHOTOS_R2) return { ok: false, reason: "ni shrambe" };
+  const k = await _elOsvezi(env, now), ure = _elUre(k.tocke), z = _elLokalno(now);
+  if (!_elImaDan(ure, z.d)) return { ok: false, reason: "ni cen za danes: " + (k.napaka || "vir jih nima") };
+  await _elNotify(env, ure, now);
+  return z.h >= 20 && !_elImaDan(ure, _elPlusDan(z.d, 1)) ? { ok: false, reason: "ni cen za jutri: " + (k.napaka || "vir jih nima") } : true;
+}
+
 // ── Migrenski alarm (Web Push, /migrena/) ──────────────────
 // Ločen seznam naročnin (kot crnivec.si in gobe): kdor se naroči na padec tlaka, ne dobi vročine ali dežja
 // na Rečici in obratno. Naročnina nosi samo prag (3, 5 ali 8 hPa v 24 h) in stanje alarma -- nobenega
@@ -4159,7 +4288,7 @@ async function _cronDispatchGithubWorkflow(env, workflowFile, inputs) {
 // 15 min (ne ob vsakem tiku): ~900 zapisov/dan.
 const CRON_JOBS = {           // ime → največja dovoljena starost zadnjega teka (min)
   thresholds: 20, nowcast: 20, rain_start_stop: 20, fc_thresholds: 20, aurora: 20, crnivec: 20, migrena: 20, nebo: 20, snegofili: 20, ocene: 20,
-  lightning: 20, radar_composite: 20, radar_vrh: 20, icon_cells: 20, varpolje_solar: 20, napoved_om: 20,
+  lightning: 20, radar_composite: 20, radar_vrh: 20, icon_cells: 20, varpolje_solar: 20, napoved_om: 20, elektrika: 20,
   score_napovej: 30 * 60, dispatch: 30 * 60, rr24h_snapshot: 30 * 60, dispatch_precip: 30 * 60, dispatch_prerender: 130, dispatch_zdrs: 30 * 60,
 };
 // Novo dnevno opravilo: do tega časa brez zapisa »čaka na prvi tek«, sicer bi varuh isti dan javil lažen izpad (`_since` je že star).
@@ -5046,6 +5175,7 @@ export default {
     ctx.waitUntil(_cronBeat(env, "crnivec", () => _cronCheckCrnivec(env)));
     ctx.waitUntil(_cronBeat(env, "migrena", () => _cronCheckMigrena(env)));
     ctx.waitUntil(_cronBeat(env, "nebo", () => _cronCheckNebo(env)));          // sam se omeji na večer in enkrat na uro
+    ctx.waitUntil(_cronBeat(env, "elektrika", () => _cronElektrika(env)));     // vir kliče samo, ko manjkajo cene
     ctx.waitUntil(_cronBeat(env, "snegofili", () => _cronCheckSnegofili(env)));   // sam se omeji na dan in enkrat na uro
     ctx.waitUntil(_cronBeat(env, "varpolje_solar", () => _cronVarpoljeSolar(env)));
     ctx.waitUntil(_cronBeat(env, "napoved_om", () => _cronNapovedOm(env)));    // sam se omeji na ~15 min
@@ -5181,6 +5311,15 @@ export default {
             status: 502, headers: { ...CORS_ALLOWED, "Content-Type": "application/json", "Cache-Control": "no-store" }
           });
         }
+      }
+
+      // ── /elektrika ─────────────────────────────────────────
+      // Cena za dan vnaprej (SI): samo shranjena kopija, vir kliče cron (_cronElektrika).
+      if (path === "/elektrika") {
+        const k = await _elBeri(env, EL_KEY, {}), ok = k.ok === true && Array.isArray(k.tocke) && k.tocke.length > 0;
+        return new Response(JSON.stringify(ok ? { ok, ts: k.ts, enota: "EUR/MWh", vir: "energy-charts.info", licenca: k.licenca, tocke: k.tocke } : { ok: false }), {
+          headers: { ...CORS_ALLOWED, "Content-Type": "application/json", "Cache-Control": ok ? "max-age=300" : "no-store" }
+        });
       }
 
       // ── /arso-toca ─────────────────────────────────────────
@@ -10487,6 +10626,26 @@ POMEMBNO: Nikoli ne trdi 100% gotovosti. Vedno spomni uporabnika (v "note"), naj
           const ep = body.endpoint || (body.subscription && body.subscription.endpoint);
           const next = subs.filter(x => x.endpoint !== ep);
           if (r2 && next.length !== subs.length) await nWrite(next);
+          return pj({ ok: true });
+        }
+
+        // Elektrika: lasten seznam (EL_PUSH_KEY), naročnina nosi dolžino okna, »tudi ponoči« in dve vrsti obvestila.
+        // Brez obeh vrst = odjava s tega seznama; brskalnika NE odjavimo (lahko je naročen tudi na druga opozorila).
+        if (body.site === "elektrika" && path !== "/push/send") {
+          if (!r2) return pj({ error: "Shramba ni dosegljiva" }, 503);
+          const subs = await _elBeri(env, EL_PUSH_KEY, []);
+          if (path === "/push/subscribe") {
+            const s = body.subscription || {};
+            if (!_pushSubOk(s)) return pj({ error: "Neveljavna naročnina" }, 400);
+            if (!EL_UR.includes(body.ur)) return pj({ error: "Neveljavna dolžina okna" }, 422);
+            const jutri = body.jutri === true, zacetek = body.zacetek === true, old = subs.find(x => x.endpoint === s.endpoint);
+            const rest = subs.filter(x => x.endpoint !== s.endpoint);
+            if (jutri || zacetek) rest.push({ endpoint: s.endpoint, keys: { p256dh: s.keys.p256dh, auth: s.keys.auth }, ur: body.ur, noc: body.noc === true, jutri, zacetek, st: old ? old.st || {} : {}, ts: old ? old.ts : new Date().toISOString() });
+            await _elPisi(env, EL_PUSH_KEY, rest.slice(0, 5000));
+            return pj({ ok: true });
+          }
+          const ep = body.endpoint || (body.subscription && body.subscription.endpoint), next = subs.filter(x => x.endpoint !== ep);
+          if (next.length !== subs.length) await _elPisi(env, EL_PUSH_KEY, next);
           return pj({ ok: true });
         }
 

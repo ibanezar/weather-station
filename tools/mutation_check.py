@@ -427,6 +427,12 @@ MUTACIJE = [
     ("snegofili alarm: dvojina opozoril", "worker.js", '" tvoje opozorilo." : " tvoji opozorili.")', '" tvoje opozorilo." : " tvoja opozorila.")', "test_snegofili_alarm.mjs"),
     ("snegofili alarm: neznana točka", "worker.js", 'if (!ids.has(id) || SG_CM_ALLOWED.indexOf(cm) < 0) return null;', 'if (SG_CM_ALLOWED.indexOf(cm) < 0) return null;', "test_snegofili_alarm.mjs"),
     ("snegofili alarm: točka brez vrednosti", "worker.js", 'if (!pt || typeof pt.next24_cm !== "number") continue;', 'if (!pt) continue;', "test_snegofili_alarm.mjs"),
+    # ── Elektrika (test_elektrika.mjs, 2. 1. 2027) ──
+    ("elektrika: licenca", "worker.js", '/private|internal/i.test(String(s))', '/xyz/i.test(String(s))', "test_elektrika.mjs"),
+    ("elektrika: en poskus na 14 min", "worker.js", 'now - (k.poskus || 0) < EL_POSKUS_MS', 'false', "test_elektrika.mjs"),
+    ("elektrika: enkrat na večer", "worker.js", 'sub.jutri && vecer && st.jutri !== jutri', 'sub.jutri && vecer', "test_elektrika.mjs"),
+    ("elektrika: 20 min pred oknom", "worker.js", 'EL_PRED_MS = 20 * 60', 'EL_PRED_MS = 60 * 60', "test_elektrika.mjs"),
+    ("elektrika: potekla naročnina", "worker.js", 'if (code === 404 || code === 410) { dead.add', 'if (false) { dead.add', "test_elektrika.mjs"),
     # ── Nebo alarm (test_nebo_alarm.mjs, 19. 11. 2026) ──
     ("nebo alarm: prag oblačnosti 70 %", "worker.js", 'const NEBO_CLOUD_NO = 70;', 'const NEBO_CLOUD_NO = 700;', "test_nebo_alarm.mjs"),
     ("nebo alarm: prag Kp 7", "worker.js", 'const NEBO_KP_LIMIT = 7;', 'const NEBO_KP_LIMIT = 1;', "test_nebo_alarm.mjs"),
