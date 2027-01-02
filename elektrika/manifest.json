@@ -1,0 +1,16 @@
+{
+  "id": "/elektrika/",
+  "name": "Elektrika: kdaj je najcenejša",
+  "short_name": "Elektrika",
+  "description": "Najcenejše ure elektrike danes in jutri, z obvestilom na telefon",
+  "start_url": "/elektrika/",
+  "scope": "/elektrika/",
+  "display": "standalone",
+  "background_color": "#0F1713",
+  "theme_color": "#2F6B4F",
+  "lang": "sl",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

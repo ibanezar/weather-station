@@ -41,6 +41,7 @@ on:
       - 'igra/**'
       - 'napovej/**'
       - 'nebo-nocoj/**'
+      - 'elektrika/**'
       - 'snegofili/**'
       - 'bozicni-casovni-stroj/**'
       - 'bozicek/**'
@@ -104,6 +105,7 @@ on:
       - 'igra/**'
       - 'napovej/**'
       - 'nebo-nocoj/**'
+      - 'elektrika/**'
       - 'snegofili/**'
       - 'bozicni-casovni-stroj/**'
       - 'bozicek/**'
@@ -357,6 +359,7 @@ jobs:
           node tools/test_rojstni.mjs
           node tools/test_nebo.mjs
           node tools/test_nebo_alarm.mjs
+          node tools/test_elektrika.mjs
           node tools/test_snegofili_alarm.mjs
           node tools/test_elektrarna.mjs
           node tools/test_zig.mjs
