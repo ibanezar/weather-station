@@ -5,8 +5,33 @@
     <link>https://meteorec.si/blog/</link>
     <description>Vremenski povzetki, rekordi in analize iz Rečice ob Savinji (postaja IREICA1).</description>
     <language>sl</language>
-    <lastBuildDate>Fri, 01 Jan 2027 13:35:50 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 08:24:08 +0000</lastBuildDate>
     <atom:link href="https://meteorec.si/blog/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Sneg v soboto zvečer: v Rečici od 5 do 20 cm</title>
+      <link>https://meteorec.si/blog/koliko-snega-do-nedelje-1231.html</link>
+      <guid isPermaLink="true">https://meteorec.si/blog/koliko-snega-do-nedelje-1231.html</guid>
+      <pubDate>Sat, 02 Jan 2027 08:00:00 +0000</pubDate>
+      <description>Oranžno opozorilo ARSO za sneg od sobote zvečer. Moja ocena do konca nedelje: Rečica 5–20 cm, Logarska dolina 25–50 cm, Golte 45–80 cm.</description>
+      <category>sneg</category>
+      <category>opozorilo ARSO</category>
+      <category>napoved</category>
+      <category>veter</category>
+      <category>Golte</category>
+      <category>Logarska dolina</category>
+      <category>januar</category>
+    </item>
+    <item>
+      <title>Nevihtni opazovalec, 2. januarja 2027 ob 00:59: hiter padec zračnega tlaka</title>
+      <link>https://meteorec.si/blog/nevihtni-opazovalec-2027-01-02-0012.html</link>
+      <guid isPermaLink="true">https://meteorec.si/blog/nevihtni-opazovalec-2027-01-02-0012.html</guid>
+      <pubDate>Sat, 02 Jan 2027 08:00:00 +0000</pubDate>
+      <description>Zračni tlak na postaji IREICA1 je v zadnjih treh urah padel za 3,8 hPa (zdaj 995 hPa) — znak hitre spremembe vremena, pogosto pred frontalnim prehodom ali nevihto.</description>
+      <category>nevihtni-opazovalec</category>
+      <category>samodejno</category>
+      <category>pritisk</category>
+      <category>2027</category>
+    </item>
     <item>
       <title>Test napovedi: december 2026 — zmagal ICON</title>
       <link>https://meteorec.si/blog/test-napovedi-2026-12.html</link>
@@ -26,20 +51,6 @@
       <category>povzetek</category>
       <category>december</category>
       <category>2026</category>
-    </item>
-    <item>
-      <title>Najprej močan veter, nato sneg: kaj čaka našo dolino</title>
-      <link>https://meteorec.si/blog/koliko-snega-do-nedelje-1231.html</link>
-      <guid isPermaLink="true">https://meteorec.si/blog/koliko-snega-do-nedelje-1231.html</guid>
-      <pubDate>Fri, 01 Jan 2027 08:00:00 +0000</pubDate>
-      <description>V noči na soboto oranžno opozorilo za veter, sunki ponekod nad 70 km/h. Nato sneg: Rečica 0–15 cm, Logarska dolina 10–35 cm, Golte 30–60 cm.</description>
-      <category>veter</category>
-      <category>sneg</category>
-      <category>napoved</category>
-      <category>opozorilo ARSO</category>
-      <category>Golte</category>
-      <category>Logarska dolina</category>
-      <category>januar</category>
     </item>
     <item>
       <title>Mrzel začetek decembra in obeti za naslednji teden</title>

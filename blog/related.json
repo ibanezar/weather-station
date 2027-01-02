@@ -1,18 +1,23 @@
 {
+  "koliko-snega-do-nedelje-1231": [
+    "sneg-prihodnji-teden-sreda-cetrtek-1121",
+    "sneg-dolina-in-gore-petek-sobota-1112",
+    "prvi-sneg-golte-solcava-menina-1027"
+  ],
+  "nevihtni-opazovalec-2027-01-02-0012": [
+    "nevihtni-opazovalec-2026-07-17-1205",
+    "nevihtni-opazovalec-2026-08-25-0236",
+    "nevihtni-opazovalec-2026-11-22-1153"
+  ],
   "test-napovedi-2026-12": [
-    "test-napovedi-2026-09",
+    "test-napovedi-2026-11",
     "test-napovedi-2026-10",
-    "test-napovedi-2026-11"
+    "test-napovedi-2026-09"
   ],
   "vremenski-povzetek-december-2026": [
     "vremenski-povzetek-julij-2026",
     "vremenski-povzetek-november-2026",
     "vremenski-povzetek-avgust-2026"
-  ],
-  "koliko-snega-do-nedelje-1231": [
-    "sneg-prihodnji-teden-sreda-cetrtek-1121",
-    "sneg-dolina-in-gore-petek-sobota-1112",
-    "sneg-v-nizinah-cetrtek-dez-sobota-1109"
   ],
   "mrzel-zacetek-decembra-obeti-1206": [
     "gobe-se-ena-priloznost-modeli-dez-1017",
@@ -50,9 +55,9 @@
     "slana-gobarska-sezona-1018"
   ],
   "test-napovedi-2026-11": [
+    "test-napovedi-2026-12",
     "test-napovedi-2026-10",
-    "test-napovedi-2026-09",
-    "test-napovedi-2026-07"
+    "test-napovedi-2026-09"
   ],
   "vremenski-povzetek-november-2026": [
     "vremenski-povzetek-julij-2026",
@@ -67,12 +72,12 @@
   "vreme-golte-sneg-razmere": [
     "prvi-sneg-golte-solcava-menina-1027",
     "sneg-dolina-in-gore-petek-sobota-1112",
-    "kdaj-pade-prvi-sneg-v-dolini-recica-1027"
+    "koliko-snega-do-nedelje-1231"
   ],
   "sneg-prihodnji-teden-sreda-cetrtek-1121": [
     "sneg-v-nizinah-cetrtek-dez-sobota-1109",
-    "sneg-dolina-in-gore-petek-sobota-1112",
-    "koliko-snega-do-nedelje-1231"
+    "koliko-snega-do-nedelje-1231",
+    "sneg-dolina-in-gore-petek-sobota-1112"
   ],
   "mega-el-nino-10-c-je-konica-rekordi-so-resnicni-1124": [
     "zima-2026-2027-el-nino-napoved",
@@ -82,7 +87,7 @@
   "nevihtni-opazovalec-2026-11-22-1153": [
     "nevihtni-opazovalec-2026-07-17-1205",
     "nevihtni-opazovalec-2026-08-25-0236",
-    "kaj-gibanje-zracnega-tlaka-in-vetra-pove-o-vremenu-ki-prihaj-0712"
+    "nevihtni-opazovalec-2027-01-02-0012"
   ],
   "nebo-po-nevihti-1118": [
     "juzni-veter-ze-drugi-dan-1118",
@@ -191,8 +196,8 @@
   ],
   "gobe-se-ena-priloznost-modeli-dez-1017": [
     "dez-8-9-oktobra-koliko-ga-bo-padlo-1007",
-    "mrzel-zacetek-decembra-obeti-1206",
-    "sneg-v-nizinah-cetrtek-dez-sobota-1109"
+    "sneg-v-nizinah-cetrtek-dez-sobota-1109",
+    "mrzel-zacetek-decembra-obeti-1206"
   ],
   "smrdljivci-inaturalist-vreme-1011": [
     "vrh-gobarske-sezone-oktober-1014",
@@ -356,8 +361,8 @@
   ],
   "oktober-2026-v-recici-kaj-kazejo-podatki-postaje-1001": [
     "2-1-c-najhladnejse-jesensko-jutro-kdaj-prva-slana-0923",
-    "vremenski-povzetek-oktober-2026",
-    "temperaturni-trend-ireica1-2020-2025"
+    "temperaturni-trend-ireica1-2020-2025",
+    "vremenski-povzetek-oktober-2026"
   ],
   "invazivka-tedenski-pregled-20260920": [
     "invazivka-tedenski-pregled-20260815",
@@ -407,7 +412,7 @@
   "nevihtni-opazovalec-2026-08-25-0236": [
     "nevihtni-opazovalec-2026-07-17-1205",
     "nevihtni-opazovalec-2026-11-22-1153",
-    "kaj-gibanje-zracnega-tlaka-in-vetra-pove-o-vremenu-ki-prihaj-0712"
+    "nevihtni-opazovalec-2027-01-02-0012"
   ],
   "koliko-dezja-bo-jutri-arso-in-open-meteo-narazen-0824": [
     "tedenska-napoved-24-28-avgust-2026",
@@ -596,8 +601,8 @@
   ],
   "razmere-za-pohod-v-savinjske-alpe-ta-konec-tedna-kdaj-veter-0724": [
     "vreme-golte-sneg-razmere",
-    "napoved-za-ta-teden-v-savinjski-dolini-vroca-sobota-dez-se-v-0720",
-    "juzni-veter-ze-drugi-dan-1118"
+    "juzni-veter-ze-drugi-dan-1118",
+    "napoved-za-ta-teden-v-savinjski-dolini-vroca-sobota-dez-se-v-0720"
   ],
   "julij-2026-v-zgornji-savinjski-dolini-je-letosnje-vreme-res-0723": [
     "napoved-julij-2026",
@@ -642,7 +647,7 @@
   "nevihtni-opazovalec-2026-07-17-1205": [
     "nevihtni-opazovalec-2026-08-25-0236",
     "nevihtni-opazovalec-2026-11-22-1153",
-    "kaj-gibanje-zracnega-tlaka-in-vetra-pove-o-vremenu-ki-prihaj-0712"
+    "nevihtni-opazovalec-2027-01-02-0012"
   ],
   "danes-vrh-vrocine-32-4-c-v-zgornji-savinjski-dolini-nato-ohl-0717": [
     "31-5-c-danes-v-recici-ob-savinji-nato-obrat-dez-in-ohladitev-0713",
@@ -806,8 +811,8 @@
   ],
   "nevihte-toca-hudourniki-julij-2026": [
     "nevihtni-pas-14-julij-2026",
-    "nevihte-od-cetrtka-do-nedelje-16-19-julij-2026",
-    "zakaj-ni-bilo-neurja-14-julij-2026"
+    "zakaj-ni-bilo-neurja-14-julij-2026",
+    "nevihte-od-cetrtka-do-nedelje-16-19-julij-2026"
   ],
   "topoklima-savinjska-dolina-ireica1": [
     "tropske-noci-inverzija-savinjska-dolina",

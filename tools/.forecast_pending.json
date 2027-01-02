@@ -1,75 +1,5 @@
 [
   {
-    "target_date": "2026-12-31",
-    "made_at": "2026-12-30",
-    "arso": {
-      "tmax": 8,
-      "tmin": 2,
-      "loc": "Ljubno ob Savinji"
-    },
-    "open_meteo": {
-      "tmax": 10.5,
-      "tmin": 4.2,
-      "precip": 11.58
-    },
-    "meteorec": {
-      "tmax": 10.5,
-      "tmin": 6.5,
-      "pop": 0.99,
-      "lead": 1,
-      "model_version": "1.0"
-    },
-    "aifs": {
-      "tmax": 10.0,
-      "tmin": 4.3,
-      "precip": 5.4,
-      "model": "ecmwf_aifs025_single",
-      "src": "live"
-    },
-    "wn2": {
-      "tmax": 8.2,
-      "tmin": 3.4,
-      "precip": 4.5,
-      "model": "google_weathernext2_ensemble_mean",
-      "src": "live"
-    }
-  },
-  {
-    "target_date": "2027-01-01",
-    "made_at": "2026-12-31",
-    "arso": {
-      "tmax": 4,
-      "tmin": 0,
-      "loc": "Ljubno ob Savinji"
-    },
-    "open_meteo": {
-      "tmax": 5.6,
-      "tmin": 1.6,
-      "precip": 3.1
-    },
-    "meteorec": {
-      "tmax": 6.1,
-      "tmin": 1.3,
-      "pop": 0.93,
-      "lead": 1,
-      "model_version": "1.0"
-    },
-    "aifs": {
-      "tmax": 6.4,
-      "tmin": 1.7,
-      "precip": 17.5,
-      "model": "ecmwf_aifs025_single",
-      "src": "live"
-    },
-    "wn2": {
-      "tmax": 3.8,
-      "tmin": 0.4,
-      "precip": 17.2,
-      "model": "google_weathernext2_ensemble_mean",
-      "src": "live"
-    }
-  },
-  {
     "target_date": "2027-01-02",
     "made_at": "2027-01-01",
     "arso": {
@@ -100,6 +30,41 @@
       "tmax": 5.7,
       "tmin": -0.4,
       "precip": 13.7,
+      "model": "google_weathernext2_ensemble_mean",
+      "src": "live"
+    }
+  },
+  {
+    "target_date": "2027-01-03",
+    "made_at": "2027-01-02",
+    "arso": {
+      "tmax": -1,
+      "tmin": -4,
+      "loc": "Ljubno ob Savinji"
+    },
+    "open_meteo": {
+      "tmax": 2.2,
+      "tmin": -0.7,
+      "precip": 2.85
+    },
+    "meteorec": {
+      "tmax": 2.2,
+      "tmin": 0.1,
+      "pop": 0.95,
+      "lead": 1,
+      "model_version": "1.0"
+    },
+    "aifs": {
+      "tmax": 1.2,
+      "tmin": -1.4,
+      "precip": 43.3,
+      "model": "ecmwf_aifs025_single",
+      "src": "live"
+    },
+    "wn2": {
+      "tmax": 0.8,
+      "tmin": -2.5,
+      "precip": 36.6,
       "model": "google_weathernext2_ensemble_mean",
       "src": "live"
     }
