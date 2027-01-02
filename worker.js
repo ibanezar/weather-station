@@ -1803,19 +1803,65 @@ function _elPreberi(j) {
   if (!t.length || t.length !== p.length || !/^EUR ?\/ ?MWh$/i.test(String(j.unit || ""))) throw new Error("nepričakovana oblika odgovora");
   return { licenca: String(j.license_info || ""), tocke: t.map((s, i) => [s, p[i]]).filter(x => typeof x[0] === "number" && typeof x[1] === "number") };
 }
+async function _elJson(url) {
+  const ctrl = new AbortController(), tid = setTimeout(() => ctrl.abort(), 12000);
+  try {
+    const r = await fetch(url, { signal: ctrl.signal, headers: { "Accept": "application/json" } });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return await r.json();
+  } finally { clearTimeout(tid); }
+}
+// Trije viri istih cen po vrsti (2. 1. 2027: Energy-Charts je prvi dan vračal 504, workerju pa 429, ker si naslov IP deli z drugimi):
+// Energy-Charts, izvorni SMARD (vrsta 260 = Slovenija, tedenske datoteke) in kopija, ki jo zapiše GitHub (tools/elektrika_rezerva.mjs).
+const EL_SMARD = "https://www.smard.de/app/chart_data/260/DE/";
+const EL_REZERVA_URL = "https://raw.githubusercontent.com/ibanezar/weather-station/main/data/elektrika.json";
+const EL_REZERVA_MS = 55 * 60 * 1000;              // GitHub sprožimo največ enkrat na uro in samo, ko oba vira odpovesta
+const EL_VIRI = {
+  "Energy-Charts": async (d, jutri) => _elPreberi(await _elJson(`https://api.energy-charts.info/price?bzn=SI&start=${d}&end=${jutri}`)),
+  "SMARD": async (d, jutri) => {
+    const zac = Date.parse(d + "T00:00:00Z") - 2 * 3600e3, vse = ((await _elJson(EL_SMARD + "index_quarterhour.json")).timestamps || []).filter(t => t < zac + 50 * 3600e3);
+    const tocke = [];
+    for (const t of vse.slice(-2)) {
+      if (t + 7 * 864e5 + 3600e3 <= zac) continue;    // teden se je končal pred današnjim dnem
+      for (const [ms, p] of (await _elJson(`${EL_SMARD}260_DE_quarterhour_${t}.json`)).series || []) {
+        if (typeof ms === "number" && typeof p === "number" && [d, jutri].includes(_elLokalno(ms).d)) tocke.push([ms / 1000, p]);
+      }
+    }
+    return { licenca: "CC BY 4.0, Bundesnetzagentur | SMARD.de", tocke };
+  },
+};
+// Prvi vir, ki ima vse potrebno (`jutriNujen`: tudi jutri); sicer prvi, ki ima vsaj danes. Nobeden: napaka z razlogi vseh.
+async function _elPrenesi(viri, d, jutriNujen) {
+  const jutri = _elPlusDan(d, 1), napake = []; let delno = null;
+  for (const [ime, beri] of Object.entries(viri)) {
+    try {
+      const n = await beri(d, jutriNujen ? jutri : d);
+      if (!_elLicencaOk(n.licenca)) throw new Error("licenca ne dovoli objave");
+      const ure = _elUre(n.tocke);
+      if (!_elImaDan(ure, d)) throw new Error("ni današnjih cen");
+      const c = { vir: n.vir || ime, licenca: n.licenca, tocke: n.tocke };
+      if (!jutriNujen || _elImaDan(ure, jutri)) return c;
+      delno = delno || c; napake.push(ime + ": ni cen za jutri");
+    } catch (e) { napake.push(ime + ": " + String((e && e.message) || e).slice(0, 60)); }
+  }
+  if (!delno) throw new Error(napake.join("; "));
+  return { ...delno, napaka: napake.join("; ") };
+}
 async function _elOsvezi(env, now) {
-  const k = await _elBeri(env, EL_KEY, {}), z = _elLokalno(now), jutri = _elPlusDan(z.d, 1);
-  const ure = _elUre(k.tocke);
-  if (_elImaDan(ure, z.d) && (_elImaDan(ure, jutri) || z.h < 13)) return k;
+  const k = await _elBeri(env, EL_KEY, {}), z = _elLokalno(now), jutri = _elPlusDan(z.d, 1), popoldne = z.h >= 13;
+  const ima = d => _elImaDan(_elUre(k.tocke), d);
+  if (ima(z.d) && (ima(jutri) || !popoldne)) return k;
   if (now - (k.poskus || 0) < EL_POSKUS_MS) return k;
   k.poskus = now;
   try {
-    const ctrl = new AbortController(), tid = setTimeout(() => ctrl.abort(), 15000);
-    const r = await fetch(`https://api.energy-charts.info/price?bzn=SI&start=${z.d}&end=${z.h < 13 ? z.d : jutri}`, { signal: ctrl.signal, headers: { "Accept": "application/json" } }).finally(() => clearTimeout(tid));
-    if (!r.ok) throw new Error("HTTP " + r.status);
-    const n = _elPreberi(await r.json());
-    k.licenca = n.licenca; k.ok = _elLicencaOk(n.licenca); k.tocke = k.ok ? n.tocke : []; k.ts = now; k.napaka = k.ok ? null : "licenca ne dovoli objave";
-  } catch (e) { k.napaka = String((e && e.message) || e).slice(0, 160); }
+    const n = await _elPrenesi({ ...EL_VIRI, "GitHub": async () => _elJson(EL_REZERVA_URL) }, z.d, popoldne);
+    Object.assign(k, { ok: true, ts: now, napaka: null }, n);
+  } catch (e) { k.napaka = String((e && e.message) || e).slice(0, 190); }
+  // Cene za jutri so praviloma objavljene do 15. ure; prej je čakanje običajno in GitHuba ne budimo.
+  if ((!ima(z.d) || (z.h >= 15 && !ima(jutri))) && now - (k.sprozen || 0) >= EL_REZERVA_MS) {
+    k.sprozen = now;
+    await _cronDispatchGithubWorkflow(env, "elektrika-rezerva.yml");
+  }
   await _elPisi(env, EL_KEY, k);
   return k;
 }
@@ -5317,7 +5363,7 @@ export default {
       // Cena za dan vnaprej (SI): samo shranjena kopija, vir kliče cron (_cronElektrika).
       if (path === "/elektrika") {
         const k = await _elBeri(env, EL_KEY, {}), ok = k.ok === true && Array.isArray(k.tocke) && k.tocke.length > 0;
-        return new Response(JSON.stringify(ok ? { ok, ts: k.ts, enota: "EUR/MWh", vir: "energy-charts.info", licenca: k.licenca, tocke: k.tocke } : { ok: false }), {
+        return new Response(JSON.stringify(ok ? { ok, ts: k.ts, enota: "EUR/MWh", vir: k.vir || "Energy-Charts", licenca: k.licenca, tocke: k.tocke } : { ok: false }), {
           headers: { ...CORS_ALLOWED, "Content-Type": "application/json", "Cache-Control": ok ? "max-age=300" : "no-store" }
         });
       }

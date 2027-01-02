@@ -52,12 +52,14 @@ assert.equal(M._elRazpon({ hOd: 12, hDo: 15 }), 'od 12. do 15. ure'); assert.equ
 // 4. worker: vir, licenca, obvestila
 const a = src.indexOf('// ── Elektrika (/elektrika/)'), b = src.indexOf('// ── Migrenski alarm (Web Push');
 assert(a > 0 && b > a, 'blok Elektrika ni najden');
-const store = {}, sent = []; let klici = [], odgovor, code = 201;
+const store = {}, sent = [], drugi = [], sprozeni = []; let klici = [], odgovor, code = 201;
+const ni = () => ({ ok: false, status: 503 }); let rezerva = ni;
 const r2 = { get: async k => (k in store ? { text: async () => store[k] } : null), put: async (k, v) => { store[k] = v; } };
 const ctx = vm.createContext({ console, AbortController, setTimeout, clearTimeout,
-  fetch: async url => { klici.push(url); return odgovor(); },
+  fetch: async url => { if (/smard|raw\.github/.test(url)) { drugi.push(url); return rezerva(url); } klici.push(url); return odgovor(); },
+  _cronDispatchGithubWorkflow: async (_e, f) => { sprozeni.push(f); },
   _sendPush: async (_e, sub, p) => { sent.push({ ep: sub.endpoint, ...p }); return code; } });
-vm.runInContext(src.slice(a, b) + '\nthis.W={_elOsvezi,_elNotify,_cronElektrika,_elLicencaOk,EL_KEY,EL_PUSH_KEY};', ctx);
+vm.runInContext(src.slice(a, b) + '\nthis.W={_elOsvezi,_elNotify,_cronElektrika,_elLicencaOk,EL_KEY,EL_PUSH_KEY,EL_VIRI,_elPrenesi};', ctx);
 const { W } = ctx, env = { PHOTOS_R2: r2, VAPID_PRIVATE: 'x' };
 const CC = 'CC BY 4.0 (creativecommons.org/licenses/by/4.0) from Bundesnetzagentur | SMARD.de';
 const json = (t, lic = CC) => () => ({ ok: true, json: async () => ({ license_info: lic, unix_seconds: t.map(x => x[0]), price: t.map(x => x[1]), unit: 'EUR / MWh' }) });
@@ -69,15 +71,32 @@ assert.equal(W._elLicencaOk('CC BY 4.0 for some zones, this zone: private and in
 odgovor = json(A); assert.equal(await W._cronElektrika(env, cas(4, 9)), true);
 assert.match(klici[0], /bzn=SI&start=2027-01-04&end=2027-01-04$/); assert.equal(shramba().ok, true); assert.equal(shramba().tocke.length, 96);
 await W._cronElektrika(env, cas(4, 12, 30)); assert.equal(klici.length, 1, 'pred 13. uro vira ne kliče znova');
+assert.equal(sprozeni.length, 0);
 await W._cronElektrika(env, cas(4, 13, 5)); await W._cronElektrika(env, cas(4, 13, 10)); assert.equal(klici.length, 2, 'največ en poskus na 14 min');
 assert.match(klici[1], /end=2027-01-05$/);
 odgovor = () => ({ ok: false, status: 429 }); await W._cronElektrika(env, cas(4, 13, 20));
-assert.equal(shramba().tocke.length, 96, 'ob napaki stare cene ostanejo'); assert.equal(shramba().napaka, 'HTTP 429');
+assert.equal(shramba().tocke.length, 96, 'ob napaki stare cene ostanejo'); assert.match(shramba().napaka, /Energy-Charts: HTTP 429; SMARD: HTTP 503; GitHub: HTTP 503/);
 assert.match((await W._cronElektrika(env, cas(4, 20, 30))).reason, /jutri/, 'zvečer brez cen za jutri: /health javi');
 odgovor = json([...A, ...B]); assert.equal(await W._cronElektrika(env, cas(4, 20, 50)), true);
 const k = klici.length; await W._cronElektrika(env, cas(4, 21, 30)); assert.equal(klici.length, k, 'ko je vse tu, vira ne kliče');
 delete store[W.EL_KEY]; odgovor = json(A, 'restricted to private and internal use');
-assert.match((await W._cronElektrika(env, cas(4, 9))).reason, /licenca/); assert.deepEqual([shramba().ok, shramba().tocke.length], [false, 0], 'brez dovoljenja cen ne shranimo');
+assert.match((await W._cronElektrika(env, cas(4, 9))).reason, /licenca/); assert.deepEqual([shramba().ok, shramba().tocke], [undefined, undefined], 'brez dovoljenja cen ne shranimo');
+
+// rezervni viri: SMARD (tedenske datoteke, null = še ni cene), nato kopija z GitHuba; GitHub se sproži največ enkrat na uro
+const pon = Date.UTC(2027, 0, 3, 23), teden = t => ({ ok: true, json: async () => ({ series: [[pon - 9e5, 999], ...t.map(x => [x[0] * 1000, x[1]]), [pon + 3 * 864e5, null]] }) });
+const smard = t => url => (url.endsWith('index_quarterhour.json') ? { ok: true, json: async () => ({ timestamps: [pon - 14 * 864e5, pon - 7 * 864e5, pon, pon + 7 * 864e5] }) }
+  : url.endsWith(`260_DE_quarterhour_${pon}.json`) ? teden(t) : url.includes('smard') ? { ok: true, json: async () => ({ series: [] }) } : ni());
+odgovor = () => ({ ok: false, status: 504 });
+delete store[W.EL_KEY]; rezerva = smard([...A, ...B]); sprozeni.length = 0; drugi.length = 0;
+assert.equal(await W._cronElektrika(env, cas(4, 14)), true, 'SMARD nadomesti Energy-Charts');
+assert.deepEqual([shramba().vir, shramba().tocke.length, sprozeni.length], ['SMARD', 192, 0]); assert(!drugi.some(u => u.includes(String(pon + 7 * 864e5))), 'prihodnjega tedna ne bere');
+delete store[W.EL_KEY]; rezerva = smard(A); assert.equal(await W._cronElektrika(env, cas(4, 14)), true); assert.equal(sprozeni.length, 0, 'ob 14. uri je brez cen za jutri še običajno');
+await W._cronElektrika(env, cas(4, 15, 10)); await W._cronElektrika(env, cas(4, 15, 30)); assert.deepEqual(sprozeni, ['elektrika-rezerva.yml'], 'po 15. uri GitHub, enkrat na uro');
+await W._cronElektrika(env, cas(4, 16, 10)); assert.equal(sprozeni.length, 2);
+const gh = (t, licenca = 'CC BY 4.0, Bundesnetzagentur | SMARD.de') => url => (url.includes('raw.github') ? { ok: true, json: async () => ({ vir: 'SMARD', licenca, tocke: t }) } : ni());
+delete store[W.EL_KEY]; rezerva = gh([...A, ...B]); assert.equal(await W._cronElektrika(env, cas(4, 16)), true, 'kopija z GitHuba'); assert.equal(shramba().ok, true);
+delete store[W.EL_KEY]; rezerva = gh(tocke('2027-01-02', () => 50)); assert.match((await W._cronElektrika(env, cas(4, 9))).reason, /GitHub: ni današnjih/, 'stara kopija ne velja');
+rezerva = ni;
 
 const ure = M._elUre([...A, ...B]);
 const sub = (ep, x) => ({ endpoint: ep, keys: {}, ur: 2, noc: false, jutri: false, zacetek: false, st: {}, ...x });

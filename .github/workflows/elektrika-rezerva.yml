@@ -1,0 +1,34 @@
+name: Elektrika (rezervni prenos cen)
+
+# Brez urnika: sproži ga worker (_elOsvezi), ko sam ne dobi cen, največ enkrat na uro.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: elektrika-rezerva
+
+jobs:
+  prenos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Prenesi cene
+        run: node tools/elektrika_rezerva.mjs
+      - name: Commit & push
+        run: |
+          git config user.name  "meteorec-bot"
+          git config user.email "bot@meteorec.si"
+          git add data/elektrika.json
+          git diff --cached --quiet && echo "Ni sprememb." && exit 0
+          git commit -m "elektrika: rezervne cene $(date -u +%Y-%m-%dT%H:%M) [skip ci]"
+          for i in 1 2 3 4 5; do
+            if git push; then exit 0; fi
+            git fetch origin main
+            git rebase origin/main
+            sleep $((i * 3))
+          done
+          exit 1
