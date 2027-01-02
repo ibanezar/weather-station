@@ -87,6 +87,8 @@ Za VSAKO temo predlagaj:
   je tak naslov ("Kdaj pade temperatura pod 20 °C?") izkazal za posebej učinkovitega kljub generični,
   nebrandirani frazi. Uporabi vprašanje samo, če tema res časovno vpraša "kdaj" -- na silo ga ne vtikaj.
 
+Rečica ob Savinji je vedno »na Rečici«, nikoli »v Rečici«.
+
 Predlogi naj se med sabo jasno razlikujejo po kotu/vsebini, da je izbira smiselna.
 
 Vrni SAMO veljaven JSON (brez markdown fence) v tej shemi:
