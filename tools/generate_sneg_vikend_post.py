@@ -365,7 +365,7 @@ def build(S):
         '<p style="margin:0 0 .3rem;font-weight:700">Od sobote, 2. 1., ob 19. uri do nedelje, 3. 1., do 8. ure</p>'
         f'<p style="margin:0 0 .5rem">ARSO pričakuje zimske razmere od sobote popoldne do nedelje dopoldne. V večjem delu države lahko po nižinah zapade '
         f'od 10 do 20{NB}cm, v višjih legah do okoli 40{NB}cm snega.</p>'
-        '<p style="margin:0;font-size:.8rem;color:var(--muted)">Vir: Agencija Republike Slovenije za okolje, opozorilo izdano 2. 1. 2027 ob 6.35. '
+        '<p style="margin:0;font-size:.8rem;color:var(--muted)">Vir: Agencija Republike Slovenije za okolje. Opozorilo je izdano 2. 1. 2027 ob 6.35, količine snega so iz napovedi ARSO z istega dne ob 6. uri. '
         f'Veljavno stanje preverite na {a("https://meteo.arso.gov.si/met/sl/warning/", "strani opozoril ARSO")}.</p></div>')
 
     posod = ('<p class="vs-note"><strong>Zadnja posodobitev: sobota, 2. januarja 2027 dopoldne.</strong> ARSO je opozorilo za sneg dvignil na oranžno '
