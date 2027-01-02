@@ -140,3 +140,11 @@ Ročni članek ob novici New York Posta o »mega El Niñu« (Ryan Maue: »+10 °
 - Grafi so strežniški SVG/HTML z JS za oblačke, preklop ONI/RONI in tradicionalno/relativno, legendo dogodkov in izbiro območij; brez JS ostanejo vidni (prva plast). Barve so reže 1–4 preverjene palete (`validate_palette.js`, temna podlaga); 2026 je bela (poudarek, ne kategorija). OG ozadje (`make_og_background()`) je pikčast Pacifik, ne fotografija.
 - Lektura prek workflowa ni opravljena (`lektura.yml` izklopljena od 2. 10. 2026); besedilo za pregled: `docs/lektura-mega-el-nino.txt` (`--text`). Na FB/IG ne gre samodejno. Po mergu: IndexNow. Članek je posnetek na dan objave in se ne osvežuje sam; naslednji mejniki: ENFEN 30. 11., CPC 10. 12. 2026.
 
+
+## Fen in sneg (`/blog/fen-in-sneg-na-recici-0102.html`, 2. 1. 2027)
+
+Ročni članek, ni v nobenem workflowu. `tools/generate_fen_sneg_post.py` bere posnetek `data/fen-sneg-0102.json` (dogodki in mokri dnevi nov–apr 2019–2026, dogodek 1.–2. 1. po urah) in ročno meritev iz `data/snegofili-recica.json`.
+
+- **Razred vetra je tok na 850 hPa, ne potrjen fen pri tleh** (ERA5 1,5° do 10. 1. 2023, ICON-EU od 3. 12. 2023; vmes ni podatkov). Delež snega ob jugu je majhen vzorec in tako piše.
+- Dežemer je neogrevan: po prehodu v sneg Rečice ne primerjaj s padavinami ARSO.
+- Lektura ni opravljena (besedilo: `docs/lektura-fen-sneg.txt`); na FB/IG ne gre samodejno.
