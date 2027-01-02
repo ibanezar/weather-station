@@ -817,10 +817,10 @@
   },
   {
     "date": "2027-01-02",
-    "snow_line_m": 1280,
-    "snow_cm_at_station": 0.6,
-    "heating_level": "nizko",
+    "snow_line_m": 860,
+    "snow_cm_at_station": 6.3,
+    "heating_level": "srednje",
     "black_ice_level": "visoko",
-    "fog_top_m": null
+    "fog_top_m": 704
   }
 ]
