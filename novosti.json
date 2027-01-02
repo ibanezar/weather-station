@@ -1,5 +1,16 @@
 [
   {
+    "type": "nevihta",
+    "date": "2026-12-31",
+    "value": 1855,
+    "param": "strele",
+    "closest_km": 4.6,
+    "precip": 31.5,
+    "gust": 31.4,
+    "label": "Nevihta s streli",
+    "slug": "nevihta-2026-12-31"
+  },
+  {
     "type": "rekord-dneva-vrocina",
     "date": "2026-12-20",
     "value": 14.8,
