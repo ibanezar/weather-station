@@ -3375,8 +3375,35 @@ function heroSnowChipHtml(list,nowMs){
   const dan=k(pt)===k(pn)?'danes':k(pt)===k(pv)?'včeraj':pt.day+'. '+pt.month+'.';
   const ura=pt.hour+':'+String(pt.minute).padStart(2,'0');
   const nov=(best.novi!=null&&best.novi!==best.cm)?' · nov sneg '+cmTxt(best.novi):'';
-  return '<svg class="ic" aria-hidden="true"><use href="#i-snowflake"/></svg><span class="hs-txt">Sneg na tleh <strong>'+cmTxt(best.cm)+'</strong>'
-    +'<span class="hs-meta"> · ročna meritev, '+dan+' ob\u00A0'+ura+nov+'</span></span>';
+  // Mini merilna palica z 10 razdelki: do 10 cm je en razdelek 1 cm, ob debelejši odeji se merilo poveča.
+  const max=[10,20,50,100,200,500].find(v=>best.cm<=v),p=Math.floor(best.cm*100/max+.5);
+  return '<span class="hs-ruler" aria-hidden="true" style="--p:'+p+'%"></span><span class="hs-txt">Sneg na tleh <strong id="hs-snow-cm">'+cmTxt(best.cm)+'</strong>'
+    +'<span class="hs-meta">ročna meritev, '+dan+' ob\u00A0'+ura+nov+'</span>'
+    +'<span class="hs-meta hs-rate">Sneženje <b id="hs-rate">—</b> · ocena iz radarja</span></span>';   // vrednost vpiše renderSnowRate(); vrstica je v predizrisu, da čip ne zraste (CLS)
+}
+// Hitrost sneženja (cm/h) iz intenzitete padavin: 1 mm vode = 1 cm snega (isto razmerje kot cuSnow in winter_engine.py), med PRECIP_SNOW_MAX_C
+// in PRECIP_RAIN_MIN_C delež snega linearno pade na 0. Ocena, ne meritev: razmerje ni umerjeno, radarska jakost je pri snegu groba.
+function snowRateCm(mmh,t){
+  if(mmh==null||t==null||!isFinite(mmh)||!isFinite(t))return null;
+  return mmh*Math.max(0,Math.min(1,(PRECIP_RAIN_MIN_C-t)/(PRECIP_RAIN_MIN_C-PRECIP_SNOW_MAX_C)));
+}
+function snowRateTxt(r){
+  if(r==null)return'—';
+  if(r<.05)return'0\u00A0cm/h';
+  if(r<.5)return'pod 0,5\u00A0cm/h';
+  const v=Math.round(r*2)/2;return'~'+_fmtN(v,v===Math.round(v)?0:1)+'\u00A0cm/h';
+}
+// Intenziteta je z radarja, ne z dežemera: ta je neogrevan in ob sneženju kaže 0 mm/h (ali pozneje taljenje). Radar mora biti svež (≤ 20 min);
+// v suhem zraku (vlaga < 80 %) odmev morda ne doseže tal, zato je takrat vrednost neznana. Pragovi kot v _ncRender.
+function renderSnowRate(){
+  const el=document.getElementById('hs-rate');if(!el)return;
+  const d=_ncRecica,v=d&&(d.vasi||[])[0],hum=_lastBriefObs&&_lastBriefObs.humidity;
+  let r=null;
+  if(v&&_liveTemp!=null&&!(d.starost_min>20)){
+    if(!(v.zdaj>=2))r=0;
+    else if(hum==null||hum>=80)r=snowRateCm(parseFloat(v.zdajMmh),_liveTemp);
+  }
+  el.textContent=snowRateTxt(r);
 }
 let _heroSnowAt=0,_heroSnowList=null;
 async function renderHeroSnow(){
@@ -3388,7 +3415,13 @@ async function renderHeroSnow(){
   }
   if(_heroSnowList===null)return;   // brez podatka ostane statični izris, kot je
   const h=heroSnowChipHtml(_heroSnowList,Date.now());
-  if(h===null){el.hidden=true;el.innerHTML='';}else{el.innerHTML=h;el.hidden=false;}
+  if(h===null){el.hidden=true;el.innerHTML='';return;}
+  el.innerHTML=h;el.hidden=false;
+  // Števec: ob prvem izrisu in ob novi meritvi številka steče od prejšnje vrednosti (countUp spoštuje prefers-reduced-motion).
+  const s=el.querySelector('strong'),v=parseFloat(s.textContent.replace(',','.'));
+  s.style.minWidth=s.offsetWidth+'px';
+  countUp('hs-snow-cm',v,Number.isInteger(v)?0:1,'\u00A0cm',1200);
+  renderSnowRate();
 }
 
 function applyObs(obs){
@@ -7539,6 +7572,7 @@ function _ncChart(potek){
     potek.map((s,k)=>'<rect class="nc-hit" x="'+(x(k)-hw/2).toFixed(1)+'" y="0" width="'+hw.toFixed(1)+'" height="'+H+'"><title>'+opis(s)+'</title></rect>').join('')+
     '</svg>';
 }
+let _ncRecica=null;   // zadnji odgovor /nowcast za Rečico (hitrost sneženja v čipu, renderSnowRate)
 let _ncData=null;   // zadnji odgovor /nowcast in izbrana vas: izris se ponovi, ko prispe meritev temperature (vrsta padavin)
 async function loadNowcast(){
   const wrap=document.getElementById('nowcast-wrap');
@@ -7555,11 +7589,15 @@ async function loadNowcast(){
     // Brez radarja ni kaj povedati — plošče ne kažemo prazne.
     wrap.classList.remove('is-refreshing');
     wrap.hidden=true;
-    _ncData=null;_ncSetRadarWet(false);
+    _ncData=null;_ncRecica=null;_ncSetRadarWet(false);renderSnowRate();
     return;
   }
   _ncData={d,vas};
   _ncRender();
+  // Odgovor vsebuje samo izbrano vas, hitrost sneženja pa velja za Rečico: bralec z drugo vasjo jo dobi z enim dodatnim klicem, dokler je čip viden.
+  _ncRecica=vas==='recica'?d:null;
+  if(!_ncRecica&&document.getElementById('hs-rate')){try{const r=await fetch(PROXY+'/nowcast?vas=recica');if(r.ok)_ncRecica=await r.json();}catch(_){}}
+  renderSnowRate();
 }
 // Radar nad postajo (samo Rečica) potrdi sneženje v heroju; ob spremembi se oznaka, ikona in ozadje osvežijo takoj, ne šele ob naslednji meritvi.
 function _ncSetRadarWet(on){if(on===_ncPrecipNow)return;_ncPrecipNow=on;_heroRefreshCond();}
