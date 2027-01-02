@@ -1,0 +1,94 @@
+Kako fen vpliva na sneg na Rečici
+
+META OPIS: Ob južnem vetru dobi Rečica 69 % padavin Gornjega Grada in večinoma dež. Kaj pokažejo zime 2019–2026 in obrat vetra 2. januarja 2027.
+
+UVOD
+V noči na soboto je v Kamniški Bistrici padlo 29,4 mm padavin, na Rečici pa le okoli 9 mm. Pihal je južni veter in bilo je okoli 6 °C. Ko se je veter čez dan obrnil, se je dolina ohladila in začelo je snežiti.
+
+01 — ODGOVOR -- Jug navadno prinese dež, ne snega
+
+Kratek odgovor: južni fen sneg na Rečici praviloma zavira. Prinese manj padavin in toplejši zrak, zato navadno dežuje. Izjema so dnevi, ko na dnu doline obstane hladen zrak. Takrat lahko sneži tudi ob južnem vetru.
+
+Fen je veter, ki se na zavetrni strani gora spušča in pri tem segreje ter osuši (več v slovarju). Ob jugu in jugozahodniku je za nas taka pregrada predvsem Menina. Primerjal sem meritve od novembra do aprila v letih 2019–2026 z vetrom na višini okoli 1500 m.
+
+69 %
+padavin Gornjega Grada dobi Rečica ob južnem toku.
+
+86 %
+padavin Gornjega Grada dobi Rečica ob severnem toku.
+
+10 %
+novega snega v Gornjem Gradu je padlo ob južnem toku, čeprav takrat pade 39 % padavin.
+
+02 — TA VIKEND -- Ko je jug popustil, je začelo snežiti
+
+V petek ob 20. uri je bilo na Rečici 5,5 °C, na letališču Brnik, ki leži na skoraj enaki višini, pa 1,0 °C. Zrak je bil pri nas bolj suh: vlaga je bila okoli 80 %, na Brniku 98 %. Na Uršlji gori je takrat pihal jugozahodnik s hitrostjo 57 km/h. To razumem kot šibek južni fen.
+
+Temperatura med fenom in po obratu vetra (°C)
+
+Rečica Gornji Grad (črtkano) letališče Brnik (pikčasto)
+
+Rečica: urna povprečja postaje IREICA1. Gornji Grad in Brnik: meritve ob polni uri (vir: Agencija Republike Slovenije za okolje). Obarvano je obdobje najizrazitejšega južnega vetra.
+
+Med 21. uro in sobotnim jutrom ob 9. uri je Rečica dobila približno 9,1 mm, Gornji Grad 21,6 mm. Nato je jug popustil, na Lisci in Uršlji gori pa se je veter čez dan obrnil na severovzhod. Do 16. ure je na Rečici padlo 23,1 mm in v Gornjem Gradu 22,3 mm. Padavinska senca je izginila.
+
+Padavine med jugom in po obratu (mm)
+
+petek 21.00 – sobota 9.00, južni veter sobota 9.00–16.00, po obratu
+
+Približno od zahoda proti vzhodu. Rečica: postaja IREICA1, drugi kraji: ARSO (vir: Agencija Republike Slovenije za okolje). Pozneje Rečice ne primerjam, ker neogrevan dežemer snega ne izmeri sproti.
+
+Med 13. in 18. uro se je Rečica ohladila s 5,6 na 0,1 °C. Gornji Grad je bil pri 0,4 °C že ob 16. uri, Rečica približno uro pozneje. Ob 17.23 sem na Rečici ročno izmeril 5 cm snega. Ob 17.30 je bilo v Gornjem Gradu 4 cm, na Radegundi 8 cm in v Logarski dolini 17 cm. Ko južnega vetra ni več, Rečica pri snegu torej ne zaostaja nujno.
+
+03 — ZAKAJ -- Fen vzame del padavin in ogreje zrak
+
+Manj padavin. V 32 dogodkih z južno komponento vetra je Rečica dobila 69 % padavin Gornjega Grada, v 41 dogodkih s severno pa 86 %. Razlika verjetno ni naključna (p = 0,003). Podobna je tudi, če upoštevam samo toplejše dogodke: 70 proti 88 %. Najverjetnejša razlaga je zavetrje Menine.
+
+Pojav ni nov. Že klimatolog Danilo Furlan je pisal, da je padavinski pas na zavetrni strani gorovja zaradi »fenizacije« ožji (Padavine v Sloveniji).
+
+Topel zrak. Ob vetru z juga do jugozahoda je v Gornjem Gradu padlo 39 % padavin, a le 10 % novega snega. V Gomilskem v spodnjem delu Savinjske doline v teh dneh niso zabeležili niti centimetra novega snega.
+
+04 — IZJEMA -- Zakaj včasih kljub jugu sneži?
+
+Topel veter pogosto teče nad hladnim zrakom v dolini. Ob južnem toku je bila Rečica v mokrih dneh povprečno le 3,7 °C toplejša od zraka na 1500 m, ob severnem pa 5,6 °C.
+
+To se pozna pri snegu. Kadar je bilo na 1500 m med –1 in 1 °C, je v Lučah snežilo v 6 od 19 dni z južnim tokom in v 2 od 22 dni s severnim. Primerov je malo, zato je to namig, ne dokaz.
+
+Lep primer je odčitek 29. decembra 2020: v Lučah 18 cm novega snega, v Gornjem Gradu 16 cm, v Gomilskem nič.
+
+Pomaga tudi taljenje snežink. Zanj se porablja toplota, zato močne padavine dolino ohlajajo in mejo sneženja spuščajo. Če veter stalno dovaja topel zrak, ohlajanje ne uspe. Zaprte doline so za tak pojav bolj dovzetne, kar sta na primeru Julijskih Alp opisala Danijela Strle in Matej Ogrin.
+
+05 — SEVERNI FEN -- Kaj pa severni veter?
+
+Ob severnem vetru se zrak spušča čez Karavanke in Kamniško-Savinjske Alpe. ARSO karavanški fen opisuje kot padajoč in sunkovit veter, ki v Ljubljanski kotlini praviloma prinese lepo vreme.
+
+Pri nas močan severni tok ni vedno suh. Vsaj 2 mm padavin je v Gornjem Gradu padlo v 22 % takih dni, v vseh dneh skupaj pa v 23 %. Po sneženju lahko suh in vetroven zrak sneg hitreje pobere, vendar tega nisem meril.
+
+06 — NAPOVED -- Na kaj bodite pozorni pri napovedi snega?
+
+Jug ali jugozahodnik na Uršlji gori in Lisci: na Rečici pričakujte manj padavin kot v Gornjem Gradu in večinoma dež.
+
+Obrat na sever ali vzhod, ko še močno pada: to je najboljša priložnost za sneg.
+
+Suh zrak pred padavinami: del ohladitve prinese že izhlapevanje. V Logarski dolini je bilo v petek ob 19. uri 4,4 °C in 41 % vlage. Po mojem izračunu bi izhlapevanje tak zrak lahko ohladilo na približno 0 °C.
+
+Hladno in mirno jutro pred jugom: na začetku lahko sneži, prej v zgornjih dolinah kot na Rečici.
+
+Spremljate lahko mejo sneženja v dolini, za nocojšnje sneženje pa preberite napoved snega do nedelje.
+
+07 — OMEJITVE -- Česa podatki ne povedo?
+
+Snega na Rečici ne merimo samodejno. Ročnih meritev je malo, zato za pretekle zime sklepam po Gornjem Gradu, Lučah in Gomilskem.
+
+Dežemer ni ogrevan in ob snegu kaže premalo. Razlika med jugom in severom je zato lahko v resnici še večja.
+
+Dneve sem razvrstil po vetru na višini. Vsak južni tok ni fen, ki bi segel do tal.
+
+Višinski veter je iz modelov (ERA5 in ICON-EU), ne iz meritev nad dolino. Za večino leta 2023 podatkov nimam.
+
+Podatki za 1. in 2. januar so začasni. Sneženje ob pisanju članka še traja.
+
+Uporaba vsebine: Besedilo, grafe in podatke lahko povzemate le ob navedbi avtorja (Filip Eremita, Meteorec) in neposredne povezave na ta članek. Za prepis ali vdelavo grafov in izračunov se predhodno dogovorite z avtorjem.
+
+VIRI
+Viri: meritve postaje IREICA1 in ročne meritve snega na Rečici; meritve padavin, snega, temperature in vetra ARSO (vir: Agencija Republike Slovenije za okolje); višinski veter ERA5 (Copernicus/ECMWF, prek WeatherBench2) in ICON-EU (DWD, prek Open-Meteo, CC BY 4.0). Podatki za članek: data/fen-sneg-0102.json.

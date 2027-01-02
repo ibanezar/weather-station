@@ -1,4 +1,9 @@
 {
+  "fen-in-sneg-na-recici-0102": [
+    "koliko-snega-do-nedelje-1231",
+    "sneg-prihodnji-teden-sreda-cetrtek-1121",
+    "juzni-veter-ze-drugi-dan-1118"
+  ],
   "koliko-snega-do-nedelje-1231": [
     "sneg-prihodnji-teden-sreda-cetrtek-1121",
     "sneg-dolina-in-gore-petek-sobota-1112",
@@ -102,7 +107,7 @@
   "juzni-veter-ze-drugi-dan-1118": [
     "jug-ogrel-dolino-v-eni-uri-1213",
     "nebo-po-nevihti-1118",
-    "dez-82-mm-v-dveh-dneh-v-nedeljo-mraz-1114"
+    "fen-in-sneg-na-recici-0102"
   ],
   "dez-82-mm-v-dveh-dneh-v-nedeljo-mraz-1114": [
     "16-noci-pod-5-c-slane-se-ni-1021",
@@ -110,8 +115,8 @@
     "vremenski-povzetek-november-2026"
   ],
   "sneg-dolina-in-gore-petek-sobota-1112": [
-    "sneg-prihodnji-teden-sreda-cetrtek-1121",
     "koliko-snega-do-nedelje-1231",
+    "sneg-prihodnji-teden-sreda-cetrtek-1121",
     "prvi-sneg-golte-solcava-menina-1027"
   ],
   "martinovo-vreme-recica-sest-let-1111": [
@@ -507,7 +512,7 @@
   "podnebno-povprecje-kako-vroc-je-res-ta-avgust-0806": [
     "danes-vrh-vrocine-32-4-c-v-zgornji-savinjski-dolini-nato-ohl-0717",
     "kdaj-popusti-vrocina-po-vrhuncu-35-6-c-0816",
-    "31-1-c-danes-na-recici-vrocina-se-vraca-a-le-za-kratek-cas-0714"
+    "31-5-c-danes-v-recici-ob-savinji-nato-obrat-dez-in-ohladitev-0713"
   ],
   "je-letosnja-susa-rekordna-kaj-pravi-spi": [
     "podnebna-zgodovina-recica-savinji-1950-2025",

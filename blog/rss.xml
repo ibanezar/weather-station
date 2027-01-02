@@ -5,8 +5,21 @@
     <link>https://meteorec.si/blog/</link>
     <description>Vremenski povzetki, rekordi in analize iz Rečice ob Savinji (postaja IREICA1).</description>
     <language>sl</language>
-    <lastBuildDate>Sat, 02 Jan 2027 08:24:08 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 17:24:24 +0000</lastBuildDate>
     <atom:link href="https://meteorec.si/blog/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Kako fen vpliva na sneg na Rečici</title>
+      <link>https://meteorec.si/blog/fen-in-sneg-na-recici-0102.html</link>
+      <guid isPermaLink="true">https://meteorec.si/blog/fen-in-sneg-na-recici-0102.html</guid>
+      <pubDate>Sat, 02 Jan 2027 08:00:00 +0000</pubDate>
+      <description>Ob južnem vetru dobi Rečica 69 % padavin Gornjega Grada in večinoma dež. Kaj pokažejo zime 2019–2026 in obrat vetra 2. januarja 2027.</description>
+      <category>sneg</category>
+      <category>fen</category>
+      <category>veter</category>
+      <category>jug</category>
+      <category>padavine</category>
+      <category>januar</category>
+    </item>
     <item>
       <title>Sneg v soboto zvečer: na Rečici od 5 do 20 cm</title>
       <link>https://meteorec.si/blog/koliko-snega-do-nedelje-1231.html</link>
