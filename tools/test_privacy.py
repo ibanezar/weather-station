@@ -31,6 +31,10 @@ sys.path.insert(0, HERE)
 FAILS = []
 CHECKS = 0
 MARKERS = ["23.47", "47.3", "24.11", "11.23"]  # vrednosti notranjih senzorjev v lažnem odgovoru
+# Žig »…T09:39:47.300Z« vsebuje »47.3« (lažni padec 2. 1. 2027), zato se pred iskanjem VREDNOSTI izloči.
+# Izloči se samo cel datum z uro; ključ `indoor` se išče v nespremenjenem besedilu.
+ISO_TIME = re.compile(r"\b\d{4}-\d\d-\d\d[T ]\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:?\d\d)?")
+CLOCK_TRAP = "2027-01-02T09:39:47.300Z"  # ura, ob kateri je test lažno padel
 
 
 def check(ok, name, detail=""):
@@ -44,7 +48,8 @@ def check(ok, name, detail=""):
 def leaks(text):
     low = text.lower()
     found = ["ključ `indoor`"] if "indoor" in low else []
-    found += [f"vrednost {m}" for m in MARKERS if m in text]
+    values = ISO_TIME.sub("<čas>", text)
+    found += [f"vrednost {m}" for m in MARKERS if m in values]
     return found
 
 
@@ -52,10 +57,30 @@ def section(title):
     print(f"\n{title}")
 
 
+def test_leaks():
+    section("leaks() — čas ni meritev, meritev ob času pa je")
+    for m in MARKERS:
+        sec = m.ljust(6, "0")  # 47.3 → 47.300
+        for stamp in (f"2027-01-02T09:39:{sec}Z", f"2027-01-02T09:39:{sec}000+01:00", f"2027-01-02 09:39:{sec}"):
+            check(m in stamp and not leaks(f'{{"t":"{stamp}"}}'), f"čas {stamp} ni meritev {m}")
+            check(leaks(f'{{"t":"{stamp}","x":{m}}}') == [f"vrednost {m}"], f"meritev {m} ob času {stamp} je ujeta")
+        for body in (f'{{"humidity":{m}}}', f'{{"value":"{m}"}}', f"2027-01-02 {m}", f"09:39 {m} %"):
+            check(leaks(body) == [f"vrednost {m}"], f"meritev je ujeta: {body}")
+    check(bool(leaks('{"indoor":{}}')), "ključ `indoor` je ujet tudi brez vrednosti")
+
+
 def test_worker():
-    section("worker.js — javne končne točke z lažnim Ecowittom in Varpoljem")
+    run_worker(None)
+    run_worker(CLOCK_TRAP)
+
+
+def run_worker(now):
+    section("worker.js — javne končne točke z lažnim Ecowittom in Varpoljem" + (f" (ura {now})" if now else ""))
+    env = {k: v for k, v in os.environ.items() if k != "PRIVACY_NOW"}
+    if now:
+        env["PRIVACY_NOW"] = now
     p = subprocess.run(["node", os.path.join(HERE, "_privacy_worker.mjs")], capture_output=True, text=True,
-                       cwd=ROOT, timeout=120)
+                       cwd=ROOT, timeout=120, env=env)
     try:
         out = json.loads(p.stdout)
     except ValueError:
@@ -68,6 +93,8 @@ def test_worker():
     for path, r in out.items():
         check(r["status"] == 200, f"worker {path}: odgovor", f"status={r['status']} {r['body'][:120]}")
         check(not leaks(r["body"]), f"worker {path}: notranje meritve", ", ".join(leaks(r["body"])))
+    if now:  # brez tega žiga v odgovoru preizkus z uro ne bi dokazal ničesar
+        check(now in out["/current"]["body"], "worker /current: ponarejena ura je v odgovoru", out["/current"]["body"][:200])
     # lažni odgovor mora res vsebovati zunanje podatke, sicer test nič ne dokazuje
     check('"12.3"' in out["/ecowitt-current"]["body"], "worker /ecowitt-current: zunanja temperatura je prisotna")
     check("tempHigh" in out["/ecowitt-history?start=2026-10-01&end=2026-10-02"]["body"], "worker /ecowitt-history: zunanja temperatura je prisotna")
@@ -201,7 +228,7 @@ def test_no_station_keys():
 
 
 def main():
-    for t in (test_worker, test_python_clients, test_new_clients, test_public_files, test_no_station_keys):
+    for t in (test_leaks, test_worker, test_python_clients, test_new_clients, test_public_files, test_no_station_keys):
         try:
             t()
         except Exception as e:  # noqa: BLE001

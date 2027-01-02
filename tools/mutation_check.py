@@ -201,6 +201,10 @@ MUTACIJE = [
     ("zasebnost: dnevni članek", "tools/generate_daily_post.py", 'current["data"].pop("indoor", None)', "pass", "test_privacy.py"),
     ("zasebnost: zmrzal", "tools/calculate_frost_risk.py", 'current["data"].pop("indoor", None)', "pass", "test_privacy.py"),
     ("zasebnost: korenska kopija članka", "generate_daily_post.py", 'current["data"].pop("indoor", None)', "pass", "test_privacy.py"),
+    ("zasebnost: /current vrne notranjo vlago brez ključa [2.1.]", "worker.js", "    humidity: v(d.outdoor?.humidity),\n    winddir", "    humidity: v(d.indoor?.humidity),\n    winddir", "test_privacy.py"),
+    ("zasebnost: /ecowitt-current vrne blok pod drugim imenom [2.1.]", "worker.js", "if (ewData && ewData.data) delete ewData.data.indoor;", "if (ewData && ewData.data) { ewData.data.ch1 = ewData.data.indoor; delete ewData.data.indoor; }", "test_privacy.py"),
+    ("zasebnost: test spet zamenja čas za meritev [2.1.]", "tools/test_privacy.py", 'values = ISO_TIME.sub("<čas>", text)', "values = text", "test_privacy.py"),
+    ("zasebnost: test ne išče več vrednosti [2.1.]", "tools/test_privacy.py", "for m in MARKERS if m in values]", "for m in MARKERS if False]", "test_privacy.py"),
     # ── varovalke javnih vnosov in zimski cevovod (29. 10. 2026) ──────────────
     ("napoved-om: kopija ob izpadu vira [28.12.]", "worker.js", "if (age < OM_KOPIJA_MAX_MS) return send(", "if (false) return send(", "test_napoved_om.mjs"),
     ("napoved-om: največja starost kopije [28.12.]", "worker.js", "const OM_KOPIJA_MAX_MS = 3 * 60", "const OM_KOPIJA_MAX_MS = 30 * 60", "test_napoved_om.mjs"),
