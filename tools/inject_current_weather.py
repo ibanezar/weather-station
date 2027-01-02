@@ -470,9 +470,12 @@ def hero_snow_chip_html(meritve, now_utc):
     else:
         dan = f"{lt.day}. {lt.month}."
     nov = f" · nov sneg {cm_txt(novi)}" if novi is not None and novi != cm else ""
-    return ('<svg class="ic" aria-hidden="true"><use href="#i-snowflake"/></svg>'
-            f'<span class="hs-txt">Sneg na tleh <strong>{cm_txt(cm)}</strong>'
-            f'<span class="hs-meta"> · ročna meritev, {dan} ob\u00A0{lt.hour}:{lt.minute:02d}{nov}</span></span>')
+    mx = next(v for v in (10, 20, 50, 100, 200, 500) if cm <= v)
+    p = int(cm * 100 / mx + 0.5)
+    return (f'<span class="hs-ruler" aria-hidden="true" style="--p:{p}%"></span>'
+            f'<span class="hs-txt">Sneg na tleh <strong id="hs-snow-cm">{cm_txt(cm)}</strong>'
+            f'<span class="hs-meta">ročna meritev, {dan} ob\u00A0{lt.hour}:{lt.minute:02d}{nov}</span>'
+            '<span class="hs-meta hs-rate">Sneženje <b id="hs-rate">—</b> · ocena iz radarja</span></span>')
 
 
 PASICA_VELJA_MIN = 150     # urni tek sproži Cloudflare ob :18; en izpadel tek še prenese, nato velja kot brez podatka

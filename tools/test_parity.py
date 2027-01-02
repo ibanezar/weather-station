@@ -981,6 +981,11 @@ def hero_sneg_cip():
     check("danes ob\u00A00:10" in (by["po polnoči lokalno"] or ""), "sneg čip: dan po lokalnem času (po UTC bi bil včeraj)", str(by["po polnoči lokalno"]))
     check(by["prihodnost +30 min"] is not None and by["prihodnost +2 h"] is None, "sneg čip: prihodnost do 1 h dovoljena", "")
     check(by["neveljavno"] is None and by["prazno"] is None, "sneg čip: neveljavni vnosi", "")
+    rate = js("app.js", ["PRECIP_SNOW_MAX_C", "PRECIP_RAIN_MIN_C", "snowRateCm", "snowRateTxt"],
+              [{"expr": "snowRateTxt(snowRateCm(%s,%s))" % a} for a in
+                [("2", "0.1"), ("2", "1.5"), ("1.4", "-3"), ("0.3", "0"), ("2", "2.5"), ("2", "8"), ("0", "0"), ("2", "null"), ("null", "0")]], prelude=fmt_line)
+    want = ["~2 cm/h", "~1 cm/h", "~1,5 cm/h", "pod 0,5 cm/h", "0 cm/h", "0 cm/h", "0 cm/h", "—", "—"]
+    check([r.replace("\u00A0", " ") for r in rate] == want, "sneg čip: hitrost sneženja iz intenzitete in temperature", str(rate))
     src = js_src("snegofili/snegofili.js")
     m = re.search(r"RECICA_STALE_H\s*=\s*(\d+)", src)
     check(m is not None and int(m.group(1)) == ic.HERO_SNOW_MAX_H, "sneg čip: 72 h = RECICA_STALE_H v snegofili.js", str(m.group(0) if m else None))

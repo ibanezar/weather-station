@@ -84,6 +84,14 @@ Filip: »najbolj mi je všeč full width«. Od 1280 px (`html:not([data-mode="si
 - **Ime vrha** se umakne poti in dejanskim številkam ur (`ure`), ne pasu pod celo potjo: pri 360 px je »Tolsti vrh« sicer odpadel. Preverjaj tudi pri 360 px.
 - **Spodnja vrstica nima maske** (`mask-image` bi naredil prosojno tudi podlago); zabrisan rob je `::after`.
 
+### Števec snega v hero kartici (2. 1. 2027)
+
+Čip `#hero-snow` je mini števec: merilna palica (10 razdelkov, do 10 cm je razdelek 1 cm), višina in hitrost sneženja.
+
+- **Višina je ročna meritev** iz `data/snegofili-recica.json`; čip izgine 72 h po zadnji meritvi ali ob vpisani ničli.
+- **Hitrost (`renderSnowRate()`) je ocena iz radarja**, ne iz neogrevanega dežemera (ob sneženju kaže 0): 1 mm = 1 cm do 0,5 °C, nato linearno do 0 pri 2,5 °C (`snowRateCm()`). Razmerje ni umerjeno. »—« = radar star nad 20 min ali suh zrak.
+- HTML čipa pišeta `heroSnowChipHtml()` in `hero_snow_chip_html()` (test `hero_sneg_cip`); vrstica hitrosti je že v predizrisu, da čip ne zraste.
+
 ### Megla: vlaga jo nakaže, podnevi odloči kamera (29. 12. 2026)
 
 Filip: »megle trenutno sploh ni, lahko bi pogledal kamero«. Pravilo vlaga > 91 %, veter < 5 km/h, UV < 1 je na 14 decembrskih dneh zajelo 854 od 1497 dnevnih posnetkov, zabrisanih je bilo kvečjemu ~50 (6 %). Zato `_meglaZdaj()` v `app.js`:
