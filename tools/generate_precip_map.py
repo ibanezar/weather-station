@@ -413,7 +413,7 @@ def render(w, h, top, bottom, stations, summary, now, issued, home_mm=None):
     d.text((pad, fy), top_line, font=f_foot_b, fill=WHITE)
     fy += 40
     if home_mm is not None:
-        d.text((pad, fy), f"Naša postaja IREICA1 v Rečici: {fmt_mm(home_mm)} mm/24h",
+        d.text((pad, fy), f"Naša postaja IREICA1 na Rečici: {fmt_mm(home_mm)} mm/24h",
                font=f_foot, fill=MUTED)
         fy += 34
     d.text((pad, fy), f"Vir: ARSO, samodejne postaje, izdano {issued}. meteorec.si/padavine-karta",
@@ -476,7 +476,7 @@ def build_page(stations, summary, meta, now, home_mm=None):
               + f'Karta prikazuje '
               f'izmerjeno (ne napovedano) 24-urno kumulativo padavin na {len(stations)} samodejnih postajah ARSO '
               f'po vsej Sloveniji, izdano {esc(meta["issued"])}.'
-              + (f' Dodana je naša postaja IREICA1 v Rečici ob Savinji ({fmt_mm(home_mm)} mm v istem 24-urnem oknu).'
+              + (f' Dodana je naša postaja IREICA1 na Rečici ob Savinji ({fmt_mm(home_mm)} mm v istem 24-urnem oknu).'
                  if home_mm is not None else '') + '</p>')
 
     img_html = (f'  <img src="{esc(meta["image"])}" alt="Padavine v zadnjih 24 urah po postajah ARSO, '
@@ -492,7 +492,7 @@ def build_page(stations, summary, meta, now, home_mm=None):
          "<a href=\"/vreme-recica-ob-savinji/\">napoved po urah</a> ali <a href=\"/nevihte/\">nevihtno napoved</a>."),
         ("Zakaj karta prikazuje samo ~20 postaj?",
          "To je javno objavljena nacionalna mreža glavnih samodejnih postaj ARSO. Meteorec meri lastno postajo "
-         "IREICA1 v Rečici ob Savinji, ki v to nacionalno mrežo ni vključena; na karti je dodana ločeno "
+         "IREICA1 na Rečici ob Savinji, ki v to nacionalno mrežo ni vključena; na karti je dodana ločeno "
          "(vijolični rob), z isto 24-urno količino v istem oknu kot pri ARSO (do 7.00 po srednjeevropskem času). "
          "Če podatka postaje ob izdaji karte ni, jo izpustimo. Ni uradna postaja ARSO in ne šteje v lestvico največ dežja — glej <a href=\"/\">trenutne razmere</a>."),
         ("Kako pogosto se karta osvežuje?",

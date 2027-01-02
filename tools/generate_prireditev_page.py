@@ -82,7 +82,7 @@ def faq(n_years, complete):
          "Dan je primeren, če je padlo manj padavin od praga (pri poroki 0,2 mm) in je bila najvišja temperatura v izbranem obsegu (pri poroki 18–30 °C). "
          "Za izbran datum preštejem take dneve v oknu ±7 dni v vseh letih meritev in izračunam delež. Merila lahko spremenite pod »Prilagodi merila«."),
         ("Je to napoved vremena?",
-         "Ne. Je klimatologija: kaj se je na ta datum dogajalo v preteklih letih na postaji v Rečici. Za zadnji teden pred dogodkom je boljša napoved; "
+         "Ne. Je klimatologija: kaj se je na ta datum dogajalo v preteklih letih na postaji na Rečici. Za zadnji teden pred dogodkom je boljša napoved; "
          "za dogodek, ki je daleč, pove, kako tvegan je datum."),
         ("Koliko podatkov je za izračun?",
          f"Postaja IREICA1 meri od novembra 2019. Za večino datumov je na voljo {n_years} let, v oknu ±7 dni okoli 100 dni. "
@@ -93,7 +93,7 @@ def faq(n_years, complete):
         ("Ali upoštevate nevihte, točo in veter?",
          "Ne. V podatkih so samo dnevne padavine, najvišja in najnižja temperatura. Toča in nevihte ob poletnih popoldnevih za zunanjo prireditev pomenijo dodatno tveganje, ki ga stran ne meri."),
         ("Velja to tudi za moj kraj?",
-         "Podatki so z ene postaje na dnu doline v Rečici ob Savinji (366 m). Na višjih legah je običajno hladneje in več padavin, ob večji vodi drugače. "
+         "Podatki so z ene postaje na dnu doline na Rečici ob Savinji (366 m). Na višjih legah je običajno hladneje in več padavin, ob večji vodi drugače. "
          "Stran je orientacija za Zgornjo Savinjsko dolino, ne za vso Slovenijo."),
     ]
 
@@ -110,7 +110,7 @@ def build_body(data, js_ver, mt, n_years, complete, first, last):
     blob = json.dumps(data, separators=(",", ":")).replace("</", "<\\/")
     return f'''{seo.crumbs_html([("Meteorec", "/"), ("Vreme za prireditev", None)])}
   <h1 class="page-title">Vreme za poroko in prireditve: kateri datum je najboljši?</h1>
-  <p class="post-meta">Klimatologija po datumih iz meritev postaje v Rečici · {n_years} let podatkov</p>
+  <p class="post-meta">Klimatologija po datumih iz meritev postaje na Rečici · {n_years} let podatkov</p>
   <p class="archive-intro">Izberite datum in vrsto dogodka: pokazal bom, v kolikšnem deležu dni okoli tega datuma je bilo vreme primerno (brez dežja in v ustrezni temperaturi),
   kaj se je zgodilo točno na ta dan v prejšnjih letih in kateri sosednji datumi so se obnesli bolje. To ni napoved: za zadnji teden pred dogodkom poglejte
   <a href="/vreme-recica-ob-savinji/">napoved za Rečico</a>.</p>
@@ -160,7 +160,7 @@ def build_body(data, js_ver, mt, n_years, complete, first, last):
   <p class="vs-note">Vir: postaja IREICA1, Rečica ob Savinji (366 m), zunanji senzor. Dan se ne šteje, če manjka katera od meritev (največja, najmanjša temperatura ali padavine).
   Merila za poroko, večerno prireditev in šport so moja izbira; spremenite jih lahko v obrazcu.</p>
 {faq_html}
-  <a class="back-link" href="/">← Vreme v Rečici</a>
+  <a class="back-link" href="/">← Vreme na Rečici</a>
 <script type="application/json" id="pr-data">{blob}</script>
 <script src="{URL}prireditev.js?v={js_ver}" defer></script>'''
 
@@ -172,7 +172,7 @@ def main():
     n_years = round((last - first).days / 365.25)
     js_ver = hashlib.md5(open(JS_PATH, "rb").read()).hexdigest()[:8]
     title = "Vreme za poroko in prireditve: najboljši datum"
-    desc = ("Kateri datum je najboljši za poroko ali prireditev na prostem? Delež dni brez dežja in z ustrezno temperaturo po meritvah postaje v Rečici.")
+    desc = ("Kateri datum je najboljši za poroko ali prireditev na prostem? Delež dni brez dežja in z ustrezno temperaturo po meritvah postaje na Rečici.")
     assert len(title) <= 60 and len(desc) <= 160, (len(title), len(desc))
     fmt_d = lambda d: f"{d.day}. {d.month}. {d.year}"
     schema = "\n".join([

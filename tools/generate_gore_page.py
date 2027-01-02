@@ -45,7 +45,7 @@ FAQ = [
      "Ne. To je ocena na višini vrha, izračunana iz javne napovedi Open-Meteo za Rečico ob Savinji. "
      "Za uradne napovedi in opozorila glej ARSO. Pred turo preveri tudi razmere pri oskrbovani koči."),
     ("Kako se izračuna temperatura na vrhu?",
-     "Od temperature v Rečici (366 m) odštejemo standardni gradient, približno 0,65 °C na vsakih 100 m višine. "
+     "Od temperature na Rečici (366 m) odštejemo standardni gradient, približno 0,65 °C na vsakih 100 m višine. "
      "Pri jasnem in mirnem vremenu ali ob inverziji je dejanska razlika drugačna — v inverziji je na vrhu lahko "
      "toplejše kot v dolini."),
     ("Kaj je občutena temperatura?",

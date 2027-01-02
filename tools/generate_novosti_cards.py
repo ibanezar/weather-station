@@ -3,7 +3,7 @@
 tools/generate_novosti_cards.py -- kartice za FB/IG »Kaj je novega na Meteorecu« (21. 12. 2026).
 
   novosti-1  vse novosti zadnjega meseca na eni kartici (12 vnosov z datumi objave)
-  novosti-2  Bel božič v Rečici (ansambel ECMWF + GFS, /bela-recica/)
+  novosti-2  Bel božič na Rečici (ansambel ECMWF + GFS, /bela-recica/)
   novosti-3  Vreme za sprehod (najboljše okno, /vreme-za-sprehod/)
   novosti-4  WeatherNext 3 proti meritvi (data/test-napovedi.json)
 
@@ -245,7 +245,7 @@ def card1(d):
         ("13. 12.", "doc", "#9fc6ff", "Jug ogrel dolino", "članek z animacijo, 40 sekund"),
         ("15. 12.", "sun", "#ffd75e", "Najkrajši dan", "sonce v dolini, članek z animacijo"),
         ("19. 12.", "map", "#9fc6ff", "Modelske karte", "relief, gladkejši izris, izolinije"),
-        ("21. 12.", "snow", "#7fe0a6", "Bel božič", "verjetnost snežne odeje v Rečici"),
+        ("21. 12.", "snow", "#7fe0a6", "Bel božič", "verjetnost snežne odeje na Rečici"),
         ("21. 12.", "walk", "#7fe0a6", "Vreme za sprehod", "najboljša ura dneva za pot"),
         ("21. 12.", "trophy", "#7fe0a6", "Prehiti model", "kartica vaše sezone za deljenje"),
     ]
@@ -274,7 +274,7 @@ def card2(d):
     gg, lu = d["hist"]["gg"], d["hist"]["luce"]
     verdict = d["verdict"]
     body = ('<p class="kick">Nova stran · 24., 25. in 26. december</p>'
-            '<h1>Bo v Rečici <em>bel božič?</em></h1>'
+            '<h1>Bo na Rečici <em>bel božič?</em></h1>'
             f'<p class="lead">Vsak od {allm} napovednih scenarijev (ECMWF in GFS) pove, ali bo ob 7. uri na tleh vsaj 1{NB}cm snega.</p>'
             f'<div class="ringwrap"><div class="ring">{ring}<div class="v"><b style="color:{col}">{pct}{NB}%</b><span>{n} od {allm}</span></div></div>'
             f'<div class="facts"><div><b>{verdict}</b></div>'

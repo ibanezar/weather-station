@@ -341,7 +341,7 @@ function Fig(el,cfg){
 var T=D.today;
 var f1el=document.getElementById('dn-fig1');
 if(f1el)Fig(f1el,{
-  label:'Dolžina dneva, sprememba po dnevih ter sončni vzhod in zahod v Rečici ob Savinji v letu 2026',
+  label:'Dolžina dneva, sprememba po dnevih ter sončni vzhod in zahod na Rečici ob Savinji v letu 2026',
   ranges:[['Celo leto',[0,D.n-1]],['Jesen in zima',[243,D.n-1]]],
   vlines:[{i:D.dst[0],c:MUTED,label:'poletni čas',labelPanel:2,pos:'mid',panels:[2]},{i:D.dst[1],c:MUTED,label:'zimski čas',labelPanel:2,pos:'mid',anchor:'end',panels:[2]}],
   panels:[
@@ -387,7 +387,7 @@ def build_article(D, f):
     d_today = -f["d_today"]
     lost = f["lost"]
     left = f["left"]
-    lead = (f"Danes, 5. oktobra, je dan v Rečici ob Savinji dolg {ur_min(f['dur_today'])}: sonce vzide ob "
+    lead = (f"Danes, 5. oktobra, je dan na Rečici ob Savinji dolg {ur_min(f['dur_today'])}: sonce vzide ob "
             f"{hmp(f['rise_today'])}, zaide ob {hmp(f['set_today'])}. Vsak dan je krajši za približno "
             f"{num(d_today)} minute, do zimskega solsticija pa bomo izgubili še {ur_min(left)}. "
             f"Krajšanje ni enakomerno – in spodnji grafi to pokažejo, ko z miško (ali prstom) potujete po letu.")
@@ -472,7 +472,7 @@ def build_article(D, f):
 
     return {
         "title": "Krajšanje dneva: koliko minut izgubimo vsak dan",
-        "meta_description": (f"Danes je dan v Rečici ob Savinji dolg {ur_min(f['dur_today'])} in se krajša za "
+        "meta_description": (f"Danes je dan na Rečici ob Savinji dolg {ur_min(f['dur_today'])} in se krajša za "
                              f"{num(d_today)} min na dan. Interaktivni grafi: vzhod, zahod, dolžina dneva in temperatura."),
         "tags": ["analiza", "oktober", "2026", "sonce", "dolžina dneva"],
         "section_label": "Analiza",

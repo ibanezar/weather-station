@@ -69,7 +69,7 @@ def build_data(S):
     ]
     scenes = [
         {"a": 0.0, "b": 6.5, "head": "Mrzla, mirna noč",
-         "sub": [f"Ob 3.00 je bilo v Rečici {d(obs_min)}.", "Veter skoraj ni pihal."]},
+         "sub": [f"Ob 3.00 je bilo na Rečici {d(obs_min)}.", "Veter skoraj ni pihal."]},
         {"a": 6.5, "b": 13.0, "head": "Hladen zrak je težji",
          "sub": ["Zato se useda na dno doline,", "kot voda v skledo."]},
         {"a": 13.0, "b": 20.0, "head": "Do poldneva se nič ne zgane",

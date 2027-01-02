@@ -258,15 +258,15 @@ def build_article(S):
     assert w18 >= 9, w18
     gust_n = now["gust_kmh"]
 
-    aria = (f"Najnižja in najvišja temperatura ter povprečni veter po dnevih od 10. do 18. novembra 2026 v Rečici. Do 16. novembra je veter pod {num(max(r[3] for r in rows[:7]))} km/h, "
+    aria = (f"Najnižja in najvišja temperatura ter povprečni veter po dnevih od 10. do 18. novembra 2026 na Rečici. Do 16. novembra je veter pod {num(max(r[3] for r in rows[:7]))} km/h, "
             f"17. novembra je povprečje {num(w17)} km/h in najnižja temperatura {num(low17)} °C, 18. novembra je do {t_now} povprečje {num(w18)} km/h in najnižja temperatura {num(low18)} °C.")
-    fig1 = fig("Temperatura in veter v Rečici, 10.–18. november",
+    fig1 = fig("Temperatura in veter na Rečici, 10.–18. november",
                fig_days(S, rows).replace("{ARIA}", aria),
                f"Meritve postaje IREICA1. Zadnji stolpec prikazuje 18. november le do {t_now} in je zato svetlejši. Najnižja temperatura je najnižja vrednost od polnoči, ne pa končna dnevna vrednost.")
     leg = legend([("Najnižja do najvišja temperatura", BAR_T, ""), ("Povprečni veter", BAR_W, "")])
 
     # ── besedilo (jezikovno in slogovno urejeno, Filip, 18. 11. 2026) ──
-    lead = (f"V torek je v Rečici pihal veter s povprečno hitrostjo {num(w17)} km/h. Od 7. novembra 2019 je bilo enako vetrovnih ali še vetrovnejših le {len(higher)} od {n_days} dni, vsi med decembrom in marcem. "
+    lead = (f"V torek je na Rečici pihal veter s povprečno hitrostjo {num(w17)} km/h. Od 7. novembra 2019 je bilo enako vetrovnih ali še vetrovnejših le {len(higher)} od {n_days} dni, vsi med decembrom in marcem. "
             f"Novembrsko povprečje znaša le {num(nov_avg)} km/h. Južni veter piha tudi danes. Ob {t_now} je bilo v dolini {temp(now['temp_c'])}, "
             f"kar je hkrati najnižja zabeležena vrednost od polnoči.")
 
@@ -306,7 +306,7 @@ def build_article(S):
         f"Meritve DRSI na Črnivcu (902 m) ta pojav dodatno osvetljujejo. Ob {hm(drsi_t)} je bilo tam {temp(cr['temp_c'])}, relativna vlažnost zraka pa {cr['vlaga_pct']} %. "
         f"Rosišče je znašalo {temp(cr['rosisce_c'])}, kar pomeni, da je bil zrak skoraj nasičen z vlago. To je skladno z opažanjem, da je bil greben v oblaku. "
         f"Veter je pihal s hitrostjo {cr['veter_kmh']} km/h, sunki pa so dosegali {cr['sunki_kmh']} km/h. V Gornjem Gradu so sunki ob istem času dosegali {gg['sunki_kmh']} km/h.",
-        f"V Gornjem Gradu (428 m) je bilo ob istem času {temp(gg['temp_c'])}, v Rečici (IREICA1, 366 m) pa {temp(now['temp_c'])}. "
+        f"V Gornjem Gradu (428 m) je bilo ob istem času {temp(gg['temp_c'])}, na Rečici (IREICA1, 366 m) pa {temp(now['temp_c'])}. "
         f"Temperaturna razlika med Gornjim Gradom in Črnivcem je tako znašala {num(diff_gg)} °C na višinski razliki 475 m. "
         "Običajna razlika za ta razpon višin je okoli 3 °C (±1,5 °C), današnja vrednost pa je torej na zgornji meji tega razpona. To je odstopanje, ne dokaz fenskega pojava.",
         "To je moja razlaga, ne neposredna meritev: zrak, ki se spušča proti dolini, se pri spuščanju segreva. Tako je lahko v dolini topleje kot na primerljivi nadmorski višini na drugi strani grebena. "
@@ -359,7 +359,7 @@ def build_article(S):
 
     title = "Južni veter že drugi dan: v dolini noč pri 12 °C"
     assert len(title) <= 60, len(title)
-    desc = f"Po povprečno {num(w17)} km/h vetra v torek je tudi v sredo v Rečici toplo: od polnoči ni bilo pod 12 °C. Zakaj južni veter prepiha dolino in kaj sledi v četrtek?"
+    desc = f"Po povprečno {num(w17)} km/h vetra v torek je tudi v sredo na Rečici toplo: od polnoči ni bilo pod 12 °C. Zakaj južni veter prepiha dolino in kaj sledi v četrtek?"
     assert f"{num(w17)}" in desc and low18 >= 12.0
     assert len(desc) <= 160, len(desc)
     sections = [

@@ -14,7 +14,7 @@ tedna in dež v četrtek in petek): po petku ga ne objavljajte več, ali ga poso
 
 ## Besedilo A: temperatura tal (varna različica, drži dlje)
 
-🍄 Tla v Rečici imajo 7 °C. Za jurčka je to še dovolj, za lisičko ne več.
+🍄 Tla na Rečici imajo 7 °C. Za jurčka je to še dovolj, za lisičko ne več.
 
 V prvih sedmih dneh novembra je bila povprečna temperatura tal 7,0 °C, najnižja v zadnjih sedmih letih. Po pragovih iz našega gobarskega modela jurček in užitna sirovka še lahko rasteta (prag 3,5 °C), navadna lisička in marela pa ne več (prag 7,5 °C).
 

@@ -3,7 +3,7 @@ Nevihta 30 km stran je naslikala izjemno nebo
 META OPIS: Dežemer ni zabeležil ničesar, a nebo je gorelo. Radar, 1 902 strel in pet fotografij: nakovalo, mamatusi in lečast oblak nad Rečico.
 
 UVOD
-V Rečici danes popoldne ni bilo izmerljivega dežja (padlo je le nekaj kapelj), ob mraku pa je nebo zagorelo v oranžnih, rdečih in škrlatnih odtenkih. Za barvito predstavo je poskrbela nevihta za gorami. Med 14.50 in 17.00 je mreža Blitzortung v krogu 200 km okoli postaje zabeležila 1 902 strel. Najbližja je udarila 28 km od nas.
+Na Rečici danes popoldne ni bilo izmerljivega dežja (padlo je le nekaj kapelj), ob mraku pa je nebo zagorelo v oranžnih, rdečih in škrlatnih odtenkih. Za barvito predstavo je poskrbela nevihta za gorami. Med 14.50 in 17.00 je mreža Blitzortung v krogu 200 km okoli postaje zabeležila 1 902 strel. Najbližja je udarila 28 km od nas.
 
 01 — ODGOVOR -- Nevihta je ostala v gorah, njen oblak pa je segel nad dolino
 
@@ -19,7 +19,7 @@ razdalja najbližje strele danes. Ob zajemu podatkov so bile najbližje nevihtne
 toliko strel je bilo zabeleženih v najbolj dejavnem polurnem obdobju (15.30–16.00).
 
 14,9 °C
-današnja najvišja temperatura v Rečici. Novembrsko povprečje najvišjih temperatur znaša 10,6 °C.
+današnja najvišja temperatura na Rečici. Novembrsko povprečje najvišjih temperatur znaša 10,6 °C.
 
 0 mm
 izmerjenega dežja do 17.08 (padlo je le nekaj kapelj, ki jih dežemer ni zabeležil). Radarska ocena toče ARSO ob 16.55: na Savinjskem stopnja 0, na Gorenjskem in v Ljubljani z okolico pa stopnja 1 (zaznavna).
@@ -70,7 +70,7 @@ Rdeč oblak ob sončnem zahodu, tik pred popolno temo.
 
 Zadnji žar večera: temen oblak z oranžnimi robovi.
 
-Zakaj je nebo gorelo? Geometrijski sončni zahod v Rečici je bil ob 16.25, za zahodnim grebenom pa se je sonce skrilo še nekaj minut prej. Ob 17.00 je bilo po mojem izračunu približno 6° pod obzorjem. Visoki oblaki so lahko osvetljeni še dolgo po sončnem zahodu. Za oblak, ki je neposredno nad nami na višini 9 km, je meja osvetlitve približno 3° pod obzorjem (izračun √(2h/R), brez upoštevanja loma svetlobe). Oblak, ki leži zahodneje od nas in je torej bliže zahajajočemu soncu, ga lahko vidi še dlje: zanj je sonce še nad obzorjem, čeprav je za nas že zašlo.
+Zakaj je nebo gorelo? Geometrijski sončni zahod na Rečici je bil ob 16.25, za zahodnim grebenom pa se je sonce skrilo še nekaj minut prej. Ob 17.00 je bilo po mojem izračunu približno 6° pod obzorjem. Visoki oblaki so lahko osvetljeni še dolgo po sončnem zahodu. Za oblak, ki je neposredno nad nami na višini 9 km, je meja osvetlitve približno 3° pod obzorjem (izračun √(2h/R), brez upoštevanja loma svetlobe). Oblak, ki leži zahodneje od nas in je torej bliže zahajajočemu soncu, ga lahko vidi še dlje: zanj je sonce še nad obzorjem, čeprav je za nas že zašlo.
 
 Zato je nakovalo nad gorami zahodno od doline verjetno še žarelo, ko je bilo pri nas že temno. Svetloba je do oblaka prepotovala dolgo pot skozi ozračje, kjer se modra svetloba bolj razprši, rdeča in oranžna pa lažje dosežeta naše oči. Zato so barve tako tople. Svetlo modro nebo pri dnu fotografij je del neba, kjer je sonce že zašlo.
 
@@ -82,7 +82,7 @@ Podobno se je dogajalo v dolini. IREICA1 je zjutraj ob 7.42 izmerila hitrost vet
 
 Veter je torej proti večeru popustil, zračni tlak pa se je zvišal. Medtem je v gorah zahodno od nas nastajala nevihta. Iz teh številk ne morem ugotoviti, kdaj natančno je veter popustil, saj za današnji dan nimam urnega poteka vetra in zračnega tlaka.
 
-Zrak je bil ves dan topel in vlažen. Ob 17.08 je bilo v Rečici 12,3 °C, rosišče je znašalo 9,7 °C, relativna vlažnost pa 84 %. Najvišja današnja temperatura je bila 14,9 °C. V našem nizu meritev od novembra 2019 je bilo med 217 novembrskimi dnevi 32 takih, ko je bila najvišja temperatura vsaj tako visoka. Tako toplega 18. novembra v naših podatkih še ni bilo: prej je bila najvišja izmerjena temperatura na ta datum 12,0 °C.
+Zrak je bil ves dan topel in vlažen. Ob 17.08 je bilo na Rečici 12,3 °C, rosišče je znašalo 9,7 °C, relativna vlažnost pa 84 %. Najvišja današnja temperatura je bila 14,9 °C. V našem nizu meritev od novembra 2019 je bilo med 217 novembrskimi dnevi 32 takih, ko je bila najvišja temperatura vsaj tako visoka. Tako toplega 18. novembra v naših podatkih še ni bilo: prej je bila najvišja izmerjena temperatura na ta datum 12,0 °C.
 
 Takšen topel in vlažen zrak je nevihti verjetno zagotovil dodatno energijo. To je moja razlaga, ne neposredna meritev.
 

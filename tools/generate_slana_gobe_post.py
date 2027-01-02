@@ -488,7 +488,7 @@ def build_article(H, I, wk, soil, soil_meta):
     gen = I["_meta"]["generirano"]
 
     pw = lambda lst: ", ".join(str(y) for y in lst)
-    lead = (f"V {numg(len(early))} od {numg(len(YEARS))} jeseni med letoma 2020 in 2025 je postaja v Rečici prvič izmerila 0{NBSP}°C ali manj že oktobra. "
+    lead = (f"V {numg(len(early))} od {numg(len(YEARS))} jeseni med letoma 2020 in 2025 je postaja na Rečici prvič izmerila 0{NBSP}°C ali manj že oktobra. "
             f"V vseh {numg(len(early))} primerih je bil teden z največ opaženimi gobami v Sloveniji šele po tej noči. "
             "Prva slana torej ne konča gobarske sezone. Podatki sicer pokažejo, kdaj se val gob umiri, vendar se to ne zgodi ob prvi slani.")
 
@@ -577,7 +577,7 @@ def build_article(H, I, wk, soil, soil_meta):
         "V gobarskem modelu je pri večini vrst pomembnejša temperatura tal kot temperatura zraka. Zrak se lahko ponoči hitro ohladi pod ničlo, "
         "tla pod gozdno steljo pa se praviloma ohlajajo počasneje.",
         f"Po podatkih v bazi vrst gobarskega modela jurček in užitna sirovka potrebujeta temperaturo tal nad 3,5{NBSP}°C, lisička, marela in črna trobenta pa nad 7,5{NBSP}°C. "
-        f"V šestih analiziranih letih so tla v Rečici pod 3,5{NBSP}°C padla šele med {dmed(s35_lo)} in {dmed(s35_hi)}, "
+        f"V šestih analiziranih letih so tla na Rečici pod 3,5{NBSP}°C padla šele med {dmed(s35_lo)} in {dmed(s35_hi)}, "
         f"pod 7,5{NBSP}°C pa med {dmed(s75_lo)} in {dmed(s75_hi)}.",
         f_soil,
         f"V petih od šestih let so tla ostala toplejša od 7,5{NBSP}°C vsaj do {dlong(s75_min_other)}, število opaženih gob pa je začelo izraziteje upadati že v tednu "
@@ -608,7 +608,7 @@ def build_article(H, I, wk, soil, soil_meta):
         "<ul>"
         "<li><strong>Fotografije niso košare.</strong> Opažanje gobe ne pomeni, da jo je nekdo nabral, še manj pa, da je užitna. "
         "Analiza temelji na fotografijah gob, ki so jih ljudje objavili na iNaturalistu, ne na štetju gob v gozdu.</li>"
-        "<li><strong>Šest let je malo.</strong> Rezultati veljajo za analizirana leta in Slovenijo kot celoto. V Rečici ali na višjih legah je lahko potek sezone drugačen.</li>"
+        "<li><strong>Šest let je malo.</strong> Rezultati veljajo za analizirana leta in Slovenijo kot celoto. Na Rečici ali na višjih legah je lahko potek sezone drugačen.</li>"
         "<li><strong>Prva slana na postaji ni nujno prva slana v okolici.</strong> Postaja meri temperaturo zraka na eni lokaciji v dolini. "
         "Na travi, v gozdu ali na višjih legah se lahko slana pojavi prej.</li>"
         "<li><strong>Letošnje leto še ni končano.</strong> Podatki zadnjega tedna so zaradi zamude pri objavljanju opažanj podcenjeni, "

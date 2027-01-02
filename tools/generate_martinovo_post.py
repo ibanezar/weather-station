@@ -465,7 +465,7 @@ def build_article(H, live):
 
     nb = lambda h: re.sub(r"(\d) (°C|%)", lambda m: m.group(1) + NBSP + m.group(2), h)
 
-    lead = (f"Na Martinovo je bila v Rečici v zadnjih šestih letih najvišja temperatura med {temp(min(hi11))} in {temp(max(hi11))}, v povprečju {temp(mean11)}. "
+    lead = (f"Na Martinovo je bila na Rečici v zadnjih šestih letih najvišja temperatura med {temp(min(hi11))} in {temp(max(hi11))}, v povprečju {temp(mean11)}. "
             f"To je skoraj natanko povprečje vseh novembrskih dni ({temp(mean_nov)}). "
             f"Dan s 15{NBSP}°C ali več je bil v tednu od 8. do 14. novembra v {numg(n_warm_years)} od šestih let, vendar so bili taki dnevi še pogostejši v prvem tednu novembra.")
 
@@ -597,7 +597,7 @@ def build_article(H, live):
     ]
     title = "Ali je Martinovo res toplo? Šest let podatkov"
     assert len(title) <= 60, len(title)
-    desc = f"Martinovo v Rečici: najvišja temperatura od {n1(min(hi11))} do {n1(max(hi11))} °C, povprečno {n1(mean11)} °C, kot običajen november. Šest let podatkov."
+    desc = f"Martinovo na Rečici: najvišja temperatura od {n1(min(hi11))} do {n1(max(hi11))} °C, povprečno {n1(mean11)} °C, kot običajen november. Šest let podatkov."
     assert len(desc) <= 160, len(desc)
     sections = [
         {"label": "01 — odgovor", "heading": "Martinovo ni toplejše od običajnega novembra", "id": "odgovor", "paragraphs": p1},

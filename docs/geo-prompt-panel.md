@@ -17,7 +17,7 @@ ponavlja**, sicer primerjava v času izgubi smisel.
 
 | id | vprašanje | namen | katero stran/funkcijo meri |
 |---|---|---|---|
-| `vreme-recica-jutri` | kakšno bo vreme v Rečici ob Savinji jutri | informativno | `/vreme-recica-ob-savinji/` |
+| `vreme-recica-jutri` | kakšno bo vreme na Rečici ob Savinji jutri | informativno | `/vreme-recica-ob-savinji/` |
 | `vodostaj-savinje-zdaj` | kakšen je vodostaj Savinje zdaj | informativno | `/vodostaj-savinje/` |
 | `pozarna-nevarnost-savinjska` | je danes nevarnost požara v Savinjski dolini | informativno | `/meteogasilec/` (FWI) |
 | `gobe-kje-nabirati` | kje v Zgornji Savinjski dolini rastejo gobe zdaj | informativno | `/gobarska-napoved/` |
@@ -34,7 +34,7 @@ ponavlja**, sicer primerjava v času izgubi smisel.
 | `zgodovinski-podatki-recica` | kje najdem zgodovinske vremenske podatke za Rečico ob Savinji | informativno | `/o-postaji.html`, `/klima/` |
 | `primerjava-postaj-dolina` | primerjava vremenskih postaj v dolini Rečice ob Savinji | primerjalno | `#duel-card` (Varpolje) |
 | `priporoci-poplavna-nevarnost` | priporoči mi stran za spremljanje poplavne nevarnosti Savinje | priporočilo | `/vodostaj-savinje/` |
-| `vreme-recica-zdaj` | kakšno je trenutno vreme in temperatura v Rečici ob Savinji | informativno | `/vreme-recica-ob-savinji/` (WX-STATIC, postaja IREICA1) |
+| `vreme-recica-zdaj` | kakšno je trenutno vreme in temperatura na Rečici ob Savinji | informativno | `/vreme-recica-ob-savinji/` (WX-STATIC, postaja IREICA1) |
 | `dez-vceraj-savinjska` | koliko dežja je včeraj padlo v Zgornji Savinjski dolini | informativno | `/padavine/`, `/vreme/` (arhiv) |
 | `gobe-temperatura-tal` | kakšna je temperatura tal v Savinjski dolini za jurčke | informativno, niša | `/gobarska-napoved/` |
 | `napacna-jutranja-temperatura-dolina` | zakaj moja vremenska aplikacija kaže napačno jutranjo temperaturo v dolini | reševanje problema | `/test-napovedi/`, `/slovar/temperaturna-inverzija/` |

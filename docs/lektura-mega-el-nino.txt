@@ -284,7 +284,7 @@ ARSO opozarja, da tudi nadpovprečno topla zima ne izključuje mraza: v njej se 
 
 Zgodovina daje podoben, a šibak signal. Neodvisna analiza ERA5 za sedem zim z ONI ≥ +1,5 °C od leta 1950 (weatherlinguist, ni recenzirana) kaže za srednjo in vzhodno Evropo okoli +1,1 do +1,4 °C nad trendom, na severu nekaj več padavin (+5–7 %) in na jugu manj (okoli −17 % v Iberiji, Italiji in na Balkanu); a je bil NAO v petih od sedmih zim pozitiven. Slovenija leži na meji med tema vzorcema, zato je tak signal tu težko razbrati (moja razlaga).
 
-Zime v Rečici in faza ENSO
+Zime na Rečici in faza ENSO
 Povprečna temperatura od decembra do februarja, IREICA1
 El Niño (ONI ≥ +0,5 °C), EN
 nevtralno

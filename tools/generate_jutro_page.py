@@ -119,7 +119,7 @@ def fmt_morning(r):
     pr, m, lag = r["pr"], r["m"], r["lag"]
     fr = sh.hhmm(pr["first"])
     flat = sh.hhmm(pr["flat_rise"])
-    facts = (f'Prvi žarek v Rečici ob <strong>{fr}</strong> (koledarski vzhod {flat}). '
+    facts = (f'Prvi žarek na Rečici ob <strong>{fr}</strong> (koledarski vzhod {flat}). '
              f'Model za jutro: najnižja temperatura ~{round(m["tmin_c"])} °C ob {m["tmin_hour"]}. uri, '
              f'oblačnost {m["cloud_pct"]} %, veter {str(m["wind_kmh"]).replace(".", ",")} km/h.')
     if "mid" in r:
@@ -174,7 +174,7 @@ def build_body(recs, stats, generated):
     per = stats.get("obdobje") or ["?", "?"]
     morning_html = "\n".join(fmt_morning(r) for r in recs) if recs else (
         '  <p class="archive-intro">Napoved za naslednja jutra trenutno ni na voljo.</p>')
-    lead = ('<strong>Kratek odgovor:</strong> na jasnih, mirnih jutrih od julija do oktobra se je dolina v Rečici '
+    lead = ('<strong>Kratek odgovor:</strong> na jasnih, mirnih jutrih od julija do oktobra se je dolina na Rečici '
             'za 3 °C ogrela v povprečju <strong>poldrugo uro po prvem žarku</strong>, ki pride do dolinskega dna. Prvi žarek '
             'poznam iz terena, zamik pa sem izmeril na postaji.')
     return f'''{seo.crumbs_html([("Meteorec", "/"), ("Jutro v dolini", None)])}
@@ -183,7 +183,7 @@ def build_body(recs, stats, generated):
   <p class="post-meta">Rečica ob Savinji{(" · napoved posodobljena " + _html.escape(generated)) if generated else ""}</p>
   <p class="archive-intro">{lead}</p>
   <p class="archive-intro">Po jasni, mirni noči se hladen zrak nabere na dnu doline. Ogreje se šele, ko sonce preseže
-  grebene in pogleda do tal. Zato je ura drugačna kot po koledarju: v Rečici pride prvi žarek zjutraj pozneje, v Solčavi pa
+  grebene in pogleda do tal. Zato je ura drugačna kot po koledarju: na Rečici pride prvi žarek zjutraj pozneje, v Solčavi pa
   pozimi do tal ne pride več mesecev (glej <a href="/sonce-v-dolini/">Sonce v dolini</a>).</p>
 
   <h2>Naslednja jutra</h2>
@@ -193,7 +193,7 @@ def build_body(recs, stats, generated):
   <p class="archive-intro">Zamik sem izmeril na {n_total} jasnih in mirnih jutrih ({fmt_iso(per[0])} do {fmt_iso(per[1])}). Jutro štejem za jasno in
   mirno, če je bil dnevni razpon temperature vsaj 10 °C in povprečni veter od polnoči do 7. ure pod 3 km/h. Jutranji minimum je
   najnižje urno povprečje do 10. ure, dvig je prvi trenutek, ko urno povprečje preseže minimum za 3 °C.</p>
-  <p class="archive-intro">Zamik merim od izračunanega prvega žarka (teren, odprt kraj v Rečici). Sevanje na postaji pa skoči
+  <p class="archive-intro">Zamik merim od izračunanega prvega žarka (teren, odprt kraj na Rečici). Sevanje na postaji pa skoči
   približno dve uri pozneje, kot pravi izračun (glej <a href="/sonce-v-dolini/">Sonce v dolini</a>): senzor je zjutraj najverjetneje
   v senci bližnjega objekta ali drevesa. Izmerjeni zamik zato to senco že vsebuje in velja za to postajo; drugje v dolini
   bi bil lahko krajši.</p>
@@ -245,7 +245,7 @@ def main():
     log_predictions(recs, today)
     generated = warm.get("generated_at_local")
     title = "Kdaj se po jasni noči ogreje dolina"
-    desc = ("Kdaj se dolina v Rečici ob Savinji ogreje po jasni, mirni noči: čas prvega žarka iz terena in izmerjen zamik "
+    desc = ("Kdaj se dolina na Rečici ob Savinji ogreje po jasni, mirni noči: čas prvega žarka iz terena in izmerjen zamik "
             "do dviga temperature za 3 °C. Ocena, ne napoved zmrzali.")
     faq_html = "  <h2>Pogosta vprašanja</h2>\n  <div class=\"faq\">\n" + "\n".join(
         f'    <details><summary>{_html.escape(q)}</summary><p>{_html.escape(a)}</p></details>' for q, a in FAQ

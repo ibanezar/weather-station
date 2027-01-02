@@ -207,7 +207,7 @@ def fetch():
         for wk, (lo, hi) in {"sre_cet": (72, 120), "sre_pet": (72, 144), "pon_sob": (24, 168)}.items():
             st = [day_stats(ts, ps, lo, hi) for ts, ps in zip(allt, allp)]
             res["windows"][str(el)][wk] = summarize(st)
-    # prvi sneg v Rečici (366 m) po torkovem opoldnevu: ura prve padavine s snegom (delež snega >= 0,5) pri članih, ki jo imajo do četrtka 12.00
+    # prvi sneg na Rečici (366 m) po torkovem opoldnevu: ura prve padavine s snegom (delež snega >= 0,5) pri članih, ki jo imajo do četrtka 12.00
     firsts = []
     allt = [x for mid, _ in ENS for x in raw[mid]["per"][366]["t"]]
     allp = [x for mid, _ in ENS for x in raw[mid]["per"][366]["p"]]

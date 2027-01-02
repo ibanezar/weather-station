@@ -275,7 +275,7 @@ def tabela_zadnjih(krog, n=10):
 
 FAQ = [
     ("Kdo me ocenjuje?",
-     "Postaja IREICA1 v Rečici ob Savinji. Naslednji dan zjutraj se v arhiv zapiše dejanska "
+     "Postaja IREICA1 na Rečici ob Savinji. Naslednji dan zjutraj se v arhiv zapiše dejanska "
      "najvišja in najnižja temperatura ter vsota padavin, in tvoja napoved se meri proti tej "
      "meritvi — po istem pravilu kot napovedi ARSO, Open-Meteo, MTR in ECMWF AIFS na strani "
      "<a href=\"/tocnost-napovedi/\">Točnost napovedi</a>."),
@@ -404,7 +404,7 @@ def build_body(krog, svez):
     <tr><th>Kdaj</th><td>Vsako jutro se objavi nov krog za naslednji dan. Napoved oddaš do
       polnoči; za dan, ki že teče, igra napovedi ne sprejema.</td></tr>
     <tr><th>Kaj</th><td>Najvišja in najnižja temperatura ter vsota padavin, kot jih izmeri
-      postaja IREICA1 na dnu doline v Rečici ob Savinji — ne v Ljubljani, ne na Golteh.</td></tr>
+      postaja IREICA1 na dnu doline na Rečici ob Savinji — ne v Ljubljani, ne na Golteh.</td></tr>
     <tr><th>Ocena</th><td>Vsaka temperatura od 0 do 100 točk: 100 pri popolnem zadetku, 0 pri
       napaki 5 °C ali več. Skupna ocena je povprečje obeh, isti izračun za igralca in za
       modele.</td></tr>

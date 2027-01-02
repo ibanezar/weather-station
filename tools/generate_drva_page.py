@@ -164,7 +164,7 @@ def build_body(data, js_ver):
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     return f'''{seo.crumbs_html([("Meteorec", "/"), ("Zima", "/zima/"), ("Poraba drv", None)])}
   <h1 class="page-title">Koliko drv potrebujem za zimo? Kalkulator</h1>
-  <p class="post-meta">Po stopinjskih dneh iz meritev postaje v Rečici · orientacijski izračun</p>
+  <p class="post-meta">Po stopinjskih dneh iz meritev postaje na Rečici · orientacijski izračun</p>
   <style>
   .dr-form{{display:grid;gap:.8rem;max-width:34rem}}
   .dr-form label{{display:grid;gap:.25rem;font-weight:600;font-size:.95rem}}
@@ -244,7 +244,7 @@ def main():
     js_ver = hashlib.md5(open(JS_PATH, "rb").read()).hexdigest()[:8]
     title = "Koliko drv za zimo? Kalkulator po stopinjskih dneh"
     desc = ("Kalkulator porabe drv: iz lanske porabe ali velikosti hiše izračuna prostorninske metre za toplo, povprečno in hladno zimo "
-            "po meritvah stopinjskih dni v Rečici.")
+            "po meritvah stopinjskih dni na Rečici.")
     assert len(title) <= 60 and len(desc) <= 160, (len(title), len(desc))
     schema = "\n".join([
         seo.webpage_schema(URL, title, desc, date_published="2026-11-18",

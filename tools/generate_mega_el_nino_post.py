@@ -516,7 +516,7 @@ def impact_fig(mask, SRC):
     return leg + o[0] + "".join(o[1:]) + panel + chips, reg
 
 
-# 8. Zime v Rečici
+# 8. Zime na Rečici
 def recica_svg(rows, w):
     narrow = w < 500
     h = 300 if narrow else 320
@@ -940,7 +940,7 @@ def build_article(d, H, mask):
           f"Zgodovina daje podoben, a šibak signal. Neodvisna analiza ERA5 za sedem zim z ONI ≥ +1,5{NBSP}°C od leta 1950 ({S('weatherlinguist', 'weatherlinguist')}, ni recenzirana) kaže za srednjo in vzhodno Evropo "
           f"okoli +1,1 do +1,4{NBSP}°C nad trendom, na severu nekaj več padavin (+5–7 %) in na jugu manj (okoli −17 % v Iberiji, Italiji in na Balkanu); a je bil NAO v petih od sedmih zim pozitiven. "
           f"Slovenija leži na meji med tema vzorcema, zato je tak signal tu težko razbrati (moja razlaga).",
-          fig("Zime v Rečici in faza ENSO", "Povprečna temperatura od decembra do februarja, IREICA1", rec_html,
+          fig("Zime na Rečici in faza ENSO", "Povprečna temperatura od decembra do februarja, IREICA1", rec_html,
               f"Povprečje dec–feb na postaji (samo zunanja meritev), pod stolpci ONI za isto obdobje. Najtoplejši zimi sta bili zimi z El Niñom ({w1['name']}: {num(w1['t'], 1)}{NBSP}°C, {w2['name']}: {num(w2['t'], 1)}{NBSP}°C), "
               f"najhladnejši pa zimi z La Niño ({c1['name']}: {num(c1['t'], 1)}{NBSP}°C, {c2['name']}: {num(c2['t'], 1)}{NBSP}°C). Sedem zim je premalo za sklep, trend segrevanja pa dviguje novejše zime."),
           f"Za sneg to pomeni: toplejša in vlažnejša zima pogosteje prinese dež namesto snega v nižinah, posamezni hladni vdori pa ostajajo mogoči. "

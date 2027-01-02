@@ -40,7 +40,7 @@ NOTE = ("MTR sneg -- POSKUSNI model. p_snow = možnost merljivega snega (nov sne
         "postaji Gornji Grad (428 m, 9 km od Rečice); model je naučen na opazovanjih te postaje 2019-2026 (Vir: Agencija Republike Slovenije "
         "za okolje). cold_models = [koliko modelov, od koliko]: v tem oknu tam kaže vsaj 1,5 mm padavin pri 2 °C ali manj. "
         "stations = enaka ocena za druge postaje v dolini (Luče, Radegunda 794 m, Solčava). lead 0 = danes (po modelu za jutri, ločeno ni preverjeno). "
-        "p_proxy = verjetnost »mokrega hladnega dne« v Rečici (padavine >= 0,2 mm in T povp. <= 1 °C), na katerem je naučen osnovni model. "
+        "p_proxy = verjetnost »mokrega hladnega dne« na Rečici (padavine >= 0,2 mm in T povp. <= 1 °C), na katerem je naučen osnovni model. "
         "Postaja Meteorec snega ne meri; ni napoved debeline snega, ni uradno opozorilo.")
 API = "https://api.open-meteo.com/v1/forecast"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; Meteorec-MOS/1.0; +https://meteorec.si)"}

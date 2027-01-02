@@ -169,13 +169,13 @@ def build_html(s):
                    f'povprečjem velja za <strong>enako obdobje</strong> (1.–{int(s["days"][-1][8:10])}. {gen}) '
                    f'prejšnjih let.</p></div>')
     title = f"Vremenski povzetek — {nom} {y}"
-    desc = (f"{nom.capitalize()} {y} v Rečici ob Savinji: povprečna dnevna "
+    desc = (f"{nom.capitalize()} {y} na Rečici ob Savinji: povprečna dnevna "
             f"temperatura {num(s['tavg'])} °C in {num(s['prec'])} mm padavin. "
             f"Povzetek meteorološke postaje IREICA1.")
     short = (f"Povprečno {num(s['tavg'])} °C"
              + (f" ({anom_str})" if anom_str else "")
              + f" in {num(s['prec'])} mm padavin.")
-    lead = (f'{nom.capitalize()} {y} je bil v <strong>Rečici ob Savinji</strong> '
+    lead = (f'{nom.capitalize()} {y} je bil na <strong>Rečici ob Savinji</strong> '
             f'<span class="hl">{tdesc}</span> in <span class="hl">{pdesc}</span>. '
             f'Postaja IREICA1 (366 m n. m.) je izmerila povprečno dnevno temperaturo '
             f'<strong>{num(s["tavg"])} °C</strong>'
@@ -292,7 +292,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </nav>
   <article>
     <div class="stn-badge"><span></span> IREICA1 · Rečica ob Savinji</div>
-    <h1>{title} v Rečici ob Savinji</h1>
+    <h1>{title} na Rečici ob Savinji</h1>
     <p class="post-meta">{fmtdate(TODAY)} · Filip Eremita · postaja IREICA1 · ~3 min branja</p>
     <p class="lead">{lead}</p>
     {partial}
@@ -768,7 +768,7 @@ def build_tag_pages(posts):
         _n = len(plist)   # 3 članki, objavljeni; 5 člankov, objavljenih
         _cl, _obj = ("članki", "objavljeni") if _n % 100 in (3, 4) else ("člankov", "objavljenih")
         desc = (f"{_n} {_cl} bloga Meteorec na temo „{tag}“, {_obj} {_span}. "
-                f"Vremenske analize in povzetki z meritvami postaje IREICA1 v Rečici ob Savinji.")
+                f"Vremenske analize in povzetki z meritvami postaje IREICA1 na Rečici ob Savinji.")
         html = f'''<!DOCTYPE html>
 <html lang="sl">
 <head>

@@ -184,7 +184,7 @@ def summary(res):
     def one(a):
         v = vzroki(a)
         return a["level"] + (f" ({' in '.join(v) if len(v) < 3 else ', '.join(v[:-1]) + ' in ' + v[-1]})" if v else "")
-    out = f"<strong>Biovreme danes v Rečici ob Savinji: {one(rec[0])}.</strong> Jutri: {one(rec[1])}."
+    out = f"<strong>Biovreme danes na Rečici ob Savinji: {one(rec[0])}.</strong> Jutri: {one(rec[1])}."
     worst = [n for n, d in res if d[0]["level"] == "obremenjujoče"]
     if len(worst) == len(res):
         out += " Danes je obremenjujoče v vseh osmih krajih v tabeli."
@@ -272,7 +272,7 @@ def build_body(fc_data, aq_data, now):
          "Biovreme je dnevna ocena, kako lahko vreme vpliva na počutje — združuje zračni tlak (prehode front), "
          "toplotno obremenitev, UV sevanje in kakovost zraka. Ni medicinska diagnoza, temveč informativen povzetek."),
         ("Kakšno bo biovreme jutri?",
-         f"V Rečici ob Savinji bo jutri po modelski napovedi {rec[1]['level']}. Ocene za druge kraje so v tabeli zgoraj." if rec[1]["level"] != "—"
+         f"Na Rečici ob Savinji bo jutri po modelski napovedi {rec[1]['level']}. Ocene za druge kraje so v tabeli zgoraj." if rec[1]["level"] != "—"
          else "Za jutri ni dovolj podatkov."),
         ("Ali sprememba zračnega tlaka res vpliva na počutje?",
          "Raziskave v Sloveniji so v preteklosti povezovale prehode front in razvoj ciklonov s pogostejšimi glavoboli, "

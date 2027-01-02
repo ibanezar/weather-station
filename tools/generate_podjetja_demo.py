@@ -185,7 +185,7 @@ def build_demo():
 <section class="hero demo-hero" aria-labelledby="h1"><div class="wrap">
   <p class="crumbs"><a href="{G.URL}">Za podjetja</a> <span aria-hidden="true">/</span> Demo</p>
   <h1 id="h1">Vaša nadzorna plošča</h1>
-  <p class="lead">Izberite dejavnost in paket. Kartice z oznako IREICA1 kažejo prave podatke naše postaje v Rečici ob Savinji, kartice z oznako Vzorec pa senzorje, ki jih dodamo po vaši izbiri.</p>
+  <p class="lead">Izberite dejavnost in paket. Kartice z oznako IREICA1 kažejo prave podatke naše postaje na Rečici ob Savinji, kartice z oznako Vzorec pa senzorje, ki jih dodamo po vaši izbiri.</p>
 </div></section>
 <div class="demo-bar"><div class="wrap demo-bar-in">
   <div class="demo-f"><label for="d-seg">Dejavnost</label><select id="d-seg">{seg}</select></div>

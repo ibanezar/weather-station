@@ -156,7 +156,7 @@ CFG = {
     "method_intro": "Ocena sešteje točke šestih dejavnikov (0–3 na dejavnik, manj je bolje). Raven pove, koliko ukrepanja vreme zahteva: brez točk brez skrbi, 1 točka pozorno, 2 točki ukrepajte, 3 točke ali več nujno (tudi en sam izrazit dejavnik, na primer zmrzal ali toča). Pragovi so naši in veljajo za občutljive vrtnine; vir vsake številke je naveden ob dejavniku.",
     "limits": ["<strong>Rastline se razlikujejo:</strong> paradižnik, fižol, kumare in buče poškoduje že slana, zelje, por in korenovke prenesejo več mraza. Ocena velja za občutljive.",
                "<strong>Zmrzal na dnu doline:</strong> modeli so ob jasnih mirnih nočeh pogosto previsoki, ker se hladen zrak nabira v dolini. Zato je za prve tri noči uporabljen model MTR, naučen na postaji IREICA1; za ostale noči samo Open-Meteo, kar je ob dejavniku napisano.",
-               "<strong>Lega vrta:</strong> v kotanji je ponoči hladneje, na pobočju nad dolino pogosto topleje. Ocena velja za postajo v Rečici ob Savinji.",
+               "<strong>Lega vrta:</strong> v kotanji je ponoči hladneje, na pobočju nad dolino pogosto topleje. Ocena velja za postajo na Rečici ob Savinji.",
                "<strong>Škropljenje in sredstva</strong> stran ne obravnava: upoštevajte etiketo sredstva in FITO-INFO."],
     "intro_q": "Kaj vreme zahteva od vrtnarja?",
     "intro_a": "Najprej zmrzal: ob jasni mirni noči je slana mogoča že pri 3–4 °C v zraku. Nato vročina in suša (zalivanje), veter in toča (opore, pokrivala). Ocena zato ne pove, kako lep je dan, ampak koliko ukrepanja zahteva.",
@@ -166,7 +166,7 @@ CFG = {
     "strip_title": "Delo na vrtu po urah", "strip_intro": "Ocena po urah od 6.00 do 22.00 (suho, ne premrzlo in ne prevroče, brez močnega vetra in teme).",
     "faq": [
         ("Pri kateri temperaturi zmrzne vrtnine?", "Občutljive vrtnine (paradižnik, fižol, kumare, buče) poškoduje že slana ali rahla zmrzal. Ob jasni, mirni noči je slana mogoča tudi, ko zrak na 2 m kaže 3–4 °C, ker so rastline hladnejše od zraka."),
-        ("Zakaj ocena zmrzali uporablja model MTR?", "Open-Meteo ima na dnu doline ob jasnih mirnih nočeh običajno previsoko najnižjo temperaturo. MTR je naš model, naučen na meritvah postaje IREICA1 v Rečici, zato je za prve tri noči bližje stanju v dolini. Za nadaljnje noči ga ni, zato je tam uporabljen Open-Meteo, kar je ob dejavniku označeno."),
+        ("Zakaj ocena zmrzali uporablja model MTR?", "Open-Meteo ima na dnu doline ob jasnih mirnih nočeh običajno previsoko najnižjo temperaturo. MTR je naš model, naučen na meritvah postaje IREICA1 na Rečici, zato je za prve tri noči bližje stanju v dolini. Za nadaljnje noči ga ni, zato je tam uporabljen Open-Meteo, kar je ob dejavniku označeno."),
         ("Kdaj je prva jesenska zmrzal v dolini?", "Datum je vsako leto drugačen. Mediano, najzgodnejšo in najpoznejšo prvo jesensko zmrzal ter zadnjo spomladansko s postaje IREICA1 pokaže stran Sezona v dolini."),
         ("Ali ocena meri vlago tal?", "Ne. Suša je ocena iz padavin modela zadnjih 7 dni in temperature. Pred zalivanjem preverite prst."),
         ("Kaj je razlika od Opozorila pred pozebo?", "Opozorilo pred pozebo ocenjuje pozebo sadnega drevja v času cvetenja (marec–maj). Ta stran velja vse leto za vrt in poleg zmrzali zajame še vročino, sušo, veter, dež in točo."),

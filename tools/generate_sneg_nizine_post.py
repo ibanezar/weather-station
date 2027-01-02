@@ -117,7 +117,7 @@ def fig_rain(S):
     for v in (0, 25, 50, 75, 100):
         g.append(f'<line x1="{x(v):.1f}" x2="{x(v):.1f}" y1="{top - 8}" y2="{H - 40}" stroke="{GRID}"/>'
                  f'<text x="{x(v):.1f}" y="{H - 24}" fill="{MUTED}" font-size="11" text-anchor="middle">{v}</text>')
-    g.append(f'<text x="{(L + W - R) / 2:.0f}" y="{H - 8}" fill="{MUTED}" font-size="11" text-anchor="middle">mm dežja v Rečici, skupaj četrtek + petek</text>')
+    g.append(f'<text x="{(L + W - R) / 2:.0f}" y="{H - 8}" fill="{MUTED}" font-size="11" text-anchor="middle">mm dežja na Rečici, skupaj četrtek + petek</text>')
     for i, (lab, thu, fri) in enumerate(rows):
         y = top + i * rh
         g.append(f'<text x="{L - 8}" y="{y + 15}" fill="{INK}" font-size="12" text-anchor="end">{lab}</text>')
@@ -206,7 +206,7 @@ def fig_scatter(S, pts):
         f'{shape(SHAPES[sid], 7, 7, 3.6, SYS_COL[sid], True)}</svg>{SYS_NAME[sid]}</span>' for sid in S.ids)
         + '<span>polno: vsaj 1 cm snega</span><span>prazno: manj</span></p>')
     return fig("Kaj mora sovpasti – ohladitev, ki ujame še nekaj padavin", leg + "".join(g),
-               "Vsaka točka predstavlja enega od 143 članov ansamblov. Na vodoravni osi je prikazan čas, ko temperatura zraka v Rečici prvič pade na 3 °C ali manj, na navpični pa količina padavin v naslednjih 48 urah. "
+               "Vsaka točka predstavlja enega od 143 članov ansamblov. Na vodoravni osi je prikazan čas, ko temperatura zraka na Rečici prvič pade na 3 °C ali manj, na navpični pa količina padavin v naslednjih 48 urah. "
                "Uporabljena je korenska lestvica, da so vidne tudi majhne količine. Polne točke označujejo člane, pri katerih do ponedeljka zapade vsaj 1 cm snega. "
                "V desnem stolpcu je prikazano število članov, pri katerih se temperatura do ponedeljka sploh ne spusti na 3 °C ali manj.")
 
@@ -554,7 +554,7 @@ VIDEO_DAY = "2026-01-05"
 
 
 def video_html():
-    """Posnetek sneženja v Rečici (5. 1. 2026). Datoteka je stisnjena brez zvoka in brez metapodatkov (posnetek je imel vgrajeno GPS lokacijo)."""
+    """Posnetek sneženja na Rečici (5. 1. 2026). Datoteka je stisnjena brez zvoka in brez metapodatkov (posnetek je imel vgrajeno GPS lokacijo)."""
     for f in ("sneg-recica-2026-01-05.mp4", "sneg-recica-2026-01-05.jpg"):
         assert os.path.exists(os.path.join(ROOT, VIDEO_DIR.lstrip("/"), f)), f
     H = json.load(open(os.path.join(ROOT, "history.json"), encoding="utf-8"))
@@ -562,13 +562,13 @@ def video_html():
     day = H[VIDEO_DAY]
     assert day.get("src") != "era5" and day["tempLow"] is not None and day["tempHigh"] is not None, day
     lo, hi = temp(day["tempLow"]), temp(day["tempHigh"])
-    cap = (f"Sneženje v Rečici ob Savinji, 5. januarja 2026 ob 15.25. Postaja IREICA1 je tisti dan izmerila od {lo} do {hi}. "
+    cap = (f"Sneženje na Rečici ob Savinji, 5. januarja 2026 ob 15.25. Postaja IREICA1 je tisti dan izmerila od {lo} do {hi}. "
            "Posnetek je primer bele podlage v dolini, a ob precej nižji temperaturi, kot jo modeli napovedujejo za soboto: "
            "pri ničli ali tik nad njo sneg na mokrih tleh običajno ne obleži. Posnetek iz arhiva Meteorca.")
     return (f'<figure class="vs-fig sn-video"><h3>Tako izgleda bela podlaga v dolini</h3>'
             f'<video src="{VIDEO_DIR}/sneg-recica-2026-01-05.mp4" poster="{VIDEO_DIR}/sneg-recica-2026-01-05.jpg" muted loop playsinline controls preload="metadata" '
-            'width="540" height="960" aria-label="Posnetek sneženja v Rečici ob Savinji, 5. januarja 2026: sneg pada na dvorišče in kozolce, tla so že bela.">'
-            f'<a href="{VIDEO_DIR}/sneg-recica-2026-01-05.mp4">Posnetek sneženja v Rečici (MP4)</a></video>'
+            'width="540" height="960" aria-label="Posnetek sneženja na Rečici ob Savinji, 5. januarja 2026: sneg pada na dvorišče in kozolce, tla so že bela.">'
+            f'<a href="{VIDEO_DIR}/sneg-recica-2026-01-05.mp4">Posnetek sneženja na Rečici (MP4)</a></video>'
             f'<figcaption>{cap}</figcaption></figure>')
 
 
@@ -714,14 +714,14 @@ def build_article(S):
 
     # --- ploščice ---
     t_tiles = tiles([
-        (f'{TF["mm50"]}', "mm", f'pričakovana količina dežja v Rečici v četrtek in petek (mediana ansambla; 80 % članov napoveduje od {TF["mm10"]} do {TF["mm90"]} mm).', False),
+        (f'{TF["mm50"]}', "mm", f'pričakovana količina dežja na Rečici v četrtek in petek (mediana ansambla; 80 % članov napoveduje od {TF["mm10"]} do {TF["mm90"]} mm).', False),
         (f"{C1}", "%", "delež članov ansamblov, ki na dnu doline (366 m) do ponedeljka napovedujejo vsaj 1 cm snega.", True),
         (f"{C1_900}", "%", "enak kazalnik za nadmorsko višino 900 m, kot jo ima Črnivec. Tam je sneg verjetnejši kot ne.", False),
         (f'{FROST_SUN[366]}', "%", "delež članov, ki za nedeljsko jutro v dolini napovedujejo temperaturo 0 °C ali manj, tudi če snega ne bo.", False),
     ])
     members = {sid: d["systems"]["366"][sid]["all"]["n"] for sid in S.ids}
 
-    lead = (f"V četrtek in petek bo po modelskih napovedih v Rečici padlo okoli <strong>{TF['mm50']} mm dežja</strong>, snega pa še ne bo: nad dolino bo zrak pretopel. "
+    lead = (f"V četrtek in petek bo po modelskih napovedih na Rečici padlo okoli <strong>{TF['mm50']} mm dežja</strong>, snega pa še ne bo: nad dolino bo zrak pretopel. "
             f"Hladna fronta bo prispela šele ob koncu padavin, zato je možnost snega v nižinah odvisna predvsem od tega, ali bo po ohladitvi padlo še kaj padavin. "
             f"Na podlagi {n_mem} članov štirih ansamblov bo do ponedeljka <strong>vsaj 1 cm snega</strong> na dnu doline v {C1} % scenarijev, na nadmorski višini 900 m pa v {C1_900} %.")
 

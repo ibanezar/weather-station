@@ -1,9 +1,9 @@
 Ursidi 22. 12.: vrh ob 23.00, luna pa skoraj do zore
 
-META OPIS: Ursidi 22. decembra: do 10 utrinkov na uro, a luna je 98-odstotno osvetljena. Radiant, luna in nebo v Rečici od 18.00 do 8.00, animacija in izračun.
+META OPIS: Ursidi 22. decembra: do 10 utrinkov na uro, a luna je 98-odstotno osvetljena. Radiant, luna in nebo na Rečici od 18.00 do 8.00, animacija in izračun.
 
 UVOD
-Po podatkih IMO bodo Ursidi dosegli vrhunec v torek, 22. decembra, ob 22.00 po univerzalnem času (UT), kar je ob 23.00 po našem času. Ob idealnih opazovalnih razmerah bi lahko videli do 10 utrinkov na uro, vendar bo luna 98-odstotno osvetljena. Nad ravnim obzorjem bo do 7.20, v Rečici pa jo bo hrib zakril okoli 5.38. Po mojem izračunu bo zato ugodnejši čas za opazovanje pred zoro, ko bo radiant višje, luna pa že nizko.
+Po podatkih IMO bodo Ursidi dosegli vrhunec v torek, 22. decembra, ob 22.00 po univerzalnem času (UT), kar je ob 23.00 po našem času. Ob idealnih opazovalnih razmerah bi lahko videli do 10 utrinkov na uro, vendar bo luna 98-odstotno osvetljena. Nad ravnim obzorjem bo do 7.20, na Rečici pa jo bo hrib zakril okoli 5.38. Po mojem izračunu bo zato ugodnejši čas za opazovanje pred zoro, ko bo radiant višje, luna pa že nizko.
 
 01 — ODGOVOR -- Ugodneje bo pred zoro, ko luna že zahaja
 
@@ -42,7 +42,7 @@ Radiant se v noči z 22. na 23. december dvigne s 34° ob 18.00 na 60° ob 8.00.
 
 Luna bo 98-odstotno osvetljena. Ob 23.00 bo 70° visoko, ob 5.00 pa le še 19°. Nad ravnim obzorjem bo zašla ob 7.20. Astronomska noč se konča ob 5.52, zato na območjih z ravnim obzorjem temnega neba brez lune ne bo (0 min).
 
-V Rečici luno okoli 5.38 zakrije hrib. Astronomska noč se konča ob 5.52, zato bo po izračunu na voljo približno 14 min temnega neba brez lune.
+Na Rečici luno okoli 5.38 zakrije hrib. Astronomska noč se konča ob 5.52, zato bo po izračunu na voljo približno 14 min temnega neba brez lune.
 
 03 — RADIANT -- Radiant je v Malem vozu, blizu Kochaba
 
@@ -54,7 +54,7 @@ Radiant ne zaide. V noči, ki jo obravnavam, se nad Rečico dvigne s 34° ob 18.
 
 Po mojem izračunu bo luna 98-odstotno osvetljena. Ob 23.00 bo 70° visoko na južnem nebu (azimut 190°), ob 5.00 pa 19° visoko (smer: zahod). Nad ravnim obzorjem bo do 7.20. IMO v koledarju ob vrhuncu roja navaja 96-odstotno osvetljenost. Razloga za razliko ne poznam.
 
-V Rečici bo luno prej zakril hrib. V smeri lune je obzorje visoko okoli 13°, zato bo luna za hribom izginila okoli 5.38. Astronomska noč se konča ob 5.52, zato bo po izračunu na voljo približno 14 min temnega neba brez lune. Na ravnem obzorju takega obdobja ne bi bilo.
+Na Rečici bo luno prej zakril hrib. V smeri lune je obzorje visoko okoli 13°, zato bo luna za hribom izginila okoli 5.38. Astronomska noč se konča ob 5.52, zato bo po izračunu na voljo približno 14 min temnega neba brez lune. Na ravnem obzorju takega obdobja ne bi bilo.
 
 IMO opozarja, da luna opazovanje opazno moti, dokler je nad obzorjem, vendar je svetlejše utrinke še vedno mogoče videti.
 
@@ -68,7 +68,7 @@ Napovedi oblačnosti v tem članku ni, saj se razmere spreminjajo. Na strani Neb
 
 Luna je izračun. Uporabil sem skrajšano Meeusovo teorijo (napaka okoli 0,3°). Osvetljenost in čas zahoda sta zato približna. Preverjanje primerja izračunane vrednosti ob ščipu in mlaju s podatki IMO.
 
-Hrib in ravno obzorje. Čas zahoda lune ob 7.20 velja za ravno obzorje. V Rečici bo luno hrib zakril prej, vendar je ta čas moja ocena na podlagi modela terena (Copernicus DEM, ki vključuje tudi gozd).
+Hrib in ravno obzorje. Čas zahoda lune ob 7.20 velja za ravno obzorje. Na Rečici bo luno hrib zakril prej, vendar je ta čas moja ocena na podlagi modela terena (Copernicus DEM, ki vključuje tudi gozd).
 
 Utrinki v animaciji so naključni. Število prikazanih utrinkov ni napoved. Njihova svetlost je izbrana glede na porazdelitev roja (populacijski indeks 2,8), svetlost neba in lune pa je ponazorjena.
 

@@ -111,7 +111,7 @@ def build_article(end_year, s, t_rank, p_rank):
     t_dev = s["tavg"] - s["t_norm"] if s.get("t_norm") is not None else None
     p_pct = s["prec_total"] / s["p_norm"] * 100 if s.get("p_norm") else None
     lead = (f"Vremensko leto {lab} (od 1. oktobra {end_year - 1} do 30. septembra {end_year}) je "
-            f"v Rečici ob Savinji prineslo povprečno temperaturo {num(s['tavg'])} °C in "
+            f"na Rečici ob Savinji prineslo povprečno temperaturo {num(s['tavg'])} °C in "
             f"{num(s['prec_total'], 0)} mm padavin")
     if t_dev is not None:
         lead += f" — {_signed(t_dev)} glede na dolgoletno povprečje postaje"
@@ -169,10 +169,10 @@ def build_article(end_year, s, t_rank, p_rank):
              '<th>Povp. T</th><th>Odstopanje</th><th>Padavine</th><th>Od norme</th></tr></thead>'
              '<tbody>' + "".join(rows) + '</tbody></table></div>')
 
-    title = f"Vremensko leto {lab} v Rečici ob Savinji v številkah"
+    title = f"Vremensko leto {lab} na Rečici ob Savinji v številkah"
     return {
         "title": title,
-        "meta_description": (f"Vremensko leto {lab} v Rečici ob Savinji: {num(s['tavg'])} °C, "
+        "meta_description": (f"Vremensko leto {lab} na Rečici ob Savinji: {num(s['tavg'])} °C, "
                              f"{num(s['prec_total'], 0)} mm padavin, {s['hot']} vročih dni in "
                              f"{s['frost']} dni z zmrzaljo. Meritve postaje IREICA1."),
         "tags": ["letni-pregled", "klima", str(end_year)],
@@ -186,7 +186,7 @@ def build_article(end_year, s, t_rank, p_rank):
             {"label": "03 — dnevi", "heading": "Vroči dnevi in zmrzal", "id": "dnevi", "paragraphs": [days]},
             {"label": "04 — po mesecih", "heading": "Mesec za mesecem", "id": "meseci", "paragraphs": [table]},
             {"label": "05 — metodologija", "heading": "Od kod številke", "id": "metodologija", "paragraphs": [
-                "Vse vrednosti so izmerjene na postaji IREICA1 v Rečici ob Savinji (366 m). Dolgoletno "
+                "Vse vrednosti so izmerjene na postaji IREICA1 na Rečici ob Savinji (366 m). Dolgoletno "
                 "povprečje je povprečje polnih let meritev postaje, ne 30-letna klimatološka serija ARSO, "
                 "zato je odstopanje treba brati kot primerjavo z zadnjimi leti v tej dolini. "
                 f'Vsi dnevi so v <a href="{SITE}/vreme/" style="color:var(--blue)">vremenskem arhivu</a>.'

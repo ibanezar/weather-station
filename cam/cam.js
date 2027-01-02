@@ -56,7 +56,7 @@
   const TL_MAX_DAYS = 7;
   const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
   const TEMP_MAX_AGE_MS = 30 * 60 * 1000;   // starejše meritve na sliki ne prikažemo (postaja javlja vsakih 5 min)
-  const DEFAULT_ALT = 'Zadnja slika vremenske kamere v Rečici ob Savinji, pogled proti jugozahodu: nebo in pokrajina';
+  const DEFAULT_ALT = 'Zadnja slika vremenske kamere na Rečici ob Savinji, pogled proti jugozahodu: nebo in pokrajina';
 
   const fmtClock = new Intl.DateTimeFormat('sl-SI', { timeZone: TZ, hour: 'numeric', minute: '2-digit', hourCycle: 'h23' });
   const fmtDate = new Intl.DateTimeFormat('sl-SI', { timeZone: TZ, day: 'numeric', month: 'numeric' });

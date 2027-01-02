@@ -78,7 +78,7 @@ def faq():
     return [
         ("Kako so izbrani dnevi?", "Za vsak mesec z vsaj 15 razrešenimi dnevi so izbrani trije dnevi z največjo absolutno napako katerega koli vira pri najvišji ali najnižji temperaturi."),
         ("Ali je vir z največjo napako najslabši?", "Ne. En dan ni povprečje. Dolgoročno primerjavo najdete na strani Točnost napovedi."),
-        ("Za katero lokacijo je napoved ARSO?", "Za Ljubno ob Savinji (postaja ARSO), ostali viri za koordinate postaje v Rečici. Zato je primerjava za ARSO pošteno le v povprečju, ne po posameznih dnevih."),
+        ("Za katero lokacijo je napoved ARSO?", "Za Ljubno ob Savinji (postaja ARSO), ostali viri za koordinate postaje na Rečici. Zato je primerjava za ARSO pošteno le v povprečju, ne po posameznih dnevih."),
     ]
 
 
@@ -87,7 +87,7 @@ def main():
     months = pick(V)
     assert months, "ni mesecev z dovolj dnevi"
     title = "Največje zgrešitve napovedi: dnevi, ko so se zmotili"
-    desc = "Za vsak mesec trije dnevi z največjo napako napovedi (ARSO, Open-Meteo, AIFS, WeatherNext 2, MTR) proti meritvi postaje v Rečici ob Savinji."
+    desc = "Za vsak mesec trije dnevi z največjo napako napovedi (ARSO, Open-Meteo, AIFS, WeatherNext 2, MTR) proti meritvi postaje na Rečici ob Savinji."
     assert len(title) <= 60 and len(desc) <= 160, (len(title), len(desc))
     sections = []
     for m in sorted(months, reverse=True):
@@ -117,7 +117,7 @@ def main():
   {"".join(sections)}
   <p class="vs-note">Vir: forecast_verification.json (napoved, izdana dan prej, proti meritvi IREICA1). Napoved ARSO je za Ljubno ob Savinji. Postaja je amaterska in ni uradna meritev.</p>
 {faq_html}
-  <a class="back-link" href="/">← Vreme v Rečici</a>'''
+  <a class="back-link" href="/">← Vreme na Rečici</a>'''
     schema = "\n".join([seo.webpage_schema(URL, title, desc, date_published="2026-11-18"),
                         seo.crumbs_schema([("Meteorec", "/"), ("Točnost napovedi", "/tocnost-napovedi/"), ("Zgrešitve", None)]), seo.faq_schema(fq)])
     seo.write_page("zgresitve/index.html", seo.page_shell(title, desc, URL, schema, body), force=True)

@@ -415,7 +415,7 @@ def card4(S):
     me = next(r for r in S["ai"] if r[3])
     body = ('%%TOP%%'
             + f'<p class="kick">{GDOTS} Napoved dan prej · {S["ai_n"]} dni</p>'
-            + '<h1>AI modeli proti <em>meritvi v{NB}Rečici</em></h1>'.replace("{NB}", NB)
+            + '<h1>AI modeli proti <em>meritvi na{NB}Rečici</em></h1>'.replace("{NB}", NB)
             + f'<p class="lead">Za koliko se je napoved najvišje in najnižje temperature za naslednji dan v povprečju '
               f'zmotila. Isti {S["ai_n"]} dni za vse modele.</p>'
             + f'<div class="big"><div><b class="c-or">±{num(me[1])}{NB}°C</b><span>WeatherNext 3, najvišja temperatura</span></div>'

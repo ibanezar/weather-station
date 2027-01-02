@@ -41,7 +41,7 @@ check("vzrok ocene", B.vzroki(B.assess(fc((9, 0, 0)), air(), 0)) == ["sprememba 
 now = datetime.datetime(2026, 12, 22, 7, 41)
 n = len(B.PLACES)
 body, res, qa = B.build_body([fc((9, 5, 0))] + [fc()] * (n - 1), [air()] * n, now)
-check("povzetek: danes in jutri", "v Rečici ob Savinji: obremenjujoče (sprememba zračnega tlaka)" in body and "Jutri: zmerno" in body)
+check("povzetek: danes in jutri", "na Rečici ob Savinji: obremenjujoče (sprememba zračnega tlaka)" in body and "Jutri: zmerno" in body)
 check("vsi kraji v tabeli", all(f"<th>{p[0]}</th>" in body for p in B.PLACES))
 check("oznake dni", "Danes, 22. 12." in body and "Jutri, 23. 12." in body and "Četrtek, 24. 12." in body)
 check("vsaj 1 od 8 krajev", f"v 1 od {n} krajev" in body)

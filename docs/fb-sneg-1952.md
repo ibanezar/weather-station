@@ -31,7 +31,7 @@ Se vaši starši ali stari starši spomnijo te zime? Vprašajte jih in napišite
 
 ❄️ Pred natanko 75 leti je imela približno polovica Slovenije vsaj meter snega.
 
-Meni bi v Rečici ob Savinji segal od [del telesa s strani] do [del telesa s strani]. Do kod bi segal vam?
+Meni bi na Rečici ob Savinji segal od [del telesa s strani] do [del telesa s strani]. Do kod bi segal vam?
 
 👉 https://meteorec.si/sneg-1952/?utm_source=facebook&utm_medium=social&utm_campaign=sneg1952-0215
 

@@ -12,7 +12,7 @@ Pisano po `docs/slog-pisanja.md` (razdelek 7): uvod s številko, kratki stavki, 
 
 ❄️ Sneg v dolini ta teden ne bo padal. Na Golteh pa morda.
 
-V četrtek in petek bo v Rečici padlo okoli 55 mm dežja. Mraz pride šele v petek zvečer, ko bo dež že ponehal. V dolini in na Črnivcu snega torej ne pričakujem.
+V četrtek in petek bo na Rečici padlo okoli 55 mm dežja. Mraz pride šele v petek zvečer, ko bo dež že ponehal. V dolini in na Črnivcu snega torej ne pričakujem.
 
 Na višinah je drugače. Po osnovnem izračunu bo na Golteh zapadlo okoli 2 cm. Če je zrak ob koncu padavin za 2 °C hladnejši, je to že 14 cm, na Smrekovcu pa 36 cm. Vse se odloči v nekaj urah.
 

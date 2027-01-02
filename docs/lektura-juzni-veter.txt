@@ -1,9 +1,9 @@
 Južni veter že drugi dan: v dolini noč pri 12 °C
 
-META OPIS: Po povprečno 9,5 km/h vetra v torek je tudi v sredo v Rečici toplo: od polnoči ni bilo pod 12 °C. Zakaj južni veter prepiha dolino in kaj sledi v četrtek?
+META OPIS: Po povprečno 9,5 km/h vetra v torek je tudi v sredo na Rečici toplo: od polnoči ni bilo pod 12 °C. Zakaj južni veter prepiha dolino in kaj sledi v četrtek?
 
 UVOD
-V torek je v Rečici pihal veter s povprečno hitrostjo 9,5 km/h. Od 7. novembra 2019 je bilo enako vetrovnih ali še vetrovnejših le 25 od 2548 dni, vsi med decembrom in marcem. Novembrsko povprečje znaša le 1,7 km/h. Južni veter piha tudi danes. Ob 7.42 je bilo v dolini 12,2 °C, kar je hkrati najnižja zabeležena vrednost od polnoči.
+V torek je na Rečici pihal veter s povprečno hitrostjo 9,5 km/h. Od 7. novembra 2019 je bilo enako vetrovnih ali še vetrovnejših le 25 od 2548 dni, vsi med decembrom in marcem. Novembrsko povprečje znaša le 1,7 km/h. Južni veter piha tudi danes. Ob 7.42 je bilo v dolini 12,2 °C, kar je hkrati najnižja zabeležena vrednost od polnoči.
 
 01 — ODGOVOR -- Južni veter je izpodrinil hladen zrak
 
@@ -30,7 +30,7 @@ zračni tlak ob 7.42 (trenutna vrednost). Povprečje 14. novembra: 1022 hPa.
 
 Najnižja do najvišja temperatura Povprečni veter
 
-Temperatura in veter v Rečici, 10.–18. november
+Temperatura in veter na Rečici, 10.–18. november
 
 Meritve postaje IREICA1. Zadnji stolpec prikazuje 18. november le do 7.42 in je zato svetlejši. Najnižja temperatura je najnižja vrednost od polnoči, ne pa končna dnevna vrednost.
 
@@ -52,7 +52,7 @@ Isti pojav ob sončnem vzhodu, 18. 11. ob 6.55: oblak se preliva čez greben pro
 
 Meritve DRSI na Črnivcu (902 m) ta pojav dodatno osvetljujejo. Ob 7.36 je bilo tam 6,9 °C, relativna vlažnost zraka pa 98 %. Rosišče je znašalo 6,5 °C, kar pomeni, da je bil zrak skoraj nasičen z vlago. To je skladno z opažanjem, da je bil greben v oblaku. Veter je pihal s hitrostjo 28 km/h, sunki pa so dosegali 40 km/h. V Gornjem Gradu so sunki ob istem času dosegali 55 km/h.
 
-V Gornjem Gradu (428 m) je bilo ob istem času 11,5 °C, v Rečici (IREICA1, 366 m) pa 12,2 °C. Temperaturna razlika med Gornjim Gradom in Črnivcem je tako znašala 4,6 °C na višinski razliki 475 m. Običajna razlika za ta razpon višin je okoli 3 °C (±1,5 °C), današnja vrednost pa je torej na zgornji meji tega razpona. To je odstopanje, ne dokaz fenskega pojava.
+V Gornjem Gradu (428 m) je bilo ob istem času 11,5 °C, na Rečici (IREICA1, 366 m) pa 12,2 °C. Temperaturna razlika med Gornjim Gradom in Črnivcem je tako znašala 4,6 °C na višinski razliki 475 m. Običajna razlika za ta razpon višin je okoli 3 °C (±1,5 °C), današnja vrednost pa je torej na zgornji meji tega razpona. To je odstopanje, ne dokaz fenskega pojava.
 
 To je moja razlaga, ne neposredna meritev: zrak, ki se spušča proti dolini, se pri spuščanju segreva. Tako je lahko v dolini topleje kot na primerljivi nadmorski višini na drugi strani grebena. Za klasični fen danes ne gre, saj zrak v dolini ni suh – relativna vlažnost je okoli 83 %.
 

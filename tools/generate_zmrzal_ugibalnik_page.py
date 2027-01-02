@@ -2,7 +2,7 @@
 """
 tools/generate_zmrzal_ugibalnik_page.py — /ugibalnik-zmrzal/ (19. 11. 2026)
 
-Ugibalnik »Kdaj bo prva zmrzal?«: obiskovalec ugiba datum, ko bo postaja IREICA1 v Rečici ob Savinji prvič (od 1. septembra) izmerila najnižjo
+Ugibalnik »Kdaj bo prva zmrzal?«: obiskovalec ugiba datum, ko bo postaja IREICA1 na Rečici ob Savinji prvič (od 1. septembra) izmerila najnižjo
 temperaturo dneva <= 0 °C. Resnica je dogodek `prva-zmrzal-<sezona>` v novosti.json (detect_events() v tools/seo_smart_routine.py), ki ga
 tools/zmrzal_ugibalnik_resolve.py prepiše v data/zmrzal-ugibalnik.json. Šteje zmrzal (zrak <= 0 °C), ne slana (led na površini): postaja meri
 zrak, zato stran tega ne meša.
@@ -40,8 +40,8 @@ FIRST_SEASON = 2020
 MES = ["", "januarja", "februarja", "marca", "aprila", "maja", "junija", "julija", "avgusta", "septembra", "oktobra",
        "novembra", "decembra"]
 TXT = {
-    "share": "Moj ugib za prvo zmrzal v Rečici ob Savinji: {d}. Kdaj bo po vašem? {url}",
-    "label": "Datum, ko bo v Rečici ob Savinji prvič (od 1. septembra) izmerjena zmrzal (najnižja temperatura dneva 0 °C ali manj)",
+    "share": "Moj ugib za prvo zmrzal na Rečici ob Savinji: {d}. Kdaj bo po vašem? {url}",
+    "label": "Datum, ko bo na Rečici ob Savinji prvič (od 1. septembra) izmerjena zmrzal (najnižja temperatura dneva 0 °C ali manj)",
     "closed": "Ugibanje je zaprto: prva zmrzal je že bila.",
     "closedEnd": "Ugibanje je zaprto. Nova igra se začne 1. avgusta.",
     "locked": " Ugib je zaklenjen. Lestvica bo znana, ko postaja IREICA1 prvič izmeri najnižjo temperaturo dneva 0 °C ali manj.",
@@ -83,7 +83,7 @@ def first_frost_by_season():
 def faq(n):
     return [
         ("Kaj šteje za prvo zmrzal?",
-         "Prvi dan od 1. septembra, ko postaja IREICA1 v Rečici ob Savinji (366 m) izmeri najnižjo temperaturo dneva 0 °C ali manj. "
+         "Prvi dan od 1. septembra, ko postaja IREICA1 na Rečici ob Savinji (366 m) izmeri najnižjo temperaturo dneva 0 °C ali manj. "
          "To je isti pogoj kot na strani Novosti (Prva zmrzal sezone). Šteje temperatura zraka, ne slana: slana je led na površini in je "
          "lahko tudi pri plusu."),
         ("Kdaj se igra začne in konča?",
@@ -121,7 +121,7 @@ def build_body(clim, js_ver):
     return f'''{seo.crumbs_html([("Meteorec", "/"), ("Ugibalnik prve zmrzali", None)])}
   <h1 class="page-title">Kdaj bo prva zmrzal? Ugibalnik za Savinjsko dolino</h1>
   <p class="post-meta">Igra se odpre 1. avgusta · zabava brez nagrad</p>
-  <p class="archive-intro">Izberite datum, ko bo postaja IREICA1 v Rečici ob Savinji od 1. septembra prvič izmerila najnižjo temperaturo dneva 0 °C ali manj.
+  <p class="archive-intro">Izberite datum, ko bo postaja IREICA1 na Rečici ob Savinji od 1. septembra prvič izmerila najnižjo temperaturo dneva 0 °C ali manj.
   Zmaga ugib, ki je najbližje. Šteje zmrzal (zrak), ne slana. Za napoved poglejte <a href="/opozorilo-pred-pozebo/">opozorilo pred pozebo</a>
   in <a href="/sezona/">sezonski vodič</a>. Pozimi ugibamo še <a href="/zima/sneg-ugibalnik/">prvi sneg</a>.</p>
   <style>
@@ -152,13 +152,13 @@ def build_body(clim, js_ver):
   </div>
   <noscript><p class="archive-intro">Ugibalnik potrebuje JavaScript.</p></noscript>
   <h2>Kaj pravijo pretekle jeseni</h2>
-  <p class="archive-intro">V Rečici je bila prva zmrzal (najnižja temperatura dneva 0 °C ali manj, od 1. septembra) v zadnjih {len(clim)} jesenih med
+  <p class="archive-intro">Na Rečici je bila prva zmrzal (najnižja temperatura dneva 0 °C ali manj, od 1. septembra) v zadnjih {len(clim)} jesenih med
   {dlong(lo)} in {dlong(hi)}, srednji datum (mediana) je {dlong(med)}. To je izhodišče, ne napoved.</p>
   {tbl}
   <p class="vs-note">Vir: meritve postaje IREICA1 (najnižja temperatura dneva), od 1. septembra do 31. decembra vsake jeseni; postaja meri od novembra 2019.
   Postaja je amaterska in stoji na dnu doline, zato je zmrzal lahko drugje (višje, na grebenih) pozneje, v kotlinah prej.</p>
 {faq_html}
-  <a class="back-link" href="/">← Vreme v Rečici</a>
+  <a class="back-link" href="/">← Vreme na Rečici</a>
 <script src="{JS_URL}?v={js_ver}" defer></script>'''
 
 
@@ -167,7 +167,7 @@ def main():
     assert len(clim) >= 5, clim
     js_ver = hashlib.md5(open(JS_PATH, "rb").read()).hexdigest()[:8]
     title = "Kdaj bo prva zmrzal? Ugibalnik za Savinjsko dolino"
-    desc = ("Ugibajte datum prve zmrzali v Rečici ob Savinji (0 °C ali manj, od 1. septembra). Zmaga najbližji ugib. "
+    desc = ("Ugibajte datum prve zmrzali na Rečici ob Savinji (0 °C ali manj, od 1. septembra). Zmaga najbližji ugib. "
             "Pretekle jeseni kažejo, kdaj je zmrzal običajno prva.")
     assert len(title) <= 60 and len(desc) <= 160, (len(title), len(desc))
     schema = "\n".join([

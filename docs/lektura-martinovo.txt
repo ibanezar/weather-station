@@ -1,9 +1,9 @@
 Ali je Martinovo res toplo? Šest let podatkov
 
-META OPIS: Martinovo v Rečici: najvišja temperatura od 5,0 do 17,0 °C, povprečno 10,5 °C, kot običajen november. Šest let podatkov.
+META OPIS: Martinovo na Rečici: najvišja temperatura od 5,0 do 17,0 °C, povprečno 10,5 °C, kot običajen november. Šest let podatkov.
 
 UVOD
-Na Martinovo je bila v Rečici v zadnjih šestih letih najvišja temperatura med 5,0 °C in 17,0 °C, v povprečju 10,5 °C. To je skoraj natanko povprečje vseh novembrskih dni (10,6 °C). Dan s 15 °C ali več je bil v tednu od 8. do 14. novembra v štirih od šestih let, vendar so bili taki dnevi še pogostejši v prvem tednu novembra.
+Na Martinovo je bila na Rečici v zadnjih šestih letih najvišja temperatura med 5,0 °C in 17,0 °C, v povprečju 10,5 °C. To je skoraj natanko povprečje vseh novembrskih dni (10,6 °C). Dan s 15 °C ali več je bil v tednu od 8. do 14. novembra v štirih od šestih let, vendar so bili taki dnevi še pogostejši v prvem tednu novembra.
 
 01 — ODGOVOR -- Martinovo ni toplejše od običajnega novembra
 

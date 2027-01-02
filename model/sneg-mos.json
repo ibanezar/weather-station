@@ -13,7 +13,7 @@
   "observed_target": {
     "name": "merljiv sneg (opazovanje)",
     "definition": "nov sneg >= 1 cm od 7.00 dne do 7.00 naslednjega dne (jutranji odčitek) na ARSO postaji (glavna: Gornji Grad)",
-    "caveat": "Postaja ni v Rečici; verjetnost velja za njeno lego, ne za točko v Rečici. Postaja Meteorec snega ne meri.",
+    "caveat": "Postaja ni na Rečici; verjetnost velja za njeno lego, ne za točko na Rečici. Postaja Meteorec snega ne meri.",
     "primary": "1748",
     "stations": {
       "1748": {

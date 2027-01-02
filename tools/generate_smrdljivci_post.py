@@ -345,7 +345,7 @@ def build_article(D):
                         [("Marmorirana smrdljivka", CYAN, [r[("15", "halys")]["c"], r[("15", "halys")]["w"]]),
                          ("Drugi smrdljivci", PURPLE, [r[("15", "ostali")]["c"], r[("15", "ostali")]["w"]])],
                         "Opažanja na dan ob hladnejših in toplejših dneh, 1. oktober do 5. november")
-    fig3 = fig("Opažanja na dan glede na najvišjo temperaturo dneva v Rečici (1. 10.–5. 11.)",
+    fig3 = fig("Opažanja na dan glede na najvišjo temperaturo dneva na Rečici (1. 10.–5. 11.)",
                legend([("Marmorirana smrdljivka", CYAN), ("Drugi smrdljivci", PURPLE)]) + g15,
                f"Analiza zajema {W['n_days']} dni v obdobju 2020–{last}, {opaz(W['n_obs_halys'])} marmorirane smrdljivke in "
                f"{opaz(W['n_obs_ostali'])} drugih smrdljivcev. Viri: iNaturalist (opažanja raziskovalne kakovosti z odprto "
@@ -451,7 +451,7 @@ def build_article(D):
         f"<li><strong>Vzorec je majhen.</strong> V vremenski analizi je le {opaz(W['n_obs_halys'])} marmorirane smrdljivke.</li>"
         "<li><strong>Intervali negotovosti so lahko preozki.</strong> Opažanja istega opazovalca na isti dan niso neodvisna, "
         "zato je dejanska negotovost večja od izračunane.</li>"
-        "<li><strong>Ena postaja ne predstavlja vse Slovenije.</strong> Vreme v Rečici ob Savinji ni nujno enako vremenu na "
+        "<li><strong>Ena postaja ne predstavlja vse Slovenije.</strong> Vreme na Rečici ob Savinji ni nujno enako vremenu na "
         "vseh območjih, kjer so smrdljivke fotografirali.</li>"
         "</ul>",
         "<p style=\"margin-top:1rem\">V članku so uporabljeni le združeni podatki. Posameznih opažanj ne objavljam, ker zanje "

@@ -152,10 +152,10 @@ var day=tx(svg,40,150,'',{fill:'#f1f5ff','font-size':66,'font-weight':800,class:
 var clk=tx(svg,1040,150,'',{fill:'#f1f5ff','font-size':66,'font-weight':800,'text-anchor':'end',class:'sv-f'});
 var sub=tx(svg,40,204,'',{fill:'#cbd7ee','font-size':34,class:'sv-f'});
 
-/* časovnica z urnimi padavinami v Rečici */
+/* časovnica z urnimi padavinami na Rečici */
 el('rect',{x:0,y:1085,width:1080,height:265,fill:'#0f1a31'});
 var x0=60,x1=1020,cw=(x1-x0)/D.n;
-tx(svg,x0,1118,'Padavine v Rečici: modro – dež, belo – sneg',{fill:'#8da2c9','font-size':22,class:'sv-f'});
+tx(svg,x0,1118,'Padavine na Rečici: modro – dež, belo – sneg',{fill:'#8da2c9','font-size':22,class:'sv-f'});
 el('rect',{x:x0+D.w[0]*cw,y:1135,width:(D.w[1]-D.w[0])*cw,height:98,fill:'#fb923c',opacity:.22});
 tx(svg,x0+(D.w[0]+D.w[1])/2*cw,1160,'veter',{fill:'#fdba74','font-size':22,'font-weight':700,'text-anchor':'middle',class:'sv-f'});
 var mx=Math.max.apply(null,D.p);
@@ -356,7 +356,7 @@ def build(S):
     assert [n for _, k in PASOVI for n in k] == list(RAZPONI)
 
     lead = (f"V soboto popoldne in zvečer bo dež prešel v sneg. ARSO je razglasil oranžno opozorilo za sneg od sobote ob 19. uri "
-            f"do nedelje do 8. ure. Po moji oceni bo do konca nedelje v Rečici ob Savinji od 5 do 20{NB}cm novega snega, "
+            f"do nedelje do 8. ure. Po moji oceni bo do konca nedelje na Rečici ob Savinji od 5 do 20{NB}cm novega snega, "
             f"v Logarski dolini od 25 do 50{NB}cm, na Golteh od 45 do 80{NB}cm.")
 
     opozorilo = (
@@ -381,7 +381,7 @@ def build(S):
         f"ARSO napoved za višje lege velja samo za obdobje od sobote popoldne.",
     ]
     p2 = [
-        f"Včeraj sem pričakoval, da bo veter večja težava. Na postaji v Rečici je bil najmočnejši sunek ponoči {num(po['sunek_ponoci_kmh'], 1)}{NB}km/h, "
+        f"Včeraj sem pričakoval, da bo veter večja težava. Na postaji na Rečici je bil najmočnejši sunek ponoči {num(po['sunek_ponoci_kmh'], 1)}{NB}km/h, "
         "med 1. in 2. uro. Drugje, predvsem na grebenih, je lahko pihalo močneje.",
         "Oranžno opozorilo ARSO za veter velja še v soboto od 8. do 12. ure. Popoldne zapiha veter vzhodnih smeri, v ponedeljek in torek pa ARSO "
         "na Štajerskem napoveduje okrepljen severni veter.",
@@ -392,7 +392,7 @@ def build(S):
     ]
     p4 = [
         "<strong>Sobota dopoldne:</strong> oblačno in deževno, južni veter slabi.",
-        "<strong>Sobota popoldne in zvečer:</strong> meja sneženja se bo hitro spustila do nižin. Večina modelov prehod v sneg v Rečici postavlja "
+        "<strong>Sobota popoldne in zvečer:</strong> meja sneženja se bo hitro spustila do nižin. Večina modelov prehod v sneg na Rečici postavlja "
         "med 16. in 20. uro, največkrat okoli 18. ure.",
         "<strong>Noč na nedeljo:</strong> po nižinah bo snežilo. Večino snega v dolini pričakujem še pred polnočjo.",
         "<strong>Nedelja:</strong> padavine bodo dopoldne postopno ponehale. Temperature bodo večinoma od –1 do 3" + NB + "°C.",
@@ -429,7 +429,7 @@ def build(S):
         '<p class="vs-note" style="margin-top:1.5rem"><strong>Uporaba vsebine:</strong> Besedilo, grafe in podatke lahko povzemate le ob navedbi avtorja (Filip Eremita, Meteorec) in neposredne povezave na ta članek. '
         'Za prepis ali vdelavo grafov in izračunov se predhodno dogovorite z avtorjem.</p>',
     ]
-    title = "Sneg v soboto zvečer: v Rečici od 5 do 20 cm"
+    title = "Sneg v soboto zvečer: na Rečici od 5 do 20 cm"
     desc = "Oranžno opozorilo ARSO za sneg od sobote zvečer. Moja ocena do konca nedelje: Rečica 5–20 cm, Logarska dolina 25–50 cm, Golte 45–80 cm."
     assert len(title) <= 60 and len(desc) <= 160, (len(title), len(desc))
     sec = lambda lab, head, i, ps: {"label": lab, "heading": head, "id": i, "paragraphs": ps}

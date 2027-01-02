@@ -244,7 +244,7 @@ def t_home_vs_best(F):
         "doma-proti-najboljsemu",
         f"{short(F, s['id'])}: {pct(a)} v območju {hi}, doma le {pct(b)}.",
         f"Če imate izbiro, kam gre danes pot: {short(F, s['id'])} imajo po modelu {pct(a)} ({hi}) proti "
-        f"{pct(b)} v Rečici. Katero območje bi izbrali vi?", 7)]
+        f"{pct(b)} na Rečici. Katero območje bi izbrali vi?", 7)]
 
 
 def t_peak(F):
@@ -308,7 +308,7 @@ def t_weekend(F):
         "vikend",
         f"Vikend v gozd? {short(F, s['id'])} v soboto: {pct(v)} ({l}), doma {pct(hv)}.",
         f"Najboljša kombinacija za soboto po modelu: {short(F, s['id'])}, {l}, {pct(v)} "
-        f"(v Rečici {pct(hv)}). Kam gre vaša pot?", 7)]
+        f"(na Rečici {pct(hv)}). Kam gre vaša pot?", 7)]
 
 
 def t_year_compare(F):

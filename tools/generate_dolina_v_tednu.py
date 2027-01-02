@@ -311,7 +311,7 @@ def build_page(data):
             "E-naslov uporabljamo samo za ta povzetek in ga ne združujemo z naročnino na nove blog članke."),
            ("Koliko je to v e-pošti uradno?", "Nič: so meritve amaterske postaje in modelska napoved. Uradna opozorila izdaja ARSO.")]
     body = f'''{seo.crumbs_html([("Meteorec", "/"), ("Dolina v tednu", None)])}
-  <h1 class="page-title">Dolina v tednu: tedenski povzetek vremena v Rečici</h1>
+  <h1 class="page-title">Dolina v tednu: tedenski povzetek vremena na Rečici</h1>
   <p class="post-meta">Vsak ponedeljek · meritve postaje IREICA1 · po želji tudi v e-pošti</p>
   <p class="archive-intro">Kaj se je zgodilo v dolini prejšnji teden: skrajne vrednosti, odstopanje od običajnega, padavine in zmrzal, novosti s postaje in kratka napoved poskusnega modela MTR.
   Spodaj je zadnji teden; povzetek lahko prejemate tudi po e-pošti.</p>
@@ -333,7 +333,7 @@ def build_page(data):
   <h2>Pogosta vprašanja</h2>
   <div class="faq">{"".join(f"<details><summary>{_html.escape(q)}</summary><p>{_html.escape(a)}</p></details>" for q, a in faq)}</div>
   <p class="vs-note" style="color:var(--muted);font-size:.82rem">Vir: postaja IREICA1, Rečica ob Savinji (366 m), zunanji senzor. Napoved MTR je poskusni statistični model, ne uradna napoved.</p>
-  <a class="back-link" href="/">← Vreme v Rečici</a>
+  <a class="back-link" href="/">← Vreme na Rečici</a>
 <script>
 (function(){{var API="{WORKER_BASE}",f=document.getElementById("dt-form");if(!f)return;var m=document.getElementById("dt-msg"),b=document.getElementById("dt-btn");
 f.addEventListener("submit",function(e){{e.preventDefault();if(document.getElementById("dt-hp").value)return;var v=document.getElementById("dt-email").value.trim();
@@ -344,10 +344,10 @@ fetch(API+"/tedenski/prijava",{{method:"POST",headers:{{"Content-Type":"applicat
 m.textContent=x.j.already?"Ta e-naslov je že prijavljen.":"Skoraj gotovo: v e-pošti potrdite prijavo.";if(!x.j.already)f.reset();}})
 .catch(function(){{b.disabled=false;m.textContent="Napaka v povezavi, poskusite znova.";}});}});}})();
 </script>'''
-    title = "Dolina v tednu: tedenski povzetek vremena v Rečici"
-    desc = f"Tedenski povzetek meritev postaje v Rečici ob Savinji: skrajne vrednosti, padavine, zmrzal, novosti in napoved. Zadnji teden: {range_label(a, b)}."
+    title = "Dolina v tednu: tedenski povzetek vremena na Rečici"
+    desc = f"Tedenski povzetek meritev postaje na Rečici ob Savinji: skrajne vrednosti, padavine, zmrzal, novosti in napoved. Zadnji teden: {range_label(a, b)}."
     if len(desc) > 160:
-        desc = "Tedenski povzetek meritev postaje v Rečici ob Savinji: skrajne vrednosti, padavine, zmrzal in novosti. Tudi po e-pošti."
+        desc = "Tedenski povzetek meritev postaje na Rečici ob Savinji: skrajne vrednosti, padavine, zmrzal in novosti. Tudi po e-pošti."
     assert len(title) <= 60 and len(desc) <= 160, (len(title), len(desc))
     schema = "\n".join([seo.webpage_schema(URL, title, desc, date_published="2026-11-18", ), seo.crumbs_schema([("Meteorec", "/"), ("Dolina v tednu", None)]),
                         seo.faq_schema(faq)])

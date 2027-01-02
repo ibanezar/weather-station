@@ -318,7 +318,7 @@ def shrink_logit(z, shrink, prevalence):
 
 
 def fit_obs_pp(series, truth):
-    """Preslikava meritev v Rečici (T povp., padavine) v »nov sneg >= 1 cm na postaji«, naučena na VSEH zimah opazovanj
+    """Preslikava meritev na Rečici (T povp., padavine) v »nov sneg >= 1 cm na postaji«, naučena na VSEH zimah opazovanj
     (v0.4). Prej (v0.3) je bila kalibracija prilagojena na ~2 zimi arhiva napovedi (34 dogodkov); opazovanj je sedem zim.
     Vrne None, kadar je dogodkov premalo."""
     rows = obs_rows(series, truth)
@@ -546,7 +546,7 @@ def train(truth=None, by=None, observed=None, hourly=None):
         "observed_target": {
             "name": "merljiv sneg (opazovanje)",
             "definition": f"nov sneg >= {OBS_NEW_SNOW_CM:g} cm od 7.00 dne do 7.00 naslednjega dne (jutranji odčitek) na ARSO postaji (glavna: {VALLEY_STATIONS[OBS_PRIMARY]['name']})",
-            "caveat": "Postaja ni v Rečici; verjetnost velja za njeno lego, ne za točko v Rečici. Postaja Meteorec snega ne meri.",
+            "caveat": "Postaja ni na Rečici; verjetnost velja za njeno lego, ne za točko na Rečici. Postaja Meteorec snega ne meri.",
             "primary": OBS_PRIMARY,
             "stations": {sid: {"name": VALLEY_STATIONS[sid]["name"], "alt_m": VALLEY_STATIONS[sid]["alt_m"]} for sid in obs_models},
         },

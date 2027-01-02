@@ -139,7 +139,7 @@
     $('ro-post').hidden = true; if (kr.s === 'recica-ob-savinji' && o.y >= 2019) meritev(o);
     seznam(); kolIzpis();
   }
-  function meritev(o) { var i = function (p) { var k = Math.round((Date.UTC(o.y, o.m - 1, o.d) - Date.parse(p.start)) / DAN); if (o !== vse[0] || p.t[k] == null || p.n[k] == null || p.p[k] == null) return; $('ro-post').textContent = 'Postaja Meteorec v Rečici je ta dan izmerila od ' + st(p.n[k], 1) + ' do ' + st(p.t[k], 1) + '\u00a0°C in ' + st(p.p[k], 1) + '\u00a0mm padavin.'; $('ro-post').hidden = false; }; if (postaja) i(postaja); else fetch(ds.postaja).then(function (r) { return r.json(); }).then(function (p) { postaja = p; i(p); }).catch(function () { /* brez meritve */ }); }
+  function meritev(o) { var i = function (p) { var k = Math.round((Date.UTC(o.y, o.m - 1, o.d) - Date.parse(p.start)) / DAN); if (o !== vse[0] || p.t[k] == null || p.n[k] == null || p.p[k] == null) return; $('ro-post').textContent = 'Postaja Meteorec na Rečici je ta dan izmerila od ' + st(p.n[k], 1) + ' do ' + st(p.t[k], 1) + '\u00a0°C in ' + st(p.p[k], 1) + '\u00a0mm padavin.'; $('ro-post').hidden = false; }; if (postaja) i(postaja); else fetch(ds.postaja).then(function (r) { return r.json(); }).then(function (p) { postaja = p; i(p); }).catch(function () { /* brez meritve */ }); }
   /* ── vsi rojstni dnevi ── */
   var IMEV = { sonce: 'sončno', delno: 'delno sončno', oblacno: 'oblačno', dez: 'dež', sneg: 'sneg' };
   function seznam() {

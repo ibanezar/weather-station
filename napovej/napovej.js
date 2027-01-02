@@ -743,7 +743,7 @@
     ctx.fillText('meteorec.si/napovej', P, H - 40);
     ctx.fillStyle = '#7f9bb7'; ctx.font = '500 22px ' + KFONT;
     ctx.textAlign = 'right';
-    ctx.fillText('Merjeno po postaji IREICA1 v Rečici ob Savinji', W - P, H - 40);
+    ctx.fillText('Merjeno po postaji IREICA1 na Rečici ob Savinji', W - P, H - 40);
     ctx.textAlign = 'left';
   }
 

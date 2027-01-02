@@ -494,7 +494,7 @@ const TOCA_BESEDILO = ["zelo majhna", "zaznavna", "srednja", "velika"];
 
 // Iz naslova RSS elementa razbere stopnjo (0–3, null = ni podatkov) in čas izdaje (15. člen ZDMHS).
 // Regexa sta nizova (RegExp), ker izrezovalnik v tools/_parity_js.mjs ne prenese oklepajev v regex literalih.
-// ── Gobarski detektiv: vreme v Rečici (zadnjih N dni iz history.json) ───────
+// ── Gobarski detektiv: vreme na Rečici (zadnjih N dni iz history.json) ───────
 // Vrne SAMO tri zunanja polja (tempHigh, tempLow, precipTotal) po dnevih. history.json je
 // zunanji senzor IREICA1; notranjih meritev v njem ni, a odgovor je vseeno po beli listi, ne po
 // »vse razen«. Dan brez katerega koli polja se preskoči (ne izmišljamo vrednosti).
@@ -883,7 +883,7 @@ function renderCurrentMonthPage(yr, mo, days) {
   const precs = days.map(([,v]) => v.precipTotal ?? 0);
   const avg = tavgs.length ? (tavgs.reduce((a,b) => a+b,0)/tavgs.length) : null;
   const totalPrec = precs.reduce((a,b) => a+b,0);
-  const desc = `${monNom.charAt(0).toUpperCase() + monNom.slice(1)} ${y} v Rečici ob Savinji: povp. temperatura ${numSl(avg)} °C, padavine ${numSl(totalPrec)} mm. Tekoče meritve postaje IREICA1.`;
+  const desc = `${monNom.charAt(0).toUpperCase() + monNom.slice(1)} ${y} na Rečici ob Savinji: povp. temperatura ${numSl(avg)} °C, padavine ${numSl(totalPrec)} mm. Tekoče meritve postaje IREICA1.`;
 
   const rows = days.slice().reverse().map(([date, v]) => {
     const dd = parseInt(date.slice(8));
@@ -1730,7 +1730,7 @@ async function _cronCheckNebo(env) {
 
 // ── Migrenski alarm (Web Push, /migrena/) ──────────────────
 // Ločen seznam naročnin (kot crnivec.si in gobe): kdor se naroči na padec tlaka, ne dobi vročine ali dežja
-// v Rečici in obratno. Naročnina nosi samo prag (3, 5 ali 8 hPa v 24 h) in stanje alarma -- nobenega
+// na Rečici in obratno. Naročnina nosi samo prag (3, 5 ali 8 hPa v 24 h) in stanje alarma -- nobenega
 // zdravstvenega podatka, dnevnik napadov ostane v brskalniku. Obvestilo gre ob PREHODU čez prag
 // (histereza MIG_RESET_HPA, hladilna doba MIG_COOLDOWN_MS), ne ob vsaki uri napovedanega padca.
 // Vir: Open-Meteo pressure_msl za Rečico; ocena, ne zdravniški nasvet -- besedilo to pove.
@@ -1823,7 +1823,7 @@ async function _cronCheckMigrena(env) {
 
 // ── Gobji alarm (Web Push, brezplačni del) ─────────────────
 // Ločen seznam naročnin (kot crnivec.si): kdor si nastavi alarm za jurčka
-// nad Ljubnim, ne dobi vročine v Rečici in obratno. Pravila so omejena na
+// nad Ljubnim, ne dobi vročine na Rečici in obratno. Pravila so omejena na
 // vrste in območja javnega izbirnika (izbirnik.json) -- polna paleta (vse
 // vrste, vseh 97 območij, nastavljivi pragovi) ostane Premium, kot piše v
 // CLAUDE.md. Vrednosti so iste kot v `premium:today` (isti model, isti dan),
@@ -1918,7 +1918,7 @@ async function _gobeAlarmNotify(env, data) {
 
 // ── Opozorila s prelaza Črnivec (crnivec.si) ───────────────
 // Ločen seznam naročnin: kdor se naroči na crnivec.si, je pristal na razmere
-// na prelazu, ne na vročino ali dež v Rečici — in obratno. _pushAll brez
+// na prelazu, ne na vročino ali dež na Rečici — in obratno. _pushAll brez
 // `key` zato crnivec.si naročnikov nikoli ne doseže.
 //
 // Sproži se ob PREHODU v stanje (histereza), ne ob vsakem tiku:
@@ -2044,10 +2044,10 @@ async function _cronCheckCrnivec(env) {
 // ── Samodejni pragovni alarm (cron) ────────────────────────
 // Pragovi (po dogovoru): sunek >40 km/h, naliv >18 mm/h, vročina ≥30 °C, zmrzal ≤−1 °C.
 const PUSH_THRESHOLDS = [
-  { key: "gust",  test: m => (m.windGust ?? m.windSpeed ?? 0) > 40, msg: m => "💨 Močan sunek vetra: " + Math.round(m.windGust ?? m.windSpeed) + " km/h v Rečici ob Savinji — prav zdaj." },
-  { key: "rain",  test: m => (m.precipRate ?? 0) > 18,             msg: m => "🌧️ Intenziven naliv: " + (m.precipRate).toFixed(1) + " mm/h v Rečici ob Savinji — prav zdaj." },
-  { key: "heat",  test: m => (m.temp ?? -99) >= 30,                msg: m => "🌡️ Vročina: " + (m.temp).toFixed(1) + " °C v Rečici ob Savinji." },
-  { key: "frost", test: m => (m.temp ?? 99) <= -1,                 msg: m => "🧊 Zmrzal: " + (m.temp).toFixed(1) + " °C v Rečici ob Savinji." },
+  { key: "gust",  test: m => (m.windGust ?? m.windSpeed ?? 0) > 40, msg: m => "💨 Močan sunek vetra: " + Math.round(m.windGust ?? m.windSpeed) + " km/h na Rečici ob Savinji — prav zdaj." },
+  { key: "rain",  test: m => (m.precipRate ?? 0) > 18,             msg: m => "🌧️ Intenziven naliv: " + (m.precipRate).toFixed(1) + " mm/h na Rečici ob Savinji — prav zdaj." },
+  { key: "heat",  test: m => (m.temp ?? -99) >= 30,                msg: m => "🌡️ Vročina: " + (m.temp).toFixed(1) + " °C na Rečici ob Savinji." },
+  { key: "frost", test: m => (m.temp ?? 99) <= -1,                 msg: m => "🧊 Zmrzal: " + (m.temp).toFixed(1) + " °C na Rečici ob Savinji." },
 ];
 const PUSH_COOLDOWN_MS = 3 * 3600 * 1000;
 // Trenutna zunanja meritev za cron opozorila. WU je od 2. 11. 2026 stalno 401, zato sta obe opozorili (pragovi in
@@ -2119,8 +2119,8 @@ async function _cronCheckPrecipNowcast(env) {
     state[key] = st;
     changed = true;
   };
-  await maybeFire("rain_soon", !isWetNow && firstWet, s => "🌧️ Dež pričakovan čez ~" + s.minAway + " min v Rečici ob Savinji.");
-  await maybeFire("storm_soon", firstStorm, s => "⛈️ Nevihta pričakovana čez ~" + s.minAway + " min v Rečici ob Savinji.");
+  await maybeFire("rain_soon", !isWetNow && firstWet, s => "🌧️ Dež pričakovan čez ~" + s.minAway + " min na Rečici ob Savinji.");
+  await maybeFire("storm_soon", firstStorm, s => "⛈️ Nevihta pričakovana čez ~" + s.minAway + " min na Rečici ob Savinji.");
   if (changed) await r2.put("push/nowcast_state.json", JSON.stringify(state), { httpMetadata: { contentType: "application/json" } });
 }
 
@@ -2261,10 +2261,10 @@ async function _cronCheckRainStartStop(env) {
   const wasRaining = !!state.raining;
   let raining = wasRaining;
   if (!wasRaining && rate >= RAIN_START_THR) {
-    await _pushAll(env, { title: "Meteorec — opozorilo", body: "🌧️ Začelo je deževati: " + rate.toFixed(1) + " mm/h v Rečici ob Savinji.", url: "/", tag: "wx-rain-start" });
+    await _pushAll(env, { title: "Meteorec — opozorilo", body: "🌧️ Začelo je deževati: " + rate.toFixed(1) + " mm/h na Rečici ob Savinji.", url: "/", tag: "wx-rain-start" });
     raining = true;
   } else if (wasRaining && rate <= 0) {
-    await _pushAll(env, { title: "Meteorec — opozorilo", body: "☀️ Dež je ponehal v Rečici ob Savinji.", url: "/", tag: "wx-rain-stop" });
+    await _pushAll(env, { title: "Meteorec — opozorilo", body: "☀️ Dež je ponehal na Rečici ob Savinji.", url: "/", tag: "wx-rain-stop" });
     raining = false;
   }
   if (raining !== wasRaining) await r2.put("push/rain_state.json", JSON.stringify({ raining }), { httpMetadata: { contentType: "application/json" } });
@@ -2358,7 +2358,7 @@ function _radLonLat2Px(lon, lat) { return [RAD_AX * lon + RAD_BX, RAD_AY * lat +
 // za 40-minutno napoved na 0,5-kilometrski mreži je to dovolj natančno.
 // `loc` je mestnik, da so obvestila slovnično pravilna ("v Mozirju", "na Polzeli").
 const NOWCAST_VASI = [
-  { id: "recica",      name: "Rečica ob Savinji", loc: "v Rečici ob Savinji", lat: 46.3258, lon: 14.9211 },
+  { id: "recica",      name: "Rečica ob Savinji", loc: "na Rečici ob Savinji", lat: 46.3258, lon: 14.9211 },
   { id: "mozirje",     name: "Mozirje",           loc: "v Mozirju",           lat: 46.3389, lon: 14.9603 },
   { id: "nazarje",     name: "Nazarje",           loc: "v Nazarjah",          lat: 46.2903, lon: 14.9481 },
   { id: "ljubno",      name: "Ljubno ob Savinji", loc: "na Ljubnem ob Savinji", lat: 46.3439, lon: 14.8342 },
@@ -2685,7 +2685,7 @@ async function _cronCheckRadarNowcast(env) {
 
   let subs = []; try { const o = await r2.get("push/subs.json"); subs = o ? JSON.parse(await o.text()) : []; } catch (_) {}
   // Naročnine od prej vasi nimajo — dokler je uporabnik ne izbere, veljajo za
-  // postajo v Rečici. Brez tega bi obstoječi naročniki po tej spremembi tiho
+  // postajo na Rečici. Brez tega bi obstoječi naročniki po tej spremembi tiho
   // nehali dobivati napovedna obvestila.
   const vasZaSub = (s) => (NOWCAST_VASI.some(v => v.id === s.vas) ? s.vas : NOWCAST_VASI[0].id);
   const vasiZNarocniki = new Set(subs.map(vasZaSub));
@@ -6375,7 +6375,7 @@ export default {
             {status:200, headers:{...CORS_ALLOWED,"Content-Type":"application/json"}});
         }
         const body = await request.json();
-        const prompt = `Si vremenski asistent za makro fotografa Filipa v Rečici ob Savinji, Slovenija (dolina Savinje, 366 m n.v.).
+        const prompt = `Si vremenski asistent za makro fotografa Filipa na Rečici ob Savinji, Slovenija (dolina Savinje, 366 m n.v.).
 
 Trenutne razmere: ${body.temp}°C, vlaga ${body.hum}%, veter ${body.wind} km/h, ${body.rain > 0 ? body.rain + ' mm/h dežja' : 'brez dežja'}, ${body.cond}.
 GDD letos: ${body.gdd} (fenofaza: ${body.phenoPhase}).
@@ -9508,7 +9508,7 @@ Ton: navdušujoč, konkreten, praktičen. Max 4 stavki skupaj.`;
           }
           const link = `${base}/tedenski/potrdi?token=${rec.token}`;
           ctx.waitUntil(_mail(email, "Potrdite prijavo na »Dolina v tednu«",
-            `<p>Pozdravljeni!</p><p>Za prejemanje tedenskega povzetka vremena v Rečici ob Savinji (vsak ponedeljek) potrdite e-naslov:</p>` +
+            `<p>Pozdravljeni!</p><p>Za prejemanje tedenskega povzetka vremena na Rečici ob Savinji (vsak ponedeljek) potrdite e-naslov:</p>` +
             `<p><a href="${link}" style="display:inline-block;background:#2563eb;color:#fff;padding:.6rem 1.2rem;border-radius:8px;text-decoration:none;font-weight:600">Potrdi prijavo</a></p>` +
             `<p style="color:#888;font-size:.85rem">Če se niste prijavili, sporočilo prezrite: brez potrditve ne prejmete ničesar.</p>`));
           return _js({ ok: true });

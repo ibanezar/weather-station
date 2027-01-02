@@ -251,7 +251,7 @@
     '<div class="author-avatar">FE</div>' +
     '<div class="author-info">' +
       '<span class="author-name">Filip Eremita</span>' +
-      '<span class="author-bio">Upravljalec meteorološke postaje IREICA1 v Rečici ob Savinji. ' +
+      '<span class="author-bio">Upravljalec meteorološke postaje IREICA1 na Rečici ob Savinji. ' +
       '<a href="/o-postaji.html">Več o postaji →</a></span>' +
     '</div>';
   var backLink = article.querySelector(".back-link");

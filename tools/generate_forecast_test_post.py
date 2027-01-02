@@ -35,7 +35,7 @@ TODAY = TODAY_DATE.isoformat()
 
 METHODOLOGY_NOTE = (
     "Metodologija: vsak dan primerjamo, kaj je šest virov (ECMWF IFS, ECMWF AIFS, ICON, GFS, ARPEGE, best_match prek "
-    "Open-Meteo Previous Runs API) dan prej napovedalo za najvišjo temperaturo v Rečici ob Savinji, z dejansko "
+    "Open-Meteo Previous Runs API) dan prej napovedalo za najvišjo temperaturo na Rečici ob Savinji, z dejansko "
     "meritvijo postaje IREICA1. Izhodišče je klimatologija — dolgoletno povprečje za ta koledarski dan — ne "
     "ugibanje na pamet. Rezultat velja izključno za Zgornjo Savinjsko dolino: modeli delujejo na mreži, ki ozke "
     "alpske doline ne razloči, ARSO pa zanjo nima krajevne napovedne točke. Polna metodologija in surovi podatki "

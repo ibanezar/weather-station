@@ -3,7 +3,7 @@ Sneg v nižinah: četrtek še dež, odločitev v noči na soboto
 META OPIS: V četrtek in petek bo deževalo, sneg v nižinah pa bo možen šele ob koncu padavin. Ura za uro, različne nadmorske višine in napovedi 143 članov ansamblov.
 
 UVOD
-V četrtek in petek bo po modelskih napovedih v Rečici padlo okoli 45 mm dežja, snega pa še ne bo: nad dolino bo zrak pretopel. Hladna fronta bo prispela šele ob koncu padavin, zato je možnost snega v nižinah odvisna predvsem od tega, ali bo po ohladitvi padlo še kaj padavin. Na podlagi 143 članov štirih ansamblov bo do ponedeljka vsaj 1 cm snega na dnu doline v 16 % scenarijev, na nadmorski višini 900 m pa v 59 %.
+V četrtek in petek bo po modelskih napovedih na Rečici padlo okoli 45 mm dežja, snega pa še ne bo: nad dolino bo zrak pretopel. Hladna fronta bo prispela šele ob koncu padavin, zato je možnost snega v nižinah odvisna predvsem od tega, ali bo po ohladitvi padlo še kaj padavin. Na podlagi 143 članov štirih ansamblov bo do ponedeljka vsaj 1 cm snega na dnu doline v 16 % scenarijev, na nadmorski višini 900 m pa v 59 %.
 
 01 — ODGOVOR -- Četrtek bo deževen, odločitev pade v noči na soboto
 
@@ -12,7 +12,7 @@ Kratek odgovor: v četrtek je sneg v nižinah po modelskih napovedih praktično 
 Podatki v številkah:
 
 45 mm
-pričakovana količina dežja v Rečici v četrtek in petek (mediana ansambla; 80 % članov napoveduje od 24 do 71 mm).
+pričakovana količina dežja na Rečici v četrtek in petek (mediana ansambla; 80 % članov napoveduje od 24 do 71 mm).
 
 16 %
 delež članov ansamblov, ki na dnu doline (366 m) do ponedeljka napovedujejo vsaj 1 cm snega.
@@ -97,7 +97,7 @@ Kaj mora sovpasti – ohladitev, ki ujame še nekaj padavin
 
 ECMWF ENSICON-EPSGEFSGEM ENSpolno: vsaj 1 cm snegaprazno: manj
 
-Vsaka točka predstavlja enega od 143 članov ansamblov. Na vodoravni osi je prikazan čas, ko temperatura zraka v Rečici prvič pade na 3 °C ali manj, na navpični pa količina padavin v naslednjih 48 urah. Uporabljena je korenska lestvica, da so vidne tudi majhne količine. Polne točke označujejo člane, pri katerih do ponedeljka zapade vsaj 1 cm snega. V desnem stolpcu je prikazano število članov, pri katerih se temperatura do ponedeljka sploh ne spusti na 3 °C ali manj.
+Vsaka točka predstavlja enega od 143 članov ansamblov. Na vodoravni osi je prikazan čas, ko temperatura zraka na Rečici prvič pade na 3 °C ali manj, na navpični pa količina padavin v naslednjih 48 urah. Uporabljena je korenska lestvica, da so vidne tudi majhne količine. Polne točke označujejo člane, pri katerih do ponedeljka zapade vsaj 1 cm snega. V desnem stolpcu je prikazano število članov, pri katerih se temperatura do ponedeljka sploh ne spusti na 3 °C ali manj.
 
 Med 24 člani, ki v dolini napovedujejo vsaj 1 cm snega, jih 92 % po ohladitvi napoveduje še vsaj 1 mm padavin. Prav tako se pri 92 % teh članov zrak ohladi do sobote opoldne.
 
@@ -149,8 +149,8 @@ Bela podlaga
 Ohladitev ujame še padavine in zapade vsaj 1 cm snega. Pri 5 % članov ansamblov je napovedanih vsaj 5 cm. Najprej bi snežilo na višjih legah, v dolini pa predvsem v noči na soboto.
 
 Tako izgleda bela podlaga v dolini
-Posnetek sneženja v Rečici (MP4)
-Sneženje v Rečici ob Savinji, 5. januarja 2026 ob 15.25. Postaja IREICA1 je tisti dan izmerila od –5,4 °C do –1,1 °C. Posnetek je primer bele podlage v dolini, a ob precej nižji temperaturi, kot jo modeli napovedujejo za soboto: pri ničli ali tik nad njo sneg na mokrih tleh običajno ne obleži. Posnetek iz arhiva Meteorca.
+Posnetek sneženja na Rečici (MP4)
+Sneženje na Rečici ob Savinji, 5. januarja 2026 ob 15.25. Postaja IREICA1 je tisti dan izmerila od –5,4 °C do –1,1 °C. Posnetek je primer bele podlage v dolini, a ob precej nižji temperaturi, kot jo modeli napovedujejo za soboto: pri ničli ali tik nad njo sneg na mokrih tleh običajno ne obleži. Posnetek iz arhiva Meteorca.
 
 Najverjetneje se bo torej uresničil prvi scenarij. Drugi dve možnosti nista zanemarljivi: najbolj snežen ansambel, ECMWF ENS, vsaj 1 cm snega napoveduje pri 29 % svojih članov.
 

@@ -57,7 +57,7 @@ def stats(days, year, upto):
 
 def faq():
     return [
-        ("Od kod so podatki?", "Iz meritev postaje IREICA1 v Rečici ob Savinji (zunanji senzor). Dnevi, ko meritve ni, se ne štejejo; delež pokritih dni je izpisan na strani."),
+        ("Od kod so podatki?", "Iz meritev postaje IREICA1 na Rečici ob Savinji (zunanji senzor). Dnevi, ko meritve ni, se ne štejejo; delež pokritih dni je izpisan na strani."),
         ("Zakaj leto še ni končano?", "Pregled je do zadnjega dne meritev; številke se do konca leta lahko spremenijo. Ob koncu leta ga osvežimo."),
         ("Ali je to uradna statistika?", "Ne. Postaja je amaterska (Ecowitt, brez uradne kalibracije). Za uradne podatke velja ARSO."),
     ]
@@ -70,7 +70,7 @@ def main():
     assert s["cold"] and s["hot"] and s["wet"] and s["gust"], "premalo podatkov"
     cover = 100 * s["n"] / s["span"]
     title = f"Vreme {YEAR} v dolini: najhladnejša noč in rekordi"
-    desc = f"Pregled vremenskega leta {YEAR} v Rečici ob Savinji: najhladnejša noč, najtoplejši dan, najmokrejši dan, zmrzali in padavine po meritvah postaje."
+    desc = f"Pregled vremenskega leta {YEAR} na Rečici ob Savinji: najhladnejša noč, najtoplejši dan, najmokrejši dan, zmrzali in padavine po meritvah postaje."
     assert len(title) <= 60 and len(desc) <= 160, (len(title), len(desc))
 
     def tile(lbl, big, sub):
@@ -105,7 +105,7 @@ def main():
   <p class="vs-note">Vir: postaja IREICA1, Rečica ob Savinji (366 m), zunanji senzor. Najnižja temperatura je dnevna najnižja (običajno ob zori).
   Padavine so seštevek dnevnih vrednosti dni z meritvijo. Postaja je amaterska in ni uradna meritev.</p>
 {faq_html}
-  <a class="back-link" href="/">← Vreme v Rečici</a>'''
+  <a class="back-link" href="/">← Vreme na Rečici</a>'''
     schema = "\n".join([seo.webpage_schema(URL, title, desc, date_published="2026-11-18"),
                         seo.crumbs_schema([("Meteorec", "/"), (f"Vreme {YEAR}", None)]), seo.faq_schema(fq)])
     seo.write_page("vreme-2026/index.html", seo.page_shell(title, desc, URL, schema, body), force=True)

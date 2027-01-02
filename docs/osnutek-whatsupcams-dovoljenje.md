@@ -6,7 +6,7 @@ Pogoji WhatsUpCams (S3MEA d.o.o.) javnega prikaza in framinga brez pisnega dovol
 
 Pozdravljeni,
 
-upravljam neprofitno vremensko stran meteorec.si (lastna postaja v Rečici ob Savinji). Na novi strani »Snegofili« (https://meteorec.si/snegofili/) pokažemo, koliko snega je po modelu zapadlo in kaj napoveduje po alpskem loku, ob točkah pa so kamere.
+upravljam neprofitno vremensko stran meteorec.si (lastna postaja na Rečici ob Savinji). Na novi strani »Snegofili« (https://meteorec.si/snegofili/) pokažemo, koliko snega je po modelu zapadlo in kaj napoveduje po alpskem loku, ob točkah pa so kamere.
 
 Radi bi vdelali vaše kamere za slovenska smučišča (Vogel, Krvavec, Kranjska Gora) z vašim predvajalnikom ali kodo za vdelavo. Kamera se naloži šele po kliku obiskovalca, ob njej je vidna navedba »WhatsUpCams« s povezavo na vašo stran.
 

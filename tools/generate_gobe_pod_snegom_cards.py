@@ -172,7 +172,7 @@ def c2(S):
         d.text((x + 30, y0 + 28), lab.upper(), font=font(B, 26), fill=col)
         d.text((x + 30, y0 + 74), val, font=font(B, 86), fill=WHITE)
         d.text((x + 30, y0 + 196), note, font=font(R, 24), fill=DIM)
-    para(d, f"Pod {S['smax']} cm snega v Rečici.", y0 + 300, 36, fill=MUTED)
+    para(d, f"Pod {S['smax']} cm snega na Rečici.", y0 + 300, 36, fill=MUTED)
     foot(d, "Postaja IREICA1 in model Open-Meteo · foto: Pexels")
     return img
 
@@ -230,7 +230,7 @@ def c6(S):
     """Ena velika številka."""
     img, d = plain_canvas()
     brand(img, d)
-    d.text((PAD, 300), "12. in 13. novembra je v Rečici padlo", font=font(R, 40), fill=MUTED)
+    d.text((PAD, 300), "12. in 13. novembra je na Rečici padlo", font=font(R, 40), fill=MUTED)
     f = font(B, 250)
     num = post.num(S["r1"])
     d.text((PAD - 8, 360), num, font=f, fill=WHITE)

@@ -115,7 +115,7 @@ with open(gp.HOME, encoding="utf-8") as f:
 assert gp.stamp_home(home) == home, "poženi python3 tools/generate_zivi_relief_page.py"
 for n in ("relief.js", "stage.css", "relief.css"):
     assert gp.ver(n) in html, n
-assert "Izmerjena je samo točka v Rečici" in home and "megla je sklep" in home
+assert "Izmerjena je samo točka na Rečici" in home and "megla je sklep" in home
 assert '<script src="/zivi-relief/' not in home
 
 # 8) povzetek: predznak, ednina razpona, brez inverzije

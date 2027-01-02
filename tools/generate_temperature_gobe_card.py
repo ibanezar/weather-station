@@ -59,7 +59,7 @@ def build():
     d.text((PAD + 26, py + ph.height - 42), "Foto: Filip Eremita", font=cf, fill=WHITE)
 
     x0 = PAD + 500 + 44
-    rows = [(f"{post.num(soil_w)} °C", ["tla v Rečici, povprečje", "od 1. do 7. novembra"], WHITE),
+    rows = [(f"{post.num(soil_w)} °C", ["tla na Rečici, povprečje", "od 1. do 7. novembra"], WHITE),
             (f"{post.num(post.THR_LO)} °C", ["prag jurčka: do njega", "še več kot 3 °C"], GREEN),
             (f"{post.num(post.THR_HI)} °C", ["prag lisičke in marele:", "tla so pod njim"], AMBER)]
     y = py + 10

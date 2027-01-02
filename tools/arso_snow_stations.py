@@ -9,7 +9,7 @@ prva prava resnica. Skript:
   2. izbere postaje v radiju RADIUS_KM od Rečice (IREICA1),
   3. za vsako prenese dnevni arhiv (spremenljivke 85 padavine, 88 višina snežne odeje, 89 novi sneg; isto kot
      generate_crnivec_page.update_arso_cache) in izpiše pokritost: koliko dni in zim ima podatek o snegu,
-  4. za postaje z dovolj podatka primerja proksi v Rečici z opazovanim novim snegom (kontingenčna tabela).
+  4. za postaje z dovolj podatka primerja proksi na Rečici z opazovanim novim snegom (kontingenčna tabela).
 
 Teče v GitHub Actions (meteo.arso.gov.si iz peskovnika ni dosegljiv): .github/workflows/arso-snow-stations.yml.
 Piše arso-snow-out/ (surovi odgovori, seznam postaj, poročilo). Notranjih meritev ne bere. Navedba vira ob
@@ -170,7 +170,7 @@ def proxy_truth():
 
 
 def confusion(days, proxy):
-    """Opazovan novi sneg >= 1 cm (ali rast višine odeje) proti proksiju v Rečici; samo zimski meseci, samo dnevi z obema."""
+    """Opazovan novi sneg >= 1 cm (ali rast višine odeje) proti proksiju na Rečici; samo zimski meseci, samo dnevi z obema."""
     tp = fp = fn = tn = 0
     prev = {}
     for d, depth, new, _ in days:

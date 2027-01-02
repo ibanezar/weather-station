@@ -48,7 +48,7 @@ TOCA_FAQ = [
      "Preveri opozorilni pas na vrhu te strani — prikazuje trenutno aktivna uradna ARSO opozorila "
      "pred nevihtami s točo. Za potrjene dogodke v posameznih krajih poglej skupnostni arhiv fotografij "
      "spodaj, ki ga sproti dopolnjujejo prebivalci doline."),
-    ("Je bila toča v Mozirju, Ljubnem, Nazarjah ali Rečici ob Savinji?",
+    ("Je bila toča v Mozirju, Ljubnem, Nazarjah ali na Rečici ob Savinji?",
      "Ta stran zbira prijave iz celotne Zgornje Savinjske doline s fotografijo in navedbo kraja. "
      "Če je v tvojem kraju padla toča, jo prijavi spodaj — tako nastaja skupni pregled po naseljih."),
     ("Kakšna je škoda toče na hmelju v Savinjski dolini?",

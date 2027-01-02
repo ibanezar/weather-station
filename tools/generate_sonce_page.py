@@ -175,7 +175,7 @@ def chart(places):
         series.append({"name": name, "color": color, "pts": pts("sun_min", byid[pid]), "width": 2.2})
     svg = ac.line_chart(series, ymin=0, ymax=16, zero=False, unit="ure sonca na dan", width=520, height=300,
                         yfmt=lambda v: str(int(v)), x_every=61,
-                        aria="Število ur neposrednega sonca na dan čez leto v Rečici, Lučah in Solčavi, "
+                        aria="Število ur neposrednega sonca na dan čez leto na Rečici, v Lučah in Solčavi, "
                              "primerjano s koledarskim trajanjem dneva")
     leg = ac.legend([("currentColor", "Koledar (ravno obzorje)", True)] + [(c, n, False) for _, n, c in CHART_PLACES])
     return leg + "\n" + svg
@@ -236,7 +236,7 @@ def validation_html():
                 f'{ac.num(j["mad_min"], 0)} min, razpon {ac.num(j["min_min"], 0)} do {ac.num(j["max_min"], 0)} min.{extra} '
                 f'Razlika je sistematična in prevelika za šum. Skok se pojavi, ko je sonce že visoko (~25° in več), kar ni '
                 f'hrib, ampak senca nečesa, kar je blizu: najverjetneje senzor stoji v senci bližnjega objekta ali drevesa. '
-                f'To je domneva, ne dokaz. Izračun obzorja torej velja za odprt teren v Rečici in ga s to postajo ni mogoče '
+                f'To je domneva, ne dokaz. Izračun obzorja torej velja za odprt teren na Rečici in ga s to postajo ni mogoče '
                 f'potrditi ali ovreči; za senzor IREICA1 je sonce zjutraj pozneje in zvečer prej, kot je izračunano.</p>')
     n = (v or {}).get("jutro", {}).get("n", 0)
     return ('  <p class="archive-intro">Čas prvega žarka s postajo <strong>še nisem preveril</strong>. Urni zapis sevanja '
@@ -251,7 +251,7 @@ def validation_html():
 FAQ = [
     ("Zakaj sonce v dolini posije pozneje, kot piše v koledarju?",
      "Koledarski vzhod velja za ravno obzorje. V dolini je obzorje na vzhodni strani dvignjeno za več stopinj: "
-     "v Rečici znaša povprečno 8°, v Solčavi 23°. Sonce mora dvigniti nad greben, preden ga zagledate."),
+     "na Rečici znaša povprečno 8°, v Solčavi 23°. Sonce mora dvigniti nad greben, preden ga zagledate."),
     ("Kako ste izračunali, kdaj sonce posije?",
      "Višino hribov po vseh smereh sem izračunal iz Copernicus DEM (30 m), položaj sonca pa po algoritmu NOAA/Meeus. "
      "Sonce štejem za vidno, ko je zgornji rob diska nad obzorjem v smeri sonca."),
@@ -276,7 +276,7 @@ def build_body(places, data_ref):
     assert zr, "Solčava mora imeti obdobje brez sonca, sicer je uvod napačen — pregled besedila"
     a, b, n = max(zr, key=lambda r: r[2])
     first_back = (b + 1) % 365
-    lead = (f'<strong>Kratek odgovor:</strong> 21. decembra sonce v Rečici po koledarju vzide ob {sh.hhmm(c_rec["flat_rise"])}, '
+    lead = (f'<strong>Kratek odgovor:</strong> 21. decembra sonce na Rečici po koledarju vzide ob {sh.hhmm(c_rec["flat_rise"])}, '
             f'do dolinskega dna pa pride ob {sh.hhmm(c_rec["first"])}; zaide ob {sh.hhmm(c_rec["last"])} namesto '
             f'ob {sh.hhmm(c_rec["flat_set"])}. Dneva je tako {h1(c_rec["sun_min"])} ure namesto {h1(c_rec["flat_min"])}. '
             f'V Solčavi je središče kraja po izračunu {n} dni, od {date_label(a)} do {date_label(b)}, brez '

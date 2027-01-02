@@ -58,7 +58,7 @@ Do koliko dni naprej vi še verjamete napovedi?
 
 89 % ur je bila izmerjena temperatura znotraj pasu, ki ga je Googlov model napovedal 15 dni prej.
 
-Vzeli smo tek z dne 23. novembra in ga primerjali z meritvami naše postaje v Rečici od 24. novembra do 7. decembra,
+Vzeli smo tek z dne 23. novembra in ga primerjali z meritvami naše postaje na Rečici od 24. novembra do 7. decembra,
 331 ur. Pas obsega 80 % različic modela, zato bi pričakovali okoli 80 % zadetkov. Bilo jih je več: pas je bil
 širok dovolj, da je zajel tudi mrzla jutra.
 
@@ -71,7 +71,7 @@ Kaj vam pri napovedi pove več: ena številka ali razpon?
 
 👉 https://meteorec.si/weathernext/?utm_source=facebook&utm_medium=social&utm_campaign=weathernext-3
 
-## Kartica 4 — »AI modeli proti meritvi v Rečici« (±1,5 °C)
+## Kartica 4 — »AI modeli proti meritvi na Rečici« (±1,5 °C)
 
 ±1,5 °C. Za toliko se je Googlov WeatherNext 3 v povprečju zmotil pri najvišji temperaturi za naslednji dan.
 

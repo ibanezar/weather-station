@@ -122,7 +122,7 @@ def terms(days, num, fmt_date, months):
 
     fact = ""
     if p:
-        fact = (f'<p>Ob dnevih s povprečnim tlakom pod {LOW_HPA} hPa ({p["n_low"]} dni) je v Rečici ob Savinji vsaj '
+        fact = (f'<p>Ob dnevih s povprečnim tlakom pod {LOW_HPA} hPa ({p["n_low"]} dni) je na Rečici ob Savinji vsaj '
                 f'1 mm padavin padel v {pct(p["low"])} primerov, med vsemi dnevi z meritvijo tlaka ({p["n"]}) pa v '
                 f'{pct(p["all"])}. Najnižji tlak, ki ga je postaja izmerila, je {num(p["min"][0])} hPa '
                 f'({fmt_date(p["min"][1])}). Postaja ciklonov ne prepoznava, meri samo tlak in padavine.</p>')
@@ -167,12 +167,12 @@ def terms(days, num, fmt_date, months):
              "toplim in hladnim zrakom in so praviloma obsežnejši."),
         ],
         links=[("/slovar/anticiklon/", "Anticiklon"), ("/slovar/barometer/", "Barometer in zračni tlak"),
-               ("/padavine/", "Padavine v Rečici ob Savinji")],
+               ("/padavine/", "Padavine na Rečici ob Savinji")],
     ))
 
     fact = ""
     if p:
-        fact = (f'<p>Ob dnevih s povprečnim tlakom nad {HIGH_HPA} hPa ({p["n_high"]} dni) je v Rečici ob Savinji vsaj 1 mm '
+        fact = (f'<p>Ob dnevih s povprečnim tlakom nad {HIGH_HPA} hPa ({p["n_high"]} dni) je na Rečici ob Savinji vsaj 1 mm '
                 f'padavin padel le v {pct(p["high"])} primerov, med vsemi dnevi z meritvijo tlaka ({p["n"]}) pa v '
                 f'{pct(p["all"])}. Najvišji tlak, ki ga je postaja izmerila, je {num(p["max"][0])} hPa '
                 f'({fmt_date(p["max"][1])}).</p>')
@@ -213,7 +213,7 @@ def terms(days, num, fmt_date, months):
     fact = ""
     if hu:
         fact = (f'<p>Zrak je kondenzaciji najbližje jeseni in v začetku zime. Od oktobra do decembra je bila povprečna '
-                f'dnevna vlažnost v Rečici ob Savinji vsaj {HUMID_PCT} % v {pct(hu["a"])} dni ({hu["n_a"]} dni meritev), od '
+                f'dnevna vlažnost na Rečici ob Savinji vsaj {HUMID_PCT} % v {pct(hu["a"])} dni ({hu["n_a"]} dni meritev), od '
                 f'aprila do junija pa v {pct(hu["s"])} dni ({hu["n_s"]} dni). Postaja kondenzacije same ne meri.</p>')
     d60, d80 = num(dew_point(20, 60), 0), num(dew_point(20, 80), 0)
     out.append(dict(
@@ -347,7 +347,7 @@ def terms(days, num, fmt_date, months):
 
     fact = ""
     if r:
-        fact = (f'<p>Najbolj moker dan v Rečici ob Savinji je bil {fmt_date(r["max"][1])}, ko je padlo {num(r["max"][0], 1)} mm. '
+        fact = (f'<p>Najbolj moker dan na Rečici ob Savinji je bil {fmt_date(r["max"][1])}, ko je padlo {num(r["max"][0], 1)} mm. '
                 f'To je v povprečju le {num(r["rate"], 1)} mm/h, če dež enakomerno porazdelimo na 24 ur. Dnevna vsota torej ne '
                 f'pove, kako močno je lilo. Trenutno jakost kaže <a href="/">naslovnica</a>.</p>')
     out.append(dict(
@@ -384,13 +384,13 @@ def terms(days, num, fmt_date, months):
              "Koliko milimetrov dežja bi padlo v eni uri, če bi ves čas deževalo enako močno. Vrednost se lahko spremeni že v nekaj minutah."),
             ("Kdaj je dež močan?", "Po slovarju Ameriškega meteorološkega društva nad 7,6 mm/h. Druge službe uporabljajo nekoliko drugačne meje."),
         ],
-        links=[("/padavine-karta/", "Padavinska karta Slovenije"), ("/padavine/", "Padavine v Rečici ob Savinji"),
+        links=[("/padavine-karta/", "Padavinska karta Slovenije"), ("/padavine/", "Padavine na Rečici ob Savinji"),
                ("/slovar/ploha/", "Ploha")],
     ))
 
     fact = ""
     if p:
-        fact = (f'<p>Tlak, preračunan na morsko gladino, je bil v Rečici ob Savinji med {num(p["min"][0])} hPa '
+        fact = (f'<p>Tlak, preračunan na morsko gladino, je bil na Rečici ob Savinji med {num(p["min"][0])} hPa '
                 f'({fmt_date(p["min"][1])}) in {num(p["max"][0])} hPa ({fmt_date(p["max"][1])}). Ob dnevih s povprečjem pod '
                 f'{LOW_HPA} hPa je vsaj 1 mm padavin padel v {pct(p["low"])} primerov, nad {HIGH_HPA} hPa pa v {pct(p["high"])}.</p>')
     here = num(station_pressure(1013.25, 366), 0)
@@ -407,7 +407,7 @@ def terms(days, num, fmt_date, months):
   je isto kot en milibar. Vrednosti nad 1013 hPa še ne pomenijo nujno lepega vremena, ker šteje tudi razlika do okolice.</p>
   <h2>Zakaj se vrednosti po krajih razlikujejo</h2>
   <p>Višje ko smo, manj zraka je nad nami. V nižjih legah tlak pade za približno 1 hPa na vsakih 8 m višine. Ko je na morski gladini
-  1013 hPa, ga je na 366 m, kjer stoji postaja v Rečici, le okoli {here} hPa. Da lahko kraje primerjamo, se v vremenskih
+  1013 hPa, ga je na 366 m, kjer stoji postaja na Rečici, le okoli {here} hPa. Da lahko kraje primerjamo, se v vremenskih
   poročilih uporablja tlak, preračunan na morsko gladino.</p>
   <h2>Kaj pomeni sprememba tlaka</h2>
   <ul>
@@ -430,7 +430,7 @@ def terms(days, num, fmt_date, months):
 
     fact = ""
     if g:
-        fact = (f'<p>Najmočnejši sunek je v Rečici ob Savinji dosegel vsaj 39 km/h v {g["g6"]} od {g["n"]} dni, vsaj 62 km/h pa '
+        fact = (f'<p>Najmočnejši sunek je na Rečici ob Savinji dosegel vsaj 39 km/h v {g["g6"]} od {g["n"]} dni, vsaj 62 km/h pa '
                 f'v {g["g8"]}. Rekord je {num(g["max"][0], 1)} km/h ({fmt_date(g["max"][1])}). To so sunki, ne povprečni veter, '
                 f'zato jih s stopnjami lestvice ne moremo neposredno enačiti.</p>')
     rows = [("0", "pod 1", "Dim se dviga navpično."), ("1", "1–5", "Smer vetra pokaže dim, vetrnica se še ne premakne."),
@@ -478,7 +478,7 @@ def terms(days, num, fmt_date, months):
 
     fact = ""
     if g:
-        fact = (f'<p>Najmočnejši sunek, ki ga je postaja v Rečici ob Savinji izmerila, je {num(g["max"][0], 1)} km/h '
+        fact = (f'<p>Najmočnejši sunek, ki ga je postaja na Rečici ob Savinji izmerila, je {num(g["max"][0], 1)} km/h '
                 f'({fmt_date(g["max"][1])}). Sunek vsaj 62 km/h je bil izmerjen le v {g["g8"]} od {g["n"]} dni. Meritev velja za mesto postaje, '
                 f'na odprtem ali na grebenu je lahko veter precej močnejši.</p>')
     out.append(dict(
@@ -542,7 +542,7 @@ def terms(days, num, fmt_date, months):
   Otlici 127 km/h in v Škocjanu 125 km/h. Na mestih brez merilnika je lahko še močnejša.</p>
   <h2>Ali burja piha v Savinjski dolini</h2>
   <p>Ne. Severovzhodni veter lahko piha tudi tu, vendar ni burja: manjka spust čez gorsko pregrado proti toplejšemu morju.
-  Kako močni so sunki v Rečici ob Savinji, piše na strani <a href="/slovar/sunek-vetra/">Sunek vetra</a>.</p>''',
+  Kako močni so sunki na Rečici ob Savinji, piše na strani <a href="/slovar/sunek-vetra/">Sunek vetra</a>.</p>''',
         faq=[
             ("Kako nastane burja?",
              "Hladen zrak s celine se nabere za Dinarskim gorstvom, prelije čez grebene in se pospešeno spusti proti Jadranu, kjer je tlak nižji."),
@@ -583,7 +583,7 @@ def terms(days, num, fmt_date, months):
   <p>Žled je prizadel okoli 600.000 ha gozdov, več kot polovico vseh v Sloveniji. Podrtih ali poškodovanih je bilo približno
   9,3 milijona m³ dreves. Led je veje obtežil toliko, da so se lomile, popustili so tudi daljnovodi.</p>
   <h2>Ali bo žled v naslednjih dneh</h2>
-  <p>Postaja v Rečici ob Savinji žleda ne meri. Ali model za dolino kaže pogoje zanj, preverite na strani
+  <p>Postaja na Rečici ob Savinji žleda ne meri. Ali model za dolino kaže pogoje zanj, preverite na strani
   <a href="/zima/zled/">Žled v dolini</a>. Uradna opozorila izdaja ARSO.</p>''',
         faq=[
             ("Pri kateri temperaturi nastane žled?", "Ko je temperatura pri tleh ali na površini pod 0 °C, v višini pa je plast zraka nad 0 °C, iz katere dežuje."),
@@ -633,7 +633,7 @@ def terms(days, num, fmt_date, months):
   <h2>Meritev ali napoved</h2>
   <p>Sondaža pokaže ozračje ob spustu balona in nad krajem, kjer se dviga. Podobne diagrame za prihodnje ure izračunajo tudi
   vremenski modeli, vendar so to napovedi in ne meritve. Sondaža za Ljubljano ne velja povsem za Zgornjo Savinjsko dolino, kjer je
-  zrak pri tleh lahko precej hladnejši. Postaja v Rečici ob Savinji meri samo pri tleh.</p>''',
+  zrak pri tleh lahko precej hladnejši. Postaja na Rečici ob Savinji meri samo pri tleh.</p>''',
         faq=[
             ("Kaj je radiosonda?", "Majhen merilnik pod vremenskim balonom. Med dviganjem meri temperaturo in vlago, iz njenega premikanja pa se izračuna veter."),
             ("Kako visoko seže vertikalna sondaža?", "Po podatkih ARSO do približno 25 km. Po podatkih ameriške NOAA se baloni lahko dvignejo tudi nad 35 km."),

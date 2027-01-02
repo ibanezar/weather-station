@@ -98,7 +98,7 @@ async function open(browser, srv, { hidden = false, ratio = '', time = '2026-12-
 <style>${CSS}</style></head><body>
 <div style="height:${hidden ? 0 : 0}px"></div>
 <div class="card chart-card wxcam" data-wxcam ${attrs} ${ratio ? `style="--wxcam-ar:${ratio}"` : ''} ${hidden ? 'hidden' : ''}>
-  <div class="chart-hdr"><span>Kamera v Rečici</span><span class="chart-range" data-wxcam-time></span></div>
+  <div class="chart-hdr"><span>Kamera na Rečici</span><span class="chart-range" data-wxcam-time></span></div>
   <div data-wxcam-frame></div>
 </div>
 <script>${JS}</script></body></html>`;

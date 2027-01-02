@@ -455,7 +455,7 @@ TEMP_TOPICS = {"FROST", "HEAT_EXTREME", "HEAT", "COLD_MORNING", "RECORD_WATCH", 
                "FROST_TOMORROW", "COLD_TOMORROW"}
 
 
-def card(ctx, name, headline, big, big_sub, stats, accent, photo, eyebrow="DANES V REČICI"):
+def card(ctx, name, headline, big, big_sub, stats, accent, photo, eyebrow="DANES NA REČICI"):
     # Veliko številko teh kartic je temperatura: povej, od kod je (MTR ali Open-Meteo).
     if name in TEMP_TOPICS and ctx.get("temp_src") and "·" not in big_sub:
         big_sub = f"{big_sub} · {ctx['temp_src']}"
@@ -1183,7 +1183,7 @@ def t_general(ctx):
         ("Vreme za\ndanes", "najvišja napovedana temperatura"),
         ("Kaj prinaša\ndanašnji dan?", "najvišja napovedana temperatura"),
         ("Napoved za\ndanes", "najvišja napovedana temperatura"),
-        ("Danes v\nRečici", "najvišja napovedana temperatura"),
+        ("Danes na\nRečici", "najvišja napovedana temperatura"),
         ("Kakšen dan\nnas čaka?", "najvišja napovedana temperatura"),
         ("Vremenski\npregled", "najvišja napovedana temperatura"),
         ("Danes pri\nnas", "najvišja napovedana temperatura"),

@@ -98,7 +98,7 @@ CFG = {
     ],
     "links": [("/vreme-recica-ob-savinji/", "Vreme Rečica ob Savinji →"), ("/biovreme/", "Biovreme →"),
               ("/vreme-za-kolesarje/", "Vreme za kolesarje →"), ("https://www.arso.gov.si/", "ARSO")],
-    "desc": lambda lvl: f"Sprehod s psom danes: {lvl}. Vročina, asfalt, mraz, dež in nevihte za 5 dni ter najboljši čas za sprehod v Rečici ob Savinji.",
+    "desc": lambda lvl: f"Sprehod s psom danes: {lvl}. Vročina, asfalt, mraz, dež in nevihte za 5 dni ter najboljši čas za sprehod na Rečici ob Savinji.",
 }
 
 if __name__ == "__main__":

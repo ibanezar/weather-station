@@ -411,7 +411,7 @@ def build_article(D):
     sec6.append(f'<div><script type="application/json" id="dez-data">{data_json}</script>{CSS}{JS}</div>')
 
     return {
-        "title": "Dež 8.–10. oktobra: koliko ga bo padlo v Rečici?",
+        "title": "Dež 8.–10. oktobra: koliko ga bo padlo na Rečici?",
         "meta_description": (f"Po {dry['days']} suhih dneh dež: mediana ansambla {num(p50)} mm do {short(d3)} "
                              f"(P10–P90 {num(ev['p10'])}–{num(ev['p90'])} mm), ARSO {num(arso)} mm. Interaktivni grafi in primerjava s postajo."),
         "tags": ["napoved", "padavine", "oktober", "2026", "analiza"],

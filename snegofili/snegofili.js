@@ -119,7 +119,7 @@
     return out.slice(0, o.top || 3);
   }
 
-  /* ročna meritev snega v Rečici (data/snegofili-recica.json; vnese jo lastnik postaje, postaja snega ne meri) */
+  /* ročna meritev snega na Rečici (data/snegofili-recica.json; vnese jo lastnik postaje, postaja snega ne meri) */
   var RECICA_STALE_H = 72, RECICA_HIDE_D = 30;
   function recicaState(list, nowMs) {
     var best = null;
@@ -1111,7 +1111,7 @@
   layout();
   particles();
   bindCams();
-  /* tile in oznaka na karti: ročna meritev v Rečici (ob napaki ali brez meritve ostane skrito, nikoli izmišljena vrednost) */
+  /* tile in oznaka na karti: ročna meritev na Rečici (ob napaki ali brez meritve ostane skrito, nikoli izmišljena vrednost) */
   /* lata za ročno meritev in kazalnik svežine (3 pike = 3 dni veljavnosti; po 72 h je meritev označena kot stara) */
   function recGauge(st) {
     var host = document.getElementById('sg-st-rec-g'); if (!host) return;

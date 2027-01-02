@@ -1,9 +1,9 @@
 16 noči pod 5 °C, temperature pod ničlo pa še ni bilo
 
-META OPIS: Do 20. oktobra je bilo v Rečici 16 noči pod 5 °C, a temperatura zraka še ni padla do ničle. Model MTR za petek napoveduje 0,1 °C. Podatki šestih jeseni.
+META OPIS: Do 20. oktobra je bilo na Rečici 16 noči pod 5 °C, a temperatura zraka še ni padla do ničle. Model MTR za petek napoveduje 0,1 °C. Podatki šestih jeseni.
 
 UVOD
-Od 1. septembra do 20. oktobra je postaja v Rečici 16-krat izmerila manj kot 5 °C. V nobeni od prejšnjih šestih jeseni v istem obdobju ni bilo toliko hladnih noči. A temperatura zraka ni niti enkrat padla do ničle: najbližje ji je bila 4. oktobra, ko je postaja izmerila 1,7 °C. Prva noč s temperaturo zraka 0 °C ali manj torej še ni nastopila. Napoved modela MTR za petkovo jutro pa kaže 0,1 °C.
+Od 1. septembra do 20. oktobra je postaja na Rečici 16-krat izmerila manj kot 5 °C. V nobeni od prejšnjih šestih jeseni v istem obdobju ni bilo toliko hladnih noči. A temperatura zraka ni niti enkrat padla do ničle: najbližje ji je bila 4. oktobra, ko je postaja izmerila 1,7 °C. Prva noč s temperaturo zraka 0 °C ali manj torej še ni nastopila. Napoved modela MTR za petkovo jutro pa kaže 0,1 °C.
 
 01 — NOČI -- Šestnajst hladnih noči, nobene ničle
 
@@ -81,7 +81,7 @@ Spremljajte razmere v živo: trenutno meritev najdete na naslovni strani.
 
 Šest let je malo. Postaja meri od novembra 2019, zato so primerjave omejene na jeseni med letoma 2020 in 2025. Razlike med posameznimi leti same po sebi še ne pomenijo dolgoročnega trenda.
 
-Ena postaja, ena lokacija. Postaja stoji na dnu doline v Rečici ob Savinji. Na travi, v mrazišču ali na višjih legah je lahko hladneje.
+Ena postaja, ena lokacija. Postaja stoji na dnu doline na Rečici ob Savinji. Na travi, v mrazišču ali na višjih legah je lahko hladneje.
 
 Napoved ni meritev. Podatki o napovedi so z dne 21. oktobra, ko je bil izračun MTR pripravljen. Do petka se lahko napoved še spremeni. MTR je poskusni model, Open-Meteo in WeatherNext 2 pa sta tuja vira napovedi. Nobeden od teh podatkov ni uradno vremensko opozorilo. Za uradna opozorila spremljajte ARSO.
 

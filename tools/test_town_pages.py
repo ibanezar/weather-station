@@ -172,7 +172,7 @@ z = TB.build_sum(_omh(wet=_w), "v Nazarjah", _omh(hi=7.5), n10)
 check("povzetek: danes, ponoči, jutri", all(x in z for x in ("Danes</strong> do večera bo do 6 °C", "ohladi na −1 °C",
       "najtopleje okrog 14. ure, 6 °C")), z)
 check("povzetek: okno padavin", "padavine med 15. in 18. uro, skupaj 3,0 mm" in z and "snega" not in z, z)
-check("povzetek: razlika do Rečice", "za 1,5 °C nižja kot v Rečici" in z, z)
+check("povzetek: razlika do Rečice", "za 1,5 °C nižja kot na Rečici" in z, z)
 check("povzetek: naslednji dnevi", "najtopleje bo v ponedeljek (12 °C)" in z and "najhladneje pa v ponedeljek (−6 °C)" in z, z)
 check("povzetek: napoved, ne meritev", "ne meritev" in z and "22. decembra ob 10.05" in z)
 check("povzetek: sneg", "približno 3 cm snega" in TB.build_sum(_omh(wet=_w, snow=1.0), "v Lučah", None, n10))
@@ -216,7 +216,7 @@ def _omv():
 
 OBS = {"obsTimeLocal": "2026-12-22 10:05:12", "humidity": 88, "metric": {"temp": -1.6, "dewpt": -3.0, "windSpeed": 2, "windGust": 5, "pressure": 1019.2}}
 iz = KO.napolni_izmerjeno(_vrh(), OBS, 0.4)
-check("vrh: izmerjeno, z razdaljo in uro", KO.stanje_vrha(iz)[2] == "izmerjeno" and "−1,6" in iz and "izmerjeno v Rečici, 3 km stran" in iz and "22. 12. ob 10.05" in iz)
+check("vrh: izmerjeno, z razdaljo in uro", KO.stanje_vrha(iz)[2] == "izmerjeno" and "−1,6" in iz and "izmerjeno na Rečici, 3 km stran" in iz and "22. 12. ob 10.05" in iz)
 check("vrh: ob mrazu dežemer ne obljublja snega", "snega dežemer skoraj ne zazna" in iz)
 oba = KO.napolni_model(iz, _omv(), n10)
 check("vrh: napoved izmerjene številke in ploščic ne prepiše", KO.stanje_vrha(oba)[2] == "izmerjeno" and "Padlo danes" in oba and "napoved za cel dan" not in oba)

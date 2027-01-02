@@ -24,7 +24,7 @@ Pisano po `docs/slog-pisanja.md` (razdelek 7): uvod s številko, kratki stavki, 
 
 🌠 Nocoj imajo Ursidi vrh: po IMO ob 23.00 po našem času, do 10 utrinkov na uro ob idealnem nebu. Letos jih zasenči luna, ki je 98 % osvetljena.
 
-Ob 23.00 je luna 70° visoko, radiant pa le 35°. Ob 5.00 je luna že nizko (19°), radiant pa višje (54°). V Rečici jo po izračunu hrib zakrije okoli 5.38, astronomska zora je ob 5.52. Po izračunu je zato ugodnejše jutro kot večer.
+Ob 23.00 je luna 70° visoko, radiant pa le 35°. Ob 5.00 je luna že nizko (19°), radiant pa višje (54°). Na Rečici jo po izračunu hrib zakrije okoli 5.38, astronomska zora je ob 5.52. Po izračunu je zato ugodnejše jutro kot večer.
 
 V članku je animacija cele noči in izračun po urah.
 
@@ -44,7 +44,7 @@ Vrstni red: kartica 1, 2, 3.
 
 1️⃣ Luna je 98 % osvetljena, ob vrhu roja 70° visoko.
 2️⃣ Ob 5.00 je luna le 19° visoko, radiant pa 54°.
-3️⃣ V Rečici hrib zakrije luno ob 5.38, astronomska zora je ob 5.52: 14 minut temnega neba brez lune.
+3️⃣ Na Rečici hrib zakrije luno ob 5.38, astronomska zora je ob 5.52: 14 minut temnega neba brez lune.
 
 Zato je po izračunu ugodnejše jutro kot večer. Gledajte proti severu, v smeri Malega voza.
 
@@ -58,7 +58,7 @@ Kdaj boste pogledali vi?
 Nadomestno besedilo (alt) za kartice:
 1. Graf višine lune in radianta čez noč 22. na 23. december; luna je najvišje ob 23.00, radiant se čez noč dviguje.
 2. Primerjava ob 23.00 in 5.00: radiant 35° in 54°, luna 70° in 19°, idealno 6 in 8 utrinkov na uro.
-3. Časovnica noči: astronomska noč do 5.52, luna nad ravnim obzorjem do 7.20, v Rečici do 5.38; 14 minut temnega neba brez lune.
+3. Časovnica noči: astronomska noč do 5.52, luna nad ravnim obzorjem do 7.20, na Rečici do 5.38; 14 minut temnega neba brez lune.
 
 ## Objava 3: podpis za video v zgodbi ali na IG
 

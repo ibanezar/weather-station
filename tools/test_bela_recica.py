@@ -100,7 +100,7 @@ series = B.fan(synth())
 check("pas temperature: urne točke", len(series) == 240 and all(len(s) == 4 for s in series))
 today = datetime.date(2026, 12, 21)
 pg = B.page(B.build_forecast_body([("Rečica ob Savinji", res), ("Velenje", res)], series, rows, YEAR, today),
-            "Bel božič v Rečici? Verjetnost snega 2026", "Opis.", today)
+            "Bel božič na Rečici? Verjetnost snega 2026", "Opis.", today)
 body = pg.split("</head>")[1]
 check("stran: ni NaN/None", not re.search(r"\bNone\b|\bnan\b|\bNaN\b", body))
 check("stran: obroč, 3 kartice, pas, tabela krajev, zgodovina",
@@ -108,10 +108,10 @@ check("stran: obroč, 3 kartice, pas, tabela krajev, zgodovina",
 check("stran: opozorilo, da ni uradna napoved, in navedba ARSO", "ne uradna napoved" in body and "Agencija Republike Slovenije za okolje" in body)
 check("stran: modelske snežne odeje (degree-day) ne uporablja", "winter-snowpack" not in open(B.__file__).read().split('"""')[2])
 check("stran: brez notranjih meritev", not re.search(r"indoor|tempinf|notranj", body, re.I))
-arch = B.page(B.build_archive_body(rows, datetime.date(2027, 3, 1)), "Bel božič v Rečici: zgodovina snega na božič", "Opis.", datetime.date(2027, 3, 1))
+arch = B.page(B.build_archive_body(rows, datetime.date(2027, 3, 1)), "Bel božič na Rečici: zgodovina snega na božič", "Opis.", datetime.date(2027, 3, 1))
 check("arhiv: pove, kdaj se pojavi napoved, in nima API podatkov", "14. decembra" in arch and "br-ring" not in arch.split("</head>")[1])
 check("naslov ≤ 60, opis ≤ 160",
-      len("Bel božič v Rečici? Verjetnost snega 2026") <= 60 and len("Bel božič v Rečici: zgodovina snega na božič") <= 60)
+      len("Bel božič na Rečici? Verjetnost snega 2026") <= 60 and len("Bel božič na Rečici: zgodovina snega na božič") <= 60)
 check("okno napovedi: 14.–26. december", B.WINDOW == (14, 26))
 
 # ── napoved v članku ──

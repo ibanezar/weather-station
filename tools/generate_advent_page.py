@@ -94,7 +94,7 @@ def main():
     n_years = round((last - first).days / 365.25)
     js_ver = hashlib.md5(open(JS_PATH, "rb").read()).hexdigest()[:8]
     title = "Adventni koledar doline: 24 vrat z vremenom"
-    desc = "24 vrat do božiča: vsaka odpre eno izmerjeno dejstvo s postaje v Rečici ob Savinji za ta dan decembra (najhladnejša noč, rekordi, zmrzal)."
+    desc = "24 vrat do božiča: vsaka odpre eno izmerjeno dejstvo s postaje na Rečici ob Savinji za ta dan decembra (najhladnejša noč, rekordi, zmrzal)."
     assert len(title) <= 60 and len(desc) <= 160
     blob = json.dumps(doors, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     fq = faq(n_years)
@@ -103,7 +103,7 @@ def main():
     body = f'''{seo.crumbs_html([("Meteorec", "/"), ("Adventni koledar", None)])}
   <h1 class="page-title">Adventni koledar doline</h1>
   <p class="post-meta">24 vrat · izmerjeni podatki postaje IREICA1 · {n_years} let</p>
-  <p class="archive-intro">Vsak dan decembra odpre ena vrata: izmerjeno dejstvo za ta datum v Rečici ob Savinji. To so pretekla leta, ne napoved.</p>
+  <p class="archive-intro">Vsak dan decembra odpre ena vrata: izmerjeno dejstvo za ta datum na Rečici ob Savinji. To so pretekla leta, ne napoved.</p>
   <style>
   .adv{{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.2rem,1fr));gap:.6rem;margin:1rem 0;padding:0;list-style:none}}
   .adv button{{width:100%;aspect-ratio:1;min-height:44px;border-radius:14px;border:1px solid var(--card-border,var(--border));background:var(--card-bg);color:var(--text);font-size:1.4rem;font-weight:700;cursor:pointer}}
@@ -117,7 +117,7 @@ def main():
   <noscript><p class="archive-intro">Koledar potrebuje JavaScript.</p></noscript>
   <p class="vs-note">Vir: postaja IREICA1, Rečica ob Savinji (366 m), zunanji senzor, {first.day}. {first.month}. {first.year}–{last.day}. {last.month}. {last.year}. Za datum se upošteva le leto z meritvijo; najmanj {MIN_YEARS} let.</p>
 {faq_html}
-  <a class="back-link" href="/">← Vreme v Rečici</a>
+  <a class="back-link" href="/">← Vreme na Rečici</a>
 <script type="application/json" id="adv-data">{blob}</script>
 <script src="{URL}advent.js?v={js_ver}" defer></script>'''
     schema = "\n".join([seo.webpage_schema(URL, title, desc, date_published="2026-11-18"),

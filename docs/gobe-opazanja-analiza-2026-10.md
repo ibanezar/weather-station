@@ -24,7 +24,7 @@ Vseh pet vnosov iz prvega vala je v oknu 8–16 dni, prvi pa je bil šele deseti
 
 ## Lisička, 1 vnos
 
-14. 10. v Rečici, 6 dni po dežju 8. 10. (9,9 mm). Zamik 4–14 dni to pokrije, okno je od 12. 10.
+14. 10. na Rečici, 6 dni po dežju 8. 10. (9,9 mm). Zamik 4–14 dni to pokrije, okno je od 12. 10.
 
 ## Ali bi signal `--use-observations` kaj spremenil?
 

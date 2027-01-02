@@ -471,7 +471,7 @@ def build_article(D, by_year):
         f"<li><strong>Tudi poleti je lahko veliko gob.</strong> Leta 2023 je bilo v tednu od 29. julija do 4. avgusta zabeleženih {y23[1]} opažanj, "
         f"kar je skoraj toliko kot oktobra, ko je bilo na vrhuncu {peak23} opažanj. V drugih letih je bil poletni vrh vsaj za tretjino nižji od "
         "oktobrskega. Iz teh podatkov ne morem ugotoviti, zakaj je bilo leto 2023 drugačno.</li>"
-        "<li><strong>Podatki veljajo za Slovenijo kot celoto.</strong> V Rečici ob Savinji in na višjih legah je lahko čas vrhunca drugačen.</li>"
+        "<li><strong>Podatki veljajo za Slovenijo kot celoto.</strong> Na Rečici ob Savinji in na višjih legah je lahko čas vrhunca drugačen.</li>"
         "<li><strong>Opazovalci niso isto kot gobarji.</strong> Gobe fotografirajo deloma drugi ljudje kot tisti, ki jih nabirajo. Na število opažanj vplivata "
         "tudi to, kdaj imajo ljudje čas, in vreme.</li>"
         "<li><strong>Opažanja se objavljajo z zamikom.</strong> Zato je število opažanj v zadnjem tednu praviloma podcenjeno.</li>"

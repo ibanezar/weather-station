@@ -9,7 +9,7 @@ tools/generate_sonce_ursidi_cards.py -- kartice 1080×1350 za FB/IG objavi član
   Ursidi (blog/ursidi-luna-radiant-1222.html, 22. 12. 2026)
     1 vrh     -- višina lune in radianta čez noč, vrh ob 23.00 in ura pred zoro
     2 primerjava -- 23.00 proti 5.00 (radiant, luna, idealna frekvenca)
-    3 temno   -- koliko neba je brez lune: ravno obzorje proti hribu v Rečici
+    3 temno   -- koliko neba je brez lune: ravno obzorje proti hribu na Rečici
 
 Vse številke so iz ISTEGA izračuna kot članka (generate_*_post.build_article se zažene, zato veljajo iste varovalke).
 Izračun ob jasnem nebu, ne meritev. Notranjih meritev ne uporablja. Na FB/IG ne objavlja.
@@ -107,7 +107,7 @@ def s1(S):
     header(img, d, "sonce v dolini, 21. december", thumb=False)
     badge(d, "IZRAČUN ZA JASNO NEBO", SUN, (40, 28, 0))
     head(d, "Koledar obljublja več,", "dolina da manj.", SUN, nb(sa.dur(rec["min"])),
-         "sonca v Rečici na najkrajši dan v letu", f"Po koledarju bi ga bilo {nb(sa.dur(D['flatMin']))} (ravno obzorje)")
+         "sonca na Rečici na najkrajši dan v letu", f"Po koledarju bi ga bilo {nb(sa.dur(D['flatMin']))} (ravno obzorje)")
     y0, y1 = 790, 1190
     panel(d, y0, y1)
     items = [("Koledar", D["flatMin"], GREY, None)] + [(r["n"], r["min"], SUN if r["n"] == "Rečica" else (200, 150, 40), r) for r in rows]
@@ -132,7 +132,7 @@ def s2(S):
     header(img, d, "sonce v dolini, 21. december", thumb=False)
     badge(d, "IZRAČUN ZA JASNO NEBO", SUN, (40, 28, 0))
     head(d, "Kdaj sonce", "pride do vas?", SUN, f"{hm(rec['first'])}–{hm(rec['last'])}",
-         "prvi in zadnji žarek v Rečici", f"V Lučah le {hm(luc['first'])}–{hm(luc['last'])}, v Solčavi sonca ni", big_size=150)
+         "prvi in zadnji žarek na Rečici", f"V Lučah le {hm(luc['first'])}–{hm(luc['last'])}, v Solčavi sonca ni", big_size=150)
     y0, y1 = 790, 1190
     panel(d, y0, y1)
     t0, t1 = 7 * 60, 16 * 60 + 30
@@ -233,7 +233,7 @@ def u1(S):
     d.text((gx0 + 10, y0 + 20), "višina nad obzorjem (°)", font=font(R, 22), fill=MUTED)
     d.text((gx0 + 24, gy1 - 78), "luna", font=font(B, 26), fill=MOON)
     d.text((gx0 + 24, gy1 - 44), "radiant", font=font(B, 26), fill=ORG)
-    footer(d, "Višina lune in radianta v Rečici, 18.00–8.00", "Ravno obzorje. Roj: IMO (ZHR 10, vrh 22. 12. ob 22 h UT).")
+    footer(d, "Višina lune in radianta na Rečici, 18.00–8.00", "Ravno obzorje. Roj: IMO (ZHR 10, vrh 22. 12. ob 22 h UT).")
     return img
 
 
@@ -272,7 +272,7 @@ def u3(S):
     img, d = canvas()
     header(img, d, "Ursidi, noč 22. → 23. december", thumb=False)
     badge(d, "IZRAČUN, NE MERITEV", ORG, (40, 20, 0))
-    head(d, "Temnega neba brez", "lune skoraj ni.", ORG, f"{dark_hills}{NB}min", "astronomske noči brez lune v Rečici",
+    head(d, "Temnega neba brez", "lune skoraj ni.", ORG, f"{dark_hills}{NB}min", "astronomske noči brez lune na Rečici",
          f"Hrib zakrije luno ob {hidden}, astronomska zora je ob {dawn}")
     y0, y1 = 790, 1190
     panel(d, y0, y1)
@@ -281,7 +281,7 @@ def u3(S):
     moon_up = [(a * D["step"], b * D["step"]) for a, b in ne.segments(np.array(D["moonAlt"]) > ne.RISE_DEG)]
     dark = [(a, b) for a, b in D["dark"]]
     rows = [("Astronomska noč", dark, NIGHT), ("Luna, ravno obzorje", moon_up, MOON),
-            ("Luna v Rečici", [(a, min(b, X_["hidden_from"])) for a, b in moon_up if a < X_["hidden_from"]], MOON)]
+            ("Luna na Rečici", [(a, min(b, X_["hidden_from"])) for a, b in moon_up if a < X_["hidden_from"]], MOON)]
     for m in (0, 120, 240, 360, 480, 600, 720, 840):
         t = hm(18 * 60 + m)
         d.line((X(m), gy0 - 12, X(m), gy0 + 3 * 80 - 10), fill=LINE, width=1)
@@ -294,7 +294,7 @@ def u3(S):
     a, b = X_["hidden_from"], D["dark"][-1][1]
     d.rounded_rectangle((X(a), gy0 - 6, X(b), gy0 + 3 * 80 - 16), radius=8, outline=ORG, width=4)
     d.text((X(a) - 150, gy0 + 3 * 80 + 40), f"{dark_hills}{NB}min", font=font(B, 30), fill=ORG)
-    footer(d, "Astronomska noč (sonce pod −18°) in luna nad obzorjem", "Obzorje v Rečici iz modela terena (Copernicus DEM, vključuje gozd).")
+    footer(d, "Astronomska noč (sonce pod −18°) in luna nad obzorjem", "Obzorje na Rečici iz modela terena (Copernicus DEM, vključuje gozd).")
     return img
 
 

@@ -10,7 +10,7 @@ Za vsak (ciljni dan, vodilni čas) vzame najzgodnejšo izdajo v svojem razredu (
 ker je model učen na napovedi izpred N dni (previous_dayN), ne na napovedi tik pred dogodkom.
 
 Preverjata se DVE napovedi (data/sneg-verification.json):
-  leads -- p_proxy (»mokri hladni dan« v Rečici): resnica je postaja IREICA1.
+  leads -- p_proxy (»mokri hladni dan« na Rečici): resnica je postaja IREICA1.
   snow  -- p_snow (od v0.6: nov sneg >= 1 cm na ARSO postaji Gornji Grad): resnica so serije data/arso-sneg-postaje/daily-1748.json, ki jih
            osvežuje tools/refresh_arso_sneg.py (arhiv zaostaja nekaj dni, zato se preverjajo samo dnevi, ki jih arhiv že ima). Vrstice
            dnevnika izdaj pred v0.6 se preskočijo: p_snow takrat ni imel tega pomena.

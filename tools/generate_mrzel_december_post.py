@@ -531,7 +531,7 @@ def build_article(H, S):
         d = datetime.date.fromisoformat(date_str)
         return f"{_DAN_IM[d.weekday()].capitalize()}, {d.day}. {d.month}."
 
-    lead = (f"V prvih petih dneh decembra je postaja v Rečici izmerila povprečno temperaturo <strong>{temp(a26)}</strong>. "
+    lead = (f"V prvih petih dneh decembra je postaja na Rečici izmerila povprečno temperaturo <strong>{temp(a26)}</strong>. "
             "To je najhladnejši začetek decembra, odkar postaja meri (od novembra 2019). "
             f"V enakem obdobju prejšnjih sedmih let je bila povprečna temperatura {num(mean_prev)} °C. "
             f"Najnižja temperatura je bila izmerjena v sredo, 2. decembra, in sicer <strong>{temp(low('2026-12-02'))}</strong>. "
@@ -556,7 +556,7 @@ def build_article(H, S):
         "Običajno bi na takšni višinski razliki pričakovali približno 6 °C nižjo temperaturo. To kaže na temperaturno inverzijo, vendar so postaje med seboj oddaljene približno 30 km, zato ne gre za natančno meritev inverzije.",
         f"Na Črnivcu (903 m) danes inverzije ni bilo. DRSI je tam izmeril najnižjo temperaturo {temp(cr['tmin_c'])} in najvišjo {temp(cr['tmax_c'])}, medtem ko je bilo v Gornjem Gradu (428 m) med {num(gg['tmin_c'])} in {temp(gg['tmax_c'])}. "
         "Vir: ARSO, DRSI.",
-        f"<strong>Snežna odeja:</strong> Po moji ročni meritvi je v Rečici 1. decembra ob 7.00 ležalo {snow_r['2026-12-01']} cm snega. Od takrat meritve še nisem posodobil. "
+        f"<strong>Snežna odeja:</strong> Po moji ročni meritvi je na Rečici 1. decembra ob 7.00 ležalo {snow_r['2026-12-01']} cm snega. Od takrat meritve še nisem posodobil. "
         f"Po podatkih ARSO se je snežna odeja v Radegundi med 3. in 6. decembrom zmanjšala z {num(r3['radegunda']['snow_cm'], 0)} na {num(r6['radegunda']['snow_cm'], 0)} cm, v Logarski dolini pa je ostala med "
         f"{num(r3['logarska']['snow_cm'], 0)} in {num(r6['logarska']['snow_cm'], 0)} cm. Mraz torej sneg še ohranja, vendar se snežna odeja počasi zmanjšuje.",
     ]
@@ -624,7 +624,7 @@ def build_article(H, S):
         f"Petega decembra je znašala {num(u_now, 1)} m/s, model GFS pa do 16. decembra napoveduje povečanje na {num(fcs['2026-12-16'], 1)} m/s. Nenadne stratosferske otoplitve (SSW) v napovedi ni.",
         "Iz teh podatkov ne bi sklepal, da nas čaka dolgotrajen mraz vse do božiča. Prav tako ni jasnega signala za dolgotrajno otoplitev. "
         "Po splošnem pravilu pozitivna AO in NAO ter močan polarni vrtinec pomenijo močnejši zahodni zračni tok in pogosto milejše, vlažnejše vreme, negativna AO pa je povezana z večjo možnostjo prodorov hladnega zraka proti jugu. "
-        "Za dolino v Rečici teh povezav nismo posebej preverjali, ansambel pa se po 13. decembru močno razhaja. Zato naj vam ti kazalniki služijo kot širši namig, ne kot konkretna napoved za našo dolino.",
+        "Za dolino na Rečici teh povezav nismo posebej preverjali, ansambel pa se po 13. decembru močno razhaja. Zato naj vam ti kazalniki služijo kot širši namig, ne kot konkretna napoved za našo dolino.",
     ]
 
     p5 = [
@@ -660,7 +660,7 @@ def build_article(H, S):
     ]
     title = "Mrzel začetek decembra in obeti za naslednji teden"
     assert len(title) <= 60, len(title)
-    desc = (f"Prvih pet dni decembra je bilo v Rečici najhladnejših od leta 2019: povprečno {num(a26)} °C, najnižja {num(low('2026-12-02'))} °C. "
+    desc = (f"Prvih pet dni decembra je bilo na Rečici najhladnejših od leta 2019: povprečno {num(a26)} °C, najnižja {num(low('2026-12-02'))} °C. "
             "Kaj za naslednji teden kažejo ansambli?")
     assert len(desc) <= 160, len(desc)
     sections = [
@@ -682,7 +682,7 @@ def build_article(H, S):
         "tags": ["mraz", "december", "zmrzal", "napoved", "podatki"],
         "section_label": "Podatkovna analiza", "og_photo": "night-fog-valley", "og_accent_hex": "#22d3ee",
         "lead": lead, "sections": sections, "callout": None,
-        "sources_note": ("Viri: postaja IREICA1 (najnižja, najvišja in povprečna dnevna temperatura ter zračni tlak od 7. 11. 2019 do 5. 12. 2026; potek meritev 6. 12. do 20. ure, samo zunanji senzor; ročna meritev snega v Rečici); "
+        "sources_note": ("Viri: postaja IREICA1 (najnižja, najvišja in povprečna dnevna temperatura ter zračni tlak od 7. 11. 2019 do 5. 12. 2026; potek meritev 6. 12. do 20. ure, samo zunanji senzor; ročna meritev snega na Rečici); "
                          "model MTR (živa napoved, izdana 6. 12. 2026); Open-Meteo (napoved in ansambli ECMWF ENS, GEFS in ICON-EPS, zajem 6. 12.); Google WeatherNext 2 (prek Open-Meteo); "
                          "ARSO (višina snežne odeje in temperatura na postajah Krvavec, Rogla, Radegunda in Logarska dolina, 3. in 6. 12.); DRSI (ceste.si: Črnivec in Gornji Grad, 6. 12. 2026); "
                          "NOAA CPC in GEFS (AO, NAO); NOAA GFS (zonalni veter na 10 hPa pri 60° severne zemljepisne širine); izračuni za zimo (inverzija, poledica, žled) po Open-Meteo."),

@@ -229,7 +229,7 @@ ARTICLES = [
     },
     {
         'slug': 'prva-tropska-noc-recica-julij-2026',
-        'title': 'Prva tropska noč\nv Rečici?',
+        'title': 'Prva tropska noč\nna Rečici?',
         'subtitle': '26,0 °C ob 23.20 · IREICA1',
         'section': 'Analize',
         'accent': (245, 158, 11),

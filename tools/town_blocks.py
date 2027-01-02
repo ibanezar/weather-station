@@ -68,7 +68,7 @@ def replace_block(html, start, end, block):
 # ── Zadnjih 24 ur (meritev) ─────────────────────────────────────────────────
 
 def _heading24(town):
-    where = "v Rečici ob Savinji" if town is None else "na najbližji postaji"
+    where = "na Rečici ob Savinji" if town is None else "na najbližji postaji"
     return f'  <h2 id="zadnjih-24-ur">Izmerjeno {where} v zadnjih 24 urah</h2>'
 
 
@@ -140,7 +140,7 @@ def _chart_24h(rows):
 
 
 def build_24h(data, town=None, where=None):
-    """`town` = kraj v mestniku, `where` = lega postaje glede na kraj; oboje None v Rečici."""
+    """`town` = kraj v mestniku, `where` = lega postaje glede na kraj; oboje None na Rečici."""
     rows = data["rows"]
     hi, lo = max(rows, key=lambda r: r["hi"]), min(rows, key=lambda r: r["lo"])
     gusts = [r for r in rows if r["gust"] is not None]
@@ -163,7 +163,7 @@ def build_24h(data, town=None, where=None):
     if len(rows) < 24:
         s.append(f"Izmerjenih je {len(rows)} od 24 ur.")
     if town:
-        s.append(f"Meritve so s postaje IREICA1 v Rečici ob Savinji ({where}); v {town} "
+        s.append(f"Meritve so s postaje IREICA1 na Rečici ob Savinji ({where}); v {town} "
                  f"meritev nimamo.")
     text = " ".join(x for x in s if x)
 
@@ -372,8 +372,8 @@ def build_sum(om, kraj, base, now):
     ref = _hours(base, morning, end) if base else []
     if len(ref) == len(tom):
         d = warm["t"] - max(r["t"] for r in ref)
-        p[-1] += (" Najvišja temperatura bo podobna kot v Rečici ob Savinji." if abs(d) < 0.5 else
-                  f" Najvišja temperatura bo za {_num(abs(d))} °C {'višja' if d > 0 else 'nižja'} kot v Rečici ob Savinji.")
+        p[-1] += (" Najvišja temperatura bo podobna kot na Rečici ob Savinji." if abs(d) < 0.5 else
+                  f" Najvišja temperatura bo za {_num(abs(d))} °C {'višja' if d > 0 else 'nižja'} kot na Rečici ob Savinji.")
 
     dd = om["daily"]
     rest = [(datetime.fromisoformat(t), hi, lo, pr) for t, hi, lo, pr in

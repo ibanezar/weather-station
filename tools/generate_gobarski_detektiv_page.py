@@ -53,7 +53,7 @@ FAQ = [
      "in so poenostavljene: prave gobe se med seboj razlikujejo bolj kot risbe."),
     ("Ali igra uporablja podatke postaje?",
      "Samo za kartico z vremenom: na začetku in koncu igre pokaže zadnjih sedem dni z zunanjega senzorja "
-     "postaje IREICA1 v Rečici ob Savinji (najnižja in najvišja temperatura, padavine). Zgodbe v primerih so "
+     "postaje IREICA1 na Rečici ob Savinji (najnižja in najvišja temperatura, padavine). Zgodbe v primerih so "
      "izmišljene in niso vezane na te meritve. Če podatka ni, kartice ni."),
 ]
 

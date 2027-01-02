@@ -44,7 +44,7 @@ FAQ = [
      "Razlika tlaka med Azorskim anticiklonom in Islandskim ciklonom. Pozitiven NAO pomeni močan zahodnik čez "
      "Atlantik, mile in vlažne zime v severozahodni Evropi. Negativen NAO pomeni šibek zahodnik, blokade in "
      "pogosteje hladne zime v srednji in severni Evropi. Za Slovenijo je učinek šibkejši kot za Britanijo."),
-    ("Ali indeksa napovesta, kakšno bo vreme v Rečici?",
+    ("Ali indeksa napovesta, kakšno bo vreme na Rečici?",
      "Ne. To sta kazalnika velikih tokov čez celotno severno poloblo. Njuna vrednost lahko skoči za več enot v nekaj "
      "dneh, napoved za Rečico pa ostane odvisna od lokalnega vremena. Za to je /primerjava-modelov/ in poskusni "
      "model MTR. Indeksa sta dopolnilo za razumevanje sezone."),

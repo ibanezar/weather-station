@@ -3,7 +3,7 @@ Jug je dolino v eni uri ogrel z –1 na 6 °C
 META OPIS: Z –1,2 na 6,3 °C v eni uri in sunki do 51,5 km/h: kako je južni veter prepihal dolino in kaj so napovedali vremenski modeli.
 
 UVOD
-V Rečici je bilo v nedeljo v urnem zapisu od 12.00 do 13.00 najprej –1,2 °C, nato pa 6,3 °C. Razlika med najnižjo in najvišjo vrednostjo je torej znašala 7,5 °C. Ob tem je zapihal južni do jugozahodni veter s sunki do 51,5 km/h. To je precejšen preobrat v dolini, kjer povprečna dnevna hitrost vetra decembra znaša le 1,6 km/h. Najvišjo temperaturo dneva je z odstopanjem največ 1 °C napovedalo pet od enajstih virov, jutranjega minimuma –6,7 °C pa ni zadel nobeden.
+Na Rečici je bilo v nedeljo v urnem zapisu od 12.00 do 13.00 najprej –1,2 °C, nato pa 6,3 °C. Razlika med najnižjo in najvišjo vrednostjo je torej znašala 7,5 °C. Ob tem je zapihal južni do jugozahodni veter s sunki do 51,5 km/h. To je precejšen preobrat v dolini, kjer povprečna dnevna hitrost vetra decembra znaša le 1,6 km/h. Najvišjo temperaturo dneva je z odstopanjem največ 1 °C napovedalo pet od enajstih virov, jutranjega minimuma –6,7 °C pa ni zadel nobeden.
 
 01 — ODGOVOR -- Toplejši zrak z juga je izpodrinil mrzlega
 
@@ -43,7 +43,7 @@ padec zračnega tlaka od polnoči (1019,3 hPa) do 18.29 (1013,3 hPa).
 
 Urno povprečje temperature Povprečni veter v uri Najmočnejši sunek v uri
 
-Temperatura in veter v Rečici, 11.–13. december
+Temperatura in veter na Rečici, 11.–13. december
 
 Meritve postaje IREICA1. Urni zapis z oznako XX.00 predstavlja obdobje od XX.00 do XX.59. Navpična črta prikazuje razpon temperature (od najnižje do najvišje vrednosti) v zapisu od 12.00 do 12.59 v nedeljo. Zadnji prikazani zapis zajema obdobje od 17.00 do 17.59.
 
@@ -107,9 +107,9 @@ Oblaki sami ne povedo, ali veter doseže tudi dno doline. Danes ga je, kot kaže
 
 07 — KAJ SLEDI -- Opozorilo, jutrišnja noč in naslednji teden
 
-Ob 18.29 je bilo v Rečici 6,2 °C. Veter je pihal s hitrostjo 6 km/h iz smeri 155°, sunki pa so dosegali 9,3 km/h. To so trenutne vrednosti, ne povprečja. Veter je torej do takrat že oslabel.
+Ob 18.29 je bilo na Rečici 6,2 °C. Veter je pihal s hitrostjo 6 km/h iz smeri 155°, sunki pa so dosegali 9,3 km/h. To so trenutne vrednosti, ne povprečja. Veter je torej do takrat že oslabel.
 
-ARSO je za nedeljo, 13. decembra, izdal rumeno opozorilo za veter, ki je veljalo od 17.00 do 19.59: »Pričakovati je močnejše sunke vetra.« Vir: Agencija Republike Slovenije za okolje, opozorilo izdano 13. decembra ob 9.27. Naš vir opozoril ne navaja območja, za katero opozorilo velja, zato ga ne morem neposredno povezati z razmerami v dolini. V Rečici so bili najmočnejši sunki izmerjeni med 12. in 17. uro.
+ARSO je za nedeljo, 13. decembra, izdal rumeno opozorilo za veter, ki je veljalo od 17.00 do 19.59: »Pričakovati je močnejše sunke vetra.« Vir: Agencija Republike Slovenije za okolje, opozorilo izdano 13. decembra ob 9.27. Naš vir opozoril ne navaja območja, za katero opozorilo velja, zato ga ne morem neposredno povezati z razmerami v dolini. Na Rečici so bili najmočnejši sunki izmerjeni med 12. in 17. uro.
 
 ARSO za Ljubno jutri napoveduje najvišjo dnevno temperaturo 5 °C in najnižjo nočno –4 °C. MTR napoveduje 7,1 °C in –2,5 °C, verjetnost zmrzali pa ocenjuje na 93 %. Današnja izkušnja opozarja, da se lahko ob umiritvi vetra in jasnem vremenu ponoči v dolino znova vrne mrzel zrak. Napovedi najnižje temperature so bile zadnji dve noči pretople.
 

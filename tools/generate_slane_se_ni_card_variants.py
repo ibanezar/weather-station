@@ -95,7 +95,7 @@ def v2(S):
     ns, fc = S["ns"], S["fc"]
     mn = S["min"]
     img, d = canvas()
-    header(img, d, "letošnja jesen v Rečici", thumb=False)
+    header(img, d, "letošnja jesen na Rečici", thumb=False)
     badge(d, "POSTAJA IREICA1")
     d.text((PAD, 268), "Do ničle je", font=font(B, 88), fill=WHITE)
     d.text((PAD, 364), "manjkalo 1,7 stopinje.", font=font(B, 80), fill=CYAN)

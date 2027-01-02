@@ -353,7 +353,7 @@ good2 = {**good, "embed": "https://webcams.windy.com/webcams/public/embed/player
 two = g.cam_info({"kamere": [good, good2]})
 check(len(two["ce"]) == 2 and two["ce"][1]["t"] == "Druga", "cam_info: več vdelav na točko")
 
-# ── ročna meritev snega v Rečici ──
+# ── ročna meritev snega na Rečici ──
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import snegofili_recica as rec
 from datetime import datetime as _dt, timedelta as _td, timezone as _tz
