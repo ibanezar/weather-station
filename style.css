@@ -4996,7 +4996,7 @@ main .subscribe-box .sub-desc{font-size:var(--fs-sm);line-height:1.5}
 @media(max-width:595px){.snow-card{min-height:24.7rem}}
 @media(max-width:545px){.snow-card{min-height:25.8rem}}
 @media(max-width:541px){.snow-card{min-height:28.3rem}}
-@media(max-width:458px){.snow-card{min-height:27.8rem}}
+@media(max-width:458px){.snow-card{min-height:28.2rem}}
 @media(max-width:446px){.snow-card{min-height:29.3rem}}
 @media(max-width:395px){.snow-card{min-height:30.5rem}}
 @media(max-width:380px){.snow-card{min-height:30.0rem}}

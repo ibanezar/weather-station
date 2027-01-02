@@ -8540,8 +8540,8 @@ async function fetchMosForecast(){
    ima v HTML rezerviran prostor (brez CLS); zunaj sezone ali brez podatkov se skrije — nikoli ne piše »ni snega«,
    če napovedi ni. Verjetnost se zaokroži na 5 %, pod 5 % piše »< 5 %«. */
 const SNOW_STALE_H=30;
-/* p je možnost MERLJIVEGA snega (>= 1 cm novega snega na postaji Gornji Grad), zato so pragovi nižji kot pri proksiju */
-function _snowLv(p){return p<.05?0:p<.15?1:p<.35?2:3;}
+/* p je možnost MERLJIVEGA snega (>= 1 cm novega snega na postaji Gornji Grad). Od v0.6 je ocena umerjena, zato so meje 5/35/65 % (prej 5/15/35, ker je model sneg podcenjeval) */
+function _snowLv(p){const r=Math.round(p*20)*5;return r<5?0:r<35?1:r<65?2:3;}   // po prikazanem odstotku, da se beseda in številka ujemata
 function _snowLevel(p){return ['malo verjetno','možno','verjetno','zelo verjetno'][_snowLv(p)];}
 function _snowPct(p){const r=Math.round(p*20)*5;return r>=100?'> 95\u00A0%':r<=0?'< 5\u00A0%':r+'\u00A0%';}
 function _snowDay(d){
