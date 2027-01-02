@@ -1179,7 +1179,7 @@
         datum: level.datum, cas: String(cas), verige: sim.verige ? '1' : '0',
         igralec: igralecId(), ime: beriIme()
       });
-      fetch(API + '/crnivec/igra/rezultat?' + qs.toString(), { method: 'POST' })
+      fetch(API + '/crnivec-api/igra/rezultat?' + qs.toString(), { method: 'POST' })
         .then(function (r) { if (r.ok) izrisiLestvico(); })
         .catch(function () {});
     } catch (e) { /* lestvica ni bistvena */ }
@@ -1188,7 +1188,7 @@
   function izrisiLestvico() {
     var body = el('cv-lb');
     if (!body) return;
-    fetch(API + '/crnivec/igra/lestvica', { cache: 'no-store' })
+    fetch(API + '/crnivec-api/igra/lestvica', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         var l = (j && j.lestvica) || [];
