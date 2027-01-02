@@ -39,9 +39,10 @@ import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODEL_PATH = os.path.join(ROOT, "model", "sneg-mos.json")
 ARCHIVE_PATH = os.path.join(ROOT, "data", "forecast-archive.csv")
+HOURLY_ARCHIVE_PATH = os.path.join(ROOT, "data", "sneg-hourly-archive.csv")
 HISTORY_PATH = os.path.join(ROOT, "history.json")
 
-MODEL_VERSION = "0.5"   # 0.5 (25. 11. 2026): krčenje iz preslikave na sneg, ne iz proksija (D+1/D+2 brez krčenja)
+MODEL_VERSION = "0.6"   # 0.6 (2. 1. 2027): sneg po jutranjem odčitku NASLEDNJEGA dne in delež modelov s padavinami v mrazu
 MODELS = ["best_match", "ecmwf_ifs025", "gfs_seamless", "icon_seamless"]
 MIN_MODELS = 3
 LEADS = (1, 2, 3, 4, 5)   # D+4/D+5: skill +0,12/+0,10, surov prag pod klimatologijo (eval_sneg.py)
@@ -58,16 +59,19 @@ MIN_TRAIN_EVENTS = 5
 # Višina je zapisana samo, kjer jo je mogoče preveriti v ARSO viru (observationAms_si_latest.xml): Gornji Grad 428 m, Radegunda 794 m.
 # Gornji Grad je glavna postaja: dolina, 9 km od Rečice (366 m), najbližja po višini.
 VALLEY_STATIONS = {
-    "1748": {"name": "Gornji Grad", "alt_m": 428},
-    "1749": {"name": "Luče", "alt_m": None},
-    "1747": {"name": "Radegunda", "alt_m": 794},
-    "1750": {"name": "Solčava", "alt_m": None},
+    "1748": {"name": "Gornji Grad", "alt_m": 428, "lat": 46.2987, "lon": 14.8063},
+    "1749": {"name": "Luče", "alt_m": None, "lat": 46.3561, "lon": 14.7467},      # središče kraja, ne lega dežemera
+    "1747": {"name": "Radegunda", "alt_m": 794, "lat": 46.3664, "lon": 14.9336},
+    "1750": {"name": "Solčava", "alt_m": None, "lat": 46.4194, "lon": 14.6936},   # središče kraja
 }
 OBS_PRIMARY = "1748"
 # Prejšnja izbira (v0.3): pet postaj brez znanih imen, izbranih po korelaciji padavin; ostaja samo za eval_snowfall_openmeteo.py.
 OBS_STATIONS_LEGACY = ("1651", "1652", "1801", "3002", "3152")
 OBS_DIR = os.path.join(ROOT, "data", "arso-sneg-postaje")
-OBS_NEW_SNOW_CM = 1.0     # »merljiv sneg«: nov sneg >= 1 cm ob jutranjem odčitku istega dne
+OBS_NEW_SNOW_CM = 1.0     # »merljiv sneg«: nov sneg >= 1 cm ob jutranjem odčitku NASLEDNJEGA dne (glej snow_after)
+COLD_MM = 1.5             # model »kaže sneg«: v oknu 7.00-7.00 vsaj toliko padavin pri T <= 2 °C
+AGREE_RIDGE = 1.0
+Z_CLIP = 7.0
 
 
 def season_year(d):
@@ -79,6 +83,17 @@ def season_year(d):
 def is_snow_day(precip_mm, tavg, prag=PRAG_T_AVG):
     """Proksi za sneg v dolini. Edino mesto, kjer je definiran."""
     return 1 if (precip_mm is not None and tavg is not None and precip_mm >= WET_MM and tavg <= prag) else 0
+
+
+def next_day(d):
+    return (dt.date.fromisoformat(d) + dt.timedelta(days=1)).isoformat()
+
+
+def snow_after(series, d):
+    """Novi sneg (cm), ki je padel od 7.00 dne d do 7.00 dne d+1. ARSO ga vodi pod datumom JUTRANJEGA ODČITKA, torej d+1:
+    padavine postaj se z IREICA1 ujemajo s korelacijo 0,75 za dan prej in 0,43 za isti dan (do v0.5 je bil uporabljen isti dan,
+    zato je sneg sobotnega večera štel k nedelji)."""
+    return series.get(next_day(d))
 
 
 # ---------------------------------------------------------------------------------------------- podatki
@@ -122,6 +137,31 @@ def load_archive(path=ARCHIVE_PATH):
     return by
 
 
+WINDOW_FIELDS = ("mm", "mm_cold1", "mm_cold2", "t_wet", "t_min", "snow_cm")
+READ_HOUR = 7
+
+
+def window_sums(times, temp, prec, snow):
+    """{dan: vsote v oknu jutranjega odčitka} -- dan d zajema ure od 7.00 dne d do 7.00 dne d+1 (žig T velja za T-1..T).
+    mm_cold1/2 = padavine v urah s temperaturo <= 1 / 2 °C, t_wet = temperatura, utežena s padavinami (suho: povprečje okna).
+    Okno z manj kot 20 urami se izpusti. Ista funkcija za arhiv in živo napoved."""
+    win = defaultdict(list)
+    for t, a, p, s in zip(times, temp, prec, snow):
+        if a is None or p is None:
+            continue
+        day = (dt.datetime.fromisoformat(t) - dt.timedelta(hours=READ_HOUR + 1)).date().isoformat()
+        win[day].append((a, p, s or 0.0))
+    out = {}
+    for day, h in win.items():
+        if len(h) < 20:
+            continue
+        mm = sum(p for _, p, _ in h)
+        out[day] = {"mm": mm, "mm_cold1": sum(p for a, p, _ in h if a <= 1), "mm_cold2": sum(p for a, p, _ in h if a <= 2),
+                    "t_wet": sum(a * p for a, p, _ in h) / mm if mm > 0 else sum(a for a, _, _ in h) / len(h),
+                    "t_min": min(a for a, _, _ in h), "snow_cm": sum(s for _, _, s in h)}
+    return out
+
+
 def day_features(models):
     """Značilke enega dne iz {model: (tmax, tmin, padavine)} ali None, kadar je modelov premalo.
     Ista funkcija za učenje in napoved -- dva prepisa bi se razšla (kot daily_features pri MTR)."""
@@ -146,7 +186,31 @@ def vector(f):
     return [1.0, f["tavg"], math.log1p(f["prec"]), f["tavg"] * f["wetfrac"]]
 
 
+def pair_vector(a, b):
+    """Značilke za sneg: dan d in dan d+1 (front zvečer se pozna šele v povprečju naslednjega dne)."""
+    l, m = math.log1p(a["prec"] + b["prec"]), (a["tavg"] + b["tavg"]) / 2
+    return [1.0, a["tavg"], b["tavg"], l, m * max(a["wetfrac"], b["wetfrac"]), m * l]
+
+
+def load_hourly(path=HOURLY_ARCHIVE_PATH):
+    """{(postaja, vodilni čas, dan): {model: okno}} iz arhiva napovedi (build_sneg_hourly_archive.py)."""
+    out = defaultdict(dict)
+    if os.path.exists(path):
+        with open(path, encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f):
+                out[r["station"], int(r["lead_days"]), r["valid_at"]][r["model"]] = {k: float(r[k]) for k in WINDOW_FIELDS}
+    return dict(out)
+
+
+def cold_models(windows):
+    """(koliko modelov kaže vsaj COLD_MM padavin v mrazu, koliko jih je) ali None, kadar jih je premalo."""
+    if not windows or len(windows) < MIN_MODELS:
+        return None
+    return sum(w["mm_cold2"] >= COLD_MM for w in windows.values()), len(windows)
+
+
 def samples_for(lead, truth, by):
+    nxt = by.get(lead + 1) or by[lead]
     out = []
     for d, models in sorted(by[lead].items()):
         if d not in truth or int(d[5:7]) not in SEASON:
@@ -155,6 +219,8 @@ def samples_for(lead, truth, by):
         if f is None:
             continue
         f.update(date=d, winter=season_year(d), y=truth[d][2], obs_t=truth[d][1])
+        f2 = day_features(nxt.get(next_day(d)) or {})
+        f["pair"] = pair_vector(f, f2) if f2 else None
         out.append(f)
     return out
 
@@ -226,19 +292,20 @@ def fit_obs_calibration(z, y, **_):
     return float(a), 1.0
 
 
-def obs_x(precip_mm, tavg):
-    """Vektor značilk za OPAZOVAN dan: isti `vector()` kot pri napovedi, delež mokrih modelov je 0 ali 1."""
-    return vector({"tavg": float(tavg), "prec": float(precip_mm), "wetfrac": 1.0 if precip_mm >= WET_MM else 0.0})
+def obs_x(day, nxt):
+    """Vektor značilk za OPAZOVANA dneva (padavine, T povp.): isti `pair_vector()` kot pri napovedi, delež mokrih modelov je 0 ali 1."""
+    f = [{"tavg": float(t), "prec": float(p), "wetfrac": 1.0 if p >= WET_MM else 0.0} for p, t in (day, nxt)]
+    return pair_vector(*f)
 
 
 def obs_rows(series, truth):
-    """Opazovalni nabor: dnevi sezone, ko imamo meritev IREICA1 (padavine, T povp.) IN odčitek postaje (nov sneg, cm)."""
+    """Opazovalni nabor: dnevi sezone z meritvama IREICA1 za dan d in d+1 IN jutranjim odčitkom postaje dne d+1."""
     out = []
-    for d, (p, ta, _) in truth.items():
-        v = series.get(d)
-        if v is None or int(d[5:7]) not in SEASON:
+    for d, v in truth.items():
+        new, n = snow_after(series, d), truth.get(next_day(d))
+        if new is None or n is None or int(d[5:7]) not in SEASON:
             continue
-        out.append({"date": d, "winter": season_year(d), "x": obs_x(p, ta), "y": 1.0 if v >= OBS_NEW_SNOW_CM else 0.0})
+        out.append({"date": d, "winter": season_year(d), "x": obs_x(v[:2], n[:2]), "y": 1.0 if new >= OBS_NEW_SNOW_CM else 0.0})
     return out
 
 
@@ -275,10 +342,10 @@ def obs_pp_cv(series, truth, lead_rows, shrink=1.0):
             continue
         wts = fit_logit(np.array([r["x"] for r in tr]), y_tr)
         for r in lead_rows:
-            v = series.get(r["date"])
-            if r["winter"] != w or v is None:
+            v = snow_after(series, r["date"])
+            if r["winter"] != w or v is None or r["pair"] is None:
                 continue
-            P.append(float(_sigmoid(shrink_logit(float(np.array(vector(r)) @ wts), shrink, float(y_tr.mean())))))
+            P.append(float(_sigmoid(shrink_logit(float(np.array(r["pair"]) @ wts), shrink, float(y_tr.mean())))))
             Y.append(1.0 if v >= OBS_NEW_SNOW_CM else 0.0)
             C.append(float(y_tr.mean()))
     if not Y or sum(Y) == 0:
@@ -313,6 +380,59 @@ def fit_obs_shrink(observed, truth, lead_rows, grid=SHRINK_GRID):
     return best_s
 
 
+def agree_rows(observed, truth, by, hourly):
+    """Vrstice za drugi korak: logit preslikave (naučene BREZ zime vrstice), delež modelov s padavinami v mrazu, izid."""
+    rows = []
+    for sid, series in observed.items():
+        ob = obs_rows(series, truth)
+        coef = {}
+        for lead in LEADS:
+            for r in samples_for(lead, truth, by):
+                c, v, w = cold_models(hourly.get((sid, lead, r["date"]))), snow_after(series, r["date"]), r["winter"]
+                if c is None or v is None or r["pair"] is None:
+                    continue
+                if w not in coef:
+                    tr = [o for o in ob if o["winter"] != w]
+                    coef[w] = fit_logit(np.array([o["x"] for o in tr]), np.array([o["y"] for o in tr])) \
+                        if sum(o["y"] for o in tr) >= MIN_TRAIN_EVENTS else None
+                if coef[w] is not None:
+                    z = float(np.clip(np.array(r["pair"]) @ coef[w], -Z_CLIP, Z_CLIP))
+                    rows.append({"sid": sid, "lead": lead, "winter": w, "share": c[0] / c[1], "z": z,
+                                 "y": 1.0 if v >= OBS_NEW_SNOW_CM else 0.0})
+    return rows
+
+
+def fit_agree(rows, sids):
+    """{vodilni čas: {coefficients, stations, cv}}: logit na [1, delež modelov, z, odmik postaje]. Učenje na vodilnem času in
+    obeh sosednjih (malo zim), preverjanje z izpuščeno zimo."""
+    def xy(rs):
+        return (np.array([[1.0, r["share"], r["z"]] + [float(r["sid"] == s) for s in sids[1:]] for r in rs]),
+                np.array([r["y"] for r in rs]))
+    out = {}
+    for lead in LEADS:
+        near = [r for r in rows if abs(r["lead"] - lead) <= 1]
+        P, Y, G = [], [], []
+        for w in sorted({r["winter"] for r in near}):
+            tr = [r for r in near if r["winter"] != w]
+            te = [r for r in near if r["winter"] == w and r["lead"] == lead]
+            if te and sum(r["y"] for r in tr) >= 2 * MIN_TRAIN_EVENTS:
+                P += list(_sigmoid(xy(te)[0] @ fit_logit(*xy(tr), AGREE_RIDGE)))
+                Y += [r["y"] for r in te]
+                G += [r["sid"] == OBS_PRIMARY for r in te]
+        if sum(Y) < MIN_TRAIN_EVENTS:
+            continue
+        w = fit_logit(*xy(near), AGREE_RIDGE)
+        P, Y, G = np.array(P), np.array(Y), np.array(G)
+        hi = P >= 0.5
+        out[lead] = {"coefficients": [round(float(x), 5) for x in w[:3]],
+                     "stations": {s: round(float(x), 5) for s, x in zip(sids, [0.0, *w[3:]])},
+                     "cv": {"n": len(Y), "events": int(Y.sum()), "skill": round(1 - brier(P, Y) / brier([Y.mean()] * len(Y), Y), 3),
+                            "auc": round(auc(P, Y), 3), "mean_pred": round(float(P.mean()), 4), "mean_obs": round(float(Y.mean()), 4),
+                            "n_over_half": int(hi.sum()), "hit_over_half": round(float(Y[hi].mean()), 2) if hi.any() else None,
+                            "skill_primary": round(1 - brier(P[G], Y[G]) / brier([Y[G].mean()] * int(G.sum()), Y[G]), 3) if Y[G].any() else None}}
+    return out
+
+
 def auc(p, y):
     p, y = np.asarray(p), np.asarray(y)
     pos, neg = p[y == 1], p[y == 0]
@@ -342,16 +462,25 @@ def oof_logits(rows):
     return np.array(z), np.array(ys, float), idx
 
 
-def predict_obs_stations(entry, f):
-    """{id postaje: verjetnost, da bo na njej zapadlo >= 1 cm novega snega}. Prazno, kadar model opazovanj ni imel."""
-    z_vec = np.array(vector(f))
-    return {sid: float(_sigmoid(shrink_logit(float(np.array(m["coefficients"]) @ z_vec), m.get("shrink", 1.0), m["prevalence"])))
-            for sid, m in (entry.get("obs_pp") or {}).items()}
+def predict_obs_stations(entry, a, b, cold=None):
+    """{id postaje: verjetnost >= 1 cm novega snega od 7.00 dne d do 7.00 dne d+1}. a, b = značilke dni d in d+1;
+    cold = {id: cold_models()} iz urnih napovedi (brez njih ostane sama preslikava). Prazno, kadar model opazovanj ni imel."""
+    x, ag, out = np.array(pair_vector(a, b)), entry.get("agree"), {}
+    for sid, m in (entry.get("obs_pp") or {}).items():
+        z = float(np.array(m["coefficients"]) @ x)
+        c = (cold or {}).get(sid)
+        if ag and c and sid in ag["stations"]:
+            k = ag["coefficients"]
+            z = k[0] + k[1] * c[0] / c[1] + k[2] * float(np.clip(z, -Z_CLIP, Z_CLIP)) + ag["stations"][sid]
+        else:
+            z = shrink_logit(z, m.get("shrink", 1.0), m["prevalence"])
+        out[sid] = float(_sigmoid(z))
+    return out
 
 
-def predict_obs(entry, f):
+def predict_obs(entry, a, b, cold=None):
     """Verjetnost merljivega snega na glavni postaji (Gornji Grad). None, kadar je model nima (stari model ali ni podatkov)."""
-    return predict_obs_stations(entry, f).get(OBS_PRIMARY)
+    return predict_obs_stations(entry, a, b, cold).get(OBS_PRIMARY)
 
 
 def predict_p(entry, f):
@@ -362,12 +491,14 @@ def predict_p(entry, f):
 
 
 # ---------------------------------------------------------------------------------------------- učenje
-def train(truth=None, by=None, observed=None):
+def train(truth=None, by=None, observed=None, hourly=None):
     truth = truth if truth is not None else load_truth()
     observed = observed if observed is not None else load_observed()
     by = by if by is not None else load_archive()
     obs_models = {sid: fit_obs_pp(series, truth) for sid, series in observed.items() if sid in VALLEY_STATIONS}
     obs_models = {sid: m for sid, m in obs_models.items() if m}
+    hourly = hourly if hourly is not None else load_hourly()
+    agree = fit_agree(agree_rows({s: observed[s] for s in obs_models}, truth, by, hourly), list(obs_models)) if obs_models else {}
     leads, dates = {}, []
     for lead in LEADS:
         rows = samples_for(lead, truth, by)
@@ -400,6 +531,8 @@ def train(truth=None, by=None, observed=None):
             leads[str(lead)]["obs_pp"] = {
                 sid: dict(m, name=VALLEY_STATIONS[sid]["name"], shrink=shrink, cv=obs_pp_cv(observed[sid], truth, rows, shrink))
                 for sid, m in obs_models.items()}
+        if lead in agree:
+            leads[str(lead)]["agree"] = agree[lead]
         dates += [r["date"] for r in rows]
     return {
         "model_version": MODEL_VERSION,
@@ -412,7 +545,7 @@ def train(truth=None, by=None, observed=None):
         },
         "observed_target": {
             "name": "merljiv sneg (opazovanje)",
-            "definition": f"nov sneg >= {OBS_NEW_SNOW_CM:g} cm ob jutranjem odčitku na ARSO postaji (glavna: {VALLEY_STATIONS[OBS_PRIMARY]['name']})",
+            "definition": f"nov sneg >= {OBS_NEW_SNOW_CM:g} cm od 7.00 dne do 7.00 naslednjega dne (jutranji odčitek) na ARSO postaji (glavna: {VALLEY_STATIONS[OBS_PRIMARY]['name']})",
             "caveat": "Postaja ni v Rečici; verjetnost velja za njeno lego, ne za točko v Rečici. Postaja Meteorec snega ne meri.",
             "primary": OBS_PRIMARY,
             "stations": {sid: {"name": VALLEY_STATIONS[sid]["name"], "alt_m": VALLEY_STATIONS[sid]["alt_m"]} for sid in obs_models},
@@ -436,6 +569,8 @@ def main():
         print(f"  D+{k}: n = {e['n']}, dogodkov {e['events']}, koef {e['coefficients']}, kalibracija "
               f"a = {e['calibration']['a']}, b = {e['calibration']['b']}; OOF Brier {cv.get('brier_cal')} "
               f"proti klim. {cv.get('brier_clim')} (skill {cv.get('skill_cal')}, AUC {cv.get('auc')})")
+        if e.get("agree"):
+            print(f"       soglasje modelov: {e['agree']['coefficients']} {e['agree']['cv']}")
         for sid, m in (e.get("obs_pp") or {}).items():
             c2 = m["cv"]
             print(f"       sneg {m['name']} ({sid}): n = {m['n']}, dogodkov {m['events']} ({m['prevalence']:.3f}); zima izpuščena na napovedanih vhodih: "

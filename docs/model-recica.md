@@ -538,7 +538,7 @@ suh mraz: 36 % in 5 % (padavine v osnovnem modelu premalo dušijo suhe dni: znan
 
 **Kaj se je spremenilo.** Filip je iz ARSO arhiva izvozil dnevne serije (višina odeje, novi sneg) za Gornji Grad (ID 1748), Radegundo (1747), Luče (1749), Solčavo (1750) in Gomilsko (3145), od 1. 9. 2019. Doslej (v0.3) smo ciljali »tipično od petih postaj« brez znanih imen, kalibracija pa je bila prilagojena na ~2 zimi arhiva napovedi (34 dogodkov). Zdaj so postaje imenovane in opazovanj je sedem zim, zato ima v0.4 drugačno zasnovo (perfect-prognosis): preslikavo (T povp., padavine v Rečici) → »nov sneg ≥ 1 cm na postaji« naučimo na VSEH zimah, v živo pa ji podamo napovedane vhode.
 
-**Podatki.** Dni z ≥ 1 cm novega snega (sezona oktober–april, 2019/20–2025/26): Gornji Grad 52, Luče 74, Solčava 72, Radegunda 106, Gomilsko 40. Datum v arhivu je dan, ko je sneg padel (odčitek ob 7. uri naslednjega dne je pripisan prejšnjemu): proksi na isti datum zadene 38 od 52 dogodkov v Gornjem Gradu, na D−1 26, na D+1 34. Od 148 proksi dni (padavine ≥ 0,2 mm, T povp. ≤ 1 °C) jih ima ≥ 1 cm novega snega v Gornjem Gradu 38 (26 %), v Radegundi 57 (39 %): proksi precenjuje 2,5–4×.
+**Podatki.** Dni z ≥ 1 cm novega snega (sezona oktober–april, 2019/20–2025/26): Gornji Grad 52, Luče 74, Solčava 72, Radegunda 106, Gomilsko 40. **Popravek 2. 1. 2027: naslednja trditev je bila napačna, glej v0.6.** Datum v arhivu je dan, ko je sneg padel (odčitek ob 7. uri naslednjega dne je pripisan prejšnjemu): proksi na isti datum zadene 38 od 52 dogodkov v Gornjem Gradu, na D−1 26, na D+1 34. Od 148 proksi dni (padavine ≥ 0,2 mm, T povp. ≤ 1 °C) jih ima ≥ 1 cm novega snega v Gornjem Gradu 38 (26 %), v Radegundi 57 (39 %): proksi precenjuje 2,5–4×.
 
 **Preverjanje.** Za vsako izpuščeno zimo (2024/25, 2025/26 imata arhiv napovedi) se preslikava nauči na opazovanjih OSTALIH zim in napove sneg iz NAPOVEDANIH vhodov (štirje modeli, vodilni čas D+1..D+5); skill je Brier proti pogostosti snega v učnih zimah. Primerjava s staro kalibracijo proksija na istih dneh (Gornji Grad, brez krčenja): intercept-kalibracija +0,09 / +0,04 / −0,02 (D+1..D+3) proti +0,31 / +0,35 / +0,22 pri preslikavi. Razlog je statističen: preslikava uporablja 52 dogodkov namesto 10, kalibracija pa le dogodke iz arhiva napovedi.
 
@@ -557,6 +557,26 @@ Luče (14 dogodkov), Radegunda (21) in Solčava (13) dajo s krčenjem +0,19..+0,
 **Omejitve (ne tolmači preveč).** (1) Dve zimi napovedanih vhodov in 10 dogodkov v Gornjem Gradu: skill ima velik interval, zanesljivost po razredih pri visokih verjetnostih je ocena na 14–34 primerih. (2) Preslikava predpostavlja, da so napovedani vhodi podobni meritvam; ansambel štirih modelov je za dolino v povprečju (Tmax pod, Tmin nad meritvijo) pristranski in to krčenje le delno popravi. (3) Zima za učenje in preverjanje deli iste postaje (nepodvojena enota je zima, ne dan). (4) Gornji Grad (428 m) ni Rečica (366 m): verjetnost velja za njegovo lego. (5) Preverjanje naprej v času (`verify_sneg.py`, ključ `snow`) še nima podatkov; do prvih 15 dogodkov na vodilni čas ne trdi nič.
 
 **Česa nismo naredili.** Dvoparametrična kalibracija (a, b) na snegu ostaja nestabilna (glej v0.3). Nismo dodajali višine, vlage tal ali Open-Meteo `snowfall` (zadnje: poskus spodaj). Živi vir `snow` (ARSO `observationAms`, polje višine odeje za avtomatske postaje) se beleži (`data/arso-snow-live.csv`), a v model in preverjanje še ne vstopa.
+
+### MTR sneg v0.6: pravi dan in soglasje modelov (2. 1. 2027)
+
+Povod (Filip): kartica je za Gornji Grad 1. 1. 2027 kazala 15–25 %, čeprav so domala vsi modeli napovedovali sneg (sobota 2. 1.: čez dan 5 °C, zvečer fronta, 1 °C in okoli 25 mm).
+
+**Napaka: dan je bil zamaknjen.** ARSO novi sneg in padavine vodi pod datumom jutranjega odčitka (ob 7.00). Padavine Gornjega Grada se z IREICA1 ujemajo s korelacijo 0,75 za dan prej in 0,43 za isti dan (Luče 0,71 in 0,45). Do v0.5 smo jih učili na istem datumu, zato je sneg sobotnega večera štel k nedelji. Kartica tega dne zdaj pomeni sneg od 7.00 tega dne do 7.00 naslednjega (`snow_after()`), preslikava pa dobi temperaturo in padavine obeh dni (`pair_vector()`).
+
+**Novo: koliko modelov kaže padavine v mrazu.** `tools/build_sneg_hourly_archive.py` (ročno, `sneg-snowfall-eval.yml`) iz Previous Runs zbere urne napovedi štirih modelov za vse štiri postaje in jih sešteje v oknu odčitka (`data/sneg-hourly-archive.csv`, oktober 2024 naprej). Model »kaže sneg«, če ima v oknu vsaj 1,5 mm padavin pri 2 °C ali manj. Drugi korak (`fit_agree()`) je logit na deležu takih modelov, logitu preslikave in odmiku postaje.
+
+Štiri postaje skupaj, zima izpuščena, napovedani vhodi, 63 dogodkov; vrednosti so skill / AUC:
+
+| | D+1 | D+2 | D+3 | D+4 | D+5 |
+| --- | --- | --- | --- | --- | --- |
+| v0.5 za sneg do naslednjega jutra | 0,25 / 0,92 | 0,20 / 0,91 | 0,22 / 0,93 | 0,17 / 0,90 | 0,11 / 0,89 |
+| pravi dan, brez soglasja | 0,40 / 0,97 | 0,30 / 0,97 | 0,31 / 0,97 | 0,14 / 0,95 | 0,02 / 0,95 |
+| v0.6 | 0,53 / 0,98 | 0,46 / 0,98 | 0,35 / 0,96 | 0,29 / 0,96 | 0,13 / 0,94 |
+
+Pri D+1 je bilo napovedi nad 50 % prej 10, zdaj 48, sneg je padel v 73 % primerov; nad 80 % je bilo 23 primerov (povprečna napoved 90 %, sneg v 91 %). Pri D+5 so visoke številke pretirane (nad 50 %: sneg v 39 %).
+
+**Omejitve.** Značilko sem izbral med enajstimi kombinacijami na istih zimah, zato je skill rahlo optimističen; razlika proti v0.5 je precej večja od razlik med kombinacijami. Dogodki na štirih postajah niso neodvisni (v Gornjem Gradu jih je 12). »Danes« (lead 0) uporablja model za jutri in ločeno ni preverjen. Modelov za ponovno učenje: najprej `sneg-snowfall-eval.yml`, nato `sneg-forecast.yml` z `train`. Preverjanje naprej v času (`verify_sneg.py`, `snow`) šteje samo izdaje od v0.6.
 
 ### Open-Meteo `snowfall` in `snow_depth` kot vhod za MTR sneg: preizkušeno, ne gre (9. 11. 2026)
 

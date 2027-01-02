@@ -1,9 +1,9 @@
 {
-  "model_version": "0.5",
-  "trained_at": "2026-11-25T09:18:01Z",
+  "model_version": "0.6",
+  "trained_at": "2027-01-02T08:32:20Z",
   "train_range": {
     "from": "2024-10-01",
-    "to": "2026-11-23"
+    "to": "2027-01-01"
   },
   "target": {
     "name": "snežni dan (proksi)",
@@ -12,7 +12,7 @@
   },
   "observed_target": {
     "name": "merljiv sneg (opazovanje)",
-    "definition": "nov sneg >= 1 cm ob jutranjem odčitku na ARSO postaji (glavna: Gornji Grad)",
+    "definition": "nov sneg >= 1 cm od 7.00 dne do 7.00 naslednjega dne (jutranji odčitek) na ARSO postaji (glavna: Gornji Grad)",
     "caveat": "Postaja ni v Rečici; verjetnost velja za njeno lego, ne za točko v Rečici. Postaja Meteorec snega ne meri.",
     "primary": "1748",
     "stations": {
@@ -61,39 +61,41 @@
         "tavg_x_delez_mokrih_modelov"
       ],
       "coefficients": [
-        -1.03665,
-        -0.30468,
-        0.68987,
-        -0.54426
+        -1.04779,
+        -0.29738,
+        0.86651,
+        -0.65027
       ],
       "calibration": {
-        "a": -0.4151,
-        "b": 0.7768
+        "a": -0.3735,
+        "b": 0.7888
       },
-      "n": 474,
-      "events": 40,
-      "prevalence": 0.0844,
+      "n": 513,
+      "events": 47,
+      "prevalence": 0.0916,
       "cv": {
-        "n": 474,
-        "events": 40,
-        "brier_clim": 0.0773,
-        "brier_raw": 0.063,
-        "brier_cal": 0.0619,
-        "skill_cal": 0.199,
-        "auc": 0.877,
+        "n": 513,
+        "events": 47,
+        "brier_clim": 0.0832,
+        "brier_raw": 0.0656,
+        "brier_cal": 0.065,
+        "skill_cal": 0.219,
+        "auc": 0.886,
         "note": "kalibracija je prilagojena na istih OOF napovedih, zato je brier_cal rahlo optimističen"
       },
       "obs_pp": {
         "1748": {
           "coefficients": [
-            -4.03456,
-            -0.40446,
-            1.58728,
-            -0.25505
+            -4.26796,
+            0.05038,
+            -0.36679,
+            1.41195,
+            0.07718,
+            -0.17064
           ],
-          "n": 1473,
-          "events": 52,
-          "prevalence": 0.0353,
+          "n": 1497,
+          "events": 54,
+          "prevalence": 0.0361,
           "winters": [
             2019,
             2020,
@@ -107,26 +109,28 @@
           "name": "Gornji Grad",
           "shrink": 1.0,
           "cv": {
-            "n": 451,
-            "events": 10,
-            "brier": 0.015,
-            "brier_clim": 0.0219,
-            "skill": 0.314,
-            "auc": 0.976,
-            "mean_pred": 0.0201,
-            "mean_obs": 0.0222
+            "n": 479,
+            "events": 12,
+            "brier": 0.0169,
+            "brier_clim": 0.0246,
+            "skill": 0.313,
+            "auc": 0.978,
+            "mean_pred": 0.0223,
+            "mean_obs": 0.0251
           }
         },
         "1749": {
           "coefficients": [
-            -3.34063,
-            -0.30484,
-            1.43319,
-            -0.28212
+            -4.03808,
+            0.04852,
+            -0.35118,
+            1.52721,
+            0.10799,
+            -0.17544
           ],
-          "n": 1473,
-          "events": 72,
-          "prevalence": 0.0489,
+          "n": 1498,
+          "events": 74,
+          "prevalence": 0.0494,
           "winters": [
             2019,
             2020,
@@ -140,26 +144,28 @@
           "name": "Luče",
           "shrink": 1.0,
           "cv": {
-            "n": 451,
-            "events": 14,
-            "brier": 0.0229,
-            "brier_clim": 0.0306,
-            "skill": 0.249,
-            "auc": 0.95,
-            "mean_pred": 0.0303,
-            "mean_obs": 0.031
+            "n": 480,
+            "events": 16,
+            "brier": 0.0175,
+            "brier_clim": 0.0326,
+            "skill": 0.463,
+            "auc": 0.975,
+            "mean_pred": 0.0317,
+            "mean_obs": 0.0333
           }
         },
         "1747": {
           "coefficients": [
-            -2.70026,
-            -0.26687,
-            1.31002,
-            -0.27724
+            -3.7029,
+            0.14391,
+            -0.45485,
+            1.58641,
+            0.1735,
+            -0.18853
           ],
-          "n": 1473,
-          "events": 102,
-          "prevalence": 0.0692,
+          "n": 1468,
+          "events": 101,
+          "prevalence": 0.0688,
           "winters": [
             2019,
             2020,
@@ -173,26 +179,28 @@
           "name": "Radegunda",
           "shrink": 1.0,
           "cv": {
-            "n": 451,
-            "events": 21,
-            "brier": 0.0326,
-            "brier_clim": 0.0451,
-            "skill": 0.277,
-            "auc": 0.946,
-            "mean_pred": 0.0457,
-            "mean_obs": 0.0466
+            "n": 450,
+            "events": 22,
+            "brier": 0.0259,
+            "brier_clim": 0.0471,
+            "skill": 0.449,
+            "auc": 0.972,
+            "mean_pred": 0.043,
+            "mean_obs": 0.0489
           }
         },
         "1750": {
           "coefficients": [
-            -3.412,
-            -0.28598,
-            1.42767,
-            -0.27247
+            -4.45972,
+            0.10273,
+            -0.38348,
+            1.64626,
+            0.0895,
+            -0.16082
           ],
-          "n": 1442,
+          "n": 1438,
           "events": 69,
-          "prevalence": 0.0479,
+          "prevalence": 0.048,
           "winters": [
             2019,
             2020,
@@ -207,13 +215,37 @@
           "cv": {
             "n": 420,
             "events": 13,
-            "brier": 0.0233,
+            "brier": 0.019,
             "brier_clim": 0.0304,
-            "skill": 0.235,
-            "auc": 0.938,
-            "mean_pred": 0.0316,
+            "skill": 0.374,
+            "auc": 0.973,
+            "mean_pred": 0.0308,
             "mean_obs": 0.031
           }
+        }
+      },
+      "agree": {
+        "coefficients": [
+          -1.12285,
+          3.26505,
+          0.89095
+        ],
+        "stations": {
+          "1748": 0.0,
+          "1749": 0.01878,
+          "1747": -0.49829,
+          "1750": -0.3143
+        },
+        "cv": {
+          "n": 1829,
+          "events": 63,
+          "skill": 0.525,
+          "auc": 0.977,
+          "mean_pred": 0.0348,
+          "mean_obs": 0.0344,
+          "n_over_half": 48,
+          "hit_over_half": 0.73,
+          "skill_primary": 0.476
         }
       }
     },
@@ -225,39 +257,41 @@
         "tavg_x_delez_mokrih_modelov"
       ],
       "coefficients": [
-        -0.94055,
-        -0.27521,
-        0.73903,
-        -0.50739
+        -0.96067,
+        -0.2705,
+        0.92783,
+        -0.60484
       ],
       "calibration": {
-        "a": -0.3873,
-        "b": 0.7913
+        "a": -0.3447,
+        "b": 0.8008
       },
-      "n": 474,
-      "events": 40,
-      "prevalence": 0.0844,
+      "n": 513,
+      "events": 47,
+      "prevalence": 0.0916,
       "cv": {
-        "n": 474,
-        "events": 40,
-        "brier_clim": 0.0773,
-        "brier_raw": 0.0652,
-        "brier_cal": 0.0642,
-        "skill_cal": 0.17,
-        "auc": 0.862,
+        "n": 513,
+        "events": 47,
+        "brier_clim": 0.0832,
+        "brier_raw": 0.0671,
+        "brier_cal": 0.0669,
+        "skill_cal": 0.196,
+        "auc": 0.868,
         "note": "kalibracija je prilagojena na istih OOF napovedih, zato je brier_cal rahlo optimističen"
       },
       "obs_pp": {
         "1748": {
           "coefficients": [
-            -4.03456,
-            -0.40446,
-            1.58728,
-            -0.25505
+            -4.26796,
+            0.05038,
+            -0.36679,
+            1.41195,
+            0.07718,
+            -0.17064
           ],
-          "n": 1473,
-          "events": 52,
-          "prevalence": 0.0353,
+          "n": 1497,
+          "events": 54,
+          "prevalence": 0.0361,
           "winters": [
             2019,
             2020,
@@ -271,26 +305,28 @@
           "name": "Gornji Grad",
           "shrink": 1.0,
           "cv": {
-            "n": 451,
-            "events": 10,
-            "brier": 0.0143,
-            "brier_clim": 0.0219,
-            "skill": 0.35,
-            "auc": 0.975,
-            "mean_pred": 0.016,
-            "mean_obs": 0.0222
+            "n": 479,
+            "events": 12,
+            "brier": 0.0193,
+            "brier_clim": 0.0246,
+            "skill": 0.216,
+            "auc": 0.974,
+            "mean_pred": 0.0229,
+            "mean_obs": 0.0251
           }
         },
         "1749": {
           "coefficients": [
-            -3.34063,
-            -0.30484,
-            1.43319,
-            -0.28212
+            -4.03808,
+            0.04852,
+            -0.35118,
+            1.52721,
+            0.10799,
+            -0.17544
           ],
-          "n": 1473,
-          "events": 72,
-          "prevalence": 0.0489,
+          "n": 1498,
+          "events": 74,
+          "prevalence": 0.0494,
           "winters": [
             2019,
             2020,
@@ -304,26 +340,28 @@
           "name": "Luče",
           "shrink": 1.0,
           "cv": {
-            "n": 451,
-            "events": 14,
-            "brier": 0.0208,
-            "brier_clim": 0.0306,
-            "skill": 0.321,
-            "auc": 0.961,
-            "mean_pred": 0.0255,
-            "mean_obs": 0.031
+            "n": 480,
+            "events": 16,
+            "brier": 0.0196,
+            "brier_clim": 0.0326,
+            "skill": 0.4,
+            "auc": 0.975,
+            "mean_pred": 0.0329,
+            "mean_obs": 0.0333
           }
         },
         "1747": {
           "coefficients": [
-            -2.70026,
-            -0.26687,
-            1.31002,
-            -0.27724
+            -3.7029,
+            0.14391,
+            -0.45485,
+            1.58641,
+            0.1735,
+            -0.18853
           ],
-          "n": 1473,
-          "events": 102,
-          "prevalence": 0.0692,
+          "n": 1468,
+          "events": 101,
+          "prevalence": 0.0688,
           "winters": [
             2019,
             2020,
@@ -337,26 +375,28 @@
           "name": "Radegunda",
           "shrink": 1.0,
           "cv": {
-            "n": 451,
-            "events": 21,
-            "brier": 0.0313,
-            "brier_clim": 0.0451,
-            "skill": 0.305,
-            "auc": 0.955,
-            "mean_pred": 0.0398,
-            "mean_obs": 0.0466
+            "n": 450,
+            "events": 22,
+            "brier": 0.0306,
+            "brier_clim": 0.0471,
+            "skill": 0.351,
+            "auc": 0.965,
+            "mean_pred": 0.0461,
+            "mean_obs": 0.0489
           }
         },
         "1750": {
           "coefficients": [
-            -3.412,
-            -0.28598,
-            1.42767,
-            -0.27247
+            -4.45972,
+            0.10273,
+            -0.38348,
+            1.64626,
+            0.0895,
+            -0.16082
           ],
-          "n": 1442,
+          "n": 1438,
           "events": 69,
-          "prevalence": 0.0479,
+          "prevalence": 0.048,
           "winters": [
             2019,
             2020,
@@ -371,13 +411,37 @@
           "cv": {
             "n": 420,
             "events": 13,
-            "brier": 0.021,
+            "brier": 0.0235,
             "brier_clim": 0.0304,
-            "skill": 0.31,
-            "auc": 0.948,
-            "mean_pred": 0.0266,
+            "skill": 0.227,
+            "auc": 0.962,
+            "mean_pred": 0.0323,
             "mean_obs": 0.031
           }
+        }
+      },
+      "agree": {
+        "coefficients": [
+          -1.26398,
+          2.86679,
+          0.83867
+        ],
+        "stations": {
+          "1748": 0.0,
+          "1749": -0.01668,
+          "1747": -0.32287,
+          "1750": -0.22405
+        },
+        "cv": {
+          "n": 1829,
+          "events": 63,
+          "skill": 0.457,
+          "auc": 0.976,
+          "mean_pred": 0.0311,
+          "mean_obs": 0.0344,
+          "n_over_half": 39,
+          "hit_over_half": 0.82,
+          "skill_primary": 0.364
         }
       }
     },
@@ -389,39 +453,41 @@
         "tavg_x_delez_mokrih_modelov"
       ],
       "coefficients": [
-        -0.93956,
-        -0.28613,
-        0.50515,
-        -0.36732
+        -0.95748,
+        -0.28028,
+        0.63385,
+        -0.43098
       ],
       "calibration": {
-        "a": -0.5082,
-        "b": 0.7056
+        "a": -0.4401,
+        "b": 0.7293
       },
-      "n": 474,
-      "events": 40,
-      "prevalence": 0.0844,
+      "n": 513,
+      "events": 47,
+      "prevalence": 0.0916,
       "cv": {
-        "n": 474,
-        "events": 40,
-        "brier_clim": 0.0773,
-        "brier_raw": 0.0672,
-        "brier_cal": 0.0656,
-        "skill_cal": 0.15,
-        "auc": 0.848,
+        "n": 513,
+        "events": 47,
+        "brier_clim": 0.0832,
+        "brier_raw": 0.0701,
+        "brier_cal": 0.0694,
+        "skill_cal": 0.166,
+        "auc": 0.851,
         "note": "kalibracija je prilagojena na istih OOF napovedih, zato je brier_cal rahlo optimističen"
       },
       "obs_pp": {
         "1748": {
           "coefficients": [
-            -4.03456,
-            -0.40446,
-            1.58728,
-            -0.25505
+            -4.26796,
+            0.05038,
+            -0.36679,
+            1.41195,
+            0.07718,
+            -0.17064
           ],
-          "n": 1473,
-          "events": 52,
-          "prevalence": 0.0353,
+          "n": 1497,
+          "events": 54,
+          "prevalence": 0.0361,
           "winters": [
             2019,
             2020,
@@ -435,26 +501,28 @@
           "name": "Gornji Grad",
           "shrink": 0.9,
           "cv": {
-            "n": 451,
-            "events": 10,
-            "brier": 0.017,
-            "brier_clim": 0.0219,
-            "skill": 0.226,
-            "auc": 0.969,
-            "mean_pred": 0.0173,
-            "mean_obs": 0.0222
+            "n": 479,
+            "events": 12,
+            "brier": 0.0179,
+            "brier_clim": 0.0246,
+            "skill": 0.275,
+            "auc": 0.974,
+            "mean_pred": 0.0238,
+            "mean_obs": 0.0251
           }
         },
         "1749": {
           "coefficients": [
-            -3.34063,
-            -0.30484,
-            1.43319,
-            -0.28212
+            -4.03808,
+            0.04852,
+            -0.35118,
+            1.52721,
+            0.10799,
+            -0.17544
           ],
-          "n": 1473,
-          "events": 72,
-          "prevalence": 0.0489,
+          "n": 1498,
+          "events": 74,
+          "prevalence": 0.0494,
           "winters": [
             2019,
             2020,
@@ -468,26 +536,28 @@
           "name": "Luče",
           "shrink": 0.9,
           "cv": {
-            "n": 451,
-            "events": 14,
-            "brier": 0.0243,
-            "brier_clim": 0.0306,
-            "skill": 0.205,
-            "auc": 0.95,
-            "mean_pred": 0.0271,
-            "mean_obs": 0.031
+            "n": 480,
+            "events": 16,
+            "brier": 0.02,
+            "brier_clim": 0.0326,
+            "skill": 0.386,
+            "auc": 0.969,
+            "mean_pred": 0.0341,
+            "mean_obs": 0.0333
           }
         },
         "1747": {
           "coefficients": [
-            -2.70026,
-            -0.26687,
-            1.31002,
-            -0.27724
+            -3.7029,
+            0.14391,
+            -0.45485,
+            1.58641,
+            0.1735,
+            -0.18853
           ],
-          "n": 1473,
-          "events": 102,
-          "prevalence": 0.0692,
+          "n": 1468,
+          "events": 101,
+          "prevalence": 0.0688,
           "winters": [
             2019,
             2020,
@@ -501,26 +571,28 @@
           "name": "Radegunda",
           "shrink": 0.9,
           "cv": {
-            "n": 451,
-            "events": 21,
-            "brier": 0.0355,
-            "brier_clim": 0.0451,
-            "skill": 0.214,
-            "auc": 0.942,
-            "mean_pred": 0.0418,
-            "mean_obs": 0.0466
+            "n": 450,
+            "events": 22,
+            "brier": 0.0298,
+            "brier_clim": 0.0471,
+            "skill": 0.368,
+            "auc": 0.959,
+            "mean_pred": 0.0472,
+            "mean_obs": 0.0489
           }
         },
         "1750": {
           "coefficients": [
-            -3.412,
-            -0.28598,
-            1.42767,
-            -0.27247
+            -4.45972,
+            0.10273,
+            -0.38348,
+            1.64626,
+            0.0895,
+            -0.16082
           ],
-          "n": 1442,
+          "n": 1438,
           "events": 69,
-          "prevalence": 0.0479,
+          "prevalence": 0.048,
           "winters": [
             2019,
             2020,
@@ -535,13 +607,37 @@
           "cv": {
             "n": 420,
             "events": 13,
-            "brier": 0.0246,
+            "brier": 0.0233,
             "brier_clim": 0.0304,
-            "skill": 0.19,
-            "auc": 0.938,
-            "mean_pred": 0.0281,
+            "skill": 0.235,
+            "auc": 0.962,
+            "mean_pred": 0.0335,
             "mean_obs": 0.031
           }
+        }
+      },
+      "agree": {
+        "coefficients": [
+          -1.76606,
+          2.69858,
+          0.69092
+        ],
+        "stations": {
+          "1748": 0.0,
+          "1749": -0.01063,
+          "1747": -0.09611,
+          "1750": -0.12747
+        },
+        "cv": {
+          "n": 1829,
+          "events": 63,
+          "skill": 0.353,
+          "auc": 0.963,
+          "mean_pred": 0.0351,
+          "mean_obs": 0.0344,
+          "n_over_half": 43,
+          "hit_over_half": 0.63,
+          "skill_primary": 0.398
         }
       }
     },
@@ -553,39 +649,41 @@
         "tavg_x_delez_mokrih_modelov"
       ],
       "coefficients": [
-        -1.03638,
-        -0.29182,
-        0.40125,
-        -0.20509
+        -1.05329,
+        -0.28378,
+        0.4806,
+        -0.24957
       ],
       "calibration": {
-        "a": -0.574,
-        "b": 0.6957
+        "a": -0.4296,
+        "b": 0.7581
       },
-      "n": 474,
-      "events": 40,
-      "prevalence": 0.0844,
+      "n": 513,
+      "events": 47,
+      "prevalence": 0.0916,
       "cv": {
-        "n": 474,
-        "events": 40,
-        "brier_clim": 0.0773,
-        "brier_raw": 0.0697,
-        "brier_cal": 0.0678,
-        "skill_cal": 0.123,
-        "auc": 0.834,
+        "n": 513,
+        "events": 47,
+        "brier_clim": 0.0832,
+        "brier_raw": 0.0722,
+        "brier_cal": 0.0714,
+        "skill_cal": 0.142,
+        "auc": 0.845,
         "note": "kalibracija je prilagojena na istih OOF napovedih, zato je brier_cal rahlo optimističen"
       },
       "obs_pp": {
         "1748": {
           "coefficients": [
-            -4.03456,
-            -0.40446,
-            1.58728,
-            -0.25505
+            -4.26796,
+            0.05038,
+            -0.36679,
+            1.41195,
+            0.07718,
+            -0.17064
           ],
-          "n": 1473,
-          "events": 52,
-          "prevalence": 0.0353,
+          "n": 1497,
+          "events": 54,
+          "prevalence": 0.0361,
           "winters": [
             2019,
             2020,
@@ -597,28 +695,30 @@
             2026
           ],
           "name": "Gornji Grad",
-          "shrink": 0.9,
+          "shrink": 0.6,
           "cv": {
-            "n": 451,
-            "events": 10,
-            "brier": 0.0165,
-            "brier_clim": 0.0219,
-            "skill": 0.25,
+            "n": 479,
+            "events": 12,
+            "brier": 0.0185,
+            "brier_clim": 0.0246,
+            "skill": 0.249,
             "auc": 0.961,
-            "mean_pred": 0.0202,
-            "mean_obs": 0.0222
+            "mean_pred": 0.0243,
+            "mean_obs": 0.0251
           }
         },
         "1749": {
           "coefficients": [
-            -3.34063,
-            -0.30484,
-            1.43319,
-            -0.28212
+            -4.03808,
+            0.04852,
+            -0.35118,
+            1.52721,
+            0.10799,
+            -0.17544
           ],
-          "n": 1473,
-          "events": 72,
-          "prevalence": 0.0489,
+          "n": 1498,
+          "events": 74,
+          "prevalence": 0.0494,
           "winters": [
             2019,
             2020,
@@ -630,28 +730,30 @@
             2026
           ],
           "name": "Luče",
-          "shrink": 0.9,
+          "shrink": 0.6,
           "cv": {
-            "n": 451,
-            "events": 14,
-            "brier": 0.0209,
-            "brier_clim": 0.0306,
-            "skill": 0.317,
-            "auc": 0.965,
-            "mean_pred": 0.0301,
-            "mean_obs": 0.031
+            "n": 480,
+            "events": 16,
+            "brier": 0.0233,
+            "brier_clim": 0.0326,
+            "skill": 0.287,
+            "auc": 0.959,
+            "mean_pred": 0.0347,
+            "mean_obs": 0.0333
           }
         },
         "1747": {
           "coefficients": [
-            -2.70026,
-            -0.26687,
-            1.31002,
-            -0.27724
+            -3.7029,
+            0.14391,
+            -0.45485,
+            1.58641,
+            0.1735,
+            -0.18853
           ],
-          "n": 1473,
-          "events": 102,
-          "prevalence": 0.0692,
+          "n": 1468,
+          "events": 101,
+          "prevalence": 0.0688,
           "winters": [
             2019,
             2020,
@@ -663,28 +765,30 @@
             2026
           ],
           "name": "Radegunda",
-          "shrink": 0.9,
+          "shrink": 0.6,
           "cv": {
-            "n": 451,
-            "events": 21,
-            "brier": 0.0314,
-            "brier_clim": 0.0451,
-            "skill": 0.303,
-            "auc": 0.956,
-            "mean_pred": 0.0449,
-            "mean_obs": 0.0466
+            "n": 450,
+            "events": 22,
+            "brier": 0.034,
+            "brier_clim": 0.0471,
+            "skill": 0.278,
+            "auc": 0.945,
+            "mean_pred": 0.0496,
+            "mean_obs": 0.0489
           }
         },
         "1750": {
           "coefficients": [
-            -3.412,
-            -0.28598,
-            1.42767,
-            -0.27247
+            -4.45972,
+            0.10273,
+            -0.38348,
+            1.64626,
+            0.0895,
+            -0.16082
           ],
-          "n": 1442,
+          "n": 1438,
           "events": 69,
-          "prevalence": 0.0479,
+          "prevalence": 0.048,
           "winters": [
             2019,
             2020,
@@ -695,17 +799,41 @@
             2025
           ],
           "name": "Solčava",
-          "shrink": 0.9,
+          "shrink": 0.6,
           "cv": {
             "n": 420,
             "events": 13,
-            "brier": 0.0236,
+            "brier": 0.0241,
             "brier_clim": 0.0304,
-            "skill": 0.225,
-            "auc": 0.953,
-            "mean_pred": 0.0313,
+            "skill": 0.208,
+            "auc": 0.95,
+            "mean_pred": 0.0343,
             "mean_obs": 0.031
           }
+        }
+      },
+      "agree": {
+        "coefficients": [
+          -1.76358,
+          2.05091,
+          0.62275
+        ],
+        "stations": {
+          "1748": 0.0,
+          "1749": 0.00291,
+          "1747": 0.00992,
+          "1750": -0.16311
+        },
+        "cv": {
+          "n": 1829,
+          "events": 63,
+          "skill": 0.294,
+          "auc": 0.959,
+          "mean_pred": 0.0362,
+          "mean_obs": 0.0344,
+          "n_over_half": 33,
+          "hit_over_half": 0.61,
+          "skill_primary": 0.265
         }
       }
     },
@@ -717,39 +845,41 @@
         "tavg_x_delez_mokrih_modelov"
       ],
       "coefficients": [
-        -1.15526,
-        -0.26927,
-        0.23109,
-        -0.16095
+        -1.16404,
+        -0.26498,
+        0.31766,
+        -0.21497
       ],
       "calibration": {
-        "a": -0.6357,
-        "b": 0.674
+        "a": -0.5704,
+        "b": 0.685
       },
-      "n": 474,
-      "events": 40,
-      "prevalence": 0.0844,
+      "n": 513,
+      "events": 47,
+      "prevalence": 0.0916,
       "cv": {
-        "n": 474,
-        "events": 40,
-        "brier_clim": 0.0773,
-        "brier_raw": 0.0711,
-        "brier_cal": 0.0685,
-        "skill_cal": 0.113,
-        "auc": 0.808,
+        "n": 513,
+        "events": 47,
+        "brier_clim": 0.0832,
+        "brier_raw": 0.0739,
+        "brier_cal": 0.0725,
+        "skill_cal": 0.129,
+        "auc": 0.824,
         "note": "kalibracija je prilagojena na istih OOF napovedih, zato je brier_cal rahlo optimističen"
       },
       "obs_pp": {
         "1748": {
           "coefficients": [
-            -4.03456,
-            -0.40446,
-            1.58728,
-            -0.25505
+            -4.26796,
+            0.05038,
+            -0.36679,
+            1.41195,
+            0.07718,
+            -0.17064
           ],
-          "n": 1473,
-          "events": 52,
-          "prevalence": 0.0353,
+          "n": 1497,
+          "events": 54,
+          "prevalence": 0.0361,
           "winters": [
             2019,
             2020,
@@ -761,28 +891,30 @@
             2026
           ],
           "name": "Gornji Grad",
-          "shrink": 0.7,
+          "shrink": 0.5,
           "cv": {
-            "n": 451,
-            "events": 10,
-            "brier": 0.0175,
-            "brier_clim": 0.0219,
-            "skill": 0.202,
-            "auc": 0.959,
-            "mean_pred": 0.0217,
-            "mean_obs": 0.0222
+            "n": 479,
+            "events": 12,
+            "brier": 0.0209,
+            "brier_clim": 0.0246,
+            "skill": 0.152,
+            "auc": 0.964,
+            "mean_pred": 0.0233,
+            "mean_obs": 0.0251
           }
         },
         "1749": {
           "coefficients": [
-            -3.34063,
-            -0.30484,
-            1.43319,
-            -0.28212
+            -4.03808,
+            0.04852,
+            -0.35118,
+            1.52721,
+            0.10799,
+            -0.17544
           ],
-          "n": 1473,
-          "events": 72,
-          "prevalence": 0.0489,
+          "n": 1498,
+          "events": 74,
+          "prevalence": 0.0494,
           "winters": [
             2019,
             2020,
@@ -794,28 +926,30 @@
             2026
           ],
           "name": "Luče",
-          "shrink": 0.7,
+          "shrink": 0.5,
           "cv": {
-            "n": 451,
-            "events": 14,
-            "brier": 0.0226,
-            "brier_clim": 0.0306,
-            "skill": 0.262,
-            "auc": 0.946,
-            "mean_pred": 0.0318,
-            "mean_obs": 0.031
+            "n": 480,
+            "events": 16,
+            "brier": 0.027,
+            "brier_clim": 0.0326,
+            "skill": 0.172,
+            "auc": 0.947,
+            "mean_pred": 0.0333,
+            "mean_obs": 0.0333
           }
         },
         "1747": {
           "coefficients": [
-            -2.70026,
-            -0.26687,
-            1.31002,
-            -0.27724
+            -3.7029,
+            0.14391,
+            -0.45485,
+            1.58641,
+            0.1735,
+            -0.18853
           ],
-          "n": 1473,
-          "events": 102,
-          "prevalence": 0.0692,
+          "n": 1468,
+          "events": 101,
+          "prevalence": 0.0688,
           "winters": [
             2019,
             2020,
@@ -827,28 +961,30 @@
             2026
           ],
           "name": "Radegunda",
-          "shrink": 0.7,
+          "shrink": 0.5,
           "cv": {
-            "n": 451,
-            "events": 21,
-            "brier": 0.0338,
-            "brier_clim": 0.0451,
-            "skill": 0.251,
-            "auc": 0.943,
-            "mean_pred": 0.0473,
-            "mean_obs": 0.0466
+            "n": 450,
+            "events": 22,
+            "brier": 0.038,
+            "brier_clim": 0.0471,
+            "skill": 0.193,
+            "auc": 0.931,
+            "mean_pred": 0.0475,
+            "mean_obs": 0.0489
           }
         },
         "1750": {
           "coefficients": [
-            -3.412,
-            -0.28598,
-            1.42767,
-            -0.27247
+            -4.45972,
+            0.10273,
+            -0.38348,
+            1.64626,
+            0.0895,
+            -0.16082
           ],
-          "n": 1442,
+          "n": 1438,
           "events": 69,
-          "prevalence": 0.0479,
+          "prevalence": 0.048,
           "winters": [
             2019,
             2020,
@@ -859,17 +995,41 @@
             2025
           ],
           "name": "Solčava",
-          "shrink": 0.7,
+          "shrink": 0.5,
           "cv": {
             "n": 420,
             "events": 13,
-            "brier": 0.025,
+            "brier": 0.0258,
             "brier_clim": 0.0304,
-            "skill": 0.176,
-            "auc": 0.924,
-            "mean_pred": 0.0332,
+            "skill": 0.151,
+            "auc": 0.952,
+            "mean_pred": 0.0327,
             "mean_obs": 0.031
           }
+        }
+      },
+      "agree": {
+        "coefficients": [
+          -1.86397,
+          1.9156,
+          0.57682
+        ],
+        "stations": {
+          "1748": 0.0,
+          "1749": 0.01671,
+          "1747": 0.05956,
+          "1750": -0.16508
+        },
+        "cv": {
+          "n": 1829,
+          "events": 63,
+          "skill": 0.125,
+          "auc": 0.943,
+          "mean_pred": 0.0333,
+          "mean_obs": 0.0344,
+          "n_over_half": 28,
+          "hit_over_half": 0.39,
+          "skill_primary": 0.057
         }
       }
     }

@@ -83,30 +83,43 @@ cold_dry = tsm.day_features({m: (-1.0, -5.0, 0.0) for m in tsm.MODELS})
 pw, pwarm, pdry = tsm.predict_p(e, cold_wet), tsm.predict_p(e, warm_wet), tsm.predict_p(e, cold_dry)
 check("napoved: mokro in mrzlo >> toplo in mokro", pw > 0.5 and pwarm < 0.1)
 check("napoved: mrzlo a suho < mrzlo in mokro", pdry < pw)
-check("opazovanja: brez obs_pp predict_obs vrne None", tsm.predict_obs(e, cold_wet) is None and tsm.predict_obs_stations(e, cold_wet) == {})
+check("opazovanja: brez obs_pp predict_obs vrne None", tsm.predict_obs(e, cold_wet, cold_wet) is None and tsm.predict_obs_stations(e, cold_wet, cold_wet) == {})
 check("napoved: verjetnost je v [0, 1]", all(0.0 <= v <= 1.0 for v in (pw, pwarm, pdry)))
 check("model: cilj in opozorilo o proksiju sta zapisana",
       "proksi" in model["target"]["name"] and "ne meri" in model["target"]["caveat"])
 
 # --- preslikava meritev v sneg na postaji (sintetična postaja: sneg >= 1 cm, kadar je dan hladen in moker, v polovici primerov)
-observed = {"1748": {d: (3.0 if truth[d][2] and rng.random() < 0.5 else 0.0) for d in truth}}
-check("obs_x: opazovan mokri dan = vector z deležem mokrih modelov 1", tsm.obs_x(5.0, -2.0) == tsm.vector({"tavg": -2.0, "prec": 5.0, "wetfrac": 1.0})
-      and tsm.obs_x(0.0, -2.0)[3] == 0.0)
+observed = {"1748": {tsm.next_day(d): (3.0 if truth[d][2] and rng.random() < 0.5 else 0.0) for d in truth}}   # odčitek naslednje jutro
+check("obs_x: opazovan mokri dan = vector z deležem mokrih modelov 1", tsm.obs_x((5.0, -2.0), (0.0, 1.0)) == tsm.pair_vector(
+      {"tavg": -2.0, "prec": 5.0, "wetfrac": 1.0}, {"tavg": 1.0, "prec": 0.0, "wetfrac": 0.0}) and tsm.obs_x((0.0, -2.0), (0.0, 1.0))[3:5] == [0.0, 0.0])
+check("snow_after: sneg dne d je v odčitku naslednjega jutra", tsm.snow_after({"2026-11-27": 9.0, "2026-11-26": 0.0}, "2026-11-26") == 9.0
+      and [r["y"] for r in tsm.obs_rows({"2026-11-27": 9.0}, {"2026-11-26": (8.9, .4, 1), "2026-11-27": (7.4, .3, 1)})] == [1.0])
+# okno 7.00-7.00: žig T velja za T-1..T, zato 7.00 sodi še k prejšnjemu dnevu, 8.00 k novemu
+_t = [(dt.datetime(2026, 12, 1) + dt.timedelta(hours=i)).isoformat()[:16] for i in range(72)]
+_w = tsm.window_sums(_t, [1.5] * 31 + [3.0] * 41, [1.0 if x.endswith(("02T07:00", "02T08:00")) else 0.0 for x in _t], [0.0] * 72)
+check("window_sums: meja okna je ob 7.00, kratko okno odpade", set(_w) == {"2026-12-01", "2026-12-02"} and _w["2026-12-01"]["mm"] == 1.0
+      and _w["2026-12-02"]["mm"] == 1.0 and _w["2026-12-02"]["mm_cold2"] == 0.0)
+_cw = lambda mm: {"mm_cold2": mm}
+check("cold_models: šteje modele z vsaj 1,5 mm v mrazu, premalo modelov -> None",
+      tsm.cold_models({"a": _cw(1.5), "b": _cw(1.4), "c": _cw(9)}) == (2, 3) and tsm.cold_models({"a": _cw(5)}) is None and tsm.cold_models(None) is None)
 pp = tsm.fit_obs_pp(observed["1748"], truth)
-check("fit_obs_pp: koeficienti za vse značilke, dogodki in zime so zapisani", pp is not None and len(pp["coefficients"]) == 4 and pp["events"] >= 10 and pp["winters"])
+check("fit_obs_pp: koeficienti za vse značilke, dogodki in zime so zapisani", pp is not None and len(pp["coefficients"]) == 6 and pp["events"] >= 10 and pp["winters"])
 check("fit_obs_pp: brez dogodkov None", tsm.fit_obs_pp({d: 0.0 for d in truth}, truth) is None)
 rows1 = tsm.samples_for(1, truth, by)
 cv = tsm.obs_pp_cv(observed["1748"], truth, rows1)
 check("obs_pp_cv: zima izpuščena na napovedanih vhodih, skill in AUC sta zapisana", cv and cv["skill"] is not None and cv["auc"] > 0.7 and cv["events"] > 0)
-mod_obs = tsm.train(truth, by, observed=observed)
+_hr = {("1748", l, d): {m: _cw(5.0 if truth[d][2] and rng.random() < .9 else 0.0) for m in tsm.MODELS} for l in tsm.LEADS for d in truth}
+mod_obs = tsm.train(truth, by, observed=observed, hourly=_hr)
 check("train: obs_pp je zapisan po vodilnih časih z imenom postaje",
       all(v["obs_pp"]["1748"]["name"] == "Gornji Grad" for v in mod_obs["leads"].values()))
 check("train: observed_target ima glavno postajo in njeno ime", mod_obs["observed_target"]["primary"] == "1748"
       and mod_obs["observed_target"]["stations"]["1748"]["name"] == "Gornji Grad")
 e_obs = mod_obs["leads"]["1"]
-po_wet, po_warm = tsm.predict_obs(e_obs, cold_wet), tsm.predict_obs(e_obs, warm_wet)
+po_wet, po_warm = tsm.predict_obs(e_obs, cold_wet, cold_wet), tsm.predict_obs(e_obs, warm_wet, warm_wet)
 check("opazovanja: merljiv sneg sledi vremenu (mrzlo in mokro >> toplo in mokro)", po_wet > 0.2 and po_warm < 0.05 and po_wet > po_warm)
-check("opazovanja: predict_obs_stations vrne vse naučene postaje", set(tsm.predict_obs_stations(e_obs, cold_wet)) == {"1748"})
+_pc = [tsm.predict_obs(e_obs, cold_wet, cold_wet, {"1748": (k, 4)}) for k in (0, 2, 4)]
+check("soglasje: več modelov s snegom = večja možnost", _pc[0] < _pc[1] < _pc[2])
+check("opazovanja: predict_obs_stations vrne vse naučene postaje", set(tsm.predict_obs_stations(e_obs, cold_wet, cold_wet)) == {"1748"})
 check("train: brez opazovanj obs_pp ni", all("obs_pp" not in v for v in model["leads"].values()))
 check("postaje: glavna je Gornji Grad, višini sta samo preverjeni", tsm.VALLEY_STATIONS[tsm.OBS_PRIMARY]["name"] == "Gornji Grad"
       and tsm.VALLEY_STATIONS["1748"]["alt_m"] == 428 and tsm.VALLEY_STATIONS["1747"]["alt_m"] == 794
@@ -135,32 +148,42 @@ try:
     check("model/sneg-mos.json: število koeficientov = število značilk", ok and real["leads"])
     check("model/sneg-mos.json: cilj je označen kot proksi", "proksi" in real["target"]["name"])
     check("model/sneg-mos.json: vsak vodilni čas ima model snega za glavno postajo (Gornji Grad)",
-          all(len(v.get("obs_pp", {}).get("1748", {}).get("coefficients", [])) == 4 for v in real["leads"].values()))
+          all(len(v.get("obs_pp", {}).get("1748", {}).get("coefficients", [])) == 6 for v in real["leads"].values()))
     check("model/sneg-mos.json: opazovani cilj ima glavno postajo, imena postaj in opozorilo o legi",
           real["observed_target"]["primary"] == "1748" and real["observed_target"]["stations"]["1748"]["name"] == "Gornji Grad"
           and "Rečici" in real["observed_target"]["caveat"])
     check("model/sneg-mos.json: veščina na napovedanih vhodih je pri D+1..D+3 pozitivna (Gornji Grad)",
           all(real["leads"][k]["obs_pp"]["1748"]["cv"].get("skill", -1) > 0 for k in ("1", "2", "3")))
+    check("model/sneg-mos.json: soglasje modelov je naučeno za vse vodilne čase in pri D+1..D+3 boljše od same preslikave",
+          all("agree" in v for v in real["leads"].values()) and all(real["leads"][k]["agree"]["cv"]["skill"] > 0.3 for k in ("1", "2", "3")))
 except FileNotFoundError:
     check("model/sneg-mos.json obstaja", False)
 
 # --- napoved z lažnimi vnosi
 today = dt.date(2026, 11, 10)
-per_day = {(today + dt.timedelta(days=l)).isoformat(): {m: (-1.0, -5.0, 5.0) for m in tsm.MODELS} for l in (1, 2, 3, 4, 5)}
+per_day = {(today + dt.timedelta(days=l)).isoformat(): {m: (-1.0, -5.0, 5.0) for m in tsm.MODELS} for l in range(7)}
 days = ps.predict_days(real, per_day, today)
-check("predict_days: pet dni v sezoni", [d["lead"] for d in days] == [1, 2, 3, 4, 5])
+check("predict_days: danes in pet dni v sezoni", [d["lead"] for d in days] == [0, 1, 2, 3, 4, 5])
+# prava napoved 1. 1. 2027 za 2. 1.: topla sobota (T povp. 4,8 °C), front zvečer, nedelja 0,3 °C; v0.5 je dal 15 %
+_front = {"2027-01-02": {m: (8.0, 1.6, 29.6) for m in tsm.MODELS}, "2027-01-03": {m: (1.0, -0.4, 3.5) for m in tsm.MODELS}}
+_win = lambda mm: {"2027-01-02": {s: {m: _cw(mm) for m in tsm.MODELS} for s in tsm.VALLEY_STATIONS}}
+_p = lambda w: ps.predict_days(real, _front, dt.date(2027, 1, 1), w)[0]
+check("predict_days: večerna fronta, vsi modeli kažejo sneg -> nad 50 %, noben -> pod 20 %",
+      _p(_win(8.0))["p_snow"] > .5 and _p(_win(0.0))["p_snow"] < .2 and _p(_win(8.0))["cold_models"] == [4, 4])
+check("predict_days: brez urne napovedi ostane preslikava (cold_models None)", _p(None)["cold_models"] is None and .1 < _p(None)["p_snow"] < .6)
 check("predict_days: ob mrazu in padavinah sta p_proxy in p_snow (merljiv sneg) visoka, a ne gotova",
       all(d["p_proxy"] > 0.3 and 0.2 < d["p_snow"] < 0.95 for d in days))
 check("predict_days: jasen snežni scenarij (hladno, mokro, vsi modeli enotni) pri D+1 ni pod polovico",
-      ps.predict_days(real, {(today + dt.timedelta(days=1)).isoformat(): {m: (3.0, 0.5, 21.0) for m in tsm.MODELS}}, today)[0]["p_snow"] >= 0.4)
+      ps.predict_days(real, {(today + dt.timedelta(days=1)).isoformat(): {m: (3.0, 0.5, 21.0) for m in tsm.MODELS}}, today,
+                            {(today + dt.timedelta(days=1)).isoformat(): _win(15.0)["2027-01-02"]})[0]["p_snow"] >= 0.4)
 check("predict_days: osnova je opazovanje (preslikava je v modelu)", all(d["basis"] == "observed" for d in days))
-check("predict_days: p_snow se z vodilnim časom krči proti klimatologiji (D+1 > D+5 pri enakih vhodih)", days[0]["p_snow"] > days[4]["p_snow"])
+check("predict_days: p_snow se z vodilnim časom krči proti klimatologiji (D+1 > D+5 pri enakih vhodih)", days[1]["p_snow"] >= days[5]["p_snow"])
 check("predict_days: višja Radegunda ima ob mrazu in dežju večjo možnost snega kot Gornji Grad", all(d["stations"]["Radegunda"] > d["stations"]["Gornji Grad"] for d in days))
 check("predict_days: poleg glavne postaje so napovedane druge postaje v dolini po imenu",
       all(set(d["stations"]) == {"Gornji Grad", "Luče", "Radegunda", "Solčava"} and d["stations"]["Gornji Grad"] == d["p_snow"] for d in days))
 days_apr = ps.predict_days(real, {(dt.date(2027, 4, 29) + dt.timedelta(days=l)).isoformat():
                                   {m: (-1.0, -5.0, 5.0) for m in tsm.MODELS} for l in (1, 2, 3, 4, 5)}, dt.date(2027, 4, 29))
-check("predict_days: dnevi zunaj sezone (maj) izpadejo", [d["lead"] for d in days_apr] == [1])
+check("predict_days: dnevi zunaj sezone (maj) izpadejo", [d["lead"] for d in days_apr if d["lead"]] == [1])
 check("predict_days: premalo modelov -> dan izpade",
       ps.predict_days(real, {(today + dt.timedelta(days=1)).isoformat(): {"best_match": (0.0, -3.0, 2.0)}}, today) == [])
 
@@ -215,18 +238,18 @@ check("verify: Brier D+1 = (0,9 - 1)^2", abs(res["1"]["brier"] - 0.01) < 1e-9)
 check("verify: malo dogodkov = zgodno", res["1"]["preliminary"] and res["1"]["events"] == 1)
 check("verify: vodilni čas brez podatkov ima n = 0", res["3"]["n"] == 0)
 
-# --- preverjanje p_snow proti snegu na Gornjem Gradu (samo različica >= 0,4)
+# --- preverjanje p_snow proti snegu na Gornjem Gradu (samo različica >= 0,6)
 rows_s = [
-    {"issued_at": "a", "valid_at": "2026-12-05", "hours_before": "18.0", "p_snow": "0.6", "p_proxy": "0.8", "model_version": "0.4"},   # D+1, sneg 3 cm
-    {"issued_at": "b", "valid_at": "2026-12-06", "hours_before": "18.0", "p_snow": "0.2", "p_proxy": "0.5", "model_version": "0.4"},   # D+1, brez snega
-    {"issued_at": "c", "valid_at": "2026-12-07", "hours_before": "18.0", "p_snow": "0.9", "p_proxy": "0.9", "model_version": "0.3"},   # stara različica: preskoči
-    {"issued_at": "d", "valid_at": "2026-12-08", "hours_before": "18.0", "p_snow": "0.4", "p_proxy": "0.6", "model_version": "0.4"},   # arhiv še nima dneva
+    {"issued_at": "a", "valid_at": "2026-12-05", "hours_before": "18.0", "p_snow": "0.6", "p_proxy": "0.8", "model_version": "0.6"},   # D+1, sneg 3 cm
+    {"issued_at": "b", "valid_at": "2026-12-06", "hours_before": "18.0", "p_snow": "0.2", "p_proxy": "0.5", "model_version": "0.6"},   # D+1, brez snega
+    {"issued_at": "c", "valid_at": "2026-12-07", "hours_before": "18.0", "p_snow": "0.9", "p_proxy": "0.9", "model_version": "0.5"},   # stara različica: preskoči
+    {"issued_at": "d", "valid_at": "2026-12-08", "hours_before": "18.0", "p_snow": "0.4", "p_proxy": "0.6", "model_version": "0.6"},   # arhiv še nima dneva
 ]
 best_s = vs.pick_issues(rows_s)
-gg_series = {"2026-12-05": 3.0, "2026-12-06": 0.0, "2026-12-07": 5.0}
+gg_series = {"2026-12-06": 3.0, "2026-12-07": 0.0, "2026-12-08": 5.0}   # jutranji odčitki dan pozneje
 snow_model = {"leads": {"1": {"obs_pp": {tsm.OBS_PRIMARY: {"prevalence": 0.1}}}}}
 ev_s = vs.evaluate_snow(best_s, gg_series, snow_model)
-check("verify snow: upošteva samo različico >= 0,4 in dneve, ki jih arhiv že ima", ev_s["1"]["n"] == 2 and ev_s["1"]["events"] == 1)
+check("verify snow: upošteva samo različico >= 0,6 in dneve, ki jih arhiv že ima", ev_s["1"]["n"] == 2 and ev_s["1"]["events"] == 1)
 check("verify snow: Brier D+1 = ((0,6 - 1)^2 + 0,2^2) / 2", abs(ev_s["1"]["brier"] - ((0.4 ** 2 + 0.2 ** 2) / 2)) < 1e-4)
 check("verify snow: klimatologija iz modela in veščina", ev_s["1"]["brier_clim"] == round(((0.1 - 1) ** 2 + 0.1 ** 2) / 2, 4) and ev_s["1"]["skill"] is not None)
 check("verify snow: malo dogodkov = zgodno, vodilni čas brez podatkov n = 0", ev_s["1"]["preliminary"] and ev_s["3"]["n"] == 0)

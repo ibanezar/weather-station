@@ -22,6 +22,8 @@ import json
 import os
 import sys
 import urllib.error
+import urllib.parse
+import urllib.request
 from zoneinfo import ZoneInfo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -34,11 +36,14 @@ LOG_PATH = os.path.join(ROOT, "data", "sneg-forward-log.csv")
 LOG_FIELDS = ["issued_at", "valid_at", "lead_days", "hours_before", "p_snow", "p_proxy", "tavg", "prec_mm",
               "n_models", "model_version"]
 LJ = ZoneInfo("Europe/Ljubljana")
-NOTE = ("MTR sneg -- POSKUSNI model. p_snow = možnost merljivega snega (nov sneg >= 1 cm ob jutranjem odčitku) na ARSO postaji Gornji Grad "
-        "(428 m, 9 km od Rečice); model je naučen na opazovanjih te postaje 2019-2026 (Vir: Agencija Republike Slovenije za okolje). "
-        "stations = enaka ocena za druge postaje v dolini (Luče, Radegunda 794 m, Solčava). "
+NOTE = ("MTR sneg -- POSKUSNI model. p_snow = možnost merljivega snega (nov sneg >= 1 cm) od 7.00 tega dne do 7.00 naslednjega dne na ARSO "
+        "postaji Gornji Grad (428 m, 9 km od Rečice); model je naučen na opazovanjih te postaje 2019-2026 (Vir: Agencija Republike Slovenije "
+        "za okolje). cold_models = [koliko modelov, od koliko]: v tem oknu tam kaže vsaj 1,5 mm padavin pri 2 °C ali manj. "
+        "stations = enaka ocena za druge postaje v dolini (Luče, Radegunda 794 m, Solčava). lead 0 = danes (po modelu za jutri, ločeno ni preverjeno). "
         "p_proxy = verjetnost »mokrega hladnega dne« v Rečici (padavine >= 0,2 mm in T povp. <= 1 °C), na katerem je naučen osnovni model. "
         "Postaja Meteorec snega ne meri; ni napoved debeline snega, ni uradno opozorilo.")
+API = "https://api.open-meteo.com/v1/forecast"
+UA = {"User-Agent": "Mozilla/5.0 (compatible; Meteorec-MOS/1.0; +https://meteorec.si)"}
 
 
 def load_model(path=tsm.MODEL_PATH):
@@ -58,10 +63,34 @@ def fetch_models(models):
     return out
 
 
-def predict_days(model, per_day, today):
+def fetch_windows(models):
+    """{dan: {id postaje: {model: okno 7.00-7.00}}} iz žive urne napovedi za vse štiri postaje. Model, ki ne odgovori, manjka."""
+    sids = list(tsm.VALLEY_STATIONS)
+    out = {}
+    for m in models:
+        q = urllib.parse.urlencode({
+            "latitude": ",".join(str(tsm.VALLEY_STATIONS[s]["lat"]) for s in sids),
+            "longitude": ",".join(str(tsm.VALLEY_STATIONS[s]["lon"]) for s in sids),
+            "hourly": "temperature_2m,precipitation,snowfall", "models": m,
+            "timezone": "Europe/Ljubljana", "forecast_days": max(tsm.LEADS) + 2}, safe=",/")
+        try:
+            with urllib.request.urlopen(urllib.request.Request(f"{API}?{q}", headers=UA), timeout=40) as r:
+                points = json.load(r)
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError) as e:
+            print(f"  ⚠ urna napoved {m} ni dosegljiva ({e})", file=sys.stderr)
+            continue
+        for sid, pt in zip(sids, points):
+            h = pt["hourly"]
+            for day, w in tsm.window_sums(h["time"], h["temperature_2m"], h["precipitation"], h["snowfall"]).items():
+                out.setdefault(day, {}).setdefault(sid, {})[m] = w
+    return out
+
+
+def predict_days(model, per_day, today, windows=None):
+    """Danes (lead 0) in D+1..D+5. Današnje okno teče do jutri ob 7.00, zato je zvečer še vedno koristno."""
     days = []
-    for lead in tsm.LEADS:
-        entry = (model.get("leads") or {}).get(str(lead))
+    for lead in (0, *tsm.LEADS):
+        entry = (model.get("leads") or {}).get(str(max(lead, 1)))
         target = today + dt.timedelta(days=lead)
         if not entry or target.month not in model.get("season_months", tsm.SEASON):
             continue
@@ -69,14 +98,18 @@ def predict_days(model, per_day, today):
         if f is None:
             continue
         pp = tsm.predict_p(entry, f)
-        po = tsm.predict_obs(entry, f)
+        # brez napovedi za dan d+1 velja isti dan (zadnji dan napovedi)
+        f2 = tsm.day_features(per_day.get((target + dt.timedelta(days=1)).isoformat()) or {}) or f
+        cold = {sid: c for sid, w in ((windows or {}).get(target.isoformat()) or {}).items() if (c := tsm.cold_models(w))}
+        po = tsm.predict_obs(entry, f, f2, cold)
         stations = {tsm.VALLEY_STATIONS[sid]["name"]: round(p, 3)
-                    for sid, p in tsm.predict_obs_stations(entry, f).items() if sid in tsm.VALLEY_STATIONS}
+                    for sid, p in tsm.predict_obs_stations(entry, f, f2, cold).items() if sid in tsm.VALLEY_STATIONS}
         days.append({
             "date": target.isoformat(), "lead": lead,
             "p_snow": round(po if po is not None else pp, 3), "p_proxy": round(pp, 2),
             "basis": "observed" if po is not None else "proxy", "stations": stations,
             "tavg": round(f["tavg"], 1), "prec_mm": round(f["prec"], 1), "n_models": f["n_models"],
+            "cold_models": list(cold[tsm.OBS_PRIMARY]) if tsm.OBS_PRIMARY in cold else None,
         })
     return days
 
@@ -97,7 +130,7 @@ def append_log(payload, path=LOG_PATH, now=None):
                     w.writerow({k: r.get(k, "") for k in LOG_FIELDS})
     rows = []
     for d in payload["days"]:
-        if (issued, d["date"]) in seen:
+        if d["lead"] < 1 or (issued, d["date"]) in seen:      # današnji dan že teče: v dnevnik za preverjanje ne sodi
             continue
         start = dt.datetime.combine(dt.date.fromisoformat(d["date"]), dt.time(0, 0), tzinfo=LJ)
         rows.append({"issued_at": issued, "valid_at": d["date"], "lead_days": d["lead"],
@@ -172,13 +205,13 @@ def main():
     except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, json.JSONDecodeError, OSError) as e:
         print(f"✗ Open-Meteo ni dosegljiv ({e}) -- napoved ni osvežena", file=sys.stderr)
         return 0
-    days = predict_days(model, per_day, today)
+    days = predict_days(model, per_day, today, fetch_windows(model.get("models") or tsm.MODELS))
     if not days:
         print("✗ Premalo modelov za noben dan -- napoved ni osvežena", file=sys.stderr)
         return 0
     payload = build_payload(model, days, True, now)
     for d in days:
-        print(f"  {d['date']} (D+{d['lead']}): merljiv sneg {int(round(d['p_snow'] * 100))} % (proksi {int(round(d['p_proxy'] * 100))} %) "
+        print(f"  {d['date']} (D+{d['lead']}): merljiv sneg {int(round(d['p_snow'] * 100))} % (proksi {int(round(d['p_proxy'] * 100))} %, modeli s snegom {d['cold_models']}) "
               f"[T povp. modelov {d['tavg']} °C, padavine {d['prec_mm']} mm, modelov {d['n_models']}]")
     if args.no_write:
         print("(--no-write)")

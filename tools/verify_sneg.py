@@ -11,9 +11,9 @@ ker je model učen na napovedi izpred N dni (previous_dayN), ne na napovedi tik 
 
 Preverjata se DVE napovedi (data/sneg-verification.json):
   leads -- p_proxy (»mokri hladni dan« v Rečici): resnica je postaja IREICA1.
-  snow  -- p_snow (od v0.4: nov sneg >= 1 cm na ARSO postaji Gornji Grad): resnica so serije data/arso-sneg-postaje/daily-1748.json, ki jih
+  snow  -- p_snow (od v0.6: nov sneg >= 1 cm na ARSO postaji Gornji Grad): resnica so serije data/arso-sneg-postaje/daily-1748.json, ki jih
            osvežuje tools/refresh_arso_sneg.py (arhiv zaostaja nekaj dni, zato se preverjajo samo dnevi, ki jih arhiv že ima). Vrstice
-           dnevnika izdaj pred v0.4 se preskočijo: p_snow takrat ni imel tega pomena.
+           dnevnika izdaj pred v0.6 se preskočijo: p_snow takrat ni imel tega pomena.
 Do MIN_EVENTS dogodkov na vodilni čas je rezultat »zgoden« in se NE tolmači. Primerjava je z deležem snežnih dni v učnem obdobju (klimatologija modela).
 
 Uporaba:
@@ -81,7 +81,7 @@ def evaluate(best, truth, model):
     return out
 
 
-SNOW_MIN_VERSION = 0.4      # od te različice modela p_snow pomeni sneg na Gornjem Gradu
+SNOW_MIN_VERSION = 0.6      # od te različice p_snow za dan d pomeni sneg po odčitku d+1 (prej zmotno d), zato se starejše izdaje ne štejejo
 
 
 def evaluate_snow(best, series, model):
@@ -93,9 +93,9 @@ def evaluate_snow(best, series, model):
         pairs = []
         for (v, l), (_, _, _, ps, ver) in sorted(best.items()):
             try:
-                if l != lead or float(ver) < SNOW_MIN_VERSION or v not in series or series[v] is None:
+                if l != lead or float(ver) < SNOW_MIN_VERSION or tsm.snow_after(series, v) is None:
                     continue
-                pairs.append((float(ps), 1.0 if series[v] >= tsm.OBS_NEW_SNOW_CM else 0.0))
+                pairs.append((float(ps), 1.0 if tsm.snow_after(series, v) >= tsm.OBS_NEW_SNOW_CM else 0.0))
             except (TypeError, ValueError):
                 continue
         n, ev = len(pairs), int(sum(y for _, y in pairs))
@@ -132,7 +132,7 @@ def main():
                  "Pod min_events dogodki na vodilni čas je rezultat zgoden in se ne tolmači."),
         "leads": leads,
         "snow": {"station": tsm.VALLEY_STATIONS[tsm.OBS_PRIMARY]["name"], "id": tsm.OBS_PRIMARY,
-                 "definition": f"nov sneg >= {tsm.OBS_NEW_SNOW_CM:g} cm ob jutranjem odčitku (ARSO arhiv)",
+                 "definition": f"nov sneg >= {tsm.OBS_NEW_SNOW_CM:g} cm od 7.00 dne do 7.00 naslednjega dne (ARSO arhiv, jutranji odčitek d+1)",
                  "min_model_version": SNOW_MIN_VERSION, "leads": snow},
     }
     for k, r in leads.items():
