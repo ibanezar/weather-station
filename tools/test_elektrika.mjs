@@ -64,6 +64,7 @@ const json = (t, lic = CC) => () => ({ ok: true, json: async () => ({ license_in
 const cas = (d, h, m = 0) => Date.UTC(2027, 0, d, h - 1, m);   // lokalni čas (zima)
 const shramba = () => JSON.parse(store[W.EL_KEY]);
 assert.equal(W._elLicencaOk(CC), true); assert.equal(W._elLicencaOk('for private and internal use only'), false); assert.equal(W._elLicencaOk(''), false);
+assert.equal(W._elLicencaOk('CC BY 4.0 for some zones, this zone: private and internal use'), false, 'mešano besedilo licence: raje ne');
 
 odgovor = json(A); assert.equal(await W._cronElektrika(env, cas(4, 9)), true);
 assert.match(klici[0], /bzn=SI&start=2027-01-04&end=2027-01-04$/); assert.equal(shramba().ok, true); assert.equal(shramba().tocke.length, 96);
@@ -85,7 +86,8 @@ reset([sub('j', { jutri: true }), sub('z', { zacetek: true }), sub('zn', { zacet
 await W._elNotify(env, ure, cas(4, 17, 55)); assert.equal(sent.length, 0);
 await W._elNotify(env, ure, cas(4, 18, 0)); await W._elNotify(env, ure, cas(4, 18, 5));
 assert.deepEqual(sent.map(x => [x.ep, x.title]), [['j', 'Jutri najceneje od 10. do 12. ure']], 'zvečer enkrat'); assert.match(sent[0].body, /0,2 c\/kWh/);
-sent.length = 0; for (const m of [35, 40, 45]) await W._elNotify(env, ure, cas(4, 12, m));
+sent.length = 0; await W._elNotify(env, ure, cas(4, 12, 30)); assert.equal(sent.length, 0, 'pol ure prej še ne');
+for (const m of [35, 40, 45]) await W._elNotify(env, ure, cas(4, 12, m));
 assert.deepEqual(sent.map(x => [x.ep, x.title]), [['z', 'Najcenejša elektrika od 13. do 15. ure']], '20 min prej, enkrat');
 sent.length = 0; await W._elNotify(env, ure, cas(4, 1, 45)); assert.deepEqual(sent.map(x => x.ep), ['zn'], 'ponoči samo, kdor je to izbral');
 reset([sub('z', { zacetek: true })]); await W._elNotify(env, ure, cas(4, 13, 11)); assert.equal(sent.length, 0, 'zamujeno obvestilo se ne pošlje');
