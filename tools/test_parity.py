@@ -808,7 +808,8 @@ def hero_stavek_danes_ali_24_ur():
     """Stavek pod »Danes«: zvečer je najtoplejša ura že jutri (oznaka na grafu »jutri 13:00«), zato stavek ne sme trditi »Danes do 6 °C«
     ob oznaki 8,1 °C (4. 11. 2026, audit točka 10). Ura teče od danes 20:00 naprej, vrednost je prob (%) in temp."""
     pre = ("var _forecastHours=[];function mk(day,h,temp,prob,wmo){var d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+day);"
-           "d.setHours(h);return {t:d,temp:temp,prob:prob||0,wmo:wmo};}")
+           "d.setHours(h);return {t:d,temp:temp,prob:prob||0,wmo:wmo};}"
+           "function mm(day,h,temp,prob,wmo,v){var o=mk(day,h,temp,prob,wmo);o.mm=v;return o;}")
     def run(rows):
         # vrstica: (dan, ura, temperatura, verjetnost[, koda vremena])
         body = ";".join("_forecastHours.push(mk(%d,%d,%s,%s,%s))" % (r[0], r[1], r[2], r[3], r[4] if len(r) > 4 else "undefined") for r in rows)
@@ -822,8 +823,23 @@ def hero_stavek_danes_ali_24_ur():
     sleet_t = [(0, 5, 1.0, 0), (0, 9, 1.5, 70)]
     snow_wmo = [(0, 5, 3.0, 0), (0, 9, 3.0, 70, 73)]
     rain_t = [(0, 5, 3.0, 0), (0, 9, 3.0, 70, 61)]
-    r = js("app.js", ["forecastPhrase", "_QA_SNOW", "precipKind", "PRECIP_SNOW_MAX_C", "PRECIP_RAIN_MIN_C"],
-           [run(eve), run(eve_rain), run(morning), run(late), run(snow_t), run(sleet_t), run(snow_wmo), run(rain_t)], prelude=pre)
+    # 1. 1. 2027 ob 23.00: drobna ura dežja zvečer, jutri 40 mm in sneg od 11. ure
+    def wet(rows):
+        body = ";".join("_forecastHours.push(mm(%d,%d,%s,%s,%s,%s))" % r for r in rows)
+        return {"expr": "(function(){_forecastHours=[];%s;return forecastPhrase();})()" % body}
+    storm = [(0, 23, 3, 60, 61, 0.3), (1, 3, 2, 90, 61, 6), (1, 7, 2, 90, 63, 14), (1, 11, 1, 100, 73, 10), (1, 14, 1, 100, 73, 12)]
+    heavy_rain = [(0, 23, 6, 60, 61, 0.3), (1, 9, 8, 100, 63, 25)]
+    snow_later = [(0, 23, 5, 60, 61, 0.5), (1, 15, 1, 40, 73, 3)]
+    snow_trace = [(0, 23, 5, 60, 61, 0.5), (1, 15, 1, 40, 71, 0.2)]
+    today_heavy = [(0, 9, 5, 90, 63, 22), (0, 20, 1, 90, 73, 5), (1, 2, 1, 20, 3, 0)]
+    r = js("app.js", ["forecastPhrase", "_QA_SNOW", "precipKind", "PRECIP_SNOW_MAX_C", "PRECIP_RAIN_MIN_C", "CU_SNOW_MIN_MM", "FC_HEAVY_MM"],
+           [run(eve), run(eve_rain), run(morning), run(late), run(snow_t), run(sleet_t), run(snow_wmo), run(rain_t),
+            wet(storm), wet(heavy_rain), wet(snow_later), wet(snow_trace), wet(today_heavy)], prelude=pre)
+    check(r[8].endswith(". Jutri obilne padavine, dopoldne sneg."), "obilne padavine in sneg naslednji dan", r[8])
+    check(r[9].endswith(". Jutri obilne padavine."), "obilne padavine brez snega", r[9])
+    check("jutri popoldne možnost snega." in r[10], "sneg ima prednost pred zgodnejšo uro dežja", r[10])
+    check("možnost dežja." in r[11] and "sneg" not in r[11], "sled snega (pod 1 mm) ne povozi dežja", r[11])
+    check(r[12].endswith(". Danes obilne padavine, zvečer sneg."), "obilne padavine danes", r[12])
     check("dopoldne možnost snega." in r[4], "stavek: ob ledišču sneg", r[4])
     check("dopoldne možnost dežja s snegom." in r[5], "stavek: dež s snegom", r[5])
     check("dopoldne možnost snega." in r[6], "stavek: koda vremena za sneg ima prednost", r[6])
@@ -853,6 +869,50 @@ def precip_vrsta():
         check(app[temps.index(t)] == w, "vrsta padavin: meje", f"t={t}: {app[temps.index(t)]} != {w}")
     # skladnost z deležem snega pri hitrem vprašanju: (2,5 − T) / 2, 0,5 °C je zadnja stopnja polnega snega, 2,5 °C prva čistega dežja
     check(abs((2.5 - 0.5) / 2 - 1.0) < 1e-12 and abs((2.5 - 2.5) / 2) < 1e-12, "vrsta padavin: meja = _qaRainRun")
+
+
+@test
+def arso_blok():
+    """Blok z opozorili ARSO na /nevihte/: build_body() v inject_arso_warnings.py ↔ gradi() v nevihte/opozorila.js (živa
+    osvežitev). 1. 1. 2027: stran ni pokazala stopnje (oranžna/rumena), posnetek pa je zaradi zamud delovnega toka star ure."""
+    import datetime as dt
+    import inject_arso_warnings as ia
+    now = dt.datetime(2027, 1, 1, 22, 30, tzinfo=dt.timezone.utc)
+    A = lambda lvl, typ, text, end="2027-01-02T10:59:00+00:00", **kw: dict(  # noqa: E731
+        {"level": lvl, "type": typ, "text": text, "validEnd": end}, **kw)
+    primeri = [
+        ([A("yellow", "WarningSnow", "Sneg · sob."), A("orange", "WarningWind", "Veter · pet., 1. 1. 21:00"),
+          A("yellow", "WarningRain", "Dež"), A("red", "WarningSN", "Sneženje")], "2027-01-01T10:11:00+00:00"),
+        # potekla odpadejo; neznan tip gre po ključni besedi ali na privzeto; posebni znaki in minus
+        ([A("orange", "WarningWind", "potekla", "2027-01-01T20:00:00+00:00"),
+          A("orange", "WarningAvalanche", 'Plazovi <b> & "x" \'y\' -12 °C'),
+          A("yellow", "", "Veter na Primorskem", end="")], None),
+        # rezervni vir ATOM: brez tipa in veljavnosti, brez besedila
+        ([{"level": "yellow", "text": "Rumeno opozorilo: nalivi."}, {"level": "orange", "desc": "Žled."}], "2027-07-01T08:05:00+00:00"),
+        ([A("purple", "WarningRA", "neznana stopnja")], ""),
+        ([A("orange", "WarningRA", "potekla", "2027-01-01T20:00:00+00:00")], "2027-01-01T10:11:00+00:00"),
+        ([], None),
+    ]
+    for n in (1, 2, 3, 5, 11, 12, 13, 14, 21, 101, 102):
+        primeri.append(([A("yellow", "WarningRA", f"d{i}") for i in range(n)], None))
+    vhod = {"kat": ia.kategorije(), "now": int(now.timestamp() * 1000), "primeri": primeri}
+    p = subprocess.run(
+        ["node", "-e", "const{gradi}=require('./nevihte/opozorila.js');const v=JSON.parse(require('fs').readFileSync(0,'utf8'));"
+         "process.stdout.write(JSON.stringify(v.primeri.map(([a,i])=>gradi(v.kat,a,i,v.now,''))));"],
+        input=json.dumps(vhod), capture_output=True, text=True, cwd=ROOT, timeout=60)
+    if p.returncode:
+        raise RuntimeError(p.stderr[:400])
+    for (alerts, issued), js_out in zip(primeri, json.loads(p.stdout)):
+        py = ia.build_body(alerts, issued, now)
+        if py != js_out:
+            i = next((k for k, (x, y) in enumerate(zip(py, js_out)) if x != y), min(len(py), len(js_out)))
+            check(False, "opozorila ARSO: Python = JS", f"n={len(alerts)} pri {i}: py={py[i-40:i+60]!r} js={js_out[i-40:i+60]!r}")
+        else:
+            check(True, "opozorila ARSO: Python = JS")
+    prvi = ia.build_body(*primeri[0], now)
+    check("Najvišja stopnja: <strong>rdeča</strong>" in prvi and prvi.index("Rdeče opozorilo") < prvi.index("Oranžno opozorilo")
+          < prvi.index("Rumeno opozorilo"), "stopnja je napisana in najhujša je prva")
+    check("potekla" not in ia.build_body(*primeri[1], now), "potekla opozorila ne ostanejo")
 
 
 @test

@@ -27,6 +27,11 @@ Opozorilo je **stanje, ne novica** — velja nekaj ur in se prekliče. Zato:
 - `generate_arso_newsjack_post.py` ostaja v repozitoriju zaradi teh dveh funkcij
   in zgodovine; kot generator objav se ne uporablja več.
 
+**Stopnja in živa osvežitev (1. 1. 2027):** kartica nosi »Rdeče/Oranžno/Rumeno opozorilo«, najhujša je prva, potekla (`validEnd`) odpadejo. Posnetek v
+strani zaostaja za urami (cron), zato ga `nevihte/opozorila.js` (ROČNO pisan) osveži z `/arso-warning`; ob napaki ali polju `error` obdrži zadnje stanje,
+skrije potekla in to pove. `build_body()` ↔ `gradi()` je namerna podvojitev (`test_parity.arso_blok`); kategorije in nasveti gredo v JS iz `<script id="arso-kat">`.
+`?v=` pečat skripte zapiše `frame()` (uporablja ga tudi `generate_nevihte_page.py`).
+
 ## Poročila o neurjih (`/nevihte/porocila/`, 7. 10. 2026)
 
 Ideja po pregledu neurje.si (njihova moderirana poročila o toči, nalivih, vetru). Izvedba je naša:

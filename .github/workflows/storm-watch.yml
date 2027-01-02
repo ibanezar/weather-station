@@ -109,7 +109,9 @@ jobs:
           req = urllib.request.Request(
               "https://api.meteorec.si/blog-subscribe/notify",
               data=payload,
-              headers={"Content-Type": "application/json"},
+              # Brez lastnega User-Agent Cloudflare privzeti Python-urllib zavrne s 403.
+              headers={"Content-Type": "application/json",
+                       "User-Agent": "Mozilla/5.0 (compatible; meteorec-bot/1.0; +https://meteorec.si/o-postaji.html)"},
               method="POST",
           )
           try:
