@@ -8523,7 +8523,7 @@ async function fetchMosForecast(){
 }
 
 /* MTR sneg (9. 11. 2026): kartica `#snow-card` bere napoved-snega.json (tools/predict_sneg_mos.py). p_snow je možnost
-   MERLJIVEGA snega (nov sneg ≥ 1 cm) na ARSO postaji Gornji Grad (428 m, 9 km od Rečice; model je naučen na njena opazovanja
+   MERLJIVEGA snega (nov sneg ≥ 1 cm od 7.00 tega dne do 7.00 naslednjega) na ARSO postaji Gornji Grad (428 m, 9 km od Rečice; model je naučen na njena opazovanja
    2019–2026); postaja Meteorec snega ne meri, zato je to ocena za Gornji Grad, ne za točko v Rečici. Kartica
    ima v HTML rezerviran prostor (brez CLS); zunaj sezone ali brez podatkov se skrije — nikoli ne piše »ni snega«,
    če napovedi ni. Verjetnost se zaokroži na 5 %, pod 5 % piše »< 5 %«. */
@@ -8531,13 +8531,13 @@ const SNOW_STALE_H=30;
 /* p je možnost MERLJIVEGA snega (>= 1 cm novega snega na postaji Gornji Grad), zato so pragovi nižji kot pri proksiju */
 function _snowLv(p){return p<.05?0:p<.15?1:p<.35?2:3;}
 function _snowLevel(p){return ['malo verjetno','možno','verjetno','zelo verjetno'][_snowLv(p)];}
-function _snowPct(p){const r=Math.round(p*20)*5;return r<=0?'< 5\u00A0%':r+'\u00A0%';}
+function _snowPct(p){const r=Math.round(p*20)*5;return r>=100?'> 95\u00A0%':r<=0?'< 5\u00A0%':r+'\u00A0%';}
 function _snowDay(d){
   const today=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Ljubljana'});
   const diff=Math.round((Date.parse(d.date+'T12:00:00Z')-Date.parse(today+'T12:00:00Z'))/864e5);
   const dt=new Date(d.date+'T12:00:00');
-  return {name:diff===0?'Danes':diff===1?'Jutri':MTR_SL_DAYS[dt.getDay()].slice(0,3),
-          long:diff===0?'danes':diff===1?'jutri':MTR_SL_DAYS[dt.getDay()],date:dt.getDate()+'. '+(dt.getMonth()+1)+'.'};
+  return {name:diff===-1?'Nocoj':diff===0?'Danes':diff===1?'Jutri':MTR_SL_DAYS[dt.getDay()].slice(0,3),
+          long:diff===-1?'nocoj':diff===0?'danes':diff===1?'jutri':MTR_SL_DAYS[dt.getDay()],date:dt.getDate()+'. '+(dt.getMonth()+1)+'.'};
 }
 /* Podrobnosti dneva (kot pri »Naslednjih 7 dni«: toggleCuDetail): klik, Enter ali presledek na dnevu odpre ploščo #snow-detail
    pod ploščicami, Esc ali ✕ jo zapre. Plošča kaže isto oceno po postajah v dolini in kaj vidijo modeli; vse so modelske ocene. */
@@ -8547,13 +8547,16 @@ function _snowCap(t){return t.charAt(0).toUpperCase()+t.slice(1);}
 /* Kratka razlaga iz vhodov, ki jih zares imamo (povprečna T modelov, padavine); brez trditev o količini ali obleži. */
 function _snowWhy(d){
   const t=d.tavg,T=Number.isFinite(t)?_fmtN(t,1)+' °C':'';
+  const c=Array.isArray(d.cold_models)?d.cold_models:null;
   let s='';
-  if(Number.isFinite(d.prec_mm)&&d.prec_mm<.2)s='Modeli napovedujejo suho vreme, zato je možnost snega minimalna.';
+  // Soglasje modelov pove več kot povprečje dneva: večerna fronta pride, ko je dnevno povprečje še visoko.
+  if(c&&c[0]>0)s=(c[0]===c[1]?'Vsi modeli ('+c[1]+')':c[0]+' od '+c[1]+' modelov')+(c[0]===1?' kaže':c[0]===2?' kažeta':' kažejo')+' padavine ob ledišču, torej sneg ali moker sneg.';
+  else if(Number.isFinite(d.prec_mm)&&d.prec_mm<.2)s='Modeli napovedujejo suho vreme, zato je možnost snega minimalna.';
+  else if(c)s='Noben model ne kaže omembe vrednih padavin ob ledišču.';
   else if(!Number.isFinite(t))s='';
-  else if(t>=4)s='Povprečje modelov je okoli '+T+': padavine bodo večinoma dež.';
-  else if(t>1)s='Povprečje modelov je okoli '+T+', blizu meje: v dolini je bolj verjeten dež ali moker sneg, više (Radegunda) sneg.';
+  else if(t>1)s='Povprečje dneva je okoli '+T+'; sneg je mogoč, če se ohladi, dokler še pada.';
   else s='Povprečje modelov je okoli '+T+' in padavine so napovedane: sneg v dolini je možen. Količine model ne napove.';
-  if(d.lead>=4)s+=(s?' ':'')+'Pri napovedi '+d.lead+' dni vnaprej se ocena skrči proti običajni pogostosti snega, ker so napovedi manj zanesljive.';
+  if(d.lead>=4)s+=(s?' ':'')+'Pri napovedi '+d.lead+' dni vnaprej je ocena manj zanesljiva.';
   return s;
 }
 function _snowDetailHtml(d,meta){
@@ -8575,7 +8578,7 @@ function _snowDetailHtml(d,meta){
   const why=_snowWhy(d);
   return '<div class="pd-detail-hdr">'
       +'<span class="pd-detail-title snow-detail-title">'+_ico('snowflake')+' '+_snowCap(n.long)+', '+n.date
-        +'<span class="snow-lead">napoved '+d.lead+' '+(d.lead===1?'dan':d.lead===2?'dneva':'dni')+' vnaprej</span></span>'
+        +'<span class="snow-lead">od 7. ure do 7. ure naslednjega dne</span></span>'
       +'<button type="button" class="pd-detail-close" data-snow-close aria-label="Zapri podrobnosti dneva">✕</button>'
     +'</div>'
     +'<div class="snow-d-top" data-lv="'+lv+'">'
@@ -8584,7 +8587,7 @@ function _snowDetailHtml(d,meta){
     +'</div>'
     +(rows?'<div class="snow-d-lbl">Po postajah v dolini</div><div class="snow-st">'+rows+'</div>':'')
     +(stats?'<div class="snow-d-lbl">Kaj vidijo modeli</div><div class="pd-detail-stats">'+stats+'</div>':'')
-    +'<div class="cu-detail-src">MTR · modelska ocena možnosti, da bo zapadlo vsaj 1 cm novega snega. Ne pove količine in ne, ali bo obležal. Ni uradno opozorilo.</div>';
+    +'<div class="cu-detail-src">MTR · modelska ocena možnosti, da bo zapadel vsaj 1 cm novega snega. Ne pove količine in ne, ali bo obležal. Ni uradno opozorilo.</div>';
 }
 function _snowShowDetail(scroll){
   const panel=document.getElementById('snow-detail'),box=document.getElementById('snow-days');
@@ -8639,9 +8642,13 @@ function _snowBindDetail(box){
     panel.addEventListener('keydown',e=>{if(e.key==='Escape'&&_snowOpen)closeSnowDetail(true);});
   }
 }
+/* Okno dneva teče do 7.00 naslednjega dne, zato je pred 7. uro prvi prikazani dan še včerajšnji (nočni sneg sodi vanj). */
+function _snowFrom(now){
+  return new Date((now||Date.now())-7*36e5).toLocaleDateString('sv-SE',{timeZone:'Europe/Ljubljana'});
+}
 function renderSnowCard(j){
   const card=document.getElementById('snow-card');if(!card)return;
-  const days=(j&&j.in_season&&Array.isArray(j.days)?j.days:[]).filter(d=>d&&d.date&&Number.isFinite(d.p_snow));
+  const days=(j&&j.in_season&&Array.isArray(j.days)?j.days:[]).filter(d=>d&&d.date&&Number.isFinite(d.p_snow)&&d.date>=_snowFrom()).slice(0,5);
   if(!days.length){card.hidden=true;_snowCur=null;closeSnowDetail();return;}
   card.hidden=false;
   _snowCur={days,meta:j.station_meta||null};
@@ -8650,7 +8657,7 @@ function renderSnowCard(j){
     const n=_snowDay(d),pc=_snowPct(d.p_snow),lv=_snowLevel(d.p_snow);
     const tt=Number.isFinite(d.tavg)?_fmtN(d.tavg,1)+' °C':'';
     const mm=Number.isFinite(d.prec_mm)?(d.prec_mm<.2?'suho':_fmtN(d.prec_mm,1)+' mm'):'';
-    const aria=n.long+', '+n.date+': merljiv sneg '+(d.p_snow<.05?'manj kot 5 %':Math.round(d.p_snow*20)*5+' %')+', '+lv+
+    const aria=n.long+', '+n.date+': merljiv sneg '+(d.p_snow<.05?'manj kot 5 %':d.p_snow>=.975?'več kot 95 %':Math.round(d.p_snow*20)*5+' %')+', '+lv+
       '; povprečje modelov '+tt.replace(' ',' ')+', padavine '+mm.replace(' ',' ')+'. Podrobnosti';
     return '<div class="snow-day snow-click" role="button" tabindex="0" aria-expanded="false" aria-controls="snow-detail" aria-label="'+aria+'"'
       +' data-date="'+d.date+'" data-lv="'+_snowLv(d.p_snow)+'">'

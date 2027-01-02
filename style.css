@@ -4989,6 +4989,8 @@ main .subscribe-box .sub-desc{font-size:var(--fs-sm);line-height:1.5}
 /* Rezervirana višina zaprte kartice (brez CLS): izmerjena naravna višina po širinah (Playwright, 9. 11. 2026, z vrstico namiga), vsaka stopnja malo
    konzervativna. Višina se spreminja stopničasto, ker se besedilo (naslov, ploščice) lomi različno; ob spremembi besedila izmeri znova. */
 .snow-card{min-height:21.5rem}
+@media(min-width:1280px){.snow-card{min-height:25.8rem}}
+@media(min-width:1600px){.snow-card{min-height:23.7rem}}
 @media(max-width:1024px){.snow-card{min-height:22.6rem}}
 @media(max-width:712px){.snow-card{min-height:23.8rem}}
 @media(max-width:595px){.snow-card{min-height:24.7rem}}

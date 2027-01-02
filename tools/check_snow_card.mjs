@@ -28,7 +28,7 @@ const port = server.address().port;
 
 const mk = (i, p, t, mm, ps) => ({
   date: new Date(Date.now() + i * 864e5).toISOString().slice(0, 10), lead: i, p_snow: p, p_proxy: Math.min(.95, p * 1.8), basis: 'observed',
-  stations: { 'Gornji Grad': p, 'Luče': ps[0], 'Radegunda': ps[1], 'Solčava': ps[2] }, tavg: t, prec_mm: mm, n_models: 4,
+  stations: { 'Gornji Grad': p, 'Luče': ps[0], 'Radegunda': ps[1], 'Solčava': ps[2] }, tavg: t, prec_mm: mm, n_models: 4, cold_models: [p > .25 ? 4 : p > .1 ? 1 : 0, 4],
 });
 const sample = () => ({
   generated_at: new Date().toISOString(), model_version: '0.4', in_season: true, main_station: 'Gornji Grad',
@@ -62,12 +62,12 @@ for (const w of [1280, 390, 320]) {
     return { rows: [...d.querySelectorAll('.snow-st-row')].map(r => r.textContent.replace(/\s+/g, ' ').trim()), expanded: t && t.getAttribute('aria-expanded'),
       pct: d.querySelector('.snow-d-pct').textContent.trim(), title: d.querySelector('.snow-detail-title').textContent, overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth };
   });
-  ok(`${w}px: klik odpre ploščo za izbrani dan`, await isOpen(page) && o.expanded === 'true' && /3 dni vnaprej/.test(o.title), JSON.stringify(o));
+  ok(`${w}px: klik odpre ploščo za izbrani dan`, await isOpen(page) && o.expanded === 'true' && /do 7\. ure naslednjega dne/.test(o.title) && o.pct.startsWith('45'), JSON.stringify(o));
   ok(`${w}px: štiri postaje, višina samo pri Gornjem Gradu in Radegundi`, o.rows.length === 4 && /428/.test(o.rows[0]) && /794/.test(o.rows[2]) && !/ m/.test(o.rows[1] + o.rows[3]), JSON.stringify(o.rows));
   ok(`${w}px: stran se ne razširi vodoravno`, !o.overflow);
   if (w === 1280) {
     await page.click('#snow-days .snow-day:nth-child(2)');
-    ok('preklop na drug dan', await isOpen(page) && /2 dneva vnaprej/.test(await page.textContent('.snow-detail-title')));
+    ok('preklop na drug dan', await isOpen(page) && /10/.test(await page.textContent('.snow-d-pct')) && /1 od 4 modelov kaže/.test(await page.textContent('.snow-d-why')));
     await page.click('#snow-days .snow-day:nth-child(2)');
     ok('ponovni klik zapre', !(await isOpen(page)));
     await page.focus('#snow-days .snow-day:nth-child(4)'); await page.keyboard.press('Enter');

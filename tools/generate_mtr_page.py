@@ -26,7 +26,7 @@ import generate_seo_pages as seo  # noqa: E402
 URL = "/mtr/"
 REL = "mtr/index.html"
 PUBLISHED = "2026-11-03"
-MODIFIED = "2026-11-03"       # ročno: popravi ob vsaki spremembi vsebine spodaj
+MODIFIED = "2027-01-02"       # ročno: popravi ob vsaki spremembi vsebine spodaj
 INDEX_HTML = os.path.join(seo.ROOT, "index.html")
 M_START = "<!-- MTR-KUHINJA:START (tools/generate_mtr_page.py: ne urejaj ročno) -->"
 M_END = "<!-- MTR-KUHINJA:END -->"
@@ -44,6 +44,7 @@ HIST = [
     ("h-a", "24. 10. 2026", "Začetek beleženja pravih napovedi višinskega profila, oblačnosti po slojih in snega (D+1 do D+3). Open-Meteo za te spremenljivke nima arhiva, zato jih zbiramo sproti. Ocena koristi je mogoča šele po zimi 2026/27."),
     ("h-t", "2. 11. 2026", "Krivulja na junaški kartici je zasidrana na zadnjo meritev: razlika meritev – model izzveni v 6 urah. To je samo prikaz in ne vpliva na točnost."),
     ("h-t", "3. 11. 2026", "Čas izzvenevanja zasidranja je prvič izmerjen (13. 7.–1. 11., okoli 108 dni, napoved izpred dneva): utež napake pade z 0,88 po 1 uri na 0,34 po 6 urah in 0,14 po 12 urah, kar je bližje linearnemu izzvenevanju čez 9 ur kot čez 6. Povprečna MAE čez 1–12 ur: brez zasidranja 1,69&nbsp;°C, 6 ur 1,52&nbsp;°C, 9 ur 1,50&nbsp;°C. Razlika med 6 in 9 urami (0,02&nbsp;°C) je v mejah šuma, zato ostaja 6 ur."),
+    ("h-b", "2. 1. 2027", "MTR sneg: popravljen dan in soglasje modelov. ARSO novi sneg vodi pod datumom jutranjega odčitka, mi pa smo ga prej šteli za isti dan, zato je večerni sneg pripadel naslednjemu dnevu. Dodano je, koliko modelov kaže padavine pri 2&nbsp;°C ali manj. Veščina za jutri 0,25→0,53 (63 primerov snega na štirih postajah)."),
 ]
 
 CHIPS = {"slabse": ("Slabše", "c-red"), "brez": ("Brez dobitka", "c-gray"),
