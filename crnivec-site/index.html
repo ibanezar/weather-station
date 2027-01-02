@@ -940,10 +940,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <details class="crn-acc crn-embed">
           <summary>Vstavi značko na svojo stran</summary>
           <div class="crn-acc-body">
-            <img class="crn-embed-preview" src="https://api.meteorec.si/crnivec/znacka.svg"
+            <img class="crn-embed-preview" src="https://api.meteorec.si/crnivec-api/znacka.svg"
               alt="Črnivec indeks – živa značka" width="153" height="20" loading="lazy">
             <div class="crn-embed-row">
-              <code id="crn-embed-code" class="crn-embed-code">&lt;a href="https://crnivec.si/"&gt;&lt;img src="https://api.meteorec.si/crnivec/znacka.svg" alt="Kako je čez Črnivec? – indeks"&gt;&lt;/a&gt;</code>
+              <code id="crn-embed-code" class="crn-embed-code">&lt;a href="https://crnivec.si/"&gt;&lt;img src="https://api.meteorec.si/crnivec-api/znacka.svg" alt="Kako je čez Črnivec? – indeks"&gt;&lt;/a&gt;</code>
               <button type="button" id="crn-embed-copy" class="crn-btn">Kopiraj</button>
             </div>
             <p id="crn-embed-status" class="crn-share-status" role="status" aria-live="polite" hidden></p>
@@ -2102,7 +2102,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     }
 
     function loadVotes(){
-      fetch(API + "/crnivec/glas").then(function(r){ return r.json(); })
+      fetch(API + "/crnivec-api/glas").then(function(r){ return r.json(); })
         .then(function(d){ showVoteResult(d && d.counts); })
         .catch(function(){});
     }
@@ -2116,7 +2116,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         voteBtnGre.disabled = true;
         voteBtnNe.disabled = true;
         try { localStorage.setItem(VOTE_KEY, option); } catch (_) {}
-        fetch(API + "/crnivec/glas?option=" + option, { method: "POST" })
+        fetch(API + "/crnivec-api/glas?option=" + option, { method: "POST" })
           .then(function(r){ return r.json(); })
           .then(function(d){ showVoteResult(d && d.counts); })
           .catch(function(){ loadVotes(); });
@@ -2233,7 +2233,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     }
 
     function loadFeed(){
-      fetch(API + "/crnivec/porocila?dni=7").then(function(r){ return r.json(); })
+      fetch(API + "/crnivec-api/porocila?dni=7").then(function(r){ return r.json(); })
         .then(function(d){
           renderFeed(d && d.porocila);
           renderWeekStats(d && d.porocila);
@@ -2343,7 +2343,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         try { localStorage.setItem("crn-porocevalec-ime", ime); } catch (_) {}
         repSubmit.disabled = true;
         setStatusRep("Pošiljam …");
-        fetch(API + "/crnivec/porocilo", {
+        fetch(API + "/crnivec-api/porocilo", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -2421,7 +2421,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var boardList = document.getElementById("crn-board-list");
   function loadBoard(){
     if (!boardBox || !boardList || !window.fetch) return;
-    fetch(API + "/crnivec/lestvica").then(function(r){ return r.json(); })
+    fetch(API + "/crnivec-api/lestvica").then(function(r){ return r.json(); })
       .then(function(d){
         var lestvica = (d && d.lestvica) || [];
         // Prazna lestvica ne zasede prostora (P3 vsebina, glej opombo pri CSS).

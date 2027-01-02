@@ -993,7 +993,7 @@ def archive_yesterday_vote():
     if any(e.get("datum") == yesterday for e in hist):
         return hist
     try:
-        url = f"{WORKER_BASE}/crnivec/glas?datum={yesterday}"
+        url = f"{WORKER_BASE}/crnivec-api/glas?datum={yesterday}"
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; Meteorec-Crnivec/1.0)"})
         with urllib.request.urlopen(req, timeout=10) as r:
             data = json.loads(r.read().decode("utf-8"))
@@ -2743,7 +2743,7 @@ SHARE_JS_TEMPLATE = '''
     }
 
     function loadVotes(){
-      fetch(API + "/crnivec/glas").then(function(r){ return r.json(); })
+      fetch(API + "/crnivec-api/glas").then(function(r){ return r.json(); })
         .then(function(d){ showVoteResult(d && d.counts); })
         .catch(function(){});
     }
@@ -2757,7 +2757,7 @@ SHARE_JS_TEMPLATE = '''
         voteBtnGre.disabled = true;
         voteBtnNe.disabled = true;
         try { localStorage.setItem(VOTE_KEY, option); } catch (_) {}
-        fetch(API + "/crnivec/glas?option=" + option, { method: "POST" })
+        fetch(API + "/crnivec-api/glas?option=" + option, { method: "POST" })
           .then(function(r){ return r.json(); })
           .then(function(d){ showVoteResult(d && d.counts); })
           .catch(function(){ loadVotes(); });
@@ -2874,7 +2874,7 @@ SHARE_JS_TEMPLATE = '''
     }
 
     function loadFeed(){
-      fetch(API + "/crnivec/porocila?dni=7").then(function(r){ return r.json(); })
+      fetch(API + "/crnivec-api/porocila?dni=7").then(function(r){ return r.json(); })
         .then(function(d){
           renderFeed(d && d.porocila);
           renderWeekStats(d && d.porocila);
@@ -2984,7 +2984,7 @@ SHARE_JS_TEMPLATE = '''
         try { localStorage.setItem("crn-porocevalec-ime", ime); } catch (_) {}
         repSubmit.disabled = true;
         setStatusRep("Pošiljam …");
-        fetch(API + "/crnivec/porocilo", {
+        fetch(API + "/crnivec-api/porocilo", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -3062,7 +3062,7 @@ SHARE_JS_TEMPLATE = '''
   var boardList = document.getElementById("crn-board-list");
   function loadBoard(){
     if (!boardBox || !boardList || !window.fetch) return;
-    fetch(API + "/crnivec/lestvica").then(function(r){ return r.json(); })
+    fetch(API + "/crnivec-api/lestvica").then(function(r){ return r.json(); })
       .then(function(d){
         var lestvica = (d && d.lestvica) || [];
         // Prazna lestvica ne zasede prostora (P3 vsebina, glej opombo pri CSS).
@@ -3755,7 +3755,7 @@ def build_body(data):
     # uporabniški vnos.
     # Ovita v povezavo na crnivec.si: brez nje značka na tuji strani ne pripelje
     # nikogar nazaj (in ne šteje kot povezava na stran).
-    embed_snippet = (f'&lt;a href="{CRN_SITE}/"&gt;&lt;img src="{WORKER_BASE}/crnivec/znacka.svg" '
+    embed_snippet = (f'&lt;a href="{CRN_SITE}/"&gt;&lt;img src="{WORKER_BASE}/crnivec-api/znacka.svg" '
                      f'alt="Kako je čez Črnivec? – indeks"&gt;&lt;/a&gt;')
 
     quotes_json = json.dumps(QUOTES, ensure_ascii=False).replace("</", "<\\/")
@@ -4023,7 +4023,7 @@ def build_body(data):
         <details class="crn-acc crn-embed">
           <summary>Vstavi značko na svojo stran</summary>
           <div class="crn-acc-body">
-            <img class="crn-embed-preview" src="{WORKER_BASE}/crnivec/znacka.svg"
+            <img class="crn-embed-preview" src="{WORKER_BASE}/crnivec-api/znacka.svg"
               alt="Črnivec indeks – živa značka" width="153" height="20" loading="lazy">
             <div class="crn-embed-row">
               <code id="crn-embed-code" class="crn-embed-code">{embed_snippet}</code>

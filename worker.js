@@ -5082,7 +5082,9 @@ export default {
     }
 
     const url  = new URL(request.url);
-    const path = url.pathname;
+    // Vse na api.meteorec.si/crnivec/… prestreže preusmeritev v coni meteorec.si (301 na crnivec.si),
+    // še preden zahteva pride do workerja. Zato odjemalci kličejo /crnivec-api/…, tu pa postane /crnivec/….
+    const path = url.pathname.replace(/^\/crnivec-api\//, "/crnivec/");
 
     // ── /vreme/YYYY/MM/ — edge-rendered current month archive page ─────────
     // Only intercepts when Worker is deployed as a route on meteorec.si.

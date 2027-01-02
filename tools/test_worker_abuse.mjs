@@ -100,5 +100,20 @@ check(last.status === 429, 'komentarji omejeni po IP (429)');
 r = await call('/blog-comments', 'POST', { slug: 'test-clanek', comment: { x: 1 } });
 check(r.status < 500, 'komentar, ki ni niz, ni 500 (' + r.status + ')');
 
+// ── api.meteorec.si/crnivec/… prestreže preusmeritev cone, zato odjemalci kličejo /crnivec-api/… ──
+r = await call('/crnivec-api/porocilo', 'POST', { zona: 'sonce', porocevalec: 'porocevalec01' });
+check(r.status === 200, 'poročilo prek /crnivec-api/ sprejeto (' + r.status + ')');
+r = await call('/crnivec-api/porocila?dni=7');
+check(r.status === 200 && (await r.json()).porocila.length === 1, 'poročilo je na seznamu prek /crnivec-api/');
+for (const p2 of ['/crnivec-api/glas', '/crnivec-api/lestvica', '/crnivec-api/igra/lestvica']) {
+  check((await call(p2)).status === 200, p2 + ' odgovori');
+}
+for (const f of ['tools/generate_crnivec_page.py', 'crnivec-igra/voznja.js', 'crnivec-site/index.html',
+                 'crnivec-site/lipa/index.html', 'crnivec-site/igra/voznja.js']) {
+  const bad = fs.readFileSync(path.join(ROOT, f), 'utf8')
+    .match(/(API *\+ *["']|\{WORKER_BASE\}|api\.meteorec\.si)\/crnivec\/\S*/g);
+  check(!bad, f + ': ne kliče preusmerjene poti /crnivec/' + (bad ? ' (' + bad[0] + ')' : ''));
+}
+
 fs.rmSync(dir, { recursive: true, force: true });
 process.exit(fails ? 1 : 0);

@@ -1718,7 +1718,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     }
 
     function loadVotes(){
-      fetch(API + "/crnivec/glas").then(function(r){ return r.json(); })
+      fetch(API + "/crnivec-api/glas").then(function(r){ return r.json(); })
         .then(function(d){ showVoteResult(d && d.counts); })
         .catch(function(){});
     }
@@ -1732,7 +1732,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         voteBtnGre.disabled = true;
         voteBtnNe.disabled = true;
         try { localStorage.setItem(VOTE_KEY, option); } catch (_) {}
-        fetch(API + "/crnivec/glas?option=" + option, { method: "POST" })
+        fetch(API + "/crnivec-api/glas?option=" + option, { method: "POST" })
           .then(function(r){ return r.json(); })
           .then(function(d){ showVoteResult(d && d.counts); })
           .catch(function(){ loadVotes(); });
@@ -1849,7 +1849,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     }
 
     function loadFeed(){
-      fetch(API + "/crnivec/porocila?dni=7").then(function(r){ return r.json(); })
+      fetch(API + "/crnivec-api/porocila?dni=7").then(function(r){ return r.json(); })
         .then(function(d){
           renderFeed(d && d.porocila);
           renderWeekStats(d && d.porocila);
@@ -1959,7 +1959,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         try { localStorage.setItem("crn-porocevalec-ime", ime); } catch (_) {}
         repSubmit.disabled = true;
         setStatusRep("Pošiljam …");
-        fetch(API + "/crnivec/porocilo", {
+        fetch(API + "/crnivec-api/porocilo", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -2037,7 +2037,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var boardList = document.getElementById("crn-board-list");
   function loadBoard(){
     if (!boardBox || !boardList || !window.fetch) return;
-    fetch(API + "/crnivec/lestvica").then(function(r){ return r.json(); })
+    fetch(API + "/crnivec-api/lestvica").then(function(r){ return r.json(); })
       .then(function(d){
         var lestvica = (d && d.lestvica) || [];
         // Prazna lestvica ne zasede prostora (P3 vsebina, glej opombo pri CSS).

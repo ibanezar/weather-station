@@ -336,3 +336,10 @@ z njimi največ 50 km/h, na ledu/snegu pa veliko več oprijema).
 - Stran je v sitemapu in `llms.txt` crnivec.si ter v `CRN_PAGES` v `geo_audit.py`.
   Z glavne strani vodi nanjo kartica ob lestvici poročevalcev (ne v prvem zaslonu).
 
+### API poti: `/crnivec-api/`, ne `/crnivec/` (2. 1. 2027)
+
+Na `api.meteorec.si` vse pod `/crnivec/` s 301 preusmeri na `crnivec.si` (pravilo za staro stran `meteorec.si/crnivec/` v coni
+ne preverja gostitelja), zato od prehoda na `api.meteorec.si` (15. 12. 2026) niso delali poročila, glasovanje, lestvici in značka.
+Odjemalci kličejo `api.meteorec.si/crnivec-api/…`, `worker.js` to na začetku `fetch()` prepiše v `/crnivec/…`. **Nova pot gre
+v worker kot `/crnivec/…`, odjemalec jo kliče kot `/crnivec-api/…`** (preverja `tools/test_worker_abuse.mjs`).
+
