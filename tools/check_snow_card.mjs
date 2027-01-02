@@ -82,6 +82,15 @@ for (const w of [1280, 390, 320]) {
   await ctx.close();
 }
 
+{
+  const { ctx, page } = await open(390, 900);
+  const lv = await page.$$eval('#snow-days .snow-day', a => a.map(x => x.querySelector('.snow-day-val').textContent.replace(/\s/g, ' ') + ' ' + x.querySelector('.snow-day-lv').textContent));
+  ok('beseda ustreza odstotku (meje 5/35/65 %)', lv[1] === '10 % možno' && lv[2] === '45 % verjetno' && lv[3] === '30 % možno' && lv[4] === '< 5 % malo verjetno', JSON.stringify(lv));
+  const f = await page.evaluate(() => [.34, .35, .64, .65, .9].map(_snowLevel));
+  ok('meje besedne ocene', JSON.stringify(f) === JSON.stringify(['verjetno', 'verjetno', 'zelo verjetno', 'zelo verjetno', 'zelo verjetno']), JSON.stringify(f));
+  await ctx.close();
+}
+
 console.log('rezervirana višina zaprte kartice');
 const widths = process.env.WIDTHS ? process.env.WIDTHS.split(',').map(Number) : [1600, 1280, 1100, 1030, 1010, 1000, 900, 760, 720, 714, 712, 700, 640, 605, 600, 598, 590, 570, 560, 545, 540, 530, 520, 500, 460, 445, 440, 435, 430, 400, 392, 390, 381, 380, 375, 360, 350, 349, 345, 340, 330, 327, 325, 320];
 const short = [];
