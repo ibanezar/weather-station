@@ -24,7 +24,7 @@ Na IG: povezava v prvi komentar kot kratka koda `meteorec.si/i/zyrf` (polni URL 
 
 🍄 Ta goba ni zrasla v snegu.
 
-Ko iz snega pokuka jurček ali marela, je skoraj gotovo začela rasti teden ali dva prej. 12. in 13. novembra je v Rečici padlo 82,5 mm dežja. Jurček po dežju potrebuje 8 do 16 dni, sneg pa je zapadel 26. novembra, sredi tega okna.
+Ko iz snega pokuka jurček ali marela, je skoraj gotovo začela rasti teden ali dva prej. 12. in 13. novembra je na Rečici padlo 82,5 mm dežja. Jurček po dežju potrebuje 8 do 16 dni, sneg pa je zapadel 26. novembra, sredi tega okna.
 
 Zakaj so pod snegom tudi čisto mlade gobe in kdaj jih je bolje pustiti v gozdu, sem razložil v članku.
 
@@ -36,7 +36,7 @@ Ste letos tudi vi našli gobo pod snegom?
 
 –2,8 °C v zraku, nad 1 °C v tleh.
 
-Od 26. do 30. novembra je postaja v Rečici ponoči izmerila do –2,8 °C. Tla pod 17 cm snega so po modelu ostala nad 1 °C. Sneg je dober izolator, ker je v njem veliko zraka.
+Od 26. do 30. novembra je postaja na Rečici ponoči izmerila do –2,8 °C. Tla pod 17 cm snega so po modelu ostala nad 1 °C. Sneg je dober izolator, ker je v njem veliko zraka.
 
 Zaščita pa ima mejo. Ko je snega ostalo le še okoli 5 cm in je bilo zjutraj –8,5 °C, je zgornja plast tal zmrznila.
 
@@ -48,7 +48,7 @@ Ste kdaj pod snegom našli mehko, nezmrznjeno zemljo?
 
 Jurčki pod snegom niso naključje. Vse se je začelo z dežjem.
 
-🌧 12.–13. 11.: 82,5 mm dežja v Rečici
+🌧 12.–13. 11.: 82,5 mm dežja na Rečici
 🍄 20.–29. 11.: okno za jurčke (8–16 dni po dežju)
 ❄️ 26. 11.: sneg, do 17 cm
 
@@ -88,7 +88,7 @@ Kartici 9 in 10 imata fotografijo z licenco CC BY: **navedba avtorja na kartici 
 
 Kako je ta goba prišla pod sneg? Odgovor ni mraz. Odgovor je dež.
 
-Sredi novembra je v Rečici v dveh dneh padlo 82,5 mm dežja. Gobe po dežju potrebujejo od nekaj dni do dveh tednov, da trosnjak pokuka iz tal. Sneg je prišel ravno takrat, 26. novembra.
+Sredi novembra je na Rečici v dveh dneh padlo 82,5 mm dežja. Gobe po dežju potrebujejo od nekaj dni do dveh tednov, da trosnjak pokuka iz tal. Sneg je prišel ravno takrat, 26. novembra.
 
 Ste letos našli gobo, ki je že imela kapo iz snega?
 

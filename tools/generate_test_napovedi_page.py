@@ -538,7 +538,7 @@ def build_body(data, n_csv_rows):
              f'Pri napovedi za jutri (D+1) ima v tem vzorcu ({n_obs} dni) najnižjo povprečno napako '
              f'{d1_rows[0][0] if d1_rows else "—"}. Razlike med viri se z vodilnim časom (D+2, D+3, …) spreminjajo — '
              'glej tabelo po vodilnem času zgoraj.'),
-            ("Kateri model najbolje napove padavine v Rečici?",
+            ("Kateri model najbolje napove padavine na Rečici?",
              'Pri napovedi za jutri so si viri po CSI zelo blizu in zanesljivega zmagovalca ni; za napoved čez nekaj dni '
              'je pri izdatnem dežju v prednosti AI model ECMWF AIFS, ki pa pogosteje napove dež, kot ga pade. '
              'Natančne vrednosti so v razdelku Padavine zgoraj.'),

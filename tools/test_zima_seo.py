@@ -101,13 +101,13 @@ check(re.search(r"Mozirje \(340 m\)</th><td>dež<", places) is not None, "Mozirj
 check(re.search(r"Gornji Grad \(431 m\)</th><td>dež s snegom<", places) is not None, "Gornji Grad (431 m): dež s snegom")
 check(re.search(r"Luče \(700 m\)</th><td>sneg<", places) is not None, "Luče (700 m): sneg")
 check(re.search(r"Solčava \(560 m\)</th><td>dež s snegom<", places) is not None, "Solčava (560 m, nad mejo, a v pasu): dež s snegom")
-# kratko: tri stanja v Rečici (366 m)
+# kratko: tri stanja na Rečici (366 m)
 def kratko_for(line):
     d = json.loads(json.dumps(DATA)); d["snow_line"]["current_line_m"] = line
     return z.snow_line_kratko(d)
-check("pada dež, ne sneg" in kratko_for(800), "kratko: meja 800 m → dež v Rečici")
-check("pada dež s snegom" in kratko_for(400), "kratko: meja 400 m → dež s snegom v Rečici")
-check("sneži tudi v Rečici" in kratko_for(200), "kratko: meja 200 m → sneži v Rečici")
+check("pada dež, ne sneg" in kratko_for(800), "kratko: meja 800 m → dež na Rečici")
+check("pada dež s snegom" in kratko_for(400), "kratko: meja 400 m → dež s snegom na Rečici")
+check("sneži tudi na Rečici" in kratko_for(200), "kratko: meja 200 m → sneži na Rečici")
 
 # ── 5. hub ────────────────────────────────────────────────────────────────
 HUB_DATA = None

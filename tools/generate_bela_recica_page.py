@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-tools/generate_bela_recica_page.py — /bela-recica/ »Bel božič v Rečici?« (21. 12. 2026)
+tools/generate_bela_recica_page.py — /bela-recica/ »Bel božič na Rečici?« (21. 12. 2026)
 
 Verjetnost snežne odeje na božično jutro (24., 25., 26. 12., ura 7) kot DELEŽ SCENARIJEV napovednih ansamblov Open-Meteo (ECMWF IFS 51 članov, GFS 31;
 snow_depth ≥ 1 cm), za Rečico ob Savinji in štiri nižinske kraje; rahlo sneženje v zraku šteje tudi ICON (40 članov). Delež članov je približek verjetnosti, NI
@@ -343,7 +343,7 @@ def fan_svg(series, year):
     def y(v):
         return T + (hi - v) / (hi - lo) * (H - T - B)
 
-    out = [f'<svg class="br-svg" viewBox="0 0 {W} {H}" role="img" aria-label="Temperatura zraka v Rečici v prihodnjih dneh: razpon in mediana ansambla ECMWF">']
+    out = [f'<svg class="br-svg" viewBox="0 0 {W} {H}" role="img" aria-label="Temperatura zraka na Rečici v prihodnjih dneh: razpon in mediana ansambla ECMWF">']
     # poudarjeni božični dnevi
     day_first = {}
     for i, (t, *_) in enumerate(series):
@@ -449,7 +449,7 @@ FAQ = [
     ("Od kod je verjetnost?", "Open-Meteo objavlja napovedne ansamble: isti model se požene večkrat z rahlo spremenjenimi začetnimi pogoji. Štejemo, v koliko od 82 scenarijev (ECMWF 51, GFS 31) je ob 7. uri vsaj 1 cm snega. Ta delež je približek verjetnosti, ni umerjena verjetnost in ni uradna napoved."),
     ("Zakaj se napoved spreminja?", "Do božiča je še nekaj dni; ansambli se osvežijo vsakih nekaj ur. Manjša kot je razlika med scenariji, bolj zanesljiv je izid. Za dneve čez pet do šest dni naprej je negotovost velika."),
     ("Ali bo sneg v hribih, če ga v dolini ni?", "Pogosto da. Mreža modela je 0,25° (približno 20 km) in ne loči dolin od gora, zato ta stran velja za nižine. Za Golte in vrhove glejte Vreme v gorah, za Alpe Snegofili, za Črnivec crnivec.si."),
-    ("Zakaj niste uporabili lastne ocene snežne odeje?", "Postaja IREICA1 snega ne meri. Lastna računska ocena brez senzorja čez zimo zaide; 11. 12. je ročna meritev v Rečici kazala 0 cm, zato jo za to stran ne uporabljamo. Stanje zdaj je prvi urni vnos ansambla."),
+    ("Zakaj niste uporabili lastne ocene snežne odeje?", "Postaja IREICA1 snega ne meri. Lastna računska ocena brez senzorja čez zimo zaide; 11. 12. je ročna meritev na Rečici kazala 0 cm, zato jo za to stran ne uporabljamo. Stanje zdaj je prvi urni vnos ansambla."),
     ("Zakaj so v zgodovini podatki iz Gornjega Grada in Luč?", "Ti postaji ARSO imata arhiv višine snežne odeje in sta najbližji dolinski postaji. Gornji Grad leži na 428 m, Rečica na 366 m; sedem božičev je premalo za klimatologijo, zato je to vzorec, ne pravilo."),
 ]
 
@@ -471,8 +471,8 @@ def hero_forecast(res, year):
     n = d25["n_cover"]
     scen = (f"{d25['cover']} od {n} {mn(n, 'scenarija', 'scenarijev', 'scenarijev', 'scenarijev')} ima ob 7. uri snežno odejo.") if n else "Ansambel božiča še ne zajema."
     now = res["now_cm"]
-    now_txt = ("Zdaj model v Rečici snežne odeje ne vidi." if (now is not None and now < 1) else
-               f"Zdaj ima model v Rečici približno {seo.num(now, 0)} cm snega." if now is not None else "")
+    now_txt = ("Zdaj model na Rečici snežne odeje ne vidi." if (now is not None and now < 1) else
+               f"Zdaj ima model na Rečici približno {seo.num(now, 0)} cm snega." if now is not None else "")
     now_chip = "ni" if (now is not None and now < 1) else (seo.num(now, 0) + " cm") if now is not None else "ni podatka"
     chips = [f"snežna odeja zdaj: {now_chip}", f"rahlo sneženje 25. 12.: {pct(d25['p_snow'])} scenarijev"]
     return (f'  <div class="br-hero" style="--c:{color}">\n    {ring_svg(d25["p_cover"], color, f"Verjetnost snežne odeje na božič: {pct(d25['p_cover'])}")}\n'
@@ -520,13 +520,13 @@ def build_forecast_body(places_res, series, rows, year, today):
     hist_line = ("Na božič (25. 12.) je bilo vsaj 1 cm snežne odeje: " + "; ".join(hist_note) + ".") if hist_note else ""
     return f'''{seo.crumbs_html([("Meteorec", "/"), ("Bel božič", None)])}
 {seo.stn_badge()}
-  <h1 class="page-title">Bel božič v Rečici?</h1>
+  <h1 class="page-title">Bel božič na Rečici?</h1>
   <p class="post-meta">Verjetnost snežne odeje 24., 25. in 26. 12. · ansambli ECMWF in GFS (Open-Meteo) · posodobljeno {today.day}. {today.month}. {today.year}</p>
 <div class="br-viz">
 {hero_forecast(res, year)}
   <p class="muted-note"><strong>Modelski približek, ne uradna napoved.</strong> Delež scenarijev ni umerjena verjetnost; ansambel ni preverjen na naših božičih. Za Golte in vrhove glejte <a href="/vreme-v-gorah/">Vreme v gorah</a>.</p>
   <h2>Tri božične jutra</h2>
-  <p class="archive-intro">Vsaka pika je en napovedni scenarij (51 ECMWF + 31 GFS). Polna pika pomeni, da ima ob 7. uri v Rečici vsaj 1 cm snežne odeje.</p>
+  <p class="archive-intro">Vsaka pika je en napovedni scenarij (51 ECMWF + 31 GFS). Polna pika pomeni, da ima ob 7. uri na Rečici vsaj 1 cm snežne odeje.</p>
 {day_cards(res, year)}
   <h2>Temperatura v prihodnjih dneh</h2>
   <p class="archive-intro">Mediana in razpon 10.–90. percentila ansambla ECMWF za Rečico. Pod črto 0 °C lahko sneg obleži, nad njo se tali.</p>
@@ -571,7 +571,7 @@ def build_archive_body(rows, today):
     line = ("Na božič (25. 12.) je bilo vsaj 1 cm snežne odeje (" + "; ".join(notes) + " božičev).") if notes else ""
     return f'''{seo.crumbs_html([("Meteorec", "/"), ("Bel božič", None)])}
 {seo.stn_badge()}
-  <h1 class="page-title">Bel božič v Rečici?</h1>
+  <h1 class="page-title">Bel božič na Rečici?</h1>
   <p class="post-meta">Zgodovina božičev v Zgornji Savinjski dolini · napoved verjetnosti snega je tu od 14. do 26. decembra</p>
 <div class="br-viz">
   <p class="archive-intro"><strong>Napoved za božič se na tej strani pojavi 14. decembra.</strong> Do takrat je tu pregled preteklih božičev. {esc(line)}</p>
@@ -579,7 +579,7 @@ def build_archive_body(rows, today):
     <div class="br-leg"><span><i style="background:var(--br-snow2)"></i>Gornji Grad (428 m)</span><span><i style="background:var(--br-warm)"></i>Luče</span><span>višina snežne odeje 25. 12. v cm</span></div>
   </div>
   {hist_table(rows)}
-  <p class="muted-note">Vir snežne odeje: Agencija Republike Slovenije za okolje (ARSO), arhiv meritev. Postaja IREICA1: samo zunanje meritve; sneg v Rečici ne merimo.</p>
+  <p class="muted-note">Vir snežne odeje: Agencija Republike Slovenije za okolje (ARSO), arhiv meritev. Postaja IREICA1: samo zunanje meritve; sneg na Rečici ne merimo.</p>
   <div class="card" style="margin-bottom:1rem"><div class="clabel">Povezave</div>
     <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.65rem">
       <a href="/bozicek/" class="mtn-avk-link">Božiček nad Slovenijo →</a><a href="/bozicni-casovni-stroj/" class="mtn-avk-link">Božični časovni stroj (od 1961) →</a><a href="/zima/" class="mtn-avk-link">Zima →</a><a href="/zima/snezna-karta/" class="mtn-avk-link">Snežna karta →</a>
@@ -620,7 +620,7 @@ def article_block(places_res, year, today):
         s = "Po nižinah je bel božič možen, ni pa zanesljiv."
     rng = pct(hi) if pct(lo) == pct(hi) else f"od {round(lo * 100)} do {pct(hi)}"
     d = places_res[0][1]["days"][25]
-    temp = (f" V Rečici ob Savinji kaže na božič od {deg(d['tmin'][1])} do {deg(d['tmax'][1])} °C." if d["tmin"] and d["tmax"] else "")
+    temp = (f" Na Rečici ob Savinji kaže na božič od {deg(d['tmin'][1])} do {deg(d['tmax'][1])} °C." if d["tmin"] and d["tmax"] else "")
     rows = "".join(f"<tr><td>{esc(n)}</td>" + "".join(f"<td>{esc(pct(r['days'][dd]['p_cover']))}</td>" for dd in DAYS) + "</tr>"
                    for n, r in places_res)
     return (f'    <h2 id="napoved">Bo na božič {year} sneg?</h2>\n'
@@ -628,7 +628,7 @@ def article_block(places_res, year, today):
             '<div class="zt" tabindex="0" role="region" aria-label="Verjetnost snežne odeje po krajih"><table style="min-width:0"><thead><tr><th>Kraj</th>'
             + "".join(f"<th>{dd}. 12.</th>" for dd in DAYS) + f"</tr></thead><tbody>{rows}</tbody></table></div>\n"
             f'<p class="zt-note">V tabeli je delež scenarijev s snežno odejo ob 7. uri. Osveženo {today.day}. {today.month}. {today.year}. Ansambla ECMWF in GFS (Open-Meteo). To je modelski približek za nižine, ne uradna napoved. '
-            'Podrobno za Rečico: <a href="/bela-recica/" style="color:var(--blue)">Bel božič v Rečici</a>. Za gore: <a href="/snegofili/" style="color:var(--blue)">Snegofili</a>.</p>\n')
+            'Podrobno za Rečico: <a href="/bela-recica/" style="color:var(--blue)">Bel božič na Rečici</a>. Za gore: <a href="/snegofili/" style="color:var(--blue)">Snegofili</a>.</p>\n')
 
 
 def article_archive():
@@ -663,8 +663,8 @@ def main():
     in_window = today.month == 12 and WINDOW[0] <= today.day <= WINDOW[1]
     if in_window:
         year = today.year
-        title = "Bel božič v Rečici? Verjetnost snega 2026"[:60]
-        desc = ("Bo v Rečici ob Savinji na božič sneg? Verjetnost snežne odeje 24., 25. in 26. decembra iz napovednih ansamblov ECMWF in GFS, "
+        title = "Bel božič na Rečici? Verjetnost snega 2026"[:60]
+        desc = ("Bo na Rečici ob Savinji na božič sneg? Verjetnost snežne odeje 24., 25. in 26. decembra iz napovednih ansamblov ECMWF in GFS, "
                 "primerjava s prejšnjimi božiči.")
         by_place = []
         for name, lat, lon in PLACES:
@@ -686,8 +686,8 @@ def main():
         update_article(article_block(places_res, year, today), today)
     else:
         update_article(article_archive())
-        title = "Bel božič v Rečici: zgodovina snega na božič"
-        desc = "Kolikokrat je bilo na božič v Zgornji Savinjski dolini sneg? Višina snežne odeje po letih (ARSO) in vreme, ki ga je izmerila postaja v Rečici."
+        title = "Bel božič na Rečici: zgodovina snega na božič"
+        desc = "Kolikokrat je bilo na božič v Zgornji Savinjski dolini sneg? Višina snežne odeje po letih (ARSO) in vreme, ki ga je izmerila postaja na Rečici."
         body = build_archive_body(rows, today)
     assert len(title) <= 60 and len(desc) <= 160, (len(title), len(desc))
     seo.write_page("bela-recica/index.html", page(body, title, desc, today), force=True)

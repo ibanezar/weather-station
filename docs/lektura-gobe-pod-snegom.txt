@@ -3,7 +3,7 @@ Zakaj gobe najdemo pod snegom, čeprav je že zmrzal
 META OPIS: Jurčki in marele pod snegom so začeli rasti že pred sneženjem, po 82,5 mm dežja sredi novembra. Sneg je ohranil toploto tal. Kdaj zmrzal poškoduje gobo?
 
 UVOD
-Konec novembra so po spletu krožile fotografije jurčkov in marel, ki so kukali iz snega. Med njimi so bili tudi povsem mladi primerki. Gobe niso zrasle v snegu. Začele so rasti teden ali dva prej, po obilnem dežju 12. in 13. novembra, ko je v Rečici padlo 82,5 mm padavin. Sneg jih je torej ujel sredi rastnega vala. Pod njim so bila tla še vedno nad ničlo.
+Konec novembra so po spletu krožile fotografije jurčkov in marel, ki so kukali iz snega. Med njimi so bili tudi povsem mladi primerki. Gobe niso zrasle v snegu. Začele so rasti teden ali dva prej, po obilnem dežju 12. in 13. novembra, ko je na Rečici padlo 82,5 mm padavin. Sneg jih je torej ujel sredi rastnega vala. Pod njim so bila tla še vedno nad ničlo.
 
 01 — ODGOVOR -- Goba je začela rasti pred snegom
 
@@ -11,17 +11,17 @@ Mlada goba pod svežim snegom. Vrsta ni določena. Foto: Pexels, licenca Pexels.
 
 Kratek odgovor: goba, ki jo najdete pod snegom, je skoraj vedno začela rasti, še preden je sneg zapadel. Trosnjak ne zraste v enem dnevu. Njegova zasnova nastane v tleh, nato pa se v nekaj dneh poveča. To sem podrobneje razložil v članku »Goba zraste čez noč? Odločilo se je pred tedni«. Enako velja tudi pozimi.
 
-Letos so se razmere še posebej dobro ujele. 12. in 13. novembra je v Rečici padlo 82,5 mm dežja, 19. novembra pa še 21,9 mm. Gobarski model za jurčka predvideva od 8 do 16 dni od dežja do pojava trosnjaka. Po prvem dežju je bilo to časovno okno med 20. in 29. novembrom. Prvi sneg je zapadel v noči na 26. november, torej sredi obdobja, ko so se po modelu lahko razvijali jurčki.
+Letos so se razmere še posebej dobro ujele. 12. in 13. novembra je na Rečici padlo 82,5 mm dežja, 19. novembra pa še 21,9 mm. Gobarski model za jurčka predvideva od 8 do 16 dni od dežja do pojava trosnjaka. Po prvem dežju je bilo to časovno okno med 20. in 29. novembrom. Prvi sneg je zapadel v noči na 26. november, torej sredi obdobja, ko so se po modelu lahko razvijali jurčki.
 
 Marela se razvija hitreje: njen časovni zamik je od 2 do 8 dni. Po dežju 19. novembra je bilo njeno rastno okno med 21. in 27. novembrom. Tudi marele je torej sneg ujel sredi rasti.
 
-Dež, časovna okna rasti po dežju in sneg v Rečici
+Dež, časovna okna rasti po dežju in sneg na Rečici
 
 padavine na postaji jurček: 8–16 dni po dežju marela: 2–8 dni po dežju snežna odeja, ročna meritev
 
 Okna predstavljajo časovne zamike iz baze vrst gobarskega modela Meteorec, štete od dneva, ko je padlo vsaj 10 mm dežja. Marela ima dve časovni okni, ker je dovolj dežja padlo dvakrat. Višino snežne odeje sem izmeril ročno; postaja IREICA1 snega ne meri.
 
-82,5 mmdež, ki je v Rečici padel 12. in 13. novembra
+82,5 mmdež, ki je na Rečici padel 12. in 13. novembra
 20.–29. 11.časovno okno pojava jurčka po prvem deževnem dogodku
 26. 11.prvi sneg v dolini
 17 cmnajvečja izmerjena višina snežne odeje 26. novembra
@@ -133,4 +133,4 @@ Slovenske novice (2. 12. 2026): Podnebne spremembe narekujejo gobarsko sezono (D
 Fotografije: Pexels (dve, licenca Pexels); Simon Wa, Bled 2013 (CC BY 2.0); Kieran Roy Powell, Wales 2025 (CC BY 4.0), obe prek Wikimedia Commons.
 
 VIRI
-Viri: postaja IREICA1 (padavine in najnižja dnevna temperatura, zunanji senzor); ročna meritev snežne odeje v Rečici; Open-Meteo (temperatura tal in snežna odeja, model, točka Rečica ob Savinji, zajem 7. 12. 2026); baza vrst gobarskega modela Meteorec. Podatki: data/gobe-pod-snegom-1207.json, data/snegofili-recica.json.
+Viri: postaja IREICA1 (padavine in najnižja dnevna temperatura, zunanji senzor); ročna meritev snežne odeje na Rečici; Open-Meteo (temperatura tal in snežna odeja, model, točka Rečica ob Savinji, zajem 7. 12. 2026); baza vrst gobarskega modela Meteorec. Podatki: data/gobe-pod-snegom-1207.json, data/snegofili-recica.json.

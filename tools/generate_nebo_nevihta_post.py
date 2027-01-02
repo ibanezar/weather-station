@@ -396,7 +396,7 @@ def build_article(S):
     wi = datetime.datetime.fromisoformat(warn["issued"]).astimezone(TZ)
 
     tl = f"{hm(first['t'])}–{hm(last_t)}"
-    lead = (f"V Rečici danes popoldne ni bilo izmerljivega dežja (padlo je le nekaj kapelj), ob mraku pa je nebo zagorelo v oranžnih, rdečih in škrlatnih odtenkih. "
+    lead = (f"Na Rečici danes popoldne ni bilo izmerljivega dežja (padlo je le nekaj kapelj), ob mraku pa je nebo zagorelo v oranžnih, rdečih in škrlatnih odtenkih. "
             f"Za barvito predstavo je poskrbela nevihta za gorami. Med {hm(first['t'])} in {hm(last_t)} je mreža Blitzortung v krogu 200 km okoli postaje zabeležila {big(S.total)} strel. "
             f"Najbližja je udarila {num(S.closest, 0)} km od nas.")
 
@@ -407,7 +407,7 @@ def build_article(S):
             (big(S.total), "", f"toliko strel je bilo zabeleženih v krogu 200 km med {hm(first['t'])} in {hm(last_t)}. Za primerjavo: prejšnji teden jih je bilo 13. novembra {prev['2026-11-13']['count']}, 16. novembra pa {prev['2026-11-16']['count']}.", False),
             (num(S.closest, 0), "km", "razdalja najbližje strele danes. Ob zajemu podatkov so bile najbližje nevihtne celice zahodno od doline, nad gorami.", False),
             (num(peak_n, 0), "", f"toliko strel je bilo zabeleženih v najbolj dejavnem polurnem obdobju ({hm(peak_t)}–{hm(peak_end)}).", True),
-            (num(hi18), "°C", f"današnja najvišja temperatura v Rečici. Novembrsko povprečje najvišjih temperatur znaša {num(nov_mean_hi)} °C.", False),
+            (num(hi18), "°C", f"današnja najvišja temperatura na Rečici. Novembrsko povprečje najvišjih temperatur znaša {num(nov_mean_hi)} °C.", False),
             (num(N["rain_today_mm"], 0), "mm", f"izmerjenega dežja do {t_now} (padlo je le nekaj kapelj, ki jih dežemer ni zabeležil). Radarska ocena toče ARSO ob {toca['issued'][:16].split(' ')[-1].replace(':', '.')}: na Savinjskem stopnja 0, na Gorenjskem in v Ljubljani z okolico pa stopnja 1 (zaznavna).", False),
         ]),
     ]
@@ -464,7 +464,7 @@ def build_article(S):
         + photo("rdece-nebo.jpg", "Velik rdeč oblak z vijoličnimi pasovi nad črnim gozdom", "Rdeč oblak ob sončnem zahodu, tik pred popolno temo.", w=1400, h=1050)
         + photo("somrak.jpg", "Temen oblak z oranžnim in rožnatim robom, spodaj modro večerno nebo nad gorami", "Zadnji žar večera: temen oblak z oranžnimi robovi.", w=1400, h=1050)
         + "</div>",
-        f"<strong>Zakaj je nebo gorelo?</strong> Geometrijski sončni zahod v Rečici je bil ob {hm(ss)}, za zahodnim grebenom pa se je sonce skrilo še nekaj minut prej. Ob 17.00 je bilo po mojem izračunu približno {num(abs(alt_1700), 0)}° pod obzorjem. "
+        f"<strong>Zakaj je nebo gorelo?</strong> Geometrijski sončni zahod na Rečici je bil ob {hm(ss)}, za zahodnim grebenom pa se je sonce skrilo še nekaj minut prej. Ob 17.00 je bilo po mojem izračunu približno {num(abs(alt_1700), 0)}° pod obzorjem. "
         f"Visoki oblaki so lahko osvetljeni še dolgo po sončnem zahodu. Za oblak, ki je neposredno nad nami na višini 9 km, je meja osvetlitve približno {num(dep_9km, 0)}° pod obzorjem (izračun √(2h/R), brez upoštevanja loma svetlobe). "
         "Oblak, ki leži zahodneje od nas in je torej bliže zahajajočemu soncu, ga lahko vidi še dlje: zanj je sonce še nad obzorjem, čeprav je za nas že zašlo.",
         "Zato je nakovalo nad gorami zahodno od doline verjetno še žarelo, ko je bilo pri nas že temno. Svetloba je do oblaka prepotovala dolgo pot skozi ozračje, kjer se modra svetloba bolj razprši, rdeča in oranžna pa lažje dosežeta naše oči. "
@@ -479,7 +479,7 @@ def build_article(S):
         f"ob {t_now} pa le še {num(N['wind_kmh'])} km/h (sunki {num(N['gust_kmh'])} km/h, smer {num(N['dir_deg'], 0)}°). "
         f"Zračni tlak se je od jutra ({num(mn['pressure_hpa'])} hPa) do {t_now} ({num(N['pressure_hpa'])} hPa) zvišal za {num(dp)} hPa.",
         "Veter je torej proti večeru popustil, zračni tlak pa se je zvišal. Medtem je v gorah zahodno od nas nastajala nevihta. Iz teh številk ne morem ugotoviti, kdaj natančno je veter popustil, saj za današnji dan nimam urnega poteka vetra in zračnega tlaka.",
-        f"Zrak je bil ves dan topel in vlažen. Ob {t_now} je bilo v Rečici {temp(N['temp_c'])}, rosišče je znašalo {temp(N['dew_c'])}, relativna vlažnost pa {num(N['humidity_pct'], 0)} %. "
+        f"Zrak je bil ves dan topel in vlažen. Ob {t_now} je bilo na Rečici {temp(N['temp_c'])}, rosišče je znašalo {temp(N['dew_c'])}, relativna vlažnost pa {num(N['humidity_pct'], 0)} %. "
         f"Najvišja današnja temperatura je bila {temp(hi18)}. V našem nizu meritev od novembra 2019 je bilo med {len(nov_hi)} novembrskimi dnevi {n_ge} takih, ko je bila najvišja temperatura vsaj tako visoka. "
         f"Tako toplega 18. novembra v naših podatkih še ni bilo: prej je bila najvišja izmerjena temperatura na ta datum {temp(max(d18_prev))}.",
         "Takšen topel in vlažen zrak je nevihti verjetno zagotovil dodatno energijo. To je moja razlaga, ne neposredna meritev.",

@@ -386,7 +386,7 @@ def build_article(S):
     sys_names = {"ecmwf_ifs025": "ECMWF ENS", "icon_seamless": "ICON-EPS", "gfs025": "GEFS", "gem_global": "GEM ENS"}
 
     # --- grafi ---
-    aria1 = ("Graf: delež članov ansamblov z vsaj 1 cm in vsaj 5 cm novega snega v Rečici po dnevih od ponedeljka do nedelje. "
+    aria1 = ("Graf: delež članov ansamblov z vsaj 1 cm in vsaj 5 cm novega snega na Rečici po dnevih od ponedeljka do nedelje. "
              + "; ".join(f"{DAYS[datetime.date(2026, 11, n).weekday()]} {n}. 11.: {d[n]['cm1']} % in {d[n]['cm5']} %" for n in range(23, 30)) + ".")
     f1 = fig("Kateri dan bo v dolini snežilo?",
              '<div class="vs-leg"><span><i style="background:#3987e5;opacity:.45"></i>vsaj 1 cm snega</span><span><i style="background:#3987e5"></i>vsaj 5 cm snega</span></div>'
@@ -398,7 +398,7 @@ def build_article(S):
              "Upoštevana je poenostavitev 1 mm padavin = 1 cm snega. To je izračun količine novega snega, ne napoved debeline snežne odeje.")
 
     hh = S.hourly(366)
-    aria2 = (f"Graf: temperatura zraka v Rečici in delež članov po vrsti padavin od torka opoldne do petka opoldne. Mediana temperature je v sredo opoldne "
+    aria2 = (f"Graf: temperatura zraka na Rečici in delež članov po vrsti padavin od torka opoldne do petka opoldne. Mediana temperature je v sredo opoldne "
              f"{temp(hh['t50'][84], 1)}, v četrtek opoldne {temp(hh['t50'][108], 1)}. Prvi sneg se pojavi {when(h50)} (mediana).")
     f2 = fig("Ura za uro: temperatura ostaja blizu ničle",
              '<div class="vs-leg"><span><i style="background:#3987e5"></i>sneg</span><span><i style="background:#9085e9"></i>dež s snegom</span><span><i style="background:#199e70"></i>dež</span></div>'
@@ -419,13 +419,13 @@ def build_article(S):
     t_first = START + datetime.timedelta(hours=h50)
     fp = part(t_first.hour)
     tl = tiles([
-        (pc(w2["cm1"]), "", "toliko članov ansamblov napoveduje v Rečici vsaj 1 cm novega snega med sredo in četrtkom skupaj", False),
+        (pc(w2["cm1"]), "", "toliko članov ansamblov napoveduje na Rečici vsaj 1 cm novega snega med sredo in četrtkom skupaj", False),
         (f"{rnd(w2['med'])}", "cm", f"mediana količine novega snega v istem obdobju (razpon med 10. in 90. percentilom: {rnd(w2['p10'])}–{rnd(w2['p90'])} cm)", False),
-        (f"{DAYS[t_first.weekday()]} {t_first.hour}.00", "", "mediana ure, ko naj bi v Rečici prvič začelo snežiti", False),
+        (f"{DAYS[t_first.weekday()]} {t_first.hour}.00", "", "mediana ure, ko naj bi na Rečici prvič začelo snežiti", False),
         (temp(tue["tmin"], 0).replace(NBSP + "°C", ""), "°C", ("najnižja temperatura danes zjutraj po včerajšnji napovedi modela MTR; verjetnost" if (tuesday or wednesday) else "najnižja temperatura v torek zjutraj po modelu MTR; verjetnost")+f" zmrzali (najnižja temperatura 0 °C ali manj) je po modelu {rnd(tue['p_frost'] * 100)} %", False),
     ])
 
-    lead = (f"Da. Po današnjih izračunih bo v Rečici {teden_word()} snežilo, najverjetneje od srede {fp} do četrtka. "
+    lead = (f"Da. Po današnjih izračunih bo na Rečici {teden_word()} snežilo, najverjetneje od srede {fp} do četrtka. "
             f"Vsaj 1 cm novega snega med sredo in četrtkom skupaj napoveduje {pc(w2['cm1'])} od skupno {S.n} članov ansamblov, mediana količine pa znaša {rnd(w2['med'])} cm. "
             + ("Največ snega naj bi zapadlo v četrtek." if wednesday else f"{dva_dni.capitalize()} snega v dolini ni pričakovati."))
 
@@ -444,7 +444,7 @@ def build_article(S):
         (f"<strong>Kratek odgovor:</strong> po ansamblih sneženje v dolini prihaja že v sredo {fp}, največ snega pa naj bi zapadlo v četrtek. " if wednesday else
          f"<strong>Kratek odgovor:</strong> {dva_dni} snega v dolini ne pričakujem. Snežiti naj bi začelo v sredo {fp}, največ snega pa naj bi zapadlo v četrtek. ") +
         "Od petka naprej se napovedi med modeli precej razhajajo. "
-        f"Na nadmorski višini 700 m je sneg med sredo in četrtkom po izračunih skoraj gotov: vsaj 1 cm ga napoveduje {pc(w700['cm1'])} članov ansamblov. V Rečici (366 m) je ta delež {pc(w2['cm1'])}.",
+        f"Na nadmorski višini 700 m je sneg med sredo in četrtkom po izračunih skoraj gotov: vsaj 1 cm ga napoveduje {pc(w700['cm1'])} članov ansamblov. Na Rečici (366 m) je ta delež {pc(w2['cm1'])}.",
         tl,
         "V članku z dne 12. novembra, " + a("/blog/sneg-dolina-in-gore-petek-sobota-1112.html", "»Sneg ta teden: v dolini ne, na višinah nekaj centimetrov«") +
         f", sem zapisal, da snega v dolini ne bo. Napoved se je uresničila. ARSO v Gornjem Gradu (428 m, 9 km od Rečice) med 9. in {int(last_live[8:10])}. novembrom "
@@ -455,26 +455,26 @@ def build_article(S):
     mon_tue = pc(d[24]["cm1"]) if tuesday else pc(d[23]["cm1"]) if same else f"{pc(d[23]['cm1'])} oziroma {pc(d[24]['cm1'])}"
     sun_par = [] if (monday or tuesday or wednesday) else [
         ("Danes, v nedeljo (22. 11.), v dolini še dežuje. " if sunday else "V nedeljo (22. 11.) bo v dolini še deževalo. ") + f"Sneg je verjeten šele nad približno 1000 m: vsaj 1 cm snega na tej višini napoveduje {pc(S.day(1000, 22)['cm1'])} članov ansamblov, "
-        f"v Rečici pa le {pc(d[22]['cm1'])}."]
+        f"na Rečici pa le {pc(d[22]['cm1'])}."]
     p2 = sun_par + [
         (f"V sredo se po ansamblih sneženje začne zgodaj, a količina ostane majhna: vsaj 1 cm novega snega v sredo napoveduje {pc(d[25]['cm1'])} članov, vsaj 5 cm pa {pc(d[25]['cm5'])}. "
-         f"Jutro je blizu ledišča: ansambli za današnje jutro v Rečici kažejo mediano {temp(tue_ens, 1)}, poskusni model MTR (včerajšnja napoved) {temp(tue['tmin'], 1)} z verjetnostjo zmrzali {rnd(tue['p_frost'] * 100)} %."
+         f"Jutro je blizu ledišča: ansambli za današnje jutro na Rečici kažejo mediano {temp(tue_ens, 1)}, poskusni model MTR (včerajšnja napoved) {temp(tue['tmin'], 1)} z verjetnostjo zmrzali {rnd(tue['p_frost'] * 100)} %."
          if wednesday else
          (f"{dva_dni.capitalize()} bo padavin malo: vsaj 1 cm snega ne napoveduje noben član. " if tuesday and d[24]["cm1"] == 0 else
          f"{dva_dni.capitalize()} bo padavin malo. Vsaj 1 cm snega v posameznem dnevu napoveduje le {mon_tue} članov. ")
-        + (f"Danes zjutraj je bilo mrzlo: ansambli za današnje jutro v Rečici kažejo mediano {temp(tue_ens, 1)}, poskusni model MTR (včerajšnja napoved), ki upošteva temperaturne značilnosti dna doline, pa {temp(tue['tmin'], 1)}. " if tuesday else
-         f"Bo pa mrzlo: ansambli za torek zjutraj v Rečici kažejo mediano {temp(tue_ens, 1)}, poskusni model MTR, ki upošteva temperaturne značilnosti dna doline, pa {temp(tue['tmin'], 1)}. ")
+        + (f"Danes zjutraj je bilo mrzlo: ansambli za današnje jutro na Rečici kažejo mediano {temp(tue_ens, 1)}, poskusni model MTR (včerajšnja napoved), ki upošteva temperaturne značilnosti dna doline, pa {temp(tue['tmin'], 1)}. " if tuesday else
+         f"Bo pa mrzlo: ansambli za torek zjutraj na Rečici kažejo mediano {temp(tue_ens, 1)}, poskusni model MTR, ki upošteva temperaturne značilnosti dna doline, pa {temp(tue['tmin'], 1)}. ")
         + ("Takšna razlika je običajna ob jasnih in mirnih nočeh. Modeli takrat v dolini pogosto napovedujejo previsoke temperature." if tue_ens - tue["tmin"] >= 2
            else "Razlika med njima je tokrat majhna.")),
         f1,
-        f"Po ansamblih naj bi prvi sneg v Rečici zapadel {around(h50)} (mediana). Pri {pc(share_first)} članov naj bi vsaj enkrat snežilo do četrtka opoldne, "
+        f"Po ansamblih naj bi prvi sneg na Rečici zapadel {around(h50)} (mediana). Pri {pc(share_first)} članov naj bi vsaj enkrat snežilo do četrtka opoldne, "
         f"pri 80 % pa v obdobju {span(h10, h90)}."
         + (f" Pri tem je treba povedati, da so prve snežinke v sredo pogosto še šibke: vsaj 1 cm novega snega v sredo napoveduje le {pc(d[25]['cm1'])} članov, glavnina pa naj bi zapadla šele v četrtek ({pc(d[26]['cm1'])})." if d[25]["cm1"] < 50 else "")
         + (" Mediana ure prvega sneženja je ob objavi že mimo, zato je boljši preizkus pogled skozi okno ali meritve ARSO kot napoved." if wednesday and hour_in(h50) and (START + datetime.timedelta(hours=h50)) < (S.fetched + datetime.timedelta(hours=1)).replace(tzinfo=None) else ""),
         f"Mediana količine padavin v sredo znaša {num(wed_mm, 1)} mm, v četrtek pa {num(thu_mm, 1)} mm. "
         f"Mediana najvišje dnevne temperature bo v sredo {temp(tmax_wed, 1)}, v četrtek pa {temp(tmax_thu, 1)}.",
         f2,
-        f"V petek vsaj 1 cm snega v Rečici napoveduje še {pc(d[27]['cm1'])} članov, v soboto {pc(d[28]['cm1'])}, v nedeljo pa {pc(d[29]['cm1'])}. "
+        f"V petek vsaj 1 cm snega na Rečici napoveduje še {pc(d[27]['cm1'])} članov, v soboto {pc(d[28]['cm1'])}, v nedeljo pa {pc(d[29]['cm1'])}. "
         "Teh dni zaradi razhajanja med modeli ne bi jemal kot zanesljive napovedi. "
         f"Mediana ansamblov za soboto je {num(d[28]['mm50'], 0)} mm padavin, osnovni model Open-Meteo pa {num(det['best_match']['elev']['366'][D[28]]['mm'], 0)} mm. "
         "Večina napovedi je torej suhih, a nekaj članov še vedno napoveduje sneg.",
@@ -485,9 +485,9 @@ def build_article(S):
         photo("lift"),
         f"Na 700 m je mediana količine novega snega {rnd(w700['med'])} cm, na 1000 m {rnd(w1000['med'])} cm, na Golteh (1400 m) pa {rnd(w1400['med'])} cm. "
         "Razlika med 700 in 1400 m je majhna, ker je že na 700 m skoraj vsa napovedana količina padavin v obliki snega.",
-        (f"V Rečici je mediana {rnd(w2['med'])} cm, torej le nekaj centimetrov manj. Razpon pa je širši in pomaknjen navzdol: od {rnd(w2['p10'])} do {rnd(w2['p90'])} cm. "
+        (f"Na Rečici je mediana {rnd(w2['med'])} cm, torej le nekaj centimetrov manj. Razpon pa je širši in pomaknjen navzdol: od {rnd(w2['p10'])} do {rnd(w2['p90'])} cm. "
          if w700["med"] - w2["med"] <= 6 else
-         f"V Rečici je mediana {rnd(w2['med'])} cm, torej bistveno manj kot na 700 m (razlika {rnd(w700['med'] - w2['med'])} cm). Razpon je širši in pomaknjen navzdol: od {rnd(w2['p10'])} do {rnd(w2['p90'])} cm. "
+         f"Na Rečici je mediana {rnd(w2['med'])} cm, torej bistveno manj kot na 700 m (razlika {rnd(w700['med'] - w2['med'])} cm). Razpon je širši in pomaknjen navzdol: od {rnd(w2['p10'])} do {rnd(w2['p90'])} cm. "
          "V dolini je temperatura v času padavin bližje 0 °C, zato velik del padavin pade kot dež ali moker sneg. ")
         + "Odločilno bo, ali bo temperatura v času padavin pod ali nad 0,5 °C.",
         "Poenostavitev 1 mm padavin = 1 cm snega lahko pri mokrem snegu blizu 0 °C količino snega preceni. Mokri sneg je namreč gostejši, zato iz enake količine padavin nastane manj centimetrov snega. "
@@ -534,7 +534,7 @@ def build_article(S):
     if thu_hi - thu_lo > 30:
         thu_open = (f"Za četrtek se ansambli tokrat ne ujemajo povsem: vsaj 1 cm snega napoveduje od {thu_lo} do {thu_hi} % članov posameznega ansambla. "
                     f"Najmanj snega kaže {thu_lo_name} ({thu_lo} %): pri njem je mediana padavin v četrtek {num(thu_lo_v['mm50'], 0)} mm, mediana najvišje temperature pa {temp(thu_lo_v['tmax50'], 1)}, "
-                    "zato bi velik del padavin v dolini padel kot dež ali moker sneg. V Rečici torej ni najbolj negotova količina padavin, ampak to, ali bo padal sneg ali dež. ")
+                    "zato bi velik del padavin v dolini padel kot dež ali moker sneg. Na Rečici torej ni najbolj negotova količina padavin, ampak to, ali bo padal sneg ali dež. ")
     else:
         thu_open = f"Vsi štirje ansambli se za četrtek precej dobro ujemajo: vsaj 1 cm snega napoveduje od {thu_lo} do {thu_hi} % članov posameznega ansambla. "
     p4 = [
@@ -600,7 +600,7 @@ def build_article(S):
     p7 = [
         "Če se napoved uresniči, računajte v sredo in četrtek na sneg, v četrtek zjutraj pa tudi na poledico. Če bi dež na ohlajenih tleh zmrzoval, gre za žled: " + a("/zima/zled/", "kdaj dež zmrzuje in ali ga bo v dolini") + ", kaže modelska ocena, " + a("/blog/zled-ali-poledica-razlika-1027.html", "razliko med žledom in poledico") + " pa sem razložil v ločenem članku. "
         "Če se boste vozili po dolini, poskrbite za ustrezno zimsko opremo. "
-        "Pravila preverite pri AMZS; o času menjave pnevmatik sem pisal v članku " + a("/blog/kdaj-menjati-zimske-gume-recica-1027.html", "»Kdaj menjati zimske gume v Rečici«") + ".",
+        "Pravila preverite pri AMZS; o času menjave pnevmatik sem pisal v članku " + a("/blog/kdaj-menjati-zimske-gume-recica-1027.html", "»Kdaj menjati zimske gume na Rečici«") + ".",
         "Za prelaz Črnivec spremljajte meritve postaje DRSI na " + a("https://crnivec.si/", "crnivec.si") + ", ocene poledice na strani " + a("/zima/poledica/", "Poledica") +
         ", za mejo sneženja pa strani " + a("/zima/meja-snezenja/", "Meja sneženja") + " in " + a("/zima/snezna-karta/", "Snežna karta") + ".",
         "Ko bo sneg zapadel, lahko pomagate tudi z opazovanjem. " + a("/zima/sneg-porocila/", "Sporočite stanje v svoji regiji in višinskem pasu") +
@@ -612,7 +612,7 @@ def build_article(S):
 
     title = f"Sneg {teden_word()}: v dolini kaže na sredo in četrtek"
     assert len(title) <= 60, len(title)
-    desc = (f"Bo {teden_word()} sneg? V Rečici ga za sredo in četrtek napoveduje {w2['cm1']} % članov ansamblov, mediana je {rnd(w2['med'])} cm. "
+    desc = (f"Bo {teden_word()} sneg? Na Rečici ga za sredo in četrtek napoveduje {w2['cm1']} % članov ansamblov, mediana je {rnd(w2['med'])} cm. "
             "Kdaj, koliko in na katerih višinah?")
     assert len(desc) <= 160, len(desc)
     sections = [

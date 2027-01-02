@@ -187,7 +187,7 @@ def build_body(data):
     elif pct >= 20: desc = "Slabi pogoji — veter, dež ali premočna termika."
     else: desc = "Neprimerno za letenje."
 
-    answer = (f'  <p class="archive-intro">Ocena primernosti za letenje danes v Rečici / Savinjski dolini je '
+    answer = (f'  <p class="archive-intro">Ocena primernosti za letenje danes na Rečici / Savinjski dolini je '
               f'<strong>{pct} %</strong>. {desc} Konvekcijski strop (BL) doseže do '
               f'{max_bl if max_bl is not None else "—"} m, veter do {max_wind if max_wind is not None else "—"} km/h, '
               f'CAPE do {max_cape if max_cape is not None else "—"} J/kg — nazadnje posodobljeno {TODAY.isoformat()}.</p>')

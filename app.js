@@ -7572,7 +7572,7 @@ function _heroRefreshCond(){
   set('cond-label',_condLabelShown(cond.label));
   setFavicon(cond.icon);
 }
-// Postaja v Rečici ne meri padavin (0 mm/h v sveži meritvi), radar pa kaže šibak odmev (< 6 = pod »že dežuje«) ali je zrak suh (vlaga < 85 %).
+// Postaja na Rečici ne meri padavin (0 mm/h v sveži meritvi), radar pa kaže šibak odmev (< 6 = pod »že dežuje«) ali je zrak suh (vlaga < 85 %).
 // Samo za Rečico: drugje nimamo dežemera. Neznana meritev ali vlaga = radar ostane glavni (ne skrivamo dežja).
 function _ncStationDry(vas,v){
   if(vas!=='recica')return false;
@@ -8536,7 +8536,7 @@ async function fetchMosForecast(){
 
 /* MTR sneg (9. 11. 2026): kartica `#snow-card` bere napoved-snega.json (tools/predict_sneg_mos.py). p_snow je možnost
    MERLJIVEGA snega (nov sneg ≥ 1 cm od 7.00 tega dne do 7.00 naslednjega) na ARSO postaji Gornji Grad (428 m, 9 km od Rečice; model je naučen na njena opazovanja
-   2019–2026); postaja Meteorec snega ne meri, zato je to ocena za Gornji Grad, ne za točko v Rečici. Kartica
+   2019–2026); postaja Meteorec snega ne meri, zato je to ocena za Gornji Grad, ne za točko na Rečici. Kartica
    ima v HTML rezerviran prostor (brez CLS); zunaj sezone ali brez podatkov se skrije — nikoli ne piše »ni snega«,
    če napovedi ni. Verjetnost se zaokroži na 5 %, pod 5 % piše »< 5 %«. */
 const SNOW_STALE_H=30;
@@ -8585,8 +8585,8 @@ function _snowDetailHtml(d,meta){
   const stats=(Number.isFinite(d.tavg)?'<span>'+_ico('thermometer')+'povprečje modelov <b>'+_fmtN(d.tavg,1)+' °C</b></span>':'')
     +(mm?'<span>'+_ico('droplets')+'padavine <b>'+mm+'</b></span>':'')
     +(d.n_models?'<span>'+_ico('chart-column')+'modelov <b>'+d.n_models+'</b></span>':'')
-    +(Number.isFinite(d.p_proxy)?'<span title="Padavine ≥ 0,2 mm in povprečna temperatura ≤ 1 °C v Rečici. Proksi precenjuje sneg 3–4×, zato ni ocena snega.">'
-      +_ico('cloud-rain')+'mokri hladni dan v Rečici <b>'+_snowPct(d.p_proxy)+'</b></span>':'');
+    +(Number.isFinite(d.p_proxy)?'<span title="Padavine ≥ 0,2 mm in povprečna temperatura ≤ 1 °C na Rečici. Proksi precenjuje sneg 3–4×, zato ni ocena snega.">'
+      +_ico('cloud-rain')+'mokri hladni dan na Rečici <b>'+_snowPct(d.p_proxy)+'</b></span>':'');
   const why=_snowWhy(d);
   return '<div class="pd-detail-hdr">'
       +'<span class="pd-detail-title snow-detail-title">'+_ico('snowflake')+' '+_snowCap(n.long)+', '+n.date
@@ -9106,7 +9106,7 @@ function renderMtrHero(idp){
   const d=st.days[0];if(!d||!Number.isFinite(d.tmax))return;
   const kick=document.getElementById(idp+'hero-kick'),sub=document.getElementById(idp+'hero-sub');
   const dt=new Date(d.date+'T12:00:00');
-  if(kick)kick.textContent=_mtrDayName(d)+' v Rečici · najvišja '+dt.getDate()+'. '+(dt.getMonth()+1)+'.';
+  if(kick)kick.textContent=_mtrDayName(d)+' na Rečici · najvišja '+dt.getDate()+'. '+(dt.getMonth()+1)+'.';
   const target=d.tmax,fin=fmt(target,1)+'<small>°C</small>';
   const hc=mtrTempColor(d.tmax),hero=document.getElementById(idp+'hero');
   if(hero)hero.style.setProperty('--tc',hc);
@@ -11770,9 +11770,9 @@ function _duelNum(v,d=1){return(v==null||isNaN(v))?'—':Number(v).toFixed(d).re
 function _duelVerdict(diff,hour){
   const a=Math.abs(diff);
   if(a<0.3)return 'Postaji kažeta tako rekoč isto — zrak nad dolino je premešan.';
-  const toplejsi=diff>0?'Rečici':'Varpolju';
-  const hladnejsi=diff>0?'Varpolju':'Rečici';
-  let s='V '+toplejsi+' je '+_duelNum(a,1)+' °C topleje kot v '+hladnejsi+'.';
+  const toplejsi=diff>0?'Na Rečici':'V Varpolju';
+  const hladnejsi=diff>0?'v Varpolju':'na Rečici';
+  let s=toplejsi+' je '+_duelNum(a,1)+' °C topleje kot '+hladnejsi+'.';
   if(hour<9&&a>=1.5)s+=' Jutranja razlika te velikosti je znak jezera hladnega zraka na dnu doline.';
   else if(a>=2)s+=' Na 1,6 km zračne razdalje — dolina očitno ni ena sama vremenska točka.';
   return s;

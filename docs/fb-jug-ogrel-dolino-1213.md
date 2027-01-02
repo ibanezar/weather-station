@@ -19,7 +19,7 @@ Fotografije: Filip Eremita (v članku označene).
 
 ## Objava 1: besedilo za FB (link objava)
 
-🌬️ Danes opoldne je bilo v Rečici –1,2 °C. Do 13. ure je južni veter dvignil temperaturo na 6,3 °C: 7,5 °C razlike v enem urnem zapisu.
+🌬️ Danes opoldne je bilo na Rečici –1,2 °C. Do 13. ure je južni veter dvignil temperaturo na 6,3 °C: 7,5 °C razlike v enem urnem zapisu.
 
 V dolini, kjer je povprečna hitrost vetra decembra 1,6 km/h, so bili sunki do 51,5 km/h. Takšnega dviga v eni uri od julija nismo izmerili.
 

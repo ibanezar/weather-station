@@ -200,7 +200,7 @@ def build_body(data):
         if v is not None and v > dom_val:
             dom_val, dom_pollen = v, lbl
 
-    answer = (f'  <p class="archive-intro">Trenutna kakovost zraka v Rečici ob Savinji je <strong>{level}</strong> '
+    answer = (f'  <p class="archive-intro">Trenutna kakovost zraka na Rečici ob Savinji je <strong>{level}</strong> '
               f'(EU AQI {aqi if aqi is not None else "—"}) — {desc}. PM2,5 {seo.num(pm25, 1) if pm25 is not None else "—"} µg/m³, '
               f'PM10 {seo.num(pm10, 0) if pm10 is not None else "—"} µg/m³' +
               (f", prevladujoč cvetni prah: {dom_pollen}" if dom_val > 0.5 else "") +
@@ -304,7 +304,7 @@ def build_body(data):
 
     # ── FAQ ─────────────────────────────────────────────────────────────────
     qa = [
-        ("Kakšna je danes kakovost zraka v Rečici ob Savinji?",
+        ("Kakšna je danes kakovost zraka na Rečici ob Savinji?",
          f"Trenutni EU AQI je {aqi if aqi is not None else '—'} ({level.lower()}). PM2,5 znaša "
          f"{seo.num(pm25, 1) if pm25 is not None else '—'} µg/m³, PM10 {seo.num(pm10, 0) if pm10 is not None else '—'} µg/m³."),
         ("Kaj pomeni EU AQI?",

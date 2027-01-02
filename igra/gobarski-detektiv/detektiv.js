@@ -829,7 +829,7 @@
       ? 'padavine skupaj ' + dec(vreme.dez) + ' mm (' + vreme.dniDez + (vreme.dniDez === 1 ? ' dan' : ' dni') + ' z dežjem' +
         (vreme.zadnjiDez ? ', zadnji dež ' + datumKratko(vreme.zadnjiDez) : '') + ')'
       : 'brez padavin';
-    return '<div class="gd-vreme"><p class="gd-vreme-title">Vreme v Rečici ob Savinji, zadnjih ' + vreme.n + ' dni</p>' +
+    return '<div class="gd-vreme"><p class="gd-vreme-title">Vreme na Rečici ob Savinji, zadnjih ' + vreme.n + ' dni</p>' +
       '<p>Od ' + dec(vreme.tmin) + ' °C do ' + dec(vreme.tmax) + ' °C, ' + dez + '.' +
       (staro ? ' Zadnji zapis: ' + datumKratko(vreme.zadnji) + '.' : '') + '</p>' +
       '<p class="gd-vreme-note">Meritve postaje IREICA1 (zunanji senzor). Zgodbe v igri so izmišljene, vreme je pravo. ' +

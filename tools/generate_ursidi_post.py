@@ -6,7 +6,7 @@ Ročni podatkovni članek, ne del nobenega workflowa. Vse številke so izračuna
   - radiant in ZHR: IMO, koledar 2026 (217°, +76°, ZHR 10, vrh 22. 12. ob 22 h UT) -- vtipkano v ursidi_animacija.py z navedbo vira,
   - višine radianta in lune, osvetljenost: tools/nebo_efemeride.py (skrajšana Meeusova teorija; test proti IMO v test_ursidi_animacija.py),
   - sonce: tools/sonce_horizont.py (astronomska noč = sonce pod −18°),
-  - obzorje: data/horizons.json (Copernicus DEM, isto kot /sonce-v-dolini/); z njim izračunam, kdaj luno v Rečici zakrije hrib.
+  - obzorje: data/horizons.json (Copernicus DEM, isto kot /sonce-v-dolini/); z njim izračunam, kdaj luno na Rečici zakrije hrib.
 Članek je izračun in ponazoritev, ne meritev in ne napoved števila utrinkov. Oblačnosti ne vsebuje (spreminja se): napoti na /nebo-nocoj/.
 Notranjih meritev ne uporablja.
 
@@ -81,7 +81,7 @@ def sky_state(sun_alt):
 
 
 def hills_extra(D):
-    """Minute (1-minutni korak od 18.00): kdaj je luna zakrita s hribom v Rečici (središče diska pod DEM-obzorjem v azimutu lune)
+    """Minute (1-minutni korak od 18.00): kdaj je luna zakrita s hribom na Rečici (središče diska pod DEM-obzorjem v azimutu lune)
     in koliko minut astronomske noči je brez lune (ravno obzorje proti z DEM-obzorjem)."""
     hz = sh.load_horizons()
     rec = next(p for p in hz["places"] if p["id"] == "recica")
@@ -138,7 +138,7 @@ def build_article():
     moon_az23 = D["moonAz"][i23]
 
     lead = (f"Po podatkih IMO bodo Ursidi dosegli vrhunec v torek, 22. decembra, ob 22.00 po univerzalnem času (UT), kar je ob 23.00 po našem času. Ob idealnih opazovalnih razmerah bi lahko videli do {D['zhr']} utrinkov na uro, "
-            f"vendar bo luna {k}-odstotno osvetljena. Nad ravnim obzorjem bo do {moon_set}, v Rečici pa jo bo hrib zakril okoli {hidden_clock}. Po mojem izračunu bo zato ugodnejši čas za opazovanje pred zoro, ko bo radiant višje, luna pa že nizko.")
+            f"vendar bo luna {k}-odstotno osvetljena. Nad ravnim obzorjem bo do {moon_set}, na Rečici pa jo bo hrib zakril okoli {hidden_clock}. Po mojem izračunu bo zato ugodnejši čas za opazovanje pred zoro, ko bo radiant višje, luna pa že nizko.")
 
     p1 = [
         f"Kratek odgovor: Ursidi so šibek meteorski roj, letos pa jih bo motila luna, ki bo svetila skoraj vso noč. Ob 23.00 bo radiant {r0(wp['ra'])}° visoko, luna pa {r0(wp['moon'])}°. "
@@ -166,7 +166,7 @@ def build_article():
     p4 = [
         f"Po mojem izračunu bo luna {k}-odstotno osvetljena. Ob 23.00 bo {r0(wp['moon'])}° visoko na južnem nebu (azimut {r0(moon_az23)}°), ob 5.00 pa {r0(wd['moon'])}° visoko (smer: {compass_name(D['moonAz'][i05])}). "
         f"Nad ravnim obzorjem bo do {moon_set}. IMO v koledarju ob vrhuncu roja navaja 96-odstotno osvetljenost. Razloga za razliko ne poznam.",
-        f"V Rečici bo luno prej zakril hrib. V smeri lune je obzorje visoko okoli {r0(X['hor_at_hidden'])}°, zato bo luna za hribom izginila okoli {hidden_clock}. "
+        f"Na Rečici bo luno prej zakril hrib. V smeri lune je obzorje visoko okoli {r0(X['hor_at_hidden'])}°, zato bo luna za hribom izginila okoli {hidden_clock}. "
         f"Astronomska noč se konča ob {dawn}, zato bo po izračunu na voljo približno {ua.dur(X['dark_hills'])} temnega neba brez lune. Na ravnem obzorju takega obdobja ne bi bilo.",
         "IMO opozarja, da luna opazovanje opazno moti, dokler je nad obzorjem, vendar je svetlejše utrinke še vedno mogoče videti.",
     ]
@@ -180,7 +180,7 @@ def build_article():
         "<ul>"
         "<li><strong>Čas vrha je negotov.</strong> IMO navaja vrhunec 22. decembra ob 22.00 UT, EarthSky ocenjuje čas na 20.59 UT, WhatTheStar pa na 22.03 UT. Navedeni časi se torej razlikujejo za približno eno uro.</li>"
         "<li><strong>Luna je izračun.</strong> Uporabil sem skrajšano Meeusovo teorijo (napaka okoli 0,3°). Osvetljenost in čas zahoda sta zato približna. Preverjanje primerja izračunane vrednosti ob ščipu in mlaju s podatki IMO.</li>"
-        f"<li><strong>Hrib in ravno obzorje.</strong> Čas zahoda lune ob {moon_set} velja za ravno obzorje. V Rečici bo luno hrib zakril prej, vendar je ta čas moja ocena na podlagi modela terena (Copernicus DEM, ki vključuje tudi gozd).</li>"
+        f"<li><strong>Hrib in ravno obzorje.</strong> Čas zahoda lune ob {moon_set} velja za ravno obzorje. Na Rečici bo luno hrib zakril prej, vendar je ta čas moja ocena na podlagi modela terena (Copernicus DEM, ki vključuje tudi gozd).</li>"
         "<li><strong>Utrinki v animaciji so naključni.</strong> Število prikazanih utrinkov ni napoved. Njihova svetlost je izbrana glede na porazdelitev roja (populacijski indeks 2,8), svetlost neba in lune pa je ponazorjena.</li>"
         "<li><strong>Položaji zvezd.</strong> Koordinate zvezd Malega in Velikega voza ter Kasiopeje sem vnesel po spominu (odstopanje okoli 0,1°). Namenjene so ponazoritvi. Šibkejše zvezde v ozadju so naključne, Rimska cesta je narisana vzdolž galaktične ravnine brez podrobnosti, drevesa na obzorju pa so okras. Črta obzorja je iz modela terena.</li>"
         "<li><strong>Oblačnost ni vključena.</strong> Če je nebo oblačno, utrinkov ni mogoče videti, ne glede na položaj radianta in lune.</li>"
@@ -195,7 +195,7 @@ def build_article():
 
     title = "Ursidi 22. 12.: vrh ob 23.00, luna pa skoraj do zore"
     assert len(title) <= 60, (len(title), title)
-    desc = (f"Ursidi 22. decembra: do {D['zhr']} utrinkov na uro, a luna je {k}-odstotno osvetljena. Radiant, luna in nebo v Rečici od 18.00 do 8.00, animacija in izračun.")
+    desc = (f"Ursidi 22. decembra: do {D['zhr']} utrinkov na uro, a luna je {k}-odstotno osvetljena. Radiant, luna in nebo na Rečici od 18.00 do 8.00, animacija in izračun.")
     assert len(desc) <= 160, (len(desc), desc)
     sections = [
         {"label": "01 — odgovor", "heading": "Ugodneje bo pred zoro, ko luna že zahaja", "id": "odgovor", "paragraphs": p1},

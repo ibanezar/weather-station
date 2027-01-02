@@ -175,7 +175,7 @@ def build_data():
                  f"Luče · {pl['e']}{NB}m", f"Solčava · {ps['e']}{NB}m"]
     steps = [
         f"Po koledarju sonce 21. decembra vzide ob {hh(flat[0])} in zaide ob {hh(flat[1])}: dan ima {d(cal_min)} sonca.",
-        f"V Rečici ga zakrivajo hribi. Prvi žarek posije ob {hh(pr['first'])}, zadnji pa ob {hh(pr['last'])}: skupaj {d(pr['min'])}.",
+        f"Na Rečici ga zakrivajo hribi. Prvi žarek posije ob {hh(pr['first'])}, zadnji pa ob {hh(pr['last'])}: skupaj {d(pr['min'])}.",
         f"V Lučah sonce posije od {hh(pl['first'])} do {hh(pl['last'])}: skupaj {d(pl['min'])}.",
         f"V Solčavi je greben proti jugu višji od sonca. Po izračunu je kraj brez sonca {dni(run[2])}, od {run[0].day}. {run[0].month}. do {run[1].day}. {run[1].month}.",
     ]
@@ -414,7 +414,7 @@ CSS_INLINE = (
 
 def _svg(d, css):
     s = STATIC_SVG
-    for k, v in {"__ARIA__": "Animirana shema v petih korakih: po koledarju ima najkrajši dan 8 ur in 36 minut sonca; v Rečici hribi zakrijejo sonce do prvega žarka; v Lučah sonce izgine že pred 14. uro; v Solčavi ga greben zakrije ves dan; povzetek za sedem krajev.",
+    for k, v in {"__ARIA__": "Animirana shema v petih korakih: po koledarju ima najkrajši dan 8 ur in 36 minut sonca; na Rečici hribi zakrijejo sonce do prvega žarka; v Lučah sonce izgine že pred 14. uro; v Solčavi ga greben zakrije ves dan; povzetek za sedem krajev.",
                  "__CSS__": css, "__CLOCKL__": d["labels"]["clock"], "__ACCL__": d["labels"]["acc"], "__CALL__": d["labels"]["cal"],
                  "__FOOT__": d["labels"]["foot"]}.items():
         s = s.replace(k, v)

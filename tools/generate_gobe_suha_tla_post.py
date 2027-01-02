@@ -576,7 +576,7 @@ def build_article(D):
          'Brez opažanj z različnih območij namreč težko preverimo, kako dobro se napoved ujema z dejanskim stanjem v gozdu.'),
     ]
 
-    src = ('<div class="sources"><strong>Viri:</strong> postaja IREICA1 v Rečici ob Savinji (padavine: <code>history.json</code> in urni podatki), '
+    src = ('<div class="sources"><strong>Viri:</strong> postaja IREICA1 na Rečici ob Savinji (padavine: <code>history.json</code> in urni podatki), '
            'gobarski model (pragovi in časovni zamiki: <code>species_rules.yaml</code>) ter Open-Meteo (modelska ocena vlage tal za območje Rečice ob Savinji).'
            '<br><em>Modelske ocene niso meritve na terenu. Časovni zamiki in pragovi opisujejo pravila gobarskega modela, ne zagotavljajo pa, '
            'da se bodo trosnjaki pojavili v napovedanem obdobju.</em><br>'

@@ -240,7 +240,7 @@ function texts() {
   $('f-meas').innerHTML = dl(meas);
   $('f-meas-n').textContent = zivo && i ? 'Za prihodnje ure meritve ni. Točka na dnu je zato votla in kaže model.'
     : !meas.length ? 'Sveže meritve ta hip ni. Točka na dnu je zato votla in kaže model.'
-    : !m ? `V ${R.loc} sveže meritve nimamo, zato je točka na dnu votla in kaže model. Zgoraj so postaje v okolici.`
+    : !m ? `${R.loc === RECICA.loc ? 'Na' : 'V'} ${R.loc} sveže meritve nimamo, zato je točka na dnu votla in kaže model. Zgoraj so postaje v okolici.`
     : zivo ? 'Rečica je naša postaja IREICA1, drugi dve sta cestni postaji DRSI.' : 'Urni zapis postaje IREICA1.';
   $('f-mod').innerHTML = dl([1500, 800, R.elev].map(z => [z === R.elev ? `Dno doline, ${z} m` : z + ' m', whole(tempAt(r, z))]));
   const e = edgeOf(r), top = R.top;

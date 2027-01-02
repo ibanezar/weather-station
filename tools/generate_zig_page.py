@@ -24,7 +24,7 @@ URL = "/vreme-na-fotografiji/"
 
 FAQ = [
     ("Ali se moja fotografija naloži na strežnik?", "Ne. Slika se obdela v vašem brskalniku; Meteorec je ne prejme."),
-    ("Ali žig kaže uro ali dan?", "Dan: najnižjo in najvišjo temperaturo ter padavine tistega dne po meritvah postaje IREICA1 v Rečici ob Savinji. Urnih podatkov za starejše dni postaja nima."),
+    ("Ali žig kaže uro ali dan?", "Dan: najnižjo in najvišjo temperaturo ter padavine tistega dne po meritvah postaje IREICA1 na Rečici ob Savinji. Urnih podatkov za starejše dni postaja nima."),
     ("Zakaj žig za moj datum ni mogoč?", "Postaja meri od novembra 2019, dan pa mora imeti popolne meritve (najvišja, najnižja temperatura in padavine). Vrednosti ne izmišljam."),
     ("Ali je žig uraden podatek?", "Ne. Postaja je amaterska in ni uradna meritev; za tiste, ki fotografirajo drugje v Sloveniji, je to le orientacija za dolino."),
 ]
@@ -50,7 +50,7 @@ def main():
     data, last = build_data()
     js_ver = hashlib.md5(open(JS_PATH, "rb").read()).hexdigest()[:8]
     title = "Vremenski žig na fotografiji: dodajte podatke postaje"
-    desc = "Izberite svojo fotografijo in dan: na sliko dodamo najnižjo, najvišjo temperaturo in padavine postaje v Rečici. Obdelava je samo v vašem brskalniku."
+    desc = "Izberite svojo fotografijo in dan: na sliko dodamo najnižjo, najvišjo temperaturo in padavine postaje na Rečici. Obdelava je samo v vašem brskalniku."
     assert len(title) <= 60 and len(desc) <= 160, (len(title), len(desc))
     faq_html = '  <h2>Pogosta vprašanja</h2>\n  <div class="faq">\n' + "\n".join(
         f'    <details><summary>{_html.escape(q)}</summary><p>{_html.escape(a)}</p></details>' for q, a in FAQ) + "\n  </div>"
@@ -58,7 +58,7 @@ def main():
     body = f'''{seo.crumbs_html([("Meteorec", "/"), ("Vremenski žig na fotografiji", None)])}
   <h1 class="page-title">Vremenski žig na fotografiji</h1>
   <p class="post-meta">Za vaše zimske in druge fotografije · obdelava samo v brskalniku</p>
-  <p class="archive-intro">Izberite fotografijo in dan, ko je nastala. Na sliko napišem, kakšno vreme je izmerila postaja v Rečici ob Savinji. Slika ne zapusti vaše naprave.</p>
+  <p class="archive-intro">Izberite fotografijo in dan, ko je nastala. Na sliko napišem, kakšno vreme je izmerila postaja na Rečici ob Savinji. Slika ne zapusti vaše naprave.</p>
   <style>
   .zg-f{{display:grid;gap:.7rem;max-width:30rem}} .zg-f label{{display:grid;gap:.25rem;font-weight:600;font-size:.95rem}}
   .zg-f input{{width:100%;min-width:0;box-sizing:border-box;min-height:44px;padding:.4rem .6rem;border-radius:10px;border:1px solid var(--card-border,var(--border));background:var(--card-bg);color:var(--text);font-size:1rem;font-weight:400}}
@@ -74,7 +74,7 @@ def main():
   <noscript><p class="archive-intro">Orodje potrebuje JavaScript.</p></noscript>
   <p class="vs-note">Vir: postaja IREICA1, Rečica ob Savinji (366 m), zunanji senzor. Dnevna vrednost, ne ura posnetka. Postaja je amaterska in ni uradna meritev.</p>
 {faq_html}
-  <a class="back-link" href="/">← Vreme v Rečici</a>
+  <a class="back-link" href="/">← Vreme na Rečici</a>
 <script type="application/json" id="zg-data">{blob}</script>
 <script src="{URL}zig.js?v={js_ver}" defer></script>'''
     schema = "\n".join([seo.webpage_schema(URL, title, desc, date_published="2026-11-18"),

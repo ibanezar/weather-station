@@ -58,7 +58,7 @@ def main():
   <noscript><p class="archive-intro">Orodje potrebuje JavaScript.</p></noscript>
   <p class="vs-note">Vir: Open-Meteo (global_tilted_irradiance) za koordinate postaje. Ocena ne upošteva senc, snega in omejitve razsmernika. Vnos ostane v vašem brskalniku.</p>
 {faq_html}
-  <a class="back-link" href="/">← Vreme v Rečici</a>
+  <a class="back-link" href="/">← Vreme na Rečici</a>
 <script src="{URL}elektrarna.js?v={js_ver}" defer></script>'''
     schema = "\n".join([seo.webpage_schema(URL, title, desc, date_published="2026-11-18"),
                         seo.crumbs_schema([("Meteorec", "/"), ("Sončna elektrarna", None)]), seo.faq_schema(FAQ)])

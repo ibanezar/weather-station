@@ -23,7 +23,7 @@ Opombe: kartice so namenjene tudi IG (feed). Tekst z napovedjo vedno pove, da je
 
 🌡️ 16 noči s temperaturo pod 5 °C, pa niti ene pod ničlo.
 
-Od 1. septembra do 20. oktobra je postaja v Rečici 16-krat izmerila manj kot 5 °C. V nobeni od prejšnjih šestih jeseni v istem obdobju ni bilo toliko hladnih noči. A najnižja temperatura zraka je bila letos 1,7 °C (4. oktobra).
+Od 1. septembra do 20. oktobra je postaja na Rečici 16-krat izmerila manj kot 5 °C. V nobeni od prejšnjih šestih jeseni v istem obdobju ni bilo toliko hladnih noči. A najnižja temperatura zraka je bila letos 1,7 °C (4. oktobra).
 
 Razlog: topli popoldnevi in mrzla jutra. Razlika med najvišjo in najnižjo dnevno temperaturo je bila v oktobru v povprečju 14,0 °C, največ v vseh šestih letih.
 

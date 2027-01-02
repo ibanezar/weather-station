@@ -3,7 +3,7 @@ message: "Če uporabljate podatke ali kodo, navedite avtorja in vir (CC BY 4.0).
 type: dataset
 title: "Meteorec IREICA1: dnevne meritve vremenske postaje Rečica ob Savinji"
 abstract: >-
-  Dnevne zunanje meritve postaje IREICA1 v Rečici ob Savinji (Zgornja Savinjska dolina, Slovenija) od 7. 11. 2019:
+  Dnevne zunanje meritve postaje IREICA1 na Rečici ob Savinji (Zgornja Savinjska dolina, Slovenija) od 7. 11. 2019:
   temperatura, padavine, veter, vlaga. Datoteka podatki/ireica1-dnevni-podatki.csv, izpeljana iz history.json.
 authors:
   - family-names: Eremita

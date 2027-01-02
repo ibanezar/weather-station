@@ -207,7 +207,7 @@ def build_block_live(obs, tail=TAIL_INDEX, cls=CLS_INDEX, place=None):
         parts.append(f"padavine danes {num(rain_today)} mm")
 
     if place:
-        text = (f'Vreme v {place[0]}: najbližja meritev je s postaje IREICA1 v Rečici ob Savinji '
+        text = (f'Vreme v {place[0]}: najbližja meritev je s postaje IREICA1 na Rečici ob Savinji '
                 f'({place[1]}), ob <time datetime="{iso}">{hhmm}</time>, {fmtd(iso)}: '
                 f'{", ".join(parts)}. {tail}')
     else:

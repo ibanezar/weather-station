@@ -142,7 +142,7 @@ def pages(hist):
         title="Temperaturna inverzija: kaj je in kako nastane",
         h1="Temperaturna inverzija",
         desc=("Temperaturna inverzija je stanje, ko je zrak ob tleh hladnejši od zraka više. "
-              "Kako nastane, zakaj prinaša meglo in slabši zrak v dolini ter kaj kaže postaja v Rečici."),
+              "Kako nastane, zakaj prinaša meglo in slabši zrak v dolini ter kaj kaže postaja na Rečici."),
         answer=("Temperaturna inverzija je stanje, ko je zrak ob tleh hladnejši od zraka više. "
                 "Običajno temperatura z višino pada, približno 0,65 °C na 100 m; pri inverziji se to obrne."),
         body_html=f'''
@@ -161,7 +161,7 @@ def pages(hist):
   <h2>Kaj kaže postaja</h2>
   {fact}
   <p>Kdaj je inverzija v dolini zares, vidite na naslovni strani, na kartici »Dolina zdaj«: iz izmerjene
-  temperature v Rečici (366 m), Gornjem Gradu (428 m) in na Črnivcu (903 m) se izračuna, ali je
+  temperature na Rečici (366 m), Gornjem Gradu (428 m) in na Črnivcu (903 m) se izračuna, ali je
   zrak v dolini hladnejši od višine. Več o megli in inverziji v dolini:
   <a href="/blog/reke-megle-temperaturna-inverzija-recica-savinji.html">Reke megle in temperaturna inverzija</a>.</p>''',
         faq=[
@@ -246,7 +246,7 @@ def pages(hist):
   Za oceno vetra na določenem mestu zato ne zadošča roža iz drugega kraja.</p>
   <h2>Kje najdete našo</h2>
   <p>Na <a href="/">naslovni strani</a> je kartica »Roža vetrov – zadnjih 7 dni« iz meritev postaje IREICA1
-  v Rečici ob Savinji. Merjenje vetra v dolini ni enako kot na odprtem prostoru: okolica postaje
+  na Rečici ob Savinji. Merjenje vetra v dolini ni enako kot na odprtem prostoru: okolica postaje
   (zgradbe, drevesa) vpliva na vrednosti. Merjenje vetra z domačo vetrnico je opisano v gradivu
   <a href="/sola/veter-vetrnica/">Veter: vetrnica in merilnik vetra</a>.</p>''',
         faq=[
@@ -274,7 +274,7 @@ def pages(hist):
         title="Hladna fronta: kaj je in kaj prinese",
         h1="Hladna fronta",
         desc=("Hladna fronta je meja, kjer hladen zrak izpodrine toplejšega. Kaj prinese (padec temperature, "
-              "plohe, veter) in kako se pozna na postaji v Rečici."),
+              "plohe, veter) in kako se pozna na postaji na Rečici."),
         answer=("Hladna fronta je meja, kjer hladnejši zrak izpodrine toplejšega. Po prehodu običajno "
                 "temperatura pade, veter se obrne in nebo se razjasni."),
         body_html=f'''

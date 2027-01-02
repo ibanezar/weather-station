@@ -68,9 +68,9 @@ def glava(razdelek="", znamka=None):
     znak, izdelki = ("/", "Meteorec", "/logo.svg"), IZDELKI
     if znamka:
         h, _, ime, logo, _ = ZNAMKE[znamka]
-        znak, izdelki = (h, ime, logo), tuple(("/", "Meteorec: vreme v Rečici ob Savinji", "/logo.svg") if x[0] == h else x for x in IZDELKI)
+        znak, izdelki = (h, ime, logo), tuple(("/", "Meteorec: vreme na Rečici ob Savinji", "/logo.svg") if x[0] == h else x for x in IZDELKI)
         if h not in {x[0] for x in IZDELKI}:   # vrsta ima prostor za štiri logotipe: Meteorec stopi na mesto zadnjega
-            izdelki = (("/", "Meteorec: vreme v Rečici ob Savinji", "/logo.svg"),) + IZDELKI[:-1]
+            izdelki = (("/", "Meteorec: vreme na Rečici ob Savinji", "/logo.svg"),) + IZDELKI[:-1]
     izd = "".join(f'<a class="ok-gumb o ok-izd" href="{h}" title="{t}" aria-label="{t}"><img src="{s}" alt="" width="24" height="24"></a>' for h, t, s in izdelki)
     return f'''  <header class="ok-glava">
     <div class="ok-gl1">

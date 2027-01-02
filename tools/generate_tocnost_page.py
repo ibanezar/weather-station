@@ -614,7 +614,7 @@ def answer_block(verification, labels):
         rest = ", ".join(f'{name[k]} ±{seo.num(mae[k])} °C' for k in order[1:])
         verdict = "" if reliable else " (razlika do drugega ni statistično zanesljiva)"
         parts.append(f'pri {what} temperaturi {name[order[0]]} (±{seo.num(mae[order[0]])} °C){verdict}; za njim {rest}')
-    # Napaka, ki je skoraj vsa stalna pristranskost (npr. ARSO za Ljubno proti postaji v Rečici), ni naključno
+    # Napaka, ki je skoraj vsa stalna pristranskost (npr. ARSO za Ljubno proti postaji na Rečici), ni naključno
     # zgrešen dan: to povemo, sicer bi bralec lestvico bral kot kakovost napovedovalca.
     biased = []
     for k in keys:
@@ -760,7 +760,7 @@ def build_body(verification):
                   '(46,30° S / 14,90° V, dno doline), padavine so vsota urnih vrednosti v celici 0,1°.') if has_wn3 else ""
 
     intro = ('  <p class="archive-intro">Vsak dan zabeležimo, kaj ARSO in Open-Meteo napovesta za jutrišnjo '
-             'najvišjo/najnižjo temperaturo v Rečici ob Savinji, naslednji dan pa to primerjamo z dejansko '
+             'najvišjo/najnižjo temperaturo na Rečici ob Savinji, naslednji dan pa to primerjamo z dejansko '
              'meritvijo postaje IREICA1. Nobene napovedi ne popravimo ali izbrišemo za nazaj; '
              'popravi se lahko le meritev, s katero jo primerjamo, in sicer takrat, ko arhiv postaje '
              'naknadno dopolni nepopoln dan. To je surova, tekoča ocena napovedne uspešnosti za to '
@@ -830,7 +830,7 @@ def build_body(verification):
     qa = [
         ("Kako točna je vremenska napoved za Zgornjo Savinjsko dolino?",
          "Ta stran dnevno meri, za koliko stopinj se napovedi ARSO in Open-Meteo za naslednji dan povprečno "
-         "zmotijo glede na dejansko meritev postaje IREICA1 v Rečici ob Savinji. Trenutna povprečna napaka "
+         "zmotijo glede na dejansko meritev postaje IREICA1 na Rečici ob Savinji. Trenutna povprečna napaka "
          "je prikazana zgoraj in se dnevno posodablja — nobene napovedi ne popravljamo za nazaj."),
         ("Je ARSO napoved zanesljiva?",
          "Odvisno od obdobja in spremenljivke — glej mesečni pregled spodaj. Ta stran meri samo dan vnaprej "
@@ -854,7 +854,7 @@ def build_body(verification):
             "srednjeročne napovedi, kot 15-dnevni podaljšek modela ECMWF. Na tej tabeli teče pod istim "
             "merilom kot vsi ostali. Pri nas ga omejuje ločljivost: AIFS računa na mreži 0,25° (~28 km), "
             "kar je za ozko dolino pregrobo — dno doline vidi kot pobočje. Za sinoptično sliko nekaj dni "
-            "vnaprej je to lahko odličen model, za najvišjo temperaturo v Rečici pa številke v tabeli "
+            "vnaprej je to lahko odličen model, za najvišjo temperaturo na Rečici pa številke v tabeli "
             "povedo, kje dejansko je."))
     if has_wn2:
         qa.insert(3 if has_aifs else 2, (
@@ -910,7 +910,7 @@ def build_body(verification):
   se v njej nabere hladen zrak, jih lahko premaga.</p>
 {faq_html}
   <p class="muted-note">Metodologija: vsak dan zabeležimo napoved ARSO in Open-Meteo za jutrišnjo najvišjo/
-  najnižjo temperaturo v Rečici ob Savinji; ko dan mine, ju primerjamo z dejansko dnevno meritvijo postaje
+  najnižjo temperaturo na Rečici ob Savinji; ko dan mine, ju primerjamo z dejansko dnevno meritvijo postaje
   IREICA1. Napaka je absolutna razlika v °C. Nobena pretekla napoved se ne popravlja ali briše; kadar
   arhiv postaje naknadno dopolni meritev za pretekli dan, napako preračunamo na dopolnjeno meritev.{arso_note}{aifs_method}{wn2_method}{wn3_method}</p>
   <p class="muted-note">Vir napovedi ARSO: Agencija Republike Slovenije za okolje (<a href="https://meteo.arso.gov.si" target="_blank" rel="noopener">ARSO</a>).</p>

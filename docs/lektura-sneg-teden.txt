@@ -3,30 +3,30 @@ blog/sneg-prihodnji-teden-sreda-cetrtek-1121.html že obstaja -- brez ponovne ob
 e 12 cm. Kdaj, koliko in na katerih višinah?
 
 UVOD
-Da. Po današnjih izračunih bo v Rečici ta teden snežilo, najverjetneje od srede zgodaj zjutraj do četrtka. Vsaj 1 cm novega snega med sredo in četrtkom skupaj napoveduje 95 % od skupno 143 članov ansamblov, mediana količine pa znaša 12 cm. Največ snega naj bi zapadlo v četrtek.
+Da. Po današnjih izračunih bo na Rečici ta teden snežilo, najverjetneje od srede zgodaj zjutraj do četrtka. Vsaj 1 cm novega snega med sredo in četrtkom skupaj napoveduje 95 % od skupno 143 članov ansamblov, mediana količine pa znaša 12 cm. Največ snega naj bi zapadlo v četrtek.
 
 01 — ODGOVOR -- Da: v sredo in v četrtek
 
 Posodobljeno v sredo, 25. 11., ob 7. uri z novimi zagoni modelov. Razvoj izračuna (delež članov z vsaj 1 cm novega snega, mediana količine, prvi sneg): v soboto ob 9. uri 91 %, 12 cm, v sredo okoli 15. ure; v soboto ob 23. uri 96 %, 16 cm, v sredo okoli 11. ure; v nedeljo ob 10. uri 98 %, 17 cm, v sredo okoli 11. ure; v ponedeljek ob 6. uri 98 %, 14 cm, v sredo okoli 12. ure; v ponedeljek ob 18. uri 94 %, 13 cm, v sredo okoli 8. ure; v torek ob 9. uri 89 %, 9 cm, v sredo okoli 4. ure. Zdaj izračun kaže 95 %, mediano 12 cm in prvi sneg v sredo okoli 2. ure: napoved se je v primerjavi z zadnjo različico premaknila v smer več snega. Vse številke in grafi v članku so iz zadnjega izračuna.
 
-Kratek odgovor: po ansamblih sneženje v dolini prihaja že v sredo zgodaj zjutraj, največ snega pa naj bi zapadlo v četrtek. Od petka naprej se napovedi med modeli precej razhajajo. Na nadmorski višini 700 m je sneg med sredo in četrtkom po izračunih skoraj gotov: vsaj 1 cm ga napoveduje 100 % članov ansamblov. V Rečici (366 m) je ta delež 95 %.
+Kratek odgovor: po ansamblih sneženje v dolini prihaja že v sredo zgodaj zjutraj, največ snega pa naj bi zapadlo v četrtek. Od petka naprej se napovedi med modeli precej razhajajo. Na nadmorski višini 700 m je sneg med sredo in četrtkom po izračunih skoraj gotov: vsaj 1 cm ga napoveduje 100 % članov ansamblov. Na Rečici (366 m) je ta delež 95 %.
 
-95 %toliko članov ansamblov napoveduje v Rečici vsaj 1 cm novega snega med sredo in četrtkom skupaj
+95 %toliko članov ansamblov napoveduje na Rečici vsaj 1 cm novega snega med sredo in četrtkom skupaj
 12 cmmediana količine novega snega v istem obdobju (razpon med 10. in 90. percentilom: 3–20 cm)
-sre 2.00mediana ure, ko naj bi v Rečici prvič začelo snežiti
+sre 2.00mediana ure, ko naj bi na Rečici prvič začelo snežiti
 0 °Cnajnižja temperatura danes zjutraj po včerajšnji napovedi modela MTR; verjetnost zmrzali (najnižja temperatura 0 °C ali manj) je po modelu 43 %
 
 V članku z dne 12. novembra, »Sneg ta teden: v dolini ne, na višinah nekaj centimetrov«, sem zapisal, da snega v dolini ne bo. Napoved se je uresničila. ARSO v Gornjem Gradu (428 m, 9 km od Rečice) med 9. in 25. novembrom v 29 odčitkih ni izmeril snežne odeje. V dolini tako v letošnji sezoni še ni bilo prve snežne odeje.
 
 02 — KDAJ -- Sneg se začenja v sredo, največ ga bo v četrtek
 
-V sredo se po ansamblih sneženje začne zgodaj, a količina ostane majhna: vsaj 1 cm novega snega v sredo napoveduje 48 % članov, vsaj 5 cm pa 0 %. Jutro je blizu ledišča: ansambli za današnje jutro v Rečici kažejo mediano 0,3 °C, poskusni model MTR (včerajšnja napoved) 0,3 °C z verjetnostjo zmrzali 43 %.
+V sredo se po ansamblih sneženje začne zgodaj, a količina ostane majhna: vsaj 1 cm novega snega v sredo napoveduje 48 % članov, vsaj 5 cm pa 0 %. Jutro je blizu ledišča: ansambli za današnje jutro na Rečici kažejo mediano 0,3 °C, poskusni model MTR (včerajšnja napoved) 0,3 °C z verjetnostjo zmrzali 43 %.
 
 Kateri dan bo v dolini snežilo?
 vsaj 1 cm snegavsaj 5 cm snega
 Prikazan je delež članov ansamblov, ki napovedujejo navedeno količino snega. Skupaj je upoštevanih 143 članov štirih ansamblov. Pod posameznim dnevom je prikazana mediana količine novega snega. Nov sneg je izračunan tako, da se pri temperaturi do 0,5 °C vse padavine upoštevajo kot sneg, pri temperaturi nad 2,5 °C pa nič. Vmesni delež se izračuna sorazmerno. Upoštevana je poenostavitev 1 mm padavin = 1 cm snega. To je izračun količine novega snega, ne napoved debeline snežne odeje.
 
-Po ansamblih naj bi prvi sneg v Rečici zapadel v sredo okoli 2. ure (mediana). Pri 100 % članov naj bi vsaj enkrat snežilo do četrtka opoldne, pri 80 % pa v obdobju od 23. ure v torek do 5. ure v sredo. Pri tem je treba povedati, da so prve snežinke v sredo pogosto še šibke: vsaj 1 cm novega snega v sredo napoveduje le 48 % članov, glavnina pa naj bi zapadla šele v četrtek (92 %). Mediana ure prvega sneženja je ob objavi že mimo, zato je boljši preizkus pogled skozi okno ali meritve ARSO kot napoved.
+Po ansamblih naj bi prvi sneg na Rečici zapadel v sredo okoli 2. ure (mediana). Pri 100 % članov naj bi vsaj enkrat snežilo do četrtka opoldne, pri 80 % pa v obdobju od 23. ure v torek do 5. ure v sredo. Pri tem je treba povedati, da so prve snežinke v sredo pogosto še šibke: vsaj 1 cm novega snega v sredo napoveduje le 48 % članov, glavnina pa naj bi zapadla šele v četrtek (92 %). Mediana ure prvega sneženja je ob objavi že mimo, zato je boljši preizkus pogled skozi okno ali meritve ARSO kot napoved.
 
 Mediana količine padavin v sredo znaša 3,8 mm, v četrtek pa 17,4 mm. Mediana najvišje dnevne temperature bo v sredo 4,0 °C, v četrtek pa 2,7 °C.
 
@@ -34,7 +34,7 @@ Ura za uro: temperatura ostaja blizu ničle
 snegdež s snegomdež
 Rečica, 366 m. Zgornji graf prikazuje mediano temperature članov ansamblov in razpon med 10. in 90. percentilom. Spodnji graf prikazuje delež članov, pri katerih v posamezni uri pada sneg, dež s snegom (delež snega med 0 in 1) ali dež. Kjer stolpca ni, je pri večini članov suho.
 
-V petek vsaj 1 cm snega v Rečici napoveduje še 59 % članov, v soboto 13 %, v nedeljo pa 18 %. Teh dni zaradi razhajanja med modeli ne bi jemal kot zanesljive napovedi. Mediana ansamblov za soboto je 0 mm padavin, osnovni model Open-Meteo pa 0 mm. Večina napovedi je torej suhih, a nekaj članov še vedno napoveduje sneg.
+V petek vsaj 1 cm snega na Rečici napoveduje še 59 % članov, v soboto 13 %, v nedeljo pa 18 %. Teh dni zaradi razhajanja med modeli ne bi jemal kot zanesljive napovedi. Mediana ansamblov za soboto je 0 mm padavin, osnovni model Open-Meteo pa 0 mm. Večina napovedi je torej suhih, a nekaj članov še vedno napoveduje sneg.
 
 03 — VIŠINE -- Koliko snega in na katerih višinah?
 
@@ -45,13 +45,13 @@ Arhivska fotografija (20. 1. 2019): sneg nad meglenim morjem. Fotografija je ilu
 
 Na 700 m je mediana količine novega snega 22 cm, na 1000 m 24 cm, na Golteh (1400 m) pa 25 cm. Razlika med 700 in 1400 m je majhna, ker je že na 700 m skoraj vsa napovedana količina padavin v obliki snega.
 
-V Rečici je mediana 12 cm, torej bistveno manj kot na 700 m (razlika 10 cm). Razpon je širši in pomaknjen navzdol: od 3 do 20 cm. V dolini je temperatura v času padavin bližje 0 °C, zato velik del padavin pade kot dež ali moker sneg. Odločilno bo, ali bo temperatura v času padavin pod ali nad 0,5 °C.
+Na Rečici je mediana 12 cm, torej bistveno manj kot na 700 m (razlika 10 cm). Razpon je širši in pomaknjen navzdol: od 3 do 20 cm. V dolini je temperatura v času padavin bližje 0 °C, zato velik del padavin pade kot dež ali moker sneg. Odločilno bo, ali bo temperatura v času padavin pod ali nad 0,5 °C.
 
 Poenostavitev 1 mm padavin = 1 cm snega lahko pri mokrem snegu blizu 0 °C količino snega preceni. Mokri sneg je namreč gostejši, zato iz enake količine padavin nastane manj centimetrov snega. Prikazane številke zato jemljite kot zgornji del verjetnega razpona, ne kot napoved dejanske debeline snežne odeje.
 
 04 — MODELI -- Ali se modeli strinjajo?
 
-Za četrtek se ansambli tokrat ne ujemajo povsem: vsaj 1 cm snega napoveduje od 68 do 100 % članov posameznega ansambla. Najmanj snega kaže GEFS (68 %): pri njem je mediana padavin v četrtek 17 mm, mediana najvišje temperature pa 3,5 °C, zato bi velik del padavin v dolini padel kot dež ali moker sneg. V Rečici torej ni najbolj negotova količina padavin, ampak to, ali bo padal sneg ali dež. V sredo so razlike prav tako večje, saj je delež članov, ki napovedujejo vsaj 1 cm, med 25 in 80 %. Glavno vprašanje je, kako zgodaj v sredo se bo sneženje začelo.
+Za četrtek se ansambli tokrat ne ujemajo povsem: vsaj 1 cm snega napoveduje od 68 do 100 % članov posameznega ansambla. Najmanj snega kaže GEFS (68 %): pri njem je mediana padavin v četrtek 17 mm, mediana najvišje temperature pa 3,5 °C, zato bi velik del padavin v dolini padel kot dež ali moker sneg. Na Rečici torej ni najbolj negotova količina padavin, ampak to, ali bo padal sneg ali dež. V sredo so razlike prav tako večje, saj je delež članov, ki napovedujejo vsaj 1 cm, med 25 in 80 %. Glavno vprašanje je, kako zgodaj v sredo se bo sneženje začelo.
 
 Ansambel je skupina napovedi istega modela, pri katerih so začetni pogoji nekoliko spremenjeni. Običajno vključuje od 20 do 50 članov. Če večina napovedi kaže enak razvoj vremena, je takšen izid verjetnejši, ni pa zagotovljen.
 
@@ -107,7 +107,7 @@ To ni uradno opozorilo. Za ukrepanje spremljajte uradne informacije ARSO in URSZ
 
 08 — PRAKTIČNO -- Kaj lahko naredite?
 
-Če se napoved uresniči, računajte v sredo in četrtek na sneg, v četrtek zjutraj pa tudi na poledico. Če se boste vozili po dolini, poskrbite za ustrezno zimsko opremo. Pravila preverite pri AMZS; o času menjave pnevmatik sem pisal v članku »Kdaj menjati zimske gume v Rečici«.
+Če se napoved uresniči, računajte v sredo in četrtek na sneg, v četrtek zjutraj pa tudi na poledico. Če se boste vozili po dolini, poskrbite za ustrezno zimsko opremo. Pravila preverite pri AMZS; o času menjave pnevmatik sem pisal v članku »Kdaj menjati zimske gume na Rečici«.
 
 Za prelaz Črnivec spremljajte meritve postaje DRSI na crnivec.si, ocene poledice na strani Poledica, za mejo sneženja pa strani Meja sneženja in Snežna karta.
 

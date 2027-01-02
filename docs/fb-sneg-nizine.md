@@ -12,7 +12,7 @@ Besedilo vedno pove, da gre za modelsko oceno in ne za uradno opozorilo. Priporo
 
 ## A — »Četrtek še dež, sneg se odloča v soboto«
 
-❄️ Bo v nižinah sneg? Za četrtek in petek modeli napovedujejo dež, ne snega: v Rečici okoli 45 mm.
+❄️ Bo v nižinah sneg? Za četrtek in petek modeli napovedujejo dež, ne snega: na Rečici okoli 45 mm.
 
 Hladna fronta pride šele ob koncu padavin. Po 143 članih štirih ansamblov dobi dno doline do ponedeljka vsaj 1 cm snega v 16 % primerov, na 900 m (kot Črnivec) pa v 59 %.
 

@@ -164,7 +164,7 @@ def build_article(H):
         table(calendar_rows()),
     ]
     p2 = [
-        f'V Rečici je 10. septembra padlo {num(p10)} mm, 11. septembra še {num(p11)} mm, skupaj {num(p10 + p11)} mm. '
+        f'Na Rečici je 10. septembra padlo {num(p10)} mm, 11. septembra še {num(p11)} mm, skupaj {num(p10 + p11)} mm. '
         'Zadnji deževni dan je bil petek. Prvi vikend (12. in 13. septembra) je bil 1. in 2. dan po dežju, za jurčka torej močno '
         'prezgodaj. Okno jurčka se je po modelu začelo 19. septembra in je trajalo do 27. septembra; drugi vikend (19. in 20. '
         'septembra) je bil v njem. Prvi zabeleženi opažanji bralcev sta 20. in 21. septembra.',

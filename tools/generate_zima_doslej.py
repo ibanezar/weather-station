@@ -62,7 +62,7 @@ def build(hist):
         ("<tr class='hl'>" if w is now else "<tr>") + f"<td>{w['year']}/{w['year'] + 1}</td><td>{num(w['t'])} °C</td>"
         f"<td>{num(w['p'], 0)} mm</td><td>{w['frost']}</td></tr>" for w in [now, *reversed(prev)])
     return (
-        f'    <h2 id="zima-doslej">Zima {YEAR}/{str(YEAR + 1)[2:]} doslej: meritve v Rečici</h2>\n'
+        f'    <h2 id="zima-doslej">Zima {YEAR}/{str(YEAR + 1)[2:]} doslej: meritve na Rečici</h2>\n'
         f"    <p><strong>Zima je doslej {word}.</strong> Od 1. decembra do {end.day}. {end.month}. {end.year} je bila povprečna temperatura "
         f"{num(now['t'])} °C, v istih dneh prejšnjih {len(prev)} zim pa {num(mt)} °C. To je {rank} od {len(prev) + 1} izmerjenih zim. "
         f"Padlo je {num(now['p'], 0)} mm (povprečje {num(mp, 0)} mm), pod ničlo pa se je ohladilo {now['frost']} {dni(now['frost'])}.</p>\n"

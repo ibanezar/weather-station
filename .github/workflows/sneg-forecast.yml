@@ -1,6 +1,6 @@
 name: MTR sneg - napoved in beleženje (proksi)
 
-# Poskusni model MTR sneg: p_proxy = »mokri hladni dan« v Rečici (postaja snega ne meri), p_snow = možnost merljivega snega na ARSO postaji
+# Poskusni model MTR sneg: p_proxy = »mokri hladni dan« na Rečici (postaja snega ne meri), p_snow = možnost merljivega snega na ARSO postaji
 # Gornji Grad (od v0.6: dan prej kot odčitek + delež modelov s padavinami v mrazu). Piše SAMO napoved-snega.json in dva dnevnika (data/sneg-forward-log.csv,
 # data/sneg-verification.json); napoved prikazuje kartica #snow-card (app.js). Serije postaj osvežuje arso-sneg-refresh.yml (CLAUDE.md, »MTR sneg«).
 # Termini sledijo novim tekom modelov kot mtr-live.yml; GitHubov cron zamuja in združuje teke.

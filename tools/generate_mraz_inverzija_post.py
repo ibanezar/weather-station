@@ -432,7 +432,7 @@ def build_article(H, S):
     f_inv = fig("Jakost inverzije po modelu, od torka do nedelje",
                 legend([("jakost inverzije po modelu", AMBER, "op"), ("3 °C: »visoko« ob mirnem vetru (kurilni semafor)", CYAN, "dash")])
                 + inversion_chart(inv),
-                "Stolpec je največja razlika med najtoplejšo plastjo nad dolino (do približno 1500 m) in temperaturo na 2 m v Rečici, izven poldanskih ur (11.–16.), "
+                "Stolpec je največja razlika med najtoplejšo plastjo nad dolino (do približno 1500 m) in temperaturo na 2 m na Rečici, izven poldanskih ur (11.–16.), "
                 "ko sonce dolino prevetri. Vir: Open-Meteo, izračun za <a href=\"/zima/kurilni-semafor/\" style=\"color:var(--blue)\">kurilni semafor</a>. "
                 "Gre za modelsko oceno, ne za meritev.")
 
@@ -446,7 +446,7 @@ def build_article(H, S):
         (num(d_t), "°C", "razlika temperature med Črnivcem (903 m) in Gornjim Gradom (428 m) danes ob 14.06. To je običajno ohlajanje z višino, torej inverzije takrat ni bilo.", False),
     ])
 
-    lead = (f"Včeraj zjutraj je postaja v Rečici izmerila <strong>{temp(am[2026][0])}</strong>, najhladnejšo noč letošnje jeseni. "
+    lead = (f"Včeraj zjutraj je postaja na Rečici izmerila <strong>{temp(am[2026][0])}</strong>, najhladnejšo noč letošnje jeseni. "
             f"Model MTR pa za jutro v četrtek, 3. decembra, napoveduje okoli <strong>{ti(thu['tmin'])}</strong>. To bi bila najhladnejša noč od januarja. "
             f"Zanesljivo pa ni: surov izračun Open-Meteo za isto jutro kaže le {ti(thu['om_tmin'])}. "
             "Razliko pojasni <strong>temperaturna inverzija</strong>: ob jasni in mirni noči se hladen zrak zbere na dnu doline, nad njim pa je topleje.")
@@ -463,7 +463,7 @@ def build_article(H, S):
         f"({temp(low(last_cold))}).",
         f"Čez dan bo blizu ničle: MTR napoveduje najvišjo temperaturo okoli {ti(wed['tmax'])} v sredo, {ti(thu['tmax'])} v četrtek in {ti(fri['tmax'])} v petek. "
         "Surov izračun Open-Meteo ne napoveduje padavin. "
-        f"Po moji ročni meritvi je v Rečici 1. decembra ob 7.00 ležalo {snow['2026-12-01']} cm snega (28. novembra še {snow['2026-11-28']} cm). "
+        f"Po moji ročni meritvi je na Rečici 1. decembra ob 7.00 ležalo {snow['2026-12-01']} cm snega (28. novembra še {snow['2026-11-28']} cm). "
         "Tanka snežna odeja ob jasni noči običajno še okrepi ohlajanje.",
     ]
     p2 = [
@@ -495,7 +495,7 @@ def build_article(H, S):
         f_inv,
         "Model temperaturo po višini pozna samo na nekaj tlačnih nivojih (približno 750, 1500 in 3000 m), zato je to groba ocena. "
         "Najmočnejša inverzija se v četrtek ujema z jasno in mirno nočjo, ko MTR napoveduje najnižjo temperaturo. "
-        f"Zato lahko na višinah, kot so Črnivec, Golte ali Menina planina, tiste dni postane topleje kot v Rečici. Ali to drži, bo pokazala meritev: "
+        f"Zato lahko na višinah, kot so Črnivec, Golte ali Menina planina, tiste dni postane topleje kot na Rečici. Ali to drži, bo pokazala meritev: "
         '<a href="https://crnivec.si/" style="color:var(--blue)">crnivec.si</a> kaže Črnivec v primerjavi z dolino v živo.',
     ]
     p4 = [
@@ -522,7 +522,7 @@ def build_article(H, S):
         "Višine plasti ne jemljem dobesedno.</li>"
         "<li><strong>Meritev DRSI je posnetek.</strong> Črnivec in Gornji Grad sem prebral 1. decembra ob 14.06; ob drugem času je razlika lahko drugačna, "
         "tudi ob močni inverziji se zrak čez dan pogosto premeša.</li>"
-        "<li><strong>Ena postaja, šest zim.</strong> Postaja stoji na dnu doline v Rečici ob Savinji in meri od novembra 2019. Primerjave s prejšnjimi zimami (2019–2025) "
+        "<li><strong>Ena postaja, šest zim.</strong> Postaja stoji na dnu doline na Rečici ob Savinji in meri od novembra 2019. Primerjave s prejšnjimi zimami (2019–2025) "
         "so zato omejene, na travi ali v mrazišču je lahko hladneje.</li>"
         "<li><strong>Fotografiji sta arhivski.</strong> Prikazujeta zimsko jutro z meglo v dolinah, ne razmer te dni.</li>"
         "<li><strong>Članek je posnetek stanja na dan objave.</strong> Po četrtku se besedilo ne posodobi samodejno.</li>"
@@ -553,7 +553,7 @@ def build_article(H, S):
         "tags": ["mraz", "inverzija", "zmrzal", "napoved", "podatki"],
         "section_label": "Podatkovna analiza", "og_photo": "night-fog-valley", "og_accent_hex": "#22d3ee",
         "lead": lead, "sections": sections, "callout": None,
-        "sources_note": ("Viri: postaja IREICA1 (najnižja in najvišja dnevna temperatura od 7. 11. 2019 do 30. 11. 2026, zunanji senzor; ročna meritev snega v Rečici); "
+        "sources_note": ("Viri: postaja IREICA1 (najnižja in najvišja dnevna temperatura od 7. 11. 2019 do 30. 11. 2026, zunanji senzor; ročna meritev snega na Rečici); "
                          "model MTR (živa napoved, izdana 1. 12. 2026 ob 8.15); Open-Meteo (napoved in temperatura na tlačnih nivojih za izračun jakosti inverzije); "
                          "Google WeatherNext 2 (ansambelska napoved prek Open-Meteo); DRSI (ceste.si: Črnivec in Gornji Grad, 1. 12. 2026 ob 14.06)."),
     }

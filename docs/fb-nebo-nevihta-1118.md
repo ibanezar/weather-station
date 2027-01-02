@@ -25,7 +25,7 @@ Ste tudi vi opazili nebo okoli 16.30?
 
 ## Kartica 2 — »Dežemer 0 mm, nebo pa gori«
 
-Dežemer v Rečici je do 17.08 kazal 0 mm. Nebo pa je gorelo.
+Dežemer na Rečici je do 17.08 kazal 0 mm. Nebo pa je gorelo.
 
 Pri nas je padlo le nekaj kapelj, nič izmerljivega. Nevihta je bila 30 do 90 km stran, najbližja strela 28 km. Njen visok oblak se je razširil nad dolino, nizko sonce pa ga je osvetlilo od spodaj.
 
@@ -49,7 +49,7 @@ Ste videli kaj podobnega pri vas?
 
 ## Kartica 4 — »Zakaj je nebo gorelo?«
 
-Sonce je v Rečici zašlo ob 16.25, nebo pa je žarelo še dolgo potem.
+Sonce je na Rečici zašlo ob 16.25, nebo pa je žarelo še dolgo potem.
 
 Razlog je višina oblaka. Oblak na višini 9 km neposredno nad nami ujame sonce, dokler je to manj kot približno 3° pod obzorjem. Oblak proti zahodu, bliže zahajajočemu soncu, še dlje. Dolga pot svetlobe skozi ozračje pa pusti oranžno in rdečo.
 

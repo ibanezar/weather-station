@@ -321,7 +321,7 @@ def dataset_schema(url, observations):
             f'"@id":"{full}#dataset",'
             '"name":"Vremenske meritve — Rečica ob Savinji (IREICA1)",'
             '"description":"Dnevni arhiv temperature, padavin, vlage in vetra meteorološke '
-            'postaje IREICA1 v Rečici ob Savinji od novembra 2019.",'
+            'postaje IREICA1 na Rečici ob Savinji od novembra 2019.",'
             '"inLanguage":"sl","keywords":["vreme Rečica ob Savinji",'
             '"vreme Zgornja Savinjska dolina","vremenska postaja Savinjska dolina"],'
             f'"url":"{full}",'
@@ -403,7 +403,7 @@ def archive_dataset_schema(first_date, last_date):
         "name": "Vremenske meritve — Rečica ob Savinji (IREICA1)",
         "alternateName": "Meteorec IREICA1 Weather Dataset",
         "description": ("Dnevni arhiv temperature, padavin, relativne vlage in vetra "
-                         f"meteorološke postaje {STATION_ID} v Rečici ob Savinji od {fmtd(first_date)}."),
+                         f"meteorološke postaje {STATION_ID} na Rečici ob Savinji od {fmtd(first_date)}."),
         "url": f"{SITE}/vreme/",
         "identifier": [STATION_ID] + ([_DATASET_DOI_URL] if _DATASET_DOI_URL else []),
         "inLanguage": "sl",
@@ -711,7 +711,7 @@ def month_summary(y, m, s, by_month, t_anom, p_anom, partial, hot_d, hot_v, pr_d
         warmer = not t_anom.startswith("-")
         bits[-1] += f" (<strong>{t_anom.lstrip('+-')}</strong> {'nad' if warmer else 'pod'} normo)"
     bits.append(f"{num(s['prec_total'])} mm padavin v {s['prec_days']} deževnih dneh")
-    lead = f"{label} v Rečici ob Savinji {'doslej' if partial else 'na kratko'}"
+    lead = f"{label} na Rečici ob Savinji {'doslej' if partial else 'na kratko'}"
     text = f"{lead}: " + ", ".join(bits) + "."
     t_ph = t_rank and rank_phrase(t_rank, 'najtoplejši', 'najhladnejši')
     p_ph = p_rank and rank_phrase(p_rank, 'najbolj namočen', 'najbolj suh')
@@ -733,7 +733,7 @@ def month_summary(y, m, s, by_month, t_anom, p_anom, partial, hot_d, hot_v, pr_d
     if t_anom:
         if t_ph:
             a += f"; {t_ph} {MES_NOM[m]} med {t_rank[1]} leti meritev"
-        qa.append((f"Ali je bil {MES_NOM[m]} {y} v Rečici ob Savinji toplejši od povprečja?", a + "."))
+        qa.append((f"Ali je bil {MES_NOM[m]} {y} na Rečici ob Savinji toplejši od povprečja?", a + "."))
     a = f"{MES_GEN[m].capitalize()} {y} je {'doslej ' if partial else ''}padlo {num(s['prec_total'])} mm padavin"
     if p_anom:
         a += f" ({p_anom})"
@@ -743,7 +743,7 @@ def month_summary(y, m, s, by_month, t_anom, p_anom, partial, hot_d, hot_v, pr_d
     if hot_d and hot_v is not None:
         qa.append((f"Kateri je bil najtoplejši dan {MES_GEN[m]} {y}?",
                    f"Najvišja temperatura {MES_GEN[m]} {y} je bila {num(hot_v)} °C, "
-                   f"izmerjena {fmtd(hot_d)} na postaji IREICA1 v Rečici ob Savinji."))
+                   f"izmerjena {fmtd(hot_d)} na postaji IREICA1 na Rečici ob Savinji."))
     return text, qa
 
 
@@ -856,7 +856,7 @@ def gen_daily_pages(hist, force, sitemap_urls):
         # na 18. Kraj ostane v opisu, drobtinicah in vsebini; iz naslova gre ven,
         # da te strani ciljajo svojo poizvedbo (»vreme 8. avgust 2023«), ne tuje.
         title = f"Vreme {d}. {MES_GEN[m]} {y} — arhiv postaje IREICA1"
-        desc = (f"Vremenski podatki za {d}. {MES_GEN[m]} {y} v Rečici ob Savinji: "
+        desc = (f"Vremenski podatki za {d}. {MES_GEN[m]} {y} na Rečici ob Savinji: "
                 f"povp. temperatura {num(v.get('tempAvg'))} °C, "
                 f"padavine {num(v.get('precipTotal', 0))} mm. Postaja IREICA1.")
 
@@ -976,10 +976,10 @@ def gen_monthly_pages(hist, force, sitemap_urls, normals, full_years):
         dim = calendar.monthrange(y, m)[1]
         partial = s["count"] < dim
         title = f"Vreme {MES_NOM[m]} {y} — dnevne meritve, padavine"
-        desc = (f"{MES_NOM[m].capitalize()} {y} v Rečici ob Savinji: povp. temperatura "
+        desc = (f"{MES_NOM[m].capitalize()} {y} na Rečici ob Savinji: povp. temperatura "
                 f"{num(s['tavg'])} °C in {num(s['prec_total'])} mm padavin. "
                 f"Mesečni pregled postaje IREICA1.")
-        intro = (f'  <p class="archive-intro">Kakšno je bilo vreme {MES_GEN[m]} {y} v Rečici ob Savinji? '
+        intro = (f'  <p class="archive-intro">Kakšno je bilo vreme {MES_GEN[m]} {y} na Rečici ob Savinji? '
                   f'Spodaj so dnevne meritve temperature, padavin, vetra in vremenskih pojavov s postaje '
                   f'IREICA1 — povprečna temperatura je bila {num(s["tavg"])} °C, skupaj je padlo '
                   f'{num(s["prec_total"])} mm padavin.</p>')
@@ -1138,7 +1138,7 @@ def gen_monthly_pages(hist, force, sitemap_urls, normals, full_years):
         schema = "\n".join([webpage_schema(url, title, desc, entries[0][0]), crumbs_schema(crumbs), faq_schema(qa)])
         body = f'''{crumbs_html(crumbs)}
 {stn_badge()}
-  <h1 class="page-title">Vreme {MES_NOM[m]} {y} v Rečici ob Savinji</h1>
+  <h1 class="page-title">Vreme {MES_NOM[m]} {y} na Rečici ob Savinji</h1>
   <p class="post-meta">Meritve postaje IREICA1 · {ELEV} m n. m. · Savinjska dolina</p>
 {intro}
 {summary_html}
@@ -1186,10 +1186,10 @@ def gen_yearly_pages(hist, force, sitemap_urls, normals, full_years):
         rain_label = "Padavine (do zdaj)" if is_current else "Letne padavine"
 
         title = f"Vreme Rečica ob Savinji {y} — temperatura, padavine"
-        desc = (f"Vremenski pregled leta {y} v Rečici ob Savinji: {'doslej ' if is_current else ''}povprečna "
+        desc = (f"Vremenski pregled leta {y} na Rečici ob Savinji: {'doslej ' if is_current else ''}povprečna "
                 f"temperatura {num(s['tavg'])} °C in {num(s['prec_total'])} mm padavin"
                 f"{'' if is_current else ' letno'}. Postaja IREICA1.")
-        intro = (f'  <p class="archive-intro">Kakšno je bilo vreme v Rečici ob Savinji leta {y}? Povprečna '
+        intro = (f'  <p class="archive-intro">Kakšno je bilo vreme na Rečici ob Savinji leta {y}? Povprečna '
                   f'letna temperatura, padavine, ekstremi in mesečni pregled — vsi izračunani iz '
                   f'{s["count"]} dni meritev postaje IREICA1.</p>')
 
@@ -1277,8 +1277,8 @@ def gen_yearly_pages(hist, force, sitemap_urls, normals, full_years):
         story_bits.append(f'{frost_days_n} dni z zmrzaljo')
         if s.get("wind_max") is not None:
             story_bits.append(f'najmočnejši izmerjeni veter {num(s["wind_max"])} km/h')
-        story_lead = (f"Leto {y} doslej v Rečici ob Savinji" if is_current
-                      else f"Leto {y} v Rečici ob Savinji na kratko")
+        story_lead = (f"Leto {y} doslej na Rečici ob Savinji" if is_current
+                      else f"Leto {y} na Rečici ob Savinji na kratko")
         story_html = f'  <p class="archive-intro">{story_lead}: ' + ", ".join(story_bits) + '.</p>'
 
         # ── FAQ (točka 34) — isti qa seznam poganja vidni HTML in JSON-LD ────
@@ -1286,7 +1286,7 @@ def gen_yearly_pages(hist, force, sitemap_urls, normals, full_years):
         if y_t_anom:
             warmer = not y_t_anom.startswith("-")
             qa.append((
-                f"Ali je bilo leto {y} v Rečici ob Savinji toplejše od povprečja?",
+                f"Ali je bilo leto {y} na Rečici ob Savinji toplejše od povprečja?",
                 f"{'Da' if warmer else 'Ne'}. Povprečna temperatura leta {y} je bila "
                 f"{num(s['tavg'])} °C, kar je {y_t_anom} {'nad' if warmer else 'pod'} dolgoletnim "
                 f"povprečjem postaje IREICA1. {norm_note(full_years)}"))
@@ -1294,7 +1294,7 @@ def gen_yearly_pages(hist, force, sitemap_urls, normals, full_years):
             qa.append((
                 f"Kateri je bil najbolj vroč dan leta {y}?",
                 f"Najvišja temperatura leta {y} je bila {num(hot_v)} °C, izmerjena {fmtd(hot_d)} "
-                f"na postaji IREICA1 v Rečici ob Savinji."))
+                f"na postaji IREICA1 na Rečici ob Savinji."))
         if wettest_m:
             qa.append((
                 f"Kateri mesec je bil leta {y} najbolj moker?",
@@ -1382,7 +1382,7 @@ def gen_yearly_pages(hist, force, sitemap_urls, normals, full_years):
                             faq_schema(qa)])
         body = f'''{crumbs_html(crumbs)}
 {stn_badge()}
-  <h1 class="page-title">Vreme v Rečici ob Savinji — leto {y}</h1>
+  <h1 class="page-title">Vreme na Rečici ob Savinji — leto {y}</h1>
   <p class="post-meta">Letni pregled · postaja IREICA1 · {ELEV} m n. m.</p>
 {intro}
 {cards}
@@ -1424,7 +1424,7 @@ def gen_archive_index(hist, sitemap_urls, seasons=None):
     last_date = max(hist.keys())
 
     title = "Vremenski arhiv Rečica ob Savinji od 2019"
-    desc = (f"Arhiv vremenskih meritev postaje IREICA1 v Rečici ob Savinji od {fmtd(first_date)}. "
+    desc = (f"Arhiv vremenskih meritev postaje IREICA1 na Rečici ob Savinji od {fmtd(first_date)}. "
             f"Dnevni, mesečni in letni pregledi temperature, padavin in vetra.")
 
     crumbs = [("Meteorec", "/"), ("Vremenski arhiv", None)]
@@ -1644,7 +1644,7 @@ def gen_records_page(hist, sitemap_urls):
     # Naslov/opis oblikovana za CTR (poziciji 2-3, a nizek CTR v GSC): vprašanje +
     # konkretne vrednosti + "od <leto>" kot signal globine/svežine podatkov.
     title = f"Rekordi Rečice ob Savinji: {tmax_str} / {tmin_str}"
-    desc = (f"Kdaj je bilo v Rečici ob Savinji najbolj vroče in mrzlo? Rekordi IREICA1 od "
+    desc = (f"Kdaj je bilo na Rečici ob Savinji najbolj vroče in mrzlo? Rekordi IREICA1 od "
             f"{first_year}: {tmax_str} / {tmin_str}, dež {prec_str}/dan, veter {wind_str}.")
 
     crumbs = [("Meteorec", "/"), ("Vremenski arhiv", "/vreme/"), ("Rekordi", None)]
@@ -1714,7 +1714,7 @@ def gen_records_page(hist, sitemap_urls):
     def record_subpage(slug, h1, label, value_str, when_html, context_p, year_vals=None, record_year=None, fmt=None):
         r_url, r_rel = f"/rekord/{slug}/", f"rekord/{slug}/index.html"
         r_title = f"{h1} — rekord postaje IREICA1"
-        r_desc = f"{label} v Rečici ob Savinji (postaja IREICA1): {value_str}. {context_p}"
+        r_desc = f"{label} na Rečici ob Savinji (postaja IREICA1): {value_str}. {context_p}"
         r_crumbs = [("Meteorec", "/"), ("Vremenski arhiv", "/vreme/"),
                     ("Rekordi", "/rekord/"), (h1, None)]
         r_schema = "\n".join([
@@ -1751,31 +1751,31 @@ def gen_records_page(hist, sitemap_urls):
     record_cards = []
     if tmax_d:
         record_cards.append(record_subpage(
-            "najvisja-temperatura", "Najvišja temperatura v Rečici ob Savinji",
+            "najvisja-temperatura", "Najvišja temperatura na Rečici ob Savinji",
             "Absolutno najvišja temperatura", tmax_str, tmax_link,
             f"Postaja IREICA1 je najvišjo temperaturo doslej izmerila {fmtd(tmax_d)}.",
             yearly_daily_extreme(hist, "tempHigh", max), tmax_d[:4], fmt_c))
     if tmin_d:
         record_cards.append(record_subpage(
-            "najnizja-temperatura", "Najnižja temperatura v Rečici ob Savinji",
+            "najnizja-temperatura", "Najnižja temperatura na Rečici ob Savinji",
             "Absolutno najnižja temperatura", tmin_str, tmin_link,
             f"Postaja IREICA1 je najnižjo temperaturo doslej izmerila {fmtd(tmin_d)}.",
             yearly_daily_extreme(hist, "tempLow", min), tmin_d[:4], fmt_c))
     if prec_d:
         record_cards.append(record_subpage(
-            "najvec-padavin-v-dnevu", "Največ padavin v enem dnevu v Rečici ob Savinji",
+            "najvec-padavin-v-dnevu", "Največ padavin v enem dnevu na Rečici ob Savinji",
             "Dnevni rekord padavin", prec_str, prec_link,
             f"Toliko dežja je v enem dnevu padlo {fmtd(prec_d)} — dnevni rekord postaje IREICA1.",
             yearly_daily_extreme(hist, "precipTotal", max), prec_d[:4], fmt_mm))
     if wind_d:
         record_cards.append(record_subpage(
-            "najmocnejsi-veter", "Najmočnejši veter v Rečici ob Savinji",
+            "najmocnejsi-veter", "Najmočnejši veter na Rečici ob Savinji",
             wind_label, wind_str, wind_link,
             f"{wind_label} je postaja IREICA1 izmerila {fmtd(wind_d)}.",
             yearly_wind_extreme(hist), wind_d[:4], fmt_kmh))
     if hottest_ym:
         record_cards.append(record_subpage(
-            "najbolj-vroc-mesec", "Najbolj vroč mesec v Rečici ob Savinji",
+            "najbolj-vroc-mesec", "Najbolj vroč mesec na Rečici ob Savinji",
             "Najtoplejši mesec (povprečna temperatura)",
             f"{num(month_avgs.get(hottest_ym))} °C", ym_link(hottest_ym),
             f"{MES_NOM[int(hottest_ym[5:7])].capitalize()} {hottest_ym[:4]} je bil doslej "
@@ -1783,7 +1783,7 @@ def gen_records_page(hist, sitemap_urls):
             yearly_from_monthly(month_avgs, max), hottest_ym[:4], fmt_c))
     if coldest_ym:
         record_cards.append(record_subpage(
-            "najbolj-hladen-mesec", "Najbolj hladen mesec v Rečici ob Savinji",
+            "najbolj-hladen-mesec", "Najbolj hladen mesec na Rečici ob Savinji",
             "Najhladnejši mesec (povprečna temperatura)",
             f"{num(month_avgs.get(coldest_ym))} °C", ym_link(coldest_ym),
             f"{MES_NOM[int(coldest_ym[5:7])].capitalize()} {coldest_ym[:4]} je bil doslej "
@@ -1791,14 +1791,14 @@ def gen_records_page(hist, sitemap_urls):
             yearly_from_monthly(month_avgs, min), coldest_ym[:4], fmt_c))
     if wettest_ym:
         record_cards.append(record_subpage(
-            "najbolj-dezeven-mesec", "Najbolj deževen mesec v Rečici ob Savinji",
+            "najbolj-dezeven-mesec", "Najbolj deževen mesec na Rečici ob Savinji",
             "Mesec z največ padavinami", f"{num(month_precs.get(wettest_ym))} mm", ym_link(wettest_ym),
             f"{MES_NOM[int(wettest_ym[5:7])].capitalize()} {wettest_ym[:4]} je bil doslej mesec "
             f"z največ padavinami na postaji IREICA1.",
             yearly_from_monthly(month_precs, max), wettest_ym[:4], fmt_mm))
     if driest_ym:
         record_cards.append(record_subpage(
-            "najbolj-suh-mesec", "Najbolj sušen mesec v Rečici ob Savinji",
+            "najbolj-suh-mesec", "Najbolj sušen mesec na Rečici ob Savinji",
             "Mesec z najmanj padavinami (≥20 meritev)",
             f"{num(month_precs.get(driest_ym))} mm", ym_link(driest_ym),
             f"{MES_NOM[int(driest_ym[5:7])].capitalize()} {driest_ym[:4]} je bil doslej najsušnejši "
@@ -1806,7 +1806,7 @@ def gen_records_page(hist, sitemap_urls):
             yearly_from_monthly(month_precs, min), driest_ym[:4], fmt_mm))
 
     records_hub_html = ('<!--ok:siroko-->  <h2>Rekordi po temah</h2>\n  <div class="card-grid">\n' + "\n".join(
-        f'    <a class="phenom-card" href="/rekord/{slug}/">{h1.split(" v Rečici")[0]}'
+        f'    <a class="phenom-card" href="/rekord/{slug}/">{h1.split(" na Rečici")[0]}'
         f'<div class="ph-count">{val}</div></a>'
         for slug, h1, val in record_cards
     ) + '\n  </div>')
@@ -1831,7 +1831,7 @@ def gen_records_page(hist, sitemap_urls):
     rekord_kratko = ""
     if tmax_d and tmin_d and prec_d and wind_d:
         rekord_kratko = (
-            f'  <p class="archive-intro"><strong>Na kratko:</strong> od novembra 2019 je postaja IREICA1 v Rečici ob Savinji izmerila '
+            f'  <p class="archive-intro"><strong>Na kratko:</strong> od novembra 2019 je postaja IREICA1 na Rečici ob Savinji izmerila '
             f'najvišjo temperaturo {num(tmax_v)} °C ({fmtd(tmax_d)}), najnižjo {num(tmin_v)} °C ({fmtd(tmin_d)}), '
             f'največ padavin v enem dnevu {num(prec_v)} mm ({fmtd(prec_d)}) in {wind_label[0].lower()}{wind_label[1:]} {num(wind_v)} km/h ({fmtd(wind_d)}). '
             f'<span class="muted-note">Posodobljeno: {fmtd(lastmod)}.</span></p>')
@@ -1934,8 +1934,8 @@ def gen_phenomena_pages(hist, sitemap_urls):
     phenomenon_page(
         "/pojavi/zmrzal/", "pojavi/zmrzal/index.html",
         "Zmrzal — Rečica ob Savinji",
-        f"Dnevi z najnižjo temperaturo ≤ 0 °C v Rečici ob Savinji. Postaja IREICA1 je zabeležila {len(frost_days)} zmrzalnih dni od novembra 2019.",
-        f"Zmrzal nastopi, ko dnevna najnižja temperatura pade na 0 °C ali nižje. Postaja IREICA1 je od novembra 2019 zabeležila skupaj <strong>{len(frost_days)} dni z zmrzaljo</strong> v Rečici ob Savinji.",
+        f"Dnevi z najnižjo temperaturo ≤ 0 °C na Rečici ob Savinji. Postaja IREICA1 je zabeležila {len(frost_days)} zmrzalnih dni od novembra 2019.",
+        f"Zmrzal nastopi, ko dnevna najnižja temperatura pade na 0 °C ali nižje. Postaja IREICA1 je od novembra 2019 zabeležila skupaj <strong>{len(frost_days)} dni z zmrzaljo</strong> na Rečici ob Savinji.",
         "Zmrzal",
         "Zmrzal je vremenski pojav, pri katerem dnevna najnižja temperatura zraka pade na 0 °C ali manj.",
         "❄",
@@ -1950,8 +1950,8 @@ def gen_phenomena_pages(hist, sitemap_urls):
     phenomenon_page(
         "/pojavi/vroč-dan/", "pojavi/vroč-dan/index.html",
         "Vroč dan — Rečica ob Savinji",
-        f"Dnevi z najvišjo temperaturo ≥ 30 °C v Rečici ob Savinji. Postaja IREICA1 je zabeležila {len(hot_days)} vročih dni od novembra 2019.",
-        f"Vroč dan nastopi, ko dnevna najvišja temperatura doseže ali preseže 30 °C. Postaja IREICA1 je od novembra 2019 zabeležila skupaj <strong>{len(hot_days)} vročih dni</strong> v Rečici ob Savinji.",
+        f"Dnevi z najvišjo temperaturo ≥ 30 °C na Rečici ob Savinji. Postaja IREICA1 je zabeležila {len(hot_days)} vročih dni od novembra 2019.",
+        f"Vroč dan nastopi, ko dnevna najvišja temperatura doseže ali preseže 30 °C. Postaja IREICA1 je od novembra 2019 zabeležila skupaj <strong>{len(hot_days)} vročih dni</strong> na Rečici ob Savinji.",
         "Vroč dan",
         "Vroč dan je dan, na katerega dnevna najvišja temperatura zraka doseže ali preseže 30 °C.",
         "☀",
@@ -1966,8 +1966,8 @@ def gen_phenomena_pages(hist, sitemap_urls):
     phenomenon_page(
         "/pojavi/naliv/", "pojavi/naliv/index.html",
         "Nalivi — Rečica ob Savinji",
-        f"Dnevi z dnevno količino padavin ≥ 20 mm v Rečici ob Savinji. Postaja IREICA1 je zabeležila {len(rain_days)} nalivov od novembra 2019.",
-        f"Naliv opredelimo kot dan z vsaj 20 mm padavin. Postaja IREICA1 je od novembra 2019 zabeležila skupaj <strong>{len(rain_days)} nalivov</strong> v Rečici ob Savinji.",
+        f"Dnevi z dnevno količino padavin ≥ 20 mm na Rečici ob Savinji. Postaja IREICA1 je zabeležila {len(rain_days)} nalivov od novembra 2019.",
+        f"Naliv opredelimo kot dan z vsaj 20 mm padavin. Postaja IREICA1 je od novembra 2019 zabeležila skupaj <strong>{len(rain_days)} nalivov</strong> na Rečici ob Savinji.",
         "Naliv",
         "Naliv je dan z vsaj 20 mm padavin v 24 urah.",
         "🌧",
@@ -1982,7 +1982,7 @@ def gen_phenomena_pages(hist, sitemap_urls):
     url = "/pojavi/"
     rel = "pojavi/index.html"
     title = "Vremenski pojavi — Rečica ob Savinji"
-    desc = ("Arhiv vremenskih pojavov v Rečici ob Savinji: zmrzal, vroči dnevi in nalivi. "
+    desc = ("Arhiv vremenskih pojavov na Rečici ob Savinji: zmrzal, vroči dnevi in nalivi. "
             "Meritve postaje IREICA1 od novembra 2019.")
     crumbs = [("Meteorec", "/"), ("Vremenski arhiv", "/vreme/"), ("Pojavi", None)]
 
@@ -2009,7 +2009,7 @@ def gen_phenomena_pages(hist, sitemap_urls):
     body = f'''{crumbs_html(crumbs)}
 {stn_badge()}
   <h1 class="page-title">Vremenski pojavi</h1>
-  <p class="archive-intro">Arhiv posebnih vremenskih pojavov v <strong>Rečici ob Savinji</strong>,
+  <p class="archive-intro">Arhiv posebnih vremenskih pojavov na <strong>Rečici ob Savinji</strong>,
   zabeleženih na postaji IREICA1 od novembra 2019.</p>
   <div class="card-grid">
     <a class="phenom-card" href="/pojavi/zmrzal/">
@@ -2091,7 +2091,7 @@ def gen_seasonal_pages(hist, sitemap_urls):
             is_past = lastmod < TODAY.isoformat()
 
             title = f"{season_label} — Rečica ob Savinji"
-            desc = (f"Vremenski pregled za {season_label.lower()} v Rečici ob Savinji: "
+            desc = (f"Vremenski pregled za {season_label.lower()} na Rečici ob Savinji: "
                     f"povp. temperatura {num(s['tavg'])} °C, padavine {num(s['prec_total'])} mm. "
                     f"Postaja IREICA1.")
 
@@ -2500,7 +2500,7 @@ def town_climate_blocks(hist, t, lapse_corr, f, station=False):
               f'{MES_NOM[cold]} (okrog {mn(tm[cold])} °C) in najtoplejši {MES_NOM[warm]} (okrog {mn(tm[warm])} °C). '
               f'Padavin pade povprečno {num(ann, 0)} mm na leto: največ v {MES_LOC[wet]} ({num(pm[wet], 0)} mm), '
               f'najmanj v {MES_LOC[dry]} ({num(pm[dry], 0)} mm). Temperatura je ocena, padavine so izmerjene '
-              f'v Rečici ob Savinji.</p>')
+              f'na Rečici ob Savinji.</p>')
     chart = (f'  <h2 id="po-mesecih">Temperatura in padavine po mesecih, {town}</h2>\n'
              f'  <p class="muted-note">Povprečja meritev postaje IREICA1 po koledarskih mesecih. Temperatura je '
              f'prilagojena nadmorski višini {t["gen"]} ({"+" if lapse_corr >= 0 else "−"}{num(abs(lapse_corr), 1)} °C), '
@@ -2518,7 +2518,7 @@ def town_climate_blocks(hist, t, lapse_corr, f, station=False):
         (f"Kdaj v {loc} pade največ padavin?",
          f"Na najbližji postaji pade največ padavin v {MES_LOC[wet]} (povprečno {num(pm[wet], 0)} mm), "
          f"najmanj v {MES_LOC[dry]} ({num(pm[dry], 0)} mm); letno povprečno {num(ann, 0)} mm. "
-         f"Vrednosti so izmerjene v Rečici ob Savinji."),
+         f"Vrednosti so izmerjene na Rečici ob Savinji."),
     ]
     return kratko, chart, qa
 
@@ -2563,7 +2563,7 @@ def gen_nearby_town_pages(hist, sitemap_urls):
         # Opis začne s tem, kar bralec dobi (meritev, urna napoved, 7 dni); pojasnilo o postaji
         # je na koncu: prej je snippet odprl z »nima lastne postaje«.
         desc = (f"Vreme {town}: izmerjena temperatura, veter in padavine ter napoved po urah in za "
-                f"7 dni. Najbližja meritev: IREICA1 v Rečici, {num(km,0)} km {dirn_st}, "
+                f"7 dni. Najbližja meritev: IREICA1 na Rečici, {num(km,0)} km {dirn_st}, "
                 f"{abs(elev_diff):.0f} m {'niže' if elev_diff > 0 else 'više'}.")
 
         crumbs = [("Meteorec", "/"), ("Vreme Zgornja Savinjska dolina", "/vreme-zgornja-savinjska-dolina/"),
@@ -2571,7 +2571,7 @@ def gen_nearby_town_pages(hist, sitemap_urls):
 
         disclaimer = (f'  <div class="partial-note">Pomembno: {town} nima lastne uradne '
                       f'meteorološke postaje. Napoved na tej strani je izračunana za koordinate kraja, meritve pa so s postaje '
-                      f'<strong>IREICA1 v Rečici ob Savinji</strong> ({ELEV} m n. m.): to so najbližje '
+                      f'<strong>IREICA1 na Rečici ob Savinji</strong> ({ELEV} m n. m.): to so najbližje '
                       f'neprekinjene meritve, približno <strong>{num(km,0)} km {dirn_st}</strong> od {t["gen"]}. '
                       f'{town} leži na {t["elev"]} m n. m., '
                       f'kar je <strong>{abs(elev_diff):.0f} m {"više" if elev_diff > 0 else "niže"}</strong> '
@@ -2610,7 +2610,7 @@ def gen_nearby_town_pages(hist, sitemap_urls):
   <p>{town} leži {abs(elev_diff):.0f} m {"više" if elev_diff > 0 else "niže"} in {num(km,0)} km
   {dirn} od postaje IREICA1. Ob taki višinski razliki ocena kaže povprečno letno
   temperaturo okrog {num(est_mean_t)} °C, torej približno {num(abs(lapse_corr),1)} °C
-  {"hladneje" if lapse_corr < 0 else "topleje"} kot na sami postaji v Rečici ob Savinji.
+  {"hladneje" if lapse_corr < 0 else "topleje"} kot na sami postaji na Rečici ob Savinji.
   Razlika je največja ob jasnih, mirnih nočeh, ko se po dnu doline nabira hladen zrak — takrat
   lahko dejansko odstopanje preseže samo višinsko oceno (glej mikroklimo zgoraj); ob vetrovnem
   ali oblačnem vremenu je razlika praviloma manjša.</p>'''
@@ -2669,9 +2669,9 @@ def gen_nearby_town_pages(hist, sitemap_urls):
         qa = [
             (f"Ima {town} svojo vremensko postajo?",
              f"{town} nima lastne uradne postaje ARSO. Najbližje neprekinjene meritve vremena "
-             f"prihajajo s postaje IREICA1 v Rečici ob Savinji, približno {num(km,0)} km {dirn_st}."),
+             f"prihajajo s postaje IREICA1 na Rečici ob Savinji, približno {num(km,0)} km {dirn_st}."),
             (f"Kako daleč od postaje IREICA1 je {town} in na kateri višini leži?",
-             f"Postaja IREICA1 v Rečici ob Savinji je približno {num(km,0)} km {dirn_st} od {t['gen']}, "
+             f"Postaja IREICA1 na Rečici ob Savinji je približno {num(km,0)} km {dirn_st} od {t['gen']}, "
              f"{town} pa leži na {t['elev']} m n. m. — {abs(elev_diff):.0f} m "
              f"{'više' if elev_diff > 0 else 'niže'} od postaje ({ELEV} m)."),
             (f"So meritve IREICA1 reprezentativne za {town}?",
@@ -2687,7 +2687,7 @@ def gen_nearby_town_pages(hist, sitemap_urls):
             qa.append((
                 f"Kako se po temperaturi razlikujeta {town} in Rečica ob Savinji?",
                 f"Po oceni iz višinske razlike je v {t['loc']} povprečno okrog {num(abs(lapse_corr),1)} °C "
-                f"{'hladneje' if lapse_corr < 0 else 'topleje'} kot na postaji IREICA1 v Rečici ob "
+                f"{'hladneje' if lapse_corr < 0 else 'topleje'} kot na postaji IREICA1 na Rečici ob "
                 f"Savinji, zaradi {abs(elev_diff):.0f} m višinske razlike. Razlika je največja ob "
                 f"jasnih, mirnih nočeh."
             ))
@@ -2769,7 +2769,7 @@ def gen_extreme_weather_hub(hist, sitemap_urls):
     intro = f'''  <p class="archive-intro">
   Ta stran je razdelilnik: po posameznih vrstah izrednega vremena vodi do arhivov,
   rekordov in opozoril, ki jih Meteorec že vodi. Podatki izhajajo iz
-  <strong>{f["n_days"]} dni</strong> meritev postaje <strong>IREICA1</strong> v Rečici ob
+  <strong>{f["n_days"]} dni</strong> meritev postaje <strong>IREICA1</strong> na Rečici ob
   Savinji od {fmtd(f["first_date"])}, opozorila in vodostaj pa iz uradnih virov.</p>'''
 
     # (naslov, opis, [(besedilo povezave, url), …]) — vsi cilji obstajajo že prej;
@@ -2891,7 +2891,7 @@ def gen_valley_hub_page(hist, sitemap_urls):
   Solčave in Logarske doline na zahodu, ob reki Savinji pod Kamniško-Savinjskimi Alpami.
   Če iščeš <em>vreme Savinjska</em>, je to stran za zgornji del doline: na vrhu sta meritev in
   napoved, nižje pa pojasnilo, katere dele Savinjske regije pokrivamo in katerih ne.
-  Edina postaja z neprekinjenimi meritvami v dolini je <strong>IREICA1</strong> v Rečici ob
+  Edina postaja z neprekinjenimi meritvami v dolini je <strong>IREICA1</strong> na Rečici ob
   Savinji ({ELEV} m n. m.), ki od {fmtd(f["first_date"])} meri temperaturo, padavine, vlago
   in veter — skupaj že <strong>{f["n_days"]} dni</strong> podatkov. Na tej strani so povezave
   do vremena v vseh sedmih krajih doline.</p>'''
@@ -2933,19 +2933,19 @@ def gen_valley_hub_page(hist, sitemap_urls):
   <p>»Savinjska« je v vsakdanjem govoru lahko Zgornja Savinjska dolina (od Nazarij do Solčave),
   Spodnja Savinjska dolina (Žalec, Polzela, Prebold) ali cela Savinjska statistična regija
   (z Velenjem in Celjem). <strong>Meteorec pokriva zgornji del doline</strong>: edina postaja,
-  IREICA1, stoji v Rečici ob Savinji, zato meritev in napoved na tej strani veljata za dno
+  IREICA1, stoji na Rečici ob Savinji, zato meritev in napoved na tej strani veljata za dno
   Zgornje Savinjske doline. Za Žalec, Celje ali Velenje te postaje ne smeš jemati kot meritve
   v njihovem kraju: razdalje so deset do trideset kilometrov in lege so drugačne. Za tiste kraje
   uporabi uradno napoved <a href="https://meteo.arso.gov.si/" rel="noopener">Agencije
   Republike Slovenije za okolje (ARSO)</a>.</p>'''
 
-    cta = ok.povezave(("/vreme-recica-ob-savinji/", "thermometer", "Trenutno vreme v Rečici ob Savinji"), ("/vreme/", "calendar", "Vremenski arhiv po dnevih od novembra 2019"),
+    cta = ok.povezave(("/vreme-recica-ob-savinji/", "thermometer", "Trenutno vreme na Rečici ob Savinji"), ("/vreme/", "calendar", "Vremenski arhiv po dnevih od novembra 2019"),
                       ("/rekord/", "trophy", "Rekordi doline: temperatura, padavine, veter"))
 
     qa = [
         ("Kakšno je vreme v Savinjski dolini danes?",
          "Trenutno vreme za zgornji del Savinjske doline je na vrhu te strani: meritev postaje "
-         "IREICA1 v Rečici ob Savinji, ki se osveži vsako uro, ter napoved po urah in za 7 dni. "
+         "IREICA1 na Rečici ob Savinji, ki se osveži vsako uro, ter napoved po urah in za 7 dni. "
          "Za Spodnjo Savinjsko dolino (Žalec, Celje) te postaje ne uporabljaj kot meritve v "
          "kraju; za tiste kraje je pravi vir ARSO."),
         ("Kateri kraji sodijo v Zgornjo Savinjsko dolino?",
@@ -2953,7 +2953,7 @@ def gen_valley_hub_page(hist, sitemap_urls):
          "Savinji, Gornji Grad, Luče in Solčavo, ob reki Savinji pod Kamniško-Savinjskimi "
          "Alpami."),
         ("Kje je edina vremenska postaja v dolini?",
-         f"Edina postaja z neprekinjenimi meritvami je IREICA1 v Rečici ob Savinji "
+         f"Edina postaja z neprekinjenimi meritvami je IREICA1 na Rečici ob Savinji "
          f"({ELEV} m n. m.), v obratovanju od {fmtd(f['first_date'])}. Za druge kraje so na "
          f"voljo ocene, prilagojene njihovi nadmorski višini in legi."),
         ("Zakaj se vreme med kraji v dolini razlikuje?",
@@ -3047,7 +3047,7 @@ def gen_camp_menina_page(hist, sitemap_urls):
               ("Vreme Kamp Menina", None)]
 
     intro = f'''  <p class="archive-intro">
-  <strong>Kamp Menina</strong> leži ob reki Savinji v Rečici ob Savinji, na istem dolinskem
+  <strong>Kamp Menina</strong> leži ob reki Savinji na Rečici ob Savinji, na istem dolinskem
   dnu Zgornje Savinjske doline kot meteorološka postaja <strong>IREICA1</strong> — le
   {num(km,1)} km {dirn_st}. Ker gre za isto nadmorsko višino iste doline, tukajšnje meritve
   ne potrebujejo višinske korekcije, kot jo uporabljamo za oddaljenejše kraje: spodaj so
@@ -3079,7 +3079,7 @@ def gen_camp_menina_page(hist, sitemap_urls):
     qa = [
         ("Ima Kamp Menina svojo vremensko postajo?",
          f"Kamp Menina nima lastne uradne postaje ARSO, a leži le {num(km,1)} km {dirn} od "
-         f"meteorološke postaje IREICA1 v Rečici ob Savinji, na istem dolinskem dnu ob Savinji "
+         f"meteorološke postaje IREICA1 na Rečici ob Savinji, na istem dolinskem dnu ob Savinji "
          f"— to je najbližji vir dejanskih meritev za to lokacijo."),
         ("Je treba meritve postaje višinsko prilagoditi za Kamp Menina?",
          "Ne. Za razliko od bolj oddaljenih krajev v dolini (npr. Gornji Grad, Solčava) Kamp "
@@ -3211,12 +3211,12 @@ def gen_valley_camp_pages(hist, sitemap_urls):
   <strong>{name}</strong> ({c["addr"]}) leži v Zgornji Savinjski dolini, {num(km_anchor,1)} km od
   {t["gen"]} — dovolj blizu, da velja ista ocena podnebja kot za <a href="/{t['slug']}/">{t['town']}</a>,
   brez dodatne (in nezanesljive) korekcije za tako majhno razdaljo. Ta ocena izhaja iz meritev postaje
-  <strong>IREICA1</strong> v Rečici ob Savinji, {num(km_station,0)} km {dir_station_st}, prilagojenih
+  <strong>IREICA1</strong> na Rečici ob Savinji, {num(km_station,0)} km {dir_station_st}, prilagojenih
   nadmorski višini {t["gen"]} ({t["elev"]} m).</p>''',
             f'''  <p class="archive-intro">
   Na naslovu {c["addr"]} leži <strong>{name}</strong>, {num(km_anchor,1)} km od {t["gen"]} v Zgornji
   Savinjski dolini. Razdalja je premajhna za lastno korekcijo, zato tu velja ocena podnebja za
-  <a href="/{t['slug']}/">{t['town']}</a> — izpeljana iz meritev postaje <strong>IREICA1</strong> v
+  <a href="/{t['slug']}/">{t['town']}</a> — izpeljana iz meritev postaje <strong>IREICA1</strong> na
   Rečici ob Savinji ({num(km_station,0)} km {dir_station_st}) in prilagojena nadmorski višini {t["gen"]}
   ({t["elev"]} m).</p>''',
         ]
@@ -3241,12 +3241,12 @@ def gen_valley_camp_pages(hist, sitemap_urls):
 
         qa1_variants = [
             (f"Ima {name} svojo vremensko postajo?",
-             f"Ne. Najbližje neprekinjene meritve so s postaje IREICA1 v Rečici ob Savinji, "
+             f"Ne. Najbližje neprekinjene meritve so s postaje IREICA1 na Rečici ob Savinji, "
              f"{num(km_station,0)} km {dir_station_st}. {name} leži {num(km_anchor,1)} km od {t['gen']}, "
              f"zato zanj velja ista ocena podnebja kot za {t['town']}."),
             (f"Od kod prihajajo vremenski podatki za {name}?",
              f"{name} nima lastne postaje. Uporabljena je ocena za {t['town']} "
-             f"({num(km_anchor,1)} km stran), izpeljana iz meritev postaje IREICA1 v Rečici ob Savinji "
+             f"({num(km_anchor,1)} km stran), izpeljana iz meritev postaje IREICA1 na Rečici ob Savinji "
              f"({num(km_station,0)} km {dir_station_st})."),
         ]
         qa = [
@@ -3349,7 +3349,7 @@ def gen_logarska_dolina_page(hist, sitemap_urls):
 
     intro = f'''  <p class="archive-intro">
   <strong>Logarska dolina</strong> je 7 km dolga ledeniška dolina v Kamniško-Savinjskih Alpah, zavarovana
-  kot krajinski park, na zgornjem koncu Zgornje Savinjske doline. Postaja <strong>IREICA1</strong> v Rečici
+  kot krajinski park, na zgornjem koncu Zgornje Savinjske doline. Postaja <strong>IREICA1</strong> na Rečici
   ob Savinji je od nje {num(km_station,0)} km {dir_station_st} — predaleč in prenizko za zanesljivo oceno
   razmer v visokogorju, kjer se veter, sneg in nevihte pogosto močno razlikujejo od dolinskega dna.</p>'''
 
@@ -3380,7 +3380,7 @@ def gen_logarska_dolina_page(hist, sitemap_urls):
         ("Kakšno je vreme na Okrešlju?",
          "Na Okrešlju (krnica nad Logarsko dolino, 1280–1380 m) nimamo vremenske postaje, zato je na tej strani "
          "modelska napoved po dnevih za višino Frischaufovega doma. Splošno pravilo: temperatura pade za približno 0,6 °C na vsakih 100 m višine, torej "
-         "je tam okvirno 5–6 °C hladneje kot v Rečici (366 m), veter in sneg pa sta lahko povsem drugačna. "
+         "je tam okvirno 5–6 °C hladneje kot na Rečici (366 m), veter in sneg pa sta lahko povsem drugačna. "
          "Za pohod glej uradno gorsko napoved ARSO."),
         ("Kje izvira reka Savinja?",
          "V zatrepu Logarske doline, pod krnico Okrešelj, na približno 1280–1380 m nadmorske višine. "
@@ -3484,7 +3484,7 @@ def gen_month_climatology(hist, sitemap_urls):
         avg_frost = sum(1 for _, v in entries if is_frost(v)) / nyears
         avg_hot = sum(1 for _, v in entries if is_hot(v)) / nyears
 
-        title = f"Vreme {MES_GEN[m]} v Rečici ob Savinji — povprečje in rekordi"
+        title = f"Vreme {MES_GEN[m]} na Rečici ob Savinji — povprečje in rekordi"
         desc = (f"Kakšno je vreme {MES_GEN[m]} v Zgornji Savinjski dolini? Dolgoletno povprečje "
                 f"temperature ({num(norm_tavg)} °C) in padavin ({num(norm_prec, 0)} mm) ter rekordi "
                 f"za {MES_NOM[m]} iz meritev postaje IREICA1 ({years[0]}–{years[-1]}).")
@@ -3544,7 +3544,7 @@ def gen_month_climatology(hist, sitemap_urls):
         hot_line = (f" Vročih dni (nad 30 °C) je povprečno <strong>{f"{avg_hot:.1f}".replace(".", ",")}</strong>."
                     if avg_hot >= 0.3 else "")
 
-        intro = f'''  <p class="archive-intro"><strong>{MES_NOM[m].capitalize()}</strong> v
+        intro = f'''  <p class="archive-intro"><strong>{MES_NOM[m].capitalize()}</strong> na
   <strong>Rečici ob Savinji</strong> (Zgornja Savinjska dolina, {ELEV} m n. m.) ima po meritvah
   postaje <strong>IREICA1</strong> za obdobje {years[0]}–{years[-1]} povprečno temperaturo
   <strong>{num(norm_tavg)} °C</strong> in približno <strong>{num(norm_prec, 0)} mm padavin</strong>.
@@ -3565,7 +3565,7 @@ def gen_month_climatology(hist, sitemap_urls):
   je postaja izmerila <strong>{num(rec_rain_v, 0)} mm</strong> ({dl(rec_rain_d)}).</p>'''
 
         qa = [
-            (f"Kakšno je povprečno vreme {MES_GEN[m]} v Rečici ob Savinji?",
+            (f"Kakšno je povprečno vreme {MES_GEN[m]} na Rečici ob Savinji?",
              f"Po meritvah postaje IREICA1 ({years[0]}–{years[-1]}) je povprečna temperatura {MES_GEN[m]} "
              f"{num(norm_tavg)} °C, mesečne padavine pa okrog {num(norm_prec, 0)} mm. Tipičen dnevni "
              f"razpon je od {num(norm_tmin, 0)} do {num(norm_tmax, 0)} °C."),
@@ -3597,7 +3597,7 @@ def gen_month_climatology(hist, sitemap_urls):
         ])
         body = f'''{crumbs_html(crumbs)}
 {stn_badge()}
-  <h1 class="page-title">Vreme {MES_GEN[m]} v Rečici ob Savinji</h1>
+  <h1 class="page-title">Vreme {MES_GEN[m]} na Rečici ob Savinji</h1>
 {intro}
 {cards}
 {prose}
@@ -3620,12 +3620,12 @@ def gen_month_climatology(hist, sitemap_urls):
     idx_url, idx_rel = "/vreme/mesec/", "vreme/mesec/index.html"
     idx_title = "Vreme po mesecih — Rečica ob Savinji in Zgornja Savinjska dolina"
     idx_desc = ("Dolgoletno povprečje temperature in padavin ter rekordi za vsak mesec v letu "
-                "v Rečici ob Savinji, po meritvah postaje IREICA1.")
+                "na Rečici ob Savinji, po meritvah postaje IREICA1.")
     idx_crumbs = [("Meteorec", "/"), ("Vremenski arhiv", "/vreme/"), ("Po mesecih", None)]
     idx_body = f'''{crumbs_html(idx_crumbs)}
 {stn_badge()}
   <h1 class="page-title">Vreme po mesecih</h1>
-  <p class="archive-intro">Kakšno je vreme v posameznem mesecu v <strong>Rečici ob Savinji</strong>?
+  <p class="archive-intro">Kakšno je vreme v posameznem mesecu na <strong>Rečici ob Savinji</strong>?
   Za vsak mesec dolgoletno povprečje temperature in padavin ter rekordi, izračunani iz meritev
   postaje <strong>IREICA1</strong>.</p>
   <div class="card-grid">
@@ -3673,7 +3673,7 @@ def gen_landing_page(hist, sitemap_urls):
     # Krajši opis (152 znakov): prejšnji (198 znakov, arhivsko/statistično usmerjen)
     # se je na mobilnem odrezal, glavna poizvedba »vreme rečica ob savinji« pa je imela
     # kljub poziciji ~9 CTR 0,2% — opis ni odgovarjal na takojšnjo namero (trenutno vreme).
-    desc = ("Trenutno vreme v Rečici ob Savinji: temperatura, padavine in veter v živo "
+    desc = ("Trenutno vreme na Rečici ob Savinji: temperatura, padavine in veter v živo "
             "(IREICA1). Napoved po urah, 7 dni naprej in radar za Zgornjo Savinjsko dolino.")
 
     crumbs = [("Meteorec", "/"), ("Vreme Rečica ob Savinji", None)]
@@ -3712,7 +3712,7 @@ def gen_landing_page(hist, sitemap_urls):
   poplava</a>.</p>
 
   <h2>Podnebje se segreva</h2>
-  <p>Iz arhiva postaje je razviden jasen trend: povprečna letna temperatura v Rečici ob Savinji narašča za
+  <p>Iz arhiva postaje je razviden jasen trend: povprečna letna temperatura na Rečici ob Savinji narašča za
   približno <strong>{trend_txt}</strong> (obdobje {full_years[0]}–{full_years[-1]}). Najtoplejše leto doslej je
   bilo 2024 s povprečjem nad 11 °C.</p>'''
 
@@ -3725,7 +3725,7 @@ def gen_landing_page(hist, sitemap_urls):
     recent_sent, recent_svg = recent_days_block(hist)
     recent_html = ""
     if recent_svg:
-        recent_html = (f'  <h2 id="zadnji-dnevi">Zadnjih 14 izmerjenih dni v Rečici</h2>\n'
+        recent_html = (f'  <h2 id="zadnji-dnevi">Zadnjih 14 izmerjenih dni na Rečici</h2>\n'
                        f'  <p>{recent_sent}</p>\n  {recent_svg}\n'
                        f'  <p class="muted-note">Stolpec: najnižja do najvišja dnevna temperatura, pika: '
                        f'povprečje dneva, siva črtica: običajno povprečje za ta čas. Meritve postaje IREICA1; '
@@ -3734,13 +3734,13 @@ def gen_landing_page(hist, sitemap_urls):
 
     # ── FAQ (visible + schema) ───────────────────────────────────────────────
     qa = [
-        ("Kakšno je trenutno vreme v Rečici ob Savinji?",
+        ("Kakšno je trenutno vreme na Rečici ob Savinji?",
          "Zadnja meritev temperature, vlage, vetra in padavin je na vrhu te strani in se "
          "osveži vsako uro; vrednosti v živo iz minute v minuto so na naslovni strani Meteorec "
-         "(meteorec.si). Podatki so dejanske meritve postaje IREICA1 z lokacije v Rečici ob "
+         "(meteorec.si). Podatki so dejanske meritve postaje IREICA1 z lokacije na Rečici ob "
          "Savinji, ne napoved iz modela."),
         ("Ali ta stran pokriva vreme za celotno Zgornjo Savinjsko dolino?",
-         "Da. Postaja IREICA1 v Rečici ob Savinji je edina z neprekinjenimi meritvami v Zgornji "
+         "Da. Postaja IREICA1 na Rečici ob Savinji je edina z neprekinjenimi meritvami v Zgornji "
          "Savinjski dolini, zato služi kot referenčna postaja za vso dolino. Za sosednje kraje "
          "(Mozirje, Nazarje, Ljubno ob Savinji, Gornji Grad, Luče, Solčava) so na voljo ločene "
          "ocene, prilagojene njihovi nadmorski višini in legi."),
@@ -3749,13 +3749,13 @@ def gen_landing_page(hist, sitemap_urls):
         ("Kje najdem vreme Recica ob Savinji (brez šumnikov)?",
          "Na tej strani: vreme Recica ob Savinji (Rečica ob Savinji) v živo iz postaje IREICA1, "
          "napoved po urah in za 7 dni ter radar."),
-        ("Kje stoji vremenska postaja v Rečici ob Savinji?",
-         f"Postaja IREICA1 stoji v Rečici ob Savinji na dnu Zgornje Savinjske doline, na približno "
+        ("Kje stoji vremenska postaja na Rečici ob Savinji?",
+         f"Postaja IREICA1 stoji na Rečici ob Savinji na dnu Zgornje Savinjske doline, na približno "
          f"{ELEV} m nadmorske višine. Meritve so na voljo od novembra 2019."),
         ("Zakaj je v Savinjski dolini tako pogosto megleno?",
          "Zaradi zaprte lege doline in visoke vlažnosti se hladen zrak ob jasnih nočeh nabira na dnu "
          "doline, kar povzroča radiacijsko meglo in temperaturne inverzije, zlasti jeseni in pozimi."),
-        ("Se podnebje v Rečici ob Savinji segreva?",
+        ("Se podnebje na Rečici ob Savinji segreva?",
          f"Da. Iz arhiva postaje IREICA1 je razviden trend naraščanja povprečne letne temperature za "
          f"približno {num(trend, 2)} °C na leto v obdobju {full_years[0]}–{full_years[-1]}."),
         ("Je na voljo napoved po urah za Rečico ob Savinji?",
@@ -3851,7 +3851,7 @@ def gen_landing_page(hist, sitemap_urls):
 {relief_link("Rečica ob Savinji")}
 {cta}
 {micro}'''
-    zdaj = f'  <h2 id="zdaj">Trenutno vreme v Rečici ob Savinji</h2>\n{wx_now}'
+    zdaj = f'  <h2 id="zdaj">Trenutno vreme na Rečici ob Savinji</h2>\n{wx_now}'
     body = f'''{kraj_vrh(crumbs, "Vreme Rečica ob Savinji", "postaja")}
 {kraj_kartice(fch, fc7, (TB.fallback_24h(), "ok-2"), (TB.fallback_cmp(), "ok-2"), (recent_html, "ok-2"), (zdaj, "ok-sir"))}
 {kraj_telo(levo, month_charts + faq_html)}
@@ -3930,7 +3930,7 @@ def station_facts(hist):
     days = sorted(d)
     n = len(days)
     span = f"{fmtd(days[0])} – {fmtd(days[-1])}"
-    head = f"Postaja IREICA1 v Rečici ob Savinji ({n} dni meritev, {span})"
+    head = f"Postaja IREICA1 na Rečici ob Savinji ({n} dni meritev, {span})"
 
     def vals(key):
         return [(k, v[key]) for k, v in d.items() if v.get(key) is not None]
@@ -4139,7 +4139,7 @@ def gen_slovar_pages(sitemap_urls):
 {more}
     <li><a href="/slovar/">Vremenski slovar</a></li>
   </ul>
-  <p class="muted-note">Številke so izračunane iz meritev postaje IREICA1 v Rečici ob Savinji.
+  <p class="muted-note">Številke so izračunane iz meritev postaje IREICA1 na Rečici ob Savinji.
   Besedilo je splošna razlaga pojma, ne uradna napoved.</p>
 '''
         schema = "\n".join([

@@ -621,7 +621,7 @@ def build_body(days):
     why = (" Glavni razlogi: " + "; ".join(rs) + ".") if rs else " Danes ni izrazitih sprožilcev."
     answer = (f'  <p class="archive-intro" id="as-answer"><strong>Kako vreme in kakovost zraka vplivata na astmo?</strong> '
               f'Cvetni prah, drobni delci, ozon, mraz, vročina, nevihte in hitre spremembe vremena so pri nekaterih ljudeh znani sprožilci. '
-              f'Ocena obremenitve zaradi okoljskih sprožilcev v Rečici ob Savinji in Zgornji Savinjski dolini je danes '
+              f'Ocena obremenitve zaradi okoljskih sprožilcev na Rečici ob Savinji in v Zgornji Savinjski dolini je danes '
               f'<strong>{today["level"]}</strong> ({today["score"]} točk od največ 27).{esc(why)}</p>')
 
     faq_html = '  <h2>Pogosta vprašanja</h2>\n  <div class="faq">\n' + "\n".join(
@@ -720,7 +720,7 @@ def main():
     title = "Vreme in astma: napoved okoljskih sprožilcev za 5 dni"
     t = days[0]
     desc = (f"Okoljska obremenitev za ljudi z astmo danes: {t['level']}. Pelod, PM2,5, ozon, mraz, vročina, nevihte in hitre "
-            f"spremembe vremena za 5 dni v Rečici ob Savinji in Zgornji Savinjski dolini.")
+            f"spremembe vremena za 5 dni na Rečici ob Savinji in v Zgornji Savinjski dolini.")
     schema = "\n".join([
         seo.webpage_schema(url, title, desc, date_published="2026-10-29"),
         seo.crumbs_schema([("Meteorec", "/"), ("Vreme in astma", None)]),

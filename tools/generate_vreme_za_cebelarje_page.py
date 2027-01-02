@@ -86,7 +86,7 @@ CFG = {
     ],
     "links": [("/vreme-recica-ob-savinji/", "Vreme Rečica ob Savinji →"), ("/agrometeo/", "Agrometeo →"), ("/vreme-za-vrtnarje/", "Vreme za vrtnarje →"),
               ("/vreme-za-kolesarje/", "Vreme za kolesarje →"), ("https://www.czs.si/", "Čebelarska zveza Slovenije")],
-    "desc": lambda lvl: f"Letalni pogoji čebel danes: {lvl}. Temperatura, sonce, veter, dež in nevihte za 5 dni ter okno za delo ob panjih v Rečici ob Savinji.",
+    "desc": lambda lvl: f"Letalni pogoji čebel danes: {lvl}. Temperatura, sonce, veter, dež in nevihte za 5 dni ter okno za delo ob panjih na Rečici ob Savinji.",
 }
 
 if __name__ == "__main__":

@@ -54,7 +54,7 @@ def main():
   <noscript><p class="archive-intro">Stran potrebuje JavaScript.</p></noscript>
   <p class="vs-note">Pravilo Kp ≥ 7 je približek za geomagnetno širino Slovenije, ne garancija. Brez podatka stran ne trdi, da je sij možen. Podatki se berejo neposredno iz brskalnika (NOAA SWPC, Open-Meteo); obiskovalec ne pošilja ničesar.</p>
 {faq_html}
-  <a class="back-link" href="/">← Vreme v Rečici</a>
+  <a class="back-link" href="/">← Vreme na Rečici</a>
 <script src="{URL}nebo.js?v={js_ver}" defer></script>'''
     schema = "\n".join([seo.webpage_schema(URL, title, desc, date_published="2026-11-18"),
                         seo.crumbs_schema([("Meteorec", "/"), ("Nebo nocoj", None)]), seo.faq_schema(FAQ)])

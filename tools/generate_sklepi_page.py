@@ -129,7 +129,7 @@ $('skl-analyze').addEventListener('click',function(){
     var res=sklAnalyze(h,diary);out.textContent='';
     var p=document.createElement('p');
     if(!res.nUsed){p.textContent='Za vaše datume ni podatkov postaje (zadnji dan v podatkih je včerajšnji).';out.appendChild(p);return;}
-    p.textContent='Primerjava bolečine v '+res.nUsed+' dneh ('+fd(res.from)+' do '+fd(res.to)+') z vremenom po meritvah postaje IREICA1 v Rečici ob Savinji. Pozitivna povezava pomeni več bolečine ob višji vrednosti dejavnika.';
+    p.textContent='Primerjava bolečine v '+res.nUsed+' dneh ('+fd(res.from)+' do '+fd(res.to)+') z vremenom po meritvah postaje IREICA1 na Rečici ob Savinji. Pozitivna povezava pomeni več bolečine ob višji vrednosti dejavnika.';
     out.appendChild(p);
     var w=document.createElement('p');w.className='muted-note';
     w.textContent=res.enough?'To je opis vaših zapisov, ne dokaz, da vreme povzroča bolečino. Primerja se več dejavnikov hkrati, zato je merilo za »izstopa« strožje, a kakšna povezava je lahko še vedno naključna. Bolečina sosednjih dni je podobna, kar učinek navidezno poveča.'
@@ -176,7 +176,7 @@ def sections(cfg, c, days, today):
   <p class="dv-status" id="skl-count">Dnevnik je prazen.</p>
   <div class="table-scroll" tabindex="0"><table class="stats" id="skl-table" hidden><thead><tr><th>Datum</th><th>Bolečina</th><th>Opomba</th><th></th></tr></thead><tbody id="skl-tbody"></tbody></table></div></div>
   <h2>Ali se moja bolečina ujema z vremenom?</h2>
-  <p class="archive-intro">Primerjava vaših zapisov z meritvami postaje IREICA1 v Rečici ob Savinji: tlak in njegova sprememba, temperatura, vlaga, sunki, padavine, sonce. Če živite drugje, so podatki le približek vašega vremena. Pod 14 zapisi stran ne trdi nič.</p>
+  <p class="archive-intro">Primerjava vaših zapisov z meritvami postaje IREICA1 na Rečici ob Savinji: tlak in njegova sprememba, temperatura, vlaga, sunki, padavine, sonce. Če živite drugje, so podatki le približek vašega vremena. Pod 14 zapisi stran ne trdi nič.</p>
   <div class="dv-actions"><button type="button" class="dv-btn dv-btn-p" id="skl-analyze" disabled>Primerjaj mojo bolečino z vremenom</button></div>
   <div id="skl-result" aria-live="polite"></div>'''
     return {"after_cards": chart + "\n" + evidence + "\n" + red + "\n" + diary}
@@ -227,7 +227,7 @@ CFG = {
         ("Ali vreme res vpliva na bolečine v sklepih?", "Pri nekaterih ljudeh da, pri drugih ne; raziskave so mešane. V britanski raziskavi z dnevnikom bolečine (Cloudy with a Chance of Pain, Dixon in sod., 2019) so bile povezave z vlago, tlakom in vetrom majhne, med ljudmi pa različne. Zato stran pokaže dejavnike in vam omogoča preveriti svoj vzorec."),
         ("Ali dnevnik bolečine gre na strežnik?", "Ne. Dnevnik je samo v vašem brskalniku (localStorage) in ga stran ne pošilja nikamor. Če izbrišete podatke brskalnika, ga izgubite, zato ga izvozite v CSV."),
         ("Kako zanesljiva je analiza?", "Je opis vaših zapisov, ne dokaz. Primerja se več dejavnikov hkrati, zato je merilo za »izstopa« strožje, a kakšna povezava je lahko še naključna. Pod 14 zapisi stran sklepov ne trdi."),
-        ("Katere podatke uporablja analiza?", "Zunanje meritve postaje IREICA1 v Rečici ob Savinji (tlak, temperatura, vlaga, vetrni sunki, padavine, sonce). Dnevi, ki jih postaja ni merila, se ne štejejo. Če živite drugje, je vreme pri vas lahko drugačno."),
+        ("Katere podatke uporablja analiza?", "Zunanje meritve postaje IREICA1 na Rečici ob Savinji (tlak, temperatura, vlaga, vetrni sunki, padavine, sonce). Dnevi, ki jih postaja ni merila, se ne štejejo. Če živite drugje, je vreme pri vas lahko drugačno."),
         ("Kdaj moram k zdravniku?", "Ob nenadoma otekli, rdeči in topli sklepi, bolečini z vročino, bolečini po poškodbi, če sklepa ne morete obremeniti ali ob hitro slabšajoči bolečini pokličite osebnega zdravnika. Ob hudi poškodbi ali znakih okužbe z vročino iščite nujno pomoč (112)."),
     ],
     "links": [("/migrena/", "Vreme in migrena →"), ("/biovreme/", "Biovreme →"), ("/vreme-recica-ob-savinji/", "Vreme Rečica ob Savinji →"),

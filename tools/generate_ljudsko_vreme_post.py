@@ -474,7 +474,7 @@ def build_article(days, R):
     ]
     title = "Ali pregovori o svetnikih držijo? Deset testov"
     assert len(title) <= 60, len(title)
-    desc = ("Deset vremenskih pregovorov iz zbirke 1937–1939 proti sedmim zimam meritev v Rečici: Andrejev mraz se je ujel, Lucija ni boljša od kovanca.")
+    desc = ("Deset vremenskih pregovorov iz zbirke 1937–1939 proti sedmim zimam meritev na Rečici: Andrejev mraz se je ujel, Lucija ni boljša od kovanca.")
     assert len(desc) <= 160, len(desc)
     sections = [
         {"label": "01 — odgovor", "heading": "Večina pregovorov ne zdrži preizkusa", "id": "odgovor", "paragraphs": p1},

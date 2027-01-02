@@ -15,7 +15,7 @@ Za vreme v Sloveniji to ni napoved mraza. Vpliv, če pride, se pokaže šele po 
 
 O dogodku je 4. novembra pisal Scientific American. Klimatolog Judah Cohen z MIT je za revijo dejal, da je dogodek brez primere in da je meteorološka skupnost zaradi njega vsa na nogah. Andrea Lopez Lang z Univerze Wisconsin–Madison je dodala, da bo do motnje očitno prišlo, kje se bo vse skupaj postavilo, pa je še odprto.
 
-Ker podatke o stratosferi na Meteorcu vsak dan računam sam, sem preveril, kaj kažejo. Spodaj so številke, zemljevida in primerjava s tem, kar je po prejšnjih takih dogodkih izmerila postaja v Rečici ob Savinji.
+Ker podatke o stratosferi na Meteorcu vsak dan računam sam, sem preveril, kaj kažejo. Spodaj so številke, zemljevida in primerjava s tem, kar je po prejšnjih takih dogodkih izmerila postaja na Rečici ob Savinji.
 
 22,9 m/s
 veter na 10 hPa pri 60° s. š. 24. oktobra, najmočnejši to jesen
@@ -116,9 +116,9 @@ In Slovenija? Raziskave o Evropi (King in sod., 2019) kažejo, da je po takih do
 
 07 · LASTNA ANALIZA -- Kaj je po prejšnjih obratih izmerila Rečica
 
-Postaja v Rečici ob Savinji meri od novembra 2019. V tem času se je veter v stratosferi obrnil sedemkrat. Za vsakega od teh obratov sem izračunal, koliko je povprečna dnevna temperatura od 14. do 42. dne po obratu odstopala od povprečja postaje za iste dni v letu.
+Postaja na Rečici ob Savinji meri od novembra 2019. V tem času se je veter v stratosferi obrnil sedemkrat. Za vsakega od teh obratov sem izračunal, koliko je povprečna dnevna temperatura od 14. do 42. dne po obratu odstopala od povprečja postaje za iste dni v letu.
 
-Po šestih od sedmih obratov je bilo v Rečici topleje kot običajno
+Po šestih od sedmih obratov je bilo na Rečici topleje kot običajno
 Odstopanje povprečne temperature od 14. do 42. dne po obratu vetra. Dotaknite se stolpca za podrobnosti.
 topleje od povprečja
 hladneje od povprečja

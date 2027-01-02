@@ -47,7 +47,7 @@ Kar je zdaj narejeno:
   padli z »ni nobene postaje z rr24h_val«. Karto zdaj sproži **worker takoj za jutranjim
   posnetkom** (cron `30 6-7 * * *`: `_cronSnapshotArsoRr24h`, nato dispatch
   `precip-map.yml`, beat `dispatch_precip`), ne skupni dispatch ob 4:10–5:40 UTC.
-- **Naša postaja na padavinski karti** (20. 11. 2026, Filip): `generate_precip_map.py` doda na karto (`/padavine-karta/`, feed, zgodba) IREICA1 v Rečici kot oznako z vijoličnim robom, barvo po istih pragovih kot ARSO.
+- **Naša postaja na padavinski karti** (20. 11. 2026, Filip): `generate_precip_map.py` doda na karto (`/padavine-karta/`, feed, zgodba) IREICA1 na Rečici kot oznako z vijoličnim robom, barvo po istih pragovih kot ARSO.
   **Isto 24-urno okno kot ARSO** (06:00 UTC do 06:00 UTC = 7:00 CET): `fetch_station_rr24h()` vzame dnevni kumulativi `rainfall.daily` (samo zunanje polje, Ecowitt `device/history`, en klic na lokalni dan,
   ker kumulativa pade ob lokalni polnoči) in sešteje (zadnja vrednost prvega dne − vrednost ob začetku okna) + vrednost ob koncu okna. **Brez številke, ne napačna številka:** vrzel ≥ 15 min ob robu okna ali zvečer prvega dne,
   kumulativa, ki pade, Ecowitt nedosegljiv ali dan z ročnim popravkom dežemera (`PRECIP_OVERRIDES`/`PRECIP_TEST_DEDUCTIONS` v `update_history.py`) → karta je brez postaje kot prej (pika z imenom). Postaja je gost med ARSO:

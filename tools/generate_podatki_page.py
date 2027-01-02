@@ -148,9 +148,9 @@ def build_body(hist, facts):
          f'({seo.fmtd(facts["tmin_d"])}).'),
         (f'Dnevni rekord padavin na postaji IREICA1 znaša {seo.num(facts["prec_v"])} mm '
          f'({seo.fmtd(facts["prec_d"])}).'),
-        (f'Povprečna letna količina padavin v Rečici ob Savinji je približno '
+        (f'Povprečna letna količina padavin na Rečici ob Savinji je približno '
          f'{seo.num(facts["annual_precip"], 0)} mm.' if facts.get("annual_precip") is not None else ""),
-        (f'Meteorološka postaja IREICA1 v Rečici ob Savinji (366 m n. m., 46,325779° S, 14,921137° V) '
+        (f'Meteorološka postaja IREICA1 na Rečici ob Savinji (366 m n. m., 46,325779° S, 14,921137° V) '
          f'neprekinjeno meri vreme od {seo.fmtd(first_date)}.'),
         (f'Do {seo.fmtd(last_date)} je postaja IREICA1 zabeležila {sum(1 for r in hist.values() if r.get("src") != "era5")} dni meritev '
          f'(dnevi, ki jih history.json dopolni iz reanalize ERA5, niso všteti).'),
@@ -162,7 +162,7 @@ def build_body(hist, facts):
 
     n_station = sum(1 for r in hist.values() if r.get("src") != "era5")
     doi = doi_url()
-    kratko = (f'  <p class="archive-intro tnc-answer"><strong>Na kratko:</strong> postaja IREICA1 v Rečici ob Savinji '
+    kratko = (f'  <p class="archive-intro tnc-answer"><strong>Na kratko:</strong> postaja IREICA1 na Rečici ob Savinji '
               f'({seo.ELEV} m n. m.) meri vreme od {seo.fmtd(first_date)}; do {seo.fmtd(last_date)} je {n_station} dni meritev. '
               f'Povprečna letna temperatura je {seo.num(facts["mean_t"])} °C, povprečno pade {seo.num(facts["annual_precip"], 0)} mm '
               f'padavin na leto; najvišja izmerjena temperatura je {seo.num(facts["tmax_v"])} °C ({seo.fmtd(facts["tmax_d"])}), '

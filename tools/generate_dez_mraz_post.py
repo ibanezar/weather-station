@@ -81,7 +81,7 @@ def rain_chart(H, w=460):
     Y = lambda v: pt + ih * (1 - v / hi)
     slot = iw / len(days)
     bw = slot * 0.72
-    p = [f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="Dnevne padavine v Rečici od 1. do 13. novembra 2026: 12. novembra 51,8 mm, 13. novembra 30,7 mm, ostali dnevi do 3,3 mm" xmlns="http://www.w3.org/2000/svg">']
+    p = [f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="Dnevne padavine na Rečici od 1. do 13. novembra 2026: 12. novembra 51,8 mm, 13. novembra 30,7 mm, ostali dnevi do 3,3 mm" xmlns="http://www.w3.org/2000/svg">']
     for v in (0, 20, 40, 60):
         p.append(f'<line x1="{pl}" x2="{w - pr}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" class="sg-g" stroke-width="1"/>')
         p.append(f'<text x="{pl - 6}" y="{Y(v) + 3.5:.1f}" text-anchor="end" font-size="10.5" class="sg-m">{v}</text>')
@@ -328,7 +328,7 @@ def build_article():
     assert sun["tmin"] < coldest, "nedeljska napoved ni več pod letošnjim minimumom -- prenovi stavek o mrazu"
 
     # ---- grafi ----
-    f_rain = ifig("rain", "Dnevne padavine v Rečici, 1.–13. novembra",
+    f_rain = ifig("rain", "Dnevne padavine na Rečici, 1.–13. novembra",
                  rain_chart(S),
                  f"Vsak stolpec prikazuje padavine v enem dnevu. Podatki so meritve dežemera postaje IREICA1. Poudarjena stolpca za 12. in 13. november skupaj predstavljata "
                  f"{num(two)} mm oziroma {share} % vse novembrske količine padavin do vključno 13. novembra ({num(nov)} mm).")
@@ -358,7 +358,7 @@ def build_article():
         (num(sun["tmax"]), "°C", f"napoved MTR za najvišjo temperaturo v nedeljo. Med deževnim dogodkom 12. novembra je najvišja temperatura dosegla {temp(S['2026-11-12']['tempHigh'])}.", False),
     ])
 
-    lead = (f"V dveh dneh, 12. in 13. novembra, je v Rečici padlo <strong>{num(two)} mm</strong> dežja. "
+    lead = (f"V dveh dneh, 12. in 13. novembra, je na Rečici padlo <strong>{num(two)} mm</strong> dežja. "
             f"To je {share} % vse novembrske količine padavin, izmerjene do 13. novembra ({num(nov)} mm). "
             f"Po deževnem dogodku sledi občutna ohladitev: model MTR za nedeljsko jutro napoveduje <strong>{temp(sun['tmin'])}</strong>, "
             f"verjetnost, da bo temperatura zraka padla na 0 °C ali manj, pa ocenjuje na {round(sun['p_frost'] * 100)} %.")
@@ -384,7 +384,7 @@ def build_article():
         f"Za 13. november sta bila AIFS in WeatherNext 2 nasprotno previsoka ({num(ai13)} oziroma {num(wn13)} mm v primerjavi z izmerjenimi {num(p13)} mm). "
         f"MTR je napovedal {num(mt13)} mm, Open-Meteo pa je bil z {num(om13)} mm zelo blizu izmerjeni količini.",
         "MTR napovedanih količin ne prilagaja na podlagi meritev postaje. Njegova pričakovana količina je povprečje petih napovednih virov: Open-Meteo best_match in štirih drugih modelov. "
-        "Zato odraža skupno mnenje modelov, ne pa lokalnega znanja o razmerah v Rečici. Verjetnost dežja je bila za oba dneva 100 %. "
+        "Zato odraža skupno mnenje modelov, ne pa lokalnega znanja o razmerah na Rečici. Verjetnost dežja je bila za oba dneva 100 %. "
         "Na podlagi enega dogodka ne morem sklepati, kateri vir je praviloma najboljši. Tokrat se je povprečje več modelov izkazalo za bližje meritvi kot kateri koli od posameznih tujih modelov. "
         "To je skladno s pričakovanjem, vendar samo po sebi še ni dokaz, da je povprečje vedno boljše.",
     ]
@@ -398,7 +398,7 @@ def build_article():
         "</ul>",
         "<strong>Vir: ARSO.</strong> To je stanje ob 12.30 14. novembra in ne podatek o največjem pretoku med dogodkom. Podatka o vrhu med 12. in 14. novembrom nimam, "
         "zato ne morem povedati, kako visoko je Savinja takrat narasla. Ob zadnjem odčitku pa je bil njen pretok že v običajnem območju. "
-        "Količina padavin, izmerjena v Rečici, ni nujno enaka količini padavin v zgornjem porečju, saj postaja meri le na eni lokaciji.",
+        "Količina padavin, izmerjena na Rečici, ni nujno enaka količini padavin v zgornjem porečju, saj postaja meri le na eni lokaciji.",
     ]
     p4 = [
         f"<strong>Nedelja, 15. november.</strong> Model MTR napoveduje najnižjo temperaturo {temp(sun['tmin'])}, "
@@ -446,7 +446,7 @@ def build_article():
     ]
     title = "82 mm dežja v dveh dneh, v nedeljo pa mraz"
     assert len(title) <= 60, len(title)
-    desc = ("V Rečici je 12. in 13. novembra padlo 82,5 mm dežja, v nedeljo pa napoved kaže do –2,5 °C. Kaj so napovedali modeli in kaj je izmerila postaja?")
+    desc = ("Na Rečici je 12. in 13. novembra padlo 82,5 mm dežja, v nedeljo pa napoved kaže do –2,5 °C. Kaj so napovedali modeli in kaj je izmerila postaja?")
     assert len(desc) <= 160, len(desc)
     sections = [
         {"label": "01 — dež", "heading": "Šesti največji dvodnevni seštevek padavin od leta 2019", "id": "dez", "paragraphs": p1},

@@ -1,9 +1,9 @@
 Tla imajo 7 °C: za jurčka še dovolj toplo, za lisičko ne več
 
-META OPIS: Tla v Rečici imajo 7 °C: dovolj za jurčka in sirovko, premalo za lisičko. Primerjava s šestimi leti, zimske vrste in napoved.
+META OPIS: Tla na Rečici imajo 7 °C: dovolj za jurčka in sirovko, premalo za lisičko. Primerjava s šestimi leti, zimske vrste in napoved.
 
 UVOD
-V prvih sedmih dneh novembra je bila povprečna temperatura tal v Rečici 7,0 °C. Po temperaturnih pragovih iz baze vrst gobarskega modela Meteorec je to še dovolj za jurčka, užitno sirovko in nekatere zimske vrste, ne pa več za navadno lisičko in marelo, katerih spodnji temperaturni prag je 7,5 °C. Tla so za ta čas najhladnejša v zadnjih sedmih letih, vendar so še vedno več kot 3 °C nad spodnjim pragom za jurčka (3,5 °C).
+V prvih sedmih dneh novembra je bila povprečna temperatura tal na Rečici 7,0 °C. Po temperaturnih pragovih iz baze vrst gobarskega modela Meteorec je to še dovolj za jurčka, užitno sirovko in nekatere zimske vrste, ne pa več za navadno lisičko in marelo, katerih spodnji temperaturni prag je 7,5 °C. Tla so za ta čas najhladnejša v zadnjih sedmih letih, vendar so še vedno več kot 3 °C nad spodnjim pragom za jurčka (3,5 °C).
 
 01 — ODGOVOR -- Za jurčka je še dovolj toplo, za lisičko ne več
 

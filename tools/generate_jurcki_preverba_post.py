@@ -276,7 +276,7 @@ def build_article(S):
         ("V članku z dne 18. septembra sem osmi dan po dežju, ko jurčkov v gozdu še ni bilo, zapisal tri trditve, ki jih je mogoče preveriti:"),
         ("<ul>"
          f"<li>Okno za jurčke se odpre <strong>{d_long(w_open)}</strong> in traja do konca meseca.</li>"
-         "<li>Indeks jurčka v Rečici naraste na 42 (21. 9.), 57 (22. 9.), 66 (23. 9.) in 71 (24. 9.).</li>"
+         "<li>Indeks jurčka na Rečici naraste na 42 (21. 9.), 57 (22. 9.), 66 (23. 9.) in 71 (24. 9.).</li>"
          "<li>Najprej bodo jurčki rasli nad 600 metri na kisli podlagi: v Gozdovih nad Ljubnim naj bi indeks že 22. septembra dosegel 99.</li>"
          "</ul>"),
         (f"Napoved je temeljila na dveh pogojih: na dežju z {d_long(RAIN_DAYS[0])} in {d_long(RAIN_DAYS[1])} ({num(rain_sum)} mm na postaji IREICA1), "
@@ -293,7 +293,7 @@ def build_article(S):
          "kakršno je dejansko bilo: Open-Meteo za temperature in vlago tal, za Rečico pa dež s postaje. Razlika med napovedjo in tem izračunom je zato "
          "napaka napovedi vremena, ne modela."),
         table(["Datum", "Območje", "Napoved 18. 9.", "Izračun z dejanskim vremenom", "Razlika"], cmp_rows),
-        (f"Razlike so do {A['max_diff']} točk. Največja je 22. septembra v Rečici: izračun z dejanskim vremenom ima nočno ohladitev aktivno že ta dan, napoved pa jo je predvidela šele za 23. september. "
+        (f"Razlike so do {A['max_diff']} točk. Največja je 22. septembra na Rečici: izračun z dejanskim vremenom ima nočno ohladitev aktivno že ta dan, napoved pa jo je predvidela šele za 23. september. "
          "Majhna razlika pove, da je bila napoved vremena dobra, ne pa, da model ustreza gozdu. To pokažejo šele najdbe v naslednjem razdelku."),
     ]
 

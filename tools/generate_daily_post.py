@@ -77,7 +77,7 @@ IDEAS = [
      "brief": "Trenutna požarna ogroženost glede na suha tla, vlažnost zraka in veter zadnjih dni.",
      "seo_keywords": ["požarna ogroženost Zgornja Savinjska dolina", "nevarnost požara v naravi", "suša in gozdni požari"]},
     {"id": "temperaturni-obrat", "sezona": [10, 11, 12, 1, 2, 3], "tag": "inverzija",
-     "brief": "Temperaturni obrat (inverzija) v dolini: zakaj je v Rečici hladneje kot na okoliških vrhovih.",
+     "brief": "Temperaturni obrat (inverzija) v dolini: zakaj je na Rečici hladneje kot na okoliških vrhovih.",
      "seo_keywords": ["temperaturni obrat Savinjska dolina", "inverzija Rečica ob Savinji", "megla v dolini"]},
     {"id": "tropske-noci", "sezona": [6, 7, 8], "tag": "tropska-noc",
      "brief": "Tropske noči zadnjih dni: ali temperatura ponoči pade pod 20 °C in kaj to pomeni za spanje/zdravje.",

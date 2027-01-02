@@ -459,10 +459,10 @@ def build_article(S):
 
     # ── grafi ──
     hours = sorted((t, r) for t, r in H.items() if t <= last_full)
-    aria1 = (f"Urna povprečna temperatura, veter in sunki v Rečici od petka 11. decembra do nedelje 13. decembra 2026. V soboto ponoči temperatura pade na {num(at(12, 23)['tavg']).replace('-', '–')} °C, "
+    aria1 = (f"Urna povprečna temperatura, veter in sunki na Rečici od petka 11. decembra do nedelje 13. decembra 2026. V soboto ponoči temperatura pade na {num(at(12, 23)['tavg']).replace('-', '–')} °C, "
              f"nedeljo začne pri {num(at(13, 0)['tavg']).replace('-', '–')} °C in jo konča pri {num(t17)} °C. Med 12. in 13. uro v nedeljo se temperatura dvigne z {num(lo12).replace('-', '–')} na {num(hi12)} °C, "
              f"veter v povprečju doseže {num(b13['w'])} km/h, najmočnejši sunek je {num(gmax)} km/h.")
-    fig1 = fig("Temperatura in veter v Rečici, 11.–13. december",
+    fig1 = fig("Temperatura in veter na Rečici, 11.–13. december",
                fig_timeline(S, hours, aria1),
                "Meritve postaje IREICA1. Urni zapis z oznako XX.00 predstavlja obdobje od XX.00 do XX.59. Navpična črta prikazuje razpon temperature (od najnižje do najvišje vrednosti) v zapisu od 12.00 do 12.59 v nedeljo. "
                "Zadnji prikazani zapis zajema obdobje od 17.00 do 17.59.")
@@ -494,7 +494,7 @@ def build_article(S):
     ratio_w = round(a13 - a12, 1)
 
     # ── besedilo: lektorirana različica (Filip, 13. 12. 2026); številke ostajajo izračunane ──
-    lead = (f"V Rečici je bilo v nedeljo v urnem zapisu od 12.00 do 13.00 najprej {temp(lo12)}, nato pa {temp(hi12)}. Razlika med najnižjo in najvišjo vrednostjo je torej znašala {num(jump)} °C. "
+    lead = (f"Na Rečici je bilo v nedeljo v urnem zapisu od 12.00 do 13.00 najprej {temp(lo12)}, nato pa {temp(hi12)}. Razlika med najnižjo in najvišjo vrednostjo je torej znašala {num(jump)} °C. "
             f"Ob tem je zapihal južni do jugozahodni veter s sunki do {num(gmax)} km/h. To je precejšen preobrat v dolini, kjer povprečna dnevna hitrost vetra decembra znaša le {num(dec_w)} km/h. "
             f"Najvišjo temperaturo dneva je z odstopanjem največ 1 °C napovedalo {numw(len(near))} od {numw(n_src)}ih virov, jutranjega minimuma {temp(tmin)} pa ni zadel nobeden.")
 
@@ -576,12 +576,12 @@ def build_article(S):
     ]
 
     p6 = [
-        f"Ob {t_now} je bilo v Rečici {temp(now_t)}. Veter je pihal s hitrostjo {num(now['wind'], 0)} km/h iz smeri {now['dir']}°, sunki pa so dosegali {num(now['gust'])} km/h. "
+        f"Ob {t_now} je bilo na Rečici {temp(now_t)}. Veter je pihal s hitrostjo {num(now['wind'], 0)} km/h iz smeri {now['dir']}°, sunki pa so dosegali {num(now['gust'])} km/h. "
         "To so trenutne vrednosti, ne povprečja."
         + (" Veter je torej do takrat že oslabel." if calm_now else " Veter torej še ni povsem pojenjal."),
         f"ARSO je za nedeljo, 13. decembra, izdal rumeno opozorilo za veter, ki je veljalo od {hm(vs)} do {hm(ve)}: »{al['desc']}« "
         f"Vir: Agencija Republike Slovenije za okolje, opozorilo izdano {iss.day}. decembra ob {hm(iss)}. "
-        "Naš vir opozoril ne navaja območja, za katero opozorilo velja, zato ga ne morem neposredno povezati z razmerami v dolini. V Rečici so bili najmočnejši sunki izmerjeni med 12. in 17. uro.",
+        "Naš vir opozoril ne navaja območja, za katero opozorilo velja, zato ga ne morem neposredno povezati z razmerami v dolini. Na Rečici so bili najmočnejši sunki izmerjeni med 12. in 17. uro.",
         f"ARSO za Ljubno jutri napoveduje najvišjo dnevno temperaturo {tint(a14['tmax'])} °C in najnižjo nočno {tint(a14['tmin'])} °C. MTR napoveduje {temp(m14['tmax'])} in {temp(m14['tmin'])}, verjetnost zmrzali pa ocenjuje na {round(m14['p_frost'] * 100)} %. "
         "Današnja izkušnja opozarja, da se lahko ob umiritvi vetra in jasnem vremenu ponoči v dolino znova vrne mrzel zrak. Napovedi najnižje temperature so bile zadnji dve noči pretople.",
         f"Za naslednji teden ARSO od 18. decembra napoveduje dež, in sicer {num(rain[0], 0)}, {num(rain[1], 0)} in {num(rain[2], 0)} mm na dan. Vendar je ta napoved še precej oddaljena.",

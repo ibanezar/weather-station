@@ -40,7 +40,7 @@ Model za mikorizne vrste računa, da po sprožilnem dežju mine 8–16 dni, pred
 
 ### 02 — Primer: september 2026
 
-V Rečici je 10. septembra padlo 85,1 mm, 11. septembra še 35,6 mm, skupaj 120,7 mm. Zadnji deževni dan je bil petek. Prvi vikend (12. in 13. septembra) je bil 1. in 2. dan po dežju, za jurčka torej močno prezgodaj. Okno jurčka je po modelu trajalo od 19. do 27. septembra in vsebovalo oba naslednja vikenda (19.–20. in 26.–27. septembra). O tem, zakaj jurčkov kljub 120 mm vseeno ni bilo, piše [prejšnji članek](/blog/zakaj-po-120-mm-dezja-ni-jurckov-0918.html).
+Na Rečici je 10. septembra padlo 85,1 mm, 11. septembra še 35,6 mm, skupaj 120,7 mm. Zadnji deževni dan je bil petek. Prvi vikend (12. in 13. septembra) je bil 1. in 2. dan po dežju, za jurčka torej močno prezgodaj. Okno jurčka je po modelu trajalo od 19. do 27. septembra in vsebovalo oba naslednja vikenda (19.–20. in 26.–27. septembra). O tem, zakaj jurčkov kljub 120 mm vseeno ni bilo, piše [prejšnji članek](/blog/zakaj-po-120-mm-dezja-ni-jurckov-0918.html).
 
 ### 03 — Kaj pravijo padavine postaje
 

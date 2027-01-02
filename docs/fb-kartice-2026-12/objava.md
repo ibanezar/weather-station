@@ -31,7 +31,7 @@ Katera novost vam je najbolj všeč, katero bi še dodali?
 
 ## Kartica 2: Bel božič (1 dan pred objavo osveži številke)
 
-❄️ Bo v Rečici bel božič? Za zdaj 0 od 82 napovednih scenarijev kaže vsaj 1 cm snega ob 7. uri.
+❄️ Bo na Rečici bel božič? Za zdaj 0 od 82 napovednih scenarijev kaže vsaj 1 cm snega ob 7. uri.
 
 Nova stran primerja 51 scenarijev modela ECMWF in 31 modela GFS za 24., 25. in 26. december. Temperatura na božič: od 1 do 8 °C.
 Za primerjavo: na božič je bilo vsaj 1 cm snega v Gornjem Gradu v 2 od 7 let, v Lučah v 3 od 7 let (ARSO).
@@ -57,7 +57,7 @@ Je modelska napoved za Rečico, ne meritev. Kdaj najraje stopite ven vi, zjutraj
 
 ## Kartica 4: WeatherNext 3 proti meritvi
 
-🤖 Googlov AI model WeatherNext 3 se je za naslednji dan v Rečici v povprečju zmotil za 1,6 °C pri najvišji in 1,7 °C pri najnižji
+🤖 Googlov AI model WeatherNext 3 se je za naslednji dan na Rečici v povprečju zmotil za 1,6 °C pri najvišji in 1,7 °C pri najnižji
 temperaturi (106 dni, enaki dnevi za vse modele).
 
 Tako natančno je tudi Open-Meteo Best Match; ECMWF AIFS in IFS se motita za okoli 2 °C. Model za 15 dni po urah in z razponom

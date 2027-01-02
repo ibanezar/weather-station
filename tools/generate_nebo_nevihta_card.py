@@ -55,13 +55,13 @@ def variants(S):
             [(f"{total} strel", f"v krogu 200 km, od {post.hm(S.bins[0]['t'].replace(minute=50))} do {post.hm(last)}\n(Blitzortung)"),
              (f"{post.num(S.closest, 0)} km", "najbližja strela od postaje\n(dan še ni končan)")]),
         2: ("rdece-nebo.jpg", "Dežemer 0 mm, nebo pa gori", "Padlo je le nekaj kapelj, nič izmerljivega.",
-            [("0 mm", f"izmerjenega dežja v Rečici\ndo {post.hm(S.fetched)} (dan še ni končan)"),
+            [("0 mm", f"izmerjenega dežja na Rečici\ndo {post.hm(S.fetched)} (dan še ni končan)"),
              (f"{post.num(S.closest, 0)} km", "najbližja strela od postaje")]),
         3: ("nakovalo.jpg", "Nakovalo nad dolino", "Visok oblak nevihte se je razširil nad Rečico.",
             [(f"{peak_n}", f"strel v najbolj dejavni pol ure\n({post.hm(peak_t)}–{post.hm(pe)})"),
              (f"≈ {post.num(speed, 0)} km/h", "približevanje zahodne celice\n(groba ocena)")]),
         4: ("somrak.jpg", "Zakaj je nebo gorelo?", "Sonce je že zašlo, visok oblak pa je še žarel.",
-            [(post.hm(ss), "geometrijski sončni zahod\nv Rečici"),
+            [(post.hm(ss), "geometrijski sončni zahod\nna Rečici"),
              ("≈ 3°", "pod obzorjem še ujame sonce\noblak na višini 9 km")]),
     }
 

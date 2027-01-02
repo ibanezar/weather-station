@@ -3,7 +3,7 @@ Ali prva slana konča gobarsko sezono? Šest let podatkov
 META OPIS: V vseh štirih letih, ko je bila prva noč z mrazom oktobra, je bil vrh opažanj gob po njej. Slana ni konec sezone. Podatki 2020–2025.
 
 UVOD
-V štirih od šestih jeseni med letoma 2020 in 2025 je postaja v Rečici prvič izmerila 0 °C ali manj že oktobra. V vseh štirih primerih je bil teden z največ opaženimi gobami v Sloveniji šele po tej noči. Prva slana torej ne konča gobarske sezone. Podatki sicer pokažejo, kdaj se val gob umiri, vendar se to ne zgodi ob prvi slani.
+V štirih od šestih jeseni med letoma 2020 in 2025 je postaja na Rečici prvič izmerila 0 °C ali manj že oktobra. V vseh štirih primerih je bil teden z največ opaženimi gobami v Sloveniji šele po tej noči. Prva slana torej ne konča gobarske sezone. Podatki sicer pokažejo, kdaj se val gob umiri, vendar se to ne zgodi ob prvi slani.
 
 01 — ODGOVOR -- Prva slana ni konec sezone
 
@@ -86,7 +86,7 @@ Upad opažanj gob je bil praviloma večji. Njihov delež med vsemi opažanji se 
 
 V gobarskem modelu je pri večini vrst pomembnejša temperatura tal kot temperatura zraka. Zrak se lahko ponoči hitro ohladi pod ničlo, tla pod gozdno steljo pa se praviloma ohlajajo počasneje.
 
-Po podatkih v bazi vrst gobarskega modela jurček in užitna sirovka potrebujeta temperaturo tal nad 3,5 °C, lisička, marela in črna trobenta pa nad 7,5 °C. V šestih analiziranih letih so tla v Rečici pod 3,5 °C padla šele med 17. novembrom in 14. decembrom, pod 7,5 °C pa med 29. oktobrom in 22. novembrom.
+Po podatkih v bazi vrst gobarskega modela jurček in užitna sirovka potrebujeta temperaturo tal nad 3,5 °C, lisička, marela in črna trobenta pa nad 7,5 °C. V šestih analiziranih letih so tla na Rečici pod 3,5 °C padla šele med 17. novembrom in 14. decembrom, pod 7,5 °C pa med 29. oktobrom in 22. novembrom.
 
 Kdaj so se ohladila tla in kdaj je val gob upadel?
 
@@ -126,7 +126,7 @@ Padavine, napovedane za sredo in četrtek, sem podrobneje obravnaval v članku z
 
 Fotografije niso košare. Opažanje gobe ne pomeni, da jo je nekdo nabral, še manj pa, da je užitna. Analiza temelji na fotografijah gob, ki so jih ljudje objavili na iNaturalistu, ne na štetju gob v gozdu.
 
-Šest let je malo. Rezultati veljajo za analizirana leta in Slovenijo kot celoto. V Rečici ali na višjih legah je lahko potek sezone drugačen.
+Šest let je malo. Rezultati veljajo za analizirana leta in Slovenijo kot celoto. Na Rečici ali na višjih legah je lahko potek sezone drugačen.
 
 Prva slana na postaji ni nujno prva slana v okolici. Postaja meri temperaturo zraka na eni lokaciji v dolini. Na travi, v gozdu ali na višjih legah se lahko slana pojavi prej.
 

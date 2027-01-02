@@ -40,7 +40,7 @@ domene ≤ 1,5 km. **Številke tega preizkusa niso napoved** in se ne smejo prim
 ## Zasnova
 
 - **Domene** (`python3 wrf/config.py show`): d01 13,5 km (65², 864 km) → d02 4,5 km (85², 378 km) → d03 1,5 km (91²,
-  135 km) → d04 **0,5 km (121², 60 × 60 km)**; Lambertova projekcija s središčem v Rečici. Razmerje 3:1, ker ima GFS
+  135 km) → d04 **0,5 km (121², 60 × 60 km)**; Lambertova projekcija s središčem na Rečici. Razmerje 3:1, ker ima GFS
   0,25° (28 km) preveliko razliko do 0,5 km, da bi lahko skočili neposredno; ICON-D2 (2,2 km) bi dovolil manj domen,
   a njegov Vtable ni del WPS in ga ne uporabljamo brez preizkusa.
 - **Tek ob 12 UTC, 36 ur**: napoved za **jutrišnji lokalni dan** je tako 12–36 ur v teku (spin-up hladnega bazena je za

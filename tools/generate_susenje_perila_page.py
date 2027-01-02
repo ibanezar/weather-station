@@ -100,7 +100,7 @@ CFG = {
     ],
     "links": [("/vreme-recica-ob-savinji/", "Vreme Rečica ob Savinji →"), ("/vreme-za-kolesarje/", "Vreme za kolesarje →"),
               ("/biovreme/", "Biovreme →"), ("https://www.arso.gov.si/", "ARSO")],
-    "desc": lambda lvl: f"Sušenje perila na prostem danes: {lvl}. Dež, vlaga, veter in sonce za 5 dni ter najboljše okno po urah v Rečici ob Savinji.",
+    "desc": lambda lvl: f"Sušenje perila na prostem danes: {lvl}. Dež, vlaga, veter in sonce za 5 dni ter najboljše okno po urah na Rečici ob Savinji.",
 }
 
 if __name__ == "__main__":

@@ -56,7 +56,7 @@ FAQ = [
      f"Ko so za isto regijo in višinski pas v zadnjih 24 urah vsaj {MIN_N} poročila in jih vsaj {MIN_SHARE} % pove isto. "
      "Sicer piše »premalo poročil« ali »poročila se razhajajo«. Tako ena napačna ali šaljiva oddaja ne more spremeniti slike."),
     ("Kaj izberem za višinski pas?",
-     "Nadmorsko višino kraja, kjer ste. Postaja IREICA1 v Rečici ob Savinji stoji na 366 m, ARSO postaja Gornji Grad na 428 m "
+     "Nadmorsko višino kraja, kjer ste. Postaja IREICA1 na Rečici ob Savinji stoji na 366 m, ARSO postaja Gornji Grad na 428 m "
      "in Radegunda na 794 m. Če višine ne veste, jo poiščite na zemljevidu ali izberite najbližji pas."),
     ("Kaj shranite o meni?",
      "Samo čas (na minuto), regijo, višinski pas in stanje. Imena, kraja, lokacije, naslova IP in naprave v zapisu ni. "
@@ -123,7 +123,7 @@ def build_body():
   <button type="button" id="sn-toggle" class="ok-gumb">Pokaži 72 ur</button></p>
   <div id="sn-list" aria-live="polite"><p class="archive-intro">Nalagam …</p></div>
   <noscript><p class="archive-intro">Poročila in pregled se prikažejo z JavaScriptom.</p></noscript>
-<!--ok-->  <p class="archive-intro">Postaja v Rečici snega ne meri, zato je vaš dotik edini način, da vemo, kje je sneg res ležal.
+<!--ok-->  <p class="archive-intro">Postaja na Rečici snega ne meri, zato je vaš dotik edini način, da vemo, kje je sneg res ležal.
   Izberite, kje ste, in povejte, kakšno je stanje. Poročilo je <b>opažanje bralca</b>, ne meritev in ne uradna informacija;
   za razmere na cestah glejte <a href="https://www.promet.si/">promet.si</a>, za napoved pa
   <a href="/zima/snezna-karta/">snežno karto</a> in <a href="/zima/">zimske strani</a>.</p>

@@ -4,7 +4,7 @@ tools/generate_sneg_teden_card_variants.py -- štiri kartice 1080×1350 za FB/IG
 »Sneg prihodnji teden: v dolini kaže na sredo in četrtek« (21. 11. 2026; isti slog kot »16 noči pod 5 °C«):
 
   1 91 %        -- delež članov ansamblov z vsaj 1 cm novega snega med sredo in četrtkom + dnevni stolpci
-  2 sre 15.00   -- mediana ure prvega snega v Rečici + ura za uro (sneg, dež s snegom, dež)
+  2 sre 15.00   -- mediana ure prvega snega na Rečici + ura za uro (sneg, dež s snegom, dež)
   3 12 cm       -- mediana novega snega po višinah (366, 700, 1000, 1400 m) z razponom 10.–90. percentila
   4 2. 12.      -- prvi sneg ≥ 1 cm v Gornjem Gradu po zimah (ARSO) in napovedani termin
 
@@ -63,7 +63,7 @@ def v1(S):
     d.text((PAD, 268), f"Sneg {post.teden_word()}:", font=font(B, 76), fill=WHITE)
     d.text((PAD, 360), "sreda in četrtek.", font=font(B, 76), fill=ICE)
     d.text((PAD, 470), f"{w2['cm1']} %", font=font(B, 190), fill=WHITE)
-    d.text((PAD, 690), "članov ansamblov napoveduje v Rečici vsaj 1 cm", font=font(R, 34), fill=MUTED)
+    d.text((PAD, 690), "članov ansamblov napoveduje na Rečici vsaj 1 cm", font=font(R, 34), fill=MUTED)
     d.text((PAD, 736), f"novega snega med sredo in četrtkom (mediana {post.rnd(w2['med'])} cm)", font=font(R, 34), fill=MUTED)
     y0, y1 = 810, 1190
     panel(d, y0, y1)
@@ -100,7 +100,7 @@ def v2(S):
     d.text((PAD, 268), "Prvi sneg v dolini:", font=font(B, 84), fill=WHITE)
     d.text((PAD, 360), f"v sredo {post.part(t_first.hour)}.", font=font(B, 84), fill=ICE)
     d.text((PAD, 480), f"{DAYS[t_first.weekday()]} {t_first.hour}.00", font=font(B, 160), fill=WHITE)
-    d.text((PAD, 690), "mediana ure, ko v Rečici prvič zasneži", font=font(R, 34), fill=MUTED)
+    d.text((PAD, 690), "mediana ure, ko na Rečici prvič zasneži", font=font(R, 34), fill=MUTED)
     d.text((PAD, 736), f"80 % članov: {post.span(first['h10'], first['h90'])}", font=font(R, 34), fill=MUTED)
     y0, y1 = 810, 1190
     panel(d, y0, y1)
@@ -146,7 +146,7 @@ def v3(S):
     d.text((PAD, 268), "Koliko snega", font=font(B, 88), fill=WHITE)
     d.text((PAD, 364), "pade v sredo in četrtek?", font=font(B, 80), fill=ICE)
     d.text((PAD, 480), f"{post.rnd(w2['med'])} cm", font=font(B, 170), fill=WHITE)
-    d.text((PAD, 690), f"mediana novega snega v Rečici (razpon {post.rnd(w2['p10'])}–{post.rnd(w2['p90'])} cm)", font=font(R, 34), fill=MUTED)
+    d.text((PAD, 690), f"mediana novega snega na Rečici (razpon {post.rnd(w2['p10'])}–{post.rnd(w2['p90'])} cm)", font=font(R, 34), fill=MUTED)
     d.text((PAD, 736), f"Na Golteh {post.rnd(S.win(1400, 'sre_cet')['med'])} cm, na 700 m {post.rnd(S.win(700, 'sre_cet')['med'])} cm", font=font(R, 34), fill=MUTED)
     y0, y1 = 810, 1190
     panel(d, y0, y1)

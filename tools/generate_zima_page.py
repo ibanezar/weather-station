@@ -629,11 +629,11 @@ def snow_line_kratko(data):
     if fc_m is not None and abs(fc_m - line_m) >= 100:
         parts[0] += f', v naslednjih 24 h {"naraste" if fc_m > line_m else "se spusti"} na {fc_m} m'
     if st_elev <= line_m - SNOW_MIX_HALF_M:
-        parts.append(f'v Rečici ob Savinji ({st_elev} m) zato pada dež, ne sneg')
+        parts.append(f'na Rečici ob Savinji ({st_elev} m) zato pada dež, ne sneg')
     elif st_elev >= line_m + SNOW_MIX_HALF_M:
-        parts.append(f'sneži tudi v Rečici ob Savinji ({st_elev} m)')
+        parts.append(f'sneži tudi na Rečici ob Savinji ({st_elev} m)')
     else:
-        parts.append(f'v Rečici ob Savinji ({st_elev} m) pada dež s snegom')
+        parts.append(f'na Rečici ob Savinji ({st_elev} m) pada dež s snegom')
     by = {b["elevation_m"]: b["cm"] for b in snow.get("expected_cm_by_elevation", [])}
     snowy = [(e, c) for e, c in sorted(by.items()) if c and c >= 0.5]
     if snowy:
@@ -652,7 +652,7 @@ def snow_line_days_html(snow):
     if len(days) < 2:
         return ""
     rows = "\n".join(
-        f'      <tr><th>{fmt_day(d["date"])}</th><td>najnižja meja {d["line_m"]} m · nov sneg v Rečici '
+        f'      <tr><th>{fmt_day(d["date"])}</th><td>najnižja meja {d["line_m"]} m · nov sneg na Rečici '
         f'({seo.ELEV} m) {num(d["cm_at_station"], 1)} cm</td></tr>' for d in days)
     return f'''  <h2>Napoved meje sneženja za naslednje dni, Zgornja Savinjska dolina</h2>
   <table class="stats">
@@ -727,9 +727,9 @@ def build_snow_line_body(data):
          "Meja sneženja za Zgornjo Savinjsko dolino je na vrhu te strani, napoved za naslednje dni pa v tabeli. "
          f"Nad mejo padavine padajo kot sneg, pod njo kot dež, v pasu približno {SNOW_MIX_HALF_M} m okoli "
          "nje pa kot dež s snegom. Sneg pa pade samo, če so padavine: meja sama po sebi ni napoved sneženja."),
-        ("Kdaj sneži tudi v dolini, v Rečici ob Savinji?",
+        ("Kdaj sneži tudi v dolini, na Rečici ob Savinji?",
          f"Takrat, ko meja sneženja pade na višino dna doline ({st_elev} m) ali pod njo in so padavine. Dokler je meja "
-         f"nad dolino, pada v Rečici dež, nad mejo pa sneg; v pasu približno {SNOW_MIX_HALF_M} m okoli meje "
+         f"nad dolino, pada na Rečici dež, nad mejo pa sneg; v pasu približno {SNOW_MIX_HALF_M} m okoli meje "
          f"pada mešano. To je modelska ocena in ne uradna napoved."),
         ("Kaj pomeni »meja sneženja«?", "To je nadmorska višina, nad katero padavine padajo kot sneg. "
          "Izračunamo jo iz ničte izoterme (višina, kjer je zrak 0 °C; Open-Meteo), znižane za "
@@ -1078,7 +1078,7 @@ def build_snowpack_body(data):
          "število bi bilo zavajajoče, če vmes pride otoplitev."),
     ]
 
-    return stran(data, "Snežna odeja", "Snežna odeja — Zgornja Savinjska dolina", f"Ocena snežne odeje v Rečici ({seo.ELEV} m)", (num(station_row["depth_cm"], 0), "cm") if station_row else ("Ni podatka", ""), [("Modelirano, ni meritev", None)],
+    return stran(data, "Snežna odeja", "Snežna odeja — Zgornja Savinjska dolina", f"Ocena snežne odeje na Rečici ({seo.ELEV} m)", (num(station_row["depth_cm"], 0), "cm") if station_row else ("Ni podatka", ""), [("Modelirano, ni meritev", None)],
                  hero_sub, f'''  <h2>Po višinskih pasovih</h2>
 {table}
   <h2>Pogosta vprašanja</h2>

@@ -496,7 +496,7 @@ def build_article(s, k, e, H):
            "<th>Odstopanje</th><th>Hladnejših dni</th><th>Najnižja</th></tr></thead><tbody>" + "".join(
                f"<tr><td>{dm(r['e'])} {r['e'].year}</td><td>{dm(r['a'])}–{dm(r['b'])}</td><td>{sgn(r['anom'])}{NBSP}°C</td>"
                f"<td>{r['cold']} od {r['n']}</td><td>{unit(r['low'][0], '°C')}</td></tr>" for r in rows) + "</tbody></table></details>")
-    aria_b = ("Odstopanje povprečne temperature v Rečici ob Savinji od 14. do 42. dne po obratu vetra: "
+    aria_b = ("Odstopanje povprečne temperature na Rečici ob Savinji od 14. do 42. dne po obratu vetra: "
               + "; ".join(f"{dm(r['e'])} {r['e'].year} {sgn(r['anom'])} °C" for r in rows) + ".")
 
     lead = (f"Štiriindvajsetega oktobra je veter 30{NBSP}km nad Arktiko pihal s hitrostjo {unit(peak[1], 'm/s')}, "
@@ -517,7 +517,7 @@ def build_article(s, k, e, H):
         "Andrea Lopez Lang z Univerze Wisconsin–Madison je dodala, da bo do motnje očitno prišlo, kje se bo vse skupaj "
         "postavilo, pa je še odprto.",
         "Ker podatke o stratosferi na Meteorcu vsak dan računam sam, sem preveril, kaj kažejo. Spodaj so številke, "
-        "zemljevida in primerjava s tem, kar je po prejšnjih takih dogodkih izmerila postaja v Rečici ob Savinji.",
+        "zemljevida in primerjava s tem, kar je po prejšnjih takih dogodkih izmerila postaja na Rečici ob Savinji.",
         tiles([
             (num(peak[1]), "m/s", f"veter na 10{NBSP}hPa pri 60° s. š. {dlong(peak[0])}, najmočnejši to jesen"),
             (num(first_neg[1]), "m/s", f"isti veter {dlong(first_neg[0])}: prvič pod ničlo"),
@@ -642,10 +642,10 @@ def build_article(s, k, e, H):
     ]
 
     s7 = [
-        f"Postaja v Rečici ob Savinji meri od novembra {st_from.year}. V tem času se je veter v stratosferi obrnil "
+        f"Postaja na Rečici ob Savinji meri od novembra {st_from.year}. V tem času se je veter v stratosferi obrnil "
         f"sedemkrat. Za vsakega od teh obratov sem izračunal, koliko je povprečna dnevna temperatura od 14. do 42. dne po obratu "
         "odstopala od povprečja postaje za iste dni v letu.",
-        fig("Po šestih od sedmih obratov je bilo v Rečici topleje kot običajno",
+        fig("Po šestih od sedmih obratov je bilo na Rečici topleje kot običajno",
             "Odstopanje povprečne temperature od 14. do 42. dne po obratu vetra. Dotaknite se stolpca za podrobnosti.",
             '<p class="pv-leg"><span><i class="sq" style="background:#d95926"></i>topleje od povprečja</span>'
             '<span><i class="sq" style="background:#3987e5"></i>hladneje od povprečja</span></p>'

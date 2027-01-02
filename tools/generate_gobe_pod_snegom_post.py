@@ -5,7 +5,7 @@ tools/generate_gobe_pod_snegom_post.py -- »Zakaj gobe rastejo še, ko zapade sn
 Ročno napisan članek ob fotografijah jurčkov in marel pod snegom (konec novembra 2026). Številke pridejo iz
 committanih virov:
   - history.json                          (postaja IREICA1: padavine in najnižja dnevna temperatura, samo zunanja polja),
-  - data/snegofili-recica.json            (ročna meritev snežne odeje v Rečici),
+  - data/snegofili-recica.json            (ročna meritev snežne odeje na Rečici),
   - data/gobe-pod-snegom-1207.json        (Open-Meteo archive, temperatura tal 0-7 in 7-28 cm in modelska snežna
                                            odeja, 6-urni koraki; posnetek z dne 7. 12. 2026, `--fetch` ga osveži),
   - species_rules.yaml                    (zamiki po dežju in pragovi temperature tal v gobarskem modelu).
@@ -153,7 +153,7 @@ def timeline_chart(rain, windows, snow_pts, w=460):
     iw = w - pl - pr
     cw = iw / ((D1 - D0).days + 1)
     base = h - pb
-    p = [f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="Padavine na postaji, okna rasti jurčka in marele po dežju in ročno izmerjena snežna odeja v Rečici, 10. 11.–6. 12. 2026" '
+    p = [f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="Padavine na postaji, okna rasti jurčka in marele po dežju in ročno izmerjena snežna odeja na Rečici, 10. 11.–6. 12. 2026" '
          'xmlns="http://www.w3.org/2000/svg">']
     date_axis(p, pl, iw, pt, base)
     top = max(v for v in rain.values())
@@ -394,10 +394,10 @@ def build_article(H, S, M, sp):
     # ───── besedilo (lektorirano 7. 12. 2026) ─────
     lead = (f"Konec novembra so po spletu krožile fotografije jurčkov in marel, ki so kukali iz snega. Med njimi so bili tudi "
             f"povsem mladi primerki. Gobe niso zrasle v snegu. Začele so rasti teden ali dva prej, po obilnem dežju 12. in "
-            f"{dlong(D(11, 13))}, ko je v Rečici padlo {mm(r1)} padavin. Sneg jih je torej ujel sredi rastnega vala. "
+            f"{dlong(D(11, 13))}, ko je na Rečici padlo {mm(r1)} padavin. Sneg jih je torej ujel sredi rastnega vala. "
             "Pod njim so bila tla še vedno nad ničlo.")
 
-    f_time = fig("Dež, časovna okna rasti po dežju in sneg v Rečici",
+    f_time = fig("Dež, časovna okna rasti po dežju in sneg na Rečici",
                  legend([("padavine na postaji", "sq", BLUE), ("jurček: 8–16 dni po dežju", "sq", AMBER),
                          ("marela: 2–8 dni po dežju", "sq", GREEN), ("snežna odeja, ročna meritev", "dot", WHITE)])
                  + timeline_chart(rain, [("jurček", AMBER, [(jw[0], jw[1], "po dežju 12.–13. 11.")]),
@@ -421,14 +421,14 @@ def build_article(H, S, M, sp):
         "zapadel. Trosnjak ne zraste v enem dnevu. Njegova zasnova nastane v tleh, nato pa se v nekaj dneh poveča. "
         f"To sem podrobneje razložil v članku »{a('/blog/goba-zraste-cez-noc-odlocilo-se-je-pred-tedni.html', 'Goba zraste čez noč? Odločilo se je pred tedni')}«. "
         "Enako velja tudi pozimi.",
-        f"Letos so se razmere še posebej dobro ujele. 12. in {dlong(D(11, 13))} je v Rečici padlo {mm(r1)} dežja, "
+        f"Letos so se razmere še posebej dobro ujele. 12. in {dlong(D(11, 13))} je na Rečici padlo {mm(r1)} dežja, "
         f"{dlong(D(11, 19))} pa še {mm(r2)}. Gobarski model za jurčka predvideva od 8 do 16 dni od dežja do pojava "
         f"trosnjaka. Po prvem dežju je bilo to časovno okno med {jw[0].day}. in {jw[1].day}. novembrom. Prvi sneg je zapadel "
         "v noči na 26. november, torej sredi obdobja, ko so se po modelu lahko razvijali jurčki.",
         f"Marela se razvija hitreje: njen časovni zamik je od 2 do 8 dni. Po dežju {dlong(D(11, 19))} je bilo njeno rastno "
         f"okno med {mw2[0].day}. in {mw2[1].day}. novembrom. Tudi marele je torej sneg ujel sredi rasti.",
         f_time,
-        tiles([(mm(r1), f"dež, ki je v Rečici padel 12. in {dlong(D(11, 13))}"),
+        tiles([(mm(r1), f"dež, ki je na Rečici padel 12. in {dlong(D(11, 13))}"),
                (drange(jw[0], jw[1]), "časovno okno pojava jurčka po prvem deževnem dogodku"),
                (dm(first_snow.date()), "prvi sneg v dolini"),
                (f"{smax}{NBSP}cm", f"največja izmerjena višina snežne odeje {dlong(first_snow.date())}")]),
@@ -586,7 +586,7 @@ def build_article(H, S, M, sp):
         "section_label": "Podatkovna analiza", "og_photo": "gobe-lastna", "og_accent_hex": "#34d399",
         "lead": lead, "sections": sections, "callout": None,
         "sources_note": ("Viri: postaja IREICA1 (padavine in najnižja dnevna temperatura, zunanji senzor); ročna meritev snežne "
-                         "odeje v Rečici; Open-Meteo (temperatura tal in snežna odeja, model, točka Rečica ob Savinji, zajem 7. 12. 2026); "
+                         "odeje na Rečici; Open-Meteo (temperatura tal in snežna odeja, model, točka Rečica ob Savinji, zajem 7. 12. 2026); "
                          "baza vrst gobarskega modela Meteorec. Podatki: data/gobe-pod-snegom-1207.json, data/snegofili-recica.json."),
     }
 

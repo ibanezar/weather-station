@@ -220,7 +220,7 @@ je gumb skrit, na iPhonu ob kliku pove, da je treba stran dodati na začetni
 zaslon. Pošilja jih `_cronCheckCrnivec()` v `worker.js` (5-minutni cron).
 
 - **Ločen seznam naročnin** `push/crnivec-subs.json` (`CRN_PUSH_KEY`), ne
-  `push/subs.json`. Kdor se naroči na crnivec.si, ne dobi vročine v Rečici in
+  `push/subs.json`. Kdor se naroči na crnivec.si, ne dobi vročine na Rečici in
   obratno. `_pushAll()` brez četrtega argumenta crnivec.si naročnikov ne
   doseže — tako mora ostati. Endpointi so isti `/push/subscribe`,
   `/push/unsubscribe`, `/push/send`, z `site: "crnivec"` v telesu.

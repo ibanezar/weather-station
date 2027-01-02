@@ -151,7 +151,7 @@ def v3(S):
     t26 = mins[LAST][0]
     d.text((PAD, 480), f"{post.num(t26)} °C", font=font(B, 150), fill=WHITE)
     d.text((PAD, 660), f"najnižja temperatura od 1. 9. do {last.day}. {last.month}.", font=font(R, 34), fill=MUTED)
-    d.text((PAD, 706), f"na postaji v Rečici ({mins[LAST][1][8:].lstrip('0')}. {int(mins[LAST][1][5:7])}.)", font=font(R, 34), fill=MUTED)
+    d.text((PAD, 706), f"na postaji na Rečici ({mins[LAST][1][8:].lstrip('0')}. {int(mins[LAST][1][5:7])}.)", font=font(R, 34), fill=MUTED)
     y0, y1 = 770, 1190
     panel(d, y0, y1)
     yrs = YEARS + [LAST]

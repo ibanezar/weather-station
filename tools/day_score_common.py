@@ -553,7 +553,7 @@ def build_body(cfg, c, days, today=None):
     rs = reasons(d0, 3)
     why = (" Glavne ovire: " + "; ".join(rs) + ".") if rs else " Danes ni izrazitih ovir."
     answer = (f'  <p class="archive-intro"><strong>{esc(cfg["intro_q"])}</strong> {esc(cfg["intro_a"])} '
-              f'Ocena za danes v Rečici ob Savinji in Zgornji Savinjski dolini: <strong>{esc(lvl)}</strong> '
+              f'Ocena za danes na Rečici ob Savinji in v Zgornji Savinjski dolini: <strong>{esc(lvl)}</strong> '
               f'({tocke(d0["score"])}, manj je bolje).{esc(why)}</p>')
     rule_rows = "\n".join(f"    <tr><th>{esc(a)}</th><td>{esc(b)}</td><td>{esc(c_)}</td></tr>" for a, b, c_ in cfg["rules"])
     limits = "\n".join(f"    <li>{x}</li>" for x in cfg["limits"])

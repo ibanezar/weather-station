@@ -59,7 +59,7 @@ def main():
 
     cw = (W - 2 * PAD - 28) // 2
     items = [(f"{post.num(w17)} km/h", f"torkov veter v povprečju\n(novembra običajno {post.num(nov_avg)} km/h)"),
-             (f"{post.num(low)} °C", f"najnižja temperatura od\npolnoči do {post.hm(S.local_now)} v Rečici")]
+             (f"{post.num(low)} °C", f"najnižja temperatura od\npolnoči do {post.hm(S.local_now)} na Rečici")]
     for i, (big, small) in enumerate(items):
         x = PAD + i * (cw + 28)
         d.rounded_rectangle((x, T + 178, x + cw, T + 178 + 150), radius=22, fill=(18, 23, 38), outline=(44, 52, 74), width=2)

@@ -259,7 +259,7 @@ def art_gume(c):
                            [datetime.date(2001, 10, 1), datetime.date(2001, 10, 15), datetime.date(2001, 11, 1), datetime.date(2001, 11, 15), datetime.date(2001, 11, 30)],
                            "Datum, ko je 7-dnevno povprečje dnevne temperature prvič padlo pod 7 °C, po letih",
                            vlines=[(datetime.date(2001, 11, 15), "15. 11.", RED)]),
-                "Vsaka pika je prvi dan, ko je povprečje dnevnih povprečij temperature v zadnjih sedmih dneh v Rečici padlo pod 7 °C. "
+                "Vsaka pika je prvi dan, ko je povprečje dnevnih povprečij temperature v zadnjih sedmih dneh na Rečici padlo pod 7 °C. "
                 "Rdeča črta je zakonski začetek obvezne zimske opreme. Oranžna pika je letošnje stanje: do 26. oktobra povprečje še ni pod 7 °C.")
     cats = ["okt.", "nov.", "dec.", "jan.", "feb.", "mar.", "apr."]
     ms = (10, 11, 12, 1, 2, 3, 4)
@@ -277,7 +277,7 @@ def art_gume(c):
         ("92", "%", "novembrskih jutr je pod 7 °C, 40 % pa jih je na 0 °C ali pod njo.", False),
         ("6 od 7", "", "jeseni, v katerih je prva noč z 0 °C ali manj nastopila pred 15. novembrom.", True),
     ])
-    lead = ("Zimska oprema je v Sloveniji obvezna od <strong>15. novembra</strong>, jutra v Rečici ob Savinji pa so hladna precej prej: "
+    lead = ("Zimska oprema je v Sloveniji obvezna od <strong>15. novembra</strong>, jutra na Rečici ob Savinji pa so hladna precej prej: "
             "v oktobrih med letoma 2020 in 2026 je bila najnižja dnevna temperatura pod 7 °C v <strong>58 %</strong> dni. "
             "Sedemdnevno povprečje dnevne temperature je v zadnjih šestih jesenih prvič padlo pod 7 °C med 15. oktobrom in 20. novembrom, najpogosteje okoli 9. novembra. "
             "Za dolino je zakonski datum torej razumen za povprečen dan, za zgodnja jutra pa je pozen.")
@@ -326,14 +326,14 @@ def art_gume(c):
     s6 = [
         ul([
             "<strong>Šest let je malo.</strong> Postaja meri od novembra 2019, zato primerjam jeseni 2020–2025 in letošnjo do 26. oktobra. Razlike med leti niso trend.",
-            "<strong>Ena postaja v dolini.</strong> Postaja stoji na dnu doline v Rečici ob Savinji. V hribih in mraziščih je hladneje.",
+            "<strong>Ena postaja v dolini.</strong> Postaja stoji na dnu doline na Rečici ob Savinji. V hribih in mraziščih je hladneje.",
             "<strong>Sedemdnevno povprečje in prag 7 °C sta moja izbira.</strong> Ne pomenita pravne ali tehnične meje, ampak le način primerjave med leti.",
             "<strong>To ni nasvet strokovnjaka za pnevmatike.</strong> Obraba, vrsta gume in način vožnje se razlikujejo od vozila do vozila.",
         ]),
         USE_NOTE,
     ]
     title = "Kdaj menjati zimske gume? Podatki iz Rečice"
-    desc = "Zimska oprema je obvezna od 15. novembra, jutra pod 7 °C pa so v Rečici že oktobra. Podatki postaje IREICA1 za šest jeseni in pomladi."
+    desc = "Zimska oprema je obvezna od 15. novembra, jutra pod 7 °C pa so na Rečici že oktobra. Podatki postaje IREICA1 za šest jeseni in pomladi."
     return dict(
         slug="kdaj-menjati-zimske-gume-recica-1027", title=title, desc=desc, og_title="Kdaj menjati\nzimske gume?",
         tags=["zimske gume", "zima", "temperatura", "podatki", "Rečica"], og_photo="weather-station", accent="#22d3ee", lead=lead,
@@ -380,15 +380,15 @@ def art_sneg(c):
                  legend([("Rečica: hladen padavinski dan (približek)", CYAN, ""), ("Črnivec, 848 m: izmerjen nov sneg", AMBER, "")])
                  + dots_chart(rows, datetime.date(2001, 11, 10), datetime.date(2001, 12, 20),
                               [datetime.date(2001, 11, 15), datetime.date(2001, 12, 1), datetime.date(2001, 12, 15)],
-                              "Prvi hladen padavinski dan v Rečici in prvi izmerjeni nov sneg na Črnivcu po zimah", rowh=44, lw=66),
-                 "Modre pike: prvi dan od 1. oktobra z vsaj 0,2 mm padavin in povprečno dnevno temperaturo do 1 °C v Rečici. To ni meritev snega, ampak približek. "
+                              "Prvi hladen padavinski dan na Rečici in prvi izmerjeni nov sneg na Črnivcu po zimah", rowh=44, lw=66),
+                 "Modre pike: prvi dan od 1. oktobra z vsaj 0,2 mm padavin in povprečno dnevno temperaturo do 1 °C na Rečici. To ni meritev snega, ampak približek. "
                  "Oranžne pike: prvi dan z novim snegom, ki ga je izmerila padavinska postaja ARSO Črnivec (848 m). Za Črnivec imam podatke od aprila 2021.")
     tl = tiles([
-        ("25. 11.", "", "mediana prvega hladnega padavinskega dne v Rečici v zadnjih sedmih zimah. Razpon je od 19. 11. do 11. 12.", False),
+        ("25. 11.", "", "mediana prvega hladnega padavinskega dne na Rečici v zadnjih sedmih zimah. Razpon je od 19. 11. do 11. 12.", False),
         ("18.–30. 11.", "", "izmerjen prvi nov sneg na Črnivcu v petih zimah. Pred 18. novembrom v teh zimah nov sneg ni padel.", False),
         ("23. 10.", "", "letošnja prva noč z 0 °C ali manj (–0,1 °C). Hladnega padavinskega dne letos še ni bilo.", True),
     ])
-    lead = ("Postaja v Rečici ob Savinji snega ne meri, hladne padavine pa so vidne v podatkih. "
+    lead = ("Postaja na Rečici ob Savinji snega ne meri, hladne padavine pa so vidne v podatkih. "
             "Prvi dan s padavinami in povprečno dnevno temperaturo do 1 °C je v zadnjih sedmih zimah nastopil med <strong>19. novembrom in 11. decembrom</strong>, mediana je 25. november. "
             "Na Črnivcu, na 848 m, je ARSO prvi nov sneg v petih zimah izmeril med 18. in 30. novembrom. Hladne padavine v dolini torej običajno pridejo ob koncu novembra, datum pa niha v razponu približno treh tednov.")
     s1 = [
@@ -402,7 +402,7 @@ def art_sneg(c):
         f_dots,
         f"Na Črnivcu, kjer padavinska postaja ARSO meri sneg, je v petih zimah nov sneg prvič padel {dlong(crn[2025])} 2025, {dlong(crn[2024])} 2024, {dlong(crn[2022])} 2022, "
         f"{dlong(crn[2021])} 2021 in {dlong(crn[2023])} 2023.",
-        f"V Rečici sem v istih petih zimah našel prvi hladen padavinski dan {dlong(rec[2025])} 2025, {dlong(rec[2024])} 2024, {dlong(rec[2022])} 2022, {dlong(rec[2021])} 2021 in {dlong(rec[2023])} 2023. "
+        f"Na Rečici sem v istih petih zimah našel prvi hladen padavinski dan {dlong(rec[2025])} 2025, {dlong(rec[2024])} 2024, {dlong(rec[2022])} 2022, {dlong(rec[2021])} 2021 in {dlong(rec[2023])} 2023. "
         "Razlika do Črnivca je v štirih od petih zim največ tri dni. Izjema je zima 2022/23: na Črnivcu je sneg padel 23. novembra, v dolini pa je bila prva hladna padavina šele 11. decembra, 18 dni pozneje.",
         "Dolina in Črnivec, ki leži skoraj 500 m više, torej prvi hladni val pogosto doživita skoraj hkrati. Zakaj je bilo pozimi 2022/23 drugače, iz teh podatkov ne morem reči.",
     ]
@@ -433,8 +433,8 @@ def art_sneg(c):
         ]),
         USE_NOTE,
     ]
-    title = "Kdaj pade prvi sneg v dolini? Sedem zim v Rečici"
-    desc = "Prvi hladen padavinski dan v Rečici je v sedmih zimah nastopil med 19. 11. in 11. 12., prvi sneg na Črnivcu pa med 18. in 30. novembrom."
+    title = "Kdaj pade prvi sneg v dolini? Sedem zim na Rečici"
+    desc = "Prvi hladen padavinski dan na Rečici je v sedmih zimah nastopil med 19. 11. in 11. 12., prvi sneg na Črnivcu pa med 18. in 30. novembrom."
     return dict(
         slug="kdaj-pade-prvi-sneg-v-dolini-recica-1027", title=title, desc=desc, og_title="Kdaj pade\nprvi sneg v dolini?",
         tags=["sneg", "prvi sneg", "zima", "Črnivec", "podatki"], og_photo="misty-valley", accent="#22d3ee", lead=lead,
@@ -472,15 +472,15 @@ def art_bozic(c):
         crn_txt = " / ".join(f"{x:.0f}" for x in crn[y]) if y in crn else "ni podatkov"
         rows.append([str(y), f"{temp(i['lo'])} do {temp(i['hi'])}", f"{num(i['mm'])} mm", "da" if i["cp"] else "ne", crn_txt])
     tbl = table(["Leto", "Rečica: najnižja do najvišja, 24.–26. 12.", "Rečica: padavine", "Hladen padavinski dan", "Črnivec: snežna odeja 24. / 25. / 26. 12. (cm)"],
-                rows, "Božič v Rečici in na Črnivcu po letih",
+                rows, "Božič na Rečici in na Črnivcu po letih",
                 "Hladen padavinski dan: vsaj 0,2 mm padavin in povprečna dnevna temperatura do 1 °C (približek, ne meritev snega). Pri Črnivcu je postaja ARSO na 848 m; zapis imam od aprila 2021.")
     tl = tiles([
         ("2 od 5", "", "božičev na Črnivcu (848 m) je imelo na božični dan snežno odejo: 2024 (4 cm) in 2025 (15 cm).", False),
-        ("2 od 7", "", "božičev v Rečici je imelo hladen padavinski dan med 24. in 26. decembrom: 2021 in 2025.", False),
-        ("4 od 7", "", "božičev v Rečici je imelo v teh treh dneh vsaj en dan z najvišjo temperaturo 10 °C ali več.", True),
+        ("2 od 7", "", "božičev na Rečici je imelo hladen padavinski dan med 24. in 26. decembrom: 2021 in 2025.", False),
+        ("4 od 7", "", "božičev na Rečici je imelo v teh treh dneh vsaj en dan z najvišjo temperaturo 10 °C ali več.", True),
     ])
     lead = ("Bel božič v dolini je v zadnjih sedmih letih prej izjema kot pravilo. Na Črnivcu (848 m) je bila na božični dan snežna odeja v <strong>dveh od petih</strong> let, "
-            "v Rečici ob Savinji pa je bil hladen padavinski dan med 24. in 26. decembrom v dveh od sedmih. "
+            "na Rečici ob Savinji pa je bil hladen padavinski dan med 24. in 26. decembrom v dveh od sedmih. "
             "V štirih od sedmih let je temperatura v teh treh dneh dosegla vsaj 10 °C.")
     s1 = [
         "<strong>Kratek odgovor:</strong> v dolini je bel božič redek, na Črnivcu (848 m) je bil v dveh od petih let. Rečica snežne odeje ne meri, zato za dolino uporabljam približek, za višje lege pa izmerjene podatke ARSO s Črnivca. Obeh številk ni mogoče neposredno primerjati: merita različni stvari.",
@@ -488,7 +488,7 @@ def art_bozic(c):
         tbl,
     ]
     s2 = [
-        "Božič 2025 je bil najbolj zimski: od 24. do 26. decembra 2025 je v Rečici padlo skupaj 13,5 mm padavin, najvišja dnevna temperatura pa je bila med 1,5 in 2,5 °C, najnižja med –0,3 in –0,2 °C. "
+        "Božič 2025 je bil najbolj zimski: od 24. do 26. decembra 2025 je na Rečici padlo skupaj 13,5 mm padavin, najvišja dnevna temperatura pa je bila med 1,5 in 2,5 °C, najnižja med –0,3 in –0,2 °C. "
         "Na Črnivcu je ARSO izmeril snežno odejo: 4 cm na sveti večer, 15 cm na božič in 12 cm na štefanovo.",
         "Leta 2024 je bila slika drugačna: na Črnivcu je 24. decembra ležalo 14 cm snega, v dolini pa je bilo suho in hladno (najnižja dnevna temperatura je od 24. do 26. decembra padla z 2,4 °C na –7,3 °C). "
         "Za dolino je to pomenilo mraz brez snega, za višje lege bel božič.",
@@ -599,7 +599,7 @@ def art_zled(c):
     s6 = [
         ul([
             "<strong>Modelski pokazatelj ni napoved žleda.</strong> Ne pove debeline ledu in ne zajame lokalnih razlik v dolini. Za uradna opozorila spremljajte " + a("https://vreme.arso.gov.si/napoved", "ARSO") + ".",
-            "<strong>Brez meritve.</strong> Postaja v Rečici ne razlikuje dežja od podhlajenega dežja, zato v članku ne štejem zgodovinskih primerov žleda.",
+            "<strong>Brez meritve.</strong> Postaja na Rečici ne razlikuje dežja od podhlajenega dežja, zato v članku ne štejem zgodovinskih primerov žleda.",
             "<strong>Žledolom leta 2014 omenjam le kot ozadje.</strong> Podrobnosti so v uradnih poročilih, ki jih nisem povzemal.",
         ]),
         USE_NOTE,
@@ -617,7 +617,7 @@ def art_zled(c):
             {"label": "05 — zdaj", "heading": "Kaj kaže modelski pokazatelj danes", "id": "zdaj", "paragraphs": s5},
             {"label": "06 — omejitve", "heading": "Česa članek ne pove", "id": "omejitve", "paragraphs": s6},
         ],
-        sources="Viri: pogoji pokazatelja žleda iz modela Open-Meteo (stran /zima/zled/), modelski posnetek z dne 27. 10. 2026. Splošna razlaga pojavov je avtorjeva; podatkov o zgodovini žleda v Rečici ni.")
+        sources="Viri: pogoji pokazatelja žleda iz modela Open-Meteo (stran /zima/zled/), modelski posnetek z dne 27. 10. 2026. Splošna razlaga pojavov je avtorjeva; podatkov o zgodovini žleda na Rečici ni.")
 
 
 # ───────────────────────── 6. Črnivec pozimi ─────────────────────────
@@ -814,18 +814,18 @@ def art_hdd(c):
 
     cats = [f"{y}/{str(y + 1)[2:]}" for y in S]
     f_season = fig("Stopinjski dnevi po kurilnih sezonah (1. 10.–30. 4.)",
-                   bars_chart(cats, [("stopinjski dnevi", CYAN, [season[y] for y in S])], 3500, "Stopinjski dnevi po kurilnih sezonah v Rečici",
+                   bars_chart(cats, [("stopinjski dnevi", CYAN, [season[y] for y in S])], 3500, "Stopinjski dnevi po kurilnih sezonah na Rečici",
                               ticks=[0, 1000, 2000, 3000], hl=1, w=460),
                    "Za vsak dan s povprečno temperaturo pod 12 °C sem seštel razliko do 20 °C. Povprečje petih sezon je 2920, najtoplejša je bila 2023/24 (2565), najhladnejša 2021/22 (3281).")
     mons = (10, 11, 12, 1, 2, 3, 4)
     f_mon = fig("Povprečni stopinjski dnevi po mesecih",
                 bars_chart(["okt.", "nov.", "dec.", "jan.", "feb.", "mar.", "apr."], [("stopinjski dnevi", AMBER, [mavg[m] for m in mons])], 700,
-                           "Povprečni stopinjski dnevi po mesecih kurilne sezone v Rečici", ticks=[0, 350, 700]),
+                           "Povprečni stopinjski dnevi po mesecih kurilne sezone na Rečici", ticks=[0, 350, 700]),
                 "Povprečje petih sezon od 2020/21 do 2024/25. Največ ogrevanja pade na december in januar.")
     ex = round(100 * (season[2021] / season[2024] - 1))
     assert ex == 16
     t_tiles = tiles([
-        ("2920", "", "povprečno število stopinjskih dni v petih kurilnih sezonah v Rečici.", False),
+        ("2920", "", "povprečno število stopinjskih dni v petih kurilnih sezonah na Rečici.", False),
         ("28", "%", "več stopinjskih dni je imela najhladnejša sezona (3281) kot najtoplejša (2565).", False),
         ("3. od 7", "", "po hladnosti: letošnji oktober do 26. 10. (212 stopinjskih dni). Hladnejša sta bila le 2025 (239) in 2021 (234).", True),
     ])
@@ -863,7 +863,7 @@ def art_hdd(c):
         ]),
         USE_NOTE,
     ]
-    title = "Koliko kuriti? Stopinjski dnevi zadnjih zim v Rečici"
+    title = "Koliko kuriti? Stopinjski dnevi zadnjih zim na Rečici"
     desc = "V petih kurilnih sezonah je Rečica imela povprečno 2920 stopinjskih dni; najhladnejša zima jih je imela 28 % več kot najtoplejša."
     return dict(
         slug="stopinjski-dnevi-recica-koliko-kuriti-1027", title=title, desc=desc, og_title="Koliko kuriti?\nStopinjski dnevi Rečice",
@@ -922,11 +922,11 @@ def art_megla(c):
         ("9", "", "mediana zadnje ure z nasičenim zrakom v oktobru (julija 7).", False),
         ("2", "dni", "je bil zrak še ob 12. uri nasičen (9. in 24. oktobra). Merim samo do poldneva.", True),
     ])
-    lead = ("Oktobra 2026 je bil zrak v Rečici ob 7. uri v <strong>23 od 25 dni</strong> nasičen z vlago (razlika med temperaturo in rosiščem 0,5 °C ali manj, veter pod 3 km/h). "
+    lead = ("Oktobra 2026 je bil zrak na Rečici ob 7. uri v <strong>23 od 25 dni</strong> nasičen z vlago (razlika med temperaturo in rosiščem 0,5 °C ali manj, veter pod 3 km/h). "
             "Mediana ure, do katere je nasičenost trajala, se je od julija do oktobra pomaknila s 7. na 9. uro. "
             "Jutra z nasičenim zrakom se jeseni podaljšujejo; kako bo pozimi, urni zapis še ne pove.")
     s1 = [
-        "<strong>Kratek odgovor:</strong> v oktobru se zrak v Rečici običajno posuši okoli 9. ali 10. ure. Izjemi sta bila 9. in 24. oktobra, ko je bil zrak nasičen še ob 12. uri.",
+        "<strong>Kratek odgovor:</strong> v oktobru se zrak na Rečici običajno posuši okoli 9. ali 10. ure. Izjemi sta bila 9. in 24. oktobra, ko je bil zrak nasičen še ob 12. uri.",
         "Pomembno: nasičen zrak ni nujno megla. To je pogoj za meglo ali roso, postaja pa vidljivosti ne meri. Če je zrak pri tleh nasičen in vreme mirno, je megla zelo verjetna, a to potrdi šele pogled skozi okno ali kamera.",
         t_tiles,
         f_share,
@@ -953,7 +953,7 @@ def art_megla(c):
         USE_NOTE,
     ]
     title = "Kdaj se dvigne jutranja megla v dolini? Izmerjeno"
-    desc = "Oktobra je bil zrak v Rečici ob 7. uri nasičen v 23 od 25 dni, nasičenost pa je običajno trajala do 9. ure. Urne meritve od julija."
+    desc = "Oktobra je bil zrak na Rečici ob 7. uri nasičen v 23 od 25 dni, nasičenost pa je običajno trajala do 9. ure. Urne meritve od julija."
     return dict(
         slug="kdaj-se-dvigne-jutranja-megla-dolina-1027", title=title, desc=desc, og_title="Kdaj se dvigne\njutranja megla?",
         tags=["megla", "inverzija", "dolina", "jesen", "podatki"], og_photo="night-fog-valley", accent="#22d3ee", lead=lead,

@@ -1,9 +1,9 @@
 Mrzel začetek decembra in obeti za naslednji teden
 
-META OPIS: Prvih pet dni decembra je bilo v Rečici najhladnejših od leta 2019: povprečno –2,2 °C, najnižja –8,5 °C. Kaj za naslednji teden kažejo ansambli?
+META OPIS: Prvih pet dni decembra je bilo na Rečici najhladnejših od leta 2019: povprečno –2,2 °C, najnižja –8,5 °C. Kaj za naslednji teden kažejo ansambli?
 
 UVOD
-V prvih petih dneh decembra je postaja v Rečici izmerila povprečno temperaturo –2,2 °C. To je najhladnejši začetek decembra, odkar postaja meri (od novembra 2019). V enakem obdobju prejšnjih sedmih let je bila povprečna temperatura 1,0 °C. Najnižja temperatura je bila izmerjena v sredo, 2. decembra, in sicer –8,5 °C. Mraz bo vztrajal še do srede, nato bo nekoliko mileje. V petek kaže na padavine, ob koncu tedna pa se obeta nova ohladitev.
+V prvih petih dneh decembra je postaja na Rečici izmerila povprečno temperaturo –2,2 °C. To je najhladnejši začetek decembra, odkar postaja meri (od novembra 2019). V enakem obdobju prejšnjih sedmih let je bila povprečna temperatura 1,0 °C. Najnižja temperatura je bila izmerjena v sredo, 2. decembra, in sicer –8,5 °C. Mraz bo vztrajal še do srede, nato bo nekoliko mileje. V petek kaže na padavine, ob koncu tedna pa se obeta nova ohladitev.
 
 01 — IZMERJENO -- Najhladnejši začetek decembra, odkar postaja meri
 
@@ -37,7 +37,7 @@ Meritve ARSO ob 15.20 to razlago podpirajo. Na Krvavcu (1740 m) je bilo –0,7 �
 
 Na Črnivcu (903 m) danes inverzije ni bilo. DRSI je tam izmeril najnižjo temperaturo –5,4 °C in najvišjo –4,2 °C, medtem ko je bilo v Gornjem Gradu (428 m) med –2,8 in –1,5 °C. Vir: ARSO, DRSI.
 
-Snežna odeja: Po moji ročni meritvi je v Rečici 1. decembra ob 7.00 ležalo 5 cm snega. Od takrat meritve še nisem posodobil. Po podatkih ARSO se je snežna odeja v Radegundi med 3. in 6. decembrom zmanjšala z 8 na 6 cm, v Logarski dolini pa je ostala med 11 in 12 cm. Mraz torej sneg še ohranja, vendar se snežna odeja počasi zmanjšuje.
+Snežna odeja: Po moji ročni meritvi je na Rečici 1. decembra ob 7.00 ležalo 5 cm snega. Od takrat meritve še nisem posodobil. Po podatkih ARSO se je snežna odeja v Radegundi med 3. in 6. decembrom zmanjšala z 8 na 6 cm, v Logarski dolini pa je ostala med 11 in 12 cm. Mraz torej sneg še ohranja, vendar se snežna odeja počasi zmanjšuje.
 
 02 — PREVERJANJE -- Napoved z 1. decembra: sreda je bila hladnejša, četrtek milejši
 
@@ -97,7 +97,7 @@ Severnoatlantska oscilacija (NAO) je danes +0,8, torej pozitivna. Okoli 12. dece
 
 Polarni vrtinec se je po zelo šibkem novembru, ko je hitrost zahodnega zonalnega vetra na višini 10 hPa pri 60° severne zemljepisne širine 12. novembra padla na –3,3 m/s, močno okrepil. Petega decembra je znašala 31,4 m/s, model GFS pa do 16. decembra napoveduje povečanje na 43,9 m/s. Nenadne stratosferske otoplitve (SSW) v napovedi ni.
 
-Iz teh podatkov ne bi sklepal, da nas čaka dolgotrajen mraz vse do božiča. Prav tako ni jasnega signala za dolgotrajno otoplitev. Po splošnem pravilu pozitivna AO in NAO ter močan polarni vrtinec pomenijo močnejši zahodni zračni tok in pogosto milejše, vlažnejše vreme, negativna AO pa je povezana z večjo možnostjo prodorov hladnega zraka proti jugu. Za dolino v Rečici teh povezav nismo posebej preverjali, ansambel pa se po 13. decembru močno razhaja. Zato naj vam ti kazalniki služijo kot širši namig, ne kot konkretna napoved za našo dolino.
+Iz teh podatkov ne bi sklepal, da nas čaka dolgotrajen mraz vse do božiča. Prav tako ni jasnega signala za dolgotrajno otoplitev. Po splošnem pravilu pozitivna AO in NAO ter močan polarni vrtinec pomenijo močnejši zahodni zračni tok in pogosto milejše, vlažnejše vreme, negativna AO pa je povezana z večjo možnostjo prodorov hladnega zraka proti jugu. Za dolino na Rečici teh povezav nismo posebej preverjali, ansambel pa se po 13. decembru močno razhaja. Zato naj vam ti kazalniki služijo kot širši namig, ne kot konkretna napoved za našo dolino.
 
 05 — PRAKTIČNO -- Kaj lahko naredite?
 
@@ -130,4 +130,4 @@ Ena postaja, sedem decembrov. Postaja stoji na dnu doline in meri od novembra 20
 Uporaba vsebine: Besedilo, grafe in podatke lahko povzemate le ob navedbi avtorja (Filip Eremita, Meteorec) in neposredne povezave na ta članek. Za prepis ali vdelavo grafov in izračunov se predhodno dogovorite z avtorjem.
 
 VIRI
-Viri: postaja IREICA1 (najnižja, najvišja in povprečna dnevna temperatura ter zračni tlak od 7. 11. 2019 do 5. 12. 2026; potek meritev 6. 12. do 20. ure, samo zunanji senzor; ročna meritev snega v Rečici); model MTR (živa napoved, izdana 6. 12. 2026); Open-Meteo (napoved in ansambli ECMWF ENS, GEFS in ICON-EPS, zajem 6. 12.); Google WeatherNext 2 (prek Open-Meteo); ARSO (višina snežne odeje in temperatura na postajah Krvavec, Rogla, Radegunda in Logarska dolina, 3. in 6. 12.); DRSI (ceste.si: Črnivec in Gornji Grad, 6. 12. 2026); NOAA CPC in GEFS (AO, NAO); NOAA GFS (zonalni veter na 10 hPa pri 60° severne zemljepisne širine); izračuni za zimo (inverzija, poledica, žled) po Open-Meteo.
+Viri: postaja IREICA1 (najnižja, najvišja in povprečna dnevna temperatura ter zračni tlak od 7. 11. 2019 do 5. 12. 2026; potek meritev 6. 12. do 20. ure, samo zunanji senzor; ročna meritev snega na Rečici); model MTR (živa napoved, izdana 6. 12. 2026); Open-Meteo (napoved in ansambli ECMWF ENS, GEFS in ICON-EPS, zajem 6. 12.); Google WeatherNext 2 (prek Open-Meteo); ARSO (višina snežne odeje in temperatura na postajah Krvavec, Rogla, Radegunda in Logarska dolina, 3. in 6. 12.); DRSI (ceste.si: Črnivec in Gornji Grad, 6. 12. 2026); NOAA CPC in GEFS (AO, NAO); NOAA GFS (zonalni veter na 10 hPa pri 60° severne zemljepisne širine); izračuni za zimo (inverzija, poledica, žled) po Open-Meteo.

@@ -2987,7 +2987,7 @@ def top_species_html(premium, total_species):
             f'<span class="gp-forest-pct {lvl}"><span class="n">{sp["index"]}/100</span>'
             f'<span class="lvl">{_esc(gm.level(sp["index"]))}</span></span></a>')
     body = ('    <div class="gp-top-sp-list">\n' + "\n".join(cards) + '\n    </div>' if cards else
-            '    <p class="gp-hero-sub">Danes v Rečici ob Savinji nobena vrsta nima ugodnih pogojev.</p>')
+            '    <p class="gp-hero-sub">Danes na Rečici ob Savinji nobena vrsta nima ugodnih pogojev.</p>')
     return ('  <div class="ok-k v1 ok-2 gp-top-species" id="vrste">\n'
             '    <h2 class="gp-h2">Najbolj obetavne vrste danes</h2>\n'
             f'    <p class="gp-hero-sub">Rečica ob Savinji · indeks po vrstah, od 0 do 100.</p>\n{body}\n'
@@ -5069,7 +5069,7 @@ METODOLOGIJA_HTML = '''  <p class="post-meta">Kaj gobarski indeks pomeni, iz če
 
   <h2 class="gp-h2">Viri podatkov</h2>
   <p class="archive-intro"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> za
-  vremensko napoved vseh območij, lastna postaja IREICA1 v Rečici ob Savinji za lokalne meritve padavin,
+  vremensko napoved vseh območij, lastna postaja IREICA1 na Rečici ob Savinji za lokalne meritve padavin,
   temperature in vlage. Model se uči izključno iz teh dveh virov in izmerjene zgodovine postaje — brez notranjih
   meritev hiše (glej <a href="/zasebnost.html">politiko zasebnosti</a>).</p>
 
@@ -6181,7 +6181,7 @@ def build_body(rules, premium, free):
          "pomeni nujno splošne prepovedi nabiranja, zato pred nabiranjem preveri veljavne omejitve na kraju "
          "samem."),
         ("Ali je to uradna napoved ARSO?",
-         "Ne. Gre za samostojen model, izračunan iz podatkov Open-Meteo in meritev postaje IREICA1 v Rečici ob "
+         "Ne. Gre za samostojen model, izračunan iz podatkov Open-Meteo in meritev postaje IREICA1 na Rečici ob "
          "Savinji. Ni uradna napoved ARSO."),
     ]
     faq_html = ("  <h2 class=\"gp-h2\" id=\"faq\">Pogosta vprašanja</h2>\n  <div class=\"faq\">\n" + "\n".join(

@@ -1,9 +1,9 @@
 82 mm dežja v dveh dneh, v nedeljo pa mraz
 
-META OPIS: V Rečici je 12. in 13. novembra padlo 82,5 mm dežja, v nedeljo pa napoved kaže do –2,5 °C. Kaj so napovedali modeli in kaj je izmerila postaja?
+META OPIS: Na Rečici je 12. in 13. novembra padlo 82,5 mm dežja, v nedeljo pa napoved kaže do –2,5 °C. Kaj so napovedali modeli in kaj je izmerila postaja?
 
 UVOD
-V dveh dneh, 12. in 13. novembra, je v Rečici padlo 82,5 mm dežja. To je 86 % vse novembrske količine padavin, izmerjene do 13. novembra (96,2 mm). Po deževnem dogodku sledi občutna ohladitev: model MTR za nedeljsko jutro napoveduje –2,5 °C, verjetnost, da bo temperatura zraka padla na 0 °C ali manj, pa ocenjuje na 93 %.
+V dveh dneh, 12. in 13. novembra, je na Rečici padlo 82,5 mm dežja. To je 86 % vse novembrske količine padavin, izmerjene do 13. novembra (96,2 mm). Po deževnem dogodku sledi občutna ohladitev: model MTR za nedeljsko jutro napoveduje –2,5 °C, verjetnost, da bo temperatura zraka padla na 0 °C ali manj, pa ocenjuje na 93 %.
 
 01 — DEŽ -- Šesti največji dvodnevni seštevek padavin od leta 2019
 
@@ -15,7 +15,7 @@ Kratek odgovor: šlo je za zelo izrazit deževni dogodek, nedeljski mraz pa je z
 
 988,8 hPanajnižji dnevni tlak 12. novembra in tretji najnižji med vsemi dnevi, odkar postaja meri.
 
-Dnevne padavine v Rečici, 1.–13. novembra
+Dnevne padavine na Rečici, 1.–13. novembra
 
 Dotaknite se stolpca ali ga izberite s tipkovnico: tu se izpiše vrednost.
 
@@ -39,7 +39,7 @@ Napovedane količine padavin, izdane dan pred posameznim dnevom, so prikazane v 
 
 Največja odstopanja so bila pri napovedi za prvi dan. Za 12. november sta AIFS in WeatherNext 2 napovedala 8,7 oziroma 5,4 mm, padlo pa je 51,8 mm. Open-Meteo je bil z napovedjo 33,1 mm bliže izmerjeni količini, napoved MTR (39,1 mm) pa se ji je približala še bolj. Za 13. november sta bila AIFS in WeatherNext 2 nasprotno previsoka (48,5 oziroma 42,9 mm v primerjavi z izmerjenimi 30,7 mm). MTR je napovedal 40,4 mm, Open-Meteo pa je bil z 32,9 mm zelo blizu izmerjeni količini.
 
-MTR napovedanih količin ne prilagaja na podlagi meritev postaje. Njegova pričakovana količina je povprečje petih napovednih virov: Open-Meteo best_match in štirih drugih modelov. Zato odraža skupno mnenje modelov, ne pa lokalnega znanja o razmerah v Rečici. Verjetnost dežja je bila za oba dneva 100 %. Na podlagi enega dogodka ne morem sklepati, kateri vir je praviloma najboljši. Tokrat se je povprečje več modelov izkazalo za bližje meritvi kot kateri koli od posameznih tujih modelov. To je skladno s pričakovanjem, vendar samo po sebi še ni dokaz, da je povprečje vedno boljše.
+MTR napovedanih količin ne prilagaja na podlagi meritev postaje. Njegova pričakovana količina je povprečje petih napovednih virov: Open-Meteo best_match in štirih drugih modelov. Zato odraža skupno mnenje modelov, ne pa lokalnega znanja o razmerah na Rečici. Verjetnost dežja je bila za oba dneva 100 %. Na podlagi enega dogodka ne morem sklepati, kateri vir je praviloma najboljši. Tokrat se je povprečje več modelov izkazalo za bližje meritvi kot kateri koli od posameznih tujih modelov. To je skladno s pričakovanjem, vendar samo po sebi še ni dokaz, da je povprečje vedno boljše.
 
 03 — SAVINJA -- Pretok Savinje je bil ob zadnjem odčitku običajen
 
@@ -51,7 +51,7 @@ Nazarje: 42,0 m³/s (prag prve stopnje: 310 m³/s)
 
 Letuš: 50,3 m³/s (prag prve stopnje: 360 m³/s)
 
-Vir: ARSO. To je stanje ob 12.30 14. novembra in ne podatek o največjem pretoku med dogodkom. Podatka o vrhu med 12. in 14. novembrom nimam, zato ne morem povedati, kako visoko je Savinja takrat narasla. Ob zadnjem odčitku pa je bil njen pretok že v običajnem območju. Količina padavin, izmerjena v Rečici, ni nujno enaka količini padavin v zgornjem porečju, saj postaja meri le na eni lokaciji.
+Vir: ARSO. To je stanje ob 12.30 14. novembra in ne podatek o največjem pretoku med dogodkom. Podatka o vrhu med 12. in 14. novembrom nimam, zato ne morem povedati, kako visoko je Savinja takrat narasla. Ob zadnjem odčitku pa je bil njen pretok že v običajnem območju. Količina padavin, izmerjena na Rečici, ni nujno enaka količini padavin v zgornjem porečju, saj postaja meri le na eni lokaciji.
 
 04 — MRAZ -- Napoved: v nedeljo zjutraj pod ničlo
 

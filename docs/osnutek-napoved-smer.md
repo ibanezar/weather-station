@@ -16,13 +16,13 @@ Stanje: **osnutek za Filipa**, ni objavljen, ni v `blog.json`, brez lekture (`le
 
 ## Besedilo
 
-**Kratek odgovor: napoved ni slaba, ampak ne pozna dna doline.** Model ECMWF IFS je za jutri v Rečici podnevi prenizek v 86 % dni, v povprečju za 1,9 °C. Model GFS je ponoči previsok v 84 % dni, v povprečju za 2,6 °C. Napaka gre skoraj vedno v isto smer, zato jo je mogoče popraviti. En sam popravek zmanjša napako jutrišnje najvišje temperature z 2,2 na 1,3 °C.
+**Kratek odgovor: napoved ni slaba, ampak ne pozna dna doline.** Model ECMWF IFS je za jutri na Rečici podnevi prenizek v 86 % dni, v povprečju za 1,9 °C. Model GFS je ponoči previsok v 84 % dni, v povprečju za 2,6 °C. Napaka gre skoraj vedno v isto smer, zato jo je mogoče popraviti. En sam popravek zmanjša napako jutrišnje najvišje temperature z 2,2 na 1,3 °C.
 
 Poznate občutek, da je pri vas podnevi toplejše, kot piše na telefonu? Tokrat sem ga preveril na podatkih.
 
 ### 01 — Kaj smo primerjali
 
-Napovedi sta dva svetovna modela, ECMWF IFS in GFS, v obliki, kot ju prikazuje Open-Meteo: kaj sta model napovedala 1 do 7 dni prej. Meritev je postaja IREICA1 v Rečici ob Savinji. Primerjava obsega 866 dni, od 26. maja 2024 do 12. oktobra 2026. Izhodišči sta dve preprosti »napovedi«: povprečje za ta datum v drugih letih (klimatologija) in »enako kot pred toliko dnevi« (persistenca). Model je koristen le, če ju premaga.
+Napovedi sta dva svetovna modela, ECMWF IFS in GFS, v obliki, kot ju prikazuje Open-Meteo: kaj sta model napovedala 1 do 7 dni prej. Meritev je postaja IREICA1 na Rečici ob Savinji. Primerjava obsega 866 dni, od 26. maja 2024 do 12. oktobra 2026. Izhodišči sta dve preprosti »napovedi«: povprečje za ta datum v drugih letih (klimatologija) in »enako kot pred toliko dnevi« (persistenca). Model je koristen le, če ju premaga.
 
 ### 02 — Smer napake
 
@@ -77,7 +77,7 @@ Preprosto »enako kot danes« tudi ni dobra rešitev. Že za tri dni naprej je n
 
 ### 06 — Kaj naj naredite
 
-Brez računanja: podnevi pričakujte v Rečici nekoliko več, kot piše v aplikaciji, ponoči nekoliko manj. To pravilo velja za naš kraj in ta dva modela, za vaš kraj ne nujno. Naš [napovedni model MTR](/primerjava-modelov/) naredi to popravljanje sam, [semafor točnosti](/tocnost-napovedi/) pa kaže, kako se odreže v primerjavi z ARSO in Open-Meteo. Vse primerjave modelov so na strani [test napovedi](/test-napovedi/).
+Brez računanja: podnevi pričakujte na Rečici nekoliko več, kot piše v aplikaciji, ponoči nekoliko manj. To pravilo velja za naš kraj in ta dva modela, za vaš kraj ne nujno. Naš [napovedni model MTR](/primerjava-modelov/) naredi to popravljanje sam, [semafor točnosti](/tocnost-napovedi/) pa kaže, kako se odreže v primerjavi z ARSO in Open-Meteo. Vse primerjave modelov so na strani [test napovedi](/test-napovedi/).
 
 *Podatki: postaja IREICA1 (history.json), Open-Meteo Previous Runs (ECMWF IFS, GFS). Primerjava 26. 5. 2024–12. 10. 2026, 866 dni.*
 

@@ -105,6 +105,7 @@ Preverjeno v Slovenskem pravopisu (2001): števniki »dva dni«, »kljub« z daj
 - **zaradi, brez, med, od, do + rodilnik:** »zaradi suše«, »do 9. oktobra«.
 - **kljub + dajalnik:** »kljub dežju«, »kljub vsemu«, »kljub temu da …«. Pravopis ga vodi kot »nepravi predlog z dajalnikom« (Fran, Slovenski pravopis, *kljub*).
 - **v/na:** »v gozdu«, »na Golteh«, »v dolini«, »na postaji«. Kraj, kjer je kaj, mestnik; kam gre, tožilnik (»gre v gozd«).
+- **Rečica ob Savinji:** vedno »**na** Rečici«, ne »v Rečici« (Filipov popravek). V naštevanju drugi kraj dobi svoj predlog: »na Rečici in v Mozirju«.
 - **Zanikanje + rodilnik:** »ni gob«, »ne vidim sledi« (ne »ni gobe«, »ne vidim sled«).
 
 **Besedni red:**

@@ -27,7 +27,7 @@ Za arhivske fotografije v članku (ne na karticah) velja podpis »ilustracija«.
 
 ❄️ Bo v dolini sneg? Po današnjih izračunih da, največ ga bo v četrtek.
 
-Vsaj 1 cm novega snega v Rečici med sredo in četrtkom napoveduje 95 % od 143 članov ansamblov, mediana je 12 cm (včeraj 9 cm). Danes je količina še majhna (vsaj 1 cm pri 48 % članov), največ naj bi zapadlo v četrtek (92 %).
+Vsaj 1 cm novega snega na Rečici med sredo in četrtkom napoveduje 95 % od 143 članov ansamblov, mediana je 12 cm (včeraj 9 cm). Danes je količina še majhna (vsaj 1 cm pri 48 % članov), največ naj bi zapadlo v četrtek (92 %).
 
 Temperatura se drži blizu 0 °C, zato je v dolini vprašanje, ali bo padal sneg ali dež. Sneži pa ni isto kot obleži: to je izračun iz padavin in temperature, ne napoved debeline snežne odeje. Modelska napoved, ne uradno opozorilo.
 
@@ -39,7 +39,7 @@ Ali že sneži pri vas?
 
 ⏰ Kdaj bo v dolini prvič zasneženo?
 
-Ansambli so prve snežinke v Rečici postavili v noč na sredo, okoli 2. ure (mediana; pri 80 % članov med 23. uro v torek in 5. uro v sredo). V sredo je količina še majhna: vsaj 1 cm napoveduje 48 % članov, v četrtek pa 92 %.
+Ansambli so prve snežinke na Rečici postavili v noč na sredo, okoli 2. ure (mediana; pri 80 % članov med 23. uro v torek in 5. uro v sredo). V sredo je količina še majhna: vsaj 1 cm napoveduje 48 % članov, v četrtek pa 92 %.
 
 Temperatura je ves čas blizu 0 °C: mediana najvišje je v sredo 4,0 °C, v četrtek 2,7 °C. Za petek in vikend se napoved razide.
 
@@ -51,7 +51,7 @@ Ali je pri vas že zapadel prvi sneg? Napišite uro in kraj.
 
 📏 Koliko snega lahko pade med sredo in četrtkom?
 
-Mediana novega snega je v Rečici 12 cm (razpon od 3 do 20 cm), na 700 m 22 cm, na Golteh 25 cm. V dolini odloča, ali je temperatura v času padavin pod ali nad 0,5 °C: ansambel GEFS za četrtek vidi sneg le pri 68 % članov, ECMWF in ICON-EPS pa pri 96 % ali več.
+Mediana novega snega je na Rečici 12 cm (razpon od 3 do 20 cm), na 700 m 22 cm, na Golteh 25 cm. V dolini odloča, ali je temperatura v času padavin pod ali nad 0,5 °C: ansambel GEFS za četrtek vidi sneg le pri 68 % članov, ECMWF in ICON-EPS pa pri 96 % ali več.
 
 Računam, da 1 mm padavin da 1 cm snega; pri mokrem snegu blizu 0 °C ga je lahko manj, zato številke jemljite kot zgornji del verjetnega razpona.
 

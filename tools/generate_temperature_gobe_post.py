@@ -304,7 +304,7 @@ def season_chart(H, soil, w=360):
     lo, hi = 0, 17
     X = lambda d: pl + iw * (d - d0).days / span
     Y = lambda t: pt + ih * (1 - (t - lo) / (hi - lo))
-    p = [f'<svg viewBox="0 0 {w} {h}" id="vs-sea" role="img" aria-label="Temperatura tal in zraka v Rečici od 1. oktobra do 8. novembra 2026. '
+    p = [f'<svg viewBox="0 0 {w} {h}" id="vs-sea" role="img" aria-label="Temperatura tal in zraka na Rečici od 1. oktobra do 8. novembra 2026. '
          'Izbran dan lahko spremenite z drsnikom pod grafom." xmlns="http://www.w3.org/2000/svg">']
     for t in (0, 4, 8, 12, 16):
         p.append(f'<line x1="{pl}" x2="{w - pr}" y1="{Y(t):.1f}" y2="{Y(t):.1f}" stroke="{GRID}" stroke-width="1"/>')
@@ -636,7 +636,7 @@ def build_article(H, soil):
     frost_days = [f"{int(d[8:])}." for d in frost_since]
     frost_txt = ", ".join(frost_days[:-1]) + " in " + frost_days[-1] + " oktober"
 
-    lead = (f"V prvih sedmih dneh novembra je bila povprečna temperatura tal v Rečici {temp(soil_w)}. "
+    lead = (f"V prvih sedmih dneh novembra je bila povprečna temperatura tal na Rečici {temp(soil_w)}. "
             "Po temperaturnih pragovih iz baze vrst gobarskega modela Meteorec je to še dovolj za jurčka, užitno sirovko in nekatere zimske vrste, "
             f"ne pa več za navadno lisičko in marelo, katerih spodnji temperaturni prag je {temp(THR_HI)}. "
             f"Tla so za ta čas najhladnejša v zadnjih sedmih letih, vendar so še vedno več kot 3{NBSP}°C nad spodnjim pragom za jurčka ({temp(THR_LO)}).")
@@ -768,7 +768,7 @@ def build_article(H, soil):
     p7.append(JS)
     title = "Tla imajo 7 °C: za jurčka še dovolj toplo, za lisičko ne več"
     assert len(title) <= 60, len(title)
-    desc = "Tla v Rečici imajo 7 °C: dovolj za jurčka in sirovko, premalo za lisičko. Primerjava s šestimi leti, zimske vrste in napoved."
+    desc = "Tla na Rečici imajo 7 °C: dovolj za jurčka in sirovko, premalo za lisičko. Primerjava s šestimi leti, zimske vrste in napoved."
     assert len(desc) <= 160, len(desc)
     sections = [
         {"label": "01 — odgovor", "heading": "Za jurčka je še dovolj toplo, za lisičko ne več", "id": "odgovor", "paragraphs": p1},

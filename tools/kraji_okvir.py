@@ -63,7 +63,7 @@ def vrh_brez(vir, kje):
 def vrh_izmerjen(vir, kje, t, dt):
     """`kje`: »« na strani Rečice, sicer npr. »3 km stran« (piše ga generator)."""
     return _vrh(vir, kje, "izmerjeno", _num(t), "°C",
-                [("izmerjeno v Rečici" + (f", {kje}" if kje else ""), "--s0"), (f"{_dat(dt)} ob {_ura(dt)}", None)])
+                [("izmerjeno na Rečici" + (f", {kje}" if kje else ""), "--s0"), (f"{_dat(dt)} ob {_ura(dt)}", None)])
 
 
 def vrh_model(vir, kje, om, now):
@@ -151,7 +151,7 @@ def ploscice_izmerjene(obs, dez):
     """`dez`: vsota od polnoči (inject_current_weather jo popravi za preizkusni zamik dežemera)."""
     m = obs.get("metric", {})
     n = lambda x, d=1: _num(x, d)  # noqa: E731
-    vir = "izmerjeno v Rečici"
+    vir = "izmerjeno na Rečici"
     mraz = m.get("temp") is not None and m["temp"] <= SNOW_T
     return _plo([
         ok.ploscica("droplets", "--cyan", "Vlaga", n(obs.get("humidity"), 0), "%", f"rosišče {n(m.get('dewpt'))}\u00a0°C, {vir}" if m.get("dewpt") is not None else vir),

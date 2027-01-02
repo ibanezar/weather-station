@@ -519,9 +519,9 @@ def fan_svg(win, ds="p", now=None):
              f'{day_grid(win, X, top, bottom)}<path class="wn-b90" d="{b90}" fill="{C_TEMP}"/>'
              f'<path class="wn-b50" d="{b50}" fill="{C_TEMP}"/>'
              f'<path class="wn-mean" d="{mean}" stroke="{C_TEMP}"/>{obs_el}{ann}')
-    aria = (f"Temperatura v Rečici po urah za {n // 24} dni naprej, napoved WeatherNext 3 s pasovoma 50 in 80 odstotkov "
+    aria = (f"Temperatura na Rečici po urah za {n // 24} dni naprej, napoved WeatherNext 3 s pasovoma 50 in 80 odstotkov "
             "članov." if ds == "f" else
-            f"Temperatura v Rečici po urah, napoved WeatherNext 3 izpred {n // 24} dni s pasovoma 50 in 80 odstotkov članov "
+            f"Temperatura na Rečici po urah, napoved WeatherNext 3 izpred {n // 24} dni s pasovoma 50 in 80 odstotkov članov "
             "in izmerjena temperatura na postaji IREICA1.")
     return chart("fan", n, H, aria, inner, bottom, ds)
 

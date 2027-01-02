@@ -176,8 +176,8 @@ def fig_hours(S):
         y = max(y, prev + 14)
         prev = y
         out.append(f'<text x="{x1 + 6}" y="{y + 4:.1f}" font-size="13" font-weight="600" fill="{c}">{e}{NBSP}m</text>')
-    # padavine v Rečici
-    out.append(f'<text x="{x0}" y="{yp0 - 10}" font-size="13" class="sg-m">padavine v Rečici (mm/h)</text>')
+    # padavine na Rečici
+    out.append(f'<text x="{x0}" y="{yp0 - 10}" font-size="13" class="sg-m">padavine na Rečici (mm/h)</text>')
     out.append(f'<line x1="{x0}" y1="{yp1}" x2="{x1}" y2="{yp1}" class="sg-g" stroke-width="1"/>')
     bw = (x1 - x0) / (n - 1) * 0.78
     for k, i in enumerate(S.win):
@@ -247,7 +247,7 @@ function draw(){
   o+='<text x="'+(x0+w+6)+'" y="'+(y+17)+'" font-size="13" font-weight="600" class="sg-i">'+fmt(c)+'\u00a0cm</text>';}
  o+='</svg>';document.getElementById('sg-chart').innerHTML=o;
  var g=rd.filter(function(r){return r[0]===1400;})[0][2],lo=rd.filter(function(r){return r[0]<=902;}).reduce(function(a,r){return Math.max(a,r[2]);},0);
- document.getElementById('sg-read').textContent='Nastavitev: '+sh()+', gradient '+String(lap).replace('.',',')+'\u00a0°C na 100\u00a0m. Na Golteh pade okoli '+fmt(g)+'\u00a0cm snega, v Rečici in na Črnivcu '+(lo<1?'manj kot 1\u00a0cm':'okoli '+fmt(lo)+'\u00a0cm')+'.';
+ document.getElementById('sg-read').textContent='Nastavitev: '+sh()+', gradient '+String(lap).replace('.',',')+'\u00a0°C na 100\u00a0m. Na Golteh pade okoli '+fmt(g)+'\u00a0cm snega, na Rečici in na Črnivcu '+(lo<1?'manj kot 1\u00a0cm':'okoli '+fmt(lo)+'\u00a0cm')+'.';
  document.getElementById('sg-val').textContent=sh();
 }
 var r=document.getElementById('sg-shift');r.addEventListener('input',function(){shift=parseFloat(r.value);draw();});
@@ -362,14 +362,14 @@ def build_article(S):
     rad_s = rnd(rad * 100)
     lw_h = int(S.time[lw][11:13])
 
-    aria1 = (f"Graf: temperatura zraka od četrtka opoldne do sobote opoldne na štirih nadmorskih višinah in padavine v Rečici. "
-             f"Dež v Rečici preneha v petek okoli {lw_h}. ure pri {temp(lw_t, 0).replace(NBSP, ' ')}; temperatura v dolini pade pod 3 °C šele {below3_day} ob {below3_h}. uri, ko je že suho. "
+    aria1 = (f"Graf: temperatura zraka od četrtka opoldne do sobote opoldne na štirih nadmorskih višinah in padavine na Rečici. "
+             f"Dež na Rečici preneha v petek okoli {lw_h}. ure pri {temp(lw_t, 0).replace(NBSP, ' ')}; temperatura v dolini pade pod 3 °C šele {below3_day} ob {below3_h}. uri, ko je že suho. "
              f"Na 1400 m pade izračunana temperatura pod 0 °C v petek ob {g_h}. uri, ko pada manj kot pol milimetra na uro.")
     f1 = fig("Ohladitev pride, ko dež preneha",
              '<div class="vs-leg">' + "".join(f'<span><i style="background:{c}"></i>{e}{NBSP}m{" (" + n + ")" if n else ""}</span>' for (e, c), n in zip(LINES, ["Rečica", "Črnivec", "Golte", "Smrekovec"]))
              + "</div>" + fig_hours(S).replace("{ARIA}", aria1),
              "Temperatura na višini je izračunana iz napovedi za Rečico s standardnim gradientom (0,65 °C na 100 m), ne izmerjena. Črtkana črta je 0 °C. "
-             "Stolpci kažejo urne padavine v Rečici (366 m).")
+             "Stolpci kažejo urne padavine na Rečici (366 m).")
 
     b = lambda r: ("< 1" if 0 < r < 0.5 else str(rnd(r)))
     aria2 = ("Graf: pričakovana količina novega snega od četrtka opoldne do sobote opoldne po nadmorskih višinah, osnovni izračun in scenarij, "
@@ -383,13 +383,13 @@ def build_article(S):
              "nad 2,5 °C ves dež, vmes sorazmerno. To je izračun, ne napoved debeline snežne odeje.")
 
     tl = tiles([
-        ("0", "cm", f"snega v Rečici do {S.time[-1][8:10].lstrip('0')}. {S.time[-1][5:7].lstrip('0')}. po današnjem izračunu", False),
-        (f"{rain_s}", "mm", "dežja v Rečici v četrtek in petek (Open-Meteo)", False),
+        ("0", "cm", f"snega na Rečici do {S.time[-1][8:10].lstrip('0')}. {S.time[-1][5:7].lstrip('0')}. po današnjem izračunu", False),
+        (f"{rain_s}", "mm", "dežja na Rečici v četrtek in petek (Open-Meteo)", False),
         (num(sob["tmin"], 0).replace("-", "–"), "°C", f"najnižja temperatura v soboto zjutraj po modelu MTR; zmrzal z verjetnostjo {ph} %", False),
         (f"{gg_s}", "%", "možnost merljivega snega v petek v Gornjem Gradu (428 m) po poskusnem modelu MTR sneg", False),
     ])
 
-    lead = (f"Sneg v dolini ta teden ne bo padal. Ohladitev pride v petek zvečer, ko bo dež že ponehal, v Rečici pa bo do tedaj padlo okoli {rain_s} mm. "
+    lead = (f"Sneg v dolini ta teden ne bo padal. Ohladitev pride v petek zvečer, ko bo dež že ponehal, na Rečici pa bo do tedaj padlo okoli {rain_s} mm. "
             f"Nad približno 1200 m je ob koncu padavin sneg možen, po osnovnem izračunu na Golteh okoli {rnd(golte_b)} cm, na Črnivcu (902 m) pa ga ne pričakujem.")
 
     p1 = [
@@ -403,7 +403,7 @@ def build_article(S):
         "<strong>en sam izračun</strong> in ne verjetnost; odstotkov iz ponedeljka ne obnavljam.",
     ]
     p2 = [
-        f"Dež v Rečici se okrepi v četrtek popoldne in zvečer, glavnina pade v noči na petek. Do petka okoli {lw_h}. ure ga po izračunu pade skupaj okoli {rain_s} mm "
+        f"Dež na Rečici se okrepi v četrtek popoldne in zvečer, glavnina pade v noči na petek. Do petka okoli {lw_h}. ure ga po izračunu pade skupaj okoli {rain_s} mm "
         f"(v četrtek {rnd(rain12)} mm, v petek {rnd(rain13)} mm). Zadnje padavine so v dolini ob {lw_h}. uri pri {temp(lw_t, 0)}.",
         f1,
         f"Temperatura v dolini pade pod 3 °C šele {below3_day} ob {below3_h}. uri, ko je že suho. Na 1400 m (Golte) izračun doseže 0 °C v petek ob {g_h}. uri; takrat pada "
@@ -429,7 +429,7 @@ def build_article(S):
     ]
     p5 = [
         f"Nedelja bo po izračunu suha in hladna (zjutraj okoli {temp(t_sun_valley, 0)} v dolini). V ponedeljek, torek in sredo je v napovedi spet dež pri {num(wn_tmax[0], 0)} do {num(wn_tmax[1], 0)} °C v dolini; "
-        f"do vključno {last_day[8:]}. {last_day[5:7].lstrip("0")}. izračun v Rečici in na Črnivcu ne kaže snega. Na Smrekovcu (1577 m) je ob dežju v dolini temperatura še vedno blizu 0 do 2 °C, zato je tam občasno mokro sneženje možno; napoved za te dni je bolj negotova, zato jo spremljajte na " + a("/zima/snezna-karta/", "snežni karti") + " in pri ARSO.",
+        f"do vključno {last_day[8:]}. {last_day[5:7].lstrip("0")}. izračun na Rečici in na Črnivcu ne kaže snega. Na Smrekovcu (1577 m) je ob dežju v dolini temperatura še vedno blizu 0 do 2 °C, zato je tam občasno mokro sneženje možno; napoved za te dni je bolj negotova, zato jo spremljajte na " + a("/zima/snezna-karta/", "snežni karti") + " in pri ARSO.",
     ]
     omej = [
         "<ul>"
@@ -451,7 +451,7 @@ def build_article(S):
 
     title = "Sneg ta teden: v dolini ne, na višinah nekaj centimetrov"
     assert len(title) <= 60, len(title)
-    desc = (f"V Rečici bo do petka padlo okoli {rain_s} mm dežja, ohladitev pa pride po koncu padavin. Koliko snega lahko pade na Golteh, Črnivcu in Smrekovcu.")
+    desc = (f"Na Rečici bo do petka padlo okoli {rain_s} mm dežja, ohladitev pa pride po koncu padavin. Koliko snega lahko pade na Golteh, Črnivcu in Smrekovcu.")
     assert len(desc) <= 160, len(desc)
     sections = [
         {"label": "01 — odgovor", "heading": "V dolini ne, na višinah odloča hladnost zraka", "id": "odgovor", "paragraphs": p1},

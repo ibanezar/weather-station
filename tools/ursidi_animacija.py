@@ -223,7 +223,7 @@ def build_data():
          "sub": [f"Radiant je {nf(wd['ra'], 0)}° visoko, luna pa le {nf(wd['moon'], 0)}°.", f"Astronomska zora se začne ob {dawn}."],
          "result": [f"Ob idealnem nebu brez lune bi jih bilo okoli {nf(wd['rate'], 0)} na uro,", "luna pa je že nizko nad obzorjem."]},
         {"a": sc["hill"][0], "b": sc["hill"][1], "sw0": 31.8, "sw1": 36.4, "head": f"Ob {clock(hill_min)}: luna za hribom",
-         "sub": [f"V Rečici hrib zakrije luno okoli {clock(hill_min)}.", f"Do astronomske zore ob {dawn} ostane", f"{dur(gap)} temnega neba brez lune."],
+         "sub": [f"Na Rečici hrib zakrije luno okoli {clock(hill_min)}.", f"Do astronomske zore ob {dawn} ostane", f"{dur(gap)} temnega neba brez lune."],
          "result": []},
         {"a": sc["sum"][0], "b": sc["sum"][1], "sw0": None, "sw1": None, "head": "Na kratko", "sub": [], "result": []},
     ]
@@ -231,13 +231,13 @@ def build_data():
         ["23.00", ["22. 12.: vrh po IMO", "(22 h UT; čas vrha je negotov)."]],
         [f"{k_pct}{NB}%", ["Osvetljenost lune. Nad ravnim", f"obzorjem zaide ob {moon_set}."]],
         [f"{nf(ra_start, 0)}° → {nf(ra_hi, 0)}°", [f"Višina radianta od {clock(0)} do {END}.", "Opazujte proti severu."]],
-        [dur(gap), ["Temno nebo brez lune v Rečici.", "Na ravnem obzorju: " + dur(dark_nomoon) + "."]],
+        [dur(gap), ["Temno nebo brez lune na Rečici.", "Na ravnem obzorju: " + dur(dark_nomoon) + "."]],
     ]
     steps = [
         f"Po podatkih IMO bodo Ursidi dosegli vrhunec 22. decembra ob 22.00 UT, to je ob 23.00 po našem času. ZHR je {ZHR}. Radiant je v ozvezdju Malega voza, blizu zvezde Kochab, in se ne spusti pod obzorje.",
         f"Radiant se v noči z 22. na 23. december dvigne s {nf(ra_start, 0)}° ob 18.00 na {nf(ra_hi, 0)}° ob {END}. Ob idealnem nebu bi lahko ob 23.00 videli okoli {nf(wp['rate'], 0)} utrinkov na uro, ob 5.00 pa okoli {nf(wd['rate'], 0)}.",
         f"Luna bo {k_pct}-odstotno osvetljena. Ob 23.00 bo {nf(wp['moon'], 0)}° visoko, ob 5.00 pa le še {nf(wd['moon'], 0)}°. Nad ravnim obzorjem bo zašla ob {moon_set}. Astronomska noč se konča ob {dawn}, zato na območjih z ravnim obzorjem temnega neba brez lune ne bo ({dur(dark_nomoon)}).",
-        f"V Rečici luno okoli {clock(hill_min)} zakrije hrib. Astronomska noč se konča ob {dawn}, zato bo po izračunu na voljo približno {dur(gap)} temnega neba brez lune.",
+        f"Na Rečici luno okoli {clock(hill_min)} zakrije hrib. Astronomska noč se konča ob {dawn}, zato bo po izračunu na voljo približno {dur(gap)} temnega neba brez lune.",
     ]
     return {
         "total": TOTAL, "azHalf": AZ_HALF, "altMax": ALT_MAX, "span": SPAN_MIN, "step": STEP_MIN,

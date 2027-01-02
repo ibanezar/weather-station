@@ -99,7 +99,7 @@ def build_article():
     rec, luc, sol = D["places"]
     rows = {r["n"]: r for r in D["rows"]}
     cal = sa.dur(D["flatMin"])
-    # sonce opoldne: 21. 12. in 21. 6. v Rečici
+    # sonce opoldne: 21. 12. in 21. 6. na Rečici
     p_rec = by["recica"]
     el_dec = sh.day_profile(p_rec["lat"], p_rec["lon"], p_rec["horizon"], sa.DATE)["noon_elev"]
     el_jun = sh.day_profile(p_rec["lat"], p_rec["lon"], p_rec["horizon"], datetime.date(sa.DATE.year, 6, 21))["noon_elev"]
@@ -125,15 +125,15 @@ def build_article():
     assert mj["n"] >= 15 and mv["n"] >= 15 and mj["mediana_min"] > 30 and mv["mediana_min"] < -30, pv   # »se ne ujema« mora držati
     pv_dates = f'{pv["generated"][8:10].lstrip("0")}. {pv["generated"][5:7].lstrip("0")}. {pv["generated"][:4]}'
 
-    lead = (f"Po koledarju ima 21. december {cal} sonca. V Rečici ga je po mojem izračunu ob jasnem nebu {sa.dur(rec['min'])}, v Lučah {sa.dur(luc['min'])}, "
+    lead = (f"Po koledarju ima 21. december {cal} sonca. Na Rečici ga je po mojem izračunu ob jasnem nebu {sa.dur(rec['min'])}, v Lučah {sa.dur(luc['min'])}, "
             "v Solčavi pa nič – tam je južni greben višji od sonca. Koledar namreč predpostavlja ravno obzorje, dolina pa ga nima.")
 
     p1 = [
         "Kratek odgovor: koledarski vzhod in zahod veljata za ravno obzorje, v Zgornji Savinjski dolini pa sonce ob vzhodu in zahodu zakrivajo hribi. "
-        f"Na najkrajši dan v letu je to še posebej opazno, saj je sonce opoldne v Rečici le {sa.nf(el_dec, 0)}° nad obzorjem (21. junija pa {sa.nf(el_jun, 0)}°).",
+        f"Na najkrajši dan v letu je to še posebej opazno, saj je sonce opoldne na Rečici le {sa.nf(el_dec, 0)}° nad obzorjem (21. junija pa {sa.nf(el_jun, 0)}°).",
         f"Tabela prikazuje izračun za sedem krajev: čas prvega in zadnjega žarka, skupno trajanje sončnega obsevanja ter razpon, če bi bilo obzorje {sa.nf(sa.OFFSET_DEG)}° nižje ali višje od izračunanega.",
         table(D),
-        f"Najbolje jo odnese dno doline: v Rečici je sonca {sa.dur(rec['min'])}, kar je {sa.dur(diff)} manj kot po koledarju. "
+        f"Najbolje jo odnese dno doline: na Rečici je sonca {sa.dur(rec['min'])}, kar je {sa.dur(diff)} manj kot po koledarju. "
         f"V Gornjem Gradu po izračunu posije v dveh ločenih obdobjih. Razpon je tam zelo velik (od {sa.dur(gg['lo'])} do {sa.dur(gg['hi'])}), zato je ta ocena najmanj zanesljiva.",
     ]
 
@@ -144,7 +144,7 @@ def build_article():
     ]
 
     p3 = [
-        f"Pozimi je sonce nizko, zato ga lahko zakrije že razmeroma nizek hrib. Obzorje v Rečici je v različnih smereh med vzhodom in zahodom visoko od {sa.nf(hmin, 0)}° do {sa.nf(hmax, 0)}°, "
+        f"Pozimi je sonce nizko, zato ga lahko zakrije že razmeroma nizek hrib. Obzorje na Rečici je v različnih smereh med vzhodom in zahodom visoko od {sa.nf(hmin, 0)}° do {sa.nf(hmax, 0)}°, "
         f"sonce pa 21. decembra opoldne doseže le {sa.nf(el_dec, 0)}° višine.",
         "Obzorje sem izračunal iz digitalnega modela površja Copernicus DEM (ločljivost 30 m). Model vključuje teren in gozd. Najbližjih 150 m žarka sem izpustil, "
         "da hiše in bližnja drevesa ne bi zakrila celotnega pogleda. Zato je pri vsaki številki naveden razpon. Gre za mojo oceno občutljivosti, ne za statistični interval.",
@@ -184,14 +184,14 @@ def build_article():
         'Za prepis ali vdelavo grafov in izračunov se predhodno dogovorite z avtorjem.</p>',
     ]
 
-    title = f"Najkrajši dan: v Rečici {sa.dur(rec['min'])} sonca, v Solčavi nič".replace(NBSP, " ")
+    title = f"Najkrajši dan: na Rečici {sa.dur(rec['min'])} sonca, v Solčavi nič".replace(NBSP, " ")
     assert len(title) <= 60, (len(title), title)
-    desc = (f"Koledar pravi {cal} sonca, dolina ga dobi manj: v Rečici {sa.dur(rec['min'])}, v Lučah {sa.dur(luc['min'])}, v Solčavi nič. "
+    desc = (f"Koledar pravi {cal} sonca, dolina ga dobi manj: na Rečici {sa.dur(rec['min'])}, v Lučah {sa.dur(luc['min'])}, v Solčavi nič. "
             "Izračun za jasno nebo in animacija.").replace(NBSP, " ")
     assert len(desc) <= 160, (len(desc), desc)
 
     sections = [
-        {"label": "01 — odgovor", "heading": f"V Rečici {sa.dur(rec['min'])} sonca, v Solčavi nič", "id": "odgovor", "paragraphs": p1},
+        {"label": "01 — odgovor", "heading": f"Na Rečici {sa.dur(rec['min'])} sonca, v Solčavi nič", "id": "odgovor", "paragraphs": p1},
         {"label": "02 — animacija", "heading": "Kako hribi zakrijejo sonce: 44 sekund", "id": "animacija", "paragraphs": p2},
         {"label": "03 — vzrok", "heading": "Zakaj ga zakrije že nizek hrib", "id": "vzrok", "paragraphs": p3},
         {"label": "04 — Solčava", "heading": f"V Solčavi sonca ni {sa.dni(run[2])}", "id": "solcava", "paragraphs": p4},

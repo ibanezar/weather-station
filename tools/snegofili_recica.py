@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ročna meritev snega v Rečici ob Savinji za /snegofili/ (data/snegofili-recica.json).
+"""Ročna meritev snega na Rečici ob Savinji za /snegofili/ (data/snegofili-recica.json).
 
 Postaja IREICA1 snega ne meri; višino snežne odeje izmeri lastnik postaje ročno. Skript doda meritev in jo zapiše z
 UTC časom (stran ga prikaže po lokalnem času). Brez izmišljenih vrednosti: brez vnosa na strani ni ploščice.

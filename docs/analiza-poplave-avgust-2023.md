@@ -50,7 +50,7 @@ pred septembrom 2022 (292,9 mm) in julijem 2023 (290,7 mm).
 ### Zunanje kontrole
 
 * **Okoliške postaje, avgust 2023:** Luče 358,5 mm, Gornji Grad 383,5 mm
-  (Meteoinfo Slovenija). 352,8 mm v Rečici se ujema.
+  (Meteoinfo Slovenija). 352,8 mm na Rečici se ujema.
 * **ARSO** za Savinjo navaja 156 mm povprečja porečja za 4.–6. avgust, z
   opozorilom, da je v zgornjem delu porečja padlo »dvakrat toliko ali še več«.
 * **ERA5 (Open-Meteo archive)** za to lokacijo da le 106 mm za 3.–6. avgust —
@@ -97,7 +97,7 @@ dneh okoli ujme je 25,6 km/h (2. avgusta), tlak je ostal med približno 1004 in
 | Pasja ravan | 213 mm | 9 h 30 min | 4. 8., 5.35 | > 100 let | najbolj izjemna v državi |
 
 V Zgornji Savinjski dolini uradna mreža tiste noči **ni imela popolnih
-podatkov**. 257,0 mm z dežemera v Rečici je zato eden redkih nepretrganih
+podatkov**. 257,0 mm z dežemera na Rečici je zato eden redkih nepretrganih
 seštevkov s tega območja.
 
 ---

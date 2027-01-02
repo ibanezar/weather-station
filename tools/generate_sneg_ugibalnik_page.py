@@ -62,7 +62,7 @@ def faq():
     return [
         ("Kaj šteje za prvi sneg?",
          "Dan, ko ARSO postaja Gornji Grad (428 m, okoli 9 km od Rečice) prvič v sezoni, ki se začne 1. oktobra, izmeri višino snežne odeje vsaj 1 cm. "
-         "To je isti pogoj kot na strani Novosti. Šteje višina odeje, ne novo zapadli sneg. Postaja IREICA1 v Rečici snega ne meri, zato je merilo ARSO."),
+         "To je isti pogoj kot na strani Novosti. Šteje višina odeje, ne novo zapadli sneg. Postaja IREICA1 na Rečici snega ne meri, zato je merilo ARSO."),
         ("Kako se določi zmagovalec?",
          "Zmaga ugib z najmanjšo razliko v dneh od dejanskega datuma. Pri izenačenju zmaga prej oddan ugib. "
          "Ugibi, oddani po prvem snegu, se ne štejejo. Ugibalnik je zabava, brez nagrad."),
@@ -117,7 +117,7 @@ def build_body(clim, js_ver):
       <div id="ug-msg" aria-live="polite" style="min-height:1.4em;font-size:.9rem;margin-top:.4rem"></div>
   </div>
   <p class="archive-intro">Izberite datum, ko bo na ARSO postaji Gornji Grad (428 m) prvič ležal vsaj 1 cm snega. Zmaga ugib, ki je najbližje.
-  Merilo je ARSO, ne postaja v Rečici, ker ta snega ne meri. Za napoved poglejte <a href="/zima/snezna-karta/">snežno karto</a>
+  Merilo je ARSO, ne postaja na Rečici, ker ta snega ne meri. Za napoved poglejte <a href="/zima/snezna-karta/">snežno karto</a>
   in <a href="/zima/">zimske strani</a>. Še en ugibalnik: <a href="/ugibalnik-zmrzal/">kdaj bo prva zmrzal</a>.</p>
     <h2>Kaj ugibajo drugi</h2>
     <div id="ug-stat" aria-live="polite"><p class="archive-intro">Nalagam …</p></div>

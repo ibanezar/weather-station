@@ -288,7 +288,7 @@ def build_body():
     related = ('  <p class="muted-note">Sorodno: <a href="/tocnost-napovedi/">Točnost napovedi (semafor)</a> · '
                '<a href="/test-napovedi/">Test napovedi: pet virov proti postaji</a> · '
                '<a href="/trendi/">Trendi</a> · <a href="/primerjava-modelov/">Primerjava modelov</a> · '
-               '<a href="/vreme-recica-ob-savinji/">Vreme v Rečici</a></p>')
+               '<a href="/vreme-recica-ob-savinji/">Vreme na Rečici</a></p>')
     return (
         '  <h1>MTR: kako nastaja napovedni model za Rečico</h1>\n'
         f'  <p class="muted-note">Posodobljeno: 3. 11. 2026. Model: model/recica-mos.json. Postaja: IREICA1.</p>\n'

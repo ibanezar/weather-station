@@ -125,7 +125,7 @@ def build_data(cache):
     rain_days = ev["days"]  # 8., 9., 10. 10.
     d1, d3 = rain_days[0], rain_days[-1]
 
-    # dnevne padavine modela v Rečici (isti klic Open-Meteo kot indeks)
+    # dnevne padavine modela na Rečici (isti klic Open-Meteo kot indeks)
     raw = {s["name"]: l for s, l in zip(spots, locs)}
     hd = raw[home["name"]]["daily"]
     hrain = dict(zip(hd["time"], hd["precipitation_sum"]))
@@ -139,7 +139,7 @@ def build_data(cache):
     EXCL.clear()
     EXCL.update(i for i, m in meta.items() if tuple(m["lag_days"]) != modes[m["ecology"]])
 
-    # skupine: zamik, vrhovi v Rečici
+    # skupine: zamik, vrhovi na Rečici
     eco = {}
     for e in ECO_ORDER:
         sp_ids = [i for i, m in meta.items() if m["ecology"] == e and i not in EXCL]
@@ -476,7 +476,7 @@ def build_article(D):
          f"(<a href=\"/blog/trije-vali-gob-po-dezju-0911.html\" style=\"color:var(--blue)\">več v septembrskem članku</a>). "
          f"Če štejemo od prvega do zadnjega dne dežja ({rr}), so okna taka; črte kažejo, kaj za isti čas napove model."),
         figure("gp-fig1", "", "Premaknite kazalec po času ali uporabite ← → (PageUp/PageDown: teden dni). Črte kažejo povprečni indeks "
-                              "skupine v Rečici po modelu, pasovi spodaj okno, v katerem pričakujemo trosnjake, siv pas dneve dežja."),
+                              "skupine na Rečici po modelu, pasovi spodaj okno, v katerem pričakujemo trosnjake, siv pas dneve dežja."),
         details("Okna v tabeli", table(["Skupina", "Primeri", "Zamik", "Okno"], rows)),
         ('<div class="callout"><h3>Dopolnitev, 9. oktobra: lisička</h3>'
          '<p>V prvotni različici je bila lisička med mikoriznimi vrstami z zamikom 8–16 dni. Bralec je pripomnil, da lisičke niso tako '
@@ -485,12 +485,12 @@ def build_article(D):
          f'<strong>{lis["lag"][0] if lis else 4}–{lis["lag"][1] if lis else 14} dni</strong>, okno {lis_win} Pri marelah ni bilo tako: '
          'opažanja so pogostejša šele 13–16 dni po dežju, torej niso »takoj«. Jurčka nisem spreminjal: njegova mediana je 10 dni, '
          'kar se ujema z 8–16. Preizkus je ocena iz opažanj, ne meritev prvega trosnjaka, zato je tudi to okno ocena.</p></div>') if lis else "",
-        (f"V Rečici je povprečni indeks razkrojevalk najvišji {short(kuk['peak_date'])} ({kuk['peak_mean']} %), lesnih vrst "
+        (f"Na Rečici je povprečni indeks razkrojevalk najvišji {short(kuk['peak_date'])} ({kuk['peak_mean']} %), lesnih vrst "
          f"{short(les['peak_date'])} ({les['peak_mean']} %), najboljša posamezna vrsta pa je "
          f"{les['best_name'].split(' (')[0].lower()} s {les['best']} % ({short(les['best_date'])}). Pri mikoriznih vrstah povprečje skupine "
          f"ne preseže {mik['peak_mean']} %, ker je njihovo okno <strong>zunaj sedemdnevnega horizonta modela</strong>; ta bo začetek okna "
          f"dosegel okoli {short(add_days(mik['win'][0], -6))} V prvih dneh po dežju torej ne iščite jurčkov: prve pridejo gobe na lesu "
-         f"in na stelji." + (f" Lisička je izjema: njeno okno {lis_win} je že v horizontu modela in njen indeks v Rečici doseže "
+         f"in na stelji." + (f" Lisička je izjema: njeno okno {lis_win} je že v horizontu modela in njen indeks na Rečici doseže "
                               f"{lis['peak']} % ({short(lis['peak_date'])})." if lis else "")),
     ]
 

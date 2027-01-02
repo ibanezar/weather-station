@@ -58,7 +58,7 @@ def main():
     # naslov
     d.text((PAD, 400), "Sneg v dolini?", font=font(B, 92), fill=WHITE)
     d.text((PAD, 508), "Ne. Višine: odvisno.", font=font(B, 92), fill=ICE)
-    sub = ["Ohladitev pride, ko dež že preneha.", f"V Rečici do petka okoli {post.rnd(rain)} mm dežja."]
+    sub = ["Ohladitev pride, ko dež že preneha.", f"Na Rečici do petka okoli {post.rnd(rain)} mm dežja."]
     for i, t in enumerate(sub):
         d.text((PAD, 650 + i * 44), t, font=font(R, 32), fill=MUTED)
 
@@ -85,7 +85,7 @@ def main():
     d.text((PAD + 36, y1 - 40), "Višine so preračunane iz Rečice; model ne pozna pobočij.", font=font(R, 24), fill=DIM)
 
     # tri številke
-    stats = [("0 cm", "snega v Rečici\nin na Črnivcu"), (f"{post.num(sob['tmin'], 0).replace('-', '–')} °C", "sobota zjutraj\n(model MTR)"),
+    stats = [("0 cm", "snega na Rečici\nin na Črnivcu"), (f"{post.num(sob['tmin'], 0).replace('-', '–')} °C", "sobota zjutraj\n(model MTR)"),
              (f"{post.rnd(sob['p_frost'] * 100)} %", "verjetnost\nzmrzali")]
     cw = (W - 2 * PAD - 2 * 24) // 3
     for i, (big, small) in enumerate(stats):

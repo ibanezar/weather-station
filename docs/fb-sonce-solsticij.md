@@ -7,7 +7,7 @@ Gradivo (vse nastane iz istega izračuna kot članek, `python3 tools/sonce_anima
 | `img/blog/sonce-v-dolini-najkrajsi-dan-1221/razlaga.mp4` | feed 1080×1350 (4:5), 44 s, brez zvoka | koledar, Rečica, Luče, Solčava, povzetek za sedem krajev |
 | `img/blog/sonce-v-dolini-najkrajsi-dan-1221/razlaga-zgodba.mp4` | zgodba 1080×1920 (9:16), 44 s, brez zvoka | isto |
 | `og/sonce-v-dolini-najkrajsi-dan-1221.jpg` | OG 1200×630 | slika za link objavo (se potegne sama) |
-| `og/sonce-v-dolini-najkrajsi-dan-1221-kartica-1.jpg` | 1080×1350 | **7 h 16 min** sonca v Rečici proti koledarju (8 h 36 min), ure sonca za sedem krajev |
+| `og/sonce-v-dolini-najkrajsi-dan-1221-kartica-1.jpg` | 1080×1350 | **7 h 16 min** sonca na Rečici proti koledarju (8 h 36 min), ure sonca za sedem krajev |
 | `og/sonce-v-dolini-najkrajsi-dan-1221-kartica-2.jpg` | 1080×1350 | **8.13–15.29**: prvi in zadnji žarek po krajih na časovni osi (Gornji Grad: dva odseka) |
 | `og/sonce-v-dolini-najkrajsi-dan-1221-kartica-3.jpg` | 1080×1350 | **60 dni** brez sonca v Solčavi (22. 11.–20. 1.): sonce opoldne 20°, greben 27° |
 
@@ -23,7 +23,7 @@ in po pregledu `social-repost.yml` (slug `sonce-v-dolini-najkrajsi-dan-1221`). O
 
 ## Objava 1: besedilo za FB (link objava)
 
-☀️ Najkrajši dan v letu ima po koledarju 8 h 36 min sonca. V Rečici ga je po mojem izračunu 7 h 16 min, v Lučah 3 h 44 min, v Solčavi pa nič.
+☀️ Najkrajši dan v letu ima po koledarju 8 h 36 min sonca. Na Rečici ga je po mojem izračunu 7 h 16 min, v Lučah 3 h 44 min, v Solčavi pa nič.
 
 Vzrok niso oblaki, ampak hribi. Sonce je opoldne le 20° nad obzorjem, greben na jugu nad Solčavo pa seže 27° visoko. Obdobje brez sonca traja po izračunu 60 dni, od 22. 11. do 20. 1.
 
@@ -41,7 +41,7 @@ Vrstni red: kartica 1, 2, 3.
 
 ☀️ Najkrajši dan v letu: koledar obljublja 8 h 36 min sonca, dolina da manj.
 
-1️⃣ V Rečici je sonca po izračunu 7 h 16 min.
+1️⃣ Na Rečici je sonca po izračunu 7 h 16 min.
 2️⃣ V Lučah posije le od 9.50 do 13.34, v Gornjem Gradu v dveh odsekih.
 3️⃣ V Solčavi je greben na jugu višji od sonca 60 dni, od 22. 11. do 20. 1.
 
@@ -61,7 +61,7 @@ Nadomestno besedilo (alt) za kartice:
 
 ## Objava 3: video (feed ali zgodba), podpis
 
-☀️ 21. december: 8 h 36 min sonca po koledarju. V Rečici 7 h 16 min, v Lučah 3 h 44 min, v Solčavi nič.
+☀️ 21. december: 8 h 36 min sonca po koledarju. Na Rečici 7 h 16 min, v Lučah 3 h 44 min, v Solčavi nič.
 
 Kje pri vas sonce izgine za hribom? Izračun za sedem krajev: meteorec.si/sonce-v-dolini/
 

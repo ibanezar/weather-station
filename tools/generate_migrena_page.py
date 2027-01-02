@@ -402,7 +402,7 @@ def sections(cfg, c, days, today):
   <p class="dv-status" id="mig-count">Dnevnik je prazen.</p>
   <div class="table-scroll" tabindex="0"><table class="stats" id="mig-table" hidden><thead><tr><th>Datum</th><th>Jakost</th><th>Avra</th><th>Opomba</th><th></th></tr></thead><tbody id="mig-tbody"></tbody></table></div></div>
   <h2>Ali se moji napadi ujemajo z vremenom?</h2>
-  <p class="archive-intro">Primerjava vaših napadov z dnevi brez napada po meritvah postaje IREICA1 v Rečici ob Savinji: sprememba in višina tlaka, temperatura, vlaga, sunki, padavine, sonce. Če živite drugje, so podatki le približek vašega vremena.</p>
+  <p class="archive-intro">Primerjava vaših napadov z dnevi brez napada po meritvah postaje IREICA1 na Rečici ob Savinji: sprememba in višina tlaka, temperatura, vlaga, sunki, padavine, sonce. Če živite drugje, so podatki le približek vašega vremena.</p>
   <div class="dv-actions"><button type="button" class="dv-btn dv-btn-p" id="mig-analyze" disabled>Primerjaj moje napade z vremenom</button></div>
   <div id="mig-result" aria-live="polite"></div>'''
     red = ('  <div class="dv-red"><strong>Kdaj nujno k zdravniku (112):</strong> nenaden, izredno hud glavobol (»najhujši v življenju«), '
@@ -453,7 +453,7 @@ CFG = {
     "method_intro": "Ocena sešteje točke osmih vremenskih dejavnikov (0–3 na dejavnik, manj je bolje; skupaj največ 24). Raven: do 1 točke nizko, 2–4 zmerno, 5–7 povišano, 8 ali več visoko; izrazit dejavnik (3 točke) da vsaj »povišano«. To je informativni model brez klinične veljave; vsak ima svoje sprožilce, zato jih v razdelku »Moji sprožilci« lahko utežite.",
     "limits": ["<strong>Migrena ima veliko sprožilcev, ki niso vreme:</strong> spanje, stres, obroki, alkohol, hormoni in drugo. Ocena zajema samo vreme.",
                "<strong>Dokazi o vremenu so mešani:</strong> del ljudi vremenske vzorce res zazna, pri drugih povezave ni. Zato je pomemben dnevnik, ne splošna ocena.",
-               "<strong>Analiza dnevnika</strong> primerja vaše napade z meritvami postaje v Rečici; majhen vzorec in lega postaje omejujeta zaključke."],
+               "<strong>Analiza dnevnika</strong> primerja vaše napade z meritvami postaje na Rečici; majhen vzorec in lega postaje omejujeta zaključke."],
     "intro_q": "Ali vreme sproži migreno?",
     "intro_a": "Veliko ljudi z migreno poroča o sprožilcih, kot so hiter padec zračnega tlaka, nevihte, vročina in močna svetloba; raziskave so mešane in je zelo osebno. Zato stran poleg napovedi ponuja dnevnik, ki pokaže vaš lasten vzorec.",
     "disclaimer_lead": "To ni zdravniški nasvet.",
@@ -462,7 +462,7 @@ CFG = {
         ("Ali res padec zračnega tlaka sproži migreno?", "Pri nekaterih ljudeh da, pri drugih ne; raziskave so mešane. Stran zato pokaže padce tlaka na grafu in vam v dnevniku omogoči preveriti, ali se ujemajo z vašimi napadi."),
         ("Ali dnevnik napadov gre na strežnik?", "Ne. Dnevnik je samo v vašem brskalniku (localStorage) in ga stran ne pošilja nikamor. Če izbrišete podatke brskalnika, ga izgubite, zato ga izvozite v CSV."),
         ("Kako zanesljiva je analiza mojih napadov?", "Je opis vašega vzorca, ne dokaz. S peščico napadov so razlike lahko naključne; stran označi samo razlike, ki so večje od naključnega nihanja, in pri manj kot 5 napadih sklepov ne trdi."),
-        ("Katere podatke uporablja analiza?", "Zunanje meritve postaje IREICA1 v Rečici ob Savinji (tlak, temperatura, vlaga, vetrni sunki, padavine, sonce). Če živite drugje, je vreme pri vas lahko drugačno."),
+        ("Katere podatke uporablja analiza?", "Zunanje meritve postaje IREICA1 na Rečici ob Savinji (tlak, temperatura, vlaga, vetrni sunki, padavine, sonce). Če živite drugje, je vreme pri vas lahko drugačno."),
         ("Kdaj moram takoj k zdravniku?", "Ob nenadnem izredno hudem glavobolu, ob oslabelosti, motnjah govora ali vida, zmedenosti, krčih, vročini s togim tilnikom ali po poškodbi glave pokličite 112. Ob bistveni spremembi običajnih napadov se posvetujte z zdravnikom."),
     ],
     "links": [("/biovreme/", "Biovreme →"), ("/vreme-recica-ob-savinji/", "Vreme Rečica ob Savinji →"),

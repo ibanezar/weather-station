@@ -134,7 +134,7 @@ MAIN = """<main>
     <h2>Naslednjih 24 ur na kratko: Rečica ob Savinji</h2>
     <p>@KRATKO@</p>
     <h2>Kaj gledate</h2>
-    <p><span id="zr-view">Pogled čez Rečico ob Savinji proti severozahodu.</span> Oblika hribov je resnična, <strong>višine so poudarjene 1,5-krat</strong>. Izmerjena je samo polna svetla točka na dnu, in to v dveh krajih: temperatura zunanjega zraka v Rečici (postaja IREICA1) in v Gornjem Gradu (cestna postaja DRSI). Drugod je točka votla in kaže model. Barve pobočij so <strong>model</strong> (Open-Meteo): temperatura pri tleh in na treh višinah v prostem zraku, vmes je prehod enakomeren. Tik ob pobočju je lahko drugače.</p>
+    <p><span id="zr-view">Pogled čez Rečico ob Savinji proti severozahodu.</span> Oblika hribov je resnična, <strong>višine so poudarjene 1,5-krat</strong>. Izmerjena je samo polna svetla točka na dnu, in to v dveh krajih: temperatura zunanjega zraka na Rečici (postaja IREICA1) in v Gornjem Gradu (cestna postaja DRSI). Drugod je točka votla in kaže model. Barve pobočij so <strong>model</strong> (Open-Meteo): temperatura pri tleh in na treh višinah v prostem zraku, vmes je prehod enakomeren. Tik ob pobočju je lahko drugače.</p>
     <p id="zr-rules"></p>
     <p>Ničta izoterma je višina, nad katero je po modelu pod lediščem. Ko so napovedane padavine, je namesto nje narisana <a href="/zima/meja-snezenja/">meja sneženja</a>.</p>
     <p class="src">Relief: Copernicus GLO-30 DEM, © DLR e.V. 2010–2014 in © Airbus Defence and Space GmbH 2014–2018. Napoved: Open-Meteo. Meritvi v Gornjem Gradu in na Črnivcu: DRSI. To ni uradna napoved.</p>

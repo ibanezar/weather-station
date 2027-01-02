@@ -1,13 +1,13 @@
-Najkrajši dan: v Rečici 7 h 16 min sonca, v Solčavi nič
+Najkrajši dan: na Rečici 7 h 16 min sonca, v Solčavi nič
 
-META OPIS: Koledar pravi 8 h 36 min sonca, dolina ga dobi manj: v Rečici 7 h 16 min, v Lučah 3 h 44 min, v Solčavi nič. Izračun za jasno nebo in animacija.
+META OPIS: Koledar pravi 8 h 36 min sonca, dolina ga dobi manj: na Rečici 7 h 16 min, v Lučah 3 h 44 min, v Solčavi nič. Izračun za jasno nebo in animacija.
 
 UVOD
-Po koledarju ima 21. december 8 h 36 min sonca. V Rečici ga je po mojem izračunu ob jasnem nebu 7 h 16 min, v Lučah 3 h 44 min, v Solčavi pa nič – tam je južni greben višji od sonca. Koledar namreč predpostavlja ravno obzorje, dolina pa ga nima.
+Po koledarju ima 21. december 8 h 36 min sonca. Na Rečici ga je po mojem izračunu ob jasnem nebu 7 h 16 min, v Lučah 3 h 44 min, v Solčavi pa nič – tam je južni greben višji od sonca. Koledar namreč predpostavlja ravno obzorje, dolina pa ga nima.
 
-01 — ODGOVOR -- V Rečici 7 h 16 min sonca, v Solčavi nič
+01 — ODGOVOR -- Na Rečici 7 h 16 min sonca, v Solčavi nič
 
-Kratek odgovor: koledarski vzhod in zahod veljata za ravno obzorje, v Zgornji Savinjski dolini pa sonce ob vzhodu in zahodu zakrivajo hribi. Na najkrajši dan v letu je to še posebej opazno, saj je sonce opoldne v Rečici le 20° nad obzorjem (21. junija pa 67°).
+Kratek odgovor: koledarski vzhod in zahod veljata za ravno obzorje, v Zgornji Savinjski dolini pa sonce ob vzhodu in zahodu zakrivajo hribi. Na najkrajši dan v letu je to še posebej opazno, saj je sonce opoldne na Rečici le 20° nad obzorjem (21. junija pa 67°).
 
 Tabela prikazuje izračun za sedem krajev: čas prvega in zadnjega žarka, skupno trajanje sončnega obsevanja ter razpon, če bi bilo obzorje 1,5° nižje ali višje od izračunanega.
 
@@ -30,7 +30,7 @@ Solčava 644 m | sonce ne preseže grebena | 0 min | 0 min |
 
 Koledar ravno obzorje | 7.41 | 16.17 | 8 h 36 min | — |
 
-Najbolje jo odnese dno doline: v Rečici je sonca 7 h 16 min, kar je 1 h 20 min manj kot po koledarju. V Gornjem Gradu po izračunu posije v dveh ločenih obdobjih. Razpon je tam zelo velik (od 1 h 13 min do 4 h 44 min), zato je ta ocena najmanj zanesljiva.
+Najbolje jo odnese dno doline: na Rečici je sonca 7 h 16 min, kar je 1 h 20 min manj kot po koledarju. V Gornjem Gradu po izračunu posije v dveh ločenih obdobjih. Razpon je tam zelo velik (od 1 h 13 min do 4 h 44 min), zato je ta ocena najmanj zanesljiva.
 
 02 — ANIMACIJA -- Kako hribi zakrijejo sonce: 44 sekund
 
@@ -40,7 +40,7 @@ Izračun, ne meritev: položaj sonca (NOAA) in obzorje iz modela terena (Coperni
 
 Po koledarju sonce 21. decembra vzide ob 7.41 in zaide ob 16.17: dan ima 8 h 36 min sonca.
 
-V Rečici ga zakrivajo hribi. Prvi žarek posije ob 8.13, zadnji pa ob 15.29: skupaj 7 h 16 min.
+Na Rečici ga zakrivajo hribi. Prvi žarek posije ob 8.13, zadnji pa ob 15.29: skupaj 7 h 16 min.
 
 V Lučah sonce posije od 9.50 do 13.34: skupaj 3 h 44 min.
 
@@ -48,7 +48,7 @@ V Solčavi je greben proti jugu višji od sonca. Po izračunu je kraj brez sonca
 
 03 — VZROK -- Zakaj ga zakrije že nizek hrib
 
-Pozimi je sonce nizko, zato ga lahko zakrije že razmeroma nizek hrib. Obzorje v Rečici je v različnih smereh med vzhodom in zahodom visoko od 3° do 14°, sonce pa 21. decembra opoldne doseže le 20° višine.
+Pozimi je sonce nizko, zato ga lahko zakrije že razmeroma nizek hrib. Obzorje na Rečici je v različnih smereh med vzhodom in zahodom visoko od 3° do 14°, sonce pa 21. decembra opoldne doseže le 20° višine.
 
 Obzorje sem izračunal iz digitalnega modela površja Copernicus DEM (ločljivost 30 m). Model vključuje teren in gozd. Najbližjih 150 m žarka sem izpustil, da hiše in bližnja drevesa ne bi zakrila celotnega pogleda. Zato je pri vsaki številki naveden razpon. Gre za mojo oceno občutljivosti, ne za statistični interval.
 

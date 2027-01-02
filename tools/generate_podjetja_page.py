@@ -230,7 +230,7 @@ CASE_ICON = {"kmetija": "sprout", "kamp": "tent", "gradbenistvo": "hardhat", "ob
              "komunala": "truck", "zimska": "snow"}
 STEP_ICON = ["pin", "tool", "sliders", "check", "headset"]
 PHOTO = "podjetja/img/postaja.jpg"   # prava fotografija IREICA1; ko obstaja, nadomesti ilustracijo
-PHOTO_ALT = "Vremenska postaja IREICA1 v Rečici ob Savinji"
+PHOTO_ALT = "Vremenska postaja IREICA1 na Rečici ob Savinji"
 ILLUS = "podjetja/img/postaja-detajl.webp"   # AI-ilustracija splošne postaje, ne IREICA1; velja, dokler ni prave fotografije
 ILLUS_ALT = "Ilustracija: bližnji prikaz vremenske postaje z merilnikom vetra, zaščito za temperaturo in vlago, dežemerom in sončno celico"
 
@@ -356,7 +356,7 @@ def napoved_html(errs):
       <figure class="rz">
         {error_svg(errs, st_)}
         <figcaption><span class="lgs"><span><i class="lg up"></i>napoved previsoka</span><span><i class="lg dn"></i>napoved prenizka</span><span><i class="lg av"></i>povprečje {sl(st_["mean"], 1, True)} °C</span></span>
-          Vsak stolpec je ena noč. Vir: napoved Open-Meteo, izdana dan prej, in meritev postaje IREICA1 v Rečici ob Savinji. Na vaši lokaciji so lahko odstopanja drugačna. <a href="/tocnost-napovedi/">Primerjava več virov</a></figcaption>
+          Vsak stolpec je ena noč. Vir: napoved Open-Meteo, izdana dan prej, in meritev postaje IREICA1 na Rečici ob Savinji. Na vaši lokaciji so lahko odstopanja drugačna. <a href="/tocnost-napovedi/">Primerjava več virov</a></figcaption>
       </figure>
     </div>
   </div></section>'''
@@ -389,7 +389,7 @@ def prag_html(series):
         <div><b id="prag-n">{cnt}</b><span id="prag-t">{dan_word(cnt)} od {n} dni z meritvijo, ko je postaja izmerila 0 °C ali manj</span></div></div>
       <div class="noci" id="noci" aria-hidden="true">{"".join(bars)}</div>
       <div class="noci-os"><span>{fmt_date(series[0][0])}</span><span>najhladnejša: {sl(min(vals))} °C ({fmt_date(coldest[0])})</span><span>{fmt_date(series[-1][0])}</span></div>
-      <p class="fine">Meritev postaje IREICA1 v Rečici ob Savinji (dnevni minimum, {fmt_date_y(series[0][0])} do {fmt_date_y(series[-1][0])}, {n} dni z meritvijo). Na vaši lokaciji bo število drugačno.</p>
+      <p class="fine">Meritev postaje IREICA1 na Rečici ob Savinji (dnevni minimum, {fmt_date_y(series[0][0])} do {fmt_date_y(series[-1][0])}, {n} dni z meritvijo). Na vaši lokaciji bo število drugačno.</p>
       <div><a class="btn" href="#povprasevanje" data-cta="kalkulator">Želim takšna opozorila na svoji lokaciji</a></div>
     </div>'''
 
@@ -767,7 +767,7 @@ def proof_html():
     <div class="proof-grid">
       <div class="proof-text">
         <ul class="facts">
-          <li>{CHECK}<span>Postaja IREICA1 stoji v Rečici ob Savinji. Novo meritev pošlje vsakih 5 minut.</span></li>
+          <li>{CHECK}<span>Postaja IREICA1 stoji na Rečici ob Savinji. Novo meritev pošlje vsakih 5 minut.</span></li>
           <li>{CHECK}<span>Imamo več let meritev in sistem, ki napovedi ARSO, Open-Meteo in Yr.no primerja z izmerjenimi vrednostmi.</span></li>
           <li>{CHECK}<span>Isto delo, ki ga opravljamo za svojo postajo, opravimo za vašo: postavitev, nastavitev in spremljanje delovanja.</span></li>
         </ul>

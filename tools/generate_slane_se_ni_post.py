@@ -293,7 +293,7 @@ def build_article(H):
         ("48", "%", f"po modelu MTR je verjetnost temperature zraka pod ničlo v petek zjutraj 48 %, napovedana najnižja temperatura pa je {temp(fri['tmin'])}.", True),
     ])
 
-    lead = ("Od 1. septembra do 20. oktobra je postaja v Rečici <strong>16-krat</strong> izmerila manj kot 5 °C. "
+    lead = ("Od 1. septembra do 20. oktobra je postaja na Rečici <strong>16-krat</strong> izmerila manj kot 5 °C. "
             "V nobeni od prejšnjih šestih jeseni v istem obdobju ni bilo toliko hladnih noči. "
             "A temperatura zraka ni niti enkrat padla do ničle: najbližje ji je bila 4. oktobra, ko je postaja izmerila 1,7 °C. "
             "Prva noč s temperaturo zraka 0 °C ali manj torej še ni nastopila. "
@@ -366,7 +366,7 @@ def build_article(H):
         "<ul>"
         "<li><strong>Šest let je malo.</strong> Postaja meri od novembra 2019, zato so primerjave omejene na jeseni med letoma 2020 in 2025. "
         "Razlike med posameznimi leti same po sebi še ne pomenijo dolgoročnega trenda.</li>"
-        "<li><strong>Ena postaja, ena lokacija.</strong> Postaja stoji na dnu doline v Rečici ob Savinji. Na travi, v mrazišču ali na višjih legah je lahko hladneje.</li>"
+        "<li><strong>Ena postaja, ena lokacija.</strong> Postaja stoji na dnu doline na Rečici ob Savinji. Na travi, v mrazišču ali na višjih legah je lahko hladneje.</li>"
         "<li><strong>Napoved ni meritev.</strong> Podatki o napovedi so z dne 21. oktobra, ko je bil izračun MTR pripravljen. Do petka se lahko napoved še spremeni. "
         "MTR je poskusni model, Open-Meteo in WeatherNext 2 pa sta tuja vira napovedi. Nobeden od teh podatkov ni uradno vremensko opozorilo. "
         'Za uradna opozorila spremljajte <a href="https://vreme.arso.gov.si/napoved" style="color:var(--blue)">ARSO</a>.</li>'
@@ -379,7 +379,7 @@ def build_article(H):
     ]
     title = "16 noči pod 5 °C, temperature pod ničlo pa še ni bilo"
     assert len(title) <= 60, len(title)
-    desc = ("Do 20. oktobra je bilo v Rečici 16 noči pod 5 °C, a temperatura zraka še ni padla do ničle. Model MTR za petek napoveduje 0,1 °C. Podatki šestih jeseni.")
+    desc = ("Do 20. oktobra je bilo na Rečici 16 noči pod 5 °C, a temperatura zraka še ni padla do ničle. Model MTR za petek napoveduje 0,1 °C. Podatki šestih jeseni.")
     assert len(desc) <= 160, len(desc)
     sections = [
         {"label": "01 — noči", "heading": "Šestnajst hladnih noči, nobene ničle", "id": "noci", "paragraphs": p1},

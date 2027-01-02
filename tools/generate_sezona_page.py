@@ -203,7 +203,7 @@ def season_facts(hist, season, today):
         clim = date_climatology(firsts)
         this = first_autumn_frost(hist, fy)
         if clim:
-            txt = (f"Prva jesenska zmrzal (najnižja temperatura ≤ 0 °C) je v Rečici ob Savinji "
+            txt = (f"Prva jesenska zmrzal (najnižja temperatura ≤ 0 °C) je na Rečici ob Savinji "
                    f"običajno okoli <strong>{clim['median']}</strong> — najzgodneje "
                    f"{fmtd(clim['earliest'].isoformat())}, najpozneje "
                    f"{fmtd(clim['latest'].isoformat())} ({clim['n']} let meritev).")
@@ -218,7 +218,7 @@ def season_facts(hist, season, today):
                     txt += (f" Letos je še ni bilo — najnižja temperatura od avgusta je bila "
                             f"{num(lo)} °C ({fmtd(d)}).")
             paras.append(txt)
-            qa.append(("Kdaj je v Rečici ob Savinji prva jesenska zmrzal?",
+            qa.append(("Kdaj je na Rečici ob Savinji prva jesenska zmrzal?",
                        f"Po meritvah postaje IREICA1 običajno okoli {clim['median']}; "
                        f"v {clim['n']} letih najzgodneje {fmtd(clim['earliest'].isoformat())} "
                        f"in najpozneje {fmtd(clim['latest'].isoformat())}."))
@@ -230,7 +230,7 @@ def season_facts(hist, season, today):
             avg = st.mean(counts)
             paras.append(f"Zima ima v dolini povprečno <strong>{num(avg, 0)} dni z zmrzaljo</strong> "
                          f"(od {min(counts)} do {max(counts)} v {len(counts)} zimah).")
-            qa.append(("Koliko dni z zmrzaljo ima zima v Rečici ob Savinji?",
+            qa.append(("Koliko dni z zmrzaljo ima zima na Rečici ob Savinji?",
                        f"Povprečno {num(avg, 0)}, od {min(counts)} do {max(counts)} v "
                        f"{len(counts)} zimah meritev postaje IREICA1."))
     if season == "pomlad":
@@ -238,11 +238,11 @@ def season_facts(hist, season, today):
                  if f is not None]
         clim = date_climatology(lasts)
         if clim:
-            paras.append(f"Zadnja spomladanska zmrzal je v Rečici ob Savinji običajno okoli "
+            paras.append(f"Zadnja spomladanska zmrzal je na Rečici ob Savinji običajno okoli "
                          f"<strong>{clim['median']}</strong> — najzgodneje "
                          f"{fmtd(clim['earliest'].isoformat())}, najpozneje "
                          f"{fmtd(clim['latest'].isoformat())} ({clim['n']} let meritev).")
-            qa.append(("Kdaj je v Rečici ob Savinji zadnja spomladanska zmrzal?",
+            qa.append(("Kdaj je na Rečici ob Savinji zadnja spomladanska zmrzal?",
                        f"Po meritvah postaje IREICA1 običajno okoli {clim['median']}; "
                        f"najpozneje {fmtd(clim['latest'].isoformat())}. Do takrat je sadike "
                        f"varneje pustiti pod streho."))
@@ -255,7 +255,7 @@ def season_facts(hist, season, today):
             paras.append(f"Poletje ima v dolini povprečno <strong>{num(avg, 0)} vročih dni</strong> "
                          f"(najvišja temperatura ≥ 30 °C); največ jih je bilo leta {top} "
                          f"({counts[top]}).")
-            qa.append(("Koliko vročih dni ima poletje v Rečici ob Savinji?",
+            qa.append(("Koliko vročih dni ima poletje na Rečici ob Savinji?",
                        f"Povprečno {num(avg, 0)} dni s temperaturo 30 °C ali več; največ "
                        f"leta {top}, {counts[top]}."))
     return paras, qa
@@ -315,7 +315,7 @@ def build(hist, today):
     mtr = read_mtr(today)
     paras, qa = season_facts(hist, season, today)
 
-    title = f"{s['label']} v Rečici ob Savinji: kaj se zdaj dogaja v dolini"
+    title = f"{s['label']} na Rečici ob Savinji: kaj se zdaj dogaja v dolini"
     desc = (f"{s['label']} v Zgornji Savinjski dolini po meritvah postaje IREICA1: "
             f"kdaj je običajno zmrzal, kaj se dogaja ta teden in katere napovedi so zdaj pomembne.")
     crumbs = [("Meteorec", "/"), (f"{s['label']} v dolini", None)]
@@ -327,7 +327,7 @@ def build(hist, today):
         ) + "\n  </div>\n")
     body = f'''{crumbs_html(crumbs)}
 {stn_badge()}
-  <h1 class="page-title">{s['label']} v Rečici ob Savinji</h1>
+  <h1 class="page-title">{s['label']} na Rečici ob Savinji</h1>
   <p class="post-meta">Posodobljeno {fmtd(today.isoformat())} · meritve postaje IREICA1</p>
   <p class="archive-intro">Kaj se {s['loc']} dogaja v Zgornji Savinjski dolini, kaj pravijo meritve
   postaje iz prejšnjih let in katere Meteorecove strani so ta čas najbolj uporabne.</p>

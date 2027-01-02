@@ -447,13 +447,13 @@ def build_article(D):
     p3 = [
         f"Moja vremenska postaja IREICA1 meri od novembra 2019. Za ugotavljanje dolgoročnih trendov je {numw(n_own)} zim premalo, za opis "
         "razmer v dolini v zadnjih letih pa so podatki vseeno zanimivi.",
-        f"V vseh {numg(n_own)} zimah je bilo v Rečici od{numg(min(own_ice))} do {numg(max(own_ice))} ledenih dni. Povprečna temperatura od decembra do "
+        f"V vseh {numg(n_own)} zimah je bilo na Rečici od{numg(min(own_ice))} do {numg(max(own_ice))} ledenih dni. Povprečna temperatura od decembra do "
         f"februarja se je gibala med {num(min(own_t))} in {num(max(own_t))} °C. Snežne odeje postaja ne meri, zato za Rečico nimam podatkov "
         "o številu dni s snegom.",
         t3,
         "Rečice ne moremo enačiti ne z Ljubljano ne s Šmartnim. Postaja stoji na dnu doline, kjer se zaradi lokalnih razmer oblikuje "
         "lastna mikroklima.",
-        "V vseh štirih skupnih zimah je bila povprečna temperatura v Rečici med vrednostmi za Ljubljano in Šmartno. Po številu ledenih dni "
+        "V vseh štirih skupnih zimah je bila povprečna temperatura na Rečici med vrednostmi za Ljubljano in Šmartno. Po številu ledenih dni "
         "pa je bila Rečica večinoma bližje Ljubljani.",
     ]
     p4 = [
@@ -486,7 +486,7 @@ def build_article(D):
     p_starsi = [
         "Nekaj predlogov, ki izhajajo iz podatkov v tem članku. To so moje zamisli, ne strokovni pedagoški nasveti.",
         "<h3>1. Zima ni samo sneg</h3>",
-        f"V Rečici je bilo v zimah 2019/20–2025/26 od {min(own_frost)} do {max(own_frost)} dni z zmrzaljo. Slana, zamrznjene luže, megla in "
+        f"Na Rečici je bilo v zimah 2019/20–2025/26 od {min(own_frost)} do {max(own_frost)} dni z zmrzaljo. Slana, zamrznjene luže, megla in "
         "ivje na drevju so prav tako del zime, ki jo naša dolina še pozna.",
         "Tudi o teh pojavih se lahko pogovarjamo, jih opazujemo, fotografiramo in o njih pojemo pesmi.",
         "<h3>2. Ko zapade sneg, ga izkoristite</h3>",
@@ -559,7 +559,7 @@ def build_article(D):
         {"label": "02 — sto let", "heading": "Sto dvajset let zim v Ljubljani", "id": "sto-let", "paragraphs": p_sto},
         {"label": "03 — odjuga", "heading": "Odjuga: več toplih dni, zlasti februarja", "id": "odjuga", "paragraphs": p_odjuga},
         {"label": "04 — sneg", "heading": "Sneg: krajši in manj zanesljiv", "id": "sneg", "paragraphs": p2},
-        {"label": "05 — Rečica", "heading": "Kaj kaže postaja v Rečici?", "id": "recica", "paragraphs": p3},
+        {"label": "05 — Rečica", "heading": "Kaj kaže postaja na Rečici?", "id": "recica", "paragraphs": p3},
         {"label": "06 — otroci", "heading": "Zima, ki je otrok ne pozna", "id": "otroci", "paragraphs": p4},
         {"label": "07 — starši in šole", "heading": "Kaj lahko storijo starši, vrtci in šole?", "id": "starsi", "paragraphs": p_starsi},
         {"label": "08 — omejitve", "heading": "Česa podatki ne povedo", "id": "omejitve", "paragraphs": p5},

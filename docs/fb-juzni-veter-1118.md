@@ -10,7 +10,7 @@ Pisano po `docs/slog-pisanja.md` (razdelek 7): uvod s številko, kratki stavki, 
 
 ## Besedilo za FB (link objava)
 
-🌬️ Južni veter piha že drugi dan. V torek je bila povprečna hitrost vetra v Rečici 9,5 km/h, novembra je običajno 1,7 km/h. Najmočnejši sunek je dosegel 53,3 km/h.
+🌬️ Južni veter piha že drugi dan. V torek je bila povprečna hitrost vetra na Rečici 9,5 km/h, novembra je običajno 1,7 km/h. Najmočnejši sunek je dosegel 53,3 km/h.
 
 Od novembra 2019 je bilo vetrovnejših le 25 dni, vsi med decembrom in marcem. Veter ne pusti, da bi se hladen zrak nabral v dolini, zato od polnoči temperatura ni padla pod 12,2 °C.
 

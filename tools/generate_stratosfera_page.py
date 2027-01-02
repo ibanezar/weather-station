@@ -467,7 +467,7 @@ def build_body(d, clima, stale_note=""):
   obrne, govorimo o nenadnem stratosferskem segrevanju (SSW), ki lahko v tednih sledi spremeni vreme v srednji
   Evropi. Stran spremlja zonalni veter pri 60 °N in temperaturo polarne kape iz modela NOAA GFS, napoved pa
   dopolnjuje ansambel ECMWF AIFS ENS. To je
-  <b>spremljanje, ne napoved vremena</b>: SSW ne pomeni nujno mraza v Rečici. Povezava s pritalnimi tokovi je
+  <b>spremljanje, ne napoved vremena</b>: SSW ne pomeni nujno mraza na Rečici. Povezava s pritalnimi tokovi je
   na strani <a href="/indeksi/">indeksov AO in NAO</a>, razmere nad Evropo pa na
   <a href="/sinopticna/">sinoptični karti</a>.</p>
 {stale_note}{kpi}

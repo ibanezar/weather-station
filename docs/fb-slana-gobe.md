@@ -16,7 +16,7 @@ ko pade prva ničelna noč).
 
 🍄 Prva slana, pa je gobarske sezone konec? Podatki pravijo, da ne.
 
-V štirih od šestih jeseni (2020–2025) je postaja v Rečici prvič izmerila 0 °C ali manj že oktobra. V vseh štirih je bil teden z največ opaženimi gobami v Sloveniji šele po tej noči.
+V štirih od šestih jeseni (2020–2025) je postaja na Rečici prvič izmerila 0 °C ali manj že oktobra. V vseh štirih je bil teden z največ opaženimi gobami v Sloveniji šele po tej noči.
 
 To so fotografije gob na iNaturalistu, ne košare, vzorec pa je jasen. Gobe nabirajte samo, če jih zanesljivo poznate.
 
@@ -38,7 +38,7 @@ Kdaj ste vi lani zadnjič šli po gobe? 🍄
 
 ## Kartica 3 — »Letos prve slane še ni« (1,7 °C)
 
-Letos prve slane na postaji še ni. Najnižja temperatura od 1. septembra do 17. oktobra je bila v Rečici 1,7 °C (4. oktobra).
+Letos prve slane na postaji še ni. Najnižja temperatura od 1. septembra do 17. oktobra je bila na Rečici 1,7 °C (4. oktobra).
 
 Do istega datuma je ni bilo tudi leta 2022 in 2024. V preostalih štirih letih je bila prva noč z 0 °C ali manj do tega datuma že za nami.
 
@@ -54,7 +54,7 @@ Slana ni konec gob. Tri številke iz šestih let podatkov:
 
 🍄 4 od 4 let z oktobrsko slano: vrh opažanj gob je bil po njej
 🍄 4.–10. 11.: teden, ko opažanj gob pade pod polovico vrha (5 od 6 let)
-🍄 17. 11.: najzgodneje, ko so tla v Rečici padla pod 3,5 °C, kar je po našem modelu prag za jurčka
+🍄 17. 11.: najzgodneje, ko so tla na Rečici padla pod 3,5 °C, kar je po našem modelu prag za jurčka
 
 Fotografije niso košare, prag je parameter modela, ne izmerjena meja rasti. Gobe nabirajte samo, če jih zanesljivo poznate.
 

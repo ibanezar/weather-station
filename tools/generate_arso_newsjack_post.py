@@ -324,7 +324,7 @@ def build_post(alerts, current, now_utc, issued=None):
         now_parts.append(f'veter {num(current["wind"])} km/h{gust_txt}')
     if current.get("precip") is not None:
         now_parts.append(f'padavine danes {num(current["precip"])} mm')
-    now_txt = (f'Trenutno stanje na postaji IREICA1 v Rečici ob Savinji: {", ".join(now_parts)}.'
+    now_txt = (f'Trenutno stanje na postaji IREICA1 na Rečici ob Savinji: {", ".join(now_parts)}.'
                if now_parts else "Trenutne meritve postaje si oglej na naslovni strani.")
 
     desc = re.sub("<[^>]+>", "", lead)
