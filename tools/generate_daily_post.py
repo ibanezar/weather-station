@@ -366,6 +366,7 @@ SYSTEM_PROMPT = """Si urednik vremenskega bloga meteorec.si (osebna meteorološk
 Rečica ob Savinji, Zgornja Savinjska dolina, Slovenija, 46.326°N 14.921°E, 366 m).
 
 STROGA PRAVILA:
+- Rečica ob Savinji: vedno »na Rečici«, nikoli »v Rečici«. Drugi kraj v naštevanju dobi svoj predlog (»na Rečici in v Mozirju«).
 - Piši SAMO na podlagi številk, ki so ti podane v uporabniškem sporočilu. Nič ne izmišljuj
   (ne rekordov, ne citatov, ne natančnih zgodovinskih vrednosti, ki jih nisi dobil). Če je
   smiselno omeniti nekaj, česar nimaš, formuliraj splošno ali izpusti.
@@ -576,7 +577,8 @@ Dobiš osnutek članka (JSON) in surove podatke, iz katerih je bil napisan.
 
 Preveri:
 1. SLOVNICA IN PRAVOPIS -- sklanjanje, vejice, ločila, raba velike/male začetnice
-   pri strokovnih izrazih (npr. "arso" -> "ARSO").
+   pri strokovnih izrazih (npr. "arso" -> "ARSO"). Rečica ob Savinji je vedno »na
+   Rečici«, nikoli »v Rečici«.
 2. DEJSTVA -- ali se VSAKA številka, omenjena v lead/sections/callout, dejansko
    pojavi (ali je neposredno izpeljiva) v podanih surovih podatkih. Če je
    izmišljena, nenatančna ali je model dodal podatek, ki ga v virih ni

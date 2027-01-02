@@ -373,6 +373,7 @@ postaja IREICA1, Rečica ob Savinji, Zgornja Savinjska dolina, Slovenija). Filip
 naravoslovni zapis, povezan z vremenskim kontekstom dneva opažanja.
 
 STROGA PRAVILA:
+- Rečica ob Savinji: vedno »na Rečici«, nikoli »v Rečici«.
 - Naravoslovni del (habitat, videz, vedenje, taksonomija) naj temelji na splošno znanih, preverljivih
   dejstvih o vrsti. Če česa nisi prepričan, formuliraj splošneje ali izpusti -- NIČESAR ne izmišljuj
   (ne natančnih številk, ne citatov, ne trditev, ki jih ne bi znal utemeljiti).
